@@ -11,7 +11,8 @@ import kotlinx.serialization.json.Json
 /**
  * Imports a hymn pack into the content database. The replace happens in
  * one transaction: a failed import leaves the previous data untouched
- * (docs/PLAN.md §6.3; staging-file swap is the import-spike hardening).
+ * (see docs/PLAN.md, data import; the staging-file swap is import-spike
+ * hardening that the plan tracks separately).
  */
 class PackImporter(private val db: HymnDb, private val json: Json) {
 
@@ -30,7 +31,10 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                     append(song.firstLine).append('\n')
                     song.verses.forEach { stanza -> stanza.forEach { append(it).append('\n') } }
                     song.chorus?.forEach { append(it).append('\n') }
-                    song.work.writer?.let { append(it) }
+                    song.work.writer?.let { w ->
+                        append(w.name)
+                        w.alsoKnownAs.forEach { aka -> append(' ').append(aka) }
+                    }
                 }
                 hymns += HymnEntity(
                     id = song.id,
@@ -38,7 +42,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                     number = entry.number,
                     title = song.title,
                     firstLine = song.firstLine,
-                    writer = song.work.writer,
+                    writer = song.work.writer?.name,
                     normalizedBody = Normalize.text(bodyText, pack.normalization),
                     bodyJson = json.encodeToString(song),
                 )

@@ -3,7 +3,7 @@
 
 Runs validate_data.py first and refuses to pack a broken corpus.
 With --release, books whose rights are not settled are excluded
-(docs/DECISIONS.md D-10), together with songs only they reference.
+(see docs/DECISIONS.md), together with songs only they reference.
 """
 import json
 import subprocess
@@ -47,9 +47,10 @@ def main() -> int:
             for f in (book_dir / "songs").glob("*.json"):
                 song = json.loads(f.read_text(encoding="utf-8"))
                 if song["id"] == sid:
+                    # writer/composer stay whole objects ({name, alsoKnownAs});
+                    # the app reads the name for display and folds the
+                    # also-known-as variants into the search index.
                     work = dict(song["work"])
-                    work["writer"] = (song["work"].get("writer") or {}).get("name") if isinstance(song["work"].get("writer"), dict) else song["work"].get("writer")
-                    work["composer"] = (song["work"].get("composer") or {}).get("name") if isinstance(song["work"].get("composer"), dict) else song["work"].get("composer")
                     songs.append({
                         "id": song["id"], "work": work, "language": song["language"],
                         "title": song["title"], "firstLine": song["firstLine"],
