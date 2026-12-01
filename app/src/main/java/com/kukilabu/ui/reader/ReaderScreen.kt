@@ -2,7 +2,10 @@ package com.kukilabu.ui.reader
 
 import android.app.Activity
 import android.view.WindowManager
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,6 +33,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
@@ -48,6 +52,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 class ReaderViewModel(
@@ -101,6 +106,12 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
 
+    // One navigation path for the buttons, tap-edge zones and swipe —
+    // all step to the adjacent existing hymn (see neighbours()).
+    val goTo: (Int) -> Unit = { delta ->
+        scope.launch { vm.neighbour(delta)?.let { onOpenHymn(it.bookId, it.number) } }
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back)) }
@@ -111,7 +122,40 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 )
             }
         }
-        LazyColumn(Modifier.weight(1f).padding(horizontal = 20.dp)) {
+        Box(
+            Modifier.weight(1f).pointerInput(bookId, number) {
+                // Tap-edge paging and horizontal swipe, per docs/DESIGN.md
+                // §5: gestures always have the visible buttons below as
+                // their alternative. Left edge / swipe right = previous
+                // hymn; right edge / swipe left = next hymn.
+                val edgeFraction = 0.2f
+                val swipeThreshold = 96.dp.toPx()
+                coroutineScope {
+                    launch {
+                        detectTapGestures(onTap = { offset ->
+                            when {
+                                offset.x < size.width * edgeFraction -> goTo(-1)
+                                offset.x > size.width * (1 - edgeFraction) -> goTo(1)
+                            }
+                        })
+                    }
+                    launch {
+                        var totalDrag = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = { totalDrag = 0f },
+                            onHorizontalDrag = { _, amount -> totalDrag += amount },
+                            onDragEnd = {
+                                when {
+                                    totalDrag <= -swipeThreshold -> goTo(1)
+                                    totalDrag >= swipeThreshold -> goTo(-1)
+                                }
+                            },
+                        )
+                    }
+                }
+            },
+        ) {
+        LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
             item {
                 Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
@@ -136,15 +180,16 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 Spacer(Modifier.height(24.dp))
             }
         }
+        }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { scope.launch { vm.neighbour(-1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
+            TextButton(onClick = { goTo(-1) }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text(stringResource(R.string.reader_prev))
             }
             Row {
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } }) { Text("A−") }
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } }) { Text("A+") }
             }
-            TextButton(onClick = { scope.launch { vm.neighbour(1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
+            TextButton(onClick = { goTo(1) }) {
                 Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }

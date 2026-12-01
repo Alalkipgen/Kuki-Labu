@@ -40,8 +40,9 @@ entry key (bookId + number — D-19), with prev/next hymn controls.
   alone), repeated after each verse when the text says so; verse
   numbers in the margin; bottom bar: prev, text-size −/+, favourite
   star, next. Prev/next move to the adjacent **existing** hymn.
-  *Specified but not yet built: swipe / tap-edge paging, long-press
-  verse share (Phase 2 completion tasks).*
+  *Swipe / tap-edge paging is built (the bottom-bar buttons remain
+  as the gesture alternative). Specified but not yet built:
+  long-press verse share (Phase 2 completion task).*
 - **Search:** single field ("Number, title, or any lyric line"),
   results as you type (debounced 120 ms); each result shows number +
   title and the matched line — the real lyric line, with the match
