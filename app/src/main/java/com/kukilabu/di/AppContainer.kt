@@ -17,7 +17,10 @@ import kotlinx.serialization.json.Json
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
-    val json: Json = Json { ignoreUnknownFields = true }
+    // "ignoreUnknownFields" does not resolve against kotlinx-serialization
+    // 1.10.0 (CI run #4); the property name in this version is
+    // ignoreUnknownKeys.
+    val json: Json = Json { ignoreUnknownKeys = true }
 
     val hymnDb: HymnDb = Room.databaseBuilder(appContext, HymnDb::class.java, "hymns.db")
         .setDriver(BundledSQLiteDriver())

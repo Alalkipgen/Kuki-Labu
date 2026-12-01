@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
@@ -45,7 +46,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             valueRange = 0f..5f,
             steps = 4,
         )
-        Text("Sample line at this size", fontSize = androidx.compose.ui.unit.sp(ReaderTextSizes[settings.readerTextStep]))
+        Text("Sample line at this size", fontSize = sp(ReaderTextSizes[settings.readerTextStep]))
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Keep screen on while reading", Modifier.weight(1f))
