@@ -13,6 +13,7 @@ import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
 import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
@@ -48,7 +49,19 @@ class HymnRepository(
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntry? =
         hymnDb.hymns().hymnByNumber(bookId, number)?.toEntry()
 
-    suspend fun hymnById(id: String): HymnEntry? = hymnDb.hymns().hymnById(id)?.toEntry()
+    /**
+     * The entries either side of (bookId, number) in the book's own number
+     * order, so Prev/Next step over numbering gaps to the adjacent existing
+     * hymn instead of dead-ending at a missing number.
+     */
+    suspend fun neighbours(bookId: String, number: Int): Pair<HymnEntry?, HymnEntry?> {
+        val numbers = hymnDb.hymns().numbersInBook(bookId)
+        val i = numbers.indexOf(number)
+        if (i < 0) return null to null
+        val prev = numbers.getOrNull(i - 1)?.let { hymnByNumber(bookId, it) }
+        val next = numbers.getOrNull(i + 1)?.let { hymnByNumber(bookId, it) }
+        return prev to next
+    }
 
     suspend fun search(rawQuery: String): List<SearchHit> {
         val q = Normalize.text(rawQuery, normalization)
@@ -79,25 +92,29 @@ class HymnRepository(
         return SearchRank.rank(candidates, q)
     }
 
-    // ---- user data ----
-    fun favouriteIds(): Flow<List<String>> = userDb.user().favouriteIds()
-    fun historyIds(): Flow<List<String>> = userDb.user().historyIds()
-    fun isFavourite(id: String): Flow<Boolean> = userDb.user().isFavourite(id)
+    // ---- user data (keyed by entry: book + number) ----
+    fun favouriteKeys(): Flow<List<EntryKey>> =
+        userDb.user().favouriteKeys().map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
 
-    suspend fun setFavourite(id: String, on: Boolean) {
-        if (on) userDb.user().addFavourite(FavouriteEntity(id, System.currentTimeMillis()))
-        else userDb.user().removeFavourite(id)
+    fun historyKeys(): Flow<List<EntryKey>> =
+        userDb.user().historyKeys().map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
+
+    fun isFavourite(key: EntryKey): Flow<Boolean> = userDb.user().isFavourite(key.bookId, key.number)
+
+    suspend fun setFavourite(key: EntryKey, on: Boolean) {
+        if (on) userDb.user().addFavourite(FavouriteEntity(key.bookId, key.number, System.currentTimeMillis()))
+        else userDb.user().removeFavourite(key.bookId, key.number)
     }
 
-    suspend fun recordView(id: String) {
-        userDb.user().recordView(HistoryEntity(id, System.currentTimeMillis()))
+    suspend fun recordView(key: EntryKey) {
+        userDb.user().recordView(HistoryEntity(key.bookId, key.number, System.currentTimeMillis()))
         userDb.user().pruneHistory()
     }
 
     suspend fun clearHistory() = userDb.user().clearHistory()
 
-    suspend fun summariesByIds(ids: List<String>): List<HymnSummary> =
-        ids.mapNotNull { hymnDb.hymns().hymnById(it)?.toSummary() }
+    suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> =
+        keys.mapNotNull { hymnDb.hymns().hymnByNumber(it.bookId, it.number)?.toSummary() }
 
     private fun HymnEntity.toSummary() = HymnSummary(id, bookId, number, title, firstLine)
 

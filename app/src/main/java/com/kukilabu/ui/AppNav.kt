@@ -34,8 +34,8 @@ object Routes {
     const val SEARCH = "search"
     const val FAVOURITES = "favourites"
     const val SETTINGS = "settings"
-    const val READER = "reader/{hymnId}"
-    fun reader(hymnId: String) = "reader/$hymnId"
+    const val READER = "reader/{bookId}/{number}"
+    fun reader(bookId: String, number: Int) = "reader/$bookId/$number"
 }
 
 private data class Tab(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
@@ -77,23 +77,27 @@ fun AppNav(container: AppContainer, settings: UserSettings) {
     ) { padding ->
         NavHost(navController = nav, startDestination = Routes.LIBRARY, modifier = Modifier.padding(padding)) {
             composable(Routes.LIBRARY) {
-                LibraryScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+                LibraryScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
             composable(Routes.SEARCH) {
-                SearchScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+                SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
             composable(Routes.FAVOURITES) {
-                FavouritesScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+                FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
             composable(Routes.SETTINGS) {
                 SettingsScreen(container, settings)
             }
             composable(
                 Routes.READER,
-                arguments = listOf(navArgument("hymnId") { type = NavType.StringType }),
+                arguments = listOf(
+                    navArgument("bookId") { type = NavType.StringType },
+                    navArgument("number") { type = NavType.IntType },
+                ),
             ) { backStack ->
-                val hymnId = backStack.arguments?.getString("hymnId") ?: return@composable
-                ReaderScreen(container, settings, hymnId, onBack = { nav.popBackStack() }, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+                val bookId = backStack.arguments?.getString("bookId") ?: return@composable
+                val number = backStack.arguments?.getInt("number") ?: return@composable
+                ReaderScreen(container, settings, bookId, number, onBack = { nav.popBackStack() }, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
         }
     }

@@ -17,14 +17,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val container = (application as KukiLabuApp).container
 
-        // First-launch / updated-data import before UI (docs/PLAN.md §6.3).
-        // The pack is small; a blocking import here keeps the skeleton
-        // simple. The import-spike may move this behind a splash state.
+        // First-launch / updated-data import before UI (see docs/PLAN.md,
+        // data import). The pack is small; a blocking import here keeps the
+        // skeleton simple. A pack that fails must not brick the app: keep
+        // whatever data is already imported and surface the failure on the
+        // About screen instead of crashing.
         val settings = runBlocking { container.settingsStore.settings.first() }
         runBlocking {
-            val pack = container.loadBundledPack()
-            if (container.repository.importIfNewer(pack, settings.importedDataVersion)) {
-                container.settingsStore.setImportedDataVersion(pack.dataVersion)
+            try {
+                val pack = container.loadBundledPack()
+                if (container.repository.importIfNewer(pack, settings.importedDataVersion)) {
+                    container.settingsStore.setImportedDataVersion(pack.dataVersion)
+                }
+            } catch (e: Exception) {
+                container.importError = e.message ?: e.javaClass.simpleName
             }
         }
 

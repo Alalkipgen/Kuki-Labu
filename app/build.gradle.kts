@@ -11,7 +11,7 @@ plugins {
 }
 
 // Release signing comes from keystore.properties (local, gitignored) or
-// environment variables (CI). See docs/DECISIONS.md D-11: the keystore
+// environment variables (CI). See docs/DECISIONS.md: the keystore
 // itself never enters this repo.
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
@@ -48,7 +48,7 @@ android {
 
     buildTypes {
         release {
-            // D-15: R8 stays off until the pre-v1.0 hardening task.
+            // R8 stays off until the pre-v1.0 hardening task (see docs/DECISIONS.md).
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }
@@ -112,7 +112,7 @@ dependencies {
 
 // pack-data: validate data/ and pack it into a single asset the app
 // imports on first launch. Release builds exclude books whose rights
-// are not settled (docs/DECISIONS.md D-10).
+// are not settled (see docs/DECISIONS.md).
 tasks.register<Exec>("packData") {
     group = "build"
     description = "Validate and pack hymn data into app assets."

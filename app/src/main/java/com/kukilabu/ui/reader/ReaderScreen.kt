@@ -40,38 +40,48 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class ReaderViewModel(private val container: AppContainer, private val hymnId: String) : ViewModel() {
+class ReaderViewModel(
+    private val container: AppContainer,
+    private val bookId: String,
+    private val number: Int,
+) : ViewModel() {
+    private val key = EntryKey(bookId, number)
     val entry = MutableStateFlow<HymnEntry?>(null)
-    val isFavourite: StateFlow<Boolean> = MutableStateFlow(false)
+    val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     init {
         viewModelScope.launch {
-            entry.value = container.repository.hymnById(hymnId)
-            container.repository.recordView(hymnId)
-            container.repository.isFavourite(hymnId).collect { (isFavourite as MutableStateFlow).value = it }
+            entry.value = container.repository.hymnByNumber(bookId, number)
+            container.repository.recordView(key)
         }
     }
 
     fun toggleFavourite() {
         viewModelScope.launch {
-            container.repository.setFavourite(hymnId, !isFavourite.value)
+            container.repository.setFavourite(key, !isFavourite.value)
         }
     }
 
-    suspend fun neighbour(delta: Int): String? {
-        val e = entry.value ?: return null
-        return container.repository.hymnByNumber(e.bookId, e.number + delta)?.text?.id
+    /** The adjacent existing entry in this book, stepping over gaps. */
+    suspend fun neighbour(delta: Int): EntryKey? {
+        val (prev, next) = container.repository.neighbours(bookId, number)
+        val target = if (delta < 0) prev else next
+        return target?.let { EntryKey(it.bookId, it.number) }
     }
 }
 
 @Composable
-fun ReaderScreen(container: AppContainer, settings: UserSettings, hymnId: String, onBack: () -> Unit, onOpenHymn: (String) -> Unit) {
-    val vm: ReaderViewModel = viewModel(key = hymnId) { ReaderViewModel(container, hymnId) }
+fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
+    val vm: ReaderViewModel = viewModel(key = "$bookId/$number") { ReaderViewModel(container, bookId, number) }
     val entry by vm.entry.collectAsState()
     val fav by vm.isFavourite.collectAsState()
     val scope = rememberCoroutineScope()
@@ -124,14 +134,14 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, hymnId: String
             }
         }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { scope.launch { vm.neighbour(-1)?.let(onOpenHymn) } }) {
+            TextButton(onClick = { scope.launch { vm.neighbour(-1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text("Prev")
             }
             Row {
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } }) { Text("A−") }
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } }) { Text("A+") }
             }
-            TextButton(onClick = { scope.launch { vm.neighbour(1)?.let(onOpenHymn) } }) {
+            TextButton(onClick = { scope.launch { vm.neighbour(1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
                 Text("Next"); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
