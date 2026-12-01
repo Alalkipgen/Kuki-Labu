@@ -37,4 +37,8 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api-level }}
+          # The runner's default target has no x86_64 image for API 36
+          # (CI run #5); google_apis x86_64 exists for both 24 and 36.
+          target: google_apis
+          arch: x86_64
           script: gradle connectedDebugAndroidTest
