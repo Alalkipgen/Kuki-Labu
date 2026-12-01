@@ -1,6 +1,7 @@
 package com.kukilabu.data.pack
 
-import androidx.room.withTransaction
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import com.kukilabu.data.db.BookEntity
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
@@ -13,6 +14,11 @@ import kotlinx.serialization.json.Json
  * one transaction: a failed import leaves the previous data untouched
  * (see docs/PLAN.md, data import; the staging-file swap is import-spike
  * hardening that the plan tracks separately).
+ *
+ * The transaction uses the driver-era API: the legacy
+ * androidx.room.withTransaction calls beginTransaction(), which throws
+ * on a database built with a SQLiteDriver (Room 2.8.5 — caught by the
+ * on-device FTS test before any device pass). See docs/HARNESS.md.
  */
 class PackImporter(private val db: HymnDb, private val json: Json) {
 
@@ -40,12 +46,14 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
             }
             books += BookEntity(book.id, book.title, book.edition, book.rightsStatus, count)
         }
-        db.withTransaction {
-            val dao = db.hymns()
-            dao.clearHymns()
-            dao.clearBooks()
-            dao.insertBooks(books)
-            dao.insertHymns(hymns)
+        db.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                val dao = db.hymns()
+                dao.clearHymns()
+                dao.clearBooks()
+                dao.insertBooks(books)
+                dao.insertHymns(hymns)
+            }
         }
     }
 
