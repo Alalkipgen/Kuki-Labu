@@ -104,9 +104,10 @@ a full hymn; kill and relaunch (favourites and history intact); check
 About (app version, data version, per-book credits). Any failure
 blocks the tag and becomes a task.
 
-## 6. The eight CI lessons (runs #1–#8, 2026-12-01/02)
+## 6. The CI lessons (runs #1–#9, 2026-12-01/02)
 
-CI failed eight times in a row, each time further than the last. Every
+CI failed eight times in a row, each time further than the last, and
+the instrumented suite's first run caught a real app bug (#9). Every
 lesson is encoded where the next session will see it — this table is
 the index; AGENTS.md carries the short form.
 
@@ -119,6 +120,7 @@ the index; AGENTS.md carries the short form.
 | #6 | `kotlin.test` unresolved in the Gradle unit-test compile | Unit tests use JUnit 4 imports; the kotlin-test dependency was removed so the mistake cannot recur | Code; catalog (entry removed) |
 | #7 | Lint MissingClass on manifest entries | Manifest class names are fully qualified **because** namespace (`com.kukilabu.app`) ≠ source root (`com.kukilabu`) | DECISIONS D-17; manifest |
 | #8 | Lint `StateFlowValueCalledInComposition` at LibraryScreen | Collect StateFlows (`collectAsState`), never read `.value` in composition; side effects belong in `LaunchedEffect` | Code; AGENTS.md |
+| #9 | `androidx.room.withTransaction` throws `IllegalStateException` (no SupportSQLiteOpenHelper.Factory) on a BundledSQLiteDriver database | The legacy top-level `withTransaction` calls `beginTransaction()`, which requires the Support path. Driver-era transactions are `db.useWriterConnection { it.immediateTransaction { … } }`. Caught by the on-device FTS test before any device pass — and it explained the smoke test failing at the same time: the app's first-launch import threw (MainActivity catches it), so the Library was empty | `PackImporter.kt`; AGENTS.md |
 | — | (Process) | A red main blocks everything: check CI after every push; build fixes may land directly on main | DECISIONS D-24; AGENTS.md |
 
 ## 7. Definition of done (per task)

@@ -75,3 +75,8 @@ feature names.
   the app typography by copying the font family onto every style of
   the default Typography instance.
 - Gradle Exec tasks use rootProject-absolute paths.
+- `androidx.room.withTransaction` is the legacy Support path: it
+  calls `beginTransaction()`, which throws when the database was
+  built with a SQLiteDriver (BundledSQLiteDriver). Driver-era
+  transactions are `db.useWriterConnection { it.immediateTransaction
+  { … } }` — caught by the on-device FTS test before any device pass.
