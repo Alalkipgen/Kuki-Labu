@@ -582,9 +582,10 @@ the same commit as the work).
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
-- [ ] Completion: withdrawn-hymn display in favourites/history;
-      About per-book rights/credits; "report a lyric error" link;
-      first real instrumented tests (favourite persistence)
+- [ ] Completion: About per-book rights/credits — LANDED
+      2026-12-02. Remaining: withdrawn-hymn display in
+      favourites/history; "report a lyric error" link; first real
+      instrumented tests (favourite persistence)
 
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 

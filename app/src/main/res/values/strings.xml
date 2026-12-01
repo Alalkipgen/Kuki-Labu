@@ -43,6 +43,12 @@
     <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
     <string name="settings_rights_note">Free and offline. Hymn texts: see each book\'s rights status in the Library.</string>
+    <string name="settings_credits">Credits</string>
+    <string name="credits_rights">Rights: %1$s</string>
+    <string name="rights_public_domain">Public domain</string>
+    <string name="rights_permission">Used with permission</string>
+    <string name="rights_other">See book</string>
+    <string name="settings_font_note">Typeface: Noto Sans, used under the SIL Open Font License 1.1.</string>
 
     <!-- Reader -->
     <string name="reader_back">Back</string>
