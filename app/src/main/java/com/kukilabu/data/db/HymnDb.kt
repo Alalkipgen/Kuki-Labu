@@ -9,6 +9,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.RoomDatabase
+import androidx.room.useWriterConnection
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
@@ -87,6 +88,26 @@ object HymnFtsSchema {
 
         private fun applyTo(db: SupportSQLiteDatabase) {
             statements.forEach { db.execSQL(it) }
+        }
+    }
+
+    /**
+     * Driver-era creation of the same schema, and the one that actually
+     * runs: Room 2.8.5 does not invoke the Support [callback] on a
+     * database built with a SQLiteDriver — the on-device FTS test proved
+     * it (run 46758318285: `no such table: hymns_fts` even though the
+     * callback was registered). The callback stays registered for any
+     * Support-path open, but [ensure] is the guarantee: call it before
+     * the first write (import) and before the first MATCH (search), so
+     * the triggers exist when rows land and a search on a fresh database
+     * returns empty instead of throwing. Same statements, same
+     * idempotence — `CREATE … IF NOT EXISTS` on the writer connection.
+     */
+    suspend fun ensure(db: HymnDb) {
+        db.useWriterConnection { connection ->
+            statements.forEach { sql ->
+                connection.prepare(sql).use { it.step() }
+            }
         }
     }
 }

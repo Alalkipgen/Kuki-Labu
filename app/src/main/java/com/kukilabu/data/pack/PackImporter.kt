@@ -5,6 +5,7 @@ import androidx.room.useWriterConnection
 import com.kukilabu.data.db.BookEntity
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
+import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.domain.Normalize
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -46,6 +47,12 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
             }
             books += BookEntity(book.id, book.title, book.edition, book.rightsStatus, count)
         }
+        // The FTS table and its sync triggers must exist before the first
+        // hymn lands — triggers only fire on future writes, so a table
+        // created after the import would index nothing. The Support
+        // callback cannot be relied on here: Room 2.8.5 does not invoke
+        // it on a driver-built database (see HymnFtsSchema).
+        HymnFtsSchema.ensure(db)
         db.useWriterConnection { transactor ->
             transactor.immediateTransaction {
                 val dao = db.hymns()
