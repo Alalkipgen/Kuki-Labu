@@ -23,8 +23,10 @@ must never be described as covering a layer that has no tests in it.
 
 ## 2. The golden-search gate
 
-- File: `test-data/golden-search.tsv` — one row per query: the query,
-  then the expected top-3 entry keys (bookId/number) in order.
+- File: `test-data/golden-search.tsv` — target format: one row per
+  query, then the expected top-3 entry keys (bookId/number) in order.
+  The file today still has the legacy 5-row format (query → expected
+  top-1 **text ID**); it is converted when the harness lands.
 - Target size: **≥ 40 queries**, including misspellings and Aw/O
   spelling variants; the set grows with every `normalization.json`
   change (same PR) and every book that lands.
