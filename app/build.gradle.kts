@@ -63,6 +63,17 @@ android {
         compose = true
     }
 
+    // Instrumented tests read two committed inputs as test-APK assets:
+    // the exported Room schemas (MigrationTestHelper loads
+    // <db-class>/<version>.json) and test-data/golden-search.tsv (the
+    // on-device FTS test runs the same golden set as the JVM harness).
+    sourceSets {
+        getByName("androidTest").assets.srcDirs(
+            "$projectDir/schemas",
+            rootProject.file("test-data").absolutePath,
+        )
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -105,6 +116,7 @@ dependencies {
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.room.testing)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 }

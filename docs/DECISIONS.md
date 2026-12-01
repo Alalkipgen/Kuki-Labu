@@ -123,3 +123,11 @@ docs/PLAN.md §2.
   already worked this way). PLAN.md checkboxes are updated in the same
   commit as the work they describe — the rule existed and silently
   lapsed; it is restated here and in AGENTS.md.
+- **D-25 (2026-12-02)** `room-testing` returns early — for the UserDb
+  migration test, not at Phase 8 as §6.6 originally parked it. The
+  migration gate (docs/HARNESS.md) can be armed now: user.db already
+  carries a real migration (2→3, the setlist tables) whose data
+  preservation was asserted nowhere, and the `ui-tests` CI jobs were
+  passing on an empty suite. The dependency is androidTest-only
+  (MigrationTestHelper, driven by BundledSQLiteDriver against the
+  committed schemas); the Phase 8 Room 3.0 tests reuse it.

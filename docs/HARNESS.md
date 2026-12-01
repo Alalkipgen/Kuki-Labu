@@ -14,8 +14,8 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `gradle test`, 12 queries against the demo book, ≥ 90% top-3 gate asserted. Limits: the set is small and demo-only (target ≥ 40 grows with the corpus and `normalization.json`), and the SQLite FTS step is emulated — see §2 |
-| Instrumented (Compose UI) | Reader clipping at max text + 200% font scale, 600-item scroll, number-jump flow, favourite persistence | `app/src/androidTest` on API 24 + 36 emulators | **Not armed** — the suite is empty; the CI `ui-tests` jobs pass vacuously. Their green currently proves only that the emulator boots and the app assembles. First tests are Phase 2/4 completion tasks |
-| Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Not armed** — schemas are committed (HymnDb v1, UserDb v2 and v3, from the green runs' `room-schemas` artifacts, 2026-12-02); no migration test exists yet. CI still uploads them as the `room-schemas` artifact after each green build |
+| Instrumented (Compose UI + on-device data) | Compose UI smoke (Library → Reader → Favourites, incl. favourite persistence); golden queries through the real on-device FTS path (see §2) | `app/src/androidTest` on API 24 + 36 emulators | **Armed** (2026-12-02) — three tests run in the CI `ui-tests` jobs. Still uncovered from the original list: reader clipping at max text + 200% font scale, the 600-item scroll test (waits on the spike corpus), and the number-jump flow |
+| Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Armed for UserDb** (2026-12-02) — `UserDbMigrationTest` builds v2 from the committed schema (MigrationTestHelper + BundledSQLiteDriver, D-25), seeds a favourite and a history row, runs MIGRATION_2_3, and asserts the rows survive, the setlist tables exist and are empty, and the migrated schema validates against the committed v3 bundle. HymnDb is still v1 — nothing to migrate yet. Schemas are committed (HymnDb v1, UserDb v2 and v3, from the green runs' `room-schemas` artifacts, 2026-12-02); CI still uploads them as the `room-schemas` artifact after each green build |
 | Manual device pass | §5 checklist on a real old phone | Before every release tag | **Not yet run** — no release has been cut |
 
 A gate that is not armed is written here as not armed. A green CI run
@@ -48,6 +48,15 @@ must never be described as covering a layer that has no tests in it.
   release does not ship and the failures are triaged into ranking
   fixes or normalization data — never into quietly editing the
   expected results.
+- The on-device half landed 2026-12-02: `FtsSearchInstrumentedTest`
+  (in the instrumented suite, §1) imports the committed pack through
+  the real PackImporter into a real HymnDb and runs every golden
+  query through `HymnRepository.search` — the real FTS5 trigram
+  MATCH the JVM harness has to emulate — asserting each expected key
+  appears in the top 3. The assertion is membership, not sequence:
+  within a tier the device orders by SQLite's rank, which the golden
+  rows never depended on. The JVM limitation above is now covered on
+  device, not just documented.
 
 ## 3. Data validation (`tool/validate_data.py`)
 
@@ -72,8 +81,9 @@ Gradle) exclude unsettled books and songs only they reference.
 3. `gradle lint test assembleDebug`
 4. Upload `app/schemas/` as the `room-schemas` artifact
 5. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
-   `gradle connectedDebugAndroidTest` — see the empty-suite warning
-   in §1
+   `gradle connectedDebugAndroidTest` — runs the instrumented suite
+   in §1 (armed 2026-12-02; before that the suite was empty and
+   these jobs passed vacuously)
 
 **release.yml** (tag `v*`): validate → `gradle test` → decode keystore
 → `gradle assembleRelease -PreleasePack` → release notes extracted
