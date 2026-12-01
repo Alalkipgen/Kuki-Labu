@@ -1,5 +1,6 @@
 package com.kukilabu.data
 
+import androidx.sqlite.db.SimpleSQLiteQuery
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
 import com.kukilabu.data.db.UserDb
@@ -54,7 +55,14 @@ class HymnRepository(
         if (q.length < 3) return emptyList() // trigram needs >= 3 chars
         // Trigram FTS matches substrings when the query is quoted as a phrase.
         val match = "\"" + q.replace("\"", " ") + "\""
-        val rows = hymnDb.hymns().search(match)
+        val rows = hymnDb.hymns().search(
+            SimpleSQLiteQuery(
+                "SELECT h.* FROM hymns h " +
+                    "JOIN hymns_fts f ON h.rowid = f.rowid " +
+                    "WHERE hymns_fts MATCH ? ORDER BY rank LIMIT 60",
+                arrayOf<Any>(match),
+            )
+        )
         val queryTokens = q.split(' ')
         val candidates = rows.map { row ->
             val matchedLine = row.normalizedBody.lineSequence()
