@@ -21,6 +21,7 @@
     <!-- Search -->
     <string name="search_hint">Number, title, or any lyric line</string>
     <string name="search_no_matches">No matches. Check the spelling, or try a shorter phrase.</string>
+    <string name="search_did_you_mean">Did you mean “%1$s”?</string>
 
     <!-- Favourites and history -->
     <string name="favourites_title">Favourites</string>

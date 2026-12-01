@@ -9,9 +9,11 @@ import com.kukilabu.data.db.HistoryEntity
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
+import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
+import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
@@ -86,7 +88,36 @@ class HymnRepository(
                 ftsScore = 0.0,
             )
         }
-        return SearchRank.rank(candidates, q)
+        val hits = SearchRank.rank(candidates, q)
+        // Replace the normalized matched line with the real lyric line
+        // (original case) plus highlight ranges, decoded from the
+        // stored pack JSON — the snippet the search UI shows.
+        val rowsByKey = rows.associateBy { EntryKey(it.bookId, it.number) }
+        return hits.map { hit ->
+            val row = rowsByKey[EntryKey(hit.summary.bookId, hit.summary.number)] ?: return@map hit
+            val song = runCatching { json.decodeFromString<PackSong>(row.bodyJson) }.getOrNull()
+                ?: return@map hit
+            val lines = listOf(song.title, song.firstLine) +
+                song.verses.flatten() + (song.chorus ?: emptyList())
+            val snippet = Snippet.find(lines, rawQuery, normalization) ?: return@map hit
+            hit.copy(matchedLine = snippet.line, matchedSpans = snippet.spans)
+        }
+    }
+
+    /**
+     * A corrected query to offer when a search finds nothing, or null.
+     * The vocabulary is the normalized words of every title, first
+     * line and writer in the corpus; built per call, which is fine on
+     * the zero-result path at v1.0 corpus sizes.
+     */
+    suspend fun didYouMean(rawQuery: String): String? {
+        val vocabulary = mutableSetOf<String>()
+        for (row in hymnDb.hymns().allHymns()) {
+            vocabulary += Normalize.tokens(row.title, normalization)
+            vocabulary += Normalize.tokens(row.firstLine, normalization)
+            row.writer?.let { vocabulary += Normalize.tokens(it, normalization) }
+        }
+        return DidYouMean.suggest(rawQuery, vocabulary, normalization)
     }
 
     // ---- user data (keyed by entry: book + number) ----

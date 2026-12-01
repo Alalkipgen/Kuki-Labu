@@ -62,5 +62,11 @@ data class HymnSummary(
 data class SearchHit(
     val summary: HymnSummary,
     val tier: Int,
+    /**
+     * The real (original-case) line to show as the snippet, when the
+     * repository could compute one; [matchedSpans] are the character
+     * ranges in it to highlight. Null means: show the first line.
+     */
     val matchedLine: String?,
+    val matchedSpans: List<IntRange> = emptyList(),
 )
