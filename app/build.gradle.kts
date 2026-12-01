@@ -3,7 +3,8 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+    // AGP 9 has built-in Kotlin: the kotlin-android plugin must NOT be
+    // applied (hard error since AGP 9.0). See CI run 46647865388.
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -116,7 +117,9 @@ dependencies {
 tasks.register<Exec>("packData") {
     group = "build"
     description = "Validate and pack hymn data into app assets."
-    commandLine("python3", "tool/pack_data.py")
+    // Absolute path: Exec runs with the app/ project dir as working dir,
+    // but the script lives at the repo root.
+    commandLine("python3", rootProject.file("tool/pack_data.py").absolutePath)
     inputs.dir(rootProject.layout.projectDirectory.dir("data"))
     outputs.file(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
 }
