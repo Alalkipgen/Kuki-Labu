@@ -46,7 +46,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             valueRange = 0f..5f,
             steps = 4,
         )
-        Text("Sample line at this size", fontSize = sp(ReaderTextSizes[settings.readerTextStep]))
+        Text("Sample line at this size", fontSize = ReaderTextSizes[settings.readerTextStep].sp)
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Keep screen on while reading", Modifier.weight(1f))
