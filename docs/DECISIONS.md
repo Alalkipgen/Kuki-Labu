@@ -61,3 +61,65 @@ docs/PLAN.md §2.
   at kspDebugKotlin with a MissingType on the FTS entity). D-6's intent
   is unchanged: FTS5, trigram tokenizer, BundledSQLiteDriver. Migrating
   to Room 3.0 for the annotation is a separate, later decision.
+- **D-17 (2026-12-02)** Package identity — supersedes the wording of
+  D-14. The applicationId stays `com.kukilabu.app`: it is the permanent
+  store/release identity and is already consistent everywhere it matters
+  (namespace, applicationId, signing). The source package root is
+  `com.kukilabu` and stays: applicationId and source package are
+  independent in modern AGP, and a repo-wide rename would buy nothing.
+  Because the roots differ, manifest class names stay fully qualified
+  (the CI run #7 lesson: relative names resolve against the namespace
+  and fail lint).
+- **D-18 (2026-12-02)** Versions — supersedes the same-day amendment in
+  D-5. Kotlin is **2.4.21 with KSP 2.3.14**: since KSP 2.3.0 the KSP and
+  Kotlin version lines are decoupled, and KSP 2.3.14 supports KGP
+  2.3.20–2.4.x, so the earlier "must move together" reason no longer
+  holds. kotlinx-serialization moves to **1.13.0** (built on Kotlin
+  2.4.10, the matched pairing). Gradle wrapper moves to **9.9.3** —
+  AGP 9.6 will raise the Gradle floor to 9.8.2, which 9.9.3 already
+  satisfies. AGP stays 9.5.3 (newest stable). `ignoreUnknownKeys` remains
+  the correct serialization property name.
+- **D-19 (2026-12-02)** Entry identity: navigation, favourites and
+  history key on the entry — (bookId, number) — never on the bare text
+  ID. The same text can appear in several books, and a bare ID opened
+  whichever row the database happened to return. user.db moves to
+  schema v2 (the migration drops and recreates both tables; the app has
+  never been released, so no user data exists to preserve). Favourites
+  read in book + number order, as the plan's acceptance criteria always
+  required. Reader Prev/Next step to the adjacent existing entry, over
+  numbering gaps.
+- **D-20 (2026-12-02)** Writer and composer are person objects —
+  `{name, alsoKnownAs}` — end to end: source JSON, pack, and app models
+  agree (the pack previously flattened them to strings and silently
+  dropped alsoKnownAs). The UI displays `name`; the importer folds
+  `alsoKnownAs` variants into the normalized search text so a writer is
+  findable by any of their name forms.
+- **D-21 (2026-12-02)** Release-rule mechanics: exclusion, not failure.
+  An unsettled book may live in the repo at any time. The validator in
+  --release mode skips unsettled books instead of erroring; release
+  builds pack with `-PreleasePack`, which makes pack_data.py exclude
+  unsettled books and their exclusive songs. Releases are cut by the
+  release workflow, which always passes the property; a local release
+  build without it packs everything and must not be distributed.
+- **D-22 (2026-12-02)** Room 3.0 migration is its own gated phase
+  (Plan v3, Phase 8), not a drive-by upgrade. Room 3.0 is stable
+  (3.0.3), but the migration renames artifacts to androidx.room3, makes
+  every DAO function suspend, moves callbacks and migrations to
+  SQLiteConnection, and replaces @RawQuery's SupportSQLiteQuery with
+  RoomRawQuery — the D-16 search path is rewritten in the process.
+  Gates: the golden-search harness green before and after, a database
+  migration test, and full CI. Until that phase runs, Room 2.8.5 with
+  the D-16 raw-DDL design stands; 2.x is maintenance-only, so the
+  migration is scheduled, not optional-forever.
+- **D-23 (2026-12-02)** The bundled font of D-7 is Noto Sans (Regular
+  and Bold, SIL Open Font License 1.1; license text in
+  docs/licenses/). Neutral letterforms, complete basic-Latin coverage.
+  The design owner may replace the two TTF files without code changes;
+  Theme.kt references weights, not a visual identity.
+- **D-24 (2026-12-02)** Workflow, amended for a one-maintainer + AI
+  project: feature work still uses work/<slug> branches and PRs, but
+  build fixes that unblock a red CI may land directly on main (a red
+  main blocks everything, and the eight CI-fix commits of 2026-12-01/02
+  already worked this way). PLAN.md checkboxes are updated in the same
+  commit as the work they describe — the rule existed and silently
+  lapsed; it is restated here and in AGENTS.md.
