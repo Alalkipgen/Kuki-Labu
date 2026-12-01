@@ -287,9 +287,9 @@ keep-screen-on toggle, prev/next to the **adjacent existing** hymn
 (stepping over numbering gaps, D-19).
 AC: max text size + system font scale 200% → no clipped or overlapping
 text (Compose UI test); reader works fully in airplane mode.
-*Status: built except swipe / tap-edge paging and long-press verse
-share — both are Phase 2 completion tasks, not v1.0 blockers; the
-clipping UI test is a Phase 2 task in docs/HARNESS.md.*
+*Status: built except long-press verse share — a Phase 2 completion
+task, not a v1.0 blocker; the clipping UI test is a Phase 2 task in
+docs/HARNESS.md.*
 
 **`search`** — One box over number, title, first line, any lyric line,
 writer. Ranked: exact number > title > first line > lyric line.
@@ -561,9 +561,10 @@ the same commit as the work).
 - [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
 - [x] `db-import`: transactional importer + About data version +
       import-failure surfacing
-- [ ] Completion: reader swipe / tap-edge paging; long-press verse
-      share; reader clipping UI test (max text + 200% font scale);
-      600-item scroll test once the spike corpus exists
+- [ ] Completion: reader swipe / tap-edge paging — LANDED
+      2026-12-02. Remaining: long-press verse share; reader clipping
+      UI test (max text + 200% font scale); 600-item scroll test once
+      the spike corpus exists
 
 ### Phase 3 — Search
 - [x] `search-ui` · `search-rank` (tiers in `domain/`)
