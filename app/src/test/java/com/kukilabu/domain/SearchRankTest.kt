@@ -1,8 +1,8 @@
 package com.kukilabu.domain
 
 import com.kukilabu.domain.model.HymnSummary
-import kotlin.test.Test
-import kotlin.test.assertEquals
+import org.junit.Test
+import org.junit.Assert.assertEquals
 
 class SearchRankTest {
     private fun candidate(id: String, title: String, first: String, writer: String = "", line: String? = "x") =
