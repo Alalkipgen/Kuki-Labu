@@ -31,6 +31,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -94,25 +96,26 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     }
 
     val e = entry ?: run {
-        Column(Modifier.fillMaxSize().padding(24.dp)) { Text("Loading…") }
+        Column(Modifier.fillMaxSize().padding(24.dp)) { Text(stringResource(R.string.reader_loading)) }
         return
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back)) }
             IconButton(onClick = { vm.toggleFavourite() }) {
                 Icon(
                     if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    contentDescription = if (fav) "Remove from favourites" else "Add to favourites",
+                    contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
                 )
             }
         }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 20.dp)) {
             item {
                 Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                val meta = listOfNotNull(e.text.tune?.let { "Tune: $it" }, e.text.meter, e.text.scripture).joinToString(" · ")
+                val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
+                val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
             }
@@ -122,27 +125,27 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 val chorus = e.text.chorus
                 if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Chorus", fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.reader_chorus), fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
                     chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
                 }
                 Spacer(Modifier.height(16.dp))
             }
             item {
                 HorizontalDivider()
-                Text("Source: ${e.text.source}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.reader_source, e.text.source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(24.dp))
             }
         }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { scope.launch { vm.neighbour(-1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text("Prev")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text(stringResource(R.string.reader_prev))
             }
             Row {
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } }) { Text("A−") }
                 TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } }) { Text("A+") }
             }
             TextButton(onClick = { scope.launch { vm.neighbour(1)?.let { onOpenHymn(it.bookId, it.number) } } }) {
-                Text("Next"); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
     }

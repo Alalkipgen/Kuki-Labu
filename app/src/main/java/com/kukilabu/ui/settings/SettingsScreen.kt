@@ -17,6 +17,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.data.prefs.ThemeChoice
@@ -30,44 +32,53 @@ import kotlin.math.roundToInt
 fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Text("Theme", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
         ThemeChoice.entries.forEach { choice ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = settings.theme == choice,
                     onClick = { scope.launch { container.settingsStore.setTheme(choice) } },
                 )
-                Text(choice.name.lowercase().replaceFirstChar { it.uppercase() })
+                Text(
+                    stringResource(
+                        when (choice) {
+                            ThemeChoice.SYSTEM -> R.string.theme_system
+                            ThemeChoice.LIGHT -> R.string.theme_light
+                            ThemeChoice.DARK -> R.string.theme_dark
+                            ThemeChoice.SEPIA -> R.string.theme_sepia
+                        }
+                    )
+                )
             }
         }
         Spacer(Modifier.height(16.dp))
-        Text("Reader text size: ${ReaderTextSizes[settings.readerTextStep].toInt()}sp", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_text_size, ReaderTextSizes[settings.readerTextStep].toInt()), style = MaterialTheme.typography.titleMedium)
         Slider(
             value = settings.readerTextStep.toFloat(),
             onValueChange = { scope.launch { container.settingsStore.setTextStep(it.roundToInt()) } },
             valueRange = 0f..5f,
             steps = 4,
         )
-        Text("Sample line at this size", fontSize = ReaderTextSizes[settings.readerTextStep].sp)
+        Text(stringResource(R.string.settings_sample_line), fontSize = ReaderTextSizes[settings.readerTextStep].sp)
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Keep screen on while reading", Modifier.weight(1f))
+            Text(stringResource(R.string.settings_keep_screen_on), Modifier.weight(1f))
             Switch(
                 checked = settings.keepScreenOn,
                 onCheckedChange = { scope.launch { container.settingsStore.setKeepScreenOn(it) } },
             )
         }
         Spacer(Modifier.height(24.dp))
-        Text("About", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
         val context = LocalContext.current
         val versionName = remember {
             runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
                 .getOrNull() ?: "?"
         }
-        Text("Kuki-Labu $versionName · Data version ${settings.importedDataVersion}")
+        Text(stringResource(R.string.settings_version, versionName, settings.importedDataVersion))
         container.importError?.let {
-            Text("Data import failed: $it", color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.settings_import_failed, it), color = MaterialTheme.colorScheme.error)
         }
-        Text("Free and offline. Hymn texts: see each book's rights status in the Library.")
+        Text(stringResource(R.string.settings_rights_note))
     }
 }

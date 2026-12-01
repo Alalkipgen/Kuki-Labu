@@ -25,6 +25,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -100,9 +102,9 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             }
         }
         Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = sort == HymnSort.NUMBER, onClick = { vm.sort.value = HymnSort.NUMBER }, label = { Text("Number") })
-            FilterChip(selected = sort == HymnSort.ALPHA, onClick = { vm.sort.value = HymnSort.ALPHA }, label = { Text("A–Z") })
-            Button(onClick = { jumpOpen = true }) { Text("Go to number") }
+            FilterChip(selected = sort == HymnSort.NUMBER, onClick = { vm.sort.value = HymnSort.NUMBER }, label = { Text(stringResource(R.string.library_sort_number)) })
+            FilterChip(selected = sort == HymnSort.ALPHA, onClick = { vm.sort.value = HymnSort.ALPHA }, label = { Text(stringResource(R.string.library_sort_alpha)) })
+            Button(onClick = { jumpOpen = true }) { Text(stringResource(R.string.library_go_to_number)) }
         }
         val shown = if (sort == HymnSort.ALPHA) hymns.sortedBy { it.title.lowercase() } else hymns
         LazyColumn(Modifier.fillMaxSize()) {
@@ -125,16 +127,18 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
         }
     }
 
+    val noHymnMessage = stringResource(R.string.jump_no_hymn, jumpText.toIntOrNull() ?: 0)
+
     if (jumpOpen) {
         AlertDialog(
             onDismissRequest = { jumpOpen = false },
-            title = { Text("Go to hymn number") },
+            title = { Text(stringResource(R.string.jump_title)) },
             text = {
                 Column {
                     OutlinedTextField(
                         value = jumpText,
                         onValueChange = { jumpText = it.filter { c -> c.isDigit() }; jumpError = null },
-                        label = { Text("Number") },
+                        label = { Text(stringResource(R.string.jump_number_label)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     )
@@ -149,12 +153,12 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                         scope.launch {
                             val target = vm.jump(bookId, n)
                             if (target != null) { jumpOpen = false; onOpenHymn(target.bookId, target.number) }
-                            else jumpError = "No hymn $n in this book"
+                            else jumpError = noHymnMessage
                         }
                     }
-                }) { Text("Go") }
+                }) { Text(stringResource(R.string.jump_go)) }
             },
-            dismissButton = { TextButton(onClick = { jumpOpen = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { jumpOpen = false }) { Text(stringResource(R.string.jump_cancel)) } },
         )
     }
 }

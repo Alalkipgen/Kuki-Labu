@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -83,7 +85,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
         OutlinedTextField(
             value = query,
             onValueChange = { vm.query.value = it },
-            label = { Text("Number, title, or any lyric line") },
+            label = { Text(stringResource(R.string.search_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -102,7 +104,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             }
         }
         if (query.isNotBlank() && results.isEmpty()) {
-            Text("No matches. Check the spelling, or try a shorter phrase.", Modifier.padding(top = 16.dp))
+            Text(stringResource(R.string.search_no_matches), Modifier.padding(top = 16.dp))
         }
     }
 }

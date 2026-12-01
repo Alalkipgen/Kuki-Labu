@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noto Sans, SIL Open Font License 1.1 (docs/licenses/NotoSans-OFL.txt).
+     Bundled so every device renders the same letterforms (see
+     docs/DECISIONS.md); Thadou text is basic Latin, which Noto Sans covers. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/noto_sans_regular" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="700"
+        android:font="@font/noto_sans_bold" />
+</font-family>

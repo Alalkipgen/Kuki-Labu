@@ -1,4 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kuki-Labu</string>
+
+    <!-- Tabs -->
+    <string name="tab_library">Library</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_favourites">Favourites</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Library -->
+    <string name="library_sort_number">Number</string>
+    <string name="library_sort_alpha">A–Z</string>
+    <string name="library_go_to_number">Go to number</string>
+    <string name="jump_title">Go to hymn number</string>
+    <string name="jump_number_label">Number</string>
+    <string name="jump_go">Go</string>
+    <string name="jump_cancel">Cancel</string>
+    <string name="jump_no_hymn">No hymn %1$d in this book</string>
+
+    <!-- Search -->
+    <string name="search_hint">Number, title, or any lyric line</string>
+    <string name="search_no_matches">No matches. Check the spelling, or try a shorter phrase.</string>
+
+    <!-- Favourites and history -->
+    <string name="favourites_title">Favourites</string>
+    <string name="history_title">History</string>
+    <string name="history_clear">Clear history</string>
+    <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
+    <string name="history_empty">Nothing viewed yet.</string>
+
+    <!-- Settings -->
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="settings_text_size">Reader text size: %1$dsp</string>
+    <string name="settings_sample_line">Sample line at this size</string>
+    <string name="settings_keep_screen_on">Keep screen on while reading</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
+    <string name="settings_import_failed">Data import failed: %1$s</string>
+    <string name="settings_rights_note">Free and offline. Hymn texts: see each book\'s rights status in the Library.</string>
+
+    <!-- Reader -->
+    <string name="reader_back">Back</string>
+    <string name="reader_fav_add">Add to favourites</string>
+    <string name="reader_fav_remove">Remove from favourites</string>
+    <string name="reader_loading">Loading…</string>
+    <string name="reader_chorus">Chorus</string>
+    <string name="reader_prev">Prev</string>
+    <string name="reader_next">Next</string>
+    <string name="reader_source">Source: %1$s</string>
+    <string name="reader_tune">Tune: %1$s</string>
 </resources>
