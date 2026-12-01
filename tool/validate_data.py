@@ -4,7 +4,8 @@
 Checks: manifest shape, per-book entry integrity (unique numbers, every
 entry resolves to a song file, no orphan songs, no duplicate song IDs),
 song schema (required fields, non-empty verses), and — with --release —
-the rights gate (only settled books) and proofread completeness (all 2).
+the release scope: unsettled books are excluded (not errors), and every
+song in a settled book must be at proofread 2.
 
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
