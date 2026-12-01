@@ -83,6 +83,7 @@ feature names.
 - Room 2.8.5 does not invoke the Support `RoomDatabase.Callback` on
   a driver-built database — the FTS schema it was supposed to create
   never existed (`no such table: hymns_fts`). Create driver-era
-  schema with `useWriterConnection` + `prepare`/`step`
-  (`HymnFtsSchema.ensure`), before the first write and before the
-  first query that needs it.
+  schema with `useWriterConnection` + the `execSQL` extension on the
+  `Transactor` (`HymnFtsSchema.ensure`), before the first write and
+  before the first query that needs it. A `Transactor` is a
+  `PooledConnection`: it has no `prepare` method.

@@ -9,6 +9,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.RoomDatabase
+import androidx.room.execSQL
 import androidx.room.useWriterConnection
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQuery
@@ -102,12 +103,12 @@ object HymnFtsSchema {
      * the triggers exist when rows land and a search on a fresh database
      * returns empty instead of throwing. Same statements, same
      * idempotence — `CREATE … IF NOT EXISTS` on the writer connection.
+     * Note the API: a `Transactor` is a `PooledConnection` — it has no
+     * `prepare`, only `usePrepared` and the `execSQL` extension.
      */
     suspend fun ensure(db: HymnDb) {
         db.useWriterConnection { connection ->
-            statements.forEach { sql ->
-                connection.prepare(sql).use { it.step() }
-            }
+            statements.forEach { connection.execSQL(it) }
         }
     }
 }
