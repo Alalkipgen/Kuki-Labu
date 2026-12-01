@@ -1,6 +1,8 @@
 package com.kukilabu.ui.reader
 
 import android.app.Activity
+import android.content.ClipData
+import android.content.Intent
 import android.view.WindowManager
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -21,7 +23,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +45,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
@@ -123,8 +130,10 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     val allSetlists by vm.setlists.collectAsState()
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
+    var shareMenuOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val clipboard = LocalClipboard.current
 
     DisposableEffect(settings.keepScreenOn) {
         val window = (context as? Activity)?.window
@@ -137,6 +146,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
         return
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
+    val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
 
     // One navigation path for the buttons, tap-edge zones and swipe —
     // all step to the adjacent existing hymn (see neighbours()).
@@ -148,6 +158,33 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back)) }
             Row {
+                Box {
+                    IconButton(onClick = { shareMenuOpen = true }) {
+                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.reader_share))
+                    }
+                    DropdownMenu(expanded = shareMenuOpen, onDismissRequest = { shareMenuOpen = false }) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.reader_share_via)) },
+                            onClick = {
+                                shareMenuOpen = false
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, shareText)
+                                }
+                                context.startActivity(Intent.createChooser(intent, null))
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.reader_copy)) },
+                            onClick = {
+                                shareMenuOpen = false
+                                scope.launch {
+                                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
+                                }
+                            },
+                        )
+                    }
+                }
                 IconButton(onClick = { setlistPickerOpen = true }) {
                     Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
                 }
