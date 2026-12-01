@@ -37,7 +37,7 @@ intermittent network. Everything in this plan is budgeted against that.
 
 ## 2. Decisions (locked unless a DECISIONS entry supersedes)
 
-The full record is docs/DECISIONS.md (D-1…D-24). The load-bearing ones:
+The full record is docs/DECISIONS.md (D-1…D-25). The load-bearing ones:
 
 | # | Decision | Choice |
 |---|----------|--------|
@@ -452,7 +452,8 @@ Compose BOM 2026.11.01 · Room (runtime, ktx, compiler via KSP) +
 kotlinx-serialization 1.13.0 (pack parsing) · JUnit + Compose UI test
 (tests only). **No new dependency without a DECISIONS.md line.**
 `kotlin-test` and `room-testing` were removed as unused (2026-12-02);
-room-testing returns with the Phase 8 migration tests. No DI
+`room-testing` returned the same day for the UserDb migration test
+(D-25) and stays for the Phase 8 migration tests. No DI
 framework, no image loader, no network stack in v1.0 — the app has no
 network permission at all until `update-check`/`data-packs`, which is
 itself a reviewable security fact.
@@ -476,9 +477,12 @@ CI pipeline as it actually runs, the eight CI lessons from runs #1–#8
 (also in AGENTS.md), the manual device pass, and the definition of
 done. Two facts belong here because they shape everything else:
 **CI was red for its first eight runs and every lesson is now written
-down**, and **the ui-tests CI job currently runs an empty instrumented
-suite** — its green proves the emulator boots, nothing more, until the
-Phase 2/3 instrumented tests land.
+down**, and **the ui-tests CI job ran an empty instrumented suite
+until 2026-12-02** — its green proved the emulator boots, nothing
+more. The first real instrumented tests (UserDb migration, on-device
+FTS golden queries, Library→Reader→Favourites smoke) have since
+landed; docs/HARNESS.md §1 states what they cover and what they
+still don't.
 
 ## 9. Distribution — GitHub-first
 
@@ -586,9 +590,11 @@ the same commit as the work).
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
 - [ ] Completion: About per-book rights/credits — LANDED
-      2026-12-02. Remaining: withdrawn-hymn display in
-      favourites/history; "report a lyric error" link; first real
-      instrumented tests (favourite persistence)
+      2026-12-02; first real instrumented tests — LANDED 2026-12-02
+      (UserDb migration 2→3, on-device FTS golden queries, and a
+      Library→Reader→Favourites smoke test covering favourite
+      persistence; docs/HARNESS.md §1). Remaining: withdrawn-hymn
+      display in favourites/history; "report a lyric error" link
 
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
