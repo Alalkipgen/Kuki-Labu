@@ -2,6 +2,8 @@ package com.kukilabu.ui.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -12,6 +14,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -31,7 +35,8 @@ import kotlin.math.roundToInt
 @Composable
 fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    val books by container.repository.books().collectAsState(initial = emptyList())
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
         ThemeChoice.entries.forEach { choice ->
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -80,5 +85,35 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             Text(stringResource(R.string.settings_import_failed, it), color = MaterialTheme.colorScheme.error)
         }
         Text(stringResource(R.string.settings_rights_note))
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.settings_credits), style = MaterialTheme.typography.titleMedium)
+        // Per-book credits come from the book data itself (title,
+        // rights status, edition/source note) — never hardcoded here,
+        // so a new book credits itself correctly.
+        books.forEach { book ->
+            Spacer(Modifier.height(8.dp))
+            Text(book.title, style = MaterialTheme.typography.bodyLarge)
+            val rightsLabel = stringResource(
+                when (book.rightsStatus) {
+                    "public-domain" -> R.string.rights_public_domain
+                    "permission" -> R.string.rights_permission
+                    else -> R.string.rights_other
+                }
+            )
+            Text(
+                stringResource(R.string.credits_rights, rightsLabel),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            book.edition?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(
+            stringResource(R.string.settings_font_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

@@ -56,7 +56,8 @@ entry key (bookId + number — D-19), with prev/next hymn controls.
   slider with a live preview line, keep-screen-on, About (app
   version from the build, data version, per-book rights and credits,
   lyric-error link, import-failure message when present). *Per-book
-  credits and the error link are Phase 4 completion tasks.*
+  credits are built; the lyric-error link is a Phase 4 completion
+  task.*
 
 ## 4. Tokens
 
