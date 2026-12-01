@@ -15,7 +15,7 @@ enum class ThemeChoice { SYSTEM, LIGHT, DARK, SEPIA }
 
 data class UserSettings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
-    /** Index into the reader text scale, 0..5 (docs/PLAN.md §7.4). */
+    /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
     val importedDataVersion: Int = 0,

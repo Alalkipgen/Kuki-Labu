@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OCR-assisted hymn import (docs/PLAN.md §4.4, after the Zaideih pattern).
+"""OCR-assisted hymn import (docs/PLAN.md §4.5, after the Zaideih pattern).
 
 Reads pasted OCR text (from a phone scan of a printed page), splits it at
 hymn-number lines, and reports what it found. DRY-RUN by default: nothing
