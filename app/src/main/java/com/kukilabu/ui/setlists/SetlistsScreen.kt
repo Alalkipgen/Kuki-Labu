@@ -141,7 +141,7 @@ fun SetlistDetailScreen(
         LazyColumn(Modifier.fillMaxSize()) {
             items(summaries, key = { "${it.bookId}/${it.number}" }) { hymn ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { onPlayEntry(hymn.bookId, hymn.number) }.padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable { onPlayEntry(hymn.bookId, hymn.number) }.padding(vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))

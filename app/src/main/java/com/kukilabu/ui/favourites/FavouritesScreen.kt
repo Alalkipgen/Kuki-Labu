@@ -59,7 +59,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
         }
         LazyColumn(Modifier.fillMaxSize()) {
             items(summaries, key = { "${it.bookId}/${it.number}" }) { hymn ->
-                Row(Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(vertical = 10.dp)) {
+                Row(Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(vertical = 12.dp)) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))
                     Column {
                         Text(hymn.title, style = MaterialTheme.typography.titleMedium)
