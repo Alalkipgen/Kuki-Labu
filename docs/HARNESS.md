@@ -15,7 +15,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Not armed** — the TSV exists (5 queries, top-1 only) but nothing executes it. Building the harness is a Phase 3 task in PLAN.md; until then the ≥ 90% top-3 release gate is a statement of intent, not a check |
 | Instrumented (Compose UI) | Reader clipping at max text + 200% font scale, 600-item scroll, number-jump flow, favourite persistence | `app/src/androidTest` on API 24 + 36 emulators | **Not armed** — the suite is empty; the CI `ui-tests` jobs pass vacuously. Their green currently proves only that the emulator boots and the app assembles. First tests are Phase 2/4 completion tasks |
-| Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Not armed** — schemas are exported but not yet committed; CI uploads them as the `room-schemas` artifact after each green build. Committing them is a standing task (§4) |
+| Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Not armed** — schemas are committed (HymnDb v1, UserDb v2, from the green run's `room-schemas` artifact, 2026-12-02); no migration test exists yet. CI still uploads them as the `room-schemas` artifact after each green build |
 | Manual device pass | §5 checklist on a real old phone | Before every release tag | **Not yet run** — no release has been cut |
 
 A gate that is not armed is written here as not armed. A green CI run
