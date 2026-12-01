@@ -18,6 +18,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,8 +79,11 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
     var jumpText by remember { mutableStateOf("") }
     var jumpError by remember { mutableStateOf<String?>(null) }
 
-    val selected = vm.selectedBook.collectAsState().value ?: books.firstOrNull()?.id
-    if (selected != null && vm.selectedBook.value == null) vm.selectBook(selected)
+    val selectedBook by vm.selectedBook.collectAsState()
+    val selected = selectedBook ?: books.firstOrNull()?.id
+    LaunchedEffect(selected) {
+        if (selected != null && selectedBook == null) vm.selectBook(selected)
+    }
 
     Column(Modifier.fillMaxSize()) {
         LazyRow(
