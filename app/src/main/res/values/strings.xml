@@ -66,6 +66,9 @@
     <string name="setlist_entries_empty">No hymns yet. Open a hymn and tap the playlist icon to add it here.</string>
     <string name="setlist_remove_entry">Remove from setlist</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
+    <string name="reader_share">Share hymn</string>
+    <string name="reader_share_via">Share…</string>
+    <string name="reader_copy">Copy to clipboard</string>
 
     <!-- Reader -->
     <string name="reader_back">Back</string>

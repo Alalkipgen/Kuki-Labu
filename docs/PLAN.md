@@ -326,6 +326,8 @@ device pass (docs/HARNESS.md) clean → tag v1.0.0.
 - **`setlists`** — named lists, reorder, per-item notes, share/import
   as JSON. List items key on entries (D-19), like favourites.
 - **`share-card`** — hymn → image card, project name only, no ads/links.
+  (A plain-text share + copy landed early in the reader, 2026-12-02;
+  the image form is still the v1.1 item.)
 - **`occasions`** — browse by topic tags (Christmas, Easter, funeral…).
 - **`update-check`** — optional, off by default: compares a
   `version.json` on GitHub Pages and tells the user a newer APK exists
@@ -591,7 +593,10 @@ the same commit as the work).
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
 ### Phase 5 — Worship features (v1.1)
-- [ ] `auto-scroll` · `share-card` · `occasions` · `update-check`
+- [ ] `auto-scroll` · `occasions` · `update-check`
+- [ ] `share-card` — plain-text share (number, title, first verse)
+      plus copy-to-clipboard LANDED early, 2026-12-02; the §5.2
+      image-card form remains a later decision
 - [ ] `setlists` — core LANDED early, 2026-12-02 (create / rename /
       delete, add / remove entries, play-through in the reader via
       setlist prev/next; user.db v3 with Migration 2→3). Remaining
