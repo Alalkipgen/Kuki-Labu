@@ -3,6 +3,7 @@ package com.kukilabu.data
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
+import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.db.FavouriteEntity
 import com.kukilabu.data.db.HistoryEntity
@@ -72,6 +73,11 @@ class HymnRepository(
     suspend fun search(rawQuery: String): List<SearchHit> {
         val q = Normalize.text(rawQuery, normalization)
         if (q.length < 3) return emptyList() // trigram needs >= 3 chars
+        // A search on a fresh database (no import yet) must return empty,
+        // not throw: the FTS table is created by the driver-era ensure,
+        // because the Support callback does not run on a driver-built
+        // database (Room 2.8.5 — see HymnFtsSchema).
+        HymnFtsSchema.ensure(hymnDb)
         // Trigram FTS matches substrings when the query is quoted as a phrase.
         val match = "\"" + q.replace("\"", " ") + "\""
         val rows = hymnDb.hymns().search(

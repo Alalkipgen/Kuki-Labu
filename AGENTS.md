@@ -80,3 +80,9 @@ feature names.
   built with a SQLiteDriver (BundledSQLiteDriver). Driver-era
   transactions are `db.useWriterConnection { it.immediateTransaction
   { … } }` — caught by the on-device FTS test before any device pass.
+- Room 2.8.5 does not invoke the Support `RoomDatabase.Callback` on
+  a driver-built database — the FTS schema it was supposed to create
+  never existed (`no such table: hymns_fts`). Create driver-era
+  schema with `useWriterConnection` + `prepare`/`step`
+  (`HymnFtsSchema.ensure`), before the first write and before the
+  first query that needs it.
