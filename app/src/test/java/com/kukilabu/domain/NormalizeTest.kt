@@ -1,7 +1,7 @@
 package com.kukilabu.domain
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
+import org.junit.Test
+import org.junit.Assert.assertEquals
 
 class NormalizeTest {
     @Test fun lowercasesAndStripsPunctuation() {
