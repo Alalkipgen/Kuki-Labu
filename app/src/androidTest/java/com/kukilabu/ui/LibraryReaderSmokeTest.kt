@@ -29,8 +29,10 @@ class LibraryReaderSmokeTest {
 
     @Test
     fun libraryToReaderToFavourites() {
-        // Library: the demo book chip and hymn 1's row.
+        // Library: the demo book chip and hymn 1's row (both arrive
+        // asynchronously from the books/hymns flows — wait for each).
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
 
         // Reader: numbered title and the first verse line.
