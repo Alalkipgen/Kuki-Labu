@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
@@ -38,6 +39,35 @@ data class EntryKeyRow(
     val number: Int,
 )
 
+/** A named setlist (docs/PLAN.md §5.2); entries live in their own table. */
+@Entity(tableName = "setlists")
+data class SetlistEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val createdAt: Long,
+)
+
+/**
+ * One entry in a setlist, keyed like favourites (book + number), with
+ * an explicit position: play order is position order, and an entry
+ * appears at most once per setlist.
+ */
+@Entity(tableName = "setlist_entries", primaryKeys = ["setlistId", "bookId", "number"])
+data class SetlistEntryEntity(
+    val setlistId: Long,
+    val bookId: String,
+    val number: Int,
+    val position: Int,
+)
+
+/** Projection for the setlist list: the row plus its entry count. */
+data class SetlistRow(
+    val id: Long,
+    val name: String,
+    val createdAt: Long,
+    val entryCount: Int,
+)
+
 @Dao
 interface UserDao {
     // Favourites read in book + number order (the plan's acceptance rule),
@@ -68,9 +98,49 @@ interface UserDao {
 
     @Query("DELETE FROM history")
     suspend fun clearHistory()
+
+    // ---- setlists ----
+
+    @Query(
+        "SELECT s.id, s.name, s.createdAt, COUNT(e.setlistId) AS entryCount " +
+            "FROM setlists s LEFT JOIN setlist_entries e ON e.setlistId = s.id " +
+            "GROUP BY s.id ORDER BY s.createdAt"
+    )
+    fun setlistsWithCounts(): Flow<List<SetlistRow>>
+
+    @Insert
+    suspend fun createSetlist(s: SetlistEntity): Long
+
+    @Query("UPDATE setlists SET name = :name WHERE id = :setlistId")
+    suspend fun renameSetlist(setlistId: Long, name: String)
+
+    @Query("DELETE FROM setlists WHERE id = :setlistId")
+    suspend fun deleteSetlist(setlistId: Long)
+
+    @Query("DELETE FROM setlist_entries WHERE setlistId = :setlistId")
+    suspend fun clearSetlistEntries(setlistId: Long)
+
+    @Query("SELECT * FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
+    fun setlistEntries(setlistId: Long): Flow<List<SetlistEntryEntity>>
+
+    @Query("SELECT * FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
+    suspend fun setlistEntriesList(setlistId: Long): List<SetlistEntryEntity>
+
+    @Query("SELECT position FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
+    suspend fun positionsInSetlist(setlistId: Long): List<Int>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addSetlistEntry(e: SetlistEntryEntity)
+
+    @Query("DELETE FROM setlist_entries WHERE setlistId = :setlistId AND bookId = :bookId AND number = :number")
+    suspend fun removeSetlistEntry(setlistId: Long, bookId: String, number: Int)
 }
 
-@Database(entities = [FavouriteEntity::class, HistoryEntity::class], version = 2, exportSchema = true)
+@Database(
+    entities = [FavouriteEntity::class, HistoryEntity::class, SetlistEntity::class, SetlistEntryEntity::class],
+    version = 3,
+    exportSchema = true,
+)
 abstract class UserDb : RoomDatabase() {
     abstract fun user(): UserDao
 
@@ -94,6 +164,22 @@ abstract class UserDb : RoomDatabase() {
                     "CREATE TABLE IF NOT EXISTS history " +
                         "(bookId TEXT NOT NULL, number INTEGER NOT NULL, viewedAt INTEGER NOT NULL, " +
                         "PRIMARY KEY(bookId, number))"
+                )
+            }
+        }
+
+        /** Version 3 adds the setlist tables; existing tables are untouched. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS setlists " +
+                        "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, name TEXT NOT NULL, " +
+                        "createdAt INTEGER NOT NULL)"
+                )
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS setlist_entries " +
+                        "(setlistId INTEGER NOT NULL, bookId TEXT NOT NULL, number INTEGER NOT NULL, " +
+                        "position INTEGER NOT NULL, PRIMARY KEY(setlistId, bookId, number))"
                 )
             }
         }

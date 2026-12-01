@@ -50,6 +50,23 @@
     <string name="rights_other">See book</string>
     <string name="settings_font_note">Typeface: Noto Sans, used under the SIL Open Font License 1.1.</string>
 
+    <!-- Setlists -->
+    <string name="library_setlists">Setlists</string>
+    <string name="setlists_title">Setlists</string>
+    <string name="setlists_new">New setlist</string>
+    <string name="setlists_name_label">Name</string>
+    <string name="setlists_create">Create</string>
+    <string name="setlists_empty">No setlists yet. Create one for the next service.</string>
+    <string name="setlists_count">%1$d hymns</string>
+    <string name="setlist_play">Play</string>
+    <string name="setlist_rename">Rename</string>
+    <string name="setlist_save">Save</string>
+    <string name="setlist_delete">Delete setlist</string>
+    <string name="setlist_delete_confirm">Delete “%1$s”? The list goes away; the hymns stay.</string>
+    <string name="setlist_entries_empty">No hymns yet. Open a hymn and tap the playlist icon to add it here.</string>
+    <string name="setlist_remove_entry">Remove from setlist</string>
+    <string name="reader_add_to_setlist">Add to setlist</string>
+
     <!-- Reader -->
     <string name="reader_back">Back</string>
     <string name="reader_fav_add">Add to favourites</string>

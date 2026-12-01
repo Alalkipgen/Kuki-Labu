@@ -95,15 +95,20 @@ user database is the opposite: content updates never touch it (D-12).
   revisits this (D-22). Search queries it via `@RawQuery` — Room
   cannot validate a query against a table outside its schema.
 
-**user.db** (Room, version 2, BundledSQLiteDriver):
+**user.db** (Room, version 3, BundledSQLiteDriver):
 - `favourites(bookId, number, addedAt)` PK (bookId, number) —
   read in book + number order (the acceptance rule, D-19)
 - `history(bookId, number, viewedAt)` PK (bookId, number) —
   read most-recent-first, pruned to 100
+- `setlists(id, name, createdAt)` + `setlist_entries(setlistId,
+  bookId, number, position)` PK (setlistId, bookId, number) — play
+  order is position order; ordering rules live in
+  `domain/SetlistOrder`
 - Migration 1→2 drops and recreates both tables: v1 keyed rows by
   text ID, and the app had never been released, so no user data
   existed to preserve. That excuse expires at v1.0 — from then on,
   migrations preserve data and are tested (docs/HARNESS.md).
+  Migration 2→3 only adds the setlist tables.
 
 Both databases set `exportSchema = true`; CI uploads the generated
 schemas as an artifact (committing them is a standing task).

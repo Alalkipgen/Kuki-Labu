@@ -30,7 +30,7 @@ class AppContainer(context: Context) {
 
     val userDb: UserDb = Room.databaseBuilder(appContext, UserDb::class.java, "user.db")
         .setDriver(BundledSQLiteDriver())
-        .addMigrations(UserDb.MIGRATION_1_2)
+        .addMigrations(UserDb.MIGRATION_1_2, UserDb.MIGRATION_2_3)
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()
 
