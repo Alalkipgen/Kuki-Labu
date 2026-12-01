@@ -24,14 +24,20 @@ data class PackBook(
 data class PackEntry(val number: Int, val songId: String)
 
 @Serializable
+data class PackPerson(
+    val name: String,
+    val alsoKnownAs: List<String> = emptyList(),
+)
+
+@Serializable
 data class PackWork(
     val title: String,
     val tune: String? = null,
     val meter: String? = null,
     val scripture: String? = null,
     val topics: List<String> = emptyList(),
-    val writer: String? = null,
-    val composer: String? = null,
+    val writer: PackPerson? = null,
+    val composer: PackPerson? = null,
 )
 
 @Serializable

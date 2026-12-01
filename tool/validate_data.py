@@ -93,6 +93,18 @@ def main() -> int:
                 errors.append(f"{rel}: proofread={song.get('proofread')} but releases require 2")
             if not str(song.get("firstLine", "")).strip():
                 errors.append(f"{rel}: firstLine is empty")
+            work = song.get("work") or {}
+            for role in ("writer", "composer"):
+                person = work.get(role)
+                if person is None:
+                    continue
+                if not isinstance(person, dict) or not str(person.get("name", "")).strip():
+                    errors.append(f"{rel}: work.{role} must be an object with a non-empty name")
+                elif "alsoKnownAs" in person and not (
+                    isinstance(person["alsoKnownAs"], list)
+                    and all(isinstance(x, str) for x in person["alsoKnownAs"])
+                ):
+                    errors.append(f"{rel}: work.{role}.alsoKnownAs must be a list of strings")
         missing = referenced - file_ids
         for sid in sorted(missing):
             errors.append(f"book {book_id}: entry references missing song file for {sid}")

@@ -35,8 +35,9 @@
      "praise",
      "morning"
     ],
-    "writer": "Kuki-Labu demo data",
-    "composer": null
+    "writer": {
+     "name": "Kuki-Labu demo data"
+    }
    },
    "language": "en",
    "title": "Morning Praise (Sample)",
@@ -75,8 +76,9 @@
      "prayer",
      "evening"
     ],
-    "writer": "Kuki-Labu demo data",
-    "composer": null
+    "writer": {
+     "name": "Kuki-Labu demo data"
+    }
    },
    "language": "en",
    "title": "Evening Prayer (Sample)",
@@ -110,8 +112,9 @@
     "topics": [
      "praise"
     ],
-    "writer": "Kuki-Labu demo data",
-    "composer": null
+    "writer": {
+     "name": "Kuki-Labu demo data"
+    }
    },
    "language": "en",
    "title": "River Song (Sample)",

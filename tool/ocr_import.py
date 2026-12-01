@@ -53,6 +53,9 @@ def main() -> int:
     args = ap.parse_args()
 
     hymns = split_hymns(sys.stdin.read())
+    if not hymns:
+        print("ocr_import: found 0 hymns - empty input, or no hymn-number lines matched")
+        return 0
     numbers = [h["number"] for h in hymns]
     gaps = sorted(set(range(min(numbers), max(numbers) + 1)) - set(numbers)) if numbers else []
     print(f"ocr_import: found {len(hymns)} hymns, numbers {min(numbers)}..{max(numbers)}")
@@ -69,7 +72,7 @@ def main() -> int:
     for h in hymns:
         slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
         song = {
-            "id": f"{args.book}-t{h['number']:03d}",
+            "id": f"draft-{args.book}-{h['number']:03d}",
             "work": {"title": h["title"]},
             "language": "thadou",
             "title": h["title"],
@@ -84,6 +87,8 @@ def main() -> int:
         path = out_dir / f"{h['number']:03d}-{slug}.json"
         path.write_text(json.dumps(song, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"ocr_import: wrote {path.relative_to(ROOT)}")
+    print("ocr_import: draft IDs (draft-...) are placeholders - the editor assigns the")
+    print("ocr_import: permanent ID when adding the entry to book.json, before any merge.")
     print("ocr_import: remember to add entries to book.json and run validate_data.py")
     return 0
 

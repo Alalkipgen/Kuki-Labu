@@ -5,7 +5,9 @@
     "topics": [
       "praise"
     ],
-    "writer": "Kuki-Labu demo data"
+    "writer": {
+      "name": "Kuki-Labu demo data"
+    }
   },
   "language": "en",
   "title": "River Song (Sample)",

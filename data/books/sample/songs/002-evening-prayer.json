@@ -7,7 +7,9 @@
       "prayer",
       "evening"
     ],
-    "writer": "Kuki-Labu demo data"
+    "writer": {
+      "name": "Kuki-Labu demo data"
+    }
   },
   "language": "en",
   "title": "Evening Prayer (Sample)",
