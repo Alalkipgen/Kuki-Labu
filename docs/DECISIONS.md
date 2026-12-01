@@ -53,3 +53,11 @@ docs/PLAN.md §2.
   until the Phase 2 reader passes the manual device pass; enabling R8 is
   a named pre-v1.0 task, not a default. (Keeps the first CI green while
   the app is a skeleton; recorded here so it is not forgotten.)
+- **D-16 (2026-12-01)** The FTS5 table is created by raw DDL
+  (HymnFtsSchema callback + triggers, DAO access via @RawQuery), not by
+  a Room entity. Room 2.x has no @Fts5 annotation — FTS5 support via
+  @Fts5 only arrives in Room 3.0 (verified against the Room 2.8.5
+  artifact and the Room 3.0 release notes after CI runs #2 and #3 failed
+  at kspDebugKotlin with a MissingType on the FTS entity). D-6's intent
+  is unchanged: FTS5, trigram tokenizer, BundledSQLiteDriver. Migrating
+  to Room 3.0 for the annotation is a separate, later decision.

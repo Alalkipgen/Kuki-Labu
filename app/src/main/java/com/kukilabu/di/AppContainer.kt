@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.kukilabu.data.HymnRepository
 import com.kukilabu.data.db.HymnDb
+import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
@@ -20,6 +21,7 @@ class AppContainer(context: Context) {
 
     val hymnDb: HymnDb = Room.databaseBuilder(appContext, HymnDb::class.java, "hymns.db")
         .setDriver(BundledSQLiteDriver())
+        .addCallback(HymnFtsSchema.callback)
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()
 

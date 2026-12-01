@@ -1,15 +1,16 @@
 package com.kukilabu.data.db
 
-import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
-import androidx.room.Fts5
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.RawQuery
 import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
 
 /** Content table. rowid exists so the FTS content table can link to it. */
@@ -38,17 +39,57 @@ data class BookEntity(
 )
 
 /**
- * FTS5 index over normalized text. The trigram tokenizer gives true
- * substring matching over lyric lines (docs/DECISIONS.md D-6).
+ * FTS5 index over normalized text, created with raw DDL instead of a
+ * Room entity: Room 2.x has no @Fts5 annotation (it arrives in Room 3.0),
+ * so the virtual table and its sync triggers live outside Room's schema
+ * (see docs/DECISIONS.md). The trigram tokenizer gives true substring
+ * matching over lyric lines; the bundled SQLite driver ships an
+ * SQLite new enough to provide it. External-content mode: the index
+ * stores nothing itself, it points at [HymnEntity] rows by rowid, and
+ * the triggers keep it in sync on every insert/update/delete.
  */
-// Room's FtsOptions has no trigram constant (checked against the 2.8.5
-// artifact); the tokenizer name is passed as the literal string instead.
-@Fts5(contentEntity = HymnEntity::class, tokenizer = "trigram")
-@Entity(tableName = "hymns_fts")
-data class HymnFtsEntity(
-    @PrimaryKey val rowid: Int,
-    @ColumnInfo(name = "normalizedBody") val normalizedBody: String,
-)
+object HymnFtsSchema {
+    private val statements = listOf(
+        """
+        CREATE VIRTUAL TABLE IF NOT EXISTS hymns_fts USING fts5(
+            normalizedBody,
+            content='hymns',
+            content_rowid='rowid',
+            tokenize='trigram'
+        )
+        """.trimIndent(),
+        """
+        CREATE TRIGGER IF NOT EXISTS hymns_fts_ai AFTER INSERT ON hymns BEGIN
+            INSERT INTO hymns_fts(rowid, normalizedBody)
+            VALUES (new.rowid, new.normalizedBody);
+        END
+        """.trimIndent(),
+        """
+        CREATE TRIGGER IF NOT EXISTS hymns_fts_ad AFTER DELETE ON hymns BEGIN
+            INSERT INTO hymns_fts(hymns_fts, rowid, normalizedBody)
+            VALUES ('delete', old.rowid, old.normalizedBody);
+        END
+        """.trimIndent(),
+        """
+        CREATE TRIGGER IF NOT EXISTS hymns_fts_au AFTER UPDATE ON hymns BEGIN
+            INSERT INTO hymns_fts(hymns_fts, rowid, normalizedBody)
+            VALUES ('delete', old.rowid, old.normalizedBody);
+            INSERT INTO hymns_fts(rowid, normalizedBody)
+            VALUES (new.rowid, new.normalizedBody);
+        END
+        """.trimIndent(),
+    )
+
+    /** Idempotent: safe to run on every open, not just on create. */
+    val callback = object : RoomDatabase.Callback() {
+        override fun onCreate(db: SupportSQLiteDatabase) = applyTo(db)
+        override fun onOpen(db: SupportSQLiteDatabase) = applyTo(db)
+
+        private fun applyTo(db: SupportSQLiteDatabase) {
+            statements.forEach { db.execSQL(it) }
+        }
+    }
+}
 
 @Dao
 interface HymnDao {
@@ -76,22 +117,16 @@ interface HymnDao {
     @Query("SELECT * FROM hymns WHERE bookId = :bookId AND number = :number")
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntity?
 
-    @Query(
-        """
-        SELECT h.* FROM hymns h
-        JOIN hymns_fts f ON h.rowid = f.rowid
-        WHERE hymns_fts MATCH :matchQuery
-        ORDER BY rank
-        LIMIT 60
-        """
-    )
-    suspend fun search(matchQuery: String): List<HymnEntity>
+    // RawQuery: hymns_fts is created outside Room's schema (HymnFtsSchema),
+    // so Room cannot validate a @Query against it at compile time.
+    @RawQuery(observedEntities = [HymnEntity::class])
+    suspend fun search(query: SupportSQLiteQuery): List<HymnEntity>
 
     @Query("SELECT COUNT(*) FROM hymns")
     suspend fun hymnCount(): Int
 }
 
-@Database(entities = [HymnEntity::class, BookEntity::class, HymnFtsEntity::class], version = 1, exportSchema = true)
+@Database(entities = [HymnEntity::class, BookEntity::class], version = 1, exportSchema = true)
 abstract class HymnDb : RoomDatabase() {
     abstract fun hymns(): HymnDao
 }
