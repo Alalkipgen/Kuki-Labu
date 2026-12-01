@@ -76,16 +76,13 @@ class HymnRepository(
                 arrayOf<Any>(match),
             )
         )
-        val queryTokens = q.split(' ')
         val candidates = rows.map { row ->
-            val matchedLine = row.normalizedBody.lineSequence()
-                .firstOrNull { line -> queryTokens.any { t -> t.length >= 3 && line.contains(t) } }
             Candidate(
                 summary = row.toSummary(),
                 normalizedTitle = Normalize.text(row.title, normalization),
                 normalizedFirstLine = Normalize.text(row.firstLine, normalization),
                 normalizedWriter = Normalize.text(row.writer ?: "", normalization),
-                matchedLine = matchedLine,
+                matchedLine = SearchRank.matchedLine(row.normalizedBody, q),
                 ftsScore = 0.0,
             )
         }

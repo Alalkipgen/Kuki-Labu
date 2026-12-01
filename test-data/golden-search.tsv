@@ -1,6 +1,13 @@
-query	expected_top1	note
-morning	sample-t001	title word
-morn	sample-t001	substring (trigram)
-river	sample-t003	title word
-day is done	sample-t002	first line phrase
-flow on	sample-t003	chorus line
+query	expected_top3	note
+morning	sample/1,sample/2	title word (1); lyric line "till the morning light" (2)
+morn	sample/1,sample/2	substring via trigram: title (1); "morning" in a line (2)
+river	sample/3	title word
+day is done	sample/2	first line phrase
+flow on	sample/3	chorus line
+evening	sample/2	title word
+river song	sample/3	title phrase
+wake the morning	sample/1	first line phrase
+endless sea	sample/3	lyric line phrase
+sing sing	sample/1	chorus line
+praise	sample/1,sample/3	title word (1); substring of "praises" in a line (3)
+zanzibar		no match expected

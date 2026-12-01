@@ -35,6 +35,17 @@ object SearchRank {
         }
     }
 
+    /**
+     * The first body line containing a query token — the snippet source
+     * for a hit. Shared by the repository and the golden-search harness
+     * so both compute it identically.
+     */
+    fun matchedLine(normalizedBody: String, normalizedQuery: String): String? {
+        val queryTokens = normalizedQuery.split(' ')
+        return normalizedBody.lineSequence()
+            .firstOrNull { line -> queryTokens.any { t -> t.length >= 3 && line.contains(t) } }
+    }
+
     fun rank(candidates: List<Candidate>, normalizedQuery: String): List<SearchHit> =
         candidates
             .map { c -> SearchHit(c.summary, tierOf(c, normalizedQuery), c.matchedLine) to c.ftsScore }
