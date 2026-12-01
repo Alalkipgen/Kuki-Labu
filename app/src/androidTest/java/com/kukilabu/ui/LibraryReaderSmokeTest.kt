@@ -4,7 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -41,7 +41,7 @@ class LibraryReaderSmokeTest {
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is
         // in and drive it to favourited either way.
-        if (composeRule.onAllNodes(hasContentDescription(FAV_REMOVE)).fetchSemanticsNodes().isNotEmpty()) {
+        if (composeRule.onAllNodesWithContentDescription(FAV_REMOVE).fetchSemanticsNodes().isNotEmpty()) {
             composeRule.onNodeWithContentDescription(FAV_REMOVE).performClick()
             composeRule.waitUntilExactlyOneExists(hasContentDescription(FAV_ADD), TIMEOUT_MS)
         }
