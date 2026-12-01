@@ -11,9 +11,12 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -38,16 +41,16 @@ object Routes {
     fun reader(bookId: String, number: Int) = "reader/$bookId/$number"
 }
 
-private data class Tab(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+private data class Tab(val route: String, @StringRes val label: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 
 @Composable
 fun AppNav(container: AppContainer, settings: UserSettings) {
     val nav = rememberNavController()
     val tabs = listOf(
-        Tab(Routes.LIBRARY, "Library", Icons.Filled.LibraryMusic),
-        Tab(Routes.SEARCH, "Search", Icons.Filled.Search),
-        Tab(Routes.FAVOURITES, "Favourites", Icons.Filled.Favorite),
-        Tab(Routes.SETTINGS, "Settings", Icons.Filled.Settings),
+        Tab(Routes.LIBRARY, R.string.tab_library, Icons.Filled.LibraryMusic),
+        Tab(Routes.SEARCH, R.string.tab_search, Icons.Filled.Search),
+        Tab(Routes.FAVOURITES, R.string.tab_favourites, Icons.Filled.Favorite),
+        Tab(Routes.SETTINGS, R.string.tab_settings, Icons.Filled.Settings),
     )
     val entry by nav.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
@@ -67,8 +70,8 @@ fun AppNav(container: AppContainer, settings: UserSettings) {
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) },
+                            icon = { Icon(tab.icon, contentDescription = stringResource(tab.label)) },
+                            label = { Text(stringResource(tab.label)) },
                         )
                     }
                 }

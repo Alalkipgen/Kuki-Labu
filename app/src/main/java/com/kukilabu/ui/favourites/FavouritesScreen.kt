@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.kukilabu.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,15 +45,15 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            SegmentedButton(selected = segment == 0, onClick = { segment = 0 }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text("Favourites") }
-            SegmentedButton(selected = segment == 1, onClick = { segment = 1 }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text("History") }
+            SegmentedButton(selected = segment == 0, onClick = { segment = 0 }, shape = SegmentedButtonDefaults.itemShape(0, 2)) { Text(stringResource(R.string.favourites_title)) }
+            SegmentedButton(selected = segment == 1, onClick = { segment = 1 }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text(stringResource(R.string.history_title)) }
         }
         if (segment == 1) {
-            TextButton(onClick = { scope.launch { container.repository.clearHistory() } }) { Text("Clear history") }
+            TextButton(onClick = { scope.launch { container.repository.clearHistory() } }) { Text(stringResource(R.string.history_clear)) }
         }
         if (summaries.isEmpty()) {
             Text(
-                if (segment == 0) "No favourites yet. Tap the heart on any hymn." else "Nothing viewed yet.",
+                if (segment == 0) stringResource(R.string.favourites_empty) else stringResource(R.string.history_empty),
                 Modifier.padding(top = 24.dp),
             )
         }
