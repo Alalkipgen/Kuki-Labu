@@ -1,0 +1,110 @@
+# Harness — how AI-written code stays trustworthy
+
+The owner directs, AI writes, the harness verifies. This document is
+the project's immune system: every gate that exists, whether it is
+armed today, and the lessons that built it. Plan context: docs/PLAN.md
+§8. Decisions: docs/DECISIONS.md.
+
+## 1. Test layers and gate status
+
+| Layer | What | Where | Status (2026-12-02) |
+|-------|------|-------|---------------------|
+| Unit (JVM) | Normalize, NumberJump, SearchRank tiers | `app/src/test` | **Armed** — 8 tests, run in CI on every push/PR. Thin: SearchRank has 1 test for 5 tiers; pack parser and importer have none |
+| Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
+| Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
+| Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
+| Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Not armed** — the TSV exists (5 queries, top-1 only) but nothing executes it. Building the harness is a Phase 3 task in PLAN.md; until then the ≥ 90% top-3 release gate is a statement of intent, not a check |
+| Instrumented (Compose UI) | Reader clipping at max text + 200% font scale, 600-item scroll, number-jump flow, favourite persistence | `app/src/androidTest` on API 24 + 36 emulators | **Not armed** — the suite is empty; the CI `ui-tests` jobs pass vacuously. Their green currently proves only that the emulator boots and the app assembles. First tests are Phase 2/4 completion tasks |
+| Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Not armed** — schemas are exported but not yet committed; CI uploads them as the `room-schemas` artifact after each green build. Committing them is a standing task (§4) |
+| Manual device pass | §5 checklist on a real old phone | Before every release tag | **Not yet run** — no release has been cut |
+
+A gate that is not armed is written here as not armed. A green CI run
+must never be described as covering a layer that has no tests in it.
+
+## 2. The golden-search gate
+
+- File: `test-data/golden-search.tsv` — one row per query: the query,
+  then the expected top-3 entry keys (bookId/number) in order.
+- Target size: **≥ 40 queries**, including misspellings and Aw/O
+  spelling variants; the set grows with every `normalization.json`
+  change (same PR) and every book that lands.
+- The harness (Phase 3 task) is a JVM test: it builds a fixture corpus
+  from `data/` (or a frozen snapshot of it), runs the same Normalize +
+  FTS-candidate + SearchRank path the app uses, and asserts top-3.
+  The SQLite FTS step itself is covered by keeping the candidate query
+  a thin shell over `domain/` logic that the JVM test exercises
+  directly.
+- Release gate: **≥ 90% top-3** on the current set. Below that, the
+  release does not ship and the failures are triaged into ranking
+  fixes or normalization data — never into quietly editing the
+  expected results.
+
+## 3. Data validation (`tool/validate_data.py`)
+
+Runs in CI on every push/PR (not only when `data/` changes — cheap
+and stronger). Checks: manifest shape; per-book duplicate numbers;
+numbering-gap report (warning); entries ↔ files bijection; orphan
+songs; duplicate text IDs across the repo; required song fields;
+non-empty verses; writer/composer person-object shape (D-20);
+`proofread` range. In `--release` mode: unsettled books are
+**excluded, not errors** (D-21), and every song in a settled book must
+be at proofread 2. Exit 0 = clean; warnings never fail.
+
+`tool/pack_data.py` always validates first and refuses to pack a
+broken corpus. Release packs (`--release`, via `-PreleasePack` in
+Gradle) exclude unsettled books and songs only they reference.
+
+## 4. CI pipeline (as it actually runs)
+
+**ci.yml** (push to main + PRs):
+1. `validate_data.py`
+2. Pack freshness: regenerate + diff
+3. `gradle lint test assembleDebug`
+4. Upload `app/schemas/` as the `room-schemas` artifact
+5. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
+   `gradle connectedDebugAndroidTest` — see the empty-suite warning
+   in §1
+
+**release.yml** (tag `v*`): validate → `gradle test` → decode keystore
+→ `gradle assembleRelease -PreleasePack` → release notes extracted
+from CHANGELOG.md → SHA-256 → draft GitHub Release. The owner
+publishes the draft after the device pass (§5).
+
+Standing tasks: commit the CI-generated Room schemas under
+`app/schemas/` whenever the schema version changes; keep this
+document's status table honest in the same commit as any harness
+change.
+
+## 5. Manual device pass (before every release tag)
+
+Oldest available phone · airplane mode · bright sunlight + dim room ·
+elder checklist: find hymn 1; find a hymn by a called-out number;
+search a remembered lyric line; star it; set text size to max and read
+a full hymn; kill and relaunch (favourites and history intact); check
+About (app version, data version, per-book credits). Any failure
+blocks the tag and becomes a task.
+
+## 6. The eight CI lessons (runs #1–#8, 2026-12-01/02)
+
+CI failed eight times in a row, each time further than the last. Every
+lesson is encoded where the next session will see it — this table is
+the index; AGENTS.md carries the short form.
+
+| Run | Failure | Lesson | Encoded in |
+|-----|---------|--------|-----------|
+| #1 | AGP 9.5 built-in Kotlin vs the Kotlin Android plugin; packData relative path | AGP ≥ 9 applies Kotlin itself — never apply `org.jetbrains.kotlin.android`; Exec tasks use rootProject-absolute paths | Comments in `app/build.gradle.kts` |
+| #2/#3 | KSP MissingType on the FTS entity | Room 2.x has **no `@Fts5`** (Room 3.0 feature) → raw DDL + `@RawQuery` | DECISIONS D-16; comment in `HymnDb.kt` |
+| #4 | `ignoreUnknownFields` unresolved; missing `sp` import | kotlinx-serialization's property is `ignoreUnknownKeys`; Compose sizes use the `.sp` extension property | Comment in `AppContainer.kt`; code |
+| #5 | `sp(...)` called as a function; emulator `default;x86_64` image missing for API 36 | `.sp` is an extension, not a function; emulator matrix uses `google_apis` + `x86_64` | Code; comment in `ci.yml` |
+| #6 | `kotlin.test` unresolved in the Gradle unit-test compile | Unit tests use JUnit 4 imports; the kotlin-test dependency was removed so the mistake cannot recur | Code; catalog (entry removed) |
+| #7 | Lint MissingClass on manifest entries | Manifest class names are fully qualified **because** namespace (`com.kukilabu.app`) ≠ source root (`com.kukilabu`) | DECISIONS D-17; manifest |
+| #8 | Lint `StateFlowValueCalledInComposition` at LibraryScreen | Collect StateFlows (`collectAsState`), never read `.value` in composition; side effects belong in `LaunchedEffect` | Code; AGENTS.md |
+| — | (Process) | A red main blocks everything: check CI after every push; build fixes may land directly on main | DECISIONS D-24; AGENTS.md |
+
+## 7. Definition of done (per task)
+
+Plan section referenced · code + tests in the same change · CI green ·
+PLAN.md checkboxes updated in the same commit · docs that describe
+the changed behaviour updated (PLAN / ARCHITECTURE / DESIGN /
+HARNESS / DATA as applicable) · no TODO without an issue reference ·
+data changes carry validator output in the PR description.

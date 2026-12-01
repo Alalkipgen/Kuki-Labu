@@ -1,0 +1,121 @@
+# Design — the Kuki-Labu design system
+
+This document owns the design constraints and the token system. The
+visual identity itself (the look, the icon artwork, any re-skin) is
+the design owner's work; when a design arrives, its tokens are wired
+into `ui/theme/` against this document, and this document is updated
+in the same change. Code reference: `app/src/main/java/com/kukilabu/
+ui/theme/Theme.kt`.
+
+## 1. Principles
+
+1. **Readability beats beauty.** This app is read aloud, at arm's
+   length, in dim or glaring light, by tired eyes. Every choice is
+   tested against the Elder persona first (plan §1).
+2. **Number-first navigation.** In church, hymns are found by number.
+   The number path is always the shortest path.
+3. **One hand, big targets.** All primary actions ≥ 48 dp, reachable
+   in the lower two-thirds of the screen.
+4. **Calm surface.** No cards-within-cards, no gradients, no motion
+   that isn't helping someone follow the words.
+
+## 2. Navigation model
+
+Bottom navigation, 4 tabs: **Library · Search · Favourites ·
+Settings** (labels from string resources — D-13). History lives
+inside Favourites as a segment. Setlists (v1.1) live under Library
+until usage justifies a tab; that decision is recorded when it
+happens. The reader is a pushed screen over any tab, addressed by
+entry key (bookId + number — D-19), with prev/next hymn controls.
+
+## 3. Screen specs (essentials)
+
+- **Library:** book chips on top; segmented sort (Number | A–Z);
+  list rows = big number, title, first line small; a number-jump
+  button opens the number dialog. Numbering gaps are shown honestly
+  (missing numbers are simply absent — never renumbered).
+- **Reader:** hymn number + title header (small); tune/meter/
+  scripture meta line when present; body at the user's text size;
+  chorus block labelled "Chorus" (never distinguished by colour
+  alone), repeated after each verse when the text says so; verse
+  numbers in the margin; bottom bar: prev, text-size −/+, favourite
+  star, next. Prev/next move to the adjacent **existing** hymn.
+  *Specified but not yet built: swipe / tap-edge paging, long-press
+  verse share (Phase 2 completion tasks).*
+- **Search:** single field ("Number, title, or any lyric line"),
+  results as you type (debounced 120 ms); each result shows number +
+  title and the matched line. *Specified but not yet built: match
+  highlighting, real-line snippets (today: normalized text),
+  did-you-mean suggestions, recent searches (Phase 3 completion).*
+- **Favourites:** two segments (Favourites | History); favourites in
+  book + number order; history most-recent-first, clearable; empty
+  states teach the star gesture in one line.
+- **Settings:** theme (System / Light / Dark / Sepia), text-size
+  slider with a live preview line, keep-screen-on, About (app
+  version from the build, data version, per-book rights and credits,
+  lyric-error link, import-failure message when present). *Per-book
+  credits and the error link are Phase 4 completion tasks.*
+
+## 4. Tokens
+
+**Type.** Bundled Noto Sans, Regular + Bold (D-23; OFL 1.1, license
+in `docs/licenses/`). One family everywhere — the same letterforms on
+every device instead of each vendor's system font. Thadou text is
+basic Latin, which Noto Sans covers fully. The design owner may swap
+the two TTF files without code changes; `Theme.kt` references
+weights, not a brand.
+
+**Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
+user-selectable, live preview in Settings), line height 1.5, verse
+spacing 0.75 em. UI text follows the Material 3 type scale. The app
+respects system font scale up to 200% without clipping — verified by
+the reader UI test in docs/HARNESS.md (a Phase 2 task; not yet
+armed).
+
+**Colour.** Three token sets in `Theme.kt`:
+- Light — paper `#FCFCF7`, surface `#F3F2EA`, ink `#1A1A1A`,
+  primary `#315C2B`
+- Dark — true black `#000000` (AMOLED), surface `#121212`, ink
+  `#F2F2EC`, primary `#9CC184`
+- Sepia — paper `#F4ECD8`, surface `#EBDFC6`, ink `#3B2F2F`,
+  primary `#7A4A21`
+
+**Contrast rules:** reader body ≥ 7:1 (stricter than WCAG AA —
+elders); other text and accents ≥ 4.5:1. Measured with the WCAG
+relative-luminance formula on the current tokens (2026-12-02):
+
+| Pair | Ratio | Rule | Pass |
+|------|-------|------|------|
+| Light reader body (ink on paper) | 16.91:1 | ≥ 7:1 | ✓ |
+| Dark reader body | 18.69:1 | ≥ 7:1 | ✓ |
+| Sepia reader body | 10.92:1 | ≥ 7:1 | ✓ |
+| Light/Dark/Sepia surface text | 15.50 / 16.67 / 9.73:1 | ≥ 4.5:1 | ✓ |
+| Primary on background | 7.57 / 10.37 / 6.30:1 | ≥ 4.5:1 | ✓ |
+
+Any token change re-runs this table (it is five minutes of arithmetic
+— there is no excuse for asserting contrast without measuring it, as
+the code comment previously did).
+
+**Icon and splash.** Adaptive icon: an original open-book + music
+note vector with safe-zone margins. Splash = icon on the theme
+background, no text. All artwork original or public-domain — no stock
+hymn art. *Status: adaptive icon exists; the splash screen is a
+Phase 0 remainder.*
+
+## 5. Accessibility
+
+TalkBack semantics on every control (content descriptions in English;
+hymn content read as text); focus order follows reading order; no
+information by colour alone (the chorus is labelled, not just
+styled); every gesture has a button alternative (tap-edge paging ↔
+visible prev/next buttons); reduced-motion respected by auto-scroll
+(v1.1) start/stop.
+
+## 6. What this document is not
+
+It is not a mockup and not a re-skin. When the design owner delivers
+a visual direction, it lands as: new token values in `Theme.kt`, the
+measured contrast table re-run, screenshots in the PR, and this
+document updated — the constraints above (contrast floors, reader
+scale, target sizes, number-first navigation) are the contract the
+design works within.
