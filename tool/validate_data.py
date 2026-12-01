@@ -49,7 +49,11 @@ def main() -> int:
             continue
         rights = book.get("rightsStatus", "unsettled")
         if release and rights not in SETTLED:
-            errors.append(f"book {book_id}: rightsStatus={rights} is not settled; cannot ship in a release")
+            # The release rule is exclusion, not failure: an unsettled book
+            # may live in the repo; it is left out of release packs, and its
+            # songs are not release-checked.
+            print(f"validate_data: release mode - excluding unsettled book {book_id} (rightsStatus={rights})")
+            continue
         entries = book.get("entries", [])
         numbers = [e.get("number") for e in entries]
         if len(numbers) != len(set(numbers)):

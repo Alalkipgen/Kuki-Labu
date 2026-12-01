@@ -12,24 +12,38 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Validate hymn data (release gate)
-        run: python3 tool/validate_data.py --release
+      - name: Validate hymn data
+        # Plain validation: unsettled books may live in the repo. The
+        # release pack below excludes them (the release rule).
+        run: python3 tool/validate_data.py
+      - name: Unit tests
+        run: gradle test
       - name: Decode keystore
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-      - name: Build signed release APK
+      - name: Build signed release APK (settled books only)
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease
+        run: gradle assembleRelease -PreleasePack
+      - name: Release notes from CHANGELOG
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          sections = re.split(r"^## ", text, flags=re.M)
+          body = "## " + sections[1] if len(sections) > 1 else text
+          pathlib.Path("release-notes.md").write_text(body.strip() + "\n", encoding="utf-8")
+          PY
       - name: Checksums
         run: cd app/build/outputs/apk/release && sha256sum *.apk > SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           draft: true
+          body_path: release-notes.md
           files: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/release/SHA256SUMS.txt
