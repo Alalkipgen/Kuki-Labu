@@ -1,0 +1,139 @@
+package com.kukilabu.ui.reader
+
+import android.app.Activity
+import android.view.WindowManager
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.model.HymnEntry
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+class ReaderViewModel(private val container: AppContainer, private val hymnId: String) : ViewModel() {
+    val entry = MutableStateFlow<HymnEntry?>(null)
+    val isFavourite: StateFlow<Boolean> = MutableStateFlow(false)
+
+    init {
+        viewModelScope.launch {
+            entry.value = container.repository.hymnById(hymnId)
+            container.repository.recordView(hymnId)
+            container.repository.isFavourite(hymnId).collect { (isFavourite as MutableStateFlow).value = it }
+        }
+    }
+
+    fun toggleFavourite() {
+        viewModelScope.launch {
+            container.repository.setFavourite(hymnId, !isFavourite.value)
+        }
+    }
+
+    suspend fun neighbour(delta: Int): String? {
+        val e = entry.value ?: return null
+        return container.repository.hymnByNumber(e.bookId, e.number + delta)?.text?.id
+    }
+}
+
+@Composable
+fun ReaderScreen(container: AppContainer, settings: UserSettings, hymnId: String, onBack: () -> Unit, onOpenHymn: (String) -> Unit) {
+    val vm: ReaderViewModel = viewModel(key = hymnId) { ReaderViewModel(container, hymnId) }
+    val entry by vm.entry.collectAsState()
+    val fav by vm.isFavourite.collectAsState()
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    DisposableEffect(settings.keepScreenOn) {
+        val window = (context as? Activity)?.window
+        if (settings.keepScreenOn) window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+    }
+
+    val e = entry ?: run {
+        Column(Modifier.fillMaxSize().padding(24.dp)) { Text("Loading…") }
+        return
+    }
+    val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
+
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+            IconButton(onClick = { vm.toggleFavourite() }) {
+                Icon(
+                    if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    contentDescription = if (fav) "Remove from favourites" else "Add to favourites",
+                )
+            }
+        }
+        LazyColumn(Modifier.weight(1f).padding(horizontal = 20.dp)) {
+            item {
+                Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                val meta = listOfNotNull(e.text.tune?.let { "Tune: $it" }, e.text.meter, e.text.scripture).joinToString(" · ")
+                if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(16.dp))
+            }
+            itemsIndexed(e.text.verses) { index, stanza ->
+                Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                val chorus = e.text.chorus
+                if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("Chorus", fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
+                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+            item {
+                HorizontalDivider()
+                Text("Source: ${e.text.source}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(24.dp))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            TextButton(onClick = { scope.launch { vm.neighbour(-1)?.let(onOpenHymn) } }) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text("Prev")
+            }
+            Row {
+                TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } }) { Text("A−") }
+                TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } }) { Text("A+") }
+            }
+            TextButton(onClick = { scope.launch { vm.neighbour(1)?.let(onOpenHymn) } }) {
+                Text("Next"); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+            }
+        }
+    }
+}

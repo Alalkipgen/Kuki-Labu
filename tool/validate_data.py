@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Validate the hymn corpus under data/ (docs/PLAN.md §8.3).
+
+Checks: manifest shape, per-book entry integrity (unique numbers, every
+entry resolves to a song file, no orphan songs, no duplicate song IDs),
+song schema (required fields, non-empty verses), and — with --release —
+the rights gate (only settled books) and proofread completeness (all 2).
+
+Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SETTLED = {"permission", "public-domain"}
+REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses", "source", "proofread"]
+
+errors: list[str] = []
+warnings: list[str] = []
+
+
+def load_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001 - report and continue
+        errors.append(f"{path.relative_to(ROOT)}: invalid JSON: {e}")
+        return None
+
+
+def main() -> int:
+    release = "--release" in sys.argv
+    manifest = load_json(DATA / "manifest.json")
+    if manifest is None:
+        print("\n".join(errors))
+        return 1
+    if not isinstance(manifest.get("dataVersion"), int):
+        errors.append("manifest.json: dataVersion must be an integer")
+
+    seen_ids: dict[str, str] = {}
+    total_songs = 0
+    total_entries = 0
+    for book_meta in manifest.get("books", []):
+        book_id = book_meta.get("id", "?")
+        book_dir = DATA / "books" / book_id
+        book = load_json(book_dir / "book.json")
+        if book is None:
+            continue
+        rights = book.get("rightsStatus", "unsettled")
+        if release and rights not in SETTLED:
+            errors.append(f"book {book_id}: rightsStatus={rights} is not settled; cannot ship in a release")
+        entries = book.get("entries", [])
+        numbers = [e.get("number") for e in entries]
+        if len(numbers) != len(set(numbers)):
+            errors.append(f"book {book_id}: duplicate hymn numbers")
+        gaps = sorted(set(range(1, max(numbers) + 1)) - set(numbers)) if numbers else []
+        if gaps:
+            warnings.append(f"book {book_id}: numbering gaps at {gaps[:10]}{'...' if len(gaps) > 10 else ''}")
+        referenced: set[str] = set()
+        for entry in entries:
+            total_entries += 1
+            sid = entry.get("songId")
+            referenced.add(sid)
+            if sid in seen_ids:
+                pass  # same text in several books is allowed (Work/Text/Entry)
+            seen_ids.setdefault(sid, book_id)
+        # song files
+        files = sorted((book_dir / "songs").glob("*.json"))
+        file_ids = set()
+        for f in files:
+            song = load_json(f)
+            if song is None:
+                continue
+            total_songs += 1
+            rel = f.relative_to(ROOT)
+            for field in REQUIRED_SONG_FIELDS:
+                if field not in song:
+                    errors.append(f"{rel}: missing field {field}")
+            sid = song.get("id")
+            file_ids.add(sid)
+            if sid not in referenced:
+                errors.append(f"{rel}: song {sid} is not referenced by book.json entries")
+            verses = song.get("verses")
+            if not isinstance(verses, list) or not verses or any(
+                not isinstance(st, list) or not st or any(not isinstance(ln, str) or not ln.strip() for ln in st)
+                for st in (verses or [])
+            ):
+                errors.append(f"{rel}: verses must be a non-empty list of stanzas of non-empty lines")
+            if song.get("proofread") not in (0, 1, 2):
+                errors.append(f"{rel}: proofread must be 0, 1 or 2")
+            if release and song.get("proofread") != 2:
+                errors.append(f"{rel}: proofread={song.get('proofread')} but releases require 2")
+            if not str(song.get("firstLine", "")).strip():
+                errors.append(f"{rel}: firstLine is empty")
+        missing = referenced - file_ids
+        for sid in sorted(missing):
+            errors.append(f"book {book_id}: entry references missing song file for {sid}")
+
+    for msg in warnings:
+        print(f"WARNING: {msg}")
+    for msg in errors:
+        print(f"ERROR: {msg}")
+    print(f"validate_data: {total_songs} songs, {total_entries} entries, "
+          f"{len(errors)} errors, {len(warnings)} warnings" + (" [release mode]" if release else ""))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,54 @@
+package com.kukilabu.data.prefs
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+enum class ThemeChoice { SYSTEM, LIGHT, DARK, SEPIA }
+
+data class UserSettings(
+    val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    /** Index into the reader text scale, 0..5 (docs/PLAN.md §7.4). */
+    val readerTextStep: Int = 2,
+    val keepScreenOn: Boolean = true,
+    val importedDataVersion: Int = 0,
+)
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+class SettingsStore(private val context: Context) {
+    private object Keys {
+        val theme = stringPreferencesKey("theme")
+        val textStep = intPreferencesKey("reader_text_step")
+        val keepOn = booleanPreferencesKey("keep_screen_on")
+        val dataVersion = intPreferencesKey("imported_data_version")
+    }
+
+    val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
+        UserSettings(
+            theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
+            readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
+            keepScreenOn = p[Keys.keepOn] ?: true,
+            importedDataVersion = p[Keys.dataVersion] ?: 0,
+        )
+    }
+
+    suspend fun setTheme(theme: ThemeChoice) =
+        context.dataStore.edit { it[Keys.theme] = theme.name }
+
+    suspend fun setTextStep(step: Int) =
+        context.dataStore.edit { it[Keys.textStep] = step.coerceIn(0, 5) }
+
+    suspend fun setKeepScreenOn(on: Boolean) =
+        context.dataStore.edit { it[Keys.keepOn] = on }
+
+    suspend fun setImportedDataVersion(v: Int) =
+        context.dataStore.edit { it[Keys.dataVersion] = v }
+}

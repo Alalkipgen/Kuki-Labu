@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""OCR-assisted hymn import (docs/PLAN.md §4.4, after the Zaideih pattern).
+
+Reads pasted OCR text (from a phone scan of a printed page), splits it at
+hymn-number lines, and reports what it found. DRY-RUN by default: nothing
+is written unless --apply is passed. Drafts are marked proofread=0 and
+must go through the two-pass proofread before any release.
+
+Usage:
+  python3 tool/ocr_import.py --book houbungla < page.txt          # dry run
+  python3 tool/ocr_import.py --book houbungla --apply < page.txt  # write drafts
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+START = re.compile(r"^\s*(\d{1,4})[.)]?\s+(\S.*)$")
+
+
+def split_hymns(text: str):
+    hymns, current = [], None
+    for line in text.splitlines():
+        m = START.match(line)
+        if m and (current is None or int(m.group(1)) != current["number"]):
+            if current:
+                hymns.append(current)
+            current = {"number": int(m.group(1)), "title": m.group(2).strip(), "lines": []}
+        elif current is not None:
+            current["lines"].append(line.rstrip())
+    if current:
+        hymns.append(current)
+    for h in hymns:
+        stanzas, cur = [], []
+        for ln in h["lines"]:
+            if ln.strip():
+                cur.append(ln.strip())
+            elif cur:
+                stanzas.append(cur); cur = []
+        if cur:
+            stanzas.append(cur)
+        h["verses"] = stanzas
+        h["firstLine"] = stanzas[0][0] if stanzas else ""
+    return hymns
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--book", required=True)
+    ap.add_argument("--apply", action="store_true")
+    args = ap.parse_args()
+
+    hymns = split_hymns(sys.stdin.read())
+    numbers = [h["number"] for h in hymns]
+    gaps = sorted(set(range(min(numbers), max(numbers) + 1)) - set(numbers)) if numbers else []
+    print(f"ocr_import: found {len(hymns)} hymns, numbers {min(numbers)}..{max(numbers)}")
+    if gaps:
+        print(f"ocr_import: MISSING numbers (check the scan): {gaps}")
+    for h in hymns:
+        if not h["verses"]:
+            print(f"ocr_import: hymn {h['number']} has no verses (empty?)")
+    if not args.apply:
+        print("ocr_import: dry run — pass --apply to write draft song files")
+        return 0
+    out_dir = ROOT / "data" / "books" / args.book / "songs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for h in hymns:
+        slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
+        song = {
+            "id": f"{args.book}-t{h['number']:03d}",
+            "work": {"title": h["title"]},
+            "language": "thadou",
+            "title": h["title"],
+            "firstLine": h["firstLine"],
+            "verses": h["verses"],
+            "chorus": None,
+            "chorusAfterEachVerse": False,
+            "source": "OCR draft — unverified, proofread pass 1 required",
+            "proofread": 0,
+            "status": "active",
+        }
+        path = out_dir / f"{h['number']:03d}-{slug}.json"
+        path.write_text(json.dumps(song, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"ocr_import: wrote {path.relative_to(ROOT)}")
+    print("ocr_import: remember to add entries to book.json and run validate_data.py")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

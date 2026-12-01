@@ -1,0 +1,52 @@
+package com.kukilabu.data.pack
+
+import kotlinx.serialization.Serializable
+
+/** On-disk pack format: output of tool/pack_data.py (docs/PLAN.md §4.2). */
+@Serializable
+data class HymnPack(
+    val dataVersion: Int,
+    val normalization: Map<String, String> = emptyMap(),
+    val books: List<PackBook> = emptyList(),
+    val songs: List<PackSong> = emptyList(),
+)
+
+@Serializable
+data class PackBook(
+    val id: String,
+    val title: String,
+    val edition: String? = null,
+    val rightsStatus: String,
+    val entries: List<PackEntry> = emptyList(),
+)
+
+@Serializable
+data class PackEntry(val number: Int, val songId: String)
+
+@Serializable
+data class PackWork(
+    val title: String,
+    val tune: String? = null,
+    val meter: String? = null,
+    val scripture: String? = null,
+    val topics: List<String> = emptyList(),
+    val writer: String? = null,
+    val composer: String? = null,
+)
+
+@Serializable
+data class PackSong(
+    val id: String,
+    val work: PackWork,
+    val language: String,
+    val title: String,
+    val firstLine: String,
+    val verses: List<List<String>>,
+    val chorus: List<String>? = null,
+    val chorusAfterEachVerse: Boolean = false,
+    val solfa: String? = null,
+    val source: String,
+    val proofread: Int = 0,
+    val rights: String? = null,
+    val status: String = "active",
+)

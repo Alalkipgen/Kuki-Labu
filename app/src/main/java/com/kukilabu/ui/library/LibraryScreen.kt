@@ -1,0 +1,155 @@
+package com.kukilabu.ui.library
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.model.HymnSummary
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+enum class HymnSort { NUMBER, ALPHA }
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class LibraryViewModel(private val container: AppContainer) : ViewModel() {
+    val books: StateFlow<List<BookInfo>> = container.repository.books()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val selectedBook = MutableStateFlow<String?>(null)
+    val sort = MutableStateFlow(HymnSort.NUMBER)
+
+    val hymns: StateFlow<List<HymnSummary>> = selectedBook
+        .flatMapLatest { bookId ->
+            if (bookId == null) flowOf(emptyList()) else container.repository.hymnsInBook(bookId)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun selectBook(id: String) { selectedBook.value = id }
+
+    suspend fun jump(bookId: String, number: Int): String? =
+        container.repository.hymnByNumber(bookId, number)?.text?.id
+}
+
+@Composable
+fun LibraryScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
+    val vm: LibraryViewModel = viewModel { LibraryViewModel(container) }
+    val books by vm.books.collectAsState()
+    val hymns by vm.hymns.collectAsState()
+    val sort by vm.sort.collectAsState()
+    val scope = rememberCoroutineScope()
+    var jumpOpen by remember { mutableStateOf(false) }
+    var jumpText by remember { mutableStateOf("") }
+    var jumpError by remember { mutableStateOf<String?>(null) }
+
+    val selected = vm.selectedBook.collectAsState().value ?: books.firstOrNull()?.id
+    if (selected != null && vm.selectedBook.value == null) vm.selectBook(selected)
+
+    Column(Modifier.fillMaxSize()) {
+        LazyRow(
+            Modifier.fillMaxWidth().padding(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(books) { book ->
+                FilterChip(
+                    selected = book.id == selected,
+                    onClick = { vm.selectBook(book.id) },
+                    label = { Text(book.title) },
+                )
+            }
+        }
+        Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = sort == HymnSort.NUMBER, onClick = { vm.sort.value = HymnSort.NUMBER }, label = { Text("Number") })
+            FilterChip(selected = sort == HymnSort.ALPHA, onClick = { vm.sort.value = HymnSort.ALPHA }, label = { Text("A–Z") })
+            Button(onClick = { jumpOpen = true }) { Text("Go to number") }
+        }
+        val shown = if (sort == HymnSort.ALPHA) hymns.sortedBy { it.title.lowercase() } else hymns
+        LazyColumn(Modifier.fillMaxSize()) {
+            items(shown, key = { it.id }) { hymn ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                ) {
+                    Text(
+                        hymn.number.toString(),
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(end = 16.dp),
+                    )
+                    Column {
+                        Text(hymn.title, style = MaterialTheme.typography.titleMedium)
+                        Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+
+    if (jumpOpen) {
+        AlertDialog(
+            onDismissRequest = { jumpOpen = false },
+            title = { Text("Go to hymn number") },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = jumpText,
+                        onValueChange = { jumpText = it.filter { c -> c.isDigit() }; jumpError = null },
+                        label = { Text("Number") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    )
+                    jumpError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val n = jumpText.toIntOrNull()
+                    val bookId = selected
+                    if (n != null && bookId != null) {
+                        scope.launch {
+                            val id = vm.jump(bookId, n)
+                            if (id != null) { jumpOpen = false; onOpenHymn(id) }
+                            else jumpError = "No hymn $n in this book"
+                        }
+                    }
+                }) { Text("Go") }
+            },
+            dismissButton = { TextButton(onClick = { jumpOpen = false }) { Text("Cancel") } },
+        )
+    }
+}

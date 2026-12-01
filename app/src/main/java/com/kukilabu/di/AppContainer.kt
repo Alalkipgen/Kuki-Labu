@@ -1,0 +1,40 @@
+package com.kukilabu.di
+
+import android.content.Context
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.kukilabu.data.HymnRepository
+import com.kukilabu.data.db.HymnDb
+import com.kukilabu.data.db.UserDb
+import com.kukilabu.data.pack.HymnPack
+import com.kukilabu.data.pack.PackImporter
+import com.kukilabu.data.prefs.SettingsStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.serialization.json.Json
+
+/** Manual DI (docs/DECISIONS.md D-8): one container, constructor injection. */
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+
+    val json: Json = Json { ignoreUnknownFields = true }
+
+    val hymnDb: HymnDb = Room.databaseBuilder(appContext, HymnDb::class.java, "hymns.db")
+        .setDriver(BundledSQLiteDriver())
+        .setQueryCoroutineContext(Dispatchers.IO)
+        .build()
+
+    val userDb: UserDb = Room.databaseBuilder(appContext, UserDb::class.java, "user.db")
+        .setDriver(BundledSQLiteDriver())
+        .setQueryCoroutineContext(Dispatchers.IO)
+        .build()
+
+    val settingsStore = SettingsStore(appContext)
+
+    val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
+
+    /** Reads the bundled pack asset (built by the packData Gradle task). */
+    fun loadBundledPack(): HymnPack {
+        val text = appContext.assets.open("hymns-pack.json").bufferedReader().use { it.readText() }
+        return json.decodeFromString(HymnPack.serializer(), text)
+    }
+}
