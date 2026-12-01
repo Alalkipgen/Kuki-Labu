@@ -1,17 +1,21 @@
 # Kuki-Labu — Project Plan
 
-**Version 2 — 2026-12-01.** v2 changes vs v1: framework settled (Kotlin
-native), distribution settled (GitHub-first, Play optional), Design and
-Harness sections added, data layout changed to one file per hymn with a
-Work/Text/Entry model (from the Zaideih reference), OCR-assisted data entry
-added, versions and platform facts verified by web research (sources in
-§3 and §12).
+**Version 3 — 2026-12-02.** What changed vs v2: every promise in v2 was
+audited against the code (the audit found CI never green, the golden-search
+gate not executable, the release rights gate wired backwards, and the
+Work/Text/Entry model's core case — one text in two books — unrepresentable
+in navigation and user data). v3 corrects the record: decisions D-17…D-24,
+an honest checkbox state, a data-acquisition strategy with named routes
+and measured throughput (Phase 1B), the Room 3.0 migration as its own
+gated phase (Phase 8), and the Design/Harness sections split into their
+own documents (docs/DESIGN.md, docs/HARNESS.md). Sections that were right
+in v2 are carried over unchanged where noted.
 
-A free, offline-first Kuki (Thadou) hymn book app. Working style follows the
-owner's other projects (Auto-Flow, YFT): phased plan, one task = one PR,
-feature names instead of work-label IDs in docs and comments, a
-`docs/GLOSSARY.md` and `docs/DECISIONS.md` from day one, honest gates —
-a feature whose gate fails stays off, and the failure is written down.
+A free, offline-first Kuki (Thadou) hymn book app. Working style follows
+the owner's other projects (Auto-Flow, YFT): phased plan, feature names
+instead of work-label IDs in docs and comments, a `docs/GLOSSARY.md` and
+`docs/DECISIONS.md` from day one, honest gates — a feature whose gate
+fails stays off, and the failure is written down.
 
 ## 1. Vision and users
 
@@ -22,8 +26,8 @@ a feature whose gate fails stays off, and the failure is written down.
 - Free forever, no ads, no account, no tracking.
 
 **Personas (design against these, in this order):**
-1. *Elder singer* — low vision, big text, finds hymns by number called out
-   by the leader; success = hymn open in under 5 seconds.
+1. *Elder singer* — low vision, big text, finds hymns by number called
+   out by the leader; success = hymn open in under 5 seconds.
 2. *Worship leader* — prepares setlists, jumps between hymns, projects
    lyrics; success = a whole service list ready before church.
 3. *Young member* — searches by a remembered lyric line; shares hymns.
@@ -33,55 +37,80 @@ intermittent network. Everything in this plan is budgeted against that.
 
 ## 2. Decisions (locked unless a DECISIONS entry supersedes)
 
-| # | Decision | Choice | Why |
-|---|----------|--------|-----|
-| D-1 | Framework | **Kotlin + Jetpack Compose, native Android** | iOS is browser-only, so Flutter's cross-platform case collapsed; native = smallest APK, best old-phone performance, owner's deepest review skill (AI writes the code, the owner reviews it) |
-| D-2 | Platforms | **Android app now; PWA later** (same data) | App Store publishing is not available to the owner; iPhone users get a web version — no store needed |
-| D-3 | Distribution | **GitHub-first**: Releases (signed APK) + Pages (PWA). Play Store optional, later, only if wanted | Owner's call 2026-12-01; no Play policy/tester hurdles; repo is the storefront |
-| D-4 | minSdk / targetSdk | **minSdk 24, targetSdk 36, compileSdk 37.1** | minSdk 24 reaches old phones (the reference app's 29 does not); targetSdk 36 keeps a future Play submission possible (Play requires API 36+ for new apps since 2026-08-31) |
-| D-5 | Versions | **Kotlin 2.4.21 · Compose BOM 2026.11.01 (Compose 1.13) · AGP 9.5.3 · Gradle 9.6+ · JDK 17** | Latest stable, verified 2026-12-01; pin in the version catalog, bump only via a DECISIONS entry |
-| D-6 | Storage | **Room + FTS5, `BundledSQLiteDriver`, trigram tokenizer** | Bundled driver guarantees FTS5 on every device (system SQLite on old SDKs may lack it); trigram gives true substring search over lyric lines; index size is negligible at ~600 hymns |
-| D-7 | Fonts | **Bundled open-license Latin font** (e.g. Noto Sans / Source Sans) | Thadou-Kuki orthography is basic Latin only — vowel length by doubling (`aa`, `ii`), digraphs (`ph th kh ng lh ch`), no accented letters — so no Latin Extended needed and no runtime font download (offline promise) |
-| D-8 | Architecture | **Single module, layered packages** (`ui / domain / data`), MVVM + StateFlow, manual DI | App is small; Auto-Flow's multi-module split would be over-engineering. Layers and purity rules still apply: `domain` is pure Kotlin, unit-tested without Android |
-| D-9 | Data layout | **One JSON file per hymn** + `manifest.json` + per-book `book.json` (Rongmei pattern), Work/Text/Entry model (Zaideih pattern, simplified) | One hymn = one small PR diff → community proofreading scales; the same hymn text reprinted in two books under different numbers is stored once |
-| D-10 | Licenses | **Code: Apache-2.0 (or MIT). Lyrics: NOT covered by the code license** — every book carries a `rightsStatus`; only settled books are bundled | Copied from Rongmei/Zaideih practice; prevents the classic open-hymnal legal mess |
-| D-11 | Signing | **One release keystore, kept offline, backed up in two places** | With GitHub distribution there is no Play App Signing safety net: lose the key and no update can ever install over the old app |
+The full record is docs/DECISIONS.md (D-1…D-24). The load-bearing ones:
 
-## 3. References studied (2026-12-01)
+| # | Decision | Choice |
+|---|----------|--------|
+| D-1 | Framework | **Kotlin + Jetpack Compose, native Android** |
+| D-2 | Platforms | **Android app now; PWA later** (same data) |
+| D-3 | Distribution | **GitHub-first**: Releases (signed APK) + Pages (PWA); Play optional |
+| D-4 | SDK levels | **minSdk 24, targetSdk 36, compileSdk 37.1** |
+| D-5/D-18 | Versions | **Kotlin 2.4.21 · KSP 2.3.14 · Compose BOM 2026.11.01 · AGP 9.5.3 · Gradle 9.9.3 · kotlinx-serialization 1.13.0 · Room 2.8.5** (pairings per D-18) |
+| D-6/D-16 | Storage | **Room + FTS5 trigram, BundledSQLiteDriver**; the FTS table is raw DDL + triggers (Room 2.x has no `@Fts5`) |
+| D-7/D-23 | Font | **Bundled Noto Sans** (Regular + Bold, OFL 1.1) |
+| D-8 | Architecture | **Single module, layered packages**, MVVM + StateFlow, manual DI |
+| D-9 | Data layout | **One JSON file per hymn** + manifest + per-book book.json; Work/Text/Entry model |
+| D-10/D-21 | Licenses & release rule | **Code Apache-2.0; lyrics per book**; a release **excludes** unsettled books (never fails on them, never bundles them) |
+| D-11 | Signing | **One release keystore, offline, two backups** |
+| D-12 | Databases | **Two Room databases**: hymns.db (content, replaced transactionally) and user.db (never touched by content updates) |
+| D-13 | UI language | **English UI, Thadou content; all UI strings in resources** (implemented 2026-12-02) |
+| D-14/D-17 | Identity | **applicationId `com.kukilabu.app`** (permanent); source package root `com.kukilabu`; manifest names fully qualified |
+| D-15 | R8 | **Off until the pre-v1.0 hardening task** |
+| D-19 | Entry identity | **Navigation, favourites and history key on (bookId, number)** — never the bare text ID |
+| D-20 | People | **Writer/composer are `{name, alsoKnownAs}` objects** end to end |
+| D-22 | Room 3.0 | **Its own gated phase (Phase 8)**, not a drive-by upgrade |
+| D-24 | Workflow | Feature work on branches + PRs; **CI-unblocking build fixes may land on main directly**; checkboxes updated in the same commit as the work |
 
-| Repo | What we take | What we avoid |
-|------|--------------|---------------|
-| [Zaideih](https://github.com/khensolomon/zaideih) (Zomi — closest relative: Zo peoples' music library, PWA) | Person/Work/Text/Book-Entry data model; rights status per book; number-jump search ("TL 145"); OCR import workflow; docs culture; dry-run data tools | Its scope (streaming, accounts, uploads) — we stay a hymnal |
-| [Rongmei Hymnal](https://github.com/Guang84/RongmeiHymnal) (Naga language, PWA, zero deps) | One-JSON-per-song + manifest/book index layout; `validate:data` CI gate over the whole corpus; explicit "code license ≠ lyrics rights" README policy | App/data split across two repos (we keep one repo) |
-| [OpenSongApp](https://github.com/thebigg73/OpenSongTablet) (Android, 100k+ installs) | The worship feature ladder: setlists with variations, autoscroll, presentation/second-screen, pedal support; indexed search incl. hymn number | GPL-3.0 code (we borrow ideas, not code); a decade of feature weight; frozen-master branch confusion |
-| [android-songbook](https://github.com/igrek51/android-songbook) (Kotlin, solo dev, 10 years) | Project hygiene model: GitHub Actions CI, docs site, semver releases, `scripts/` + Makefile discipline | Guitarist feature set (chord diagrams, notations) — not congregational needs |
-| [ChordBook](https://github.com/chordbook/chordbook) / [ChordPro](https://github.com/ChordPro/chordpro) | If chords are ever wanted: ChordPro as canonical text format, never an invented one | Its hosted/server architecture — we are offline-first |
-| [SDA Kinyarwanda Hymnal](https://github.com/blaiseAI/sda-kinyarwanda-hymnal) | Minimal denominational feature set (browse/search/favourites/recent/share/dark mode) ≈ our MVP | Claiming MIT in README with no LICENSE file; working notes dumped at repo root |
-| [Amharic Hymnal (Widase)](https://github.com/Nawey99/amharic_hymnal_app) (Flutter) | Docs discipline in a young project (`docs/` decisions + architecture + handoff) | No license → reading only, no reuse |
+## 3. References studied
 
-Platform facts verified from official sources (2026-12-01): Play target API
-36 requirement and AAB rule (Play Console Help); closed test for new
-personal accounts = **12 testers × 14 days**, $25 one-time fee (only
-relevant if Play is ever used — §10); Room `@Fts5` + `TOKENIZER_TRIGRAM`
-and the bundled-driver FTS guarantee (developer.android.com); iOS
-home-screen web apps are exempt from Safari's 7-day storage wipe and can
-use `navigator.storage.persist()` (WebKit policy); Thadou orthography is
-basic Latin (Thadou-Kuki Literature Society uniform spelling guide).
+Carried from v2 (Zaideih, Rongmei Hymnal, OpenSongApp,
+android-songbook, ChordBook/ChordPro, SDA Kinyarwanda, Amharic Widase) —
+what we take and avoid from each is unchanged; see git history for the
+v2 table. Two reference facts were re-verified for v3 and corrected:
+
+- **Zaideih's corpus is a years-long process**, not a launch asset: it
+  has run since ~2006/07 with listener-corrected lyrics and a public
+  rights-holder takedown route. Its lesson for Phase 1B is sequencing,
+  not envy.
+- **Rongmei ships books incrementally at any size** (1,565 songs across
+  4 collections, the smallest 36) with whole-corpus CI validation and an
+  explicit "repo presence ≠ permission" policy. We mirror both.
+
+Platform facts verified from official sources (2026-12-01/02):
+- **Room 3.0 is stable** (3.0.0 on 2026-07-01; 3.0.3 current). `@Fts5`
+  and `TOKENIZER_TRIGRAM` exist only there — the v2 plan's claim that
+  Room 2.x offered them was wrong and cost two red CI runs (D-16).
+- **KSP is decoupled from Kotlin versions since KSP 2.3.0**; KSP 2.3.14
+  supports KGP 2.3.20–2.4.x (D-18).
+- **AGP 9.5 has built-in Kotlin**; applying the Kotlin Android plugin is
+  a hard error (CI run #1). AGP 9.6 will require Gradle ≥ 9.8.2.
+- **iOS PWA storage**: quotas are a share of disk (≈60% per origin on
+  iOS 17+), not the old 50 MB cap; installed home-screen apps are exempt
+  from Safari's 7-day eviction; there is no install prompt, so the PWA
+  must teach Share → Add to Home Screen (§10).
+- **Emulator images**: API 36 offers `google_apis` x86_64 (no
+  `default;x86_64`); API 37 images exist only as `google_apis_ps16k` —
+  the CI matrix changes if targetSdk moves to 37.
+- Play facts (only if Play is ever used, §10): target API 36+ required
+  since 2026-08-31; closed test for new personal accounts = 12 testers
+  × 14 days; $25 one-time fee.
 
 ## 4. Data design
 
-### 4.1 Hard rules (AGENTS.md material)
+### 4.1 Hard rules (AGENTS.md material — never break)
 
-1. Lyrics enter the repo only from: (a) the owner's own transcription from
-   printed books he owns, (b) contributions submitted for this project,
-   (c) public-domain sources. Never extracted or copied from another app.
+1. Lyrics enter the repo only from: (a) the owner's own transcription
+   from printed books he owns, (b) contributions submitted for this
+   project, (c) public-domain sources. **Never extracted or copied from
+   another app, in any form, under any filename.**
 2. A book is bundled in a release only when its `rightsStatus` is
-   `permission` or `public-domain`. `unsettled` books may live in the repo
-   as data-in-progress but the release build excludes them (CI checks).
+   `permission` or `public-domain`. `unsettled` books may live in the
+   repo as data-in-progress; the release build excludes them
+   automatically (D-21).
 3. Hymn IDs are **stable forever**: never reused, never renumbered. A
    withdrawn hymn keeps its ID and is marked `"status": "withdrawn"`.
-4. Data is plain JSON in the repo — no binary blobs, no encryption — so any
-   contributor can fix a typo with a PR.
+4. Data is plain JSON in the repo — no binary blobs, no encryption — so
+   any contributor can fix a typo with a PR.
 
 ### 4.2 Layout
 
@@ -92,6 +121,7 @@ data/
   books/
     houbungla/
       book.json            book meta + entry index (number → songId)
+      RIGHTS.md            per-book rights evidence (§4.4, for PD claims)
       songs/
         001-pakahi.json    one file per hymn text
         002-….json
@@ -101,13 +131,17 @@ data/
 
 A Gradle task (`packData`) validates and packs `data/` into a single
 `hymns-pack.json` asset at build time — the repo keeps reviewable
-per-song files, the APK ships one fast-loading file.
+per-song files, the APK ships one fast-loading file. The committed pack
+is a build artifact that CI keeps fresh (a CI step regenerates it and
+fails on drift).
 
 ### 4.3 Model (simplified Work/Text/Entry)
 
 One song file = one **Text** (a singable version in one language) of one
 **Work** (the hymn). A **Book** entry maps a printed number to a text.
-The same text in two books = one file, two entries.
+The same text in two books = one file, two entries. An **entry** —
+(bookId, number) — is the identity the app navigates and stores user
+data against (D-19).
 
 ```jsonc
 // songs/001-pakahi.json
@@ -118,7 +152,7 @@ The same text in two books = one file, two entries.
     "tune": "…", "meter": "8.7.8.7",
     "scripture": "Psalm 100",
     "topics": ["praise", "opening"],
-    "writer": { "name": "…", "alsoKnownAs": [] },
+    "writer": { "name": "…", "alsoKnownAs": [] },   // D-20 person object
     "composer": { "name": "…" }
   },
   "language": "thadou",
@@ -143,157 +177,256 @@ The same text in two books = one file, two entries.
 }
 ```
 
-### 4.4 Data entry workflow (the real project — plan for it)
+### 4.4 Where the hymns come from (acquisition — the real project)
+
+The corpus is the project; the app is the easy half. Three legitimate
+routes, pursued in parallel so no single inbox can stall the corpus:
+
+**Route 1 — permission.** The printed books (Houbungla, Ladeilhen,
+La Chom) trace to more than one church body, so the ask goes to three
+doors in the same week: the **KBC (India) Literature and Publication
+Board** (kbcliterature@gmail.com — the address KBC itself publishes),
+the **KCC Labu Committee**, and the **Thadou Baptist Association**.
+The ask is narrow and written: non-exclusive, free distribution,
+unmodified texts, attribution, takedown on request, corrections shared
+back. A grant is recorded in DECISIONS.md and the book's `rightsStatus`
+becomes `permission`. Silence is not a blocker — it just means the
+other routes carry v1.0.
+
+**Route 2 — public domain.** The first Thadou hymnal, *Pathen La*
+(compiled by Ngulhao Thomsong, d. 1945, with five collaborators), is
+the heritage seed: under the Indian Copyright Act (life + 60),
+Thomsong's own works and translations are public domain since 2006.
+PD status is earned **per text**, never per book: a `RIGHTS.md` in the
+book's folder records, for each text, the author/translator, death
+date evidence, and why the printed edition adds no new rights. Texts
+whose translator or collaborator dates cannot be verified stay
+`unsettled`. (Verified negative, 2026-12-01: no Thadou hymnal exists on
+archive.org; DLI holdings are a 1927 primer and school textbooks with
+visibly corrupt OCR — neither is a shortcut.)
+
+**Route 3 — contributions and new compositions.** Community-submitted
+hymns with an explicit rights-grant line in the PR template ("I have
+the right to contribute this text and grant Kuki-Labu free
+distribution"). New compositions by living writers enter as
+`permission` with the grant on file.
+
+**What v1.0 ships:** *book 1 = whichever settled book is largest at
+gate time* — target 150–300 hymns at 100% pass-2 — never a named book
+waiting on an inbox. Books keep growing after v1.0 as data releases.
+
+### 4.5 Entry workflow and throughput
 
 1. **OCR-assisted import** (Zaideih pattern): photograph/scan a printed
    page → phone OCR (Google Lens / Live Text) → paste into
    `tool/ocr_import.py` → it splits at hymn numbers, emits draft song
-   files, and reports gaps (missing numbers, empty hymns). The tool is
-   **dry-run by default**; `--apply` writes files.
+   files with placeholder `draft-…` IDs, and reports gaps. Dry-run by
+   default. The editor assigns the permanent ID when adding the entry
+   to book.json — before merge, never after.
 2. **Pass 1 — entry:** OCR draft corrected against the printed page.
-3. **Pass 2 — proofread:** a different sitting (or second person) verifies
-   against the printed book; the song file's `proofread` field goes
-   `0 → 1 → 2`. Release gate: bundled books must be 100% pass-2.
-4. Contributors follow `docs/DATA.md` (format, naming, PR checklist).
+   Expect OCR to roughly halve labour vs typing, not eliminate it:
+   Thadou has no dictionary rescue, **apostrophes are load-bearing and
+   are the #1 correction class**, and solfa lines OCR into letter
+   salad (enter solfa by hand or skip it). Budget ≈8–15 min/page for
+   modern reprints, 15–25 for older print; 1920s material may be
+   faster typed than corrected.
+3. **Pass 2 — proofread:** a different sitting (or second person)
+   verifies against the printed book; `proofread` goes 0 → 1 → 2.
+   Release gate: bundled books are 100% pass-2. Pass 2 is the long
+   pole — a maintainer can review ≈100 hymns/week sustained.
+4. **Pipeline mechanics:** work is claimed in tracking issues by page
+   range; PRs carry 8–10 hymns each with a page photo as evidence;
+   contributors follow docs/DATA.md.
 
-### 4.5 Search normalization
+Measured-shape estimates (assumptions stated, not promises): with OCR
+assistance, entry + pass-2 ≈ **15 person-days per 300 hymns, 28 per
+600, 47 per 1,000** (typing instead: ≈31/61/101). A solo owner at
+2 person-days/week lands 300 hymns in ≈8 weeks; a 5-person team at
+5 person-days/week in ≈3 weeks.
+
+### 4.6 Search normalization
 
 Thadou spelling varies by dialect and era (e.g. Aw/O variants). Rules:
-- Index both the printed text and a normalized form (lowercase, punctuation
-  stripped, variant map from `data/normalization.json` applied).
+- Index both the printed text and a normalized form (lowercase,
+  punctuation stripped, variant map from `data/normalization.json`
+  applied). Writer `alsoKnownAs` variants fold into the index (D-20).
 - The FTS5 **trigram** index runs over the normalized full text, so
-  substring and partial-word matches work; ranking (§6.4) restores order.
-- `normalization.json` is data, not code: dialect fixes ship as data PRs,
-  each with a golden-search test added in the same PR (§8.3).
+  substring and partial-word matches work; ranking (§6.4) restores
+  order. Trigram needs ≥ 3 normalized characters — shorter queries
+  return nothing, by design, and number-jump covers the short-query
+  case (a bare number is a jump, not a search).
+- `normalization.json` is data, not code: dialect fixes ship as data
+  PRs, each with golden-search cases added in the same PR (§8.3 of
+  docs/HARNESS.md). It ships empty until real dialect data arrives —
+  inventing variants without a corpus would be guessing.
 
 ## 5. Features
 
-Each feature lists its acceptance criteria (AC). "Gate" = the check that
-must pass before the feature ships; a failed gate is recorded in
+Each feature lists its acceptance criteria (AC). "Gate" = the check
+that must pass before the feature ships; a failed gate is recorded in
 DECISIONS.md and the feature stays off — the owner's house rule.
+Status notes are as of Plan v3 (2026-12-02).
 
 ### 5.1 MVP (v1.0)
 
 **`library`** — Book picker + hymn list (by number / A–Z toggle).
 AC: 600-hymn list scrolls at 60 fps on a 2 GB RAM device; book switch
 < 300 ms; numbering gaps shown honestly (no fake renumbering).
+*Status: built; the two performance budgets are unmeasured until the
+search-spike corpus exists (Phase 0).*
 
-**`number-jump`** — A number pad / typed number opens the hymn directly;
-in search, `HB 145` or `Houbungla 145` also jumps (Zaideih pattern).
+**`number-jump`** — A number pad / typed number opens the hymn
+directly; in search, `HB 145` or a bare number also jumps.
 AC: from cold start, hymn open in ≤ 3 taps or one typed number + Enter.
+*Status: built (library dialog + search parsing).*
 
 **`reader`** — Verses and chorus (chorus repeated visually after each
 verse when `chorusAfterEachVerse`), text size 16–34 sp in 6 steps,
 line height 1.5, Light / Dark (AMOLED black) / Sepia themes,
-keep-screen-on toggle, swipe or tap-edge for prev/next hymn.
+keep-screen-on toggle, prev/next to the **adjacent existing** hymn
+(stepping over numbering gaps, D-19).
 AC: max text size + system font scale 200% → no clipped or overlapping
 text (Compose UI test); reader works fully in airplane mode.
+*Status: built except swipe / tap-edge paging and long-press verse
+share — both are Phase 2 completion tasks, not v1.0 blockers; the
+clipping UI test is a Phase 2 task in docs/HARNESS.md.*
 
 **`search`** — One box over number, title, first line, any lyric line,
-writer. Ranked: exact number > title > first line > lyric line; matched
-line shown as snippet with the match highlighted.
-AC: golden set (§8.3) top-3 accuracy ≥ 90%; query latency < 50 ms on the
-device profile; empty state suggests spelling variants ("did you mean").
+writer. Ranked: exact number > title > first line > lyric line.
+AC: golden set (docs/HARNESS.md) top-3 accuracy ≥ 90%; query latency
+< 50 ms on the device profile.
+*Status: ranking tiers built. Three AC gaps are Phase 3 completion
+tasks: the snippet must show the **real lyric line** (today it shows
+normalized text) with the match **highlighted**, and an empty result
+should offer spelling-variant suggestions ("did you mean").*
 
-**`favourites`** — Star/unstar anywhere; favourites screen sorted by book
-+ number. **`history`** — last 100 viewed, clearable.
-AC: both survive app restart and data-pack updates (keyed by stable IDs).
+**`favourites`** — Star/unstar anywhere; favourites screen sorted by
+book + number. **`history`** — last 100 viewed, clearable.
+AC: both survive app restart and data-pack updates (keyed by entry,
+D-19); a favourite whose hymn is withdrawn is shown greyed and
+removable, not silently dropped.
+*Status: built, including book + number order; the withdrawn-hymn
+display is a Phase 4 completion task.*
 
 **`settings`** — Theme, default text size, keep-screen-on default,
-about screen (app version, data version, rights/credits per book).
+About screen (app version from the build — never a hardcoded string —
+data version, rights/credits per book, "report a lyric error" link,
+and any data-import failure, shown instead of crashing).
+*Status: built except per-book rights/credits and the lyric-error
+link — Phase 4 completion tasks.*
 
-**MVP gate:** Phases 0–4 complete; book 1 data 100% pass-2 proofread;
-golden search ≥ 90%; manual device pass (§8.4) clean → tag v1.0.0.
+**MVP gate:** Phases 0–4 complete (including the completion tasks
+above); book 1 (§4.4) at 100% pass-2; golden search ≥ 90%; manual
+device pass (docs/HARNESS.md) clean → tag v1.0.0.
 
 ### 5.2 v1.1
 
-- **`auto-scroll`** — smooth scroll, speed slider, pause on touch, resume
-  after 3 s idle. Gate: no jank on device profile at max text size.
-- **`setlists`** — named lists, reorder, per-item notes, share/import as
-  JSON (OpenSongApp's variations idea, simplified).
+- **`auto-scroll`** — smooth scroll, speed slider, pause on touch,
+  resume after 3 s idle. Gate: no jank on device profile at max text.
+- **`setlists`** — named lists, reorder, per-item notes, share/import
+  as JSON. List items key on entries (D-19), like favourites.
 - **`share-card`** — hymn → image card, project name only, no ads/links.
 - **`occasions`** — browse by topic tags (Christmas, Easter, funeral…).
-- **`update-check`** — optional, off by default: compares a `version.json`
-  on GitHub Pages and tells the user a newer APK exists (GitHub has no
-  auto-update; this is the honest substitute).
+- **`update-check`** — optional, off by default: compares a
+  `version.json` on GitHub Pages and tells the user a newer APK exists
+  (GitHub has no auto-update; this is the honest substitute). This is
+  the first network code in the app and lands as its own reviewed task.
 
 ### 5.3 v1.2+ (only on demand)
 
-- **`presentation-mode`** — fullscreen huge text, verse-by-verse advance,
-  second screen via Android Presentation API / Chromecast if feasible.
+- **`presentation-mode`** — fullscreen huge text, verse-by-verse
+  advance, second screen via Android Presentation API / Chromecast
+  if feasible.
 - **`data-packs`** — downloadable data updates between app releases
-  (same pack format as the bundled asset, signature-checked).
+  (same pack format, signature-checked).
 - **`tunes`** — solfa display toggle; tune audio where recordings are
   contributed with rights settled.
 - **`web-pwa`** — §10.
 
 ### 5.4 Non-goals
 
-No screenshot/share blocking (sharing hymns is the point) · no accounts ·
-no ads · no analytics/crash SDKs · no social feed, chat, or notifications ·
-no chord/transpose tooling in v1.x (if ever: ChordPro, per §3).
+No screenshot/share blocking (sharing hymns is the point) · no
+accounts · no ads · no analytics/crash SDKs · no social feed, chat, or
+notifications · no chord/transpose tooling in v1.x (if ever: ChordPro).
 
 ## 6. Architecture
+
+Detail lives in docs/ARCHITECTURE.md; this section is the summary.
 
 ### 6.1 Layers and packages (single module `app`)
 
 ```
-app/src/main/java/com/kukilabu/        (package name: Phase 0 decision)
-  MainActivity.kt                      single activity, Compose NavHost
+app/src/main/java/com/kukilabu/        (source root; applicationId is
+  MainActivity.kt                       com.kukilabu.app — D-17)
   ui/
-    theme/      tokens as code (§7.4): colors, type scale, spacing
+    theme/      tokens as code (docs/DESIGN.md)
     library/    reader/    search/     favourites/
-    lists/      settings/  components/ (shared composables)
+    settings/   (lists/ joins with setlists in v1.1)
   domain/       PURE Kotlin, no Android imports:
-    model/      Hymn, Book, Entry, SearchHit
-    Normalize.kt  SearchRank.kt  SetlistLogic.kt
+    model/      Work/Text/Entry models, EntryKey, SearchHit
+    Normalize.kt  SearchRank.kt  NumberJump.kt
   data/
     HymnRepository.kt                  only door to storage
-    db/         Room: HymnDb, DAOs, FtsEntity (@Fts5, trigram)
-    pack/       pack parser + atomic importer (§6.3)
-    prefs/      DataStore for settings + user state meta
+    db/         Room: HymnDb (+ FTS5 raw DDL, D-16), UserDb
+    pack/       pack parser + transactional importer (§6.3)
+    prefs/      DataStore for settings
   di/AppContainer.kt                   manual DI, constructor injection
 app/src/test/        unit tests (domain + data logic, JVM)
-app/src/androidTest/ Compose UI tests + import instrumentation test
+app/src/androidTest/ Compose UI tests (docs/HARNESS.md)
 ```
 
-Rules: UI never touches Room directly (repository only); `domain` never
-imports Android; ViewModels expose one immutable `StateFlow<UiState>` per
-screen; navigation arguments carry stable hymn IDs, never row positions.
+Rules: UI never touches Room directly (repository only — and the
+container keeps the databases private to the data layer); `domain`
+never imports Android; ViewModels expose StateFlows the UI collects
+(never `.value` reads inside composition — CI run #8's lint lesson);
+navigation arguments carry **entry keys (bookId + number)**, never row
+positions or bare text IDs (D-19).
 
-### 6.2 Database schema (sketch)
+### 6.2 Database schema
 
-- `hymns(id TEXT PK, bookId, number, title, firstLine, bodyJson, …)` —
-  content table, replaced wholesale on data updates.
-- `hymns_fts` — `@Fts5(tokenizer = TOKENIZER_TRIGRAM)` virtual table over
-  normalized `title + firstLine + allLines + writer`, `contentEntity`
-  linked to `hymns`.
-- `favourites(hymnId TEXT PK, addedAt)`, `history(hymnId PK, viewedAt)`
-  (pruned to 100), `lists(id, name, createdAt)`,
-  `list_items(listId, hymnId, position, note)` — **user tables, never
-  touched by content updates**; they reference stable IDs, and the UI
-  tolerates a withdrawn hymn (shown greyed, removable).
-- Room `BundledSQLiteDriver` (D-6); Room schema exported to
-  `app/schemas/` and committed (migration tests read them).
+- `hymns(rowid PK, id, bookId, number, title, firstLine, writer,
+  normalizedBody, bodyJson)` — content table, replaced wholesale on
+  data updates. The text `id` is deliberately **not** unique: one text
+  legitimately has one row per book entry.
+- `hymns_fts` — FTS5 virtual table (external content, trigram) over
+  `normalizedBody`, created by raw DDL with sync triggers (D-16).
+- `favourites(bookId, number, addedAt)`, `history(bookId, number,
+  viewedAt)` — **user tables in their own database file**, entry-keyed
+  (D-19), history pruned to 100. Setlist tables join in v1.1.
+- Room schema is exported (`exportSchema = true`); CI uploads the
+  generated schemas as an artifact, and committing them under
+  `app/schemas/` is a standing task in docs/HARNESS.md — migration
+  tests read them once they exist.
 
-### 6.3 Import and updates (atomic, Auto-Flow-style)
+### 6.3 Import and updates
 
 First launch (and any launch where bundled `dataVersion` > stored):
-parse pack → validate (schema + counts) → write into a **staging**
-database file → swap files → rebuild FTS → mark version. Any failure
-leaves the previous database untouched and the app usable on old data;
-the failure is logged and shown on the About screen. User tables live in
-a **separate database file** so content swaps can never endanger them.
+parse pack → import into hymns.db in **one transaction** (a failed
+import leaves the previous data untouched) → mark version. A pack that
+fails to parse is caught at startup: the app opens on whatever data it
+already has and the failure is shown on the About screen — never a
+crash. User tables live in a **separate database file** so content
+replacement can never endanger them (D-12). The staging-file swap from
+v2 is retired: the transactional importer is the shipped design, and
+the import-spike (Phase 0) either proves a case for the swap or closes
+the question with a DECISIONS entry.
 
 ### 6.4 Search design
 
-1. If the query parses as `[book-code] number` or a bare number → direct
-   jump candidate ranked first.
-2. Normalize the query (§4.5); FTS5 trigram `MATCH` over `hymns_fts`.
-3. Rank in `domain/SearchRank.kt`: tier (number/title/first-line/line) →
-   BM25 within tier → shorter distance from line start wins ties.
-4. Snippet = the matched line, highlighted; for title matches, first line.
-All ranking logic is pure Kotlin with golden tests (§8.3).
+1. If the query parses as `[book-code] number` or a bare number → the
+   jump candidate ranks first (tier 0).
+2. Normalize the query (§4.6); queries under 3 normalized characters
+   return nothing (trigram floor).
+3. FTS5 trigram `MATCH` (the query as a quoted phrase — word-order
+   variants of a multi-word query therefore match less well; loosening
+   this is a Phase 3 task judged by the golden set, not by taste).
+4. Rank in `domain/SearchRank.kt`: tier (number/title/first-line/line/
+   writer) → within-tier order. The v2 spec's BM25 hand-off and
+   line-start-distance tiebreak are **not** implemented — the FTS
+   candidate carries no score today; implementing or formally dropping
+   them is a Phase 3 decision taken with golden-set evidence.
+5. Snippet = the matched line (see the Phase 3 completion task in
+   §5.1: real line + highlighting).
 
 ### 6.5 Performance budgets (gates, measured on the device profile)
 
@@ -301,236 +434,153 @@ All ranking logic is pure Kotlin with golden tests (§8.3).
 |--------|--------|
 | Cold start to interactive list | < 1.5 s |
 | Search latency (600 hymns) | < 50 ms |
-| First-launch import | < 3 s, with progress UI |
-| APK size | < 15 MB (text app; fonts are the big item) |
+| First-launch import | < 3 s |
+| APK size | < 15 MB (text app; the bundled font is the big item) |
 | Reader scroll / auto-scroll | 60 fps at max text size |
+
+None of these has been measured yet — there is no 600-hymn corpus and
+no device pass on record. They stay in the plan as gates, and
+docs/HARNESS.md tracks which are armed.
 
 ### 6.6 Dependencies (pinned in `gradle/libs.versions.toml`)
 
 Compose BOM 2026.11.01 · Room (runtime, ktx, compiler via KSP) +
 `androidx.sqlite-bundled` · DataStore · Navigation Compose ·
-kotlinx-serialization (pack parsing) · JUnit + kotlin-test + Compose
-UI test + Room testing (tests only). **No new dependency without a
-DECISIONS.md line** (owner's rule). No DI framework, no image loader,
-no network stack in v1.0 — the app has no network code at all until
-`update-check`/`data-packs`, which is itself a reviewable security fact.
+kotlinx-serialization 1.13.0 (pack parsing) · JUnit + Compose UI test
+(tests only). **No new dependency without a DECISIONS.md line.**
+`kotlin-test` and `room-testing` were removed as unused (2026-12-02);
+room-testing returns with the Phase 8 migration tests. No DI
+framework, no image loader, no network stack in v1.0 — the app has no
+network permission at all until `update-check`/`data-packs`, which is
+itself a reviewable security fact.
 
 ## 7. Design
 
-### 7.1 Principles
+Design lives in docs/DESIGN.md: principles (readability beats beauty;
+number-first navigation; one hand, big targets; calm surface), the
+navigation model (4 tabs — Library · Search · Favourites · Settings —
+reader pushed over any tab), per-screen specs, the token sets (Light /
+Dark true-black / Sepia; reader contrast ≥ 7:1; type scale 16–34 sp),
+and accessibility rules. Visual design is the design owner's lane;
+this plan and DESIGN.md record the constraints and the token wiring,
+and code changes to `ui/theme/` follow DESIGN.md.
 
-1. **Readability beats beauty.** This app is read aloud, at arm's length,
-   in dim or glaring light, by tired eyes. Every design choice is tested
-   against the Elder persona first.
-2. **Number-first navigation.** In church, hymns are found by number.
-   The number path is always the shortest path.
-3. **One hand, big targets.** All primary actions ≥ 48 dp, reachable in
-   the lower two-thirds of the screen.
-4. **Calm surface.** No cards-within-cards, no gradients, no motion that
-   isn't helping someone follow the words.
+## 8. Harness
 
-### 7.2 Navigation
-
-Bottom navigation, 4 tabs: **Library · Search · Favourites · Settings**
-(History lives inside Favourites as a segment; Setlists join the bottom
-bar in v1.1 by replacing nothing — they live under Library's overflow
-until usage justifies a tab; decision recorded when it happens).
-Reader is a pushed screen over any tab, with prev/next hymn controls.
-
-### 7.3 Screen specs (essentials)
-
-- **Library:** book chips on top (Houbungla / Ladeilhen / …), segmented
-  sort (Number | A–Z), list rows = big number, title, first line small;
-  a persistent number-jump button opens a number pad sheet.
-- **Reader:** hymn number + title header (small), body text at user size,
-  chorus block visually distinct (left rule + "Chorus" label, repeated
-  per §5.1), verse numbers in the margin; bottom bar: prev, text-size,
-  favourite star, next; tap edges = page prev/next; long-press a verse
-  to share it as text.
-- **Search:** single field, keyboard opens immediately, results stream
-  as you type (debounced 120 ms), each result shows its tier (number /
-  title / line snippet highlighted); recent searches under the field.
-- **Favourites:** two segments (Favourites | History); swipe to remove;
-  empty states teach the star gesture in one line.
-- **Settings:** theme (Light/Dark/Sepia/System for Light-Dark), text
-  size slider with live preview line, keep-screen-on, About (versions,
-  book credits and rights, data version, "report a lyric error" → opens
-  the GitHub issue template URL).
-
-### 7.4 Tokens and typography
-
-- Type: bundled font (D-7); reader scale 16/19/22/26/30/34 sp, line
-  height 1.5, paragraph (verse) spacing 0.75 em, chorus indent 1 em.
-  UI text follows Material 3 type scale; the app respects system font
-  scale up to 200% without clipping (tested, §8.3).
-- Themes as token sets in `ui/theme/`: Light (paper white, ink #1A1A1A),
-  Dark (true black #000 background for AMOLED, soft white text), Sepia
-  (paper #F4ECD8, ink #3B2F2F). Accent per theme, contrast ≥ 4.5:1 for
-  body text, ≥ 7:1 in the reader body (stricter than WCAG AA — elders).
-- Icon: a simple open-book + music-note mark, drawn as vector; adaptive
-  icon with safe-zone margins; splash = icon on theme background, no
-  text. All artwork is original or public-domain — no stock hymn art.
-
-### 7.5 Accessibility
-
-TalkBack semantics on every control (content descriptions in English,
-hymn content read as text); focus order follows reading order; no
-information by color alone (chorus is labelled, not just tinted);
-reduced-motion respect for auto-scroll start/stop; all gestures have a
-button alternative (tap-edge paging ↔ visible prev/next buttons).
-
-## 8. Harness (how AI-written code stays trustworthy)
-
-The owner directs, AI writes, the harness verifies. This section is the
-project's immune system — sized for a small app, held to Auto-Flow
-standards.
-
-### 8.1 Repo layout
-
-```
-Kuki-Labu/
-  README.md            storefront: what, screenshots, install guide,
-                       download link, code-vs-lyrics license note
-  LICENSE              code license (D-10)
-  AGENTS.md            hard rules (§8.2) — read by every AI session
-  docs/
-    PLAN.md  DECISIONS.md  GLOSSARY.md  DATA.md (contributor guide)
-  data/                §4.2 layout + normalization.json
-  tool/
-    ocr_import.py      dry-run by default, --apply writes
-    validate_data.py   schema + corpus checks (§8.3)
-    pack_data.py       builds hymns-pack.json (also run by Gradle task)
-  app/                 the Android app (§6.1)
-  web/                 PWA (Phase 7, §10)
-  .github/
-    workflows/ci.yml        every PR
-    workflows/release.yml   on version tag
-    ISSUE_TEMPLATE/lyric-error.md, feature-request.md
-    PULL_REQUEST_TEMPLATE.md  (task restated, tests, PLAN.md updated?)
-```
-
-### 8.2 AGENTS.md rules (adapted from Auto-Flow, scaled down)
-
-- Data rules (§4.1) are hard rules; a book with unsettled rights never
-  enters a release build.
-- One task = one branch (`work/<slug>`) = one PR; ~400 changed lines max;
-  restate task + files + plan section before coding; ambiguities go to
-  PLAN.md Open Questions, never guessed.
-- Feature names in code, comments, commits and docs — no work-label IDs
-  (GLOSSARY.md is the map). Decision numbers (D-n) live only in
-  DECISIONS.md and PLAN.md's decision table.
-- `domain/` stays pure Kotlin; UI never bypasses the repository; no new
-  dependency without a DECISIONS line; no network code in v1.0.
-- Every task lands with tests; PLAN.md checkboxes updated in the same PR;
-  `./gradlew lint test assembleDebug` green locally before pushing.
-- Commits: `phase<n>(<area>): <summary>` (owner's format).
-
-### 8.3 Test harness
-
-| Layer | What | Where / gate |
-|-------|------|--------------|
-| Unit (JVM) | Normalize, SearchRank tiers, setlist logic, pack parser, ID/entry integrity | `app/src/test` — CI required |
-| Golden search | `test-data/golden-search.tsv`: query → expected top-3 IDs; ≥ 40 queries incl. misspellings + Aw/O variants; grows with every normalization PR | CI required; release gate ≥ 90% top-3 (§5.1) |
-| Data validation | `validate_data.py`: JSON schema, duplicate numbers per book, numbering-gap report, entries ↔ files bijection, orphan songs, `proofread` completeness, rights gate for release books | CI on every PR touching `data/`; release build fails if a bundled book is not 100% pass-2 |
-| Room migration | schema JSONs committed; migration test from every shipped schema version | CI required once v1.0 ships |
-| Compose UI | reader at max text + 200% font scale (no clipping), 600-item list scroll, number-jump flow, favourite persistence across restart | `androidTest` on emulator in CI (API 24 and API 36 images) |
-| PWA (Phase 7) | offline load, storage persistence, search parity golden set (same TSV) | CI when `web/` exists |
-
-### 8.4 Manual device pass (before every release tag)
-
-Oldest available phone · airplane mode · bright sunlight + dim room ·
-elder checklist: find hymn 1, hymn by called number, a lyric-line
-search, star it, change text size to max, read a full hymn with
-auto-scroll (v1.1+). Any failure blocks the tag and becomes a task.
-
-### 8.5 CI pipeline
-
-- **PR:** data validation (if `data/` touched) → `lint` → unit tests →
-  `assembleDebug` → emulator UI tests (API 24 + 36). All green to merge.
-- **Tag `v*`:** full PR pipeline → `assembleRelease` (signed, §9) →
-  SHA-256 of the APK computed → draft GitHub Release with APK +
-  checksums + generated release notes (features + data changes +
-  proofread stats from the validator).
-
-### 8.6 Definition of Done (per task)
-
-Plan section referenced · code + tests in one PR · CI green · PLAN.md
-and GLOSSARY.md updated · no TODO without an issue reference · data
-changes carry validator output in the PR description.
+How AI-written code stays trustworthy lives in docs/HARNESS.md: the
+test layers and which gates are armed, the golden-search harness, the
+CI pipeline as it actually runs, the eight CI lessons from runs #1–#8
+(also in AGENTS.md), the manual device pass, and the definition of
+done. Two facts belong here because they shape everything else:
+**CI was red for its first eight runs and every lesson is now written
+down**, and **the ui-tests CI job currently runs an empty instrumented
+suite** — its green proves the emulator boots, nothing more, until the
+Phase 2/3 instrumented tests land.
 
 ## 9. Distribution — GitHub-first
 
 - **Versioning:** semver for the app (`v1.0.0`), independent
   `dataVersion` (integer) for the hymn pack; both shown on About.
-- **Signing:** keystore generated once, stored offline (owner's machine +
-  one encrypted backup); CI signing via repository secrets is allowed
-  only with the keystore encrypted — the plain keystore never enters
-  the repo or CI logs (D-11).
-- **Release flow:** merge → tag → release workflow (§8.5) → publish the
-  draft after the §8.4 device pass → announce in README's Releases link.
+- **Signing:** keystore generated once, stored offline (owner's
+  machine + one encrypted backup + one off-site); CI signing via
+  repository secrets with the keystore base64-encoded — the plain
+  keystore never enters the repo or CI logs (D-11). Backup existence
+  and a test restore are owner checkboxes in Phase 0, with dates.
+- **Release flow:** releases are cut **by the release workflow only**
+  (D-21): tag `v*` → validate → unit tests → signed
+  `assembleRelease -PreleasePack` (settled books only) → SHA-256 →
+  draft GitHub Release with notes taken from CHANGELOG.md → owner
+  publishes after the device pass (docs/HARNESS.md).
 - **User install guide** (README + a one-page site on Pages): download
-  APK → allow installs for the browser/files app → install. Written in
-  English + Thadou, with screenshots; assumes first-time sideloaders.
-- **Updates:** no auto-update on GitHub — the app's optional
-  `update-check` (§5.2) plus a "Latest release" link in About are the
-  honest mechanism. Users on very old versions still open fine (data
-  format is forward-tolerant: unknown JSON fields are ignored).
+  APK → allow installs for the browser/files app → install. English +
+  Thadou, with screenshots; assumes first-time sideloaders. A release
+  task, scheduled with v1.0.
+- **Updates:** no auto-update on GitHub — the optional `update-check`
+  (§5.2) plus a "Latest release" link in About are the honest
+  mechanism. Old versions still open fine (data format is
+  forward-tolerant: unknown JSON fields are ignored).
 
 ## 10. Web version (PWA) and the optional Play path
 
-**PWA (Phase 7):** static site in `web/`, zero-build vanilla JS (Rongmei
-pattern): `manifest.json` + service worker caches the app shell **and**
-the packed hymn JSON (a few MB — iOS quotas are disk-share based, not
-the mythical 50 MB); `navigator.storage.persist()` requested on first
-run. iOS facts that shape the design: home-screen web apps keep their
-own storage counter (exempt from Safari's 7-day wipe) as long as the app
-is opened occasionally; there is no install prompt on iOS, so the site
-must teach Share → Add to Home Screen in one illustrated step. Search
-in the PWA reuses the same normalization data and must pass the same
-golden-search TSV (client-side substring index is fine at this corpus
-size). Hosted on GitHub Pages from this repo.
+**PWA (Phase 7):** static site in `web/`, zero-build vanilla JS
+(Rongmei pattern): `manifest.json` + service worker caches the app
+shell **and** the packed hymn JSON (a few MB — iOS quotas are a share
+of disk, §3). `navigator.storage.persist()` requested on first run.
+iOS has no install prompt, so the site teaches Share → Add to Home
+Screen in one illustrated step; home-screen apps are exempt from
+Safari's 7-day storage eviction. Search reuses the same normalization
+data and must pass the same golden-search TSV (client-side substring
+index is fine at this corpus size). Hosted on GitHub Pages.
 
-**Play Store (optional, only if the owner ever wants it):** verified
-requirements (2026-12-01): target API 36+ (already satisfied, D-4), AAB
-upload + Play App Signing, $25 one-time developer fee, and — for a new
-personal account — a closed test with **12 testers opted in for 14
-days** before production access. Kept here so the option stays cheap;
-nothing in v1.x depends on it.
+**Play Store (optional, only if the owner ever wants it):**
+requirements verified 2026-12-01: target API 36+ (satisfied, D-4), AAB
++ Play App Signing, $25 one-time fee, closed test 12 testers × 14
+days for new personal accounts. Nothing in v1.x depends on it.
 
 ## 11. Phases
 
-### Phase 0 — Setup, harness, spikes
-- [ ] Repo scaffolding: Gradle project (versions per D-5), single module,
-      CI (§8.5 PR pipeline), `.github` templates, LICENSE
-- [ ] Docs set: PLAN (this file), DECISIONS (D-1…D-11 entered),
-      GLOSSARY, DATA.md skeleton, AGENTS.md (§8.2)
-- [ ] Decide: package name, code license (Apache-2.0 vs MIT), UI language
-      (English UI + Thadou content recommended; UI strings externalized
-      either way)
-- [ ] Spike `search-spike`: Room + BundledSQLiteDriver + FTS5 trigram
-      over 600 dummy hymns — gate: < 50 ms queries on the device profile
-- [ ] Spike `import-spike`: pack → staging DB → swap (§6.3) with a
-      corruption test (truncated pack leaves old DB working)
-- [ ] Design tokens v1 (§7.4) + icon/splash originals
+Checkbox state is honest as of 2026-12-02 (D-24: checkboxes move in
+the same commit as the work).
 
-### Phase 1 — Data pipeline
-- [ ] `data-schema`: JSON schemas + `validate_data.py` (§8.3) in CI
-- [ ] `ocr-import`: `tool/ocr_import.py` (dry-run default) + gap report
-- [ ] `data-entry-1`: book 1 entered (OCR + pass 1); `proofread-1`:
-      pass 2 to 100% (release gate, §5.1)
-- [ ] `pack-data`: pack builder + Gradle `packData` task; rights gate in
-      the release variant (unsettled books excluded automatically)
+### Phase 0 — Setup, harness, spikes
+- [x] Repo scaffolding: Gradle project (versions per D-5/D-18), single
+      module, CI pipeline, `.github` templates, LICENSE (Apache-2.0)
+- [x] Docs set: PLAN, DECISIONS (D-1…D-24), GLOSSARY, DATA.md, AGENTS.md
+- [x] Decide: package identity (D-17), code license (Apache-2.0),
+      UI language (English UI, strings externalized — D-13)
+- [ ] Spike `search-spike`: FTS5 trigram over 600 dummy hymns —
+      gate: < 50 ms queries on the device profile. (The production
+      search path was built directly; this spike now exists to arm
+      the §6.5 budgets. Run it, or retire the budgets with a
+      DECISIONS entry.)
+- [ ] Spike `import-spike`: corruption test (truncated pack leaves
+      old data working — the failure path is built; the test is not)
+      and a final call on the staging swap (§6.3)
+- [ ] Design tokens v1 + icon (done in code) — splash screen remains
+- [ ] Owner: keystore backups exist in two places + test restore,
+      recorded here with a date when done
+
+### Phase 1A — Data pipeline (tooling)
+- [x] `data-schema`: `validate_data.py` (schema + corpus checks) in CI
+      on every run; hand-rolled checks, no separate JSON-schema files
+- [x] `ocr-import`: `tool/ocr_import.py` (dry-run default, gap report,
+      draft IDs per §4.5)
+- [x] `pack-data`: pack builder + Gradle `packData`; release exclusion
+      wired end to end (D-21); CI pack-freshness check
+
+### Phase 1B — Data acquisition (the long pole; §4.4–4.5)
+- [ ] Permission letters sent to all three bodies (week 1); replies
+      recorded in DECISIONS.md
+- [ ] `heritage-corpus`: Pathen La texts with per-text RIGHTS.md
+      evidence, entered + pass-2
+- [ ] `data-entry-1` / `proofread-1`: book 1 (§4.4's rule) entered and
+      at 100% pass-2 — tracked per book in the data issues, counts
+      reported in CHANGELOG.md data notes
 
 ### Phase 2 — Core reading (MVP shell)
-- [ ] `library-ui` (§7.3) · `number-jump` · `reader-ui` (§5.1 ACs)
-- [ ] `db-import`: §6.3 importer + About-screen data version display
+- [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
+- [x] `db-import`: transactional importer + About data version +
+      import-failure surfacing
+- [ ] Completion: reader swipe / tap-edge paging; long-press verse
+      share; reader clipping UI test (max text + 200% font scale);
+      600-item scroll test once the spike corpus exists
 
 ### Phase 3 — Search
-- [ ] `search-ui` (§7.3) · `search-rank`: §6.4 ranking in `domain/`
-- [ ] `golden-search`: TSV harness (§8.3); gate ≥ 90% top-3
+- [x] `search-ui` · `search-rank` (tiers in `domain/`)
+- [ ] Completion: real-line snippets with highlighting; did-you-mean
+      suggestions; phrase-match loosening judged by the golden set;
+      BM25/tiebreak decision (§6.4)
+- [ ] `golden-search`: executable harness — a JVM test loads
+      `test-data/golden-search.tsv` (query → expected top-3), runs the
+      real ranking path against a fixture corpus, wired into CI;
+      TSV grows to ≥ 40 queries (misspellings + Aw/O variants) as the
+      corpus and `normalization.json` grow; release gate ≥ 90% top-3
 
 ### Phase 4 — Personal
-- [ ] `favourites` · `history` · `settings` (§5.1 ACs)
+- [x] `favourites` (book + number order) · `history` · `settings`
+- [ ] Completion: withdrawn-hymn display in favourites/history;
+      About per-book rights/credits; "report a lyric error" link;
+      first real instrumented tests (favourite persistence)
 
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
@@ -545,22 +595,38 @@ nothing in v1.x depends on it.
 ### Phase 7 — Web
 - [ ] `web-pwa` (§10) on GitHub Pages; golden-search parity in CI
 
+### Phase 8 — Room 3.0 migration (D-22, after v1.0)
+- [ ] Migrate to Room 3.0.3: artifacts → androidx.room3, DAOs all
+      suspend, callbacks/migrations → SQLiteConnection, `@Fts5`
+      entity replaces the raw DDL (or a DECISIONS entry keeps the
+      DDL), `@RawQuery` → RoomRawQuery
+- [ ] Gates: golden-search harness green before and after; migration
+      test from the committed v1/v2 schemas; full CI green
+
+### Pre-v1.0 hardening (scheduled, not a phase)
+- [ ] Enable R8 (D-15) + verify the release APK on the device pass
+- [ ] Keystore test restore verified (Phase 0 owner item)
+
 ## 12. Risks and open questions
 
-- **Data entry is the real project.** ~600+ hymns × two passes is weeks
-  of evenings; the app code is the easy half. OCR import (§4.4) and
-  early contributor recruitment (DATA.md) are the mitigations; the
-  schedule risk lives here, not in engineering.
-- **Rights.** Printed arrangements/translations can be owned even when
-  hymns feel traditional. The `rightsStatus` gate (§4.1) keeps releases
-  clean; a future KBC blessing/partnership would be recorded as a
-  decision, never assumed.
+- **Data is the schedule.** §4.5's throughput math says the corpus is
+  weeks of evenings even with OCR. The mitigations are structural:
+  three permission doors in parallel (§4.4), a PD heritage seed that
+  needs no inbox, and a v1.0 definition that follows the largest
+  settled book instead of a name.
+- **Rights.** Printed arrangements and translations can be owned even
+  when hymns feel traditional. The `rightsStatus` gate (§4.1) keeps
+  releases clean; a church body's blessing is recorded as a decision
+  when it arrives, never assumed before.
 - **Keystore loss = project death for installed users** (D-11). Two
   backups, one off-site, verified by a test restore before v1.0.
+- **A red CI that nobody watches.** Runs #1–#8 failed in eight
+  different ways while development continued; the lessons are in
+  AGENTS.md and docs/HARNESS.md, and CI status is checked via the API
+  after every push — a red main is treated as blocking (D-24).
 - **Scope creep.** Notifications, accounts and feedback chat made the
   reference app heavier without helping anyone sing. §5.4 stands.
-- Open questions for the owner: (1) package name; (2) code license —
-  Apache-2.0 or MIT; (3) UI language — English UI recommended, strings
-  externalized for a future Thadou UI; (4) first book — Houbungla
-  assumed; (5) one app with several books (recommended) vs per-book
-  apps.
+- Open questions: none blocking. Decided since v2: package identity
+  (D-17), license (Apache-2.0), UI language (D-13), first book (the
+  §4.4 rule, not a name), one app with several books (not per-book
+  apps).

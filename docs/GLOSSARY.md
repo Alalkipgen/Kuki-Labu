@@ -26,3 +26,6 @@ in docs/DECISIONS.md and the PLAN.md decision table.
 | ocr-import | OCR text → draft song files tool (dry-run by default) |
 | validate-data | Corpus validation gate (CI) |
 | golden-search | Fixed query→expected-results test set for search |
+| heritage-corpus | Public-domain Pathen La texts with per-text RIGHTS.md evidence (Phase 1B) |
+| room3-migration | The gated Room 3.0 upgrade (Phase 8) |
+| entry | One hymn text placed in one book at one number; (bookId, number) is its key |

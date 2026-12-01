@@ -1,6 +1,8 @@
 # AGENTS.md — hard rules for work in this repo
 
-Read docs/PLAN.md for the plan and docs/GLOSSARY.md for feature names.
+Read docs/PLAN.md for the plan, docs/ARCHITECTURE.md for how the app
+fits together, docs/HARNESS.md for the gates, docs/GLOSSARY.md for
+feature names.
 
 ## Data rules (never break)
 1. Lyrics enter the repo only from: (a) the owner's own transcription
@@ -8,26 +10,62 @@ Read docs/PLAN.md for the plan and docs/GLOSSARY.md for feature names.
    project, (c) public-domain sources. Never extracted or copied from
    another app, in any form, under any filename.
 2. A book whose rightsStatus is not "permission" or "public-domain" is
-   never bundled in a release build. The release variant enforces this
-   via pack-data; do not bypass it.
+   never bundled in a release build. The release rule is exclusion:
+   unsettled books may live in the repo; release builds pack with
+   `-PreleasePack` and leave them out (docs/DECISIONS.md). Do not
+   bypass it, and do not make unsettled books a build error either.
 3. Hymn IDs are stable forever: never reused, never renumbered. A
-   withdrawn hymn keeps its ID with "status": "withdrawn".
+   withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
+   carry placeholder `draft-…` IDs; the editor assigns the permanent
+   ID when adding the entry to book.json, before merge.
 4. Data is plain JSON in data/ — no binary blobs, no encryption.
 
 ## Workflow
-- One task = one branch (work/<feature-name>) = one PR; ~400 changed
-  lines max. Restate the task, files, and plan section before coding.
+- Feature work: one task = one branch (work/<feature-name>) = one PR,
+  ~400 changed lines max. Restate the task, files, and plan section
+  before coding.
+- Exception (docs/DECISIONS.md): build fixes that unblock a red CI may
+  land directly on main — a red main blocks everything. Check CI after
+  every push; red is blocking, not background noise.
 - Ambiguities go to PLAN.md Open Questions. Never guess silently.
 - Commit format: phase<n>(<area>): <summary>.
 - Every task lands with tests, updates PLAN.md checkboxes in the same
-  PR, and passes ./gradlew lint test assembleDebug locally first.
+  commit, and passes ./gradlew lint test assembleDebug (CI runs the
+  same; local Gradle may be unavailable in some environments — then
+  CI is the check, and the commit message says so).
 
 ## Code rules
-- domain/ is pure Kotlin: no Android imports, no I/O. All business rules
-  (normalization, ranking, list logic) live there and are unit-tested.
+- domain/ is pure Kotlin: no Android imports, no I/O. All business
+  rules (normalization, ranking, list logic) live there and are
+  unit-tested.
 - UI never touches Room directly; HymnRepository is the only door.
+- Navigation and user data key on the entry (bookId + number), never
+  the bare text ID — the same text can appear in several books.
+- Collect StateFlows in composition (collectAsState); never read
+  `.value` during composition, and side effects belong in
+  LaunchedEffect (CI run #8's lint error).
+- All UI strings live in res/values/strings.xml — no hardcoded UI
+  text in composables.
 - No new third-party dependency without a DECISIONS.md entry.
 - No network code in v1.0 (update-check and data-packs are later,
   separately reviewed features).
 - Feature names in code, comments and docs — no work-label IDs
-  (docs/GLOSSARY.md). Decision numbers appear only in DECISIONS.md.
+  (docs/GLOSSARY.md). Decision numbers appear only in DECISIONS.md
+  and PLAN.md's decision table — never in code or build-file
+  comments; point at the document instead ("see docs/DECISIONS.md").
+
+## CI lessons (learned the hard way, 2026-12-01/02 — full table in docs/HARNESS.md)
+- AGP 9 has built-in Kotlin: never apply the
+  `org.jetbrains.kotlin.android` plugin.
+- Room 2.x has no `@Fts5` — the FTS5 table is raw DDL + triggers
+  (docs/DECISIONS.md). Room 3.0 is a planned migration, not a bump.
+- kotlinx-serialization's property is `ignoreUnknownKeys`.
+- Compose text sizes use the `.sp` extension property, not a
+  function call.
+- Unit tests use JUnit 4 imports. The kotlin-test dependency is
+  removed on purpose — do not re-add it.
+- Emulator CI uses target `google_apis` + arch `x86_64` (there is no
+  `default;x86_64` image for API 36).
+- Manifest class names are fully qualified because the namespace
+  (com.kukilabu.app) differs from the source root (com.kukilabu).
+- Gradle Exec tasks use rootProject-absolute paths.
