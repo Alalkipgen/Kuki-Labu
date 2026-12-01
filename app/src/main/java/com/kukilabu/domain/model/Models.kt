@@ -1,0 +1,56 @@
+package com.kukilabu.domain.model
+
+/** A singable text of a hymn (one language version). See docs/PLAN.md §4.3. */
+data class HymnText(
+    val id: String,
+    val workTitle: String,
+    val tune: String?,
+    val meter: String?,
+    val scripture: String?,
+    val topics: List<String>,
+    val writer: String?,
+    val composer: String?,
+    val language: String,
+    val title: String,
+    val firstLine: String,
+    val verses: List<List<String>>,
+    val chorus: List<String>?,
+    val chorusAfterEachVerse: Boolean,
+    val solfa: String?,
+    val source: String,
+    val proofread: Int,
+    val status: String,
+) {
+    /** Every lyric line, verses and chorus flattened, in singing order. */
+    fun allLines(): List<String> = verses.flatten() + (chorus ?: emptyList())
+}
+
+/** A hymn as it appears in one book: the printed number plus its text. */
+data class HymnEntry(
+    val bookId: String,
+    val number: Int,
+    val text: HymnText,
+)
+
+data class BookInfo(
+    val id: String,
+    val title: String,
+    val edition: String?,
+    val rightsStatus: String,
+    val hymnCount: Int,
+)
+
+data class HymnSummary(
+    val id: String,
+    val bookId: String,
+    val number: Int,
+    val title: String,
+    val firstLine: String,
+)
+
+/** One ranked search result; tier 0 is best. See domain/SearchRank.kt. */
+data class SearchHit(
+    val summary: HymnSummary,
+    val tier: Int,
+    val matchedLine: String?,
+)

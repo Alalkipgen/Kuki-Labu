@@ -1,0 +1,6 @@
+query	expected_top1	note
+morning	sample-t001	title word
+morn	sample-t001	substring (trigram)
+river	sample-t003	title word
+day is done	sample-t002	first line phrase
+flow on	sample-t003	chorus line

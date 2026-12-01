@@ -1,0 +1,28 @@
+# Glossary — feature names
+
+Use these names in code, comments, commit messages and docs. Do not invent
+work-label IDs (no "P1-3", no "TASK-7"). Decision numbers (D-n) live only
+in docs/DECISIONS.md and the PLAN.md decision table.
+
+| Feature name | What it is |
+|--------------|------------|
+| library | Book picker + hymn list (number / A–Z) |
+| number-jump | Type a number (or "HB 145" in search) → hymn opens directly |
+| reader | Hymn page: verses, chorus, text size, themes, keep-awake |
+| search | One box over number/title/first line/lyric line/writer, ranked |
+| favourites | Starred hymns |
+| history | Last 100 viewed hymns |
+| settings | Theme, text size, keep-awake, About (versions, rights) |
+| auto-scroll | Reader auto-scroll with speed control (v1.1) |
+| setlists | Named worship lists, reorder, share/import JSON (v1.1) |
+| share-card | Hymn rendered as a shareable image (v1.1) |
+| occasions | Browse by topic tags (v1.1) |
+| update-check | Optional GitHub version check (v1.1) |
+| presentation-mode | Fullscreen projection view (v1.2) |
+| data-packs | Downloadable hymn data updates (v1.2) |
+| tunes | Solfa display + contributed tune audio (v1.2) |
+| web-pwa | Static web version sharing the same data (Phase 7) |
+| pack-data | Build step packing data/ into hymns-pack.json |
+| ocr-import | OCR text → draft song files tool (dry-run by default) |
+| validate-data | Corpus validation gate (CI) |
+| golden-search | Fixed query→expected-results test set for search |

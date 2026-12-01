@@ -1,0 +1,139 @@
+{
+ "dataVersion": 1,
+ "normalization": {},
+ "books": [
+  {
+   "id": "sample",
+   "title": "Sample Book (Demo)",
+   "edition": "Demo data bundled with the source tree; replaced by real books via docs/DATA.md",
+   "rightsStatus": "public-domain",
+   "entries": [
+    {
+     "number": 1,
+     "songId": "sample-t001"
+    },
+    {
+     "number": 2,
+     "songId": "sample-t002"
+    },
+    {
+     "number": 3,
+     "songId": "sample-t003"
+    }
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "id": "sample-t001",
+   "work": {
+    "title": "Morning Praise (Sample)",
+    "tune": "Sample Tune",
+    "meter": "8.7.8.7",
+    "scripture": "Psalm 100",
+    "topics": [
+     "praise",
+     "morning"
+    ],
+    "writer": "Kuki-Labu demo data",
+    "composer": null
+   },
+   "language": "en",
+   "title": "Morning Praise (Sample)",
+   "firstLine": "Wake the morning with a song",
+   "verses": [
+    [
+     "Wake the morning with a song,",
+     "Lift your voice and sing along,",
+     "All the earth shall hear the sound,",
+     "Grace and mercy will abound."
+    ],
+    [
+     "When the shadows flee away,",
+     "And the light begins the day,",
+     "Hearts that waited through the night",
+     "Rise and walk in morning light."
+    ]
+   ],
+   "chorus": [
+    "Sing, sing, the day is new,",
+    "Heaven's mercy shines on you."
+   ],
+   "chorusAfterEachVerse": true,
+   "solfa": null,
+   "source": "Original sample text written for Kuki-Labu demo data",
+   "proofread": 2,
+   "rights": "public-domain",
+   "status": "active"
+  },
+  {
+   "id": "sample-t002",
+   "work": {
+    "title": "Evening Prayer (Sample)",
+    "meter": "6.6.6.6",
+    "topics": [
+     "prayer",
+     "evening"
+    ],
+    "writer": "Kuki-Labu demo data",
+    "composer": null
+   },
+   "language": "en",
+   "title": "Evening Prayer (Sample)",
+   "firstLine": "Now the day is done",
+   "verses": [
+    [
+     "Now the day is done,",
+     "Rest comes with the sun,",
+     "Hands are still at last,",
+     "Cares behind us cast."
+    ],
+    [
+     "Guard us through the night,",
+     "Till the morning light,",
+     "Keep our hearts at peace,",
+     "Let all troubles cease."
+    ]
+   ],
+   "chorus": null,
+   "chorusAfterEachVerse": false,
+   "solfa": null,
+   "source": "Original sample text written for Kuki-Labu demo data",
+   "proofread": 2,
+   "rights": "public-domain",
+   "status": "active"
+  },
+  {
+   "id": "sample-t003",
+   "work": {
+    "title": "River Song (Sample)",
+    "topics": [
+     "praise"
+    ],
+    "writer": "Kuki-Labu demo data",
+    "composer": null
+   },
+   "language": "en",
+   "title": "River Song (Sample)",
+   "firstLine": "Like a river running free",
+   "verses": [
+    [
+     "Like a river running free,",
+     "Flowing to the endless sea,",
+     "So our praises rise and run,",
+     "Under heaven, under sun."
+    ]
+   ],
+   "chorus": [
+    "Flow on, flow on, evermore,",
+    "From the mountain to the shore."
+   ],
+   "chorusAfterEachVerse": false,
+   "solfa": null,
+   "source": "Original sample text written for Kuki-Labu demo data",
+   "proofread": 2,
+   "rights": "public-domain",
+   "status": "active"
+  }
+ ]
+}

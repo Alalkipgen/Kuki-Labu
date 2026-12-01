@@ -1,0 +1,100 @@
+package com.kukilabu.ui
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.di.AppContainer
+import com.kukilabu.ui.favourites.FavouritesScreen
+import com.kukilabu.ui.library.LibraryScreen
+import com.kukilabu.ui.reader.ReaderScreen
+import com.kukilabu.ui.search.SearchScreen
+import com.kukilabu.ui.settings.SettingsScreen
+
+object Routes {
+    const val LIBRARY = "library"
+    const val SEARCH = "search"
+    const val FAVOURITES = "favourites"
+    const val SETTINGS = "settings"
+    const val READER = "reader/{hymnId}"
+    fun reader(hymnId: String) = "reader/$hymnId"
+}
+
+private data class Tab(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+
+@Composable
+fun AppNav(container: AppContainer, settings: UserSettings) {
+    val nav = rememberNavController()
+    val tabs = listOf(
+        Tab(Routes.LIBRARY, "Library", Icons.Filled.LibraryMusic),
+        Tab(Routes.SEARCH, "Search", Icons.Filled.Search),
+        Tab(Routes.FAVOURITES, "Favourites", Icons.Filled.Favorite),
+        Tab(Routes.SETTINGS, "Settings", Icons.Filled.Settings),
+    )
+    val entry by nav.currentBackStackEntryAsState()
+    val currentRoute = entry?.destination?.route
+    val showTabs = currentRoute in tabs.map { it.route }
+
+    Scaffold(
+        bottomBar = {
+            if (showTabs) {
+                NavigationBar {
+                    tabs.forEach { tab ->
+                        NavigationBarItem(
+                            selected = currentRoute == tab.route,
+                            onClick = {
+                                nav.navigate(tab.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(tab.icon, contentDescription = tab.label) },
+                            label = { Text(tab.label) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        NavHost(navController = nav, startDestination = Routes.LIBRARY, modifier = Modifier.padding(padding)) {
+            composable(Routes.LIBRARY) {
+                LibraryScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+            }
+            composable(Routes.SEARCH) {
+                SearchScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+            }
+            composable(Routes.FAVOURITES) {
+                FavouritesScreen(container, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+            }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(container, settings)
+            }
+            composable(
+                Routes.READER,
+                arguments = listOf(navArgument("hymnId") { type = NavType.StringType }),
+            ) { backStack ->
+                val hymnId = backStack.arguments?.getString("hymnId") ?: return@composable
+                ReaderScreen(container, settings, hymnId, onBack = { nav.popBackStack() }, onOpenHymn = { nav.navigate(Routes.reader(it)) })
+            }
+        }
+    }
+}

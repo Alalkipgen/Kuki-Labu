@@ -1,0 +1,20 @@
+{
+  "book": "sample",
+  "title": "Sample Book (Demo)",
+  "edition": "Demo data bundled with the source tree; replaced by real books via docs/DATA.md",
+  "rightsStatus": "public-domain",
+  "entries": [
+    {
+      "number": 1,
+      "songId": "sample-t001"
+    },
+    {
+      "number": 2,
+      "songId": "sample-t002"
+    },
+    {
+      "number": 3,
+      "songId": "sample-t003"
+    }
+  ]
+}
