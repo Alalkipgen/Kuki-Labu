@@ -44,9 +44,10 @@ entry key (bookId + number — D-19), with prev/next hymn controls.
   verse share (Phase 2 completion tasks).*
 - **Search:** single field ("Number, title, or any lyric line"),
   results as you type (debounced 120 ms); each result shows number +
-  title and the matched line. *Specified but not yet built: match
-  highlighting, real-line snippets (today: normalized text),
-  did-you-mean suggestions, recent searches (Phase 3 completion).*
+  title and the matched line — the real lyric line, with the match
+  highlighted. A zero-result search offers a did-you-mean suggestion
+  when a close vocabulary word exists. *Specified but not yet built:
+  recent searches (Phase 3 completion).*
 - **Favourites:** two segments (Favourites | History); favourites in
   book + number order; history most-recent-first, clearable; empty
   states teach the star gesture in one line.

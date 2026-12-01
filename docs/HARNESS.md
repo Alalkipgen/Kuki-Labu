@@ -9,7 +9,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 
 | Layer | What | Where | Status (2026-12-02) |
 |-------|------|-------|---------------------|
-| Unit (JVM) | Normalize, NumberJump, SearchRank tiers | `app/src/test` | **Armed** — 8 tests, run in CI on every push/PR. Thin: SearchRank has 1 test for 5 tiers; pack parser and importer have none |
+| Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, golden search | `app/src/test` | **Armed** — 19 tests, run in CI on every push/PR. Thin: SearchRank has 1 test for 5 tiers; pack parser and importer have none |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |

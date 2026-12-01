@@ -124,6 +124,10 @@ interface HymnDao {
 
     @Query("SELECT COUNT(*) FROM hymns")
     suspend fun hymnCount(): Int
+
+    /** Every hymn; used for the did-you-mean vocabulary. */
+    @Query("SELECT * FROM hymns")
+    suspend fun allHymns(): List<HymnEntity>
 }
 
 @Database(entities = [HymnEntity::class, BookEntity::class], version = 1, exportSchema = true)

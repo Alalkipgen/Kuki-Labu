@@ -567,8 +567,9 @@ the same commit as the work).
 
 ### Phase 3 — Search
 - [x] `search-ui` · `search-rank` (tiers in `domain/`)
-- [ ] Completion: real-line snippets with highlighting; did-you-mean
-      suggestions; phrase-match loosening judged by the golden set;
+- [ ] Completion: real-line snippets with highlighting — LANDED
+      2026-12-02; did-you-mean suggestions — LANDED 2026-12-02.
+      Remaining: phrase-match loosening judged by the golden set;
       BM25/tiebreak decision (§6.4)
 - [ ] `golden-search`: executable harness — LANDED 2026-12-02 (JVM
       test loads `test-data/golden-search.tsv`, query → expected
