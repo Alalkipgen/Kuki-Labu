@@ -111,6 +111,14 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
         }
         val shown = if (sort == HymnSort.ALPHA) hymns.sortedBy { it.title.lowercase() } else hymns
         LazyColumn(Modifier.fillMaxSize()) {
+            if (shown.isEmpty()) {
+                item {
+                    Text(
+                        stringResource(R.string.library_empty),
+                        Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
+                    )
+                }
+            }
             items(shown, key = { "${it.bookId}/${it.number}" }) { hymn ->
                 Row(
                     Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(horizontal = 16.dp, vertical = 12.dp),

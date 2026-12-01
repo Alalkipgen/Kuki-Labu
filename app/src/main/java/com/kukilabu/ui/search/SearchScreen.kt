@@ -102,10 +102,13 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+        if (query.isBlank()) {
+            Text(stringResource(R.string.search_start_hint), Modifier.padding(top = 24.dp))
+        }
         LazyColumn(Modifier.fillMaxSize()) {
             items(results, key = { it.summary.id + it.tier }) { hit ->
                 Column(
-                    Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }.padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }.padding(vertical = 12.dp),
                 ) {
                     Text(
                         "${hit.summary.number}. ${hit.summary.title}",
