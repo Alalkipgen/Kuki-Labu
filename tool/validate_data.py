@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the hymn corpus under data/ (docs/PLAN.md §8.3).
+"""Validate the hymn corpus under data/ (see docs/HARNESS.md).
 
 Checks: manifest shape, per-book entry integrity (unique numbers, every
 entry resolves to a song file, no orphan songs, no duplicate song IDs),
