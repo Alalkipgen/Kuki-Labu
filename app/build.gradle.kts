@@ -115,10 +115,18 @@ dependencies {
 tasks.register<Exec>("packData") {
     group = "build"
     description = "Validate and pack hymn data into app assets."
+    // Release builds pass -PreleasePack: the pack then excludes books whose
+    // rights are not settled (the release rule in docs/DECISIONS.md). The
+    // release workflow sets the property; a plain local release build
+    // without it packs everything, so releases are cut by the workflow.
+    val releasePack = providers.gradleProperty("releasePack").isPresent
     // Absolute path: Exec runs with the app/ project dir as working dir,
     // but the script lives at the repo root.
-    commandLine("python3", rootProject.file("tool/pack_data.py").absolutePath)
+    val args = mutableListOf("python3", rootProject.file("tool/pack_data.py").absolutePath)
+    if (releasePack) args += "--release"
+    commandLine(args)
     inputs.dir(rootProject.layout.projectDirectory.dir("data"))
+    inputs.property("releasePack", releasePack)
     outputs.file(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
 }
 tasks.named("preBuild").configure { dependsOn("packData") }
