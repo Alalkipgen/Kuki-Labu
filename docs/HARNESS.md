@@ -122,6 +122,7 @@ the index; AGENTS.md carries the short form.
 | #8 | Lint `StateFlowValueCalledInComposition` at LibraryScreen | Collect StateFlows (`collectAsState`), never read `.value` in composition; side effects belong in `LaunchedEffect` | Code; AGENTS.md |
 | #9 | `androidx.room.withTransaction` throws `IllegalStateException` (no SupportSQLiteOpenHelper.Factory) on a BundledSQLiteDriver database | The legacy top-level `withTransaction` calls `beginTransaction()`, which requires the Support path. Driver-era transactions are `db.useWriterConnection { it.immediateTransaction { … } }`. Caught by the on-device FTS test before any device pass — and it explained the smoke test failing at the same time: the app's first-launch import threw (MainActivity catches it), so the Library was empty | `PackImporter.kt`; AGENTS.md |
 | — | (Process) | A red main blocks everything: check CI after every push; build fixes may land directly on main | DECISIONS D-24; AGENTS.md |
+| — | (Infra, run for `8dcac17`) | `ui-tests (24)` failed inside the emulator-runner step while installing the Android Emulator SDK package ("Error reading Zip content from a SeekableByteChannel") — the emulator never booted, Gradle never ran, zero tests executed. A job that dies before the Gradle step is an infra flake, not a test result: check where the job failed before touching code. The #9 fix's on-device verification rides the next full run | This table |
 
 ## 7. Definition of done (per task)
 
