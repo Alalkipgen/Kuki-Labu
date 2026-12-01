@@ -13,7 +13,7 @@ import com.kukilabu.data.prefs.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.Json
 
-/** Manual DI (docs/DECISIONS.md D-8): one container, constructor injection. */
+/** Manual DI (see docs/DECISIONS.md): one container, constructor injection. */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
@@ -30,8 +30,12 @@ class AppContainer(context: Context) {
 
     val userDb: UserDb = Room.databaseBuilder(appContext, UserDb::class.java, "user.db")
         .setDriver(BundledSQLiteDriver())
+        .addMigrations(UserDb.MIGRATION_1_2)
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()
+
+    /** Set when the bundled-pack import fails; shown on the About screen. */
+    @Volatile var importError: String? = null
 
     val settingsStore = SettingsStore(appContext)
 

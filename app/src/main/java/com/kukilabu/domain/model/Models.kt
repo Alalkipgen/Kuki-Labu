@@ -32,6 +32,16 @@ data class HymnEntry(
     val text: HymnText,
 )
 
+/**
+ * Identity of one entry: a text placed in a book at a number. Navigation
+ * and user data key on this, never on the bare text ID — the same text can
+ * appear in several books, and rarely twice in one book.
+ */
+data class EntryKey(
+    val bookId: String,
+    val number: Int,
+)
+
 data class BookInfo(
     val id: String,
     val title: String,

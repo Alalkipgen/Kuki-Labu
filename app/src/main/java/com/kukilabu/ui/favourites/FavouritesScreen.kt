@@ -31,15 +31,15 @@ import com.kukilabu.domain.model.HymnSummary
 import kotlinx.coroutines.launch
 
 @Composable
-fun FavouritesScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
+fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     var segment by remember { mutableStateOf(0) } // 0 favourites, 1 history
-    val favIds by container.repository.favouriteIds().collectAsState(initial = emptyList())
-    val histIds by container.repository.historyIds().collectAsState(initial = emptyList())
+    val favKeys by container.repository.favouriteKeys().collectAsState(initial = emptyList())
+    val histKeys by container.repository.historyKeys().collectAsState(initial = emptyList())
     var summaries by remember { mutableStateOf<List<HymnSummary>>(emptyList()) }
     val scope = rememberCoroutineScope()
 
-    val ids = if (segment == 0) favIds else histIds
-    LaunchedEffect(ids) { summaries = container.repository.summariesByIds(ids) }
+    val keys = if (segment == 0) favKeys else histKeys
+    LaunchedEffect(keys) { summaries = container.repository.summariesForKeys(keys) }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -56,8 +56,8 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
             )
         }
         LazyColumn(Modifier.fillMaxSize()) {
-            items(summaries, key = { it.id }) { hymn ->
-                Row(Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.id) }.padding(vertical = 10.dp)) {
+            items(summaries, key = { "${it.bookId}/${it.number}" }) { hymn ->
+                Row(Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(vertical = 10.dp)) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))
                     Column {
                         Text(hymn.title, style = MaterialTheme.typography.titleMedium)

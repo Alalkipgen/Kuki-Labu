@@ -36,6 +36,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,12 +65,12 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
 
     fun selectBook(id: String) { selectedBook.value = id }
 
-    suspend fun jump(bookId: String, number: Int): String? =
-        container.repository.hymnByNumber(bookId, number)?.text?.id
+    suspend fun jump(bookId: String, number: Int): HymnEntry? =
+        container.repository.hymnByNumber(bookId, number)
 }
 
 @Composable
-fun LibraryScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
+fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: LibraryViewModel = viewModel { LibraryViewModel(container) }
     val books by vm.books.collectAsState()
     val hymns by vm.hymns.collectAsState()
@@ -105,9 +106,9 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
         }
         val shown = if (sort == HymnSort.ALPHA) hymns.sortedBy { it.title.lowercase() } else hymns
         LazyColumn(Modifier.fillMaxSize()) {
-            items(shown, key = { it.id }) { hymn ->
+            items(shown, key = { "${it.bookId}/${it.number}" }) { hymn ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Text(
                         hymn.number.toString(),
@@ -146,8 +147,8 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
                     val bookId = selected
                     if (n != null && bookId != null) {
                         scope.launch {
-                            val id = vm.jump(bookId, n)
-                            if (id != null) { jumpOpen = false; onOpenHymn(id) }
+                            val target = vm.jump(bookId, n)
+                            if (target != null) { jumpOpen = false; onOpenHymn(target.bookId, target.number) }
                             else jumpError = "No hymn $n in this book"
                         }
                     }

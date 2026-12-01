@@ -74,7 +74,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun SearchScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
+fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
     val query by vm.query.collectAsState()
     val results by vm.results.collectAsState()
@@ -90,7 +90,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String) -> Unit) {
         LazyColumn(Modifier.fillMaxSize()) {
             items(results, key = { it.summary.id + it.tier }) { hit ->
                 Column(
-                    Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.id) }.padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }.padding(vertical = 10.dp),
                 ) {
                     Text(
                         "${hit.summary.number}. ${hit.summary.title}",

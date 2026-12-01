@@ -12,9 +12,11 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.data.prefs.ThemeChoice
@@ -57,7 +59,15 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
         }
         Spacer(Modifier.height(24.dp))
         Text("About", style = MaterialTheme.typography.titleMedium)
-        Text("Kuki-Labu 0.1.0 · Data version ${settings.importedDataVersion}")
+        val context = LocalContext.current
+        val versionName = remember {
+            runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+                .getOrNull() ?: "?"
+        }
+        Text("Kuki-Labu $versionName · Data version ${settings.importedDataVersion}")
+        container.importError?.let {
+            Text("Data import failed: $it", color = MaterialTheme.colorScheme.error)
+        }
         Text("Free and offline. Hymn texts: see each book's rights status in the Library.")
     }
 }

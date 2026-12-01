@@ -111,8 +111,8 @@ interface HymnDao {
     @Query("SELECT * FROM hymns WHERE bookId = :bookId ORDER BY number")
     fun hymnsInBook(bookId: String): Flow<List<HymnEntity>>
 
-    @Query("SELECT * FROM hymns WHERE id = :id")
-    suspend fun hymnById(id: String): HymnEntity?
+    @Query("SELECT number FROM hymns WHERE bookId = :bookId ORDER BY number")
+    suspend fun numbersInBook(bookId: String): List<Int>
 
     @Query("SELECT * FROM hymns WHERE bookId = :bookId AND number = :number")
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntity?
