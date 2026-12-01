@@ -3,14 +3,14 @@
 
     <!-- No permissions in v1.0: the app is fully offline and needs none. -->
     <application
-        android:name=".KukiLabuApp"
+        android:name="com.kukilabu.KukiLabuApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
-            android:name=".MainActivity"
+            android:name="com.kukilabu.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
