@@ -13,7 +13,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
-| Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Not armed** — the TSV exists (5 queries, top-1 only) but nothing executes it. Building the harness is a Phase 3 task in PLAN.md; until then the ≥ 90% top-3 release gate is a statement of intent, not a check |
+| Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `gradle test`, 12 queries against the demo book, ≥ 90% top-3 gate asserted. Limits: the set is small and demo-only (target ≥ 40 grows with the corpus and `normalization.json`), and the SQLite FTS step is emulated — see §2 |
 | Instrumented (Compose UI) | Reader clipping at max text + 200% font scale, 600-item scroll, number-jump flow, favourite persistence | `app/src/androidTest` on API 24 + 36 emulators | **Not armed** — the suite is empty; the CI `ui-tests` jobs pass vacuously. Their green currently proves only that the emulator boots and the app assembles. First tests are Phase 2/4 completion tasks |
 | Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Not armed** — schemas are committed (HymnDb v1, UserDb v2, from the green run's `room-schemas` artifact, 2026-12-02); no migration test exists yet. CI still uploads them as the `room-schemas` artifact after each green build |
 | Manual device pass | §5 checklist on a real old phone | Before every release tag | **Not yet run** — no release has been cut |
@@ -23,19 +23,27 @@ must never be described as covering a layer that has no tests in it.
 
 ## 2. The golden-search gate
 
-- File: `test-data/golden-search.tsv` — target format: one row per
-  query, then the expected top-3 entry keys (bookId/number) in order.
-  The file today still has the legacy 5-row format (query → expected
-  top-1 **text ID**); it is converted when the harness lands.
-- Target size: **≥ 40 queries**, including misspellings and Aw/O
-  spelling variants; the set grows with every `normalization.json`
-  change (same PR) and every book that lands.
-- The harness (Phase 3 task) is a JVM test: it builds a fixture corpus
-  from `data/` (or a frozen snapshot of it), runs the same Normalize +
-  FTS-candidate + SearchRank path the app uses, and asserts top-3.
-  The SQLite FTS step itself is covered by keeping the candidate query
-  a thin shell over `domain/` logic that the JVM test exercises
-  directly.
+- File: `test-data/golden-search.tsv` — one row per query, then the
+  expected top-3 entry keys (bookId/number) in order; an empty
+  expectation means the query must return nothing. Converted from the
+  legacy top-1 text-ID format when the harness landed (2026-12-02).
+- Current size: **12 queries** against the demo book. Target size:
+  **≥ 40 queries**, including misspellings and Aw/O spelling variants;
+  the set grows with every `normalization.json` change (same PR) and
+  every book that lands. Until a real book lands, the gate is armed
+  but only as strong as the demo corpus behind it.
+- The harness is a JVM test (`GoldenSearchTest` in `app/src/test`):
+  it builds a fixture corpus from the committed pack exactly as
+  PackImporter builds it (shared `PackImporter.searchBodyText`), runs
+  the same Normalize + SearchRank path the app uses (shared
+  `SearchRank.matchedLine`), and asserts top-3 per row plus the
+  ≥ 90% gate. The one step that cannot run on the JVM is SQLite's
+  FTS5 trigram MATCH itself: for a quoted phrase — the only query
+  shape the repository issues — trigram MATCH is substring
+  containment over the normalized body, so the harness selects
+  candidates that way. Within a ranking tier the app orders by
+  SQLite's rank, which the JVM cannot reproduce, so golden rows are
+  written with tier-determined order.
 - Release gate: **≥ 90% top-3** on the current set. Below that, the
   release does not ship and the failures are triaged into ranking
   fixes or normalization data — never into quietly editing the

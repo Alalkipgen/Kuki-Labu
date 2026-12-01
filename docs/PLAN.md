@@ -570,11 +570,13 @@ the same commit as the work).
 - [ ] Completion: real-line snippets with highlighting; did-you-mean
       suggestions; phrase-match loosening judged by the golden set;
       BM25/tiebreak decision (§6.4)
-- [ ] `golden-search`: executable harness — a JVM test loads
-      `test-data/golden-search.tsv` (query → expected top-3), runs the
-      real ranking path against a fixture corpus, wired into CI;
-      TSV grows to ≥ 40 queries (misspellings + Aw/O variants) as the
-      corpus and `normalization.json` grow; release gate ≥ 90% top-3
+- [ ] `golden-search`: executable harness — LANDED 2026-12-02 (JVM
+      test loads `test-data/golden-search.tsv`, query → expected
+      top-3 entry keys, runs the real ranking path against a fixture
+      corpus built from the committed pack, wired into CI; release
+      gate ≥ 90% top-3 asserted). Remaining: TSV grows from 12 to
+      ≥ 40 queries (misspellings + Aw/O variants) as the corpus and
+      `normalization.json` grow
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`

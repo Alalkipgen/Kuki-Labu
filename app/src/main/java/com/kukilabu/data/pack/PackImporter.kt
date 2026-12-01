@@ -26,16 +26,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                 val song = songsById[entry.songId] ?: continue
                 if (song.status != "active") continue
                 count++
-                val bodyText = buildString {
-                    append(song.title).append('\n')
-                    append(song.firstLine).append('\n')
-                    song.verses.forEach { stanza -> stanza.forEach { append(it).append('\n') } }
-                    song.chorus?.forEach { append(it).append('\n') }
-                    song.work.writer?.let { w ->
-                        append(w.name)
-                        w.alsoKnownAs.forEach { aka -> append(' ').append(aka) }
-                    }
-                }
+                val bodyText = searchBodyText(song)
                 hymns += HymnEntity(
                     id = song.id,
                     bookId = book.id,
@@ -55,6 +46,25 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
             dao.clearBooks()
             dao.insertBooks(books)
             dao.insertHymns(hymns)
+        }
+    }
+
+    companion object {
+        /**
+         * The text indexed for search, before normalization: title, first
+         * line, every lyric line, then the writer's name and aliases.
+         * Shared with the golden-search harness so its fixture corpus is
+         * built exactly as the importer builds it (docs/HARNESS.md).
+         */
+        fun searchBodyText(song: PackSong): String = buildString {
+            append(song.title).append('\n')
+            append(song.firstLine).append('\n')
+            song.verses.forEach { stanza -> stanza.forEach { append(it).append('\n') } }
+            song.chorus?.forEach { append(it).append('\n') }
+            song.work.writer?.let { w ->
+                append(w.name)
+                w.alsoKnownAs.forEach { aka -> append(' ').append(aka) }
+            }
         }
     }
 }
