@@ -72,7 +72,7 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
+fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, onOpenSetlists: () -> Unit) {
     val vm: LibraryViewModel = viewModel { LibraryViewModel(container) }
     val books by vm.books.collectAsState()
     val hymns by vm.hymns.collectAsState()
@@ -105,6 +105,9 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             FilterChip(selected = sort == HymnSort.NUMBER, onClick = { vm.sort.value = HymnSort.NUMBER }, label = { Text(stringResource(R.string.library_sort_number)) })
             FilterChip(selected = sort == HymnSort.ALPHA, onClick = { vm.sort.value = HymnSort.ALPHA }, label = { Text(stringResource(R.string.library_sort_alpha)) })
             Button(onClick = { jumpOpen = true }) { Text(stringResource(R.string.library_go_to_number)) }
+        }
+        Row(Modifier.padding(horizontal = 12.dp)) {
+            TextButton(onClick = onOpenSetlists) { Text(stringResource(R.string.library_setlists)) }
         }
         val shown = if (sort == HymnSort.ALPHA) hymns.sortedBy { it.title.lowercase() } else hymns
         LazyColumn(Modifier.fillMaxSize()) {

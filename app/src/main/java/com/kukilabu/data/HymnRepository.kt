@@ -6,6 +6,8 @@ import com.kukilabu.data.db.HymnEntity
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.db.FavouriteEntity
 import com.kukilabu.data.db.HistoryEntity
+import com.kukilabu.data.db.SetlistEntity
+import com.kukilabu.data.db.SetlistEntryEntity
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
@@ -13,6 +15,7 @@ import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
+import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
@@ -20,6 +23,7 @@ import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
 import com.kukilabu.domain.model.SearchHit
+import com.kukilabu.domain.model.Setlist
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -143,6 +147,52 @@ class HymnRepository(
 
     suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> =
         keys.mapNotNull { hymnDb.hymns().hymnByNumber(it.bookId, it.number)?.toSummary() }
+
+    // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
+
+    fun setlists(): Flow<List<Setlist>> =
+        userDb.user().setlistsWithCounts().map { rows -> rows.map { Setlist(it.id, it.name, it.entryCount) } }
+
+    fun setlistEntries(setlistId: Long): Flow<List<EntryKey>> =
+        userDb.user().setlistEntries(setlistId).map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
+
+    suspend fun createSetlist(name: String): Long =
+        userDb.user().createSetlist(SetlistEntity(name = name, createdAt = System.currentTimeMillis()))
+
+    suspend fun renameSetlist(setlistId: Long, name: String) =
+        userDb.user().renameSetlist(setlistId, name)
+
+    suspend fun deleteSetlist(setlistId: Long) {
+        userDb.user().clearSetlistEntries(setlistId)
+        userDb.user().deleteSetlist(setlistId)
+    }
+
+    suspend fun addToSetlist(setlistId: Long, key: EntryKey) {
+        val dao = userDb.user()
+        if (dao.setlistEntriesList(setlistId).any { it.bookId == key.bookId && it.number == key.number }) return
+        val position = SetlistOrder.nextPosition(dao.positionsInSetlist(setlistId))
+        dao.addSetlistEntry(SetlistEntryEntity(setlistId, key.bookId, key.number, position))
+    }
+
+    suspend fun removeFromSetlist(setlistId: Long, key: EntryKey) {
+        val dao = userDb.user()
+        dao.removeSetlistEntry(setlistId, key.bookId, key.number)
+        // Close the position gap so play order stays 0..n-1.
+        val remaining = dao.setlistEntriesList(setlistId)
+        val resequenced = SetlistOrder.resequenced(remaining.size)
+        remaining.forEachIndexed { i, e ->
+            if (e.position != resequenced[i]) dao.addSetlistEntry(e.copy(position = resequenced[i]))
+        }
+    }
+
+    /** The entries either side of [key] in the setlist's play order. */
+    suspend fun setlistNeighbours(setlistId: Long, key: EntryKey): Pair<EntryKey?, EntryKey?> {
+        val entries = userDb.user().setlistEntriesList(setlistId)
+            .map { EntryKey(it.bookId, it.number) }
+        val i = entries.indexOf(key)
+        if (i < 0) return null to null
+        return entries.getOrNull(i - 1) to entries.getOrNull(i + 1)
+    }
 
     private fun HymnEntity.toSummary() = HymnSummary(id, bookId, number, title, firstLine)
 

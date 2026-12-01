@@ -20,10 +20,13 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.PlaylistAdd
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,7 +34,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +54,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
+import com.kukilabu.domain.model.Setlist
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -59,11 +66,14 @@ class ReaderViewModel(
     private val container: AppContainer,
     private val bookId: String,
     private val number: Int,
+    private val setlistId: Long = -1L,
 ) : ViewModel() {
     private val key = EntryKey(bookId, number)
     val entry = MutableStateFlow<HymnEntry?>(null)
     val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
         viewModelScope.launch {
@@ -78,8 +88,27 @@ class ReaderViewModel(
         }
     }
 
-    /** The adjacent existing entry in this book, stepping over gaps. */
+    fun addToSetlist(setlistId: Long) {
+        viewModelScope.launch { container.repository.addToSetlist(setlistId, key) }
+    }
+
+    fun createSetlistAndAdd(name: String) {
+        viewModelScope.launch {
+            val id = container.repository.createSetlist(name)
+            container.repository.addToSetlist(id, key)
+        }
+    }
+
+    /**
+     * The adjacent entry for prev/next: in setlist mode, the neighbours
+     * in the setlist's play order; otherwise the adjacent existing
+     * entry in this book, stepping over numbering gaps.
+     */
     suspend fun neighbour(delta: Int): EntryKey? {
+        if (setlistId > 0) {
+            val (prev, next) = container.repository.setlistNeighbours(setlistId, key)
+            return if (delta < 0) prev else next
+        }
         val (prev, next) = container.repository.neighbours(bookId, number)
         val target = if (delta < 0) prev else next
         return target?.let { EntryKey(it.bookId, it.number) }
@@ -87,10 +116,13 @@ class ReaderViewModel(
 }
 
 @Composable
-fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
-    val vm: ReaderViewModel = viewModel(key = "$bookId/$number") { ReaderViewModel(container, bookId, number) }
+fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, setlistId: Long = -1L, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
+    val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") { ReaderViewModel(container, bookId, number, setlistId) }
     val entry by vm.entry.collectAsState()
     val fav by vm.isFavourite.collectAsState()
+    val allSetlists by vm.setlists.collectAsState()
+    var setlistPickerOpen by remember { mutableStateOf(false) }
+    var newSetlistName by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -115,11 +147,16 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back)) }
-            IconButton(onClick = { vm.toggleFavourite() }) {
-                Icon(
-                    if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
-                )
+            Row {
+                IconButton(onClick = { setlistPickerOpen = true }) {
+                    Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
+                }
+                IconButton(onClick = { vm.toggleFavourite() }) {
+                    Icon(
+                        if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
+                    )
+                }
             }
         }
         Box(
@@ -193,5 +230,38 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
+    }
+
+    if (setlistPickerOpen) {
+        AlertDialog(
+            onDismissRequest = { setlistPickerOpen = false },
+            title = { Text(stringResource(R.string.reader_add_to_setlist)) },
+            text = {
+                Column {
+                    allSetlists.forEach { setlist ->
+                        TextButton(onClick = { vm.addToSetlist(setlist.id); setlistPickerOpen = false }) {
+                            Text(setlist.name)
+                        }
+                    }
+                    OutlinedTextField(
+                        value = newSetlistName,
+                        onValueChange = { newSetlistName = it },
+                        label = { Text(stringResource(R.string.setlists_name_label)) },
+                        singleLine = true,
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = newSetlistName.isNotBlank(),
+                    onClick = {
+                        vm.createSetlistAndAdd(newSetlistName.trim())
+                        newSetlistName = ""
+                        setlistPickerOpen = false
+                    },
+                ) { Text(stringResource(R.string.setlists_create)) }
+            },
+            dismissButton = { TextButton(onClick = { setlistPickerOpen = false }) { Text(stringResource(R.string.jump_cancel)) } },
+        )
     }
 }

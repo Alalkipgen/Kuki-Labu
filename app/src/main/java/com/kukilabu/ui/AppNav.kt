@@ -30,6 +30,8 @@ import com.kukilabu.ui.favourites.FavouritesScreen
 import com.kukilabu.ui.library.LibraryScreen
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.search.SearchScreen
+import com.kukilabu.ui.setlists.SetlistDetailScreen
+import com.kukilabu.ui.setlists.SetlistsScreen
 import com.kukilabu.ui.settings.SettingsScreen
 
 object Routes {
@@ -37,8 +39,12 @@ object Routes {
     const val SEARCH = "search"
     const val FAVOURITES = "favourites"
     const val SETTINGS = "settings"
-    const val READER = "reader/{bookId}/{number}"
-    fun reader(bookId: String, number: Int) = "reader/$bookId/$number"
+    const val SETLISTS = "setlists"
+    const val SETLIST = "setlist/{setlistId}"
+    fun setlist(setlistId: Long) = "setlist/$setlistId"
+    const val READER = "reader/{bookId}/{number}?setlistId={setlistId}"
+    fun reader(bookId: String, number: Int, setlistId: Long? = null) =
+        if (setlistId != null) "reader/$bookId/$number?setlistId=$setlistId" else "reader/$bookId/$number"
 }
 
 private data class Tab(val route: String, @StringRes val label: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector)
@@ -80,7 +86,30 @@ fun AppNav(container: AppContainer, settings: UserSettings) {
     ) { padding ->
         NavHost(navController = nav, startDestination = Routes.LIBRARY, modifier = Modifier.padding(padding)) {
             composable(Routes.LIBRARY) {
-                LibraryScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                LibraryScreen(
+                    container,
+                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                    onOpenSetlists = { nav.navigate(Routes.SETLISTS) },
+                )
+            }
+            composable(Routes.SETLISTS) {
+                SetlistsScreen(
+                    container,
+                    onBack = { nav.popBackStack() },
+                    onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
+                )
+            }
+            composable(
+                Routes.SETLIST,
+                arguments = listOf(navArgument("setlistId") { type = NavType.LongType }),
+            ) { backStack ->
+                val setlistId = backStack.arguments?.getLong("setlistId") ?: return@composable
+                SetlistDetailScreen(
+                    container,
+                    setlistId,
+                    onBack = { nav.popBackStack() },
+                    onPlayEntry = { b, n -> nav.navigate(Routes.reader(b, n, setlistId)) },
+                )
             }
             composable(Routes.SEARCH) {
                 SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
@@ -96,11 +125,21 @@ fun AppNav(container: AppContainer, settings: UserSettings) {
                 arguments = listOf(
                     navArgument("bookId") { type = NavType.StringType },
                     navArgument("number") { type = NavType.IntType },
+                    navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
                 ),
             ) { backStack ->
                 val bookId = backStack.arguments?.getString("bookId") ?: return@composable
                 val number = backStack.arguments?.getInt("number") ?: return@composable
-                ReaderScreen(container, settings, bookId, number, onBack = { nav.popBackStack() }, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
+                ReaderScreen(
+                    container,
+                    settings,
+                    bookId,
+                    number,
+                    setlistId = setlistId,
+                    onBack = { nav.popBackStack() },
+                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) },
+                )
             }
         }
     }

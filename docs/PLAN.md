@@ -392,7 +392,8 @@ positions or bare text IDs (D-19).
   `normalizedBody`, created by raw DDL with sync triggers (D-16).
 - `favourites(bookId, number, addedAt)`, `history(bookId, number,
   viewedAt)` — **user tables in their own database file**, entry-keyed
-  (D-19), history pruned to 100. Setlist tables join in v1.1.
+  (D-19), history pruned to 100. Setlist tables landed early
+  (user.db v3, 2026-12-02).
 - Room schema is exported (`exportSchema = true`); CI uploads the
   generated schemas as an artifact, and committing them under
   `app/schemas/` is a standing task in docs/HARNESS.md — migration
@@ -590,8 +591,11 @@ the same commit as the work).
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
 ### Phase 5 — Worship features (v1.1)
-- [ ] `auto-scroll` · `setlists` · `share-card` · `occasions` ·
-      `update-check`
+- [ ] `auto-scroll` · `share-card` · `occasions` · `update-check`
+- [ ] `setlists` — core LANDED early, 2026-12-02 (create / rename /
+      delete, add / remove entries, play-through in the reader via
+      setlist prev/next; user.db v3 with Migration 2→3). Remaining
+      from §5.2: reorder, per-item notes, share/import as JSON
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and

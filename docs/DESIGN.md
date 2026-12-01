@@ -23,10 +23,11 @@ ui/theme/Theme.kt`.
 
 Bottom navigation, 4 tabs: **Library · Search · Favourites ·
 Settings** (labels from string resources — D-13). History lives
-inside Favourites as a segment. Setlists (v1.1) live under Library
-until usage justifies a tab; that decision is recorded when it
-happens. The reader is a pushed screen over any tab, addressed by
-entry key (bookId + number — D-19), with prev/next hymn controls.
+inside Favourites as a segment. Setlists live under Library until
+usage justifies a tab; that decision is recorded when it happens.
+The reader is a pushed screen over any tab, addressed by entry key
+(bookId + number — D-19), with prev/next hymn controls; opened from
+a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 

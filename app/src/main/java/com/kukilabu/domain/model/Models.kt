@@ -50,6 +50,13 @@ data class BookInfo(
     val hymnCount: Int,
 )
 
+/** A named, ordered list of entries for a service (docs/PLAN.md §5.2). */
+data class Setlist(
+    val id: Long,
+    val name: String,
+    val entryCount: Int = 0,
+)
+
 data class HymnSummary(
     val id: String,
     val bookId: String,
