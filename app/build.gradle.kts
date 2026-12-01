@@ -105,7 +105,6 @@ dependencies {
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.compose.ui.test.junit4)
-    androidTestImplementation(libs.room.testing)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 }
