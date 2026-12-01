@@ -5,7 +5,6 @@ import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.Fts5
-import androidx.room.FtsOptions
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
@@ -42,7 +41,9 @@ data class BookEntity(
  * FTS5 index over normalized text. The trigram tokenizer gives true
  * substring matching over lyric lines (docs/DECISIONS.md D-6).
  */
-@Fts5(contentEntity = HymnEntity::class, tokenizer = FtsOptions.TOKENIZER_TRIGRAM)
+// Room's FtsOptions has no trigram constant (checked against the 2.8.5
+// artifact); the tokenizer name is passed as the literal string instead.
+@Fts5(contentEntity = HymnEntity::class, tokenizer = "trigram")
 @Entity(tableName = "hymns_fts")
 data class HymnFtsEntity(
     @PrimaryKey val rowid: Int,
