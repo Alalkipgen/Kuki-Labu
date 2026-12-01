@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.kukilabu.R
+import com.kukilabu.app.R
 import com.kukilabu.data.prefs.ThemeChoice
 
 // Design tokens (see docs/DESIGN.md). Reader body contrast >= 7:1 in
@@ -22,7 +22,42 @@ private val AppFontFamily = FontFamily(
     Font(R.font.noto_sans_bold, FontWeight.Bold),
 )
 
-private val AppTypography = Typography(defaultFontFamily = AppFontFamily)
+// M3's Typography has no defaultFontFamily parameter: copy the family
+// onto every style of the default instance instead.
+private val AppTypography = Typography().let { base ->
+    base.copy(
+        displayLarge = base.displayLarge.copy(fontFamily = AppFontFamily),
+        displayMedium = base.displayMedium.copy(fontFamily = AppFontFamily),
+        displaySmall = base.displaySmall.copy(fontFamily = AppFontFamily),
+        headlineLarge = base.headlineLarge.copy(fontFamily = AppFontFamily),
+        headlineMedium = base.headlineMedium.copy(fontFamily = AppFontFamily),
+        headlineSmall = base.headlineSmall.copy(fontFamily = AppFontFamily),
+        titleLarge = base.titleLarge.copy(fontFamily = AppFontFamily),
+        titleMedium = base.titleMedium.copy(fontFamily = AppFontFamily),
+        titleSmall = base.titleSmall.copy(fontFamily = AppFontFamily),
+        bodyLarge = base.bodyLarge.copy(fontFamily = AppFontFamily),
+        bodyMedium = base.bodyMedium.copy(fontFamily = AppFontFamily),
+        bodySmall = base.bodySmall.copy(fontFamily = AppFontFamily),
+        labelLarge = base.labelLarge.copy(fontFamily = AppFontFamily),
+        labelMedium = base.labelMedium.copy(fontFamily = AppFontFamily),
+        labelSmall = base.labelSmall.copy(fontFamily = AppFontFamily),
+        displayLargeEmphasized = base.displayLargeEmphasized.copy(fontFamily = AppFontFamily),
+        displayMediumEmphasized = base.displayMediumEmphasized.copy(fontFamily = AppFontFamily),
+        displaySmallEmphasized = base.displaySmallEmphasized.copy(fontFamily = AppFontFamily),
+        headlineLargeEmphasized = base.headlineLargeEmphasized.copy(fontFamily = AppFontFamily),
+        headlineMediumEmphasized = base.headlineMediumEmphasized.copy(fontFamily = AppFontFamily),
+        headlineSmallEmphasized = base.headlineSmallEmphasized.copy(fontFamily = AppFontFamily),
+        titleLargeEmphasized = base.titleLargeEmphasized.copy(fontFamily = AppFontFamily),
+        titleMediumEmphasized = base.titleMediumEmphasized.copy(fontFamily = AppFontFamily),
+        titleSmallEmphasized = base.titleSmallEmphasized.copy(fontFamily = AppFontFamily),
+        bodyLargeEmphasized = base.bodyLargeEmphasized.copy(fontFamily = AppFontFamily),
+        bodyMediumEmphasized = base.bodyMediumEmphasized.copy(fontFamily = AppFontFamily),
+        bodySmallEmphasized = base.bodySmallEmphasized.copy(fontFamily = AppFontFamily),
+        labelLargeEmphasized = base.labelLargeEmphasized.copy(fontFamily = AppFontFamily),
+        labelMediumEmphasized = base.labelMediumEmphasized.copy(fontFamily = AppFontFamily),
+        labelSmallEmphasized = base.labelSmallEmphasized.copy(fontFamily = AppFontFamily)
+    )
+}
 private val LightColors = lightColorScheme(
     primary = Color(0xFF315C2B),
     background = Color(0xFFFCFCF7),

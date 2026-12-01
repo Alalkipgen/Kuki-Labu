@@ -68,4 +68,10 @@ feature names.
   `default;x86_64` image for API 36).
 - Manifest class names are fully qualified because the namespace
   (com.kukilabu.app) differs from the source root (com.kukilabu).
+  Same split, second consequence: the generated R class lives in the
+  namespace package — import `com.kukilabu.app.R`, never
+  `com.kukilabu.R`.
+- Material 3's Typography has no defaultFontFamily parameter: build
+  the app typography by copying the font family onto every style of
+  the default Typography instance.
 - Gradle Exec tasks use rootProject-absolute paths.
