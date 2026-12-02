@@ -1,0 +1,47 @@
+{
+  "id": "t0725",
+  "work": {
+    "title": "PATHEN GALVON MANGTEHO CHU"
+  },
+  "language": "thadou",
+  "title": "PATHEN GALVON MANGTEHO CHU",
+  "firstLine": "Pathen galvon mangte ho chu,",
+  "verses": [
+    [
+      "Pathen galvon mangte ho chu,",
+      "Tonsot lhang vum’a cheng un:",
+      "Boina kal gal monna lhung un,",
+      "Gimna athoh ta pouve."
+    ],
+    [
+      "Bang thei lou diu tonsot geiya,",
+      "Vahchoi tang thei ta lou diu:",
+      "Thisan pon bang sil’in lengun,",
+      "Hinna lukhuh a neiyui."
+    ],
+    [
+      "Kei jong leiya kalen lai hin,",
+      "Calvary lhanga lengin:",
+      "Chonphat na von chamkim sil’un,",
+      "Gal len jong dou thei tange."
+    ],
+    [
+      "Kajo teng le vahchoi tange,",
+      "Tonsot lal lungset loupi:",
+      "Chonse kei dinga thipa chu,",
+      "Ken vahchoi chim ta lou ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 208 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lei le van Lal nam tin,",
+    "Dinga thi chu:",
+    "A vahchoi chim pouve,",
+    "Vahchoina dah tumun:",
+    "Lhanpu lem lan oiyun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.204",
+  "status": "active"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "t0505",
+  "work": {
+    "title": "PHAICHAM LILY PAH AMA ITI HOITAM"
+  },
+  "language": "thadou",
+  "title": "PHAICHAM LILY PAH AMA ITI HOITAM",
+  "firstLine": "Phaicham Lily pah loupi Ama iti hoitam?",
+  "verses": [
+    [
+      "Phaicham Lily pah loupi Ama iti hoitam?",
+      "Ama keija ahi,",
+      "Vantil awgin ngei sanga ngeijo a aw Keidia,",
+      "Kei Ama a kahi,",
+      "Lily pahhoi pahna le twinen keu louna a,",
+      "Aban thahat tah chun eipuilen eituh det jing,",
+      "Ngailut nan eium kimvel’e, Kei kichai lou ding,",
+      "Ama kei-ja ahi."
+    ],
+    [
+      "A milungsetna khotona dihtah ken lan sange,",
+      "Kei Ama a kahi,",
+      "Jingkah nilhah aphat tin’in phatthei na eipei",
+      "Kei ama a kai,",
+      "Boina meipin eikhu teng jongle eihong bit in;",
+      "Lung mongin kicholdon iman na$use louding,",
+      "Jing khovah kahsea aching avetup hijing ding,",
+      "Ama keija ahi."
+    ],
+    [
+      "Thina phaicham lim’a Aman kei eipui-lei,",
+      "Ama kei-ja ahi.",
+      "A aw nem chun eiseipeh jing kakichat ding",
+      "Kei ama a kahi,",
+      "Ama umna a vahehun jan muthim a salvah vah in,",
+      "Phaicham gala molsang chung a umgei jin eipui lei,",
+      "Bulputna kon jalenna vah emsellin eipui.",
+      "Ama kei-ja ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 505 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phaicham Lily pah Ama keija,",
+    "Phaicham Lily pah kei Ama a, *",
+    "Vantil awgin ngeijo a aw keidia,",
+    "Ama kei-ja ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E,",
+  "status": "active"
+}

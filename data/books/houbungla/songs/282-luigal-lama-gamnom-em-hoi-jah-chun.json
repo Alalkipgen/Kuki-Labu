@@ -1,0 +1,40 @@
+{
+  "id": "t0282",
+  "work": {
+    "title": "LUIGAL LAM'A GAMNOM EM HOI JAH CHUN"
+  },
+  "language": "thadou",
+  "title": "LUIGAL LAM'A GAMNOM EM HOI JAH CHUN",
+  "firstLine": "Luigal lam’a gamnom emhoiya chun,",
+  "verses": [
+    [
+      "Luigal lam’a gamnom emhoiya chun,",
+      "Loupi tah-in mi sangja kikhom;",
+      "Ahivangin vanna loupi pen pa chu,",
+      "Koitoh kiten tem Lhandampu chu !"
+    ],
+    [
+      "Pakai dei chungnung pen ngai chungnung pen,",
+      "Aman nakouve o nem heochan;",
+      "Vo kalha ngaiyin na sochatna Thupha,",
+      "Manbeiyin kisanin sochatna."
+    ],
+    [
+      "Pakai dei chungnung pen ngai chungnung pen,",
+      "Ngaiyin o nem heochan nakouve;",
+      "Jesun “Hungin pohgih genthei kahenga,",
+      "Seplhan kicholdon” tin eikouve."
+    ]
+  ],
+  "source": "Houbungla, hymn 282 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ama asang aja lah-a lamkai,",
+    "Samun avahchoina o sangin;",
+    "Ama chu Pakai deipen ahijeh-in,",
+    "Atonsot’in Ama vahchoiyun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

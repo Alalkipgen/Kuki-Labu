@@ -1,0 +1,40 @@
+{
+  "id": "t0033",
+  "work": {
+    "title": "KHANGKIM LAIYIN VANNA KON IN"
+  },
+  "language": "thadou",
+  "title": "KHANGKIM LAIYIN VANNA KON IN",
+  "firstLine": "Khangkim laiyin van'a konin,",
+  "verses": [
+    [
+      "Khangkim laiyin van'a konin,",
+      "Van la loupi chu ahin sauve;",
+      "Asa Vantil thengte janel,",
+      "A choinau ngeitah hiche ahi."
+    ],
+    [
+      "Kelngoi ching gam geh hon amui,",
+      "A vah loupi em hoi chungnung chu;",
+      "Chungnung pen lemna la ngei chun,",
+      "Gankong sung chu alodim soh tai."
+    ],
+    [
+      "Pathen Kelngoi nou hung peng chu,",
+      "Mihem chonset apomang soh tai;",
+      "Vahchoina le kipana lan,",
+      "Leng Christa chu vahchoiyu hite."
+    ]
+  ],
+  "source": "Houbungla, hymn 33 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "\"Chungnung pen'a Pa loupi hen,",
+    "Leiya lungmon le chamna leng hen;",
+    "A tonsot geiyin thangsoh hen,",
+    "Lei chunga kipa leng hen.\""
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.sₗ",
+  "status": "active"
+}

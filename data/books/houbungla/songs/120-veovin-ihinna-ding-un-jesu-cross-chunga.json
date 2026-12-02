@@ -1,0 +1,45 @@
+{
+  "id": "t0120",
+  "work": {
+    "title": "VEOVIN IHINNA DING UN JESU CROSS CHUNGA"
+  },
+  "language": "thadou",
+  "title": "VEOVIN IHINNA DING UN JESU CROSS CHUNGA",
+  "firstLine": "Veuvin ihinna dingun Jesu Cross chunga,",
+  "verses": [
+    [
+      "Veuvin ihinna dingun Jesu Cross chunga,",
+      "Eihuhnan athisan along lhai;",
+      "Ven, mi chonsen tun ven kihuhhing sah loiyin,",
+      "Nangma huhna along toh pa chu."
+    ],
+    [
+      "Hungun michonsen hung ven nahinna ding un,",
+      "Cross chunga um Jesu khu tunin;",
+      "Jesu hilou nasam gim le genthei thoh a,",
+      "Tonsot hinkem lou nang na pea chu."
+    ],
+    [
+      "Na chonsetna jouse hinpon Jesu koma,",
+      "Hung seplhan Ama soptheng dingin;",
+      "Thonmon soplhante Aman athisan lu chun,",
+      "Theng tante na chonset nen jouse."
+    ],
+    [
+      "Chonset muthim’a hitih chanpi na ihmun,",
+      "Na umjinge Ama helouvin;",
+      "Vo michonse tun hungin Jesu henga chun,",
+      "Khatvei hungven na sochatna din."
+    ]
+  ],
+  "source": "Houbungla, hymn 120 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ven ! Ven ! Ven hing in,",
+    "Hinna dinga Cross chunga kikhenbeh Jesu;",
+    "Genthei tah in athi nang chunan."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

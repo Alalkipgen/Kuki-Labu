@@ -1,0 +1,46 @@
+{
+  "id": "t0072",
+  "work": {
+    "title": "THUSIM KIDANG KEN LAN SANGE"
+  },
+  "language": "thadou",
+  "title": "THUSIM KIDANG KEN LAN SANGE",
+  "firstLine": "Thusim kidang ken lan sange,",
+  "verses": [
+    [
+      "Thusim kidang ken lan sange,",
+      "Ka dinga Christa thi chu;",
+      "A van innom ahin dalhan,",
+      "Calvarya ahung thi tai."
+    ],
+    [
+      "Amangsa ei holdoh kit tai,",
+      "A kelngoi kei vahmangsa;",
+      "Eipom e lungsetna ban chun,",
+      "A lampia eilepui tai."
+    ],
+    [
+      "Tun jong thimin ei um jinge,",
+      "Lung genthei katoh jinge;",
+      "Ahin Jesun ei umpi nai,",
+      "Akhut tenin eikai lei."
+    ],
+    [
+      "Ka leiset hinkho lhin kahsea,",
+      "Eiching jing jeng ding Aman;",
+      "Chule van a eipuitou ding,",
+      "Ka ngai chengtoh cheng khom ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 72 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Athusim kidang lan sange,",
+    "Ka dinga Christa thi chu;",
+    "Vahchoiyun mithengte jousen,",
+    "Vahchoiyun eihuhhing nau."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ mₗ",
+  "status": "active"
+}

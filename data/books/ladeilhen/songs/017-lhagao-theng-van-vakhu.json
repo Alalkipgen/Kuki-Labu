@@ -1,0 +1,46 @@
+{
+  "id": "t0534",
+  "work": {
+    "title": "LHAGAO-THENG VAN VAKHU"
+  },
+  "language": "thadou",
+  "title": "LHAGAO-THENG VAN VAKHU",
+  "firstLine": "Lhagao-Theng van vakhu nunnem,",
+  "verses": [
+    [
+      "Lhagao-Theng van vakhu nunnem,",
+      "Hung leng kit-in ka ngai jui,",
+      "Hinsu halkit in mipi lhasam te,",
+      "Mollep lou-vin hung kit in lang."
+    ],
+    [
+      "Ngaiyin Pakai na lhatsa te,",
+      "Atonsot lam ahaiyun,",
+      "Lei kelngoi ching ten hin puidih joulou,",
+      "Iti ahidiu vem Pakai."
+    ],
+    [
+      "Lhagao-Theng pen Nang na um le,",
+      "Leiset lungdon anem jin,",
+      "Set huipi le lungjin gal len jong le,",
+      "Jailan namin vahchoi tang e."
+    ],
+    [
+      "Jesu nunnem hung ham kit in,",
+      "Lungdong tah a na thohna,",
+      "Hetsah in lang na ling lukhuh chutoh,",
+      "Na hesoh na kidang tah chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 17 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! ka ngai-uve Lhagao nunnem,",
+    "Nangma lou-vin mipi te lamvai un,",
+    "Hin puikit in lang O! Valpa ahsi,",
+    "Zion kipa lampi theng a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.171",
+  "status": "active"
+}

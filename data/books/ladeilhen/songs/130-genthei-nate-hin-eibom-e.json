@@ -1,0 +1,52 @@
+{
+  "id": "t0647",
+  "work": {
+    "title": "GENTHEI NATE HIN EIBOM E"
+  },
+  "language": "thadou",
+  "title": "GENTHEI NATE HIN EIBOM E",
+  "firstLine": "Gentheina te hin eibom e,",
+  "verses": [
+    [
+      "Gentheina te hin eibom e,",
+      "Leiset chunga hin;",
+      "Pakai min’a kagol ngaiho,",
+      "Khenna ni asoh e,"
+    ],
+    [
+      "Nisim le jankho asot'e,",
+      "Namin vahchoi nan;",
+      "O kikhenna ni asoh e,",
+      "Kagol deiho salam."
+    ],
+    [
+      "Namin vahchoi ahung lhunge,",
+      "Kalhagao kipah;",
+      "Na lungsetna lhalim noiya,",
+      "Van mi umchan ka- thoi."
+    ],
+    [
+      "Eiho kikhen jeng jong leu hen,",
+      "Pathen’in eimui;",
+      "Genthei thoh -a ka - ka pet hin,",
+      "Saron pah neisal’in."
+    ],
+    [
+      "Goldei teho ikikhen nau,",
+      "Ni ahung lhung tai;",
+      "Damsel cheh-in kikhen taute,",
+      "Pan eipui leu jing hen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 130 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O kikhen theilou ding (2 vei),",
+    "O kagol deiho chu to;",
+    "Pakai Lhagao Theng hinsol’in,",
+    "Niseh-in ei umpin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 103",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0733",
+  "work": {
+    "title": "LEINOPNA HI MANG JONGLE"
+  },
+  "language": "thadou",
+  "title": "LEINOPNA HI MANG JONGLE",
+  "firstLine": "Lei nopna hi mang jong le",
+  "verses": [
+    [
+      "Lei nopna hi mang jong le",
+      "Ka monna nang na hi O Pakai:",
+      "Ka kisel na jong nang na hi,",
+      "Na lhagaovin nei umpi jing jeng in,"
+    ],
+    [
+      "Chul ding ka leiset hinkho,",
+      "Hung mangloi ding pahbang ka hinkho hi:",
+      "Mola lep in tin mol tan te,",
+      "Koukit thei hilou twi bang in along."
+    ],
+    [
+      "Ka hinkho twibang along,",
+      "Nei changlha lou jenin O Pakai:",
+      "Gentheiya lengvai ka nahi,",
+      "Neipanpin Pakai lam nei hil jing in."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 216 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O nei chang lha loujenin,",
+    "Ka monna nahi:",
+    "Vo ka- Pakai hi leiset na hin,",
+    "Nang lou monna dang ken neilou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 324",
+  "status": "active"
+}

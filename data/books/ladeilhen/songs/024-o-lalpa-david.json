@@ -1,0 +1,46 @@
+{
+  "id": "t0541",
+  "work": {
+    "title": "O LALPA DAVID"
+  },
+  "language": "thadou",
+  "title": "O LALPA DAVID",
+  "firstLine": "O! Lalpa David phung a alha ahsi,",
+  "verses": [
+    [
+      "O! Lalpa David phung a alha ahsi,",
+      "Na gam theng a dinga Nang in neigotsa,",
+      "Kakipana twiso get ginbang ahi,",
+      "Thina luigal’a namin ka vahchoi ding."
+    ],
+    [
+      "Mihem kahi masangin Pakai Jesun,",
+      "Athisan lon ding itlou hel’in eilhat,",
+      "Simthei jing gahe taveng lang hileng O!",
+      "Leija hin olmo na beija kaum ding."
+    ],
+    [
+      "Pakai hoikom ham mun naga semna chu,",
+      "Daniel bang in bangkot a galdot inge,",
+      "Langkachah khopi amin theng tah a chun,",
+      "Gentheina a jong dilsung ting lhai inge."
+    ],
+    [
+      "O! Immanuel lei le van thah sem chu,",
+      "Adung le vaija lenglen lang gave leng,",
+      "Genthei ja kikhen pisa goldei te chu,",
+      "Van mun loupia amel’u kamu ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 24 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! Pakai ting ting namin pahchang e,",
+    "Namtin nasemsa te jousen jong,",
+    "Pakai vahchoina la chu sau hen,",
+    "Leiset hi kipanan losoh hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 45.",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0405",
+  "work": {
+    "title": "KA LHAGAO NGAIJIN VANTIL TE HO LASAH"
+  },
+  "language": "thadou",
+  "title": "KA LHAGAO NGAIJIN VANTIL TE HO LASAH",
+  "firstLine": "Ka Lhagao ngai jin Vantil te ho lasah,",
+  "verses": [
+    [
+      "Ka Lhagao ngai jin Vantil te ho lasah,",
+      "Leichung kipa twikhanglen athong e,",
+      "La kisa aw-gin thong chu ijah teng le,",
+      "Lung khel’a lung kisih na thu ahi."
+    ],
+    [
+      "Gamla taj a dah kitum kithong bang in,",
+      "Jesu aw gin molle lhang a athong,",
+      "“Lhagao-va genthei te hung-uvin” ati.",
+      "Kelngoi ching hon Ama ahin jon-ui."
+    ],
+    [
+      "Lasah aw gin najah teng malam nouvin,",
+      "“Lhagao genthei hung un” ati, Jesun,",
+      "Muthim lah a Jesun eikou jing jeng ui,",
+      "Gospel dahgin in lam eihil jing diu."
+    ],
+    [
+      "Tun genthei hahsat naphat sao jong le,",
+      "Muthim mang’a kipana kho vah ding,",
+      "Genthei lampi chu i-dalhah teng ule,",
+      "Kipana sana khopi ilhun diu"
+    ]
+  ],
+  "source": "Houbungla, hymn 405 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kitepna phat alhing tai tin Vantil ten,",
+    "Ngainom umtah in lachu asau-vin,",
+    "Jan’a kana jingkah kipana hiding,",
+    "Lungset vah in muthim hinsal vah ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

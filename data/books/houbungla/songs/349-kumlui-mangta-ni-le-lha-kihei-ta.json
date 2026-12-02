@@ -1,0 +1,46 @@
+{
+  "id": "t0349",
+  "work": {
+    "title": "KUMLUI MANGTA NI LE LHA KIHEI TA"
+  },
+  "language": "thadou",
+  "title": "KUMLUI MANGTA NI LE LHA KIHEI TA",
+  "firstLine": "Kumlui mangta ni le lha kum kihei ta,",
+  "verses": [
+    [
+      "Kumlui mangta ni le lha kum kihei ta,",
+      "Tujing kumthah ni emsel soh ta;",
+      "Jalna konin hung thoudoh-un lhaisel’in,",
+      "Kipah’in lem’ute ninou emsel toh."
+    ],
+    [
+      "Hinkho lhinga chemasa ingaiteu chu,",
+      "Tuhin vangam noma alengui;",
+      "Iding chu ho pul idou diu ham leiya,",
+      "Kum lhunga Eichingpau Pathen vahchoiyun."
+    ],
+    [
+      "Kipana thu le tohga kengin hungun.",
+      "Tunin Pa ahunge vang hom din;",
+      "Lhandampun nachonna thuphon angai nom,",
+      "Kum lhunga mona phongin lang set bang tan."
+    ],
+    [
+      "Ningkum lhaute tukum lemnan la saute,",
+      "Na bonun na inkon hung lhauvin;",
+      "Nung le Pa vangpeh changlouse kisih ding,",
+      "Lhaisel’in lemute Pa le Lhandampu."
+    ]
+  ],
+  "source": "Houbungla, hymn 349 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hungun, hungun Pakai vahchoiyute,",
+    "Alungsetna sumil ding koiham ?",
+    "Kum lhunga damsel’a Eichingpau ahi,",
+    "Tonsot, tonsot’in Amin loupi jing hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

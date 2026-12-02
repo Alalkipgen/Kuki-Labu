@@ -1,0 +1,45 @@
+{
+  "id": "t0622",
+  "work": {
+    "title": "O EILHANDAMPU KANGAI TANGEI YE"
+  },
+  "language": "thadou",
+  "title": "O EILHANDAMPU KANGAI TANGEI YE",
+  "firstLine": "O Eilhandampu kangai tangeiye,",
+  "verses": [
+    [
+      "O Eilhandampu kangai tangeiye,",
+      "Keidin lungdon meipi ajing;",
+      "Na mel dei um kei dia lung kinepna,",
+      "Valpa ahsin hung vah kit in."
+    ],
+    [
+      "Ka lenna gamthip gerithei mun ahi,",
+      "Nei daiha hih in Lhangampu;",
+      "Na lungsetna chun neiching jingin lang,",
+      "Lam hilouva kache laisen."
+    ],
+    [
+      "Thina Jordan luiya leng jeng jong leng,",
+      "Nei umpin lang O Lal Jesu;",
+      "Na gamnom lungsetna kul sunga chun,",
+      "Neipui lutnin Nang vahchoi din."
+    ],
+    [
+      "Salem kulsung hinna theng tah a chun,",
+      "Vantil thengte um jeng jong le;",
+      "Nang na um loule Eilhandampu chu ,",
+      "Ngaiying kating mongjou ponge."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 105 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O ka ngai lheh jenge,.",
+    "Nei umpin lang;",
+    "Na um lou le a O nangka Pakai,",
+    "Kei mong thei lou ding ,"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

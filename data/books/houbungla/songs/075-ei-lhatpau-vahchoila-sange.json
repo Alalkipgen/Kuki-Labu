@@ -1,0 +1,40 @@
+{
+  "id": "t0075",
+  "work": {
+    "title": "EI LHATPAU VAHCHOILA SANGE"
+  },
+  "language": "thadou",
+  "title": "EI LHATPAU VAHCHOILA SANGE",
+  "firstLine": "Eilhatpau vahchoi la sange,",
+  "verses": [
+    [
+      "Eilhatpau vahchoi la sange,",
+      "Ei ngailutna kidang chu;",
+      "Cross mun khoh chunga athoh e,",
+      "Setna kon eilhat dohnan."
+    ],
+    [
+      "Sei leng e athu kidang chu,",
+      "Amangsa eihuhdoh chu;",
+      "Ami lungset mong neilou chun,",
+      "Man beiyin eilhatdoh tai."
+    ],
+    [
+      "Eilhatpa vahchoi la sange,",
+      "A van mi ngailutna chu;",
+      "Thina konin eilhatdoh tai,",
+      "Pathen Chapa thengtah chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 75 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eilhatpau vahchoi la sauvin,",
+    "Eilhat ui athisanin;",
+    "Cross chun eingaidam tai;",
+    "Bat sa-lhan ei onsah tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

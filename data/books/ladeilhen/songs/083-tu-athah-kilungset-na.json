@@ -1,0 +1,46 @@
+{
+  "id": "t0600",
+  "work": {
+    "title": "TU ATHAH KILUNGSET NA"
+  },
+  "language": "thadou",
+  "title": "TU ATHAH KILUNGSET NA",
+  "firstLine": "Tu athah kilungset na nom em’a,",
+  "verses": [
+    [
+      "Tu athah kilungset na nom em’a,",
+      "Ka Pakai munloupi,",
+      "Kipana pahcha namtui apahtai,",
+      "Chulkit talou ding in."
+    ],
+    [
+      "Kahin lai ni hi akem masangsen,",
+      "Ka dinga mei jing jing,",
+      "Ajou le chu gam kalhun teng chule,",
+      "Lei hi ngai ta lou ding."
+    ],
+    [
+      "Chu gam khopi emhoi tah chu jon in,",
+      "Lei hi dalha tang ting,",
+      "Tun agim namtui chu katep kha tai,",
+      "O anom na ding e."
+    ],
+    [
+      "Eihuhhingpa meldei um kamu teng,",
+      "Alaltouna chung a,",
+      "Thu atan ding lhatsa te kipana,",
+      "Hallelujah Amen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 83 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Olle ikikhop diu nom tah a,",
+    "Van Mithengte ho jouse khutoh,",
+    "Lungdon na gam’a ikanao hi,",
+    "I-Pakai ang a kipa la ding,"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 14.",
+  "status": "active"
+}

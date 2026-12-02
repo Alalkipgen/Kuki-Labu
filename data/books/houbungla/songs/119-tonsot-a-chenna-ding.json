@@ -1,0 +1,40 @@
+{
+  "id": "t0119",
+  "work": {
+    "title": "TONSOT A CHENNA DING"
+  },
+  "language": "thadou",
+  "title": "TONSOT A CHENNA DING",
+  "firstLine": "Tonsot na chenna ding,",
+  "verses": [
+    [
+      "Tonsot na chenna ding,",
+      "Hoi laiya in sa nahim ?",
+      "Khopi hui mutlhuh theina ham ?",
+      "Chonset neldi chung hintem?"
+    ],
+    [
+      "Khopi hui anun'a,",
+      "Na in ahin nuh teng leh;",
+      "Nellei chunga insa nangma,",
+      "Lung mongin umnan natem ?"
+    ],
+    [
+      "Khopi hui nun kah in,",
+      "In mundet ding ki ngaiton;",
+      "Na lung gel’in hung san tu man,",
+      "Longlou Songpi chung ahin."
+    ]
+  ],
+  "source": "Houbungla, hymn 119 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Song chunga hin hung san,",
+    "In hung san apang det din;",
+    "Christa jeng bou, Christa jeng bou,",
+    "Sochatna Songpi ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

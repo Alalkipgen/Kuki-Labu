@@ -1,0 +1,41 @@
+{
+  "id": "t0018",
+  "work": {
+    "title": "VO PATHEN NANGMA, VAHCHOI LA KASAUVE"
+  },
+  "language": "thadou",
+  "title": "VO PATHEN NANGMA, VAHCHOI LA KASAUVE",
+  "firstLine": "Vo Pathen Nangma, vahchoi la kasauve,",
+  "verses": [
+    [
+      "Vo Pathen Nangma, vahchoi la kasauve,",
+      "Eihuhing din Nachapa nahinsol lhai;"
+    ],
+    [
+      "Lhagao Theng vangin, La kasauve Pathen,",
+      "Jesu chun eihilun mu thim apao lhai;"
+    ],
+    [
+      "Loupina jouse, Kelngoi nou thisanin,",
+      "Mi chonsetna jouse apo mang sohtai;"
+    ],
+    [
+      "Kalung suhal in, ngailutnan lo soh hen,",
+      "Mi jouse lunga ngailut meiyin kong hen;"
+    ],
+    [
+      "Pentecost nia bang chun, Lhagao Theng hung kum lhan,",
+      "Mi lungsung jousea mei bangin hung kong hen;"
+    ]
+  ],
+  "source": "Houbungla, hymn 18 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hallelujah! Nang na loupi,",
+    "Hallelujah! Amen!",
+    "Hallelujah! Nang na loupi!"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

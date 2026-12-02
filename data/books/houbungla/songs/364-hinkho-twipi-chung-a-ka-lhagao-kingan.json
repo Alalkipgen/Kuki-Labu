@@ -1,0 +1,46 @@
+{
+  "id": "t0364",
+  "work": {
+    "title": "HINKHO TWIPI CHUNG A KA LHAGAO KINGAN"
+  },
+  "language": "thadou",
+  "title": "HINKHO TWIPI CHUNG A KA LHAGAO KINGAN",
+  "firstLine": "Hinkho twipi chung a ka lhagao kingan,",
+  "verses": [
+    [
+      "Hinkho twipi chung a ka lhagao kingan,",
+      "Chonset pohgih leng vai jin,",
+      "Keima neilheng in ti awnem kajah na chu,",
+      "Ka Lhagao choldona kong kaimun."
+    ],
+    [
+      "Alungset na ngong koidin kaki phal tai,",
+      "Athu seiho ka tahsan tai,",
+      "Bulput na kilham in ka Lhagao kong kaita,",
+      "Choldona kongkai mun’a Ka Pakai."
+    ],
+    [
+      "Pakai-jin eithensah apat ka Lhagao,",
+      "Lungset thusim chu ahetai,",
+      "Atahsan chan huhhing ding Jesu thisan chun,",
+      "Choldona kongkai mun’a eipui."
+    ],
+    [
+      "Lungset John bang Pakai-ja kingai leng,",
+      "Lungsung kipan dimset ding,",
+      "Huipi, twipin eijou lou ding Pakai kom’a,",
+      "Choldona kongkai mun’a Ka-Pakai."
+    ]
+  ],
+  "source": "Houbungla, hymn 364 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Choldona kong kaimun’a ka lhagao ngan,",
+    "Twikhanglen a olmo lou,",
+    "Huipi le twipin twikhang len hot ling jong le,",
+    "Choldona kong kaimun’a Ka-Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

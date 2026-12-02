@@ -1,0 +1,39 @@
+{
+  "id": "t0724",
+  "work": {
+    "title": "ZION KHOPI KAJOT LAIHIN"
+  },
+  "language": "thadou",
+  "title": "ZION KHOPI KAJOT LAIHIN",
+  "firstLine": "Zion khopi jot lai hin,",
+  "verses": [
+    [
+      "Zion khopi jot lai hin,",
+      "Setna lem’in katou dentai:",
+      "Nang louvin leisetna hin ka kap-e Pakai",
+      "Malaiya ka kipana Lhagao nei puiyin."
+    ],
+    [
+      "Ka kana gam hi alen tai,",
+      "Leiset’a hin vahvei ka hi:",
+      "Immanuel thimgal alen neipui jingin,",
+      "Hi leiset le thina Jordan ka galkai man."
+    ],
+    [
+      "Leiset’a hin kimna ding ni,",
+      "Mun aum poi lungjin gam bou :",
+      "O itih ham lung deite to lenkhomna ding,",
+      "Tonsot lhangvum-a hi gimna gam bei tading."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 207 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mol lem nung teng kagal dot le.",
+    "Ka ngaiye goldei khen sate:",
+    "Kikhen louna Immanuel,",
+    "Khopi lhun ding chun ei nem me."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

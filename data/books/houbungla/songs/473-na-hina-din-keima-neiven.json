@@ -1,0 +1,46 @@
+{
+  "id": "t0473",
+  "work": {
+    "title": "NA HINA DIN KEIMA NEIVEN"
+  },
+  "language": "thadou",
+  "title": "NA HINA DIN KEIMA NEIVEN",
+  "firstLine": "Na hina din keima neiven,",
+  "verses": [
+    [
+      "Na hina din keima neiven,",
+      "Kouna thupeh ngaijin",
+      "Manbei-ja lhatdam na thu hi",
+      "Gamtin'a seiphong len."
+    ],
+    [
+      "Cross chung a kaum neiveo vin,",
+      "Set pohna lengvai te,",
+      "Na set jal’in genthei thoh in,",
+      "Nei tahsan jing-uvin."
+    ],
+    [
+      "Na Pakai thoudohpa neiven,",
+      "Lhepna muthim phatsung,",
+      "Hepina manbei-ja pe ding,",
+      "Satan jong nehjou ding."
+    ],
+    [
+      "Na hinna din neive jingin,",
+      "Panpi dang naneipoi,",
+      "Ngaidam chamna na-ngaichat teng,",
+      "Keima jeng bou neiven."
+    ]
+  ],
+  "source": "Houbungla, hymn 473 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na hinna din, Keima neiven,",
+    "Leiset chung a um ten,",
+    "Na Pathen u kahi jeh in,",
+    "Na hinna din keima neiven."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

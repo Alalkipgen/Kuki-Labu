@@ -1,0 +1,51 @@
+{
+  "id": "t0624",
+  "work": {
+    "title": "LEISET LUNGNGAINA JOUSE HI"
+  },
+  "language": "thadou",
+  "title": "LEISET LUNGNGAINA JOUSE HI",
+  "firstLine": "Leiset lungngai na jouse hi,",
+  "verses": [
+    [
+      "Leiset lungngai na jouse hi,",
+      "Pel tange tonsot gam noma;",
+      "Alungsetna lhalim noiya,",
+      "Pakai ngaiyin eikouve."
+    ],
+    [
+      "Lhandampu chun ana gotsa,",
+      "Kipana Khopi emnom chu;",
+      "Chu loupi mun emtah a chun,",
+      "Ton sotna em ding kahi."
+    ],
+    [
+      "Kipah tah in vantilte le,",
+      "Lhatdam chate ikikhop diu;",
+      "Tonsot hinkemlou ichan diu,",
+      "Kikhen kitna umlou ding."
+    ],
+    [
+      "Calvary lhang kagavet le,",
+      "Kachenna gam ding alange;",
+      "Van Kelngoinou Lalna ahi,",
+      "Sana khopi em sunga."
+    ],
+    [
+      "Lhandampu lungsetna jalin,",
+      "Aloupina chu ichan diu;",
+      "Chu gam emnom chu kalhun teng,",
+      "Vahchoina chim talou ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 107 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Umkit lou ding kikhen kitna,",
+    "Lung gentheina mitlhi lonna;",
+    "Eilhandampu Pakai Jesun.",
+    "Natheh hulpeh inge ati."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

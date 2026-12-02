@@ -1,0 +1,40 @@
+{
+  "id": "t0080",
+  "work": {
+    "title": "NA MI NGAILUT JE KA HEI"
+  },
+  "language": "thadou",
+  "title": "NA MI NGAILUT JE KA HEI",
+  "firstLine": "Na mi ngailut je kahei,",
+  "verses": [
+    [
+      "Na mi ngailut je kahei,",
+      "Masangin ka Pakai;",
+      "Nangma mi lungset nachu,",
+      "Kana notthap hel e."
+    ],
+    [
+      "Chonset thimpi jing lah a,",
+      "Lamvaiya amangsa;",
+      "Lungmonna ken nei talou,",
+      "Tun hinna ka chang tai."
+    ],
+    [
+      "Nangman nei ngailut jeh in,",
+      "Hin kemlou kachang tai;",
+      "Nangman nei lungset jeh in;",
+      "Lhatdamna kachang tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 80 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Halleluiyah ! lungsetna,",
+    "Eikipe manbeiya;",
+    "Amintheng hi loupi hen,",
+    "A thisana eilhat."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

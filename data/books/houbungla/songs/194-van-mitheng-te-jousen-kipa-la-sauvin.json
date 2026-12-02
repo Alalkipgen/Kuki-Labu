@@ -1,0 +1,40 @@
+{
+  "id": "t0194",
+  "work": {
+    "title": "VAN MITHENG TE JOUSEN KIPA LA SAUVIN"
+  },
+  "language": "thadou",
+  "title": "VAN MITHENG TE JOUSEN KIPA LA SAUVIN",
+  "firstLine": "Van mithengte jousen kipa la sauvin,",
+  "verses": [
+    [
+      "Van mithengte jousen kipa la sauvin,",
+      "Tunin mi mangsa khat ahunge;",
+      "Veuvin ! lung kipah tah in Pathen achei,",
+      "Acha A-anga kipom dingin."
+    ],
+    [
+      "Van’a nop la sauvin Van Mitheng jousen,",
+      "Tunia chonse khat sochat jal’in;",
+      "Aman ahin dalhan chonset lampi chu,",
+      "Ahung tai Apa Pathen henga."
+    ],
+    [
+      "Leiya nop la sauvin Mithengte jousen,",
+      "Mijouse hom’un hinna Thupha;",
+      "I mitlhiu jong long hen ikipa man’un,",
+      "Tunia chonse khat sochat jal’in."
+    ]
+  ],
+  "source": "Houbungla, hymn 194 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kipa thanom loupi ni nopni,",
+    "“Loupi ni” atiuve Vantil ten;",
+    "Van Mithengte jouse akikhom-uvin,",
+    "La asauve lung kipah tah in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭, sₗ",
+  "status": "active"
+}

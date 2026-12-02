@@ -1,0 +1,39 @@
+{
+  "id": "t0005",
+  "work": {
+    "title": "TONSOT TONSOTNA"
+  },
+  "language": "thadou",
+  "title": "TONSOT TONSOTNA",
+  "firstLine": "Tonsot tonsot a Pathen keima kaina,",
+  "verses": [
+    [
+      "Tonsot tonsot a Pathen keima kaina,",
+      "Leiset kisem masang laipeha konna umsa;",
+      "Nangma let thu chan seithei dinga koiham;",
+      "Nangma lung ngaito hepha dinga umlou."
+    ],
+    [
+      "Kum sangsom sangja Nangma dinga haini,",
+      "Hitichun Nangma phatumchan ka Pathen,",
+      "Keima hinkho vang imutlan mang bangin,",
+      "Niseh in akem jinge chemang loi ding."
+    ],
+    [
+      "Huinun a thingna louna apul bangin,",
+      "Nangma lunghanna mihemte thigam thei,",
+      "Hing kahi keima Nangma vanga Pathen,",
+      "Nangma louva keima ima titheilou."
+    ],
+    [
+      "Nalung hanna kon iti sochat ing-em?",
+      "Nang ginin hoija gakisel tangem kei,",
+      "Lengthei jin twilen leng galkai le jong leng,",
+      "Chukom jong chu Nangma angsung ma hi ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 5 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "solfa": "Doh is B♭ d",
+  "status": "active"
+}

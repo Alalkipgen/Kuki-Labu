@@ -1,0 +1,56 @@
+{
+  "id": "t0687",
+  "work": {
+    "title": "KAPA TOH KIMUTO HILENG."
+  },
+  "language": "thadou",
+  "title": "KAPA TOH KIMUTO HILENG.",
+  "firstLine": "Ka-pa toh kimu to hileng,",
+  "verses": [
+    [
+      "Ka-pa toh kimu to hileng,",
+      "Ka lengvaina seisoh dinga;",
+      "Tunla kimu kitta pong ting,",
+      "Hoilam’a umkhen na hitam."
+    ],
+    [
+      "Ka-ute le ka-naote ho,",
+      "Ibol’a nei eng bol’u ham?",
+      "Kokhuh-a nei lelut phat un,",
+      "Athisa to kabang jeng tai."
+    ],
+    [
+      "Ishmael ho henga nei joh-un,",
+      "Mi soh-a che ding ka hitai;",
+      "Potiphar soh ka hijeh-in,",
+      "Tukal’in kimu tapoute."
+    ],
+    [
+      "Potiphar jinu phalou chun,",
+      "Numei jon lung aput jeh-in;",
+      "Jonpi dingin eina kaiyin,",
+      "Ka Pakaiyin eihuhdoh-in."
+    ],
+    [
+      "Pharaoh lengpa a ihmut nin,",
+      "Kidang tah-in mang aneiyin;",
+      "Ahungkhah phat in amang chu,",
+      "Abonchan ahaimil soh tai."
+    ],
+    [
+      "Songkul’a kon eikou doh-un,",
+      "Amang kidang le-peh ding chun;",
+      "Ka Pakaiyin eikithopin,",
+      "Amang chu ka-ledoh peh tai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 170 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungset neilou tobanga ka-pan,",
+    "Ibol’a neisol hitam?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.273",
+  "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "t0057",
+  "work": {
+    "title": "INVITATION"
+  },
+  "language": "thadou",
+  "title": "INVITATION",
+  "firstLine": "Chonsen thum le chun,(3)",
+  "verses": [
+    [
+      "Chonsen thum le chun,(3)",
+      "Huhhing tan nate."
+    ],
+    [
+      "Chol'in thum le chun, (3)",
+      "Olsah tan nate."
+    ],
+    [
+      "Hatmon thum le chun,(3)",
+      "Thanei tan nate."
+    ],
+    [
+      "Kel'in thum le chun, (3)",
+      "Oiva tan nate."
+    ],
+    [
+      "Dammon thum le chun, (3)",
+      "Damthei tan nate."
+    ]
+  ],
+  "source": "Houbungla, hymn 57 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ima jouse nangman na ngai chan chu,",
+    "Thum le chun Jesun tua nang peding."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

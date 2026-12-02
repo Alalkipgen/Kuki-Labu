@@ -1,0 +1,44 @@
+{
+  "id": "t0315",
+  "work": {
+    "title": "PATHEN LUNGSET JAL IN"
+  },
+  "language": "thadou",
+  "title": "PATHEN LUNGSET JAL IN",
+  "firstLine": "Pathen lungset jal’in,",
+  "verses": [
+    [
+      "Pathen lungset jal’in,",
+      "Lhatdam chamkim asem;",
+      "Aloupina lungset jal’in,",
+      "Engse lhatdam changta."
+    ],
+    [
+      "Pa lungset alange,",
+      "Acha Christa chunga;",
+      "Cross jachat uma atoh chun,",
+      "Pa lungset aphonge."
+    ],
+    [
+      "Atahsan chan henga,",
+      "Christa Pa aphonge;",
+      "Lungsetna lhatdam chamkim changta,",
+      "Pathen cha ahiuve."
+    ]
+  ],
+  "source": "Houbungla, hymn 315 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tahsanin lhatdam namui,",
+    "tahsan … tahsan,",
+    "Tahsan lungset vanga namu;",
+    "Toh phat vanga namu hilou,",
+    "Toh hilou, ..... toh hilou",
+    "Toh phat vanga hoitho ding hilou,",
+    "Pathen thilpeh ahi,",
+    "Pathen thilpeh ahi, (2 vei) Thilpeh ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

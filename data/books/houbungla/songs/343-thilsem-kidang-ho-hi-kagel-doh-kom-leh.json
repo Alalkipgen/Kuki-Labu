@@ -1,0 +1,46 @@
+{
+  "id": "t0343",
+  "work": {
+    "title": "THILSEM KIDANG HO HI KAGEL DOH KOM LEH"
+  },
+  "language": "thadou",
+  "title": "THILSEM KIDANG HO HI KAGEL DOH KOM LEH",
+  "firstLine": "Thilsem kidang hohi kageldoh komle,",
+  "verses": [
+    [
+      "Thilsem kidang hohi kageldoh komle,",
+      "Pathen loupina chu akilange;",
+      "Vana Ahsi le Van gin kithong jonghi,",
+      "Aboncha Ama thahatna ahi."
+    ],
+    [
+      "Gammang thimjing laiya keima kalenge,",
+      "Hamngei kidang vahchoi O chu kajai;",
+      "Molsang chungvum a konin ka galdot le,",
+      "Nemheo huilhi le gin ngei chu kajai."
+    ],
+    [
+      "Pathen milungset kidang chu kahe tai,",
+      "Chapa changkhat leiset’a hin sollhan;",
+      "Olmo louvin Calvary Cross chunga chun,",
+      "Ka chonset jouse apomang sohtai."
+    ],
+    [
+      "Loupi tah a Pakai chu ahung tengle ,",
+      "A inpia eipui tou niteng chule;",
+      "Kalung le ka lha kipana dimset ding.",
+      "“Aloupi ngei” ting ting vahchoi tange."
+    ]
+  ],
+  "source": "Houbungla, hymn 343 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chuteng kalhan vahchoi ding Huhhingpa,",
+    "Aloupi ngei, aloupi ngei;",
+    "Chuteng kalhan vahchoi ding Huhhingpa,",
+    "Aloupi ngei, aloupi ngei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. mₗ",
+  "status": "active"
+}

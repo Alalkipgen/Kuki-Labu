@@ -1,0 +1,46 @@
+{
+  "id": "t0097",
+  "work": {
+    "title": "NEI KOU O GIN KA JAI"
+  },
+  "language": "thadou",
+  "title": "NEI KOU O GIN KA JAI",
+  "firstLine": "Nei kou O gin kajai,",
+  "verses": [
+    [
+      "Nei kou O gin kajai,",
+      "Nangma koma dingin;",
+      "Nei soptheng dingin Calvarya,",
+      "Na thisan longlha chun."
+    ],
+    [
+      "Chonse kahi vangin,",
+      "Na heng kahin jon e;",
+      "Tha neipen neisop thengsel in,",
+      "Ka thensel masang sen."
+    ],
+    [
+      "Jesun eikouve kei,",
+      "Tahsan det kichen din;",
+      "Lungset tahsan nop kichen din,",
+      "Lei le van chunga din."
+    ],
+    [
+      "Chonset hat gam sunga,",
+      "Thahat eipei Jesun;",
+      "Lungset tah-in kei eilamtoi,",
+      "Phattheina eiboh-e."
+    ]
+  ],
+  "source": "Houbungla, hymn 97 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai ka hunge,",
+    "Tun Nang kom jonin;",
+    "Thisan chun neisop thengin,",
+    "Calvarya longlha chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t0626",
+  "work": {
+    "title": "AKEMBAI TANGEIYE"
+  },
+  "language": "thadou",
+  "title": "AKEMBAI TANGEIYE",
+  "firstLine": "Akembai tangeiye ka leiset hinkho,",
+  "verses": [
+    [
+      "Akembai tangeiye ka leiset hinkho,",
+      "Kakipana ni amang jitai;",
+      "Nitin mong in kaum thei poi,",
+      "Ngaiyin gel jeng jong leng."
+    ],
+    [
+      "Janthima le sunthip a jenga jong hin,",
+      "Leiset gentheinan eisu lungjing;",
+      "Kalungdon kipana soh hen,",
+      "Kakana bei tahen."
+    ],
+    [
+      "Pakai neipuiyin kagol deite seto,",
+      "Nalenna gam nom kamuna din;",
+      "Kikhen kitna umtalou ding,",
+      "Lungdonna gallama."
+    ],
+    [
+      "Leiset’a kapten kikhen kicha talou,",
+      "Ahsi kal gamnom a lengte chun,",
+      "La asau vin, Aw ngei cheh in.",
+      "Loupi na van inah."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 109 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Leija kalgol ngaite,",
+    "Kikhen kit jong leuhen;",
+    "Kipah tah le lung khat cheh in;",
+    "I-leiset hinkhou chom jongle,",
+    "I Pakai na tong cheh ute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 23",
+  "status": "active"
+}

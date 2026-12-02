@@ -1,0 +1,46 @@
+{
+  "id": "t0597",
+  "work": {
+    "title": "PAKAI LEIJA NALUNGSET HO"
+  },
+  "language": "thadou",
+  "title": "PAKAI LEIJA NALUNGSET HO",
+  "firstLine": "Pakai leija na lungset ho hin,",
+  "verses": [
+    [
+      "Pakai leija na lungset ho hin,",
+      "Sun le jan in kangah jing ui,",
+      "Itih kakipanau niloupi,",
+      "Vetnom kidang chu kamu diuvem?"
+    ],
+    [
+      "Kahin naitaove Pakai na gam,",
+      "Lhandampu kangah lei ngeije,",
+      "Pakai vahchoi na lasah ding le,",
+      "Ima ponlap choikal kangah lel."
+    ],
+    [
+      "Chu luikam chapang te lenna a,",
+      "Hinna thinglim damnoi jonin,",
+      "Ving neija leng galkai thei hileng,",
+      "Leiset gentheina ngaikit lou ding."
+    ],
+    [
+      "Nang hung jing in namtin Lal loupi,",
+      "Na vangphat hom ding hinchoiyin,",
+      "Lam nom’a chun nalam to ding in,",
+      "Jerusalem geijin vahchoiyun"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 80 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai tonsot lhang chung a chun,",
+    "Mitheng ho simjou lou chuto,",
+    "Valpa ahsi bang in hung vah in lang,",
+    "Chuteng leiset hi kadalhah diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 40.",
+  "status": "active"
+}

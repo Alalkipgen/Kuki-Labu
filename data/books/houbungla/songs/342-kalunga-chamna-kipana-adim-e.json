@@ -1,0 +1,40 @@
+{
+  "id": "t0342",
+  "work": {
+    "title": "KALUNGA CHAMNA KIPANA ADIM E"
+  },
+  "language": "thadou",
+  "title": "KALUNGA CHAMNA KIPANA ADIM E",
+  "firstLine": "Kalung a chamna kipana adime,",
+  "verses": [
+    [
+      "Kalung a chamna kipana adime,",
+      "Ka Lhandampu chu ken kamua pat,",
+      "Ka lunga nisa vah bangin avahtai,",
+      "Ka lung a chamna chu kanei tai."
+    ],
+    [
+      "Leiset na thil le lo goudang tamnan jong,",
+      "Kidang tah a hinkho kikhel na,",
+      "Leiset gouva kon ken lunglhai na neilou,",
+      "Christa kamu bou hi kipana."
+    ],
+    [
+      "Hibang hinkho kikhel kipana kanei,",
+      "Ken iti Amin kasei jou dem,",
+      "Tonsot kipana thu a lhatdam na hi,",
+      "Mihem kam’a seijou thei hilou."
+    ]
+  ],
+  "source": "Houbungla, hymn 342 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka lung a cham na kanei tai(2)",
+    "Ken vahchoi jing tang e,",
+    "Ka Lhandampu chu,",
+    "Ka lunga cham na chu kanei tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G♭. mₗ",
+  "status": "active"
+}

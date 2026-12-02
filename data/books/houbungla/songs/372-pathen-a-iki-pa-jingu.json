@@ -1,0 +1,46 @@
+{
+  "id": "t0372",
+  "work": {
+    "title": "PATHEN A IKI PA JINGU"
+  },
+  "language": "thadou",
+  "title": "PATHEN A IKI PA JINGU",
+  "firstLine": "Pathenna ikipa jingu,",
+  "verses": [
+    [
+      "Pathenna ikipa jingu,",
+      "Halna simthei louvin;",
+      "Agou kholna vangam nom chu,",
+      "Chonnem na din heute."
+    ],
+    [
+      "Manbeiyin chonsetna jouse,",
+      "Moh-in ngaidam ahi;",
+      "Ngaidamna chu Pakai Jesu,",
+      "Thisan chu ahitai."
+    ],
+    [
+      "Chonset thahat jona pen chu,",
+      "Ama ahung kipei;",
+      "Chonna athen theina ding chun,",
+      "Atheng chu ijatai."
+    ],
+    [
+      "Pathen na halna aume,",
+      "Halna chu ajal’e;",
+      "Pathenin Christa eipeuve,",
+      "I lungu atheng tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 372 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chukom chu hinna ahi,",
+    "Mun emtah vangam nom ahi;",
+    "Christa puma eiya ahi,",
+    "Kipah tah-in avahchoi la saute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "t0052",
+  "work": {
+    "title": "SOCHATNA KONG NIKHAT KAL TOU DING"
+  },
+  "language": "thadou",
+  "title": "SOCHATNA KONG NIKHAT KAL TOU DING",
+  "firstLine": "Sochatna kong nikhat kaltou ding,",
+  "verses": [
+    [
+      "Sochatna kong nikhat kaltou ding,",
+      "Jesu sochatna kongtol ahi;",
+      "Kong sung a chu namtin kimsoh ding,",
+      "Apuilut ding vanchung gam nom a."
+    ],
+    [
+      "Jesun lungset tah-in nakouve,",
+      "Kong a hung kal un michonsete;",
+      "Zion gam jon ding kong dang umlou,",
+      "Phat hom in hunglut in kong sunga."
+    ],
+    [
+      "Kaina sochatna kong chu chele,",
+      "Hung kile lou ding kou jongle chun;",
+      "Zion gam nom em lam kai tading,",
+      "Nang naka ding twikhanglen gal a."
+    ]
+  ],
+  "source": "Houbungla, hymn 52 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "{Chu gam a lut dingin, chu gam a lut dingin;",
+    "Kong a chun hungkal un u-le nao} 2"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

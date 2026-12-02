@@ -1,0 +1,40 @@
+{
+  "id": "t0578",
+  "work": {
+    "title": "JAN LUNGJIN UMPET IN"
+  },
+  "language": "thadou",
+  "title": "JAN LUNGJIN UMPET IN",
+  "firstLine": "Jan lungjin umpet in I-Pakai Jesu chun,",
+  "verses": [
+    [
+      "Jan lungjin umpet in I-Pakai Jesu chun,",
+      "Atahsa ahom’e, Athisan ahom’e,",
+      "Neihet jing na ding un, Che hi don un ati,",
+      "Lungdon milhi pum in."
+    ],
+    [
+      "Hon lam jon'in pot un galto kitoh ding in,",
+      "Aloite lungdong in ana ihmu tauve,",
+      "Pakaijin achang in ul thisan soh leuvin,",
+      "Jan khon Pathen alhai."
+    ],
+    [
+      "Roman sepai engse ho chun abolseuve,",
+      "Veuvin kotpi phung chu thisan kainel nul’in,",
+      "Khodung le khovai ja akai le le tauve,",
+      "Pakai Genthei Pa chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 61 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tena asem-uvin Zion kulpi sung a,",
+    "Lhing louvin alhinsah un,",
+    "Athu dih-a tan ta lou,",
+    "I-Pakai chung ahin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 8.",
+  "status": "active"
+}

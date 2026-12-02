@@ -1,0 +1,41 @@
+{
+  "id": "t0152",
+  "work": {
+    "title": "KEIMA INNOM VAN KHOPI KA LHUN TENGLE"
+  },
+  "language": "thadou",
+  "title": "KEIMA INNOM VAN KHOPI KA LHUN TENGLE",
+  "firstLine": "Keima innom Van khopi kalhun tengle,",
+  "verses": [
+    [
+      "Keima innom Van khopi kalhun tengle,",
+      "Ka pohgih ho Akom'a ken ngading,",
+      "Kem theilou Lallukhuh kaki khuh ding ahi,",
+      "Ken kipana la-a ka vahchoi ding ahi."
+    ],
+    [
+      "Keima innom van khopi kalhun tengleh,",
+      "Leiset muthim jingho umkit talou ding,",
+      "Vangam vah emhoi chun keima eisalvah in,",
+      "Van gam kalhun kahsen eisal vah e."
+    ],
+    [
+      "Keima innom Van khopi ka lhun teng le,",
+      "Ka mit a huhhing pa mel ka mu ta ding,",
+      "Pakai Ama vah chun keima eisal vah in,",
+      "Mangthah louva Ama toh chengkhom ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 152 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chung van gamnom keima in chu,",
+    "Ka lhun tengle keiman,",
+    "Hesoh genthei na ho jouse,",
+    "Ken dalha a lung genthei na,",
+    "Um louding chu mun'a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

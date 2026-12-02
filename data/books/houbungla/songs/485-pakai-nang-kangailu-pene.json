@@ -1,0 +1,46 @@
+{
+  "id": "t0485",
+  "work": {
+    "title": "PAKAI NANG KANGAILU PEN'E"
+  },
+  "language": "thadou",
+  "title": "PAKAI NANG KANGAILU PEN'E",
+  "firstLine": "Pakai Nang kangailu pen’e,",
+  "verses": [
+    [
+      "Pakai Nang kangailu pen’e,",
+      "Leiset nopna sang in,",
+      "Ajeh chu Nangman lung neipen,",
+      "Hichu ngailut na lung."
+    ],
+    [
+      "Pakai Nangman nei nga jingle,",
+      "Keima kicha lod ding,",
+      "Namin ngei ken ka vahchoi ding,",
+      "Leiset nopna sang in."
+    ],
+    [
+      "Aw Ka Pakai ka Lhandampu,",
+      "Nalung sung a cheng in,",
+      "Chuteng kalung kipah jing ding,",
+      "Leiset nopna sang in."
+    ],
+    [
+      "Aw Lhandampu lhatdam kidang,",
+      "Nei thilpeh ihin tem?",
+      "Hitobang kipa na hinkho,",
+      "Lei-ja neiching jing in."
+    ]
+  ],
+  "source": "Houbungla, hymn 485 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mi asang aja ngailut na,",
+    "Hillou lai atam’e,",
+    "Ei sutheng a thisan lu chu,",
+    "Mi tamtah hillou lai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

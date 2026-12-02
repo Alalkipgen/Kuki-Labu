@@ -1,0 +1,38 @@
+{
+  "id": "t0250",
+  "work": {
+    "title": "JINGKAH DAITWI ALHAH TENG"
+  },
+  "language": "thadou",
+  "title": "JINGKAH DAITWI ALHAH TENG",
+  "firstLine": "Jingkah daitwi alhah teng,",
+  "verses": [
+    [
+      "Jingkah daitwi alhah teng,",
+      "Lui chung thingna louna;",
+      "Jan daitwiyin achap teng,",
+      "Ahingdoh soh kitji."
+    ],
+    [
+      "Easter jing ninou asoh,",
+      "Pahcha namkim apah;",
+      "Apah hoiyin lei ajem,",
+      "Mihem lung alhaiye."
+    ],
+    [
+      "Jing ihmu pengpalep ho,",
+      "Nalhau jah doh-uvin;",
+      "Hung lengdoh soh-uvin lang,",
+      "Pakai athou kit tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 250 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vanoi jouse gasei leuvin,",
+    "Pakai chu athoudoh kit tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

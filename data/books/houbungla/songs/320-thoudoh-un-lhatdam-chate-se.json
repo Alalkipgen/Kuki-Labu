@@ -1,0 +1,46 @@
+{
+  "id": "t0320",
+  "work": {
+    "title": "THOUDOH UN LHATDAM CHATE SE"
+  },
+  "language": "thadou",
+  "title": "THOUDOH UN LHATDAM CHATE SE",
+  "firstLine": "Thou doh-un lhatdam chate se,",
+  "verses": [
+    [
+      "Thou doh-un lhatdam chate se,",
+      "Pakai Christa kai jouse;",
+      "Thoudoh-un namtin chitinte,",
+      "Kikhom’uvin Zion’a."
+    ],
+    [
+      "Mitheng mihang chemasa ho,",
+      "Dettah-in leiya pangun;",
+      "Tun van chunga ponlap leh un,",
+      "Kipah-in aleng tauve."
+    ],
+    [
+      "Thi gin tijatna umlou ding,",
+      "Van Pakai chenna gam’a;",
+      "Pakai ahung kum kit nile,",
+      "Leiset kipan losoh ding."
+    ],
+    [
+      "Eiho jong Pakai ang sunga,",
+      "Kipah a kiding loi ding;",
+      "Mi tinin kipaman sang ding;",
+      "Ama jeng kivahchoi ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 320 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sau hite galjo la saute,",
+    "Twikhanglen van gin bangin;",
+    "Lhandampu Christa thisanin,",
+    "I dougal ijo tei diu.(3)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. d",
+  "status": "active"
+}

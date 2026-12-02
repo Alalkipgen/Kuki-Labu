@@ -1,0 +1,43 @@
+{
+  "id": "t0705",
+  "work": {
+    "title": "TAHSAN CHATE PAKAI JIN EIKOU UI"
+  },
+  "language": "thadou",
+  "title": "TAHSAN CHATE PAKAI JIN EIKOU UI",
+  "firstLine": "Tahsan chate Pakai jin eikou ui,",
+  "verses": [
+    [
+      "Tahsan chate Pakai jin eikou ui,",
+      "Kouna O chu ngai phau hitin,",
+      "Christa Lenggam tung doh ding in,",
+      "Thina thimnoi ja touho puidin,",
+      "Kon uhite ana tong din ."
+    ],
+    [
+      "Vo khang dongho Pakai jin eikou ,",
+      "Lung kitoh in pang khom u tin,",
+      "Kipana Thupha lhang sam din,",
+      "Nang jong Pakai jin na kou jinge,",
+      "Ana tong din hung kipan tan."
+    ],
+    [
+      "Kei kaum’e Ka Pakai neisol’in,",
+      "Kei cheng kate nana tong din,",
+      "A niseh a Cross kiput in,",
+      "Hinjui nang e Pakai na lampi,",
+      "Na gam ka hung lhun masang sen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 188 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hung un kipan ute galsat ding in,",
+    "Lhagao chemjam pan in malam noute",
+    "Christa Sepai nung chon lou vin,",
+    "Thina thimnoiya tou ho puidin,",
+    "Kon uhite ana tong din."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

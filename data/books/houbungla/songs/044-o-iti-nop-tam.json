@@ -1,0 +1,40 @@
+{
+  "id": "t0044",
+  "work": {
+    "title": "O ITI NOP TAM"
+  },
+  "language": "thadou",
+  "title": "O ITI NOP TAM",
+  "firstLine": "O iti nop tam ! Christa kanei,",
+  "verses": [
+    [
+      "O iti nop tam ! Christa kanei,",
+      "Van gam loupi le anop eihil tai;",
+      "Van gou lo dinga lhat kahi tai,",
+      "Thisan le Lhagaova peng kahi."
+    ],
+    [
+      "Ahenga lut chu nop chamkim soh,",
+      "Thokit loupi nia loupina chang ding;",
+      "Vantil hung kumlha eipuitou ding,",
+      "A koma chenga ol jing jeng ding."
+    ],
+    [
+      "A henga lut chu ol chamkim soh,",
+      "Genthei lengvai chol jong beisohta ding;",
+      "Ki gingin ahung ngah jing inge,",
+      "Aphatna cheng vahchoi la'n sange."
+    ]
+  ],
+  "source": "Houbungla, hymn 44 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hiche ka thusim, hiche ka la,",
+    "Keiman vahchoi ding kahin laisea;",
+    "Hiche kathusim, hiche ka la,",
+    "Ken vahchoi jing ding kahin laisea."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

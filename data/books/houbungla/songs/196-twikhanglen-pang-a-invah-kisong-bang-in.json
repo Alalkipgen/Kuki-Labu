@@ -1,0 +1,41 @@
+{
+  "id": "t0196",
+  "work": {
+    "title": "TWIKHANGLEN PANG A INVAH KISONG BANG IN"
+  },
+  "language": "thadou",
+  "title": "TWIKHANGLEN PANG A INVAH KISONG BANG IN",
+  "firstLine": "Twikhanglen panga in vah kisong bangin,",
+  "verses": [
+    [
+      "Twikhanglen panga in vah kisong bangin,",
+      "Vah-in muthim lah-a chonsete mu din;",
+      "Na lungkot hongin kithopi hung nante."
+    ],
+    [
+      "Kong sesa bangin mi tamtah aum tai,",
+      "Mun tina mihem set thim noiya aum;",
+      "Hil leuvin setto na muntina umho."
+    ],
+    [
+      "Navah emhoi chu lo khukhum lou jenin,",
+      "Navah chu mite mu theidin koi sangin;",
+      "Salvah-in jan muthim, phattheina chang ding."
+    ],
+    [
+      "Na hinkho beikah-in Christa din tongin,",
+      "Christan nangma “Hungin” tia nakou tengle;",
+      "Hiche leiset mun hi jotkit pon nate."
+    ]
+  ],
+  "source": "Houbungla, hymn 196 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vahsah-in Pathen thu chu, (3 vei)",
+    "Na thaomei avah laiyin kitheh ngim in;",
+    "Vahsah-in Pathen thu chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

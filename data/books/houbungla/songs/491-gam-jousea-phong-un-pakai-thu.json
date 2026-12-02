@@ -1,0 +1,46 @@
+{
+  "id": "t0491",
+  "work": {
+    "title": "GAM JOUSEA PHONG-UN PAKAI THU"
+  },
+  "language": "thadou",
+  "title": "GAM JOUSEA PHONG-UN PAKAI THU",
+  "firstLine": "Gam jousea phong-un Pakai thu,",
+  "verses": [
+    [
+      "Gam jousea phong-un Pakai thu,",
+      "Poleu-vin twipi gal’a,",
+      "Seipeh-un chonse te heng a,",
+      "Muthim gam vahsoh kahsen."
+    ],
+    [
+      "Kipana thu hi seileu-vin,",
+      "Khovah pha amu theinan,",
+      "Muthim umna gam jouse chu,",
+      "Vahsah un jan muthim gam."
+    ],
+    [
+      "Kipana thu seichoi lenge,",
+      "Molle lhang dam phaicham’a,",
+      "Jesu thu mun jouse’a seiding,",
+      "A huhhing na thahat chu."
+    ],
+    [
+      "Namdang ding a katao pet-un,",
+      "Thanom tah in kithopin,",
+      "In le louva sumil lou-vin,",
+      "Jesu igam diu hihen."
+    ]
+  ],
+  "source": "Houbungla, hymn 491 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gam jousea seiphongleuvin,",
+    "Poleu-vin twilen gal’a,",
+    "Pakai thu phongun gamtin’a.",
+    "Vahchoi-jun Amin kumkhon."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. s",
+  "status": "active"
+}

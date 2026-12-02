@@ -1,0 +1,46 @@
+{
+  "id": "t0063",
+  "work": {
+    "title": "HINTWI PUTNA CROSS PHUNGA"
+  },
+  "language": "thadou",
+  "title": "HINTWI PUTNA CROSS PHUNGA",
+  "firstLine": "Hintwi putna Cross phungah,",
+  "verses": [
+    [
+      "Hintwi putna Cross phungah,",
+      "Nei koiyin Jesun kei;",
+      "Man beiya peh hinna le,",
+      "Damna lui alonge."
+    ],
+    [
+      "Ka toh-e Cross phungah chun,",
+      "Lungset le sochatna;",
+      "Chua um Jing valpa chun,",
+      "Keima eisal vah-e."
+    ],
+    [
+      "Tun ka ume Cross phungah,",
+      "Phattheina kim neipen;",
+      "Nei kaihoiyin nitinin,",
+      "Nei koiyin nalim ah."
+    ],
+    [
+      "Ka kat jinge Cross phungah,",
+      "Eilungset kinemin;",
+      "Ka galkai ka kaltou man,",
+      "Nopna van gam nom ah."
+    ]
+  ],
+  "source": "Houbungla, hymn 63 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Cross phungah, Cross phungah,",
+    "Ka loupina hi hen;",
+    "Ka thokit ka kaltou man,",
+    "Luigal vangam nom ah."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

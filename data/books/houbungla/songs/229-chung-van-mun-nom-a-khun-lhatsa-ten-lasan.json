@@ -1,0 +1,40 @@
+{
+  "id": "t0229",
+  "work": {
+    "title": "CHUNG VAN MUN NOM A KHUN LHATSA TEN LASAN"
+  },
+  "language": "thadou",
+  "title": "CHUNG VAN MUN NOM A KHUN LHATSA TEN LASAN",
+  "firstLine": "Chung van mun noma khun lhatsa ten la san,",
+  "verses": [
+    [
+      "Chung van mun noma khun lhatsa ten la san,",
+      "Alallukhuh Alengpau anga koiyun;",
+      "Leiset lungdon lungjinna akhel tauve,",
+      "Mitheng lhatsa ten kipa la asauve."
+    ],
+    [
+      "Ngailutna la kidang tah chu akim tai,",
+      "Atahsan din thao namtui tah abange;",
+      "Chonset jal’a thi Pakai thokit vangin,",
+      "Vai ihom diu Pakai toh atonsot’a."
+    ],
+    [
+      "Kelngoinou thisan a kisil ngim lou chu,",
+      "Chu lathah chu koima chan sah thei lou ding;",
+      "Setna kon Eilhatpauvin eisil ngim tai,",
+      "Tun kipa la loupi sa pantau hite."
+    ]
+  ],
+  "source": "Houbungla, hymn 229 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu vahchoiyun,",
+    "Malaiya Calvarya thi chu;",
+    "Jesu vahchoiyun,",
+    "Tonsot geiya dia hing kit chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

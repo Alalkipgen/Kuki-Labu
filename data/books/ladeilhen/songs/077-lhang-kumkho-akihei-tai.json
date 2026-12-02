@@ -1,0 +1,42 @@
+{
+  "id": "t0594",
+  "work": {
+    "title": "LHANG KUMKHO AKIHEI TAI"
+  },
+  "language": "thadou",
+  "title": "LHANG KUMKHO AKIHEI TAI",
+  "firstLine": "Lhang kumkho akihei tai,",
+  "verses": [
+    [
+      "Lhang kumkho akihei tai,",
+      "Phai tidam hung leng in,",
+      "Gol hinpui jin."
+    ],
+    [
+      "Thing le louna apultai,",
+      "Lungset in tha neipen,",
+      "Solang neikhun."
+    ],
+    [
+      "Thi le lungdon beina gam,",
+      "Thisan’a lhatsa te,",
+      "Neihol nau gam."
+    ],
+    [
+      "Chu thisan jal chun Pakai,",
+      "Neipuilut in chung van,",
+      "Mun lalna gam."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 77 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! kavahchoije Pakai,",
+    "O! Na lemnan la kasai,",
+    "Lungset in tha neipeuvin,",
+    "Genthei cha kahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.268.",
+  "status": "active"
+}

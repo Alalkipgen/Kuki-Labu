@@ -1,0 +1,46 @@
+{
+  "id": "t0550",
+  "work": {
+    "title": "HI LEISET GENTHEINA GAM"
+  },
+  "language": "thadou",
+  "title": "HI LEISET GENTHEINA GAM",
+  "firstLine": "Hi leiset gentheina gam’a hin,",
+  "verses": [
+    [
+      "Hi leiset gentheina gam’a hin,",
+      "Nopna gam le ngaite lenna,",
+      "Ka ngai ngeije O ka Pakai,",
+      "Nopna umlou leija."
+    ],
+    [
+      "Hinna Lal thengpen Pakai Christa,",
+      "Nei lhamon in na thisan chun,",
+      "Na thutep lhin ding kangah e,",
+      "Sochat na hinkem lou."
+    ],
+    [
+      "Thina gal’a gamnom ka ngai chu,",
+      "Pakai sem gam nom chu ahi,",
+      "Hinna thingphung lim noija chun,",
+      "Nisa vah jong ngailou ."
+    ],
+    [
+      "Chitin namtin Pakai Lengho Leng,",
+      "Cham na le lung olna gam’a,",
+      "Neilhut in Salem thah nom’a,",
+      "Mitheng te len na a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 33 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na gam nom kangaije,",
+    "Na lungset kinem in,",
+    "Set le gimna gam’a",
+    "Ka mong joupoi Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.267.",
+  "status": "active"
+}

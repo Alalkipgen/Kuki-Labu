@@ -1,0 +1,40 @@
+{
+  "id": "t0639",
+  "work": {
+    "title": "KACHENAU GAMLUI"
+  },
+  "language": "thadou",
+  "title": "KACHENAU GAMLUI",
+  "firstLine": "Kachenau gamlui hung mang ding,",
+  "verses": [
+    [
+      "Kachenau gamlui hung mang ding,",
+      "O itih ken kanuse dem?",
+      "Van Mithengte le ka- Pakai mel,",
+      "Mukal ka- ngah lel."
+    ],
+    [
+      "Nathoh na kahil chen joulou.",
+      "Set thoinan van Lal Kelngoinou;",
+      "Bethlehem kho te a nahung pengin,",
+      "Bong in lham noiya."
+    ],
+    [
+      "Pakai Jesu kagel chimpoi.",
+      "Calvary hinve jing nange;",
+      "Nagentheina vannoi set pohna,",
+      "Lunga mil lom lou."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 122 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Jerusalem dai Pakaiyin. -",
+    "Lengvaiyin a ngah;",
+    "Sapsetna thing chunga khai sangun.",
+    "Aling lukhuh to."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 75",
+  "status": "active"
+}

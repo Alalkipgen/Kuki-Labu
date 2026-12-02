@@ -1,0 +1,42 @@
+{
+  "id": "t0036",
+  "work": {
+    "title": "KELNGOI CHINGHON BONG IN'A"
+  },
+  "language": "thadou",
+  "title": "KELNGOI CHINGHON BONG IN'A",
+  "firstLine": "Kelngoi ching hon bong in'a,",
+  "verses": [
+    [
+      "Kelngoi ching hon bong in'a,",
+      "Koi ham aga lem'u chu ?"
+    ],
+    [
+      "Gam thip'a gilkel thoh a,",
+      "Satan lhepna toh koiham ?"
+    ],
+    [
+      "Chonse hin theina dinga,",
+      "Cross chunga kithat koiham ?"
+    ],
+    [
+      "Mihem chonset jal'a thia,",
+      "Lhan'a kon thoukit koiham ?"
+    ],
+    [
+      "A Pa jetlam'a touva,",
+      "Pakai chungnung pen koiham ?"
+    ]
+  ],
+  "source": "Houbungla, hymn 36 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Jesu huhhing kidang,",
+    "Leng ho Leng, Pakai ho Pakai;",
+    "Keiman lhaijing jeng tange,",
+    "Loupipen chungnung Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A.sₗ",
+  "status": "active"
+}

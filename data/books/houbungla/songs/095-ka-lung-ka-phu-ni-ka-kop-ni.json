@@ -1,0 +1,42 @@
+{
+  "id": "t0095",
+  "work": {
+    "title": "KA LUNG KA PHU NI KA KOP NI"
+  },
+  "language": "thadou",
+  "title": "KA LUNG KA PHU NI KA KOP NI",
+  "firstLine": "Kalung kaphu ni kanop ni,",
+  "verses": [
+    [
+      "Kalung kaphu ni kanop ni,",
+      "Pakai Jesu le Pathen a;",
+      "Kalung navah ni, nomsah ni,",
+      "Seichoi lenge kho vannoi ja."
+    ],
+    [
+      "Ka molso tai thu loupi pen,",
+      "Jesu kapu kei aseijui;",
+      "Aman eikou, ken kajuiye,",
+      "A thupha keiman phong lenge."
+    ],
+    [
+      "Lu tah a keiman kitepna,",
+      "Long louvin Pathen ah um hen;",
+      "Kahin laisen jong, kathin jong,",
+      "Thu loupi penna kanei ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 95 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka nopni, kipa ni,",
+    "Jesun kachonset soplheng ta;",
+    "A min a taoje eihil e,",
+    "Niseh a kipa jingna thu;",
+    "Ka nopni, kipani,",
+    "Jesun ka chonset sop lheng ta."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "t0135",
+  "work": {
+    "title": "VANCHUNG GAMNOM EMHOI TAH"
+  },
+  "language": "thadou",
+  "title": "VANCHUNG GAMNOM EMHOI TAH",
+  "firstLine": "Van chung gamnom emhoi tah a,",
+  "verses": [
+    [
+      "Van chung gamnom emhoi tah a,",
+      "Chun vantilten la asai;",
+      "Halleluiyah Hosana tin,",
+      "Asamun Leng vahchoi nan;",
+      "Hiche leiset genthei munna konin,",
+      "Pakaiyin eipui len;",
+      "Gangtah in ka jon’uve,",
+      "Vanchung gamnom emhoi tah chu."
+    ],
+    [
+      "Vanchung gamnom emhoi jon chun,",
+      "Nitin mi ache jinge;",
+      "Eiho chu gam lhunna ding,",
+      "Nikhon eihin naiyuve;",
+      "Jesu heng lam jon ihiuve,",
+      "Ama toh leng khom dingin;",
+      "Hiche gama chu tonsot’a,",
+      "Ama kivahchoi ta ding."
+    ],
+    [
+      "Chu gam emhoi nom tah a chun,",
+      "Mitin din in nom aum;",
+      "Lhandampu tahsan jouse le,",
+      "Kouna ngai jouse dingin,",
+      "Pakai thupeh hung lhun phat le,",
+      "Kipana hung lhung tading;",
+      "Chuteng hi leiset dalha gam,",
+      "Nom hoitah chu ijot diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 135 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O chu gam ilhun teng le,",
+    "Sana lukhuh isan diu;",
+    "Kipah le thanom tah a,",
+    "Chu gamnom em’a ilen diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

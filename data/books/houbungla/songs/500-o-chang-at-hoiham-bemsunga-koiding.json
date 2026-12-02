@@ -1,0 +1,46 @@
+{
+  "id": "t0500",
+  "work": {
+    "title": "O CHANG-AT HOIHAM BEMSUNGA KOIDING"
+  },
+  "language": "thadou",
+  "title": "O CHANG-AT HOIHAM BEMSUNGA KOIDING",
+  "firstLine": "O chang-at hoiham bemsunga koiding,",
+  "verses": [
+    [
+      "O chang-at hoiham bemsunga koiding,",
+      "Changpal pha chonset lou jaova kon in,",
+      "Thudih koitea toh kichai teiding,",
+      "Cholngahna umlou Chang khoptup kah sea."
+    ],
+    [
+      "Cheleuvin lou jaova gaholdoh un,",
+      "A chang ho umding hampa tamjong le,",
+      "Lamdunga holun hopai lou jen-un.",
+      "Hinkhom tupsoh un chung gam inpia din ."
+    ],
+    [
+      "Loujao ho chu amintai muntina,",
+      "Vannoi in tun chang-at phat ngah lelta;",
+      "Chang at alhom in atding atam e,",
+      "Tamtah mangta ding chang-at ageile."
+    ],
+    [
+      "Nakoite kengun hung un mihemte,",
+      "Achang manlu tah ho chu kholkhomun;",
+      "Lou neipu hung kah in natong gim’un,",
+      "Chuteng inpia kipana chang khom ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 500 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A-at ho hoiham o koi hung ding,",
+    "Chuteng vangam loupina chang khom ding in,",
+    "O kon eihuding akoitup ding,",
+    "Chang palpha chonset loujaova kon in ."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, mₗ",
+  "status": "active"
+}

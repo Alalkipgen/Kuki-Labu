@@ -1,0 +1,40 @@
+{
+  "id": "t0730",
+  "work": {
+    "title": "GAM MINTHANG KISEI"
+  },
+  "language": "thadou",
+  "title": "GAM MINTHANG KISEI",
+  "firstLine": "Gam minthang kisei chul ngailou,",
+  "verses": [
+    [
+      "Gam minthang kisei chul ngailou,",
+      "Pakaiyin asem gam nom chu:",
+      "Sun le jan um ta lou hel ding,",
+      "Zion khopi nom tah a chun."
+    ],
+    [
+      "Pakai na gam theng nom a chun ,",
+      "Thina huipi nung ta lou ding:",
+      "Mitlhi long a kikhen kitna,",
+      "Um talou ding na gam a chun."
+    ],
+    [
+      "Hiche vannoi genthei mun a,",
+      "Thi na gam ka no jing lai hin:",
+      "Lung dong a ka genthei kom le,",
+      "Pakai nangin nei lha monin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 213 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van Jerusalem khopi chu,",
+    "Gilkel dangchah kisei kit lou ding:",
+    "Nile lha le Ahsi vah ngai lou,",
+    "Kelngoi chu a vah jing jeng e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.305",
+  "status": "active"
+}

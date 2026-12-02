@@ -1,0 +1,46 @@
+{
+  "id": "t0482",
+  "work": {
+    "title": "PAKAI JESU SEPAI DINGIN"
+  },
+  "language": "thadou",
+  "title": "PAKAI JESU SEPAI DINGIN",
+  "firstLine": "Pakai Jesu sepai dingin,",
+  "verses": [
+    [
+      "Pakai Jesu sepai dingin,",
+      "Nitin anung jui-jin,",
+      "Amintheng chungnun na mun’a,",
+      "Lo einei sah diuvem?"
+    ],
+    [
+      "Thisan twipi galkai na ding,",
+      "Cholngahna aumpoi,",
+      "Mitheng ten eithum peh nau chu,",
+      "Pathen in eipanpi."
+    ],
+    [
+      "Hinna pahcha pahna gam’a,",
+      "Rei eipui na ding em?",
+      "Kalung tuppen Lallukhuh chu,",
+      "Thisan lutah tobang."
+    ],
+    [
+      "Galdou ding iti tam jong le,",
+      "Hatna eipei Jesun,",
+      "Cross dopna kigim jong le,",
+      "Pakai-jin eipanpi."
+    ]
+  ],
+  "source": "Houbungla, hymn 482 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Amintheng Chungnung Mintheng,",
+    "Ka setna asoplhai,",
+    "Mudia lungtup Lallukhuh chu,",
+    "A Cross dop jing akon."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "t0675",
+  "work": {
+    "title": "PAKAI KITI CHU AMIN AHI"
+  },
+  "language": "thadou",
+  "title": "PAKAI KITI CHU AMIN AHI",
+  "firstLine": "Pakai kiti chu amin ahi,",
+  "verses": [
+    [
+      "Pakai kiti chu amin ahi,",
+      "Eipui lea eidamsah Pa;",
+      "Kolle vaiya eichingpa Pakai ahi."
+    ],
+    [
+      "Samang navaimo jeng ta jong leng,",
+      "Tongkai kidon’in neigel jing-o;",
+      "Chung Pathen anga kimutona dingin."
+    ],
+    [
+      "Tongkai kisanpi golle pai cheng,",
+      "I Pakai na tong cheh-ute;",
+      "Alenggama chan inei theina diuvin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 158 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jingkol kikeova, jing khang kathon,",
+    "Samang kavaimoi laijon o goldam dei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 320",
+  "status": "active"
+}

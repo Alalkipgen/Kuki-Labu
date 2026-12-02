@@ -1,0 +1,46 @@
+{
+  "id": "t0039",
+  "work": {
+    "title": "JESUN CHONSET A SOP THENG TAI"
+  },
+  "language": "thadou",
+  "title": "JESUN CHONSET A SOP THENG TAI",
+  "firstLine": "Jesun chonset asop theng tai,",
+  "verses": [
+    [
+      "Jesun chonset asop theng tai,",
+      "Huhhingpa kidang ahi !",
+      "A thisannin eilhatdoh tai,",
+      "Huhhingpa kidang ahi."
+    ],
+    [
+      "Eilhatdoh tai athisan in,",
+      "Huhhingpa kidang ahi !",
+      "Chule Pathen toh eigom tai,",
+      "Huhhingpa kidang ahi."
+    ],
+    [
+      "Lam eihil'in kei eipui lei,",
+      "Huhhingpa kidang ahi !",
+      "Eiching jinge kei damsel chan,",
+      "Huhhingpa kidang ahi."
+    ],
+    [
+      "Thahat le lung hat jong eipei,",
+      "Huhhingpa kidang ahi !",
+      "Hichun eilhem'a kaneh jou,",
+      "Huhhingpa kidang ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 39 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Huhhingpa kidang ahi,",
+    "Pakai Jesu Christa,",
+    "Huhhingpa kidang ahi,",
+    "Pakai Jesu chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E.s",
+  "status": "active"
+}

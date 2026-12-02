@@ -1,0 +1,46 @@
+{
+  "id": "t0419",
+  "work": {
+    "title": "PAKAI JESU PHATDAN KISEI LHING THEM LE"
+  },
+  "language": "thadou",
+  "title": "PAKAI JESU PHATDAN KISEI LHING THEM LE",
+  "firstLine": "Pakai Jesu phat dan kisei lhing them le,",
+  "verses": [
+    [
+      "Pakai Jesu phat dan kisei lhing them le,",
+      "Ngai nomin Ama bou kipa pin nate;",
+      "Ama gelpet kipah-in alange,",
+      "Seijou theilou naho chun einakhang jitai."
+    ],
+    [
+      "Ama themdan kisei lhing them bepta le,",
+      "Theng tah a chaloh jing kinom teita ding;",
+      "Chuteng Pathen hatna kilang intin,",
+      "Paolou hel’in jong chonset phon aum theinai."
+    ],
+    [
+      "Ama ngailut dan kisei lhing themta le,",
+      "Ngailut aphat, aloupi, kilangdoh ding;",
+      "Ngailut nung gel’in ilung nem tante,",
+      "Mitmo jumpin ban ding kinom cheh inte ong."
+    ],
+    [
+      "Vo Jesu thusim ken seijou theilou ding,",
+      "Nangma phatdan, thendan ngailut danho chu;",
+      "Vo Pakai keijah Nang ngei hung kilah-in,",
+      "Pao louvin jong toh-in hettohsah ing kate."
+    ]
+  ],
+  "source": "Houbungla, hymn 419 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kisei them le, kisei them le,",
+    "I-tobanga Ama golpha kanei ham ?",
+    "Kasei ding chu, kasei ding chu,",
+    "Ama na ngailut tei ding tuni geiya."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

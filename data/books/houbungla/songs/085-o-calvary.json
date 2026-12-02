@@ -1,0 +1,40 @@
+{
+  "id": "t0085",
+  "work": {
+    "title": "O CALVARY"
+  },
+  "language": "thadou",
+  "title": "O CALVARY",
+  "firstLine": "O Calvary......... Lhang gimnei tah,",
+  "verses": [
+    [
+      "O Calvary......... Lhang gimnei tah,",
+      "Pakai thina.........Calvary lhang;",
+      "Cross chunga chun.........Athisan along,",
+      "Chonse keima.........eilhatdoh tai."
+    ],
+    [
+      "Ohe ! Pakai.........Keima jal a,",
+      "Hibang hesoh.........Nathoh hitam !",
+      "Calvary lhang.........Gimnei tah chu !",
+      "Vannoi chonset......... Pon najon tai."
+    ],
+    [
+      "Song chimsoh in.........mu athim tai,",
+      "Hichun tan ta.........Lhandampu chu;",
+      "Hou-in ponjal.........laiya lhangta,",
+      "Van kot kihong.........namtin dingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 85 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Calvary.........Calvary thim !",
+    "Keidia Christa thisan lonna;",
+    "O Calvary.........Calvary hoi,",
+    "Chu a Pakai ka din athi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. m",
+  "status": "active"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "t0590",
+  "work": {
+    "title": "KA GALVON KATOL KOI NGAMPOI"
+  },
+  "language": "thadou",
+  "title": "KA GALVON KATOL KOI NGAMPOI",
+  "firstLine": "Ka galvon katol koi ngampoi,",
+  "verses": [
+    [
+      "Ka galvon katol koi ngampoi,",
+      "O! Kachen na gal gin na mun,",
+      "Nitin lhepna chun eijui jing,",
+      "O! Ka Lhandampu seilep ding in."
+    ],
+    [
+      "Lhasam le geuchau vin ka um,",
+      "Na din sonlel mel pu jong leng,",
+      "Gal hatte dinga Lallukhuh,",
+      "O! Nasem chu neimu sah kit in."
+    ],
+    [
+      "O! Hinve tan ka Lhandampu,",
+      "Na thisan’a nalhatsa te,",
+      "Hi leiset setthim kulsung a,",
+      "Akihen ui Pakai simjou lou."
+    ],
+    [
+      "Nang in neipui le melma te,",
+      "Ken dou ding na thisan jal’a,",
+      "Na tonsot gou loupi ding in,",
+      "O! Set soh a kon ken puidoh ding."
+    ],
+    [
+      "Ol-leh kho ahung vah tengle,",
+      "Ka Lhandampu chu kamu ding,",
+      "Chua kagal von sutlhang ting,",
+      "O! Ponbang loupi eisil peh ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 73 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! Neivon in Immanuel,",
+    "Na Lhagao vin neivon inlang,",
+    "Hi leiset set thim kulpi hi.",
+    "Nang ding in dou kit nange."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 169.",
+  "status": "active"
+}

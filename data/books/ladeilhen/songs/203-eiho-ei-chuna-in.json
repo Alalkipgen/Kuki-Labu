@@ -1,0 +1,41 @@
+{
+  "id": "t0720",
+  "work": {
+    "title": "EIHO EI CHUNA IN."
+  },
+  "language": "thadou",
+  "title": "EIHO EI CHUNA IN.",
+  "firstLine": "Eiho eichuna in genthei tintang athoh,",
+  "verses": [
+    [
+      "Eiho eichuna in genthei tintang athoh,",
+      "Alalna hin dalhan leiset a hung kumlhan;",
+      "Chaga chan ahung peng vannoi Lhandampu chu."
+    ],
+    [
+      "Zion indan sung chu lung gil’in gel tem’un,",
+      "O Eilhandampu chun athisan ahom’in;",
+      "Lungdongin adon’ui, Ama nungjuite chun."
+    ],
+    [
+      "Gam vaipo Pilat in athutan dih talou,",
+      "Cross a khaina thu le ling lukhuh anapen;",
+      "Calvary lhang lama melmaten akaiyui."
+    ],
+    [
+      "Alungset cheng ho jong hoiya vaitham hiuvam?",
+      "'Kadang achah-e' tin Cross chunga asam’e;",
+      "Twi penom umtalou vannoi setpo Pa chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 203 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Setna a sohchangsa eihung lhatdoh tauve,",
+    "Thi geiyin athoh-in athisan lu longlha;",
+    "Chu kaset thenna ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.54",
+  "status": "active"
+}

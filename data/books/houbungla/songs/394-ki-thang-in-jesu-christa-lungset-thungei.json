@@ -1,0 +1,46 @@
+{
+  "id": "t0394",
+  "work": {
+    "title": "KI THANG IN JESU CHRISTA LUNGSET THUNGEI"
+  },
+  "language": "thadou",
+  "title": "KI THANG IN JESU CHRISTA LUNGSET THUNGEI",
+  "firstLine": "Ki-thangin Jesu Christa lungset thu ngei,",
+  "verses": [
+    [
+      "Ki-thangin Jesu Christa lungset thu ngei,",
+      "Iti kidan ngaidam O ging sang ho chu;",
+      "Keima huhhingnan Lhandampu anathin,",
+      "Koi hijeng jongle vang pehsa ahitai."
+    ],
+    [
+      "Pakai thu eihil chu ka dingin hinna,",
+      "Koi hijongle hichu kalum le ka thal;",
+      "Tahsan jal’a nangin hinna namu ding,",
+      "Hinna Thupha hi gamtina seiphonglen."
+    ],
+    [
+      "Koi hijongle lhagao thudih a hung chu,",
+      "Setna tintang ngaidaminte Pakaiyin;",
+      "Hichu Pathen Cha lungset kidang ahi,",
+      "Koi hijongle Lhandampu tahsan jouse."
+    ],
+    [
+      "Ama thu tailou adang tahsan hih-un,",
+      "Kana le lhisonan huhhing joulou ding;",
+      "“Lhandampun abei tai” ti in asam’e,",
+      "Ama tahsante se bou chu sohcha ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 394 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Atahsan din ngaidam pehsa ahitai,",
+    "Sanginte Jesun atahsante jouse;",
+    "Eiho huhnan athi lungset Lhandampu,",
+    "Halleluiyah eikisimtha jaljeh hin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

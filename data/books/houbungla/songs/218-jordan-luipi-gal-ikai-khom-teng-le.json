@@ -1,0 +1,47 @@
+{
+  "id": "t0218",
+  "work": {
+    "title": "JORDAN LUIPI GAL IKAI KHOM TENG LE"
+  },
+  "language": "thadou",
+  "title": "JORDAN LUIPI GAL IKAI KHOM TENG LE",
+  "firstLine": "Jordan luipi gal ikaikhom teng leh,",
+  "verses": [
+    [
+      "Jordan luipi gal ikaikhom teng leh,",
+      "Lhatsate loupia imu dingu;",
+      "Luipi kam’a nel sim senlou bang ding,",
+      "Hichu vetnom kidang tah hiding."
+    ],
+    [
+      "Lei semtil’a pat’a lhatsate chu,",
+      "Lhepna lungdonna neita louvin;",
+      "Van gam nom’a ikimuto khom diu,",
+      "Hichu vetnom kidang tah hi ding."
+    ],
+    [
+      "Chu luipi hoi kam’a idin tengu,",
+      "Hin thinglim damnoiya ium diu;",
+      "Canaan gamnom lam chu galdot jinga,",
+      "Hichu vetnom kidang tah hi ding."
+    ],
+    [
+      "Eihuhhingpau le Aloupina chu,",
+      "Kichen tah-a imu tengu le;",
+      "Lengin gam jousea vai ahom ding chu,",
+      "Hichu vetnom kidang tah hi ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 218 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lui kama nel simsen lou jat hi ding,",
+    "Lui kama nel simsen lou bang ding;",
+    "Vet nom kidang hi ding,",
+    "Lhatsate imu diu chu;",
+    "Luipi kama nel simsen lou jat hi ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. mₗ",
+  "status": "active"
+}

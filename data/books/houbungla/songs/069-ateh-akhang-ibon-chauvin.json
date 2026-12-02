@@ -1,0 +1,46 @@
+{
+  "id": "t0069",
+  "work": {
+    "title": "ATEH AKHANG IBON CHAUVIN"
+  },
+  "language": "thadou",
+  "title": "ATEH AKHANG IBON CHAUVIN",
+  "firstLine": "Ateh akhang ibonchauvin,",
+  "verses": [
+    [
+      "Ateh akhang ibonchauvin,",
+      "Jesu vahchoi la saute;",
+      "Eihuhhing i-sochat jal un,",
+      "Jesu vahchoila saute."
+    ],
+    [
+      "In a i-nom um kom jongle,",
+      "Jesu vahchoi la saute.",
+      "Lamlhah, khomol, khol le tol'a,",
+      "Jesu vahchoi la saute."
+    ],
+    [
+      "In theng kipah a ikai teng,",
+      "Jesu vahchoi la saute;",
+      "Kikhoppi le chang lhatna jong,",
+      "Jesu vahchoi la saute."
+    ],
+    [
+      "Set tona le phattheina jong,",
+      "Jesu vahchoi la saute;",
+      "Ahao, avai, gentheiten jong,",
+      "Jesu vahchoi la saute."
+    ]
+  ],
+  "source": "Houbungla, hymn 69 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lunglhai sel in la ngeitah in,",
+    "Jesu vahchoi la saute;",
+    "Lunglhai sel in la ngei saute,",
+    "Jesu vahchoi la saute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

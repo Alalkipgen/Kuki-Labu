@@ -1,0 +1,45 @@
+{
+  "id": "t0699",
+  "work": {
+    "title": "KIGING-UVIN TAHSAN CHATE"
+  },
+  "language": "thadou",
+  "title": "KIGING-UVIN TAHSAN CHATE",
+  "firstLine": "Kiginguvin tahsan chate geisang louvin,",
+  "verses": [
+    [
+      "Kiginguvin tahsan chate geisang louvin,",
+      "I hinkhou hi phat chomkhat dinga bou ahi,",
+      "Leiset loupi na le ahoina jouse chu,",
+      "Chomkhat kaha hung mang loi ding ahi."
+    ],
+    [
+      "Nanei chengse naphat theina jouse ho hi,",
+      "Hoitho na le kiletsah nan mang khan nate,",
+      "Leiset ahin imacha ilutpi pouve,",
+      "Ima ipotpi kit lou diu ahi."
+    ],
+    [
+      "O lengvai Pakai O nemin nakou lai hin,",
+      "Pathen in hi leiset na dia nakou lai hin,",
+      "Tahsan’a ahaosah ding le ngailut na ho,",
+      "Kom’a atep gamnom chu chang ding in."
+    ],
+    [
+      "Leiset ahin genthei tahin ium jing-ui,",
+      "Galdot ute Lhagao choldo na gamnom chu,",
+      "Hesoh na le lunggim gam hi idalhah teng,",
+      "Pakai kom’a kipana kim tante."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 182 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ichennao leiset hi chim jeng jong le,",
+    "Van’a innom joh chu kanei,",
+    "Hiche a hin khomun det chu ineipouve,",
+    "Kho hunglhung ding chu ihol’u ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

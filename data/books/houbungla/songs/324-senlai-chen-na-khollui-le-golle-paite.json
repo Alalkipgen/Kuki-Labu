@@ -1,0 +1,41 @@
+{
+  "id": "t0324",
+  "work": {
+    "title": "SENLAI CHEN NA KHOLLUI LE GOLLE PAITE"
+  },
+  "language": "thadou",
+  "title": "SENLAI CHEN NA KHOLLUI LE GOLLE PAITE",
+  "firstLine": "Senlai chenna kholui le golle paite,",
+  "verses": [
+    [
+      "Senlai chenna kholui le golle paite,",
+      "Kagel kom le kalung helji;",
+      "Senlai khankho le chun ngai kagel teng",
+      "Senlai ka houin lunga alange."
+    ],
+    [
+      "Hiche leiset khankho hi ken kagel teng,",
+      "Chung gam nomin kalung alai;",
+      "Ngai cheng chung gam nom’a lengui,",
+      "Itih le keijong kalhung theita dem !"
+    ],
+    [
+      "Leiset loupina le ahoina jouse,",
+      "Hung mang ding nikhat leivuiya;",
+      "Kei vang Pakai laltouna angah,",
+      "Tua kangai cheng toh lengkhom tading."
+    ]
+  ],
+  "source": "Houbungla, hymn 324 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O van in nom hoi tah,",
+    "Chung gam nom ngaite chenna;",
+    "Mitheng ten eina lamto ding;",
+    "Chuteng leiset gimna ken mil ding,",
+    "Che masa ngaicheng kamu soh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

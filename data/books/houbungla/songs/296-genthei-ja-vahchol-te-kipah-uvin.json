@@ -1,0 +1,46 @@
+{
+  "id": "t0296",
+  "work": {
+    "title": "GENTHEI JA VAHCHOL TE KIPAH UVIN"
+  },
+  "language": "thadou",
+  "title": "GENTHEI JA VAHCHOL TE KIPAH UVIN",
+  "firstLine": "Gentheiya vahchol te kipah-uvin,",
+  "verses": [
+    [
+      "Gentheiya vahchol te kipah-uvin,",
+      "Kipa jing anai tai !",
+      "Pathen Ama tah-in eiseipeh-ui,",
+      "Kipa jing anai tai !"
+    ],
+    [
+      "Mitheng ten tijat lungdon pailhauvin,",
+      "Kipa jing anai tai !",
+      "Genthei lengvaiyin nalhi theh ngimin;",
+      "Kipa jing anai tai !"
+    ],
+    [
+      "Lungdonna jankho hungvah loi tading,",
+      "Kipa jing anai tai !",
+      "Kidang tah a jing ninou hungsoh ding",
+      "Kipa jing anai tai !"
+    ],
+    [
+      "Kipah tah-in jingthou cheh-u hitem,",
+      "Kipa jing anai tai !",
+      "Pathenin ilhiu jouse thehhul ding,",
+      "Kipa jing niso teng."
+    ]
+  ],
+  "source": "Houbungla, hymn 296 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kipana jing anai tai !",
+    "Kipana jing anai tai !",
+    "Kana jan khat kal hilou ding,",
+    "Kipa jing ninou hungsoh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

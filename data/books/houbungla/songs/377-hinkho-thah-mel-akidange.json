@@ -1,0 +1,46 @@
+{
+  "id": "t0377",
+  "work": {
+    "title": "HINKHO THAH MEL AKIDANGE"
+  },
+  "language": "thadou",
+  "title": "HINKHO THAH MEL AKIDANGE",
+  "firstLine": "Hinkho thah mel akidange,",
+  "verses": [
+    [
+      "Hinkho thah mel akidange,",
+      "Lhandampu kamu nin;",
+      "Ka lungset Lhandampu dei um,",
+      "Ken kamui Cross phunga chun."
+    ],
+    [
+      "Ei lungsetna O nem kajai,",
+      "Lhandampu kamu nin;",
+      "A lhatdamna thu hinpo lhan,",
+      "Tun keima eilhatdoh tai."
+    ],
+    [
+      "Lhandampun eikou ken kajai,",
+      "Min loupi ka chang tai;",
+      "Nasa tah-in kei eihoiye,",
+      "Huhhingna chu kachang tai."
+    ],
+    [
+      "Akhut’in keima eikai lei,",
+      "Lhandampu kamu nin;",
+      "Alaltouna limdam noiya,",
+      "Eihuhhingpa kamu ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 377 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdon tijat beisohta,",
+    "Jesun muthim salvahta;",
+    "Van chung gam nom la talou,",
+    "Lhandampu kamu nin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

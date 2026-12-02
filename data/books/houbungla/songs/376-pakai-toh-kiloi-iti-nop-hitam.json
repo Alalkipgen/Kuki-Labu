@@ -1,0 +1,40 @@
+{
+  "id": "t0376",
+  "work": {
+    "title": "PAKAI TOH KILOI ITI NOP HITAM"
+  },
+  "language": "thadou",
+  "title": "PAKAI TOH KILOI ITI NOP HITAM",
+  "firstLine": "Pakai to kiloi iti nop hitam ?",
+  "verses": [
+    [
+      "Pakai to kiloi iti nop hitam ?",
+      "Tonsot longlou banjal’a kingai;",
+      "Hibang phattheina, hibang nom lenna,",
+      "Tonsot longlou banjal’a kingai."
+    ],
+    [
+      "Leiset hinlai khojin le ka hoina,",
+      "Tonsot longlou banjal’a kingai;",
+      "Nitin chamna lampi avah jinge,",
+      "Tonsot longlou banjal’a kingai."
+    ],
+    [
+      "Gin ding ken neilou lungdon umtalou,",
+      "Tonsot longlou banjal’a kingai;",
+      "Lung ol, jalenna, chamna ken neita,",
+      "Tonsot longlou banjal’a kingai."
+    ]
+  ],
+  "source": "Houbungla, hymn 376 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kingai, kingai,",
+    "Iti jeng jongle ka hoina;",
+    "Kingai, kingai,",
+    "Tonsot longlou banjal’a kingai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. m",
+  "status": "active"
+}

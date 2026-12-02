@@ -1,0 +1,40 @@
+{
+  "id": "t0329",
+  "work": {
+    "title": "JESU BOU KADEI PEN E KAGOL DIN"
+  },
+  "language": "thadou",
+  "title": "JESU BOU KADEI PEN E KAGOL DIN",
+  "firstLine": "Jesu bou kadei pen’e kagol din,",
+  "verses": [
+    [
+      "Jesu bou kadei pen’e kagol din,",
+      "Amabou lungdonna eimonsah ding;",
+      "Kipah tah-in Ama bou lem inge,",
+      "Ka chonset pohgih jongle Jesu bou ka ngaiye."
+    ],
+    [
+      "Jesu bou kadei pen’e kagol din,",
+      "Hinna lampi thim jongle eihil ding;",
+      "Galten kalha lhem lengvai jeng jongle,",
+      "Ka changa kadin joulou ding ken ka ki het’e."
+    ],
+    [
+      "Jesu bou kadei pen’e ka gol din,",
+      "Ama michonse te dia jol ahi;",
+      "Jesu bou kadei chungnung pen ahi,",
+      "Ama banga gol lungnem le thahat dang umlou."
+    ]
+  ],
+  "source": "Houbungla, hymn 329 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu bou kadei chungnung pen,",
+    "Itih chan hijeng jongle;",
+    "Niso hoilai hijong leh. Meibol kailai hijongle,",
+    "Niseh a ka lhonpi ding; Jesu bou kadei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

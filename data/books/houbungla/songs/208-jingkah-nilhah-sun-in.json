@@ -1,0 +1,38 @@
+{
+  "id": "t0208",
+  "work": {
+    "title": "JINGKAH, NILHAH, SUN IN"
+  },
+  "language": "thadou",
+  "title": "JINGKAH, NILHAH, SUN IN",
+  "firstLine": "Jingkah nilhah sunin theu hite michi pha,",
+  "verses": [
+    [
+      "Jingkah nilhah sunin theu hite michi pha,",
+      "Kehdoh ding aphatcha itoh gimnau chu;",
+      "Chang at phat ngah ing ting chang kikhop jou tengle,",
+      "Changpal pha ipohlut diu thanom tah-a."
+    ],
+    [
+      "Theute nisa noiya theute vannim noiya,",
+      "Phalbi dap le go juh ding jong ging louvin;",
+      "Chang akikhop soh-a ka natoh kachai teng,",
+      "Changpal pha ipohlut diu thanom tah-a"
+    ],
+    [
+      "I-mitlhiu long jong le tuu hite, Pakai din,",
+      "Gim le gentthei thoh-in lou neipu dingin;",
+      "Inatoh ijouva Aman eikou teng le,",
+      "Changpal pha ipohlut diu thanom tah-a."
+    ]
+  ],
+  "source": "Houbungla, hymn 208 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen Hou in’a Pathen hou in’a (2)",
+    "Changpal pha ipohlut diu thanom tah-a"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.s",
+  "status": "active"
+}

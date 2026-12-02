@@ -1,0 +1,46 @@
+{
+  "id": "t0581",
+  "work": {
+    "title": "ALHANOI DAILIM NOM'A"
+  },
+  "language": "thadou",
+  "title": "ALHANOI DAILIM NOM'A",
+  "firstLine": "Alhanoi dailim nom’a chun,",
+  "verses": [
+    [
+      "Alhanoi dailim nom’a chun,",
+      "Lhatdam te kicholdo tan te,",
+      "Amauva Tonsot hinna amuteng ule,",
+      "Kipah tauvin te."
+    ],
+    [
+      "Alhanoi dailim nom’a chun,",
+      "Genthei na jouse beita ding,",
+      "Hinna twikhuh a kisil unte,",
+      "Buhbang sang in bang jouvinte."
+    ],
+    [
+      "Alhanoi dailim nom’a chun,",
+      "Ka le lungdon na um ta lou,",
+      "Setna huipi le lhepna gallen,",
+      "Abeitai khopi nom’a chun."
+    ],
+    [
+      "O! Chu mun a leng teho chun,",
+      "Leiset genthei na thoh talou,",
+      "Van selangdah gin ngei tum unte,",
+      "Van kulpi chu vel tauvin te."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 64 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Cheng unte chengden tauvin te,",
+    "Lungset na Pakai vahchoi jun,",
+    "Atonsot in haljing tauvin te,",
+    "Alhanoi dailim nom’a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 22.",
+  "status": "active"
+}

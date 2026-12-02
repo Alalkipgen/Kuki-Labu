@@ -1,0 +1,46 @@
+{
+  "id": "t0131",
+  "work": {
+    "title": "VAN'A LENGPA PONLAP AHUNG LENGLHA TAI"
+  },
+  "language": "thadou",
+  "title": "VAN'A LENGPA PONLAP AHUNG LENGLHA TAI",
+  "firstLine": "Van’a Lengpa ponlap ahung lenglha tai,",
+  "verses": [
+    [
+      "Van’a Lengpa ponlap ahung lenglha tai,",
+      "Van Leng sepaite hengah;",
+      "Olmo louvin dom sangu hite tunin,",
+      "La i-sah ngei pet’u hin."
+    ],
+    [
+      "Twipi nong bang melma hung kitol jongle,",
+      "Ponlap leh sang jingun lang;",
+      "Alim noiya umun Pakai sepaite,",
+      "Thon louva eima jo ding."
+    ],
+    [
+      "Twi le leiset chunga mihem cheng jousen,",
+      "Hilsoh un hiche Thupha;",
+      "Hiche thisan ponlap van’a lenglha chu,",
+      "Pakai galjo kithanna."
+    ],
+    [
+      "Nopna khovah loupi ni ahung nai tai,",
+      "Niseh in ahung nai tai;",
+      "Chuteng Leng anga dougal beisohta ding,",
+      "Vannoi Cross in khokhong ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 131 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hunguvin, hunguvin,",
+    "Christa jal’in mang jongleu hen;",
+    "Khuh sah un Lallukhuh hoi chu,",
+    "Thingpel ponlap noi lim’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. mₗ",
+  "status": "active"
+}

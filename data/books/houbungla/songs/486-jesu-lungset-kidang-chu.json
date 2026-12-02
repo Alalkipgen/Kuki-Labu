@@ -1,0 +1,58 @@
+{
+  "id": "t0486",
+  "work": {
+    "title": "JESU LUNGSET KIDANG CHU"
+  },
+  "language": "thadou",
+  "title": "JESU LUNGSET KIDANG CHU",
+  "firstLine": "Jesu lungset kidang chu,",
+  "verses": [
+    [
+      "Jesu lungset kidang chu,",
+      "Ka chonset sang a len,",
+      "Ka min iti phon ding,",
+      "Avahchoi kipana,",
+      "Kapoh gihho subei-jin,",
+      "Ka Lhagao a-onsah,",
+      "Jesu lungset na kidang tah chun,",
+      "Eihao sah."
+    ],
+    [
+      "Jesu lungset kidang chu,",
+      "Mangsa te kom lhungsoh,",
+      "Ngaidamna kachan na le,",
+      "Apumpia huhhing na,",
+      "Eihungpei kei michonse,",
+      "Nom len’a eipe tai,",
+      "Jesu lungset na kidang tah chun,",
+      "Eihao sah."
+    ],
+    [
+      "Jesun lungset kidang chu,",
+      "Chonse pen kom jonglhung,",
+      "Asemthah na thahat chun,",
+      "Pathen chadei asoi,",
+      "Chamna Van gam achoh peh,",
+      "Tonsot Tonsot’a din,",
+      "Jesu lungset na kidang tah chun,",
+      "Eihao sah."
+    ]
+  ],
+  "source": "Houbungla, hymn 486 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu lungsetna kidang tah chun,",
+    "Kidang tah gotsa,",
+    "Twikhanglen kinong sang a thuh,",
+    "Twi len sang a thuh,",
+    "Lungset kidang keima ding,",
+    "Lhingset keima ding a,",
+    "Ka themmo na jouse sang a jaojo,",
+    "Ka chonset jachatna sang a lenjo,",
+    "Aw Jesu min vahchoina chu,",
+    "Dom sangun vahchoi-jun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

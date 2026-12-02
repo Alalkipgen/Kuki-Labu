@@ -1,0 +1,51 @@
+{
+  "id": "t0180",
+  "work": {
+    "title": "LUNGHEL LUNGDONG LHAMONUTE"
+  },
+  "language": "thadou",
+  "title": "LUNGHEL LUNGDONG LHAMONUTE",
+  "firstLine": "Lunghel lungdon lhamon’ute,",
+  "verses": [
+    [
+      "Lunghel lungdon lhamon’ute,",
+      "Hin nikho kemlai sung hin;",
+      "Lhagao mang ding ho huh ute,",
+      "Hin nikho kemlai sung hin;",
+      "Ama ho kipana ding,",
+      "Tongute hinlai sungin;",
+      "Thilpha bolthei cheh ihi,",
+      "Hin nikho kemlai sung hin;"
+    ],
+    [
+      "Mi thase dinga phat umlou,",
+      "Hin nikho kemlai sung hin;",
+      "Namai jing ninou soh bang hen,",
+      "Hin nikho kemlai sung hin;",
+      "Vannoi leiset khoisat dim,",
+      "Ka le lhiso na adim.",
+      "Ule nao lhu phong dingin,",
+      "Hin nikho kemlai sung hin;"
+    ],
+    [
+      "Kilungset nan eikan khom’ui,",
+      "Hin nikho kemlai sung hin;",
+      "Khat chengin iki dalhauve,",
+      "Hin nikho kemlai sung hin;",
+      "Hijong le ithilpha bol,",
+      "Vannoi hetna kilang ding;",
+      "Hichun ilungu nem ding,",
+      "Hin nikho kemlai sung hin."
+    ]
+  ],
+  "source": "Houbungla, hymn 180 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A kem’e ....... hin nikho, (2 vei)",
+    "Thilpha bolthei cheh ihi;",
+    "Hin nikho kemlai sung hin;"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A, m",
+  "status": "active"
+}

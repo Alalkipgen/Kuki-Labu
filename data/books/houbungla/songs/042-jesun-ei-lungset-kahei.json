@@ -1,0 +1,40 @@
+{
+  "id": "t0042",
+  "work": {
+    "title": "JESUN EI LUNGSET KAHEI"
+  },
+  "language": "thadou",
+  "title": "JESUN EI LUNGSET KAHEI",
+  "firstLine": "Jesun eilungset kahei,",
+  "verses": [
+    [
+      "Jesun eilungset kahei,",
+      "Bible in kei eihil'e;",
+      "Chapang hi acha ahi,",
+      "Ama hat chungnung ahi."
+    ],
+    [
+      "Jesun kei eilungset'e,",
+      "Keima huhhing nan athi;",
+      "Van kotpi ahong len'e,",
+      "Chapangte lutna dingin."
+    ],
+    [
+      "Jesun kei eilungset ne,",
+      "Keiman Ama thu ngai leng;",
+      "Ka lut ding kathi nung le,",
+      "Van chung in nom hoi sungah."
+    ]
+  ],
+  "source": "Houbungla, hymn 42 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesun ei lungset,",
+    "Jesun eilungset;",
+    "Henge eilungset,",
+    "Bible in eihil'e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E.s",
+  "status": "active"
+}

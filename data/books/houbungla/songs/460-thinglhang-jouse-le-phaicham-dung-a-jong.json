@@ -1,0 +1,40 @@
+{
+  "id": "t0460",
+  "work": {
+    "title": "THINGLHANG JOUSE LE PHAICHAM DUNG A JONG"
+  },
+  "language": "thadou",
+  "title": "THINGLHANG JOUSE LE PHAICHAM DUNG A JONG",
+  "firstLine": "Thinglhang jouse le phaicham dung a jong,",
+  "verses": [
+    [
+      "Thinglhang jouse le phaicham dung a jong,",
+      "Pakai Vah emchun asalvah jing,",
+      "Jesun eiho ei-umpi jing-uve,",
+      "Phat chom khat dia eiumpiu hilou."
+    ],
+    [
+      "Aw muthim’a kei ei-um kimvel jing,",
+      "Hinla Ka Pakai kamu jing nai,",
+      "Muthim umlou na Ka Pakai kom’a,",
+      "Taoving ting avahchoi la sang’e."
+    ],
+    [
+      "Chung gam nom’a ka in ding gotsa um.",
+      "Chu mun gam nom lhung din kei kachei,",
+      "Avahchoi na la sa jing tang e ken,",
+      "Eihuhhingpa lungsetna noi-jah"
+    ]
+  ],
+  "source": "Houbungla, hymn 460 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van vah loupi vahhoi em loupi chun,",
+    "Ka lungsung penthah na Lhagao eipei,",
+    "Hallelujah kipah jing ing ting,",
+    "Ka Pakai vahchoi la ken sang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. s",
+  "status": "active"
+}

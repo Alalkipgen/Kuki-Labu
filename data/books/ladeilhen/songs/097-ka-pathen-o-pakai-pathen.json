@@ -1,0 +1,52 @@
+{
+  "id": "t0614",
+  "work": {
+    "title": "KA PATHEN O! PAKAI PATHEN"
+  },
+  "language": "thadou",
+  "title": "KA PATHEN O! PAKAI PATHEN",
+  "firstLine": "Ka Pathen O, Pakai Pathen,",
+  "verses": [
+    [
+      "Ka Pathen O, Pakai Pathen,",
+      "Iding a kei neidalhah ham?",
+      "Kataonan nanung ahin jui,",
+      "Kataona lungset in sang in."
+    ],
+    [
+      "Juthuh jong keidia lhing joulou,",
+      "Teng a sut jong lhing jou lou lai,",
+      "Cross chung a na thisan long lha,",
+      "Hichun ka chonset atheng tai."
+    ],
+    [
+      "Arimathia kho mi lamkai,",
+      "Pathen ngah jing a um ahin,",
+      "Pilate heng a ngampel’in chen,",
+      "Pakai long chu agathum tai."
+    ],
+    [
+      "Sepai Ja lamkai adong un,",
+      "Joseph thum chu bulhit pehdin,",
+      "Along chu tupat ponnem chan,",
+      "Tom in songlhan’a avuitai."
+    ],
+    [
+      "Ave dia che Anu loiho,",
+      "Atho chu vantil in hil’in,",
+      "Nithum le janthum acham in,",
+      "Athoutai tin asei peh e."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 97 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kataona suhmil’a um’am?",
+    "Lungset in sang in katao na,",
+    "Midang vang kou pong e Pakai,",
+    "Lungset them Nangma tailou chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 137.",
+  "status": "active"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "t0557",
+  "work": {
+    "title": "LEIJA PATHEN TAMJENG JONG LE"
+  },
+  "language": "thadou",
+  "title": "LEIJA PATHEN TAMJENG JONG LE",
+  "firstLine": "Leija Pathen tam jeng jong le,",
+  "verses": [
+    [
+      "Leija Pathen tam jeng jong le,",
+      "Ipau khat mai van’a aum e,",
+      "Pentil neilou hing jing Pathen ahi."
+    ],
+    [
+      "Jouthei Pathen hinna neilou,",
+      "Kaneije tin eipui mang jitai,",
+      "Aneisun jong dana ahibouve."
+    ],
+    [
+      "Chonset bulpi Nungjai pa chun,",
+      "Atoh le a kipana pen chu,",
+      "Lhagao damun’a puilut hi ahi."
+    ],
+    [
+      "Ngaijun Eisempau Pathen chun,",
+      "Ami mangsa te holdoh na din,",
+      "Achapa chang khat chu eihinpeuve."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 40 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! ule nao nu le pa deite,",
+    "Tonsot hinkem lou neina din,",
+    "Lunghei jun lang Pathen hin bel’un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.37.",
+  "status": "active"
+}

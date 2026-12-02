@@ -1,0 +1,44 @@
+{
+  "id": "t0252",
+  "work": {
+    "title": "LUNG GENTHEI CHU ALOUPI TA!"
+  },
+  "language": "thadou",
+  "title": "LUNG GENTHEI CHU ALOUPI TA!",
+  "firstLine": "Lung genthei chu aloupi ta !",
+  "verses": [
+    [
+      "Lung genthei chu aloupi ta !",
+      "A mitheng ten tun veuvin;",
+      "Galjou hung kile kit ahi,",
+      "Namtin A-anga kun ding."
+    ],
+    [
+      "Van miten lallukhuh lul chu,",
+      "Khuh sah-un Huhhingpa chu;",
+      "Hat laltouna atou sah-un,",
+      "Van kul sung kithong soh-in."
+    ],
+    [
+      "Michonse ten Huhhingpa chu,",
+      "Nui jatnan akhuh sah-un;",
+      "Mitheng le van min kimvel’un,",
+      "Amin ngei avahchoiyui."
+    ],
+    [
+      "Vahchoina O gin khu ngaiyun,",
+      "Jo la kisah gin ngei khu;",
+      "Jesu mun chungnung achang tai,",
+      "Iti hoi vetnom um tam."
+    ]
+  ],
+  "source": "Houbungla, hymn 252 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khuh sah-un van min lallukhuh,",
+    "Huhhinga leng ho Leng chu"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0123",
+  "work": {
+    "title": "HUNG KIHEI JIN VAH MANGSA LUNG GENTHEI"
+  },
+  "language": "thadou",
+  "title": "HUNG KIHEI JIN VAH MANGSA LUNG GENTHEI",
+  "firstLine": "Hung kiheiyin vah mangsa lung genthei,",
+  "verses": [
+    [
+      "Hung kiheiyin vah mangsa lung genthei,",
+      "Ven Jesu Christan naching jinge nang;",
+      "Na hol’in na ngah e huhhing dingin,",
+      "Geisang louvin Ama tahsan loiyin."
+    ],
+    [
+      "Na manlouna dingin nangah jinge,",
+      "Hitih chan nangma vah manga nahi;",
+      "Nangma chu-nan thi genthei athoh tai,",
+      "Ami ngailut kidang chu seitheilou."
+    ],
+    [
+      "Athu ngaiyin lang alungsetna hen,",
+      "Cross chunga nachonset a pomang tai;",
+      "Tonsot hin kemlou chu namu sah tai,",
+      "Na chonset jouse angaidam soh tai."
+    ],
+    [
+      "Hungin lamlui lamdih hungjot kit’in,",
+      "Hinna kotpi Jesua hunglut loiyin;",
+      "Lung lhaisel’in nakouve nang Jesun,",
+      "Lhachom kit talou ding nang akom’a."
+    ]
+  ],
+  "source": "Houbungla, hymn 123 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdam sel’in nakouve nang Jesun,",
+    "Phaten ngaiyin Jesun nakou chu;",
+    "Lung lhaisel’in nakouve nang Jesun,",
+    "“Hungun” tin lungset’in eikouvui."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t0667",
+  "work": {
+    "title": "AMAHO CHUAKOM A UMDING"
+  },
+  "language": "thadou",
+  "title": "AMAHO CHUAKOM A UMDING",
+  "firstLine": "Ama ho chu akom’a um ding,",
+  "verses": [
+    [
+      "Ama ho chu akom’a um ding,",
+      "Ama ho chu ami te hitan te;",
+      "Pathen ngai chun umpiuvin te,",
+      "Amit’uva mitlhi atheh hulpeh diu."
+    ],
+    [
+      "Thina um kit thei ta lou hel ding,",
+      "Lungdon lhiso na le natna ho jong;",
+      "A um kit thei ta lou hel ding,",
+      "Thil masa jouse jong chu abei soh tai."
+    ],
+    [
+      "\"Ngaiyun thil jouse kasem thah-e,",
+      "Sun nin hi thu hi thu tah ahi, ati;",
+      "Hin kahenga ahung lhung tai,",
+      "Kei Alpha Omega patna le jo- na."
+    ],
+    [
+      "Amasa pen le anunung pen,",
+      "Hinna thing chunga chun thu aneithei;",
+      "Kho alut theina dinguvin,",
+      "Akisutheng ho chu anunnom ahi"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 150 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Dangchah jouse kom’a chun",
+    "Hinna twikhuh-a twi",
+    "Man beiyin-peng kate;",
+    "O lhagao dangchah ho chun,",
+    "Hungdon tau hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.156",
+  "status": "active"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "t0268",
+  "work": {
+    "title": "CHUGNUNG PAKAI NAMTIN CHUNG A VAIHOM"
+  },
+  "language": "thadou",
+  "title": "CHUGNUNG PAKAI NAMTIN CHUNG A VAIHOM",
+  "firstLine": "Chungnung Pakai namtin chunga vaihom,",
+  "verses": [
+    [
+      "Chungnung Pakai namtin chunga vaihom,",
+      "Vahchoiyute, vahchoiyute;",
+      "Chibai boh-un A-anga kun cheh-un,",
+      "I-lengpau chu vahchoiyun."
+    ],
+    [
+      "Chungnung Pakai leng jouse Leng chungnung,",
+      "Vahchoiyute, vahchoiyute;",
+      "Athahat in gam jousea vai apoi,",
+      "I-lengpau chu vahchoiyun."
+    ],
+    [
+      "Chungnung Pakai mintheng chungnung ahi,",
+      "Vahchoiyute, vahchoiyute;",
+      "Avahchoiyui Vantil le mihem ten,",
+      "I-lengpau chu vahchoiyun."
+    ]
+  ],
+  "source": "Houbungla, hymn 268 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhatdam changsa nanghon,",
+    "Vahchoiyun Amin theng;",
+    "Lem’un Kelngoinou, lemun hat chungnung,",
+    "Phongin thanom tah-in, samlen aloupina;",
+    "I-lengpau chu vahchoiyun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d.",
+  "status": "active"
+}

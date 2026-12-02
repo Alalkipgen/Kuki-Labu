@@ -1,0 +1,40 @@
+{
+  "id": "t0409",
+  "work": {
+    "title": "HUHHINGPU KIDANG PAKAI JESU KEI-JA"
+  },
+  "language": "thadou",
+  "title": "HUHHINGPU KIDANG PAKAI JESU KEI-JA",
+  "firstLine": "Huhhingpu kidang Pakai Jesu kei-ja,",
+  "verses": [
+    [
+      "Huhhingpu kidang Pakai Jesu kei-ja,",
+      "Kei ding a Huhhingpu kidang,",
+      "Ka Lhagao songpi khikah a asel’e,",
+      "Kipana luidung ken kamui."
+    ],
+    [
+      "Huhhingpu kidang Pakai Jesu kei-ja,",
+      "Ka pohgih eilah mang peh tai,",
+      "Aman eituh dettai keima long lou ding,",
+      "Nitin in Aman tha eipei."
+    ],
+    [
+      "Nidan tin in phatthei simjou lou eipei,",
+      "Aphat tin in eilhem jing e,",
+      "Athu tan a Pakai loupi tin sang e,",
+      "Huhhing kidang kanei jeh in"
+    ]
+  ],
+  "source": "Houbungla, hymn 409 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aman Kalhagao songpi khikah a asel,",
+    "Gamgo a dangchah na gam’a,",
+    "Ka Lhagao songpi khikah a asele,",
+    "Aman akhut in eituh jing (2)."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

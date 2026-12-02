@@ -1,0 +1,39 @@
+{
+  "id": "t0688",
+  "work": {
+    "title": "CHUNGNUNGA PATHEN LOUPI"
+  },
+  "language": "thadou",
+  "title": "CHUNGNUNGA PATHEN LOUPI",
+  "firstLine": "Chungnung’a Pathen aloupi,",
+  "verses": [
+    [
+      "Chungnung’a Pathen aloupi,",
+      "Kum lhung keiyin eina chingun;",
+      "Ama mi lungsetna jal’in,",
+      "I-tohgau cheh imu tauve."
+    ],
+    [
+      "Christa Leng penni loupi nin,",
+      "Kipapi chapangte kei hon;",
+      "Tunin nakotpi phung’a hin,",
+      "Ka hunguve nanei ngeh-in."
+    ],
+    [
+      "Pakai min’a nahin to-doh,",
+      "Paini jengcha hijeng jongle;",
+      "Chapangte lung lhaina jal’in,",
+      "Van’a nasan ding um’inte."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 171 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hin tohdoh-un, (2)",
+    "Nanei jouseu hin tohdoh-un;",
+    "Pakai Jesu vahchoi khomna din ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.286",
+  "status": "active"
+}

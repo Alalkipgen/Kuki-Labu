@@ -1,0 +1,51 @@
+{
+  "id": "t0232",
+  "work": {
+    "title": "PAKAI IPI KABOL DING HAM?"
+  },
+  "language": "thadou",
+  "title": "PAKAI IPI KABOL DING HAM?",
+  "firstLine": "Pakai ipi kabol ding ham?",
+  "verses": [
+    [
+      "Pakai ipi kabol ding ham?",
+      "Ka Lhagao hinna dia,",
+      "Keima leiset na ka um in,",
+      "Ka lung agimlheh tai."
+    ],
+    [
+      "Kei tobang michonse ding hi,",
+      "Koi aum ta ding em?",
+      "Calvary thisan lonlha chun,",
+      "Ka chonset soptheng in."
+    ],
+    [
+      "Chonset lampi tamtah aum,",
+      "Keima hoi-a cheng em?",
+      "Pathen na Lhagao lampi chu,",
+      "Keima jong neihil in."
+    ],
+    [
+      "Van gam nom lhun thei na dingin,",
+      "Lampi khat bou aum,",
+      "Chonse nangma nahin nom em?",
+      "Na lungthim sutheng in."
+    ]
+  ],
+  "source": "Houbungla, hymn 232 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "(S&Alt) Tahbeh a nahin nom em?",
+    "(T&B) Na pen thah kit ding ahi.",
+    "(S&Alt) Na chonset na jouse chu,",
+    "(T&B) Pathen henga tao le chun,",
+    "(Alt) Na ngaidam ding ahi.",
+    "(S&Alt) Pakai Pathen Ama henga,",
+    "(A&T) Michonse nangma jong,",
+    "(S&Alt) Thum le chun na soptheng tante,",
+    "(All) Pathen tahsan in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B. m",
+  "status": "active"
+}

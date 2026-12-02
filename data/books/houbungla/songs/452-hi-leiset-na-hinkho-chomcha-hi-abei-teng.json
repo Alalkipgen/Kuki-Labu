@@ -1,0 +1,40 @@
+{
+  "id": "t0452",
+  "work": {
+    "title": "HI LEISET NA HINKHO CHOMCHA HI ABEI TENG"
+  },
+  "language": "thadou",
+  "title": "HI LEISET NA HINKHO CHOMCHA HI ABEI TENG",
+  "firstLine": "Hi leisetna hinkho chomcha hi abeiteng,",
+  "verses": [
+    [
+      "Hi leisetna hinkho chomcha hi abeiteng,",
+      "Twipi nong thim chu galkai tang-e,",
+      "Chamna Van gam nom’a lungkham na beita ding,",
+      "Chua ka Lhagao kicholdo tante."
+    ],
+    [
+      "Lhagao in’a kipana seijou lou ahi,",
+      "Kilungset na huilhi nung jing in,",
+      "Kang ngailou hingjing twinah put’a gam’a chun,",
+      "Khoisat le lungngai ho beitan te."
+    ],
+    [
+      "Aw iti nop tadem luipi gal i-kai teng,",
+      "Vahjing van gam’a hoijing tang e,",
+      "Chung gam langei sajing tange chungam’a chun,",
+      "Vantil thengte toh cheng khom tang e."
+    ]
+  ],
+  "source": "Houbungla, hymn 452 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khopi lam kajot teng,",
+    "Mitheng te lenna chu,",
+    "Phat kum’a kisim lou,",
+    "Van innom lampi kajot teng."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

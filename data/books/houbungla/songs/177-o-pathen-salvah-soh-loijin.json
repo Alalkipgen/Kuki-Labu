@@ -1,0 +1,40 @@
+{
+  "id": "t0177",
+  "work": {
+    "title": "O PATHEN SALVAH SOH LOIJIN"
+  },
+  "language": "thadou",
+  "title": "O PATHEN SALVAH SOH LOIJIN",
+  "firstLine": "O Pathen salvah soh loiyin,",
+  "verses": [
+    [
+      "O Pathen salvah soh loiyin,",
+      "Vannoi leiset salvah in;",
+      "Alhatpau deitah min’a chu,",
+      "Asochat theina dingun."
+    ],
+    [
+      "Lhagao thi kon ho salvah in,",
+      "Jan muthim’a lamvaite;",
+      "Ahin nikhou alhin kah in,",
+      "Salvah in huhhing loiyin."
+    ],
+    [
+      "Athutep loupi le theng chu,",
+      "“Cheuvin leiset gamtin ah;",
+      "A khonni geiyin ka umpi,",
+      "Ka Thupha phongjal leuvin.”"
+    ]
+  ],
+  "source": "Houbungla, hymn 177 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pathen salvah soh loiyin,",
+    "Twikhanglen gal’a mite;",
+    "Lungsetna Thupha man beiya,",
+    "Hom dinga natepsa chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0567",
+  "work": {
+    "title": "HINKHO DEILAI KAHIN NAU"
+  },
+  "language": "thadou",
+  "title": "HINKHO DEILAI KAHIN NAU",
+  "firstLine": "Hinkho deilai kahin nau le phat hoi,",
+  "verses": [
+    [
+      "Hinkho deilai kahin nau le phat hoi,",
+      "Hi ana kem loi jitai,",
+      "Imajouse ka gel’e,",
+      "Lunghel aum ngeije."
+    ],
+    [
+      "Phat kipa um akem O mi tamtah,",
+      "I-hin pahlai achultai,",
+      "Khankho akem jinge,",
+      "Lunghel aum ngeije."
+    ],
+    [
+      "Hithei hihen kavon ding kipa um,",
+      "Muthei kit ding chu hileng,",
+      "Nunlui ngaijin kahol,",
+      "Kumlui bou ka tiuve."
+    ],
+    [
+      "Kumlui to ikikhen koukit theilou,",
+      "Golngai kikhen pi jong chu,",
+      "Ahinkho alhing in",
+      "Kumlui to alhon tai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 50 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na pamai, na pamai,",
+    "O! phat le kumlui mol’in,",
+    "Na lungset vanga namtin nomsa cheng,",
+    "I-hinlai damsung kimpet chau hin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.151.",
+  "status": "active"
+}

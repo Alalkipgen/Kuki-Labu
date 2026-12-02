@@ -1,0 +1,46 @@
+{
+  "id": "t0393",
+  "work": {
+    "title": "LA NGEI TAH KHAT KEIMAN KAJAI"
+  },
+  "language": "thadou",
+  "title": "LA NGEI TAH KHAT KEIMAN KAJAI",
+  "firstLine": "La ngei tah khat keiman kajai,",
+  "verses": [
+    [
+      "La ngei tah khat keiman kajai,",
+      "Sahkit dingin katha anom;",
+      "A-O ginin dih tah-in sei,",
+      "Ken lan sange Pa lungsetna."
+    ],
+    [
+      "Ka Pakaiya ka kingai ding,",
+      "Ka dinga ka lam abin teng;",
+      "Lei mang jongle van in jon ding,",
+      "Van gam nom kahung lhun tei ding."
+    ],
+    [
+      "Hung geiyin hungvah jongle chun,",
+      "Kihong jing akot niseh a;",
+      "Phat khat leh ijot cheh tei diu,",
+      "Kicholdona Pakai khopi."
+    ],
+    [
+      "Chena ding anikho lhin teng,",
+      "Lamdih chu koiman helou ding;",
+      "Aman eipui lamdih lama,",
+      "Aban thahat’a eikai jing."
+    ]
+  ],
+  "source": "Houbungla, hymn 393 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ken lan sange la ngeitah chu,",
+    "Kicholdona Pakai O gin;",
+    "Ken lan sange la ngeitah chu,",
+    "Kicholdona Pakai khopi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. s",
+  "status": "active"
+}

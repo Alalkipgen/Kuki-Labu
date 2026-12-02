@@ -1,0 +1,46 @@
+{
+  "id": "t0221",
+  "work": {
+    "title": "SUN NIKEM LOU GAM'A CHUN"
+  },
+  "language": "thadou",
+  "title": "SUN NIKEM LOU GAM'A CHUN",
+  "firstLine": "Sun ni kemlou gam a chun,",
+  "verses": [
+    [
+      "Sun ni kemlou gam a chun,",
+      "Khopi hoitah aum;",
+      "Imatih a mang theilou,",
+      "Chua jan jong umlou."
+    ],
+    [
+      "Akot jouse song man tam,",
+      "Khopi ningli hoi chu;",
+      "A lam len jong sana em,",
+      "Chua jan jong umlou,"
+    ],
+    [
+      "Akot kikha tih umlou,",
+      "Khopi ningli hoi chu;",
+      "Hinna twival alonge,",
+      "Chua jan jong umlou."
+    ],
+    [
+      "Nisa vah jong ngaita lou,",
+      "Khopi hoitah a chun;",
+      "Jesu vah jing jeng ahi,",
+      "Chua jan jong umlou."
+    ]
+  ],
+  "source": "Houbungla, hymn 221 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "I-mit lhiu theh hul soh ding,",
+    "Thi le man kichat beita;",
+    "Phat jong kum’a kisim lou,",
+    "Chua jan jong umlou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

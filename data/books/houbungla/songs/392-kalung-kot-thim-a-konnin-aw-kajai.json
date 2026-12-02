@@ -1,0 +1,46 @@
+{
+  "id": "t0392",
+  "work": {
+    "title": "KALUNG KOT THIM A KONNIN AW KAJAI"
+  },
+  "language": "thadou",
+  "title": "KALUNG KOT THIM A KONNIN AW KAJAI",
+  "firstLine": "Kalung kot thim’a konin Aw kajai,",
+  "verses": [
+    [
+      "Kalung kot thim’a konin Aw kajai,",
+      "Chonsetna konin kahung khangin;",
+      "Kalung kot kiuva chu Jesu ahi,",
+      "Vo Pakai tun hungin vang neipen."
+    ],
+    [
+      "Chuin Ami ngailut le lungset chun,",
+      "Ka lungsung thim asalvah soh tai;",
+      "Van mithengte laiya kalen ding chu,",
+      "Ka kinemin ka kipah jinge."
+    ],
+    [
+      "Satan galte lah a um jeng jong leng,",
+      "Ama kalum le kapho ahi;",
+      "Ka lhagao avah-in thahat apei,",
+      "Ka taona jouse angai jinge."
+    ],
+    [
+      "Eivah jinginte Avan gam geiyin,",
+      "Lungsetna manbeiya eipeh ding;",
+      "Gamnom gotsa um chu kalhun tengle,",
+      "Leisetna tohphat man kasan ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 392 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na lung kot hongin,",
+    "Pakai Jesu lutna ding;",
+    "Pakai Jesu nalunga alut tengle,",
+    "Na lungsung salvah ta ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

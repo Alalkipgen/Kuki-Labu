@@ -1,0 +1,51 @@
+{
+  "id": "t0226",
+  "work": {
+    "title": "LUNGSET LE KHOTO TAH A HUHHING PAN EIPUI DIU HAM"
+  },
+  "language": "thadou",
+  "title": "LUNGSET LE KHOTO TAH A HUHHING PAN EIPUI DIU HAM",
+  "firstLine": "Lungset le khoto tah a, Huhhingpan eipui diu ham ?",
+  "verses": [
+    [
+      "Lungset le khoto tah a, Huhhingpan eipui diu ham ?",
+      "Mol le lhangdam phaihoi gam, Jordan gal’a,",
+      "Heng cholnga ding ihiuve;",
+      "Luipang em chu ilhun teng,",
+      "Chamna luipi ito teng, Jordan gal’a."
+    ],
+    [
+      "Songthop gamthip lai jot’a, igamlo dingu lhunga,",
+      "Eipui lhung kei diu ahi, Jordan gal’a,",
+      "Henge jan le meikonga;",
+      "Sun le meilhanga imau,",
+      "Eipui le dingu ahi, Jordan gal’a."
+    ],
+    [
+      "Athilbol thei thahat’a, eipui diu ham Huhhingpan ?",
+      "Gamhoi nomtah lam a chu, Jordan gal’a,",
+      "Henge thei namkim agai;",
+      "Kanglou twinah put bangin,",
+      "Kel le chah um talou ding, Jordan gal’a."
+    ],
+    [
+      "Eitepnau gam geiya chu, eipui diu ham Huhhingpan,",
+      "Canaan gam hoi lhun kahsea, Jordan gal’a,",
+      "Pakai Nang koma cheng din;",
+      "Nei puiyin neiching leuvin,",
+      "Kikhenna kichai kahsen, Jordan gal’a."
+    ]
+  ],
+  "source": "Houbungla, hymn 226 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jordan gal’a, Jordan gal’a,",
+    "Heng cholnga ding ihiuve,",
+    "Luipang em chu ilhun teng;",
+    "Jordan gal’a, Jordan gal’a,",
+    "Chamna luipi’n eito ding, Jordan gal’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

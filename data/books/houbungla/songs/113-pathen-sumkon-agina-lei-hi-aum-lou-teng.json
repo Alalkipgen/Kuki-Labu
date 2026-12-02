@@ -1,0 +1,40 @@
+{
+  "id": "t0113",
+  "work": {
+    "title": "PATHEN SUMKON AGIN'A LEI HI AUM LOU TENG"
+  },
+  "language": "thadou",
+  "title": "PATHEN SUMKON AGIN'A LEI HI AUM LOU TENG",
+  "firstLine": "Pathen sumkon aginna lei hi aumlou teng chuleh,",
+  "verses": [
+    [
+      "Pathen sumkon aginna lei hi aumlou teng chuleh,",
+      "Tonsot hinna khovah a niso tengle;",
+      "Akhop teng alungtohte luipi pang gal langkhat lam'a,",
+      "Chua min kikouna sunga ka um ding."
+    ],
+    [
+      "Chu ni jingkah vahhoiya Christan mithi athosah a,",
+      "Athokit loupi achanni diu chule;",
+      "A lhenchomte kikhop nile a in'u vanchung gam'a,",
+      "Chua min kikouna sunga ka umding."
+    ],
+    [
+      "Pathen na tonging kate niso a pat nilhum geiyin,",
+      "Ami ngailut kidang chu seichoi lenge;",
+      "Chule i-natoh ijoa ihin nikho bulhin tengle,",
+      "Chua min kikouna sunga ka umding."
+    ]
+  ],
+  "source": "Houbungla, hymn 113 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chua min kikouna sunga,",
+    "Chua min kikouna sunga;",
+    "Chua min kikouna sunga,",
+    "Chua min kikouna sunga ka um ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d",
+  "status": "active"
+}

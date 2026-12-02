@@ -1,0 +1,46 @@
+{
+  "id": "t0199",
+  "work": {
+    "title": "I-KIMUTO KIT DIN EINEM E"
+  },
+  "language": "thadou",
+  "title": "I-KIMUTO KIT DIN EINEM E",
+  "firstLine": "Ikimu to kit din einem’e,",
+  "verses": [
+    [
+      "Ikimu to kit din einem’e,",
+      "Leiset hinkho abei teng;",
+      "Thusim lui seiding chun einem’e,",
+      "Van gam nom vah jinga chun."
+    ],
+    [
+      "Loupia kimuto din ei nem’e,",
+      "Hinna thingphung hoi lim’a;",
+      "Eilhatpau vahchoidin einem’e,",
+      "Alungsetna eilhat chu."
+    ],
+    [
+      "Loupia kimuto din ei nem’e,",
+      "Chunga laltouna kim’a;",
+      "Lhatsa janel avahchoi lasa,",
+      "Mitheng lah a lhah ding chu."
+    ],
+    [
+      "Loupia kimuto din einem’e,",
+      "Leiset kin kachai tengle;",
+      "Kipah tah-a ikikhut tuh diu,",
+      "Tonsot gamnom ema chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 199 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gamnom vah a chun, (2 vei)",
+    "I-Pau chenna gam innom tah a chun;",
+    "Kimuto nau hite, kimuto nau hite,",
+    "Galjona lallukhuh isan diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

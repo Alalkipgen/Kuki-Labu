@@ -1,0 +1,46 @@
+{
+  "id": "t0179",
+  "work": {
+    "title": "NGAIYUN PAKAI IN EIKOU-UI TUN"
+  },
+  "language": "thadou",
+  "title": "NGAIYUN PAKAI IN EIKOU-UI TUN",
+  "firstLine": "Ngaiyun Pakai Jesun eikouvui tun,",
+  "verses": [
+    [
+      "Ngaiyun Pakai Jesun eikouvui tun,",
+      "Leiset ga chom khom din;",
+      "Chang at khom ding mi alhom jeh in,",
+      "Changvui akoi joutai."
+    ],
+    [
+      "Cheuvin amang ding kon huhdoh un,",
+      "Chonset muthim’a kon;",
+      "Aban thahat panin huhhingun,",
+      "Chonset bulpu ga lhan."
+    ],
+    [
+      "Kipah tah-in genthei kou khomun,",
+      "Lungset ankong um din;",
+      "Ama ho chu hinna changlhah a,",
+      "Pakaiyin lamto ding."
+    ],
+    [
+      "Che leuvin nipi lai akeme,",
+      "Nilhum man tong loiyun;",
+      "Koiman na atoh thei louna ding,",
+      "Jan muthim anai tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 179 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai minin kipah in cheuvin,",
+    "Ngailut le khoto thon;",
+    "Man beiya huhhinga nunnom chu,",
+    "Vannoiya phong leuvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ d",
+  "status": "active"
+}

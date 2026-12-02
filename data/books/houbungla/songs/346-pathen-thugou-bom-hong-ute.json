@@ -1,0 +1,46 @@
+{
+  "id": "t0346",
+  "work": {
+    "title": "PATHEN THUGOU BOM HONG UTE"
+  },
+  "language": "thadou",
+  "title": "PATHEN THUGOU BOM HONG UTE",
+  "firstLine": "Pathen thu goubom hong’ute,",
+  "verses": [
+    [
+      "Pathen thu goubom hong’ute,",
+      "Gou lutah kim’a kikhol;",
+      "Tahsa gou toh tethei hilou,",
+      "Vangam gou tonsot hinna."
+    ],
+    [
+      "Hiche Sunday Sekul’a hin.",
+      "Pathen le mihem dei kim;",
+      "Lhagao hinna tahsa monna,",
+      "Pathen thuguh kiphonna."
+    ],
+    [
+      "Athu ngailu sun le jan’a,",
+      "Gunchu le thanom hiute;",
+      "Luipanga thingphung hinpha bang,",
+      "Pakai dia hinpha hiute."
+    ],
+    [
+      "Nahsahmo lou jenin sopi,",
+      "Nangma kisong lou jenin;",
+      "Pakai bel’a Athu nun bou,",
+      "Van gou lo ding akhon nia."
+    ]
+  ],
+  "source": "Houbungla, hymn 346 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hol’ute …. lung thengin,",
+    "Lhagaova gunchu tah-in;",
+    "Sau hite ….. Kipa la’n,",
+    "Athu hing thahat pen chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

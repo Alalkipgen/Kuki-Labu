@@ -1,0 +1,40 @@
+{
+  "id": "t0260",
+  "work": {
+    "title": "NIHUM NUNGA CHU GAM NOM LHUNDING KAGEL'E"
+  },
+  "language": "thadou",
+  "title": "NIHUM NUNGA CHU GAM NOM LHUNDING KAGEL'E",
+  "firstLine": "Nilhum nunga chu gamnom lhun ding kagelle,",
+  "verses": [
+    [
+      "Nilhum nunga chu gamnom lhun ding kagelle,",
+      "Kalung sung kipana adime;",
+      "Lungset jal’a Lhandampu kom kalhun tengle,",
+      "Ka lallukhuh ahsi chong nantem ?"
+    ],
+    [
+      "Pakai thahat panin tao toh thon tonging ting,",
+      "Lhagao mangsa holdohna dingin;",
+      "Chu niloupi nile ahsi keima san ding,",
+      "Vahchoi o twilen kinong bang ding."
+    ],
+    [
+      "Pakai mel kamu teng iti kipa tang ngem !",
+      "Nop le kipana kemtalou ding;",
+      "Chung sana khopia chen ding chun kei eineme,",
+      "Ka Lallukhuh ahsi chong tei ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 260 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka lallukhuh ahsi chong nantem, chong nantem ?",
+    "Nilhangkai nilhum jou teng chule;",
+    "Kicholdo na inpi nom chu kalhun tengle,",
+    "Ka lallukhuh ahsi chong nantem ?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

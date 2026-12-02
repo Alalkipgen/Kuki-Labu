@@ -1,0 +1,40 @@
+{
+  "id": "t0736",
+  "work": {
+    "title": "PATHENNIN MOPOHNA LENPEN CHU"
+  },
+  "language": "thadou",
+  "title": "PATHENNIN MOPOHNA LENPEN CHU",
+  "firstLine": "Pathen in mopoh na lenpen chu",
+  "verses": [
+    [
+      "Pathen in mopoh na lenpen chu",
+      "Vo! Mipate nangma napei;",
+      "Insung le Houbung semphat ding hi",
+      "Pate mopoh na ahi."
+    ],
+    [
+      "Noah chun a-in sung mi cheng se,",
+      "Sochat na kongsung-a lhut;",
+      "Nangin jong na insung mite chu,",
+      "Na sochat sah soh nadem ?"
+    ],
+    [
+      "Joshua le a insung mite chun,",
+      "Lungkhat tah in Pakai ajen;",
+      "Nangma le na insung miten jong,",
+      "Pakai najen lou ding ham ?"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 219 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mopoh na lenpen chang Paten vephan,",
+    "Na inneipi le nachate chu;",
+    "Hoilai mun geiya hitam?",
+    "Ajo le Egypt ah dalhan nate."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "PATE LAPI",
+  "status": "active"
+}

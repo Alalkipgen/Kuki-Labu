@@ -1,0 +1,52 @@
+{
+  "id": "t0313",
+  "work": {
+    "title": "THOUVIN, THOUVIN, AW KA LHAGAO"
+  },
+  "language": "thadou",
+  "title": "THOUVIN, THOUVIN, AW KA LHAGAO",
+  "firstLine": "Thouvin, thouvin, Aw ka lhagao,",
+  "verses": [
+    [
+      "Thouvin, thouvin, Aw ka lhagao,",
+      "Pathen vahchoi lasan,",
+      "Tonsot kipana la ngei jin,",
+      "Lhatdamna la ngei san,",
+      "Ka chonset poh eilhat dohtai,",
+      "Cross chung a athi chun,",
+      "Athisan a eilhat doh a,",
+      "Ei siltheng ahitai."
+    ],
+    [
+      "Eilhatdoh Pakai le Lengpa.",
+      "Aniseh in neiching,",
+      "Lhatdam na kahinna pumpin,",
+      "Sajou lou angailut na,",
+      "Chung akon ami lungsetnan,",
+      "Keima eihung sang in,",
+      "Ami lungset na haojeh chun,",
+      "A laltouna kanai."
+    ],
+    [
+      "Kikhel lou ngailut na chungnung,",
+      "Chung a Van Mitheng ten,",
+      "Agil le asan seijou lou,",
+      "Pathen mi ngailut na,",
+      "Hiche ngailut vannoi hop hin,",
+      "Chung gam theng alotai,",
+      "Hiche hin kemtih neilou ding,",
+      "Vahchoi-jun Chung Pathen."
+    ]
+  ],
+  "source": "Houbungla, hymn 313 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thouvin, thouvin, Aw ka lhagao,",
+    "Pathen vah choina langei san,",
+    "Tonsot kipana la ngei-jin,",
+    "Lhatdamna la ngei san."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

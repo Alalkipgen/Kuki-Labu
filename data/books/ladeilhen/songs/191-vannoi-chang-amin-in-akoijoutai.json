@@ -1,0 +1,45 @@
+{
+  "id": "t0708",
+  "work": {
+    "title": "VANNOI CHANG AMIN IN AKOIJOUTAI"
+  },
+  "language": "thadou",
+  "title": "VANNOI CHANG AMIN IN AKOIJOUTAI",
+  "firstLine": "Vannoi chang amin in akoi joutai,",
+  "verses": [
+    [
+      "Vannoi chang amin in akoi joutai,",
+      "Aga chomkhom’a atkhom loidin,",
+      "Natong ding mi ahinsol theina din,",
+      "Lou neipu heng a tao-uhite."
+    ],
+    [
+      "Khodah uvin lang veovin vannoi leiset,",
+      "Thinglhang le phaicham vannoi apum pin,",
+      "Abon in amin in a gasoh tai,",
+      "Pakai chang amin in akoitai."
+    ],
+    [
+      "Meibang chung a tou mihem tobang khat,",
+      "Sana Lukhuh kikhuh a tou kamui,",
+      "Koite hemtah choiyin ahin lamtai,",
+      "Vannoi leiset Chang atkhom loi din,"
+    ],
+    [
+      "Pakai jin a Mitheng ahin khopni,",
+      "Vannoi leiset chang ki-at ni hiding,",
+      "Soh natong nomlou ahin toho chu,",
+      "Pakai kipana chu achaan ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 191 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jao a-angtai louva chang amintai,",
+    "Kon u hite Pakai chang atkhom din,",
+    "Naija gamla kon atkhom soh loijun,",
+    "Lou-neipu chu hung ding ahitai."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

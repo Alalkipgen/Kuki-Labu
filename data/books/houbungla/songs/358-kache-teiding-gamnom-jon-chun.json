@@ -1,0 +1,46 @@
+{
+  "id": "t0358",
+  "work": {
+    "title": "KACHE TEIDING GAMNOM JON CHUN"
+  },
+  "language": "thadou",
+  "title": "KACHE TEIDING GAMNOM JON CHUN",
+  "firstLine": "Kache tei ding gamnom jon chun,",
+  "verses": [
+    [
+      "Kache tei ding gamnom jon chun,",
+      "Thina ding muthim jing jong le,",
+      "Jesu Christa gal lamkai pa,",
+      "Gal loupi pen kajo tei ding."
+    ],
+    [
+      "Jerusalem gam nom tah chu,",
+      "Ajon tauve Mitheng sangjan,",
+      "Jesu Christa gal lamkai pan,",
+      "“Hung un” tin Joy asam jing e."
+    ],
+    [
+      "Kotpi phung hoi kalhun teng le,",
+      "Van Mitheng te asang ajan,",
+      "Jesu Christa loupi chungnung,",
+      "Gal loupi pen ajousoh tai."
+    ],
+    [
+      "Kache tei ding gam nom jon chun,",
+      "Ka ding in thimpi jing jong le,",
+      "Jesu Christa gal lamkai pan.",
+      "Eive jing e kei mi chonse."
+    ]
+  ],
+  "source": "Houbungla, hymn 358 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kei kache ding hinna khopia,",
+    "Pakai chen na gamnom a chun,",
+    "Jordan luipi gal lang khat’a,",
+    "Kajot jing ding kicha louva."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. sₗ",
+  "status": "active"
+}

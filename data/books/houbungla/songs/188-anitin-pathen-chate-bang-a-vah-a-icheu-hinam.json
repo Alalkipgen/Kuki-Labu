@@ -1,0 +1,42 @@
+{
+  "id": "t0188",
+  "work": {
+    "title": "ANITIN PATHEN CHATE BANG A VAH A ICHEU HINAM"
+  },
+  "language": "thadou",
+  "title": "ANITIN PATHEN CHATE BANG A VAH A ICHEU HINAM",
+  "firstLine": "Anitin Pathen chate banga vah a icheu hinam ?",
+  "verses": [
+    [
+      "Anitin Pathen chate banga vah a icheu hinam ?",
+      "Jan muthim natoh pailha kho hungvah ding ingau hinam ?",
+      "Lei lungngai dalhan kho hungvah ding chu ngah jingin,",
+      "Lhandampu lungset jal’a hungsoh ding ninou emsel chu."
+    ],
+    [
+      "Nunnema Pathen chate banga vah a icheu hinam ?",
+      "Hi leiset lungdon hesoh genthei muthim jing noiya hin;",
+      "Pakaiyin Ama khel’a tong dingin eidei cheh-uve,",
+      "Tonsot hinkemlou chang dingin mi kholkhom loiyu hite."
+    ],
+    [
+      "Vahchoi la saute kipahtah-in khovah chate bangin,",
+      "Lhaisel’in Christa dingin mite lah-a na tongu te;",
+      "Chutile leiset miten sochatna thu hinjom cheh diu,",
+      "Chua kon Pathen khopi jon’a Christa ijuikhom diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 188 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A mit mua … icheu hinam?",
+    "Pathen cha … deite banga;",
+    "Christa thisan lua chu ivon’u",
+    "Isop bangu hinam ?",
+    "Loupina chang ding khovah chate banga",
+    "Icheu hinam ?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

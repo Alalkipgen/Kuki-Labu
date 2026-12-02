@@ -1,0 +1,46 @@
+{
+  "id": "t0076",
+  "work": {
+    "title": "JESUN EI NGAILUT AKIDANG"
+  },
+  "language": "thadou",
+  "title": "JESUN EI NGAILUT AKIDANG",
+  "firstLine": "Jesun ei ngailut akidang,",
+  "verses": [
+    [
+      "Jesun ei ngailut akidang,",
+      "Leiset mihemte dingin;",
+      "Chungnungpen vahchoi nan saute,",
+      "Sau hite avahchoi la."
+    ],
+    [
+      "Ei holnau vangam em nom chu,",
+      "I chenna dingu ahi;",
+      "Chenna innom eigot peh ui,",
+      "Tonsot a chulta lou ding."
+    ],
+    [
+      "I mauva toh man koisa um,",
+      "Manoute kipa man chu;",
+      "Toh gimna ichai teng amel,",
+      "Loupitah chu imu diu."
+    ],
+    [
+      "Songmantam kotpi ahon teng,",
+      "Van khopi sung nom em chu;",
+      "Chu-a eiho inom lendiu,",
+      "Chung van tolpia ichendiu."
+    ]
+  ],
+  "source": "Houbungla, hymn 76 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van gam ilhun tengu leh,",
+    "Iti kipa thanop a um tadem;",
+    "Jesu imu teng leh,",
+    "Gal jo la sa i-ao le diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. sₗ",
+  "status": "active"
+}

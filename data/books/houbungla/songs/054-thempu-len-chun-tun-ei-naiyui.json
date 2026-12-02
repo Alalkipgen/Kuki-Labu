@@ -1,0 +1,46 @@
+{
+  "id": "t0054",
+  "work": {
+    "title": "THEMPU LEN CHUN TUN EI NAIYUI"
+  },
+  "language": "thadou",
+  "title": "THEMPU LEN CHUN TUN EI NAIYUI",
+  "firstLine": "Thempulen chun tun einai-jun,",
+  "verses": [
+    [
+      "Thempulen chun tun einai-jun,",
+      "Mi lungset chungnung Jesu;",
+      "Lengvai kipana aseiye,",
+      "Pakai Jesu sei ngaiyun."
+    ],
+    [
+      "Loupina jouse Jesu a,",
+      "Ken ka tahsan tai Jesu;",
+      "Huhhingpa min ngei ka ngailui,",
+      "Jesu min kangai nom e."
+    ],
+    [
+      "A min chu lung lengvai milna,",
+      "Jesu min tailou umlou;",
+      "Ka jah le kei ka lung monge,",
+      "Jesu Christa minlu chu."
+    ],
+    [
+      "Van chung gam nom a ikal teng,",
+      "Huhhingpa mel kimu ding;",
+      "Lungset laltouna kimvel a,",
+      "Amin ngei la kisa ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 54 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Seraph la ngei chungnung pen,",
+    "Mihem kam a min ngei pen;",
+    "Hichu tonsot la ngei pen,",
+    "Jesu Christa min ngei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. s",
+  "status": "active"
+}

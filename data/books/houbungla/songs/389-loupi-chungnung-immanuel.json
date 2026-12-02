@@ -1,0 +1,55 @@
+{
+  "id": "t0389",
+  "work": {
+    "title": "LOUPI CHUNGNUNG IMMANUEL"
+  },
+  "language": "thadou",
+  "title": "LOUPI CHUNGNUNG IMMANUEL",
+  "firstLine": "Loupi chungnung Immanuel,",
+  "verses": [
+    [
+      "Loupi chungnung Immanuel,",
+      "Namtin in avahchoiyui;",
+      "Mitin in Pakai jacheh hen,",
+      "O tinin avahchoiyui;",
+      "Chungnung Pakai Leng vahchoinan,",
+      "Kelngoinou pachat achang tai;",
+      "Tin lei le vanin jong sam hen,",
+      "Lemun, lemun; (2 vei) Immanuel."
+    ],
+    [
+      "Loupi chungnung Immanuel,",
+      "Lhatdamten avahchoiyui;",
+      "Agamin kemtih nei ngailou,",
+      "Ama tonsot Leng ahi;",
+      "Mitheng sangja lhatdamte chun,",
+      "Laltouna loupi kimvel’a;",
+      "Tonsot chullou la asauve,",
+      "Lemun, lemun ! (2 vei) Immanuel."
+    ],
+    [
+      "Loupi chungnung Immanuel,",
+      "Lhan’a kon thou Leng chungnung;",
+      "Amelmate kijou sohta,",
+      "Tonsot’in Amin loupi;",
+      "Chonset, thina, damun beina,",
+      "Setnan vaihom kitta lou ding !",
+      "Tonsot’in Amin loupi hen,",
+      "Lemun, lemun ! (2 vei) Immanuel."
+    ]
+  ],
+  "source": "Houbungla, hymn 389 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aw Immanuel, Immanuel, (2vei)",
+    "Loupi, jana, thudih le chamna;",
+    "Chihna le thahat Ama changta,",
+    "Tun jong nung jongle;",
+    "Aw Immanuel, Immanuel, (2 vei)",
+    "Leng jouse Leng le Pakai,",
+    "Lemun Immanuel."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B. sₗ",
+  "status": "active"
+}

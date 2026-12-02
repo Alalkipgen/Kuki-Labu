@@ -1,0 +1,46 @@
+{
+  "id": "t0237",
+  "work": {
+    "title": "NISA LHUMNA KAL CHUNG PEH A"
+  },
+  "language": "thadou",
+  "title": "NISA LHUMNA KAL CHUNG PEH A",
+  "firstLine": "Nisa lhumna kal chung peh-a,",
+  "verses": [
+    [
+      "Nisa lhumna kal chung peh-a,",
+      "Meivom kaina khel’a;",
+      "Ahsi kaina chung peh-a khu,",
+      "A ume ka in nom."
+    ],
+    [
+      "Thile nat thohgim beina a,",
+      "Hinkho kem kitta lou;",
+      "Phat kikhel kitlouna a chun,",
+      "Ka in ding gotsa um."
+    ],
+    [
+      "Thi le lungjin lungdon beina,",
+      "Khojin muthim beina;",
+      "Kamui kallung kipah-in ken,",
+      "Chung khovah in nom chu."
+    ],
+    [
+      "Chonset genthei lungdon hesoh,",
+      "Lhang ting lesol tange;",
+      "Kaltou tange van tonsot in,",
+      "Jesu chenna a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 237 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khut’a sahlou van in nom chu,",
+    "Gotsa um kei dinga;",
+    "Pathen le mitheng chenna chu,",
+    "Hichu ka in ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d.",
+  "status": "active"
+}

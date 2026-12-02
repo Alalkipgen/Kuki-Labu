@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
  * The on-device half of the golden-search gate (docs/HARNESS.md §2).
  * The JVM harness cannot run SQLite's FTS5 trigram MATCH, so it selects
  * candidates by substring containment and says so. This test closes
- * that gap: it imports the committed demo pack through the real
+ * that gap: it imports the committed pack through the real
  * PackImporter into a real HymnDb and runs every golden query through
  * HymnRepository.search — the real FTS5 MATCH — asserting each expected
  * entry key appears in the top 3. (Membership, not sequence: within a
@@ -65,7 +65,7 @@ class FtsSearchInstrumentedTest {
             val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
             val packText = context.assets.open("hymns-pack.json").bufferedReader().use { it.readText() }
             val pack = json.decodeFromString<HymnPack>(packText)
-            assertTrue("demo pack import failed", repository.importIfNewer(pack, 0))
+            assertTrue("pack import failed", repository.importIfNewer(pack, 0))
 
             val rows = loadGolden()
             assertTrue("golden set is empty — the test would pass vacuously", rows.isNotEmpty())

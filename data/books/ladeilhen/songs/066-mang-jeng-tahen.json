@@ -1,0 +1,46 @@
+{
+  "id": "t0583",
+  "work": {
+    "title": "MANG JENG TAHEN"
+  },
+  "language": "thadou",
+  "title": "MANG JENG TAHEN",
+  "firstLine": "Mangjeng tahen lei lungdon’a,",
+  "verses": [
+    [
+      "Mangjeng tahen lei lungdon’a,",
+      "Golngai kikhen na jouse jong,",
+      "Nat na le lungdonna jouse,",
+      "Tonsot nopna ding in kilehen."
+    ],
+    [
+      "Geljing in ka hung kitna ding,",
+      "Phat le ni hi ahung naitai,",
+      "Leithil jouse kidang sohta,",
+      "Jon in Pakai jin naholna gam."
+    ],
+    [
+      "Goldei te toh lunglhai sel’in,",
+      "Zion Pakai chu vahchoiyun,",
+      "Pakai kei jong neilhat jal'in,",
+      "Neipui lut in O Na van gam’a."
+    ],
+    [
+      "Leiset chung a lung hesoh hon,",
+      "Zion Pakai chu vahchoiyun,",
+      "Ama thisan jal’a miten,",
+      "Kakipah e tin vahchoi-ute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 66 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdon lungjin umta lou ding,",
+    "Lhandampu lenna Van gam’a,",
+    "Leiset gimna thoh ta lou ding,",
+    "O! ka Lhagao choldo din chetan."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.35.",
+  "status": "active"
+}

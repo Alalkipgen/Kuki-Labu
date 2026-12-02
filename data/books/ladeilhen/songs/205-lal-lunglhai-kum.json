@@ -1,0 +1,46 @@
+{
+  "id": "t0722",
+  "work": {
+    "title": "LAL LUNGLHAI KUM"
+  },
+  "language": "thadou",
+  "title": "LAL LUNGLHAI KUM",
+  "firstLine": "Lal lunglhai kum kipa phat chu,",
+  "verses": [
+    [
+      "Lal lunglhai kum kipa phat chu,",
+      "Tu hin alhung kit tai;",
+      "Ga che hen Bethlehem kho pam’a,",
+      "Van mite la sahna."
+    ],
+    [
+      "Ngailou um’intem chu mun chu,",
+      "Pakai penna mun chu;",
+      "Caesar leng chan lai ni phalouva chun,",
+      "Ka Lal naobang akap."
+    ],
+    [
+      "Ga ve tem’un Vantil thengten,",
+      "Nadeiyu Lal Jesu;",
+      "Ahung penge genthei chate dingin,",
+      "Chu a ichenkhom diu."
+    ],
+    [
+      "Cham tadiuvin kelngoi ching ho,",
+      "Lungset mun’a um’un;",
+      "Lungdon louna ahsi kal, gamnom’a,",
+      "Chu-a ichenkhom diu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 205 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O nang Bethlehem iti ka ngai hitam?",
+    "Nalhang chunga lamkai ahsi em chu;",
+    "Kap in kahin hol peh-e,",
+    "Pakai penna mi i-sahlou gam."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.57",
+  "status": "active"
+}

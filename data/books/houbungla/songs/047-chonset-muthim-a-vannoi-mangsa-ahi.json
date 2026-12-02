@@ -1,0 +1,46 @@
+{
+  "id": "t0047",
+  "work": {
+    "title": "CHONSET MUTHIM A VANNOI MANGSA AHI"
+  },
+  "language": "thadou",
+  "title": "CHONSET MUTHIM A VANNOI MANGSA AHI",
+  "firstLine": "Chonset muthim'a vannoi mang sa ahi,",
+  "verses": [
+    [
+      "Chonset muthim'a vannoi mang sa ahi,",
+      "Vannoi vah chu Jesu ahi,",
+      "Ama vah chu sunlai sang in avahjoi,",
+      "Vannoi vah chu Jesu ahi."
+    ],
+    [
+      "Chonset muthim aumpoi Jesu heng'a,",
+      "Vannoi vah chu Jesu ahi.",
+      "Vah lamkai juileu hen, vah a iche diu,",
+      "Vannoi vah chu Jesu ahi."
+    ],
+    [
+      "Chonset micho muthim noija cheng nangho,",
+      "Vannoi vah chu Jesu ahi,",
+      "Sang in Ama Thupha nang jong vah chang ding,",
+      "Vannoi vah chu Jesu ahi."
+    ],
+    [
+      "Vangam nom'a chun sun nivah angaipoi,",
+      "Vangam vah chu Jesu ahi,",
+      "Sana khopi vah chu kelngoi nou ahi,",
+      "Vannoi vah chu Jesu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 47 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hung in nag dinga vah, vah'a chun ,",
+    "Keima avah chun eisal vah tai,",
+    "Mitcho san kho kamu theitai,",
+    "Vannoi vah chu Jesu ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

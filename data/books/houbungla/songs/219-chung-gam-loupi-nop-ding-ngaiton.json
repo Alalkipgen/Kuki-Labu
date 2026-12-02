@@ -1,0 +1,46 @@
+{
+  "id": "t0219",
+  "work": {
+    "title": "CHUNG GAM LOUPI NOP DING NGAITON"
+  },
+  "language": "thadou",
+  "title": "CHUNG GAM LOUPI NOP DING NGAITON",
+  "firstLine": "Chung gam loupi nop ding ngaiton,",
+  "verses": [
+    [
+      "Chung gam loupi nop ding ngaiton,",
+      "Luipi pang chu vah jing jeng ahi;",
+      "Mitheng ho ahoinau chul theilou,",
+      "Akijepnau pon bang jeng ahi."
+    ],
+    [
+      "Chung gam a golle pai ngaiten,",
+      "Eiho sanga ache masa ho;",
+      "Van’a ala sah dingu ngaiton,",
+      "A-in’u Pathen inpi sunga."
+    ],
+    [
+      "Eihuhhingpau chu gama cheng,",
+      "Inko le golle pai lhung jouta;",
+      "Hi leiset lunghel lungdonna kon,",
+      "Kei jong chu gam jon’in leng tange."
+    ],
+    [
+      "Kei jong chu gam lhung loita ding,",
+      "Ka kholjin chaina ding anai tai;",
+      "Chu gam a che masa ka ngaiten,",
+      "Ngah jingin kei eigaldot jingui."
+    ]
+  ],
+  "source": "Houbungla, hymn 219 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chung gam a .... chung gam a,",
+    "In nom chungnung chu gah ngaiton;",
+    "Chung gam a, chung gam a, chung gam a,",
+    "In nom chungnung chu gah ngaiton."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "t0125",
+  "work": {
+    "title": "GAMTU THIM NOIYA NAVALE"
+  },
+  "language": "thadou",
+  "title": "GAMTU THIM NOIYA NAVALE",
+  "firstLine": "Gamtu thim noiya navale,",
+  "verses": [
+    [
+      "Gamtu thim noiya navale,",
+      "Jin le hoiya ding nahim?",
+      "Leiset gam thim lai najot chu,",
+      "Nalung olmo lou hinam?"
+    ],
+    [
+      "Kahinai 'Jinle' neite chu,",
+      "Ahivanga olmo lou;",
+      "Eiching pau to kalhon nai kei,",
+      "Ama vang chu kasong e."
+    ],
+    [
+      "Hoiya umam nalamkai pau,",
+      "Kamu hih in ka olmoi;",
+      "Chutia nachingpa aumle,",
+      "Amala akimu pon."
+    ],
+    [
+      "Heng kimulou ahivanga,",
+      "Eipuile phatah ahi;",
+      "Gimna jousea eihuh in kei,",
+      "Kagal asumang sohji."
+    ],
+    [
+      "Jingle nalampi masanga,",
+      "Vetan nathina ding chun;",
+      "Nangma hinchup jeng tale chun,",
+      "Nache tei ngam ding hinam?"
+    ]
+  ],
+  "source": "Houbungla, hymn 125 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vanchung gam jon kahiuve,",
+    "Hung kipat in lhonu hite;",
+    "Pathen min vahchoiyu hite."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.",
+  "status": "active"
+}

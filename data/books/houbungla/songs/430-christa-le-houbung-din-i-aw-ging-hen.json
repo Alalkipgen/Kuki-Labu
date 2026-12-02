@@ -1,0 +1,40 @@
+{
+  "id": "t0430",
+  "work": {
+    "title": "CHRISTA LE HOUBUNG DIN I AW GING HEN"
+  },
+  "language": "thadou",
+  "title": "CHRISTA LE HOUBUNG DIN I AW GING HEN",
+  "firstLine": "Christa le Houbung din I-aw ging hen,",
+  "verses": [
+    [
+      "Christa le Houbung din I-aw ging hen,",
+      "Amin chu jao hite Lhandampu I-Lengpau,",
+      "Tong ute lungkhat in ikhang nou laihin,",
+      "Van gam goulo din dettah in pang ute."
+    ],
+    [
+      "Christa le Houbung ding in tao to thon,",
+      "Amangsa hol’ute Pakai Christa ding in,",
+      "Tong ute nitin in hinkho hoi laijin,",
+      "Pakai kipaman san’a din pang ute."
+    ],
+    [
+      "Christa le Houbung ding in tao uhite,",
+      "Kitepna umjing jeng Pakai Christa ding a,",
+      "Peu hite ithau genthei kithopi nan,",
+      "Amang ding kon ho gahuh doh loi-jute."
+    ]
+  ],
+  "source": "Houbungla, hymn 430 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa eihuhhingpau chu,",
+    "Christa keidin athi,",
+    "Thisan in achoi Houbung hi,",
+    "Pakai neithen sah in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D.",
+  "status": "active"
+}

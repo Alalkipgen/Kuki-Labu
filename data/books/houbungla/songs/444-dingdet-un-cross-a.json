@@ -1,0 +1,51 @@
+{
+  "id": "t0444",
+  "work": {
+    "title": "DINGDET UN CROSS A"
+  },
+  "language": "thadou",
+  "title": "DINGDET UN CROSS A",
+  "firstLine": "Dingdet un Cross a Hallelujah, Hallelujah,",
+  "verses": [
+    [
+      "Dingdet un Cross a Hallelujah, Hallelujah,",
+      "Kipana Cross ahi Hallelujah, Hallelujah,",
+      "Gimna huipi nung in Leiset ahin lotai,",
+      "Hichun joudeh lou ding Hallelujah Cross a chu."
+    ],
+    [
+      "A-itih a Cross chu",
+      "Hallelujah,",
+      "Jona thanei ahi",
+      "Hallelujah,",
+      "Christa jal’in",
+      "Pathen mingailut na chun,",
+      "Akiphong dohtai",
+      "Hallelujah Cross a chun."
+    ],
+    [
+      "Mihem ho tohman chu",
+      "Hallelujah, Hallelujah,",
+      "Cross phung a chun aum",
+      "Hallelujah, Hallelujah,",
+      "Eiho chonse ho din Christa chu ahung tai.",
+      "Mangthai louva hing ding",
+      "Hallelujah Cross a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 444 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hallelujah, Hallelujah",
+    "Hallelujah, Cross vang chu, SP.",
+    "Hallelujah, Hallelujah, &",
+    "Manthahna umdeh lou ding Alto",
+    "Hallelujah Hallelujah,",
+    "Hallelujah Cross vang chu (2) Tenor",
+    "Hallelujah Hallelujah &",
+    "Manthah na ding umdeh lou ahi. Bass."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0572",
+  "work": {
+    "title": "VO! MICHONSE HUHHINGPUN"
+  },
+  "language": "thadou",
+  "title": "VO! MICHONSE HUHHINGPUN",
+  "firstLine": "Vo! Michonse, Huhhingpun nang na kouve,",
+  "verses": [
+    [
+      "Vo! Michonse, Huhhingpun nang na kouve,",
+      "Avel’a nakou kitlou ding,",
+      "Van gam lhunna ding muthim in tom le chun,",
+      "Dalhah a naum lou ding ham?"
+    ],
+    [
+      "Vo! michonse, Pakaijin nang nakouve,",
+      "Sottah manbei jin na kouve,",
+      "Huhhingpu kouna chu nanung sun hitam?",
+      "Nungsun le chun i-na ti dem ?"
+    ],
+    [
+      "Michonse;Pakaiyin ngahjlng pon nate,",
+      "Na Lhagao chu adalhah ding,",
+      "Vangam lhunna ding lungset khang cheta le,",
+      "Tonsot a na-ka louding ham!"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 55 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhandampun thohhat taha nakoupet cha hin,",
+    "Vaokam malam chu jon in,",
+    "Tujan’a na hinna chu thina lhanmol’a,",
+    "Atolmang jeng thei ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.306.",
+  "status": "active"
+}

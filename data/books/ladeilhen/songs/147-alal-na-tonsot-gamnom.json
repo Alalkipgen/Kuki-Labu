@@ -1,0 +1,40 @@
+{
+  "id": "t0664",
+  "work": {
+    "title": "ALAL NA TONSOT GAMNOM"
+  },
+  "language": "thadou",
+  "title": "ALAL NA TONSOT GAMNOM",
+  "firstLine": "A lalna tonsot gam nom hin dalhan,",
+  "verses": [
+    [
+      "A lalna tonsot gam nom hin dalhan,",
+      "A hung vah gentheiye eiho dingin;",
+      "Pakai vannoiya hin deiyin aleng ngampoi,",
+      "Setna leisetna hin umna ding neilouvin."
+    ],
+    [
+      "Kingah na nei lou chungleng va bangin,",
+      "Lung ngahna ding neilou I-Pakai chu;",
+      "Twipi chung le vangkhoa na hilin ni tinin,",
+      "Nei ngailut jeh uva lung genthei Nahi."
+    ],
+    [
+      "Setna simtha dingin I-Pakaiyu,",
+      "Lal Pilate’in them mo ana chan’in;",
+      "A banin akaiyun Calvary lam jonin,",
+      "Sapsetna thing chunga eiho din a thoh."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 147 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A umpoi i Pakai banga genthei,",
+    "Leiset Lhandampu chu tugeiyin jong;",
+    "Set jeh - in a lungdong,",
+    "A gentheiye O thoh sah kit hih un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 148",
+  "status": "active"
+}

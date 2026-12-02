@@ -1,0 +1,45 @@
+{
+  "id": "t0516",
+  "work": {
+    "title": "PAKAI CHU SEILEP THEI HI LOU"
+  },
+  "language": "thadou",
+  "title": "PAKAI CHU SEILEP THEI HI LOU",
+  "firstLine": "Ven gam la tah a kon in",
+  "verses": [
+    [
+      "Ven gam la tah a kon in",
+      "Pakai ni kho a hung nai tai",
+      "Jing valpan leiset mihem te",
+      "Lungsung a hin sal vah tai"
+    ],
+    [
+      "Nalung sung kicha louvin",
+      "Lamkai christa lam joh chu ven",
+      "Leiset chung gal chu ijol tei diu",
+      "Pakai christa leng toh"
+    ],
+    [
+      "Thinglhang phaicham twipi",
+      "Kinong jong eihon ito tei diu",
+      "Atonsot tonsotna christa toh",
+      "Vai horn khom jing ta ding"
+    ]
+  ],
+  "source": "Houbungla, hymn 516 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Seilep le dei mo tah in",
+    "Pakai chu a na that un",
+    "Loupi tah in lhan na kon in",
+    "Athou doh kit tai (doh kit tai)",
+    "Pakai mintheng chu",
+    "(seilep thei lou) 2x",
+    "Pakai leng christa mintheng",
+    "Loupi tah chu vejing un (Fine)",
+    "Chirsta chu D.C."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A, sₗ",
+  "status": "active"
+}

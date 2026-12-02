@@ -1,0 +1,40 @@
+{
+  "id": "t0726",
+  "work": {
+    "title": "PEOGAL GAMNOM LE KA PAKAI"
+  },
+  "language": "thadou",
+  "title": "PEOGAL GAMNOM LE KA PAKAI",
+  "firstLine": "Peogal gam nom le ka Pakai:",
+  "verses": [
+    [
+      "Peogal gam nom le ka Pakai:",
+      "Lungset hung lang ding chu:",
+      "Galdot jingding lhepna huipi,",
+      "Leiset thim lah-a hin."
+    ],
+    [
+      "Leiset thu noh jouse dalhan,",
+      "Lungset Pakai dei um:",
+      "Lem ka ngah lei kipa chullou,",
+      "Van lathah ngei sah ding."
+    ],
+    [
+      "Leiset thunoh lah a Pakai,",
+      "Na lungset min loupi:",
+      "Vahchoi kim jou lou Lhandampu,",
+      "Ka set nan ei dalle."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 209 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ajou-le lhepna meipi le,",
+    "Thimjin abei phat le",
+    "Kilang jeng ding A-ngailut na,",
+    "Kipa hin twi khuh chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.222",
+  "status": "active"
+}

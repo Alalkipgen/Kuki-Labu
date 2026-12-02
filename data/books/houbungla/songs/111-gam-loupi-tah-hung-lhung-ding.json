@@ -1,0 +1,50 @@
+{
+  "id": "t0111",
+  "work": {
+    "title": "GAM LOUPI TAH HUNG LHUNG DING"
+  },
+  "language": "thadou",
+  "title": "GAM LOUPI TAH HUNG LHUNG DING",
+  "firstLine": "Gam loupitah hunglhung ding",
+  "verses": [
+    [
+      "Gam loupitah hunglhung ding",
+      "Ka nga jing chu van chunga um,",
+      "A kum tin'a Mithengte punkhomna chu;",
+      "Ni kemin chu gam loupi hunglhun ding chu asunaiye,",
+      "Pathen gam hunglhun ding chu anai ta-e."
+    ],
+    [
+      "Pathen gam loupi le aloupi gotsa chu kinemin,",
+      "Chule Pakai hungna ding lam kat jingin;",
+      "Hichun vannoi leiset chonsetnan",
+      "Eihen eihung lha ding,",
+      "Pathen gam hunglhun ding chu anai ta-e."
+    ],
+    [
+      "Pathen gam hunglhun ni le",
+      "Pakai ngaitah chu imu diu,",
+      "Gam hunglhunna Pakai chu hung kilang ding !",
+      "Halleluiyah athisan'a eilhatpau chu vahchoiyun,",
+      "Pathen gam hunglhun ding chu anai ta-e."
+    ],
+    [
+      "Vannoi leiset min angah sottan",
+      "Alung lhadel tauve,",
+      "Tijat in mihemte lung adonghel tai;",
+      "Pathen gam Thupha chu hilleu hitin suhal uhite,",
+      "Pathen gam hunglhun ding anai tah jeh in."
+    ]
+  ],
+  "source": "Houbungla, hymn 111 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "He! Pathen gam hunglhun ding chu anaita e,",
+    "Pathen gam hunglhun ding chu anaita e;",
+    "Kigo demin vo kalung, sumkon a eihin kou ding,",
+    "Pakai Jesun, hung lang ding loupi tah a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

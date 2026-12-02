@@ -1,0 +1,50 @@
+{
+  "id": "t0104",
+  "work": {
+    "title": "JESU LHALIM NOIJA CHUN"
+  },
+  "language": "thadou",
+  "title": "JESU LHALIM NOIJA CHUN",
+  "firstLine": "Jesu lhalim noiya chun,",
+  "verses": [
+    [
+      "Jesu lhalim noiya chun,",
+      "Cholngah nom aum;",
+      "Tong gimte le pohgihte din,",
+      "Heng le koma jol le gol din;",
+      "Jesu lhalim noiya chun,",
+      "Cholngah nom aum;",
+      "Jesu lhalim noiya chun,",
+      "Ol aum."
+    ],
+    [
+      "Jesu lhalim noiya chun,",
+      "Cham le lungmon a um;",
+      "Cham le thilpha hettoh theina,",
+      "Nop le lung ol kem talou ding;",
+      "Jesu lhalim noiya chun,",
+      "Cham le lungmon um;",
+      "Jesu lhalim noiya chun,",
+      "Cham aum."
+    ],
+    [
+      "Jesu lhalim noiya chun,",
+      "Kipa thanop um;",
+      "Kipa thusim seiding aum,",
+      "Kipa thanop chungnung ahi;",
+      "Jesu lhalim noiya chun,",
+      "Kipa thanop um;",
+      "Jesu lhalim noiya chun,",
+      "Nop aum."
+    ]
+  ],
+  "source": "Houbungla, hymn 104 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ol aum, mon aum, nop aum,",
+    "Jesu lhalim noiya chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

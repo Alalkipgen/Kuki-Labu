@@ -1,0 +1,46 @@
+{
+  "id": "t0461",
+  "work": {
+    "title": "KA LHAGAO NISA BANG A VAH"
+  },
+  "language": "thadou",
+  "title": "KA LHAGAO NISA BANG A VAH",
+  "firstLine": "Ka Lhagao nisa bang a vah,",
+  "verses": [
+    [
+      "Ka Lhagao nisa bang a vah,",
+      "Vahdang sang a vahjo,",
+      "Vanchung nisa sangin avah,",
+      "Ka vah Jesu ahi."
+    ],
+    [
+      "Ka Lhagao vin vahchoi la sa,",
+      "Kei dia Pa vahchoi la,",
+      "Jesun ka vahchoi la ajai,",
+      "Kam in sahih jong leng."
+    ],
+    [
+      "Ka Lhagao vin kipana nei,",
+      "Pakai jin einai teng,",
+      "Chamna la kalung in asai,",
+      "Ka lung cham nan aloi."
+    ],
+    [
+      "Ka Lhagao kipanan adim.",
+      "Kinep thangvah toh thon,",
+      "Phat theina Aman eipe-e,",
+      "Van kipa kanei tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 461 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ken kamutai, Vah nunnom chu,",
+    "Cham le kipana ahung lhungtai,",
+    "Jesu mailhai chu kamu tai,",
+    "Ka Lhagao vah achang tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ d",
+  "status": "active"
+}

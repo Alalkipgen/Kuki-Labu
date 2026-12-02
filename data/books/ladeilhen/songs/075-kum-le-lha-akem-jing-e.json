@@ -1,0 +1,46 @@
+{
+  "id": "t0592",
+  "work": {
+    "title": "KUM LE LHA AKEM JING E"
+  },
+  "language": "thadou",
+  "title": "KUM LE LHA AKEM JING E",
+  "firstLine": "Kum le Iha akem jing e,",
+  "verses": [
+    [
+      "Kum le Iha akem jing e,",
+      "Ka noplai nikho jong hi,",
+      "Na emhoi le hi leiset pah hi,",
+      "Ka dingin lungdon le kana gam ahi."
+    ],
+    [
+      "Ka noplai nikho akem,",
+      "Noi leiset pahhoi jong hi,",
+      "Lei nopna ponbang in chulkit jin,",
+      "Pahbang pahna tonsot gam kangai ngeije."
+    ],
+    [
+      "Hi leiset lungdon na le,",
+      "Muthim in eikhang kimvel,",
+      "Ka lenna gamthip le kamao na,",
+      "Pel’a lungset tetoh lenkhom kanome."
+    ],
+    [
+      "Einem in lang O Pakai,",
+      "Genthei lengvai cha kahi,",
+      "Neipui jin Nangma lenna gam’a,",
+      "Lungjin na leiset hi ken ngaita lou ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 75 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Ka tonsot khopi le gal mun’a",
+    "Lhatdam te lenna gamchu kangai ngeije,",
+    "Lungdon na le lha lengvai na,",
+    "Aumtapoi; kana O ging talou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 89.",
+  "status": "active"
+}

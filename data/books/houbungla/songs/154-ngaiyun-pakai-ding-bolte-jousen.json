@@ -1,0 +1,44 @@
+{
+  "id": "t0154",
+  "work": {
+    "title": "NGAIYUN PAKAI DING BOLTE JOUSEN"
+  },
+  "language": "thadou",
+  "title": "NGAIYUN PAKAI DING BOLTE JOUSEN",
+  "firstLine": "Ngaiyun Pakai ding bolte jousen,",
+  "verses": [
+    [
+      "Ngaiyun Pakai ding bolte jousen,",
+      "Hatmo leh thi dingin;",
+      "Pakai phatthei lhah ngah jinguvin,",
+      "Eisem pha jing nante."
+    ],
+    [
+      "Tamtah vei theichim le lung thoiyin,",
+      "Achunga iphun’ui;",
+      "Huhhingpa hingjing itahsan’ui,",
+      "I bol’a kilel dem."
+    ],
+    [
+      "Kipah un ei umpi jing nauve,",
+      "Leiset beini geiyin;",
+      "Khodah in hungun lang ma son’un,",
+      "Ingai chan eipe ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 154 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai thahatna kingai chu,",
+    "Athau semthah in tin;",
+    "Alhan leng touvun tin,",
+    "Muvanlai bangin leng touvun tin;",
+    "Lhaitou dingu thachol louva,",
+    "Chol louva lam jot diu;",
+    "Lhaitou dingu chollou hel’a,",
+    "Chol louva che diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

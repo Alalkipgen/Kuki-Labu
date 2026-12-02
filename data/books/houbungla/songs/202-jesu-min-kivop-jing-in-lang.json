@@ -1,0 +1,46 @@
+{
+  "id": "t0202",
+  "work": {
+    "title": "JESU MIN KIVOP JING IN LANG"
+  },
+  "language": "thadou",
+  "title": "JESU MIN KIVOP JING IN LANG",
+  "firstLine": "Jesu min kivop jingin lang,",
+  "verses": [
+    [
+      "Jesu min kivop jingin lang,",
+      "I-ngai Pakai Jesu min;",
+      "Nache nahung le na chan’a,",
+      "Sumil hih-in Amin ngei."
+    ],
+    [
+      "Jesu min kivop jingin lang,",
+      "Ama chu lumin sungin;",
+      "Na changa navale na ah,",
+      "Ama minin tao jingin."
+    ],
+    [
+      "Jesu min kivop jingin lang,",
+      "Hoichana che jongle chun;",
+      "Asei thu kigel jing le chun,",
+      "Nalung mong jing jeng tading."
+    ],
+    [
+      "Jesu min kivop jingin lang,",
+      "Hoichana um jong le chun;",
+      "Athutep thenga kinem in,",
+      "Lhaso hih-in Amin theng."
+    ]
+  ],
+  "source": "Houbungla, hymn 202 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Amin ngei lutah chu,",
+    "Kivop jingin nalungin;",
+    "Amin ngei lutah chu,",
+    "Kivop jingin niseh in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

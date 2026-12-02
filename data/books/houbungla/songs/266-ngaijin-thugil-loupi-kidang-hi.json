@@ -1,0 +1,40 @@
+{
+  "id": "t0266",
+  "work": {
+    "title": "NGAIJIN THUGIL LOUPI KIDANG HI"
+  },
+  "language": "thadou",
+  "title": "NGAIJIN THUGIL LOUPI KIDANG HI",
+  "firstLine": "Ngaiyin thugil loupi kidang hi,",
+  "verses": [
+    [
+      "Ngaiyin thugil loupi kidang hi,",
+      "Kei jong amangsa kahi;",
+      "Avan loupina ahin dalhan,",
+      "Manlu tah-in eilhat tai."
+    ],
+    [
+      "Chung vantil’in eison theilou diu,",
+      "Ama chungnung pen ahi;",
+      "Thing Cross chunga long tohpa bou chu,",
+      "Van’a Pathen Cha ahi."
+    ],
+    [
+      "Nang jong lut’in Huhhingpa ang’a,",
+      "Ama bou chibai boh-in;",
+      "Ama lungsetna nang jong chang ding,",
+      "Aman nang jong huhhing ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 266 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kon eilhat doh em thina kon,",
+    "(Pathen Chapa Cross a thi chu)",
+    "(I abol em ? Tahsan jingun)",
+    "Tun van chunga acheng tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭.m",
+  "status": "active"
+}

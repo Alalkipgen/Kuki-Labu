@@ -1,0 +1,46 @@
+{
+  "id": "t0596",
+  "work": {
+    "title": "KINEPNA GAM"
+  },
+  "language": "thadou",
+  "title": "KINEPNA GAM",
+  "firstLine": "Kinepna gam kagel chimpoi,",
+  "verses": [
+    [
+      "Kinepna gam kagel chimpoi,",
+      "Lei lungdon na gal lam,",
+      "Hinlai lungdon meipi noija,",
+      "Pel tange kana gam"
+    ],
+    [
+      "Calvary ka ngai loupi pen,",
+      "Van gam kot ahong e,",
+      "Gachen chu a O! ka Lhagao,",
+      "Alang e Van gam nom."
+    ],
+    [
+      "Kana janthim hi mang tahen,",
+      "Jordan luigal lam’a,",
+      "Leiset genthei na kakhel teng,",
+      "Ngai pong e kana gam."
+    ],
+    [
+      "Kei jong itih le kalhung dem",
+      "Jordan luigal lam chu,",
+      "O kangaije ka gol ngai te,",
+      "Che tang e chu gam’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 79 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lei lungdon na mitlhi hulding,",
+    "Kana nikho mang tante,",
+    "Pakai mel mukal kangah lei,",
+    "O! mangta hen leiset hi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 13.",
+  "status": "active"
+}

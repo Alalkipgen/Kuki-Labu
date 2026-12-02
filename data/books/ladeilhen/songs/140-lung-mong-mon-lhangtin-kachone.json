@@ -1,0 +1,46 @@
+{
+  "id": "t0657",
+  "work": {
+    "title": "LUNG MONG MON LHANGTIN KACHON'E"
+  },
+  "language": "thadou",
+  "title": "LUNG MONG MON LHANGTIN KACHON'E",
+  "firstLine": "Lung mongmon lhang tin kachon-e.",
+  "verses": [
+    [
+      "Lung mongmon lhang tin kachon-e.",
+      "Lungmonna aumpoi leiset’a",
+      "O ka chennau gam dalhang ting che tange,",
+      "Kap kit talou ding."
+    ],
+    [
+      "Huiva bangin ga-leng thei leng,",
+      "Leng tange thangvan sang lam jonin;",
+      "Calvary lhang thing Cross chunga gachunge,",
+      "Ga tou jing tange."
+    ],
+    [
+      "Kho mun’a lengleng gol kim’in,",
+      "Lunghel lungdon jong hi bang tan tem?",
+      "Ahipoi gol kim’in lunghel abang chompoi,",
+      "Ka abang chompoi."
+    ],
+    [
+      "Heng thoh cheh’u te lunghel jong,",
+      "Chung Pathen malsom in damsel chan;",
+      "Lhagao kho mun’a chun eijong iga- len diu",
+      "Lei hi dalhao hi tin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 140 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O ka- gam ngai chu,",
+    "Pahcha hoiyin abom'e;",
+    "Mi genthei keima lenna ding chu,",
+    "Lal napahhoi Gam ngai ka-kinep na."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.127",
+  "status": "active"
+}

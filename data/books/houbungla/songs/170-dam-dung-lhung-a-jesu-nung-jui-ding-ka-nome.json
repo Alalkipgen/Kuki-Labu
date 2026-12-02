@@ -1,0 +1,40 @@
+{
+  "id": "t0170",
+  "work": {
+    "title": "DAM DUNG LHUNG A JESU NUNG JUI DING KA NOM'E"
+  },
+  "language": "thadou",
+  "title": "DAM DUNG LHUNG A JESU NUNG JUI DING KA NOM'E",
+  "firstLine": "Dam dung lhunga Jesu nungjui ding ka nome,",
+  "verses": [
+    [
+      "Dam dung lhunga Jesu nungjui ding ka nome,",
+      "Pahcha namtui pahna le twilhum lona a;",
+      "Hoichan hijongle eipuina chana jui jinge,",
+      "Anung jui jinge lallukhuh kasan man."
+    ],
+    [
+      "Dam dung lhunga keiman Jesu nung kajui ding,",
+      "Khopi hui nunna le twilhum lonna a chun;",
+      "Ama khut’in eipui le keima kicha lou ding;",
+      "Aman eilhonpi le keima olmo lou ding."
+    ],
+    [
+      "Dam dung hihen lang mol’a kal ding hijong leng,",
+      "Ka lhagao Jesu kom’a chu umjing jeng hen;",
+      "Bitkei le damsel chan Aman eipui lhungkei ding,",
+      "Ol eipehna ding Pathen inpi nom chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 170 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jui ding, jui ding Jesu nung kajui ding,",
+    "Achena chana anung kajui ding;",
+    "Jui ding, jui ding Jesu nung kajui ding,",
+    "Aman eipuina channa ken kajui ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭, sₗ",
+  "status": "active"
+}

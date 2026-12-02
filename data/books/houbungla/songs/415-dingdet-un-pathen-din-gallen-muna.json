@@ -1,0 +1,40 @@
+{
+  "id": "t0415",
+  "work": {
+    "title": "DINGDET UN PATHEN DIN GALLEN MUN'A"
+  },
+  "language": "thadou",
+  "title": "DINGDET UN PATHEN DIN GALLEN MUN'A",
+  "firstLine": "Dingdet un Pathen din gallen mun’a,",
+  "verses": [
+    [
+      "Dingdet un Pathen din gallen mun’a,",
+      "Huipi le twipi kinong hat jong le,",
+      "Hiche songpi bou hinna le hat na,",
+      "Chonset gallen nai jong le."
+    ],
+    [
+      "Lungdet tah keng in ding jing-ute,",
+      "Lungtheng tah le tahsan na long lou-vin,",
+      "Hiche songpi bou jona eipe diu,",
+      "Vannoi set na jing lah a ."
+    ],
+    [
+      "Thudih a ding in chamna nanei ding,",
+      "Thonlou ding ahi aphat sot jong le,",
+      "Hiche songpi bou cham na le olna,",
+      "Gimna hinkho kichai teng."
+    ]
+  ],
+  "source": "Houbungla, hymn 415 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hiche songpi chung a dingdet jing uhi,",
+    "Christa songpi tah a chun,",
+    "Gimna itou jong le dingdet jing ute,",
+    "Thinan ei-um kimvel jong leu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

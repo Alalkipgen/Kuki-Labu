@@ -1,0 +1,46 @@
+{
+  "id": "t0143",
+  "work": {
+    "title": "NITIN IN KATAH SAN E"
+  },
+  "language": "thadou",
+  "title": "NITIN IN KATAH SAN E",
+  "firstLine": "Nitin’in ka tahsane,",
+  "verses": [
+    [
+      "Nitin’in ka tahsane,",
+      "Ka lung tha alhom tengle;",
+      "Kalam muthim teng jong le,",
+      "Christa a kalung kinem."
+    ],
+    [
+      "Ka nop kom le la sange,",
+      "Kagim kom le tao vinge;",
+      "Set toh jeng jong leng keima,",
+      "Christa a ka lung kinem."
+    ],
+    [
+      "Pathen Lhagaovin keima,",
+      "Eisalvah-e nitin’in;",
+      "Aman kei eiching jinge,",
+      "Christa a kalung kinem."
+    ],
+    [
+      "Keima kahinlai chansen,",
+      "Hi leiset aman kah sen;",
+      "Nopna vangam kalhun man,",
+      "Christa a kalung kinem."
+    ]
+  ],
+  "source": "Houbungla, hymn 143 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ni tin’in ka tahsane,",
+    "Lung dong lou ding itih a;",
+    "I-tih le kahin laisea;",
+    "Christa a kalung kinem."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

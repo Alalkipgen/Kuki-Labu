@@ -1,0 +1,40 @@
+{
+  "id": "t0084",
+  "work": {
+    "title": "HOICHANNA HIJONGLE PAKAI NEI PUIYIN"
+  },
+  "language": "thadou",
+  "title": "HOICHANNA HIJONGLE PAKAI NEI PUIYIN",
+  "firstLine": "Hoichan a hijongle Pakai nei puiyin,",
+  "verses": [
+    [
+      "Hoichan a hijongle Pakai nei puiyin,",
+      "Na khut in neituh jingin neilha kang hih in;",
+      "Ling le khao thang tam jongle nanung kajui ding,",
+      "Lhandampun nei puiyin hoichan hijongle."
+    ],
+    [
+      "Hoichan a hijong le Namai lhaisel in,",
+      "Nei lhamonin tha neipen set neidal peh in;",
+      "Ka lam muthim jing jongle kei kicha lou ding,",
+      "Hoichan a hijong le Nangin nei puiyin."
+    ],
+    [
+      "Hoichan a hijong le Nang bou ka taona,",
+      "Lam hahsa neipui hoiyin kaman lou nadin;",
+      "Chonsetnan eium kimvel hen hahsa jong le,",
+      "Nangin nei umpi le kei gammang lou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 84 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hoichan hijongle Lhandampu,",
+    "Na nung kajui ding; (2)",
+    "Hoichan hijongle Lhandampu,",
+    "Na nung kajui ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

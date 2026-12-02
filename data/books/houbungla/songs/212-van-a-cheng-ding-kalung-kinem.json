@@ -1,0 +1,44 @@
+{
+  "id": "t0212",
+  "work": {
+    "title": "VAN A CHENG DING KALUNG KINEM"
+  },
+  "language": "thadou",
+  "title": "VAN A CHENG DING KALUNG KINEM",
+  "firstLine": "Van’a chen ding kalung kinem,",
+  "verses": [
+    [
+      "Van’a chen ding kalung kinem,",
+      "Adang ima vanga hilou;",
+      "Jesu thisan le chonphat vang,",
+      "Jesu thisan jeng bou hinna."
+    ],
+    [
+      "Mu thimin amai asel teng,",
+      "Kalung Ama jenga ki-ngai;",
+      "Lungdon lengvaina jenga jong,",
+      "Aman lung olmo lou eipei."
+    ],
+    [
+      "Athutep le athisanin,",
+      "Eivah jinge twisoh laiya;",
+      "Lei le van mang jengta jong le,",
+      "Ama jenga kalung kai ding,"
+    ],
+    [
+      "Ama ahung kum kit nileh,",
+      "Ka kivon kima Athupha;",
+      "Ka chonphat eihung tohnan tem,",
+      "Alaltouna anga ding din."
+    ]
+  ],
+  "source": "Houbungla, hymn 212 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa songpi tah-a ka ding,",
+    "Mun dang vang chu nel chim ahi. (2 vei)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0156",
+  "work": {
+    "title": "JESUN KOT AKIU KIUVE"
+  },
+  "language": "thadou",
+  "title": "JESUN KOT AKIU KIUVE",
+  "firstLine": "Jesun kot akiu kiuve,",
+  "verses": [
+    [
+      "Jesun kot akiu kiuve,",
+      "Thachol ka henga hungun;",
+      "Tin huhhing din nakouve,",
+      "Kot chu hong len’in."
+    ],
+    [
+      "Jesun kot akiu kiuve,",
+      "Nang huhnan Ama athin;",
+      "Lhanna kon athoudoh tai,",
+      "Kot chu hong len’in."
+    ],
+    [
+      "Jesun kot akiu kiuve,",
+      "Don nalung Aheng lama;",
+      "Nalung kipana dim ding,",
+      "Kot chu hong len’in."
+    ],
+    [
+      "Jesun kot akiu kiuve,",
+      "Huhhingna anaipet hin;",
+      "Ajo le chemang kit khante,",
+      "Kot chu hong len in."
+    ]
+  ],
+  "source": "Houbungla, hymn 156 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kot chu hong len’in,",
+    "Kot chu hong len’in;",
+    "Huhhing jou Ama ahi,",
+    "Kot chu hong len’in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. sₗ",
+  "status": "active"
+}

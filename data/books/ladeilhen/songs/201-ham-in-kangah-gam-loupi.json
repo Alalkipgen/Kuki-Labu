@@ -1,0 +1,46 @@
+{
+  "id": "t0718",
+  "work": {
+    "title": "HAM IN KANGAH GAM LOUPI"
+  },
+  "language": "thadou",
+  "title": "HAM IN KANGAH GAM LOUPI",
+  "firstLine": "Ham’in ka ngah gam loupi,",
+  "verses": [
+    [
+      "Ham’in ka ngah gam loupi,",
+      "Hung naiyin lal Immanuel;",
+      "Ka lhagaovin thangvan sanga,",
+      "Nom’in galeng tante."
+    ],
+    [
+      "Ka lhagao aleng lunghel’in,",
+      "Pah bangin chulta di jongle;",
+      "Kipana gamtheng lhun tengle,",
+      "Chultih ni neilou ding."
+    ],
+    [
+      "Lei pahcha noplai ni achul,",
+      "Khen nung teng kingai ana-e;",
+      "Lung ngahna umlou leisetna,",
+      "Genthei naobang ka-na."
+    ],
+    [
+      "Jesu nei kaiyin neipui un,",
+      "Nalungset tuipia kalut diu,",
+      "Zion khonom le gamtheng chu,",
+      "Mu kanome Pakai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 201 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O nang kalenna gam lungmol,",
+    "Nalhang chunga genthei chate ah-bang kivai;",
+    "O nagam loupi lalna pahhoiyin abom’e,",
+    "Nangbou chu nahi kalung kinepna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 190",
+  "status": "active"
+}

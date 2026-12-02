@@ -1,0 +1,30 @@
+{
+  "id": "t0755",
+  "work": {
+    "title": "Sun le jan in"
+  },
+  "language": "thadou",
+  "title": "Sun le jan in",
+  "firstLine": "Tun ihmudin kalumtai,",
+  "verses": [
+    [
+      "Tun ihmudin kalumtai,",
+      "Vantil’in neingah jing in Pakai,",
+      "Kalha ngahdin kataove,",
+      "Vantil’in neingah jing in."
+    ],
+    [
+      "Katho kaha kathi le",
+      "Vantil’in neingah jing in Pakai,",
+      "Kalha ladin kataove,",
+      "Vantil’in neingah jing in."
+    ]
+  ],
+  "source": "Lachom, hymn 19 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sun le jan in Vantil’in neingah jingin Pakai (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

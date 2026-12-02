@@ -1,0 +1,44 @@
+{
+  "id": "t0327",
+  "work": {
+    "title": "CHRISTIAN TE CHING THEI JUN NACHEN NA A"
+  },
+  "language": "thadou",
+  "title": "CHRISTIAN TE CHING THEI JUN NACHEN NA A",
+  "firstLine": "Christiante ching theiyun nachena a,",
+  "verses": [
+    [
+      "Christiante ching theiyun nachena a,",
+      "Nalampi a kichatna atame;",
+      "Het louva nalhem dingin najuiye,",
+      "Kumkhoa setna a koi din najuiye."
+    ],
+    [
+      "Christiante ching theiyun set ahunge,",
+      "Vanpi nim hen thimpin tom jongle chun;",
+      "Huipi nungle mei kihoh loi tante,",
+      "Chuteng tonsot’a kicholdo tading."
+    ],
+    [
+      "Christiante ching theiyun lhuh louna din,",
+      "Sumil hih in Pakai chu kou jingin;",
+      "Setto chanin pangin ding detjingin,",
+      "Taona galvon le lumin kivonin,"
+    ],
+    [
+      "Christiante ching theiyun kinem tah-in,",
+      "Chu gam lhun teng Lhandampu dei tah chun;",
+      "“Hung lut’in na-Pakai kipana a,”",
+      "Tia nakou teng nalung kipa dim ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 327 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christiante ching theiyun; (3 vei)",
+    "Gin atam-e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

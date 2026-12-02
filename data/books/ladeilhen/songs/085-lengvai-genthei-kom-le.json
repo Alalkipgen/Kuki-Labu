@@ -1,0 +1,46 @@
+{
+  "id": "t0602",
+  "work": {
+    "title": "LENGVAI GENTHEI KOM LE"
+  },
+  "language": "thadou",
+  "title": "LENGVAI GENTHEI KOM LE",
+  "firstLine": "Lengvai genthei kom le kei mong theilou,",
+  "verses": [
+    [
+      "Lengvai genthei kom le kei mong theilou,",
+      "Chung toni jong nilhum joulou Pakai,",
+      "Einem ding dang umlou Pakai tailou,",
+      "Pahbang mol hen leiset kahin kho hi."
+    ],
+    [
+      "Leiset chung hi golngai kikhen na mun,",
+      "Insung mi jong kikhenna mun ahi,",
+      "Chung leng vabang gamtin’a ka lenglen,",
+      "Mon’a umlou Pakai Nangma tailou."
+    ],
+    [
+      "Van khopi tollaija leng teho chun,",
+      "Lungdon kana asei ngai tapouve,",
+      "Ponbang sil’in Van khotol aleng in,",
+      "Itih tah le kei jong ka lhung tadem."
+    ],
+    [
+      "Lengthei hileng keiman dalha ta ding,",
+      "Ka vantonsot pahbang pahna mun’a,",
+      "Ken miltange genthei puldou kana,",
+      "Chemasa ngaicheng toh tolleng tange."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 85 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdon kana gim genthei na mun hi,",
+    "Peltang e tun Pakai na van in’a,",
+    "Chuteng genthei gimna ken mil tange,",
+    "Leiset pel’a lhunkal ngahlel kahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.321.",
+  "status": "active"
+}

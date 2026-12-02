@@ -1,0 +1,46 @@
+{
+  "id": "t0270",
+  "work": {
+    "title": "KA LAM MUTHIM JING A KON IN"
+  },
+  "language": "thadou",
+  "title": "KA LAM MUTHIM JING A KON IN",
+  "firstLine": "Ka lam muthim jinga kon hin,",
+  "verses": [
+    [
+      "Ka lam muthim jinga kon hin,",
+      "Ka hunge Nang hengah;",
+      "Nangma vahchoi din kahunge,",
+      "Navah emsel jonin."
+    ],
+    [
+      "Lung lengvaiyin kahin bel’e,",
+      "Na lungset thu gingchan;",
+      "Nei lungsetna o nem kajai,",
+      "Na thisan lon kamui."
+    ],
+    [
+      "Chonse kalung thim sunga hin,",
+      "Lhagaovin na tong hen;",
+      "Na thu kavon le ka thaomei,",
+      "Ka hinna hijing hen."
+    ],
+    [
+      "Pakai neihil’in na o ngei,",
+      "Chonset thim noiya hin;",
+      "Ka kinepna le kahinna,",
+      "Ka tonsot la hihen."
+    ]
+  ],
+  "source": "Houbungla, hymn 270 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vo Jesu, Pathen Kelngoinou,",
+    "Ka chunga naphatna;",
+    "Nangma milungsetna jal’in,",
+    "Ka kinem e keima."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭.d",
+  "status": "active"
+}

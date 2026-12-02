@@ -1,0 +1,40 @@
+{
+  "id": "t0436",
+  "work": {
+    "title": "JESU NEI KANOMJOI"
+  },
+  "language": "thadou",
+  "title": "JESU NEI KANOMJOI",
+  "firstLine": "Jesu nei kanomjoi, Goulu pen sang in,",
+  "verses": [
+    [
+      "Jesu nei kanomjoi, Goulu pen sang in,",
+      "Ama a hi kanom Haona ho sang,",
+      "Jesu nei kanomjoi, Gam le insang in,",
+      "Akhut thingkil maha chu kalheng nompoi."
+    ],
+    [
+      "Jesu nei kanomjoi, choi-at na sangin,",
+      "Gim umna ama a hijing kanomjoi;",
+      "Jesu nei kanomjoi min than’a sangin,",
+      "Amintheng loupi choi-at ding kanom joi."
+    ],
+    [
+      "Lily pahhoi pahsang in jong ahoijoi,",
+      "Khoi-ju lhumpen sang in jong alhumjoi,",
+      "Kalha gilkel ding in An phapen ahi,",
+      "Jesu nei kanomjoi, eipui dih jing ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 436 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gamlen tah a Leng len taha tousang,",
+    "Setna soh kahi ngal’in,",
+    "Jesu nei kanomjoi, thil dang jouse sang,",
+    "Leiset loupi sang in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

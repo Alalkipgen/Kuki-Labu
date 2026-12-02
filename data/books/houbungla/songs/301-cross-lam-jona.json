@@ -1,0 +1,46 @@
+{
+  "id": "t0301",
+  "work": {
+    "title": "CROSS LAM JON'A"
+  },
+  "language": "thadou",
+  "title": "CROSS LAM JON'A",
+  "firstLine": "Cross lam jon'a kava le laihin,",
+  "verses": [
+    [
+      "Cross lam jon'a kava le laihin,",
+      "Loupina Pakai thina chu kamu phat in,",
+      "Ka leiset gou ahom keovin kaki het ne,",
+      "Hi cheng hil hin akhon nileh,",
+      "Themmo eichan sah ding kahei,"
+    ]
+  ],
+  "source": "Houbungla, hymn 301 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "(SA&T)",
+    "Pan eihong phan hoitho lou ding,",
+    "Christa thi thu jeng bou heng'e,",
+    "Leiset nopna, kalung nom'a,",
+    "Christa thisan in subei hen.",
+    "(A&T)",
+    "Akhut akeng alu veuvin, Ngailut le,",
+    "(SA&T)",
+    "Ngailut le lungset long gomta,",
+    "Hibang eilungset ding koiham?",
+    "Lallukhuh ikhuh na diuvin,",
+    "Ling lukhuh chu aki khuh tai.",
+    "(:S:)",
+    "Hibang thillu ei ki pea chu",
+    "Leiset thillu toh te dia kilom hilou",
+    "Thil-lu toh te dia kilom hilou.",
+    "(SAP)",
+    "Ami lungset kidang tah chu (2)",
+    "Kalhan lung olna amutai;",
+    "Ami lungset kidang tah chu,",
+    "Kalhan lung olna amutai. (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

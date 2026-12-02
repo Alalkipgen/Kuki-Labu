@@ -1,0 +1,44 @@
+{
+  "id": "t0306",
+  "work": {
+    "title": "KELNGOI CHING HON AGAM GE NAUVA"
+  },
+  "language": "thadou",
+  "title": "KELNGOI CHING HON AGAM GE NAUVA",
+  "firstLine": "Kelngoi chingho agam genauva,",
+  "verses": [
+    [
+      "Kelngoi chingho agam genauva,",
+      "Jankhang laiyin Vantil sangja hung kilah in;",
+      "Chunga la ngeitah asauve,",
+      "Hichu Pakai golnop kipat."
+    ],
+    [
+      "Valpa hungsoh solam a konin,",
+      "Jing ninou bangin ahung vah kidang tah in;",
+      "Hichun vannoi hinsal soh in.",
+      "Hichu sun le janin vah jing."
+    ],
+    [
+      "Hiche solam Valpa vahkai chun,",
+      "La tah a kon solam miching thum ahungun;",
+      "“Israel Leng hoiya penga ham ?”",
+      "Tin hin hollun Valpa kaiyin."
+    ],
+    [
+      "Miching ho chu Naosen umna in,",
+      "Sunga alut’un hapan akipah-uvin,",
+      "Kipa man sana bego myrth,",
+      "Lultah in peuvin alem’ui."
+    ]
+  ],
+  "source": "Houbungla, hymn 306 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nop ni ….Nop ni … Nop ni … Nop ni,",
+    "Apeng tai vannoi Leng chungnung."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m.",
+  "status": "active"
+}

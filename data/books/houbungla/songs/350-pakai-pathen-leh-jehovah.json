@@ -1,0 +1,46 @@
+{
+  "id": "t0350",
+  "work": {
+    "title": "PAKAI PATHEN LEH JEHOVAH"
+  },
+  "language": "thadou",
+  "title": "PAKAI PATHEN LEH JEHOVAH",
+  "firstLine": "Pakai Pathen le Jehovah,",
+  "verses": [
+    [
+      "Pakai Pathen le Jehovah,",
+      "Kahung taovui Na anga;",
+      "Hiche chapang hung kipui hi,",
+      "Lungset’in vang jouse pen."
+    ],
+    [
+      "Pentil’a pat Nangma semin,",
+      "Ahung penge pi le pu;",
+      "Akhang khangin nahin chingin,",
+      "Na lungset hoithem jal’in."
+    ],
+    [
+      "Hibang chun tun hiche naocha,",
+      "Nahin pensah-e leiya;",
+      "Lungset themin phattheina pen,",
+      "Tun jong khonung teng jongle."
+    ],
+    [
+      "Pentil neilou hingjing Pathen,",
+      "Seijui dihtah hisah-in;",
+      "Leiset set thim jing lah a hin,",
+      "Pa Pathenin ching jingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 350 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hiche chapang, hiche naosen,",
+    "Kahin puiyui Na anga;",
+    "Lungset themin kichin jingin.",
+    "Ahinkho bulhin kahsen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E, d",
+  "status": "active"
+}

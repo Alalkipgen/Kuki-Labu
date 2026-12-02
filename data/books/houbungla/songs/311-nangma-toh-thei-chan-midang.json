@@ -1,0 +1,45 @@
+{
+  "id": "t0311",
+  "work": {
+    "title": "NANGMA TOH THEI CHAN MIDANG"
+  },
+  "language": "thadou",
+  "title": "NANGMA TOH THEI CHAN MIDANG",
+  "firstLine": "Nangma toh theichan midang",
+  "verses": [
+    [
+      "Nangma toh theichan midang",
+      "Toh dingin ngah hih-in.",
+      "Salvah in mi dang ngahlou jen’in;",
+      "Pakaiyin nangma panpi ding",
+      "Natohna chan’a,",
+      "Salvah in na umna mun chu."
+    ],
+    [
+      "Muthim noiya lam jotte",
+      "Nangman salvah peh-in,",
+      "Thangset’in navah chu le hih-in;",
+      "Lungdongte kipa sah-in",
+      "Nahalna la ngei chun,",
+      "Salvah-in na umna mun chu."
+    ],
+    [
+      "Pathen thu simin Aman",
+      "Nang nakithopi ding,",
+      "Guhthim setnan natoh sel hih-in;",
+      "Musah in na meivah chu miten",
+      "Pakai heu hen,",
+      "Salvah-in na umna mun chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 311 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Salvah-inna umna mun chu; (2 vei)",
+    "Christa a gamla umten navah amuna din,",
+    "Salvah-in na umna mun chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

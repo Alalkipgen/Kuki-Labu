@@ -1,0 +1,52 @@
+{
+  "id": "t0348",
+  "work": {
+    "title": "KUM LHOMCHA BOU UMTA"
+  },
+  "language": "thadou",
+  "title": "KUM LHOMCHA BOU UMTA",
+  "firstLine": "Kum lhomcha bou umta.",
+  "verses": [
+    [
+      "Kum lhomcha bou umta.",
+      "Phat chomcha hung bei ding;",
+      "Ngai chengto ibol khomna diu,",
+      "Lhan’a mollem ho toh."
+    ],
+    [
+      "Ni Ihomcha bou umta,",
+      "Hiche gam thim’a hin;",
+      "Nisa ngailouna ichendiu,",
+      "I monnau chung chon ding."
+    ],
+    [
+      "Chomkhat meipi ajing,",
+      "Hiche songthop gama;",
+      "Huipi nun louna ichen diu,",
+      "Luipi nong umlou ding."
+    ],
+    [
+      "Gentheina chomkhat bou,",
+      "Kikhenna chomcha bou;",
+      "Tohgim kana chomkhat joule,",
+      "Kana umtalou ding,"
+    ],
+    [
+      "Hicheng hi chomkhat bou,",
+      "Ama hungkit loiding;",
+      "I hinna diuva thoukit pa,",
+      "Ama toh leng chang ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 348 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai neisem phan,",
+    "Na niloupi nia din;",
+    "Na thisan lun neisop thengin,",
+    "Ka setna sil thengin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

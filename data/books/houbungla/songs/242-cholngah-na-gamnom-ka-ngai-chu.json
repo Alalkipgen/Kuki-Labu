@@ -1,0 +1,46 @@
+{
+  "id": "t0242",
+  "work": {
+    "title": "CHOLNGAH NA GAMNOM KA NGAI CHU"
+  },
+  "language": "thadou",
+  "title": "CHOLNGAH NA GAMNOM KA NGAI CHU",
+  "firstLine": "Cholngah na gam nom ka ngai chu,",
+  "verses": [
+    [
+      "Cholngah na gam nom ka ngai chu,",
+      "Itih ahung lhung dem;",
+      "Itih ka galvon kakoiyin,",
+      "In nom’ah ka cheng dem."
+    ],
+    [
+      "Leiya hin nopna aumpoi,",
+      "Hinna damna olna;",
+      "Lei hi kei din gamthip ahi,",
+      "Lei hi ka in hilou."
+    ],
+    [
+      "Keima Jesu hengah ka chen,",
+      "Cholnga tan eina ti;",
+      "Ama oma kingai jing din,",
+      "Van in ah eikouve."
+    ],
+    [
+      "Ka beltai keiman Jesu chu,",
+      "Chonse kitta lou ding;",
+      "Thi jong leng anung kajui ding,",
+      "Van in kalhun kahsea."
+    ]
+  ],
+  "source": "Houbungla, hymn 242 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na tong jingu hite,",
+    "Jesu hung kit kahsen;",
+    "Tongun Jesu hung teng,",
+    "Van in a kikhom ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F.",
+  "status": "active"
+}

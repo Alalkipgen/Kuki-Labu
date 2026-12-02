@@ -1,0 +1,45 @@
+{
+  "id": "t0456",
+  "work": {
+    "title": "CHAMNA LAM CHU KAJOT NE"
+  },
+  "language": "thadou",
+  "title": "CHAMNA LAM CHU KAJOT NE",
+  "firstLine": "Chung gam thengtah khat aum’e,",
+  "verses": [
+    [
+      "Chung gam thengtah khat aum’e,",
+      "Pakai chen na gamtheng a,",
+      "Chung gam thengtah chu ka jon’e,",
+      "Lam em lai chu kajon’e."
+    ],
+    [
+      "Chung gam thertgtah Jesu lam,",
+      "Calvary lhang chung a chun,",
+      "Lampi thengtah khat aum’e,",
+      "Pathen gam eipui lut diu."
+    ],
+    [
+      "Chung gam theng tah chu ka jon’e,",
+      "Ka Lengpau gam theng a chun,",
+      "Tahsan in ken a aw kajai,",
+      "Vantil-Theng te lasah chu."
+    ],
+    [
+      "Khatvei le jan mumang bang in,",
+      "Ka Lhagao chu apui-jin, Mt",
+      "Tonsot khopi vah jing a chun,",
+      "Lam emlai chu ka jon’e."
+    ]
+  ],
+  "source": "Houbungla, hymn 456 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chamna lam chu ka jon’e, (2)",
+    "Ka chediu ham chamna lampia,",
+    "Hungun chamna lampia."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0361",
+  "work": {
+    "title": "LHASAM JENG JONG LEUHEN LHA POUTE"
+  },
+  "language": "thadou",
+  "title": "LHASAM JENG JONG LEUHEN LHA POUTE",
+  "firstLine": "Lhasam jeng jong leuhen lhapoute,",
+  "verses": [
+    [
+      "Lhasam jeng jong leuhen lhapoute,",
+      "Kipana imu theina dingun;",
+      "Jesu Christa nung chu juiyute,",
+      "Del jingu hite iphah mauvin."
+    ],
+    [
+      "Lhasam jeng jong leuhen lhapoute,",
+      "Genthei thoh hi umjengta jongle;",
+      "Jesu Christa chu ahi eiding,",
+      "Ijona diu tha dang aum poi."
+    ],
+    [
+      "Lhasam jeng jong leuhen lhapoute,",
+      "Pu hite lal Christa thingpel chu;",
+      "Eihon iheuve genthei thoh ding,",
+      "Su mangu hite aboncha chun."
+    ],
+    [
+      "Lhasam jeng jong leuhen lhapoute,",
+      "Adihtah imu theina diuvin;",
+      "Gamtina khovah ahung naiye,",
+      "Abanchan ahungchal khovah chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 361 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aniseh-in del jingu hite,",
+    "Ka lhasame tia hailou dingin;",
+    "Jesu Christan eipente thahat,",
+    "Del jingu hite iphah mauvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. s",
+  "status": "active"
+}

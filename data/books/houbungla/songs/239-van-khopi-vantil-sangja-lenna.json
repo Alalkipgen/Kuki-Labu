@@ -1,0 +1,46 @@
+{
+  "id": "t0239",
+  "work": {
+    "title": "VAN KHOPI VANTIL SANGJA LENNA"
+  },
+  "language": "thadou",
+  "title": "VAN KHOPI VANTIL SANGJA LENNA",
+  "firstLine": "Van khopi vantil sangja lenna,",
+  "verses": [
+    [
+      "Van khopi vantil sangja lenna,",
+      "Chua lhatdam changte jong cheng ding;",
+      "Lunghel lungdon kana beita ding,",
+      "Chu van khopi lhun kal kangah lel."
+    ],
+    [
+      "Chung van khopi nom tol sunga chu,",
+      "Hi leiset idalhah tengu leh;",
+      "Mitheng ache masa ngai cheng toh,",
+      "Chung Pathen koma ichenkhom diu."
+    ],
+    [
+      "Chua chun mitheng sangja aleng,",
+      "Van mithengte jouse jong chu cheng;",
+      "Lhenchom chapang thengte jouse chun,",
+      "Laltouna kimvel’in asauve."
+    ],
+    [
+      "Van khopi sung chu sana emsoh,",
+      "Van gam vah chu Kelngoinou ahi;",
+      "Vantil ho le lhatsa mitheng te,",
+      "Van kho nom a mukal ka ngahlel."
+    ]
+  ],
+  "source": "Houbungla, hymn 239 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vo Eden.....khopi thah,",
+    "Eden lui sanga nom;",
+    "Chua tonsot nomna kemta lou,",
+    "Pakai sem khopi thah ka ngaiye."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

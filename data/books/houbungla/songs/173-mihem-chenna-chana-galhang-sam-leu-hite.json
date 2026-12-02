@@ -1,0 +1,48 @@
+{
+  "id": "t0173",
+  "work": {
+    "title": "MIHEM CHENNA CHAN'A, GALHANG SAM LEU HITE"
+  },
+  "language": "thadou",
+  "title": "MIHEM CHENNA CHAN'A, GALHANG SAM LEU HITE",
+  "firstLine": "Mihem chenna channa ga lhangsam leu hite,",
+  "verses": [
+    [
+      "Mihem chenna channa ga lhangsam leu hite,",
+      "Hungun Christa mite seileute limtah in;",
+      "Mi chonsete henga lungmonna Thupha hi,",
+      "Lha monsah ahung tai."
+    ],
+    [
+      "Muthim lungdon lengvai, gim le hesoh genthei,",
+      "Abonchan achaiyin gamtin asalsoh tai;",
+      "In hoi lul tah bangin nisa so em bangin,",
+      "Lha monsah ahung tai."
+    ],
+    [
+      "Leng jouse Leng chungnung, mi damsah Lhagaovin,",
+      "Mi chonse te hengah, hinna thu hinpo lhan;",
+      "Hungun huhhingsa te la ngei hi sau hite,",
+      "Lha monsah ahung tai."
+    ],
+    [
+      "Lungsetna chungnung thu lan sa choileu hite,",
+      "Van chunga cheng ho to kitoh in sau hite !",
+      "La ngei hi bang louvin sau hite lim tah in,",
+      "Lha monsah ahung tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 173 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lha monsah ahung tai, (2 vei)",
+    "Pathen’in eipeh-u;",
+    "Eitepnau Lhagao Theng,",
+    "Mihem chenna channa;",
+    "Ga lhangsam leu hite,",
+    "Lha monsah ahung tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s",
+  "status": "active"
+}

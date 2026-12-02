@@ -1,0 +1,37 @@
+{
+  "id": "t0248",
+  "work": {
+    "title": "NANG KEIDIA KUMKHOA KA HINNA"
+  },
+  "language": "thadou",
+  "title": "NANG KEIDIA KUMKHOA KA HINNA",
+  "firstLine": "Nang kei dia kumkhoa ka hinna,",
+  "verses": [
+    [
+      "Nang kei dia kumkhoa ka hinna,",
+      "Ka hinna sanga lujo;",
+      "Ka lhagao kholjin laise hin,",
+      "Lhandampu kei nei lhonpin;"
+    ],
+    [
+      "Lei nop le minthanna dinga,",
+      "Ken toh le thum neilou ding;",
+      "Kipah-in thoh in tong inge,",
+      "Nan kei neilhonpi jingin;"
+    ],
+    [
+      "Phaicham thim nei pui galkaiyin,",
+      "Twipi len eikai pin lang;",
+      "Hinkemlou kotpi eilhut in,",
+      "Pakai nangto lutkhom din;"
+    ]
+  ],
+  "source": "Houbungla, hymn 248 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahin nai, kahin nai, (2 vei)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

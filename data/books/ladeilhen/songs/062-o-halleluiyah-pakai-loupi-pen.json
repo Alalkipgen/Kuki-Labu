@@ -1,0 +1,46 @@
+{
+  "id": "t0579",
+  "work": {
+    "title": "O! HALLELUIYAH PAKAI LOUPI PEN"
+  },
+  "language": "thadou",
+  "title": "O! HALLELUIYAH PAKAI LOUPI PEN",
+  "firstLine": "O! Hallelujah Pakai loupi pen,",
+  "verses": [
+    [
+      "O! Hallelujah Pakai loupi pen,",
+      "Gamtin’ah Ama vahchoiyute,",
+      "Namtin Lalloupi le jaa umpen chun,",
+      "Mitin lung sung a thu hinsei kit-in."
+    ],
+    [
+      "David Lengpa le lamkai Mose chu,",
+      "Vangam in emnom alhung lhon tai,",
+      "Tun Pakai Christa le Lhagao Theng chu,",
+      "Thempu lenpen le lamkai loupi pen."
+    ],
+    [
+      "Van le leiset, twikhanglen sem masanga,",
+      "Um hetphah lou Pathen ahi,",
+      "Ni-le lha le ahsi jouse jong hi,",
+      "Nang jal’a vah loupi nei ahiuve."
+    ],
+    [
+      "Thunei na le loupina jouse hi,",
+      "Pakai Christa malsomna akon,",
+      "Lei kisem til’a kithat Kelngoinou,",
+      "Athisan in leiset huhhing tahen ."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 62 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hinpui khom kit un vahmang te chu,",
+    "Ihmu te chu kaithou kit unlang,",
+    "Leiset lamkai Valpa loupi chu,",
+    "Lungjinna le lungdonna gam salvah in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 18.",
+  "status": "active"
+}

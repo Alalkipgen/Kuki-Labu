@@ -1,0 +1,46 @@
+{
+  "id": "t0078",
+  "work": {
+    "title": "KA KULPI NAHI O EI LHANDAMPU"
+  },
+  "language": "thadou",
+  "title": "KA KULPI NAHI O EI LHANDAMPU",
+  "firstLine": "Ka kulpi nahi O Eilhandampu,",
+  "verses": [
+    [
+      "Ka kulpi nahi O Eilhandampu,",
+      "Ka kulpi nahi, ka kiselna;",
+      "Ka kulpi nahi kahinna nahi,",
+      "Nang kom jenga bou umjing inge."
+    ],
+    [
+      "Ka kulpi nahi set in eijol teng,",
+      "Ka kulpi nahi, Nang ka hoina;",
+      "Ka kulpi nahi, kalung hesoh teng,",
+      "Ka kulpi nahi, gin kanei lou."
+    ],
+    [
+      "Ka kulpi nahi, set hoi dal nahi,",
+      "Ka gol ngai nahi kikhel lou ding;",
+      "Kalung pumpi na chunga ka ngaiye.",
+      "Tahsan le mithengin nei koiyin."
+    ],
+    [
+      "Ka kulpi nahi, O Eilhandampu,",
+      "Namtin chitin le leng, lal jouse;",
+      "Manghen leivuiyin lengmang jou jongle,",
+      "Ka tonsot Kulpi Nang hijing ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 78 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka kulpi nahi, O Eilhandampu,",
+    "Ka gol nahi, Ka lamkai nahi;",
+    "Nang kahinpi Eilhandampu nahi,",
+    "Kalung monpi Nang ka kiselna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

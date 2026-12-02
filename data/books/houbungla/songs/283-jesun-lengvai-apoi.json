@@ -1,0 +1,46 @@
+{
+  "id": "t0283",
+  "work": {
+    "title": "JESUN LENGVAI APOI"
+  },
+  "language": "thadou",
+  "title": "JESUN LENGVAI APOI",
+  "firstLine": "Jesun lengvai apoi,",
+  "verses": [
+    [
+      "Jesun lengvai apoi,",
+      "Van Laltouna chunga;",
+      "Alua lallukhuh akhuh-in,",
+      "Ama amithengte."
+    ],
+    [
+      "Mipi simsen lou chu,",
+      "Ading vah emsel’in;",
+      "Lal tenggol kiphu cheh-uvin,",
+      "Vahchoi la asauve."
+    ],
+    [
+      "Kelngoinou lem la san,",
+      "Adiuva thipa chu;",
+      "Athisan lutah a konin,",
+      "Lallukhuh akhuh-ui."
+    ],
+    [
+      "Lungsetna Lhagao Theng,",
+      "Na phattheina hin lhan;",
+      "Chuche van gammom tah-a chu ,",
+      "Ka lhah theina diuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 283 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Loupia lhatdamsate,",
+    "Avel’a akikhom;",
+    "I-lungna chimsoh ding; ol olle,",
+    "Ol olle (2 vei) ilungna chimsoh ding ol olle."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭.",
+  "status": "active"
+}

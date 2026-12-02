@@ -1,0 +1,49 @@
+{
+  "id": "t0527",
+  "work": {
+    "title": "LHATDAM NA KOT AKIHONG E"
+  },
+  "language": "thadou",
+  "title": "LHATDAM NA KOT AKIHONG E",
+  "firstLine": "Lhatdam na kot akihong e,",
+  "verses": [
+    [
+      "Lhatdam na kot akihong e,",
+      "Calvary lhang a,",
+      "Lungdong lengvai mun neilou din,",
+      "Kipah a ilenkhom na diu,",
+      "Ana sem’e Vanlal in chu."
+    ],
+    [
+      "Ka Lhagao na Lhandampu thi,",
+      "Na Calvary a,",
+      "Sun le jan’in gacheng jing tan,",
+      "Chu-a na chenna ding gam chu,",
+      "Galdot in lungdon anem’e."
+    ],
+    [
+      "Thillui jouse amang soh in,",
+      "Ahung thah kittai,",
+      "Setna thisa thoukit in lang,",
+      "Chenna ding a asem gam nom,",
+      "Kipah-a ilenkhom na diu."
+    ],
+    [
+      "Immanuel lei le van thah,",
+      "Khopi nom’a chun,",
+      "O! itih le kalhung ta dem!",
+      "Ka ngai ngeije Tonsot gam chu,",
+      "Golngai lungdei kimna ding chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 10 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahin jon’e O! Ka Pakai namun sem chu,",
+    "Set le lungjin gal len jong le,",
+    "Nang in neikai le jing jengin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 182",
+  "status": "active"
+}

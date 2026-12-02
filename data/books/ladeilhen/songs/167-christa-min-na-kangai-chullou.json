@@ -1,0 +1,39 @@
+{
+  "id": "t0684",
+  "work": {
+    "title": "CHRISTA MIN NA KANGAI CHULLOU."
+  },
+  "language": "thadou",
+  "title": "CHRISTA MIN NA KANGAI CHULLOU.",
+  "firstLine": "Christa min’a kangai chullou,",
+  "verses": [
+    [
+      "Christa min’a kangai chullou,",
+      "Lungset um ngei napal lai hi;",
+      "Pakai Christa gon bangin,",
+      "Ache tai tunin nakhang hoi."
+    ],
+    [
+      "Khangkhat pallai ache vangin,",
+      "Pakai gonpeh khang kit tenga;",
+      "Vangphatna tin na chunga,",
+      "Umjing hen o Christa min’in."
+    ],
+    [
+      "Ngailut thilpeh kanei joupoi,",
+      "Ngaidam O nem ka thum’uve;",
+      "Nagun le Christa jal’in,",
+      "Sumil lou jen’in nagolcheng."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 167 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lampi thudih le hinna,",
+    "Jot in Pakai lungsetna noiya;",
+    "Damsel chan che tan o goldei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.265",
+  "status": "active"
+}

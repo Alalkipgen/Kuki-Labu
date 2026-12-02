@@ -1,0 +1,45 @@
+{
+  "id": "t0615",
+  "work": {
+    "title": "KAVA VEINA GAMTHIP’AHIN"
+  },
+  "language": "thadou",
+  "title": "KAVA VEINA GAMTHIP’AHIN",
+  "firstLine": "Kava veina gamthip’a hin,",
+  "verses": [
+    [
+      "Kava veina gamthip’a hin,",
+      "Ka Lhandampu mel dei um chu,",
+      "Luigal’a gonsa gam’a chun,",
+      "Ngaijin ka lung ahel’e O."
+    ],
+    [
+      "Mun kasem’e Pakai jin ati,",
+      "Tahsan chate choldo na ding,",
+      "Ngai tapong e hi leiset mun,",
+      "Agonsa gam kalhun teng le."
+    ],
+    [
+      "O vahchoi jute I-Pakai,",
+      "Kelngoi thisa thoukit a chu,",
+      "Hungkit tei ding kahi ati,",
+      "Kipah un lengvai chate ho."
+    ],
+    [
+      "Leiset a mun neihih jong leng,",
+      "Gamthip gam hijing jeng jong le",
+      "Pan keidia agon’a mun’a ,",
+      "Ki choldong e luipi gal’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 98 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu gam nom’a keijong cheng ding,",
+    "Pakai chenna gam nom’a chun,",
+    "Ki choldo ding boina khel’a,",
+    "Ka tonsot gal monna a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

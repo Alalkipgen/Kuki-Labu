@@ -1,0 +1,38 @@
+{
+  "id": "t0616",
+  "work": {
+    "title": "GALDOT LEUHEN CALVARY LHANG"
+  },
+  "language": "thadou",
+  "title": "GALDOT LEUHEN CALVARY LHANG",
+  "firstLine": "Galdot leu hen Calvary lhang a,",
+  "verses": [
+    [
+      "Galdot leu hen Calvary lhang a,",
+      "Thina mun chu",
+      "Leiset Lhandampu ka Pakai Jesu,",
+      "Lung don le lungkham nan ama abom."
+    ],
+    [
+      "O na lungset na lung dong",
+      "Kinong in, Calvary a",
+      "Kei ho neilhat tai vahmang genthei te",
+      "O kaset thenna na thisan lu chu."
+    ],
+    [
+      "Hi leiset a hin vahmang genthei te,",
+      "Neihin hol tai,",
+      "Na angsung mon’a kalhun masang sen,",
+      "Ka hin holjing e O ka Lhandampu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 99 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Achena ding chu O kave ngampoi,",
+    "Juda mipi ho le melma ho laha,",
+    "Ka chonset jal’a Ka Pakai Jesu, :"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

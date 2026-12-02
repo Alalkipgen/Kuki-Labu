@@ -1,0 +1,40 @@
+{
+  "id": "t0401",
+  "work": {
+    "title": "VANNOI MITE KIGING UN PAKAI HUNG DING"
+  },
+  "language": "thadou",
+  "title": "VANNOI MITE KIGING UN PAKAI HUNG DING",
+  "firstLine": "Vannoi mite kiging un Pakai hung ding,",
+  "verses": [
+    [
+      "Vannoi mite kiging un Pakai hung ding,",
+      "Moulang hung na ding nidan hetthei hilou,",
+      "Van’a Vantil te le Chapan jong nidan hethei lou,",
+      "Koiman seithei lou ding Pakai nikho."
+    ],
+    [
+      "Hijeh chun Sopi kiging jing in um’un,",
+      "Jan khangkim in Pakai chu hung jeng ta le,",
+      "Jan’a gucha hung bang in 1-Pakai hung jeng ta le,",
+      "Kiging jing a um chu nunnom ding."
+    ],
+    [
+      "Kiging in ngah-un Pakai lam sang jing un,",
+      "Nagel lou pettah ule hung ding ahi,",
+      "Chuteng lhenchom chate se alhan Lengtou tauvin te,",
+      "Leigim na ho nung ngai um tapon te."
+    ]
+  ],
+  "source": "Houbungla, hymn 401 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai ahung niteng chule (Chule)",
+    "Khat kila a khat kidalha ding,",
+    "Sumhei-ja chang goikhom khat kila Khat kida lha ding,",
+    "Pakai thutep thonlou hel ding ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.",
+  "status": "active"
+}

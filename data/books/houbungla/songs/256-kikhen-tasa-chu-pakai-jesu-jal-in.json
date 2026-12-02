@@ -1,0 +1,40 @@
+{
+  "id": "t0256",
+  "work": {
+    "title": "KIKHEN TASA CHU PAKAI JESU JAL IN"
+  },
+  "language": "thadou",
+  "title": "KIKHEN TASA CHU PAKAI JESU JAL IN",
+  "firstLine": "Kikhen tasa chu Pakai Jesu jal’in,",
+  "verses": [
+    [
+      "Kikhen tasa chu Pakai Jesu jal’in,",
+      "Tun damsel’in ikimu kit tauve;",
+      "Lungkhat le tha khat ‘in kikhom uhite,",
+      "Lung nguisa hal’in kipah uhite."
+    ],
+    [
+      "Vana Pakai koma kikhom ding ging chen,",
+      "Tonsot goulu chu muding tup cheh-in;",
+      "Pa le mihemte mitmun ngah uhite,",
+      "Pakaiyin cha dia eidei jal’uvin."
+    ],
+    [
+      "Hi leiset’a hin chomkhat pah jongleu hen,",
+      "Vanna aga imu ding gel’uvin;",
+      "Anung juite chu hi-a genthei jong le,",
+      "Ama hungteng kipana hita ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 256 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesun eina hoidam cheh jeh-vin,",
+    "Ama min vahchoiya kikhom hiu hite;",
+    "Mihem mai chun kipana akim jou poi,",
+    "Lhagao Thengin eilhamon jingu hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. s.",
+  "status": "active"
+}

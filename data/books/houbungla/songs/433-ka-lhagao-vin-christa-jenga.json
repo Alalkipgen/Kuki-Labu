@@ -1,0 +1,46 @@
+{
+  "id": "t0433",
+  "work": {
+    "title": "KA LHAGAO VIN CHRISTA JENGA"
+  },
+  "language": "thadou",
+  "title": "KA LHAGAO VIN CHRISTA JENGA",
+  "firstLine": "Ka Lhagaovin Christa jenga,",
+  "verses": [
+    [
+      "Ka Lhagaovin Christa jenga,",
+      "Lha mon’a ahol chu,",
+      "Vangbohna tamtah simjou lou,",
+      "Tunvang akimu tai."
+    ],
+    [
+      "Aheng a olna hollouva,",
+      "Leiset gouhom keuva,",
+      "Kahol pet hin Eihuhhingpan,",
+      "Ngailut in eisang tai."
+    ],
+    [
+      "Vo Pakai leiset na twikhuh,",
+      "Thal ding tin kadel’in,",
+      "Hinla atwi kadon thei lou,",
+      "Thina gutwi ahi."
+    ],
+    [
+      "Ka nopna mangsa lha ngaijin,",
+      "Nang la kaholji pon,",
+      "Na ngailut na thu theng tah chu,",
+      "Nei hetsah masang sen."
+    ]
+  ],
+  "source": "Houbungla, hymn 433 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa tailou chu koima dang,",
+    "Eikipasah umlou,",
+    "Ngailut na le kipa jing na,",
+    "Ama jeng a kamu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

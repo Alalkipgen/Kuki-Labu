@@ -1,0 +1,41 @@
+{
+  "id": "t0656",
+  "work": {
+    "title": "I PUN CHONSE HOCHU A LUNG SET"
+  },
+  "language": "thadou",
+  "title": "I PUN CHONSE HOCHU A LUNG SET",
+  "firstLine": "I pun chonse ho chu alungset behseh in,",
+  "verses": [
+    [
+      "I pun chonse ho chu alungset behseh in,",
+      "A cha, anei sunna eina lhatdoh ahi."
+    ],
+    [
+      "Gul lim mai vete ho, bon chu ahin’u le ,",
+      "Lhandampu khetbeh vete ho chu hingin te."
+    ],
+    [
+      "Chonset muthim lah-a ana mangjouse chu,",
+      "A lhatdamna thu chu, oileng hingding kahi."
+    ],
+    [
+      "Leiset oimo dingin, acha ahinsol poi,",
+      "Atahsan hon hinna amu johdiu, ahi."
+    ],
+    [
+      "Pathen Nalha Theng hi, nei oidet sah jingin,",
+      "Naosen pengthah bangin, Van an chun neivah-in"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 139 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Atahsan ho chu hingin te,",
+    "Avan khopi nom tah-a chun;",
+    "Olle Aloupina kimu nan te."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 126",
+  "status": "active"
+}

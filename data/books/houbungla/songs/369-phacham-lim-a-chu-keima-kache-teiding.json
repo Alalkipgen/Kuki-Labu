@@ -1,0 +1,46 @@
+{
+  "id": "t0369",
+  "work": {
+    "title": "PHACHAM LIM A CHU KEIMA KACHE TEIDING"
+  },
+  "language": "thadou",
+  "title": "PHACHAM LIM A CHU KEIMA KACHE TEIDING",
+  "firstLine": "Phaicham lima chu keima kache tei ding,",
+  "verses": [
+    [
+      "Phaicham lima chu keima kache tei ding,",
+      "Hin Lhandampu lungset noiya kache ding;",
+      "Aman itih hijongle eilhalou ding,",
+      "Aman chua nopna eipe ding."
+    ],
+    [
+      "Phaicham lima chu keima kache tei ding,",
+      "Lung gentheina jouse jong beisoh tading;",
+      "Jesun aban thahat’a eituh jing ding,",
+      "Keima lung genthei kit talou ding."
+    ],
+    [
+      "Phaicham lima chun kei vahle jeng jong leng,",
+      "Jing khovah loupitah chu ken kamu ding;",
+      "Jordan gal’a Pa vahchoina kei lha ding,",
+      "Chu muna lungsetnan eingah jing."
+    ],
+    [
+      "Phaicham lim lama chu keima kache ding,",
+      "Ka Pakai chena chana ken kajui ding;",
+      "Phaicham lima Aman kei eipui jing ding,",
+      "Keiman choldona kamu kahsen."
+    ]
+  ],
+  "source": "Houbungla, hymn 369 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phaicham lima, (2 vei)",
+    "Phaicham lima chu keima kache tei ding;",
+    "Hin Jordan twi nongin eisuse lou ding,",
+    "Chua chamna aum ken kahei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

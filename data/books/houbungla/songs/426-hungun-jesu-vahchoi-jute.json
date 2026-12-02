@@ -1,0 +1,46 @@
+{
+  "id": "t0426",
+  "work": {
+    "title": "HUNGUN JESU VAHCHOI JUTE"
+  },
+  "language": "thadou",
+  "title": "HUNGUN JESU VAHCHOI JUTE",
+  "firstLine": "Hungun Jesu vahchoiyute,",
+  "verses": [
+    [
+      "Hungun Jesu vahchoiyute,",
+      "Eihuhhingpau Leng chungnung pen chu;",
+      "Eingailut nau chul lou tonsot’a,",
+      "Tang louvin vahchoi jingute."
+    ],
+    [
+      "Angailutna natsat jeh chun,",
+      "Ingaichat kim Aman eipente;",
+      "Lungdonna le lha lengvai na a,",
+      "Huhhingpu chun eiumpi ding."
+    ],
+    [
+      "Lhagaova eihalsah dingin,",
+      "Pathenin phatthei eiboh inte,",
+      "Koi hi le Amintheng pan’a chu,",
+      "Huhhingpu chun eihuh nante."
+    ],
+    [
+      "Hungun minlu vahchoiyute,",
+      "Eihuhhingpau Leng chungnung pen chu,",
+      "Aloupina le athenje chu,",
+      "Ichonset lunguva cheng hen."
+    ]
+  ],
+  "source": "Houbungla, hymn 426 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Minlu pen, Huhhingpu,",
+    "Aloupina vahchoijute;",
+    "Minlu pen, Huhhingpu, Huhhingpu,",
+    "Pakai chu vahchoi cheh-ute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

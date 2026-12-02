@@ -1,0 +1,40 @@
+{
+  "id": "t0037",
+  "work": {
+    "title": "VANNA CHENGPA JESU VAN GAM HIN DALHAN"
+  },
+  "language": "thadou",
+  "title": "VANNA CHENGPA JESU VAN GAM HIN DALHAN",
+  "firstLine": "Vanna chengpa Jesu vangam hin dalhan,",
+  "verses": [
+    [
+      "Vanna chengpa Jesu vangam hin dalhan,",
+      "I phatna diuvin leiya ahung kum lhai."
+    ],
+    [
+      "Lungmon kon'a Jesu Cross chunga thita,",
+      "Eiho huhhingna din athisan along."
+    ],
+    [
+      "Chujouvin ni somli leiya aleng len,",
+      "Seijui te kimu to pi jinge."
+    ],
+    [
+      "Malaiya a touna Apa jet lam'a.",
+      "Amun loupi tah chu akilo kit tai."
+    ],
+    [
+      "Jesu chu hung kit tei ding eiho dingin,",
+      "Amun sem lo dinga ei hung pui tou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 37 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mi lungset mi lungset Pakai Jesu Christa,",
+    "Mi lungset mi lungset Immanuel ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0609",
+  "work": {
+    "title": "LEI LAL PON LOUPI KEMIN TE"
+  },
+  "language": "thadou",
+  "title": "LEI LAL PON LOUPI KEMIN TE",
+  "firstLine": "Lei lal pon loupi chu kem inte,",
+  "verses": [
+    [
+      "Lei lal pon loupi chu kem inte,",
+      "Molhoi pahcha jong chu kem inte,",
+      "I hinkhou jong hi ahung mang loi thei ahi,",
+      "Hi jong le Pakai Jesu kei’a."
+    ],
+    [
+      "Eilungset nao gam nom em’a chun,",
+      "Ama chu tonsot Valpa ahi,",
+      "Genthei thoh jeng jong leng hinoi leiset ahin,",
+      "Agam’a chun eipuilut inte."
+    ],
+    [
+      "Tuhin kap in peng peng jeng jong leng,",
+      "Thina in kamit asin teng le,",
+      "Kicha louvin lhanthim’a kon eikai thou ding,",
+      "Ka mitlhi jouse theh hul inte."
+    ],
+    [
+      "Ka gol ngaiten hinoi leiset na,",
+      "Eidalhau vin ka lung ahel’e,",
+      "Hijeng jong le kalung ngai bangin kaum nai,",
+      "Molhoi pahbang Lal Jesu keija."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 92 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Molhoi pah bang Lal Jesu keija,",
+    "Kei ding a pah tonsot gam nom’a,",
+    "Genthei na a jong Aman eiumpi ding,",
+    "Molhoi pah bang Lal Jesu keija."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.9.",
+  "status": "active"
+}

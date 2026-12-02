@@ -1,0 +1,46 @@
+{
+  "id": "t0058",
+  "work": {
+    "title": "KEI GOL NEI LOU CHANGLHA LENGVAI"
+  },
+  "language": "thadou",
+  "title": "KEI GOL NEI LOU CHANGLHA LENGVAI",
+  "firstLine": "Kei gol neilou changlha,",
+  "verses": [
+    [
+      "Kei gol neilou changlha,",
+      "Pakai, neikou aw kajai;",
+      "Kalung heiyin Nang kasange,",
+      "Tun ka hunge na hengah."
+    ],
+    [
+      "Lungtheng, lungnem, jaidam, lungneng,",
+      "Naheng jonin ka hunge;",
+      "Nei kol jingin, Nangma anga,",
+      "Pot kit lou din ka hunge."
+    ],
+    [
+      "Nalim kahin bel e Pakai,",
+      "Ka lhan olna a ngaitai;",
+      "Jing khovah a Mithengte toh,",
+      "Nun noma thou kit dingin."
+    ],
+    [
+      "Ka koma nei umpi jingin,",
+      "Hinkho thim jing bang jongle;",
+      "Ka lungdon kipanan hin len,",
+      "Ka lung muthim salvah-in."
+    ]
+  ],
+  "source": "Houbungla, hymn 58 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kei ka hunge, kei kahunge,",
+    "Na lim a phatthei chang din;",
+    "Kei ka hunge, kei ka hunge,",
+    "Cholnga dingin ka hunge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F.sₗ",
+  "status": "active"
+}

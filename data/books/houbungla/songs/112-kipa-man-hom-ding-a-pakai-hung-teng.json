@@ -1,0 +1,46 @@
+{
+  "id": "t0112",
+  "work": {
+    "title": "KIPA MAN HOM DING A PAKAI HUNG TENG"
+  },
+  "language": "thadou",
+  "title": "KIPA MAN HOM DING A PAKAI HUNG TENG",
+  "firstLine": "Kipaman hom dinga Pakai hung teng,",
+  "verses": [
+    [
+      "Kipaman hom dinga Pakai hung teng,",
+      "Isan diu hinpo nan tem ?",
+      "I tahsan jingu ahung toh nadem ?",
+      "I nga jing Pakai Jesu."
+    ],
+    [
+      "Jingpi phalvah-in hung kum khattou hen,",
+      "Eiho eihin kou taule;",
+      "Pakai anga inatoh ikum teng,",
+      "Apha lheh e tinan tem ?"
+    ],
+    [
+      "Aman eidalhah peh u tahsan chu,",
+      "Pha tah a ching jing dinga;",
+      "Lung thengsel'a ichin cheh nah uvem ?",
+      "Van'a nop channa dinga."
+    ],
+    [
+      "Jan khangkimin i-Pakaiyu hung leh,",
+      "I nga jing hung toh nantem ?",
+      "Kiging jinga um chu anunnom ding,",
+      "Van'a tonsotna nom ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 112 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ti nau hitem phasa dem cheh a um,",
+    "Kahi van chunga kal dia,",
+    "I kigin jingu ahung toh nadem ?",
+    "Ama lam jeng chu isan jinga."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

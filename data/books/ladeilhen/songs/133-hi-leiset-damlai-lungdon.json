@@ -1,0 +1,43 @@
+{
+  "id": "t0650",
+  "work": {
+    "title": "HI LEISET DAMLAI LUNGDON"
+  },
+  "language": "thadou",
+  "title": "HI LEISET DAMLAI LUNGDON",
+  "firstLine": "Hi leiset damlai lungdon, meipi jing noiya hin,",
+  "verses": [
+    [
+      "Hi leiset damlai lungdon, meipi jing noiya hin,",
+      "Vangsetna le gentheina ten eijui jinge;",
+      "Ahivang’in ei Lhandampu,",
+      "Na- thutheng pha ka- ki het’in;",
+      "Kalung donna jouse kipan hin le soh hen."
+    ],
+    [
+      "Setna huipi le lhepna gal’in ei bomjong le,",
+      "Ka Lhandampu nalungsetna kulsunga hin;",
+      "Ka lhagao genthei hoiyin tin,",
+      "Lhandampu thutep dih tah chu;",
+      "Imachan a doujou poi, O alungsetna."
+    ],
+    [
+      "Na lungsetna min loupitah chu ka- kinep na,",
+      "Kei michonse lengvai genthei khoto na- in;",
+      "Tonsot nopna kot ei- hon peh,",
+      "Na thisan theng tah loupi chu;",
+      "Kalung sunga veijing hen O Pakai Jesu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 133 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thu theng pha ka- kinep na,",
+    "Thu theng pha keidia damna;",
+    "Pakai thu lhung thah loupi ahi,",
+    "O keidia damna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 114",
+  "status": "active"
+}

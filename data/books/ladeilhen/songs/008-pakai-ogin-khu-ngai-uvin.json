@@ -1,0 +1,45 @@
+{
+  "id": "t0525",
+  "work": {
+    "title": "PAKAI OGIN KHU NGAI UVIN"
+  },
+  "language": "thadou",
+  "title": "PAKAI OGIN KHU NGAI UVIN",
+  "firstLine": "Pakai O-gin khu ngai-uvin,",
+  "verses": [
+    [
+      "Pakai O-gin khu ngai-uvin,",
+      "Leiset na miten,",
+      "Ahung na ding ni anaitai,",
+      "Itohga-u kimlou."
+    ],
+    [
+      "Aman a lhenchom te apui",
+      "Tou ni teng chule,",
+      "A dalhah te chengse vang chu,",
+      "Gim genthei thoh ding."
+    ],
+    [
+      "Damun meidil’a umte chu,",
+      "Kum sangsom sangja,",
+      "Lung genthei na thoh lhum soh ding,",
+      "Hin ding gojong leu."
+    ],
+    [
+      "Van gou loding chengse vang chu,",
+      "A-emsel’a um,",
+      "Pa lunglhai na umjou lou ding,",
+      "I-tohgau kim lou."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 8 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hung tei ding (2)",
+    "Van huikong theng chunga,",
+    "Aloupi aphon kichai ni teng."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 139",
+  "status": "active"
+}

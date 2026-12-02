@@ -1,0 +1,48 @@
+{
+  "id": "t0455",
+  "work": {
+    "title": "HUHHINGPU NGAILUTNA KA HEN"
+  },
+  "language": "thadou",
+  "title": "HUHHINGPU NGAILUTNA KA HEN",
+  "firstLine": "Huhhingpu ngailutna ka hen,*",
+  "verses": [
+    [
+      "Huhhingpu ngailutna ka hen,*",
+      "Ngailaut na kidang tah chu ahi,",
+      "Van’a kon in ahung kumlhan,",
+      "Ei-ngailut le eikho to hintem?"
+    ],
+    [
+      "Athoh na le athiso je,",
+      "Alem le thing a athi ka hen,",
+      "Hijong le ningkom khat beh a,",
+      "Eithoh peh le alel kisei nam? (2)"
+    ],
+    [
+      "Van chondan thusim kahe tai,",
+      "Jesu miten amudiu ahi,",
+      "Hijong le Van’a mun kei dia,",
+      "Sem le phasa dem’a got hinam? (2)"
+    ],
+    [
+      "Pakai kadoh nei donbut in,",
+      "Na heng louva koikom jon tang em?",
+      "Lhagao-Theng in neisei peh in,",
+      "Kei dia Van le Huhhingpu urn chu (2)."
+    ]
+  ],
+  "source": "Houbungla, hymn 455 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Heng e, heng, keidin keidin,",
+    "Heng e, heng, kei din,",
+    "Pakai ahung kumlhan,",
+    "Ngailut khen louvin,",
+    "Cross chung a athi,",
+    "Eihuhhing nan."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

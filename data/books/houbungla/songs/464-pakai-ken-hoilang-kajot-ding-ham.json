@@ -1,0 +1,46 @@
+{
+  "id": "t0464",
+  "work": {
+    "title": "PAKAI KEN HOILANG KAJOT DING HAM?"
+  },
+  "language": "thadou",
+  "title": "PAKAI KEN HOILANG KAJOT DING HAM?",
+  "firstLine": "Pakai ken hoilang kajot ding ham?",
+  "verses": [
+    [
+      "Pakai ken hoilang kajot ding ham?",
+      "Chihna eipe ding Nangma nahi,",
+      "Nadei lam chan Pakai neipui-jin,",
+      "Na thutep-lungsetna.kaging chai."
+    ],
+    [
+      "Pakai ken ipi kasei ding ham?",
+      "Nangma bou lam eihil thei nahi,",
+      "Na Thutheng bou kasei theina din,",
+      "Pakai Nang in neipanpi jing in."
+    ],
+    [
+      "Pakai ken ipi kasei ding ham?",
+      "Nami hoithem na bou ka ngaichai,",
+      "Na Lhagao-Theng panpi kangai chai,",
+      "Lhepna jong keiman pailha jou ding."
+    ],
+    [
+      "Pakai kei nachohsa kahitai,",
+      "Lungset thohhat kei-ja hitalou,",
+      "Nangman neilhat dohsa kahitai,",
+      "Nang ding in vahjing inge Pakai."
+    ]
+  ],
+  "source": "Houbungla, hymn 464 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "I-ting’em Pakai Iting katem?",
+    "Ken Nangma iti jen ingem,",
+    "Neihil’in kei, Pakai neihil’in,",
+    "Nei patep in aw Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s",
+  "status": "active"
+}

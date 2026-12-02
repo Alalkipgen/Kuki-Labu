@@ -1,0 +1,45 @@
+{
+  "id": "t0293",
+  "work": {
+    "title": "JAN MUTHIM NOIJA KILENG SOTTA LOUDING"
+  },
+  "language": "thadou",
+  "title": "JAN MUTHIM NOIJA KILENG SOTTA LOUDING",
+  "firstLine": "Jan muthim noiya kilengsot talou ding,",
+  "verses": [
+    [
+      "Jan muthim noiya kilengsot talou ding,",
+      "Kotpi hoi akikhon tengle;",
+      "Chung kho nom Christa vah-a ilen le ding,",
+      "Kotpi hoi akihon tengle."
+    ],
+    [
+      "I-ngaiten kongkai muna ei-ngah jingui,",
+      "Kotpi hoi akihon tengle;",
+      "Setna kona che kei eina lamto ding,",
+      "Kotpi hoi akihon tengle."
+    ],
+    [
+      "Nat hesoh genthei lungdon umtalou ding,",
+      "Kotpi hoi akihon tengle;",
+      "Goldei chengtoh kipah a kileng khom ding,",
+      "Kotpi hoi akihon tengle."
+    ],
+    [
+      "Hinlai khankhon eisu lunggim talou ding,",
+      "Kotpi hoi akihon tengle;",
+      "I-chenkhom diu Christa toh chunggam noma,",
+      "Kotpi hoi akihon tengle."
+    ]
+  ],
+  "source": "Houbungla, hymn 293 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kotpi hoi akihon tengle, (2 vei)",
+    "Pakai mu ding iti kipa um tantem;",
+    "Kotpi hoi akihon tengle."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

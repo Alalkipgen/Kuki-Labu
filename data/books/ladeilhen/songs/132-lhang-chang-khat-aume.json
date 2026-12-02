@@ -1,0 +1,61 @@
+{
+  "id": "t0649",
+  "work": {
+    "title": "LHANG CHANG KHAT AUME"
+  },
+  "language": "thadou",
+  "title": "LHANG CHANG KHAT AUME",
+  "firstLine": "Lhang chang khat aume",
+  "verses": [
+    [
+      "Lhang chang khat aume",
+      "Gam la tah gam khat’a;",
+      "Twikhanglen dum jeju gallam’a ,",
+      "Chu gama lhanga chun;",
+      "Mi khat thi din achei,",
+      "Vannoi ding le nang le kei dingin."
+    ],
+    [
+      "Lam dunga haisam’in,",
+      "Vannoi chonset poh nan;",
+      "Ling lukhuh khuh mi khat ahunge,",
+      "Abung’in Cross apun;",
+      "Mipi ho anga chun ,",
+      "Lhanga chun akal’e thipkhen chan"
+    ],
+    [
+      "Athoh gim atan gei,",
+      "Jin anuisat’uve;",
+      "Aloite lungsea akapet chun,",
+      "Achanga athoh gim;",
+      "Vang chun apaopoh poi,",
+      "Lhanga chun athisan along lhai."
+    ],
+    [
+      "Chutah chun thim jingin,",
+      "Songpi akeh gamtai;",
+      "Apen chun van lung angui soh tai,",
+      "Hichu thina thoh a;",
+      "Van Leng Ogin ahi,",
+      "Apen lainat um chun van aloi."
+    ],
+    [
+      "Nisan amai sel’in,",
+      "Lingpi akihot e;",
+      "Huhhinga thatte ho chunga chun,",
+      "Hinla Pathen Kelngoi;",
+      "Nou chun thina jouvin,",
+      "Athasau chu athoudoh kittai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 132 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhang chu kagel doh teng,",
+    "Ka mitlhi alonge;",
+    "Apanga athoh chu kahin mui."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.107",
+  "status": "active"
+}

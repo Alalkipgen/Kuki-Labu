@@ -1,0 +1,45 @@
+{
+  "id": "t0510",
+  "work": {
+    "title": "AW EDEN MUNTHENG"
+  },
+  "language": "thadou",
+  "title": "AW EDEN MUNTHENG",
+  "firstLine": "Leiset gentheina mun’a hin,",
+  "verses": [
+    [
+      "Leiset gentheina mun’a hin,",
+      "Kavah lelei Pakai nei engbol hih in,",
+      "Kiselna ding mun kaneipoi,",
+      "Pakai Na aw kajan ka gamla tai."
+    ],
+    [
+      "Lung olna kaneipoi leija.",
+      "Neihin vetan Pakai kasa goh keo hi,",
+      "Kaki hetdoh tai keiman tun,",
+      "Hoilam sung em mun jouse Na angsung."
+    ],
+    [
+      "Honlai lung a katou pet chun,",
+      "Ka Pakai jin eive jing e ntiiheu vin,",
+      "Mi lungthim thempa ahung in,",
+      "Eve alhem lhatai hon’a kon in."
+    ],
+    [
+      "Twikhanglen galkai jeng jong leng,",
+      "Thina le lhankhuh in eihin phah tei ding,",
+      "Kana le lhisona jeng bou,",
+      "Nitin apung e Adam kei khankho."
+    ]
+  ],
+  "source": "Houbungla, hymn 510 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aw Eden muntheng, munnom tah a chun,",
+    "Ka Pakai lung ana toh hileng Eden hon’a chun,",
+    "Genthei lengvai kana ho hi.",
+    "Mang in jong matlou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

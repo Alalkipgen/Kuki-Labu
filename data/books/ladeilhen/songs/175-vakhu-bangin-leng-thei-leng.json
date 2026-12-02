@@ -1,0 +1,40 @@
+{
+  "id": "t0692",
+  "work": {
+    "title": "VAKHU BANGIN LENG THEI LENG."
+  },
+  "language": "thadou",
+  "title": "VAKHU BANGIN LENG THEI LENG.",
+  "firstLine": "Vakhu bangin leng thei leng,",
+  "verses": [
+    [
+      "Vakhu bangin leng thei leng,",
+      "Galeng tange chung gam’a;",
+      "Leiya gol ngaite ho toh,",
+      "Chu mun’a chun lengkhom tang kate."
+    ],
+    [
+      "Leiset hi keima dingin,",
+      "Kicholdo na in hilou;",
+      "Chom kah-a dalha tading,",
+      "Ngaiten eijap jingui luigal’a."
+    ],
+    [
+      "Nei hung puiyin o Pakai,",
+      "Lei gimna kadou jou poi;",
+      "Lungdeite to leng dingin,",
+      "Ngaiten eijap jingui lui gal’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 175 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Leisetna kikhen pi-sa,",
+    "Ingailut gol ngaite ho chun;",
+    "Eijap jingui luigal’a,",
+    "Gamnom hoitah a lengkhom dingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.304",
+  "status": "active"
+}

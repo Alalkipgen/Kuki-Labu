@@ -1,0 +1,47 @@
+{
+  "id": "t0110",
+  "work": {
+    "title": "IDIN DINGU LENG ANG-A"
+  },
+  "language": "thadou",
+  "title": "IDIN DINGU LENG ANG-A",
+  "firstLine": "I din dingu Leng anga,",
+  "verses": [
+    [
+      "I din dingu Leng anga,",
+      "Vantil toh la isah ding;",
+      "Olle van gam nom'a,",
+      "Lui pang em'a ilen diu;",
+      "Pathen vahchoi la sading,",
+      "Olle van gam nom'a."
+    ],
+    [
+      "Van'a jola kisa ding,",
+      "I din diu Leng ang sunga;",
+      "Olle van gam nom'a,",
+      "Gim hesoh bei sohta ding;",
+      "I gimnau ichaisoh teng;",
+      "Olle van gam nom'a."
+    ],
+    [
+      "Chen kalha thil lu choiyin,",
+      "Leng chungnung lamto dingin;",
+      "Olle van gam noma,",
+      "Akhopi muh a kunin;",
+      "Alhalim noiya umin,",
+      "Olle van gam noma."
+    ]
+  ],
+  "source": "Houbungla, hymn 110 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "I din dingu Leng anga,",
+    "Vantilto la isah diu;",
+    "Loupi hen Leng chungnung chu,",
+    "Halleluijah, Halleluijah !",
+    "I din diu Leng ang sunga."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ d",
+  "status": "active"
+}

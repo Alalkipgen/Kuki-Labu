@@ -1,0 +1,46 @@
+{
+  "id": "t0418",
+  "work": {
+    "title": "CHRISTA THISAN LUTAH LONG CHU"
+  },
+  "language": "thadou",
+  "title": "CHRISTA THISAN LUTAH LONG CHU",
+  "firstLine": "Christa thisan lutah long chu,",
+  "verses": [
+    [
+      "Christa thisan lutah long chu,",
+      "Kei dinga lu ahi;",
+      "Kichat le tahsan lel’a kon,",
+      "Ka lhagao choldo ta."
+    ],
+    [
+      "Keiman geldoh kitta ponge,",
+      "Tin Pathenin ati;",
+      "Ka chapa thisan sop thengte,",
+      "Chonset le them mona."
+    ],
+    [
+      "Ka chonset ka milmo ho chun,",
+      "Eilung kham sah ponte;",
+      "Thisan long chu mijouse ding.",
+      "Ka chonset sop thengta."
+    ],
+    [
+      "Ka tahsa phe hatlou tah hin,",
+      "Natna toh jeng jong le;",
+      "Thisan lua chun kei kingai leng,",
+      "Monga ka choldo ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 418 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O thisan lui kidang tah long,",
+    "Lhandampu a kon chun;",
+    "Van lhun geiya kala ding chu,",
+    "“O thisan, thisan lu.”"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

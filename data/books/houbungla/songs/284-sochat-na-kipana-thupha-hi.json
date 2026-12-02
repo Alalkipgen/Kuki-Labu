@@ -1,0 +1,46 @@
+{
+  "id": "t0284",
+  "work": {
+    "title": "SOCHAT NA KIPANA THUPHA HI"
+  },
+  "language": "thadou",
+  "title": "SOCHAT NA KIPANA THUPHA HI",
+  "firstLine": "Sohchatna kipana Thupha hi,",
+  "verses": [
+    [
+      "Sohchatna kipana Thupha hi,",
+      "Nang le kei dinga hinna thu;",
+      "Pakai chu eiho chonset jal’in.",
+      "Thingpel chunga ahung thi tai."
+    ],
+    [
+      "Thina konin eihuhhing tauve,",
+      "Pathen chaten eisemtauve;",
+      "Chonse dingin hinna lui along,",
+      "Kisop thengin thisan long chun."
+    ],
+    [
+      "Chonset’in vai neisot talou ding,",
+      "Chomkhat thu dinga bou ahi;",
+      "Pakaiyin Ama thahatna chun,",
+      "Chonsetna jouse sumang ding."
+    ],
+    [
+      "Pathenin lungset tah-in nakou,",
+      "Tun Jesu heng lam jonin chen;",
+      "Koi hijong le aheng jon chan chu,",
+      "Pakaiyin nol anei ngai poi."
+    ]
+  ],
+  "source": "Houbungla, hymn 284 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O michonse nangin tahsanin,",
+    "Sangin hiche hinna Thupha;",
+    "Lhandampu Cross chunga thipa chun.",
+    "Nang jong napei sochatna thu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. s",
+  "status": "active"
+}

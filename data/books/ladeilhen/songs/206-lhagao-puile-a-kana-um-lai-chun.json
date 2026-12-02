@@ -1,0 +1,39 @@
+{
+  "id": "t0723",
+  "work": {
+    "title": "LHAGAO PUILE A KANA UM LAI CHUN"
+  },
+  "language": "thadou",
+  "title": "LHAGAO PUILE A KANA UM LAI CHUN",
+  "firstLine": "Lhagao puile a kana umlai chun",
+  "verses": [
+    [
+      "Lhagao puile a kana umlai chun",
+      "O anom ngeije kipana jeng bou",
+      "Nopsahna lampia kache phat in o.",
+      "Lhagao thengin kei eina dalha tai."
+    ],
+    [
+      "Lhagaova chapang kana hijeh in",
+      "Na anga umje kana hethempoi",
+      "Nitin chon dan ho neihil jingin o",
+      "Lhagaova hat lou kahi-e Pakai."
+    ],
+    [
+      "Lhagao theng thilbol theina neipeovin",
+      "Ipiham neitohsah nom O Pakai",
+      "Kakiphal thenge nei mangcha in o.",
+      "Nana tong dingin kakipei Pakai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 206 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen lhagao theng nei hin solpeh in",
+    "Lhagao jaolouvin ding jou pong kate",
+    "Kanung ka ma a lhepna huipi hi",
+    "Nang louvin Pakai paljou pong kate."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

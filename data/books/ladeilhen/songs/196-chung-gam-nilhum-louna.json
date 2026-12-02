@@ -1,0 +1,40 @@
+{
+  "id": "t0713",
+  "work": {
+    "title": "CHUNG GAM NILHUM LOUNA"
+  },
+  "language": "thadou",
+  "title": "CHUNG GAM NILHUM LOUNA",
+  "firstLine": "Chung gam nilhum louna, Sun nivah ngailouna,",
+  "verses": [
+    [
+      "Chung gam nilhum louna, Sun nivah ngailouna,",
+      "Pakai vaihom na a khat vei kileng khom ding,",
+      "Kanglou twi veina gam noma ilhun teng le,",
+      "Lhagao-va ivou kikhel soh ding."
+    ],
+    [
+      "Pakaiyin nang dinga chen na innom semta",
+      "Deimo-a nopchon na insung deiya nahim?",
+      "Na Pakai jin hoiya umding a na dei jem?",
+      "Hung in na Pakai kom Muntheng a."
+    ],
+    [
+      "Nopchon tohga manbei meidil’a govam ding,",
+      "Mi chonpha tohga chu Intheng kilhut soh ding,",
+      "Nopchon tohga nanei sumkon in akoupoi,",
+      "Dalhan hung in na chonset jouse."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 196 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kisem phan lang ki ging jing un,",
+    "Nungah som thulem bang lou vin,",
+    "Sumkon sangsom sangja,",
+    "Hung ging ding anaitai,",
+    "Sumkon in nakouve Van laiya."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

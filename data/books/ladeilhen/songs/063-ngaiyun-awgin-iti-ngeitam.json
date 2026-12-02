@@ -1,0 +1,57 @@
+{
+  "id": "t0580",
+  "work": {
+    "title": "NGAIYUN AWGIN ITI NGEITAM"
+  },
+  "language": "thadou",
+  "title": "NGAIYUN AWGIN ITI NGEITAM",
+  "firstLine": "Ngaijun! O gin iti ngeitam,",
+  "verses": [
+    [
+      "Ngaijun! O gin iti ngeitam,",
+      "Ni loupi hung lhung ding chu,",
+      "Leiset chonset le thina hi,",
+      "Cham lenghen tin asauve."
+    ],
+    [
+      "Til’a Aigupta gam bang chun,",
+      "Jubilee ahung lhung tai,",
+      "Chungnung pen a loupi pen hen,",
+      "Salem thah kot hongpa chu."
+    ],
+    [
+      "Mel hetlou mi ahi lasa,",
+      "Lhandampu lemla sa ho,",
+      "Tonsot cham Lalloupi lemnan,",
+      "Cham lenghen tin asauve."
+    ],
+    [
+      "Ahoi ngeije apon loupiu,",
+      "Amel’u nibang a em,",
+      "Ponbang vamleh loupi sil’un,",
+      "Cham leng hen tin asauve."
+    ],
+    [
+      "Neihil’uvin vantil Thengten,",
+      "Van Lal Immanuel chu,",
+      "Laltouna Theng loupi dalhan,",
+      "Mi chonse din ahung tai."
+    ],
+    [
+      "Hungvah kit in ka chunguva,",
+      "Melchih na valpa ahsi,",
+      "Chamna lenghen mun tin’a hin,",
+      "Cham leng hen tin asauve."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 63 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chungnung pen’a loupi pen hen (2)",
+    "Tin selangdah gin ngei thon,",
+    "Cham lenghen tin asauve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.48.",
+  "status": "active"
+}

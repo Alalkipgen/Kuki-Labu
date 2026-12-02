@@ -1,0 +1,45 @@
+{
+  "id": "t0494",
+  "work": {
+    "title": "TAHSAN LHOM KEI KICHAT TENG"
+  },
+  "language": "thadou",
+  "title": "TAHSAN LHOM KEI KICHAT TENG",
+  "firstLine": "Tahsan lhom kei kichat teng,",
+  "verses": [
+    [
+      "Tahsan lhom kei kichat teng,",
+      "Christan eituh nai,",
+      "Lhepnan ijo ding teng le,",
+      "Eituh det jing nai."
+    ],
+    [
+      "Keima tahsan det joulou,",
+      "Eituh det tei jin,",
+      "Ka ngailut na alhom teng,",
+      "Eituh det tei ding."
+    ],
+    [
+      "A-ang a kei manlu tah,",
+      "EituKdet jing ding,",
+      "Alhatdoh te kipa pin,",
+      "Huhhing te lem’in."
+    ],
+    [
+      "Ka Lhagao mangthah lou ding,",
+      "Christan eituh ding,",
+      "Man tamtah a eilhat doh,",
+      "Ei tuhdet jing ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 494 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eituh det jing nai (2)",
+    "Lhandampu lungset na chun,",
+    "Eituh det jing nai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

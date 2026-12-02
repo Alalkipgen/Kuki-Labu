@@ -1,0 +1,41 @@
+{
+  "id": "t0700",
+  "work": {
+    "title": "VETAN LEISET KHOPI HO"
+  },
+  "language": "thadou",
+  "title": "VETAN LEISET KHOPI HO",
+  "firstLine": "Vetan leiset khopi ho ahoi ngeije,",
+  "verses": [
+    [
+      "Vetan leiset khopi ho ahoi ngeije,",
+      "Chenna in ning tinho ahoi tangeije,",
+      "Hinla inhoi tamtah chu kidouna in ahi,",
+      "Inhoi tamtah ho chu lung donna dimta."
+    ],
+    [
+      "Eisem Pathen jalou Nu le Pa tamta,",
+      "Nu le Pa jabollou chate adimtai,",
+      "Insung mi kitoh lou igam sung jong boi jouta,",
+      "Vang bohna tamtah chu na lung don diu ham."
+    ],
+    [
+      "Set na leh lungdon na lung jin na pel’in,",
+      "Insung Maicham sem in Pakai kou ute,",
+      "I-thoh gim nao ho chu athon ahilou na din,",
+      "Insung Maicham sem in Pakai hou-ute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 183 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Insung Maicham ah vahchoi la saute,",
+    "Insung Maicham ah Pakai hou ute,",
+    "Insung Maicham chung a",
+    "Vangam kigal mu thei,",
+    "A loupi dan sei jin Insung",
+    "Maicham chung ah."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

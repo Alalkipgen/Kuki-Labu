@@ -1,0 +1,44 @@
+{
+  "id": "t0273",
+  "work": {
+    "title": "ITHAO TWIJU ADIM NA DEM PAKI HUNG TENG LEH"
+  },
+  "language": "thadou",
+  "title": "ITHAO TWIJU ADIM NA DEM PAKI HUNG TENG LEH",
+  "firstLine": "Ithao twiyu adim nadem Pakai hung tengle,",
+  "verses": [
+    [
+      "Ithao twiyu adim nadem Pakai hung tengle,",
+      "Ithaomei vah-u chim nantem Pakai hung tengle;",
+      "Chu che jan loupi tah-a,",
+      "Ithaomei vah chim nantem Pakai hung tengle."
+    ],
+    [
+      "Kitamto O kija nantem Pakai hung tengle,",
+      "Kipa nopna ogin thong ding Pakai hung tengle;",
+      "Chuche jan loupi tah-a,",
+      "Ithaomei vah chim nantem Pakai hung tengle."
+    ],
+    [
+      "Geisang louvin kiging phaute Pakai hung tengle,",
+      "Kise khenna phat hunglhung ding Pakai hung tengle;",
+      "Chuche jan loupi tah-a,",
+      "Ithaomei vah chim nantem Pakai hung teng leh."
+    ],
+    [
+      "Kipana nikho hi nantem Pakai hung tengle,",
+      "Halleluijah kipana hiding Pakai hung teng;",
+      "Chu jan chu kipana jan,",
+      "Ithaomei vah chim nantem Pakai hung teng leh."
+    ]
+  ],
+  "source": "Houbungla, hymn 273 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O kiging un (3 vei)",
+    "Pakai hungna ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0385",
+  "work": {
+    "title": "PAKAI JIN EIKOU NAU AW GIN KAJAI"
+  },
+  "language": "thadou",
+  "title": "PAKAI JIN EIKOU NAU AW GIN KAJAI",
+  "firstLine": "Pakai jin eikou nau aw gin kajai,",
+  "verses": [
+    [
+      "Pakai jin eikou nau aw gin kajai,",
+      "Tun vang kamu sohtai,",
+      "Tun vang kadin thil abukim sohtai,",
+      "Na aw jeng sang tang e."
+    ],
+    [
+      "Pakai akon lungset na kamutai,",
+      "Ka lung ahal jing tai,",
+      "Na vang in lhatdam na chu kachang tai,",
+      "Nang jeng tahsan tang e."
+    ],
+    [
+      "Setna kanei Pakai neihet jeh un,",
+      "Idang kagin dingham?",
+      "Tun vang Pakai kei kahing doh kittai,",
+      "Hinna neipeh jeh in."
+    ],
+    [
+      "Pakai thil jouse neipe bukim tan,",
+      "Na lungset na la chu,",
+      "Kipah tah in keiman seiphong leng e,",
+      "Na hinna Thupha chu"
+    ]
+  ],
+  "source": "Houbungla, hymn 385 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Katah......san’e,",
+    "Nei panpi jing jengin Pakai Nang a hing e,",
+    "Ka ding in na thisan lu along lhai,",
+    "Nang a hi jing tang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0489",
+  "work": {
+    "title": "ENDEAVER NU-NGAH GOLLHANG HO"
+  },
+  "language": "thadou",
+  "title": "ENDEAVER NU-NGAH GOLLHANG HO",
+  "firstLine": "Endeaver nu-ngah gollhang ho,",
+  "verses": [
+    [
+      "Endeaver nu-ngah gollhang ho,",
+      "Chapang te huhdoh-uvin,",
+      "Hinpui-jun Lhandampu heng a,",
+      "Alampi hilloi-juvin."
+    ],
+    [
+      "Endeaver nu-ngah gollhang ho,",
+      "Idia igei sang diu ham?",
+      "Mi tamtah Pathen helou-va,",
+      "Mangthah gamdjp ahitai."
+    ],
+    [
+      "Endcaver nu-ngah gollhang ho,",
+      "Mailhai sel’in tong ute,",
+      "Hoichan’a che jeng jong leohen,",
+      "Kipana la sajing un."
+    ]
+  ],
+  "source": "Houbungla, hymn 489 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "MachonuvoNu-ngahgollhang,",
+    "Thudih lam’a machon un,",
+    "Puidoh un muthim’a umte,",
+    "Jing khovah hoi em nom’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

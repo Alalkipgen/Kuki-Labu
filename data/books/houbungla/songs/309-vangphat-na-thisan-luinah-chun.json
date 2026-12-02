@@ -1,0 +1,51 @@
+{
+  "id": "t0309",
+  "work": {
+    "title": "VANGPHAT NA THISAN LUINAH CHUN"
+  },
+  "language": "thadou",
+  "title": "VANGPHAT NA THISAN LUINAH CHUN",
+  "firstLine": "Vangphatna thisan luinah chun,",
+  "verses": [
+    [
+      "Vangphatna thisan luinah chun,",
+      "Vannoi chonset alhat ahi;",
+      "Nunnom hen Pathen chapa chu,",
+      "Athoh mahan eidamsah ui;",
+      "Ahonga kon vahmang kahi,",
+      "Kalung sung nat le sat adim;",
+      "Kelngoinou thisanin sop lhan,",
+      "Kei buhbang sanga bangjo ding."
+    ],
+    [
+      "A lallukuh chu ling lukhuh,",
+      "Ahin Cross a chun ajoutai;",
+      "Lungdon le hesoh athoh in,",
+      "Athoh gimna chu moh hilou;",
+      "Chu luinah chu kalhung thei dem,",
+      "Hichun kachonset soptheng ding;",
+      "Chu thisan longlhan nei sil’in,",
+      "Kei buhbang sanga bangjo ding."
+    ],
+    [
+      "Pathen Nanga kon vahmanga,",
+      "Kalung chonsetnan lamvaiyin;",
+      "Kalung sung setnan lodimta,",
+      "Twiya soptheng thei hitalou;",
+      "Jesu Nangma twikhuh jonin,",
+      "Na thutep gingchan kahunge;",
+      "Na thisanin neisop thengin,",
+      "Kei buhbang sanga bangjo ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 309 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Buh ..... sanga bang jon, (2 vei)",
+    "Kelngoinou thisanin soplhan;",
+    "Kei buhbang sanga bangjo ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

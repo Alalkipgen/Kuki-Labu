@@ -1,0 +1,40 @@
+{
+  "id": "t0198",
+  "work": {
+    "title": "PAKAI VAHCHOI NAN KEN LAN SANG E"
+  },
+  "language": "thadou",
+  "title": "PAKAI VAHCHOI NAN KEN LAN SANG E",
+  "firstLine": "Pakai vahchoi nan ken la sange,",
+  "verses": [
+    [
+      "Pakai vahchoi nan ken la sange,",
+      "Ka kam le kalung thong ting;",
+      "Eingailut kidang chu vahchoi nan,",
+      "Sange avahchoila."
+    ],
+    [
+      "Ka hunge ka chonset poh pumin,",
+      "Aman olna kim eipei;",
+      "Eilhatdoh jeh chun avahchoi la,",
+      "Tang louvin ken sange."
+    ],
+    [
+      "Aheng kalhun teng kei bit keiya,",
+      "Aman eihon bit keiya;",
+      "Ken hasah cheh ding avahchoi la,",
+      "Tonsot geiya sa ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 198 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka chonset jouse apomang tai,",
+    "Amin theng loupi vahchoi la sange;",
+    "Ka chonset jouse apomang tai,",
+    "Halleluijah Amin nin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. mₗ",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0697",
+  "work": {
+    "title": "KIGINGUN TAHSAN CHATE HO."
+  },
+  "language": "thadou",
+  "title": "KIGINGUN TAHSAN CHATE HO.",
+  "firstLine": "Kigingun tahsan chate ho,",
+  "verses": [
+    [
+      "Kigingun tahsan chate ho,",
+      "Pakai chang at phat anaitai,",
+      "Aman akoite alamtai,",
+      "Kigingun tahsan chate ho."
+    ],
+    [
+      "Na koite pannun at nun tin,",
+      "Pakai tah chun ahin seije,",
+      "Vannoi leiset chang amintai",
+      "Tohga khoptup phat ahitai."
+    ],
+    [
+      "Van’a a vantil te hon jong,",
+      "Akoite cheh u alamtai,",
+      "A chang ga lhingset chomkhom ding,",
+      "Loulen louneo-va khom soh ding."
+    ],
+    [
+      "Pakai chang at gin umtah chu,",
+      "Changsi le changtah lhet theilou",
+      "Aki at hai umthei lou ding,",
+      "A chang panga khomtup soh ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 180 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vannoi chang at phat alhingtai,",
+    "Achangvui hin khomtup loi ding,",
+    "Achangvui akoijou gamtai,",
+    "Chang khoptup phat alhingtai."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0547",
+  "work": {
+    "title": "TWIKHANG LEN KINONG"
+  },
+  "language": "thadou",
+  "title": "TWIKHANG LEN KINONG",
+  "firstLine": "Twikhanglen kinong lailung a,",
+  "verses": [
+    [
+      "Twikhanglen kinong lailung a,",
+      "Agal langkhat kajot lai hin,",
+      "Huipi le twipia kinong,",
+      "Nei panpin Pakai."
+    ],
+    [
+      "Genthei thoh a kakou lai hin,",
+      "Neilung set in nei umpiu vin,",
+      "Lung hesoh le genthei na a,",
+      "Nei panpin Pakai."
+    ],
+    [
+      "Ka genthei na eihuhdoh din,",
+      "Na hung peng e hi leiset na,",
+      "Na hung chenna keiho umna,",
+      "Nei umpi jing in."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 30 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Ka Pakai lungset thempa,",
+    "Chamna Lengpa monna Pakai.",
+    "Hi leiset thim jing noiya hin,",
+    "Nei panpin Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.307",
+  "status": "active"
+}

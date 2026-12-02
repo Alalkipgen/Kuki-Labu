@@ -1,0 +1,46 @@
+{
+  "id": "t0233",
+  "work": {
+    "title": "LEIYA IGOLNGAI TOH KIPAH IN"
+  },
+  "language": "thadou",
+  "title": "LEIYA IGOLNGAI TOH KIPAH IN",
+  "firstLine": "Leiya igol ngai toh kipah-in,",
+  "verses": [
+    [
+      "Leiya igol ngai toh kipah-in,",
+      "Chomkhat ium khomin;",
+      "Chule lunghel’a kikhenna chu,",
+      "Ahung lhung loiji tai."
+    ],
+    [
+      "Thina luigal kaisa ngaite toh,",
+      "Kimu to din einem;",
+      "Leiya toh gim ichaisoh tengle,",
+      "I chenkhom jing diu chu."
+    ],
+    [
+      "Kikhenpi sa i-ngai cheng chutoh,",
+      "Thina luigal kai teng;",
+      "Kikhen kit tih neita lou hel’a,",
+      "Nom tah a chenkhom ding."
+    ],
+    [
+      "Kikhen kit thu kisei talou ding,",
+      "Van in nom hoiya chun;",
+      "Kipa nopna lungmon tonsot’a,",
+      "La kisa jing ta ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 233 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vana kikhen kit umlou ding,",
+    "Kikhen kitta lou ding;",
+    "Kipa jingna gam nom’a chun,",
+    "Kikhen kitta lou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B.",
+  "status": "active"
+}

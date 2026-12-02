@@ -1,0 +1,38 @@
+{
+  "id": "t0520",
+  "work": {
+    "title": "CHONSE KAHI PAKAI NEI NGAIDAM IN"
+  },
+  "language": "thadou",
+  "title": "CHONSE KAHI PAKAI NEI NGAIDAM IN",
+  "firstLine": "Chonse kahi Pakai neingaidam in,",
+  "verses": [
+    [
+      "Chonse kahi Pakai neingaidam in,",
+      "Thupha kahin choiye nakeng bul’a,"
+    ],
+    [
+      "Mon na ding dang umlou hi leiset na,",
+      "Nangma bou ka lumdal dougal ang’ah."
+    ],
+    [
+      "Gamthip’a sottah kava mang nung hin,",
+      "Na O kajan tuhin kahung naije."
+    ],
+    [
+      "Tuhin Pakai Nangin nei siltheng in,",
+      "Nagam theng’a din melma dou tange."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 3 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka vella Na-um lou le",
+    "Leiset keidia thina,",
+    "Van jong kaka na gam ding,",
+    "O nei umpin lang."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 118",
+  "status": "active"
+}

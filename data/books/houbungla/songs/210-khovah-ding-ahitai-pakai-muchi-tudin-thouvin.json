@@ -1,0 +1,41 @@
+{
+  "id": "t0210",
+  "work": {
+    "title": "KHOVAH DING AHITAI PAKAI MUCHI TUDIN THOUVIN"
+  },
+  "language": "thadou",
+  "title": "KHOVAH DING AHITAI PAKAI MUCHI TUDIN THOUVIN",
+  "firstLine": "Khovah ding ahitai Pakai muchi tu din thouvin,",
+  "verses": [
+    [
+      "Khovah ding ahitai Pakai muchi tu din thouvin,",
+      "Nilhum geiyin Pakai din na tongin lang;",
+      "Mihem mangthai saho abanin kaithou peh jengin,",
+      "Thohhat tah-in Pakai dingin na tongin."
+    ],
+    [
+      "Jingpi tah-in thouvin Pakai dingin natong panin,",
+      "Kho thim geiyin muchi pha hi tu jingin;",
+      "Gingcha lel louhel’in muchi pha hi tujingin lang,",
+      "Ima jouse dalhan Pakai tahsanin."
+    ],
+    [
+      "Muchi pha hi gunchu le tahsan neitah-in tun lang,",
+      "Na muchi tu chu na-at kit din gingchan;",
+      "Lung le tha choltih nei louhel’in muchi pha chu tun,",
+      "Pathen henga phatthei channa ding thumin."
+    ]
+  ],
+  "source": "Houbungla, hymn 210 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Muchi lu chu theuvin, (2 vei)",
+    "Ningtin a le gamtin’a the chansoh keiyun;",
+    "Hinna changlhah hom’in kipana",
+    "Thupha lhangsamun,",
+    "Pakai dingin tongin tohman atam’e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. mₗ",
+  "status": "active"
+}

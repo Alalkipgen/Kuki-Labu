@@ -1,0 +1,46 @@
+{
+  "id": "t0612",
+  "work": {
+    "title": "JORDAN LUI PEOGAL"
+  },
+  "language": "thadou",
+  "title": "JORDAN LUI PEOGAL",
+  "firstLine": "Jordan lui peogal kakai teng,",
+  "verses": [
+    [
+      "Jordan lui peogal kakai teng,",
+      "Kilungset na gam noma,",
+      "Lhandampu le alhatsa te,",
+      "Mel lhai sel’a kamu ding."
+    ],
+    [
+      "Pakai tepna gam nom em’a",
+      "Ka ngah lel chua ol ding,",
+      "Hinna thinglim damnoi ja chun,",
+      "Itih le ka ol ding ham ?"
+    ],
+    [
+      "O van Jerusalem thah chu,",
+      "Ahoije seithei hilou,",
+      "Kalai cha teng le Lal Jesun;",
+      "Khopi theng eilhun sah ding."
+    ],
+    [
+      "Lhandampu kom kalhun teng le,",
+      "Kalung hel na beitan te,",
+      "Gimna gal gam nom’a Ol ding,",
+      "Ka lunggim na bei tante."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 95 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai chun lungset na gam emnom’a, \"",
+    "Ol na asemtai athisan lu chun.",
+    "Kei michonsen thisan jallin kahin bel,",
+    "Thisan in siltheng in nei ol sah-in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.149.",
+  "status": "active"
+}

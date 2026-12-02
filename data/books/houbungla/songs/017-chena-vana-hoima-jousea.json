@@ -1,0 +1,46 @@
+{
+  "id": "t0017",
+  "work": {
+    "title": "CHENA VANA HOIMA JOUSEA"
+  },
+  "language": "thadou",
+  "title": "CHENA VANA HOIMA JOUSEA",
+  "firstLine": "Chena vana hoima jousea",
+  "verses": [
+    [
+      "Chena vana hoima jousea",
+      "Pathen in eipui le jing nai,",
+      "Lunggel le natohna jouse a,",
+      "Pathen in eipui le jing nai."
+    ],
+    [
+      "Lung jin lungdon nat thoh lelna,",
+      "Genthei nan eibom jeng jong le,",
+      "A van thupha hinna thu chun,",
+      "Eipui len eilhem lung mong e."
+    ],
+    [
+      "Hahsa toh ing nom toh jong leng,",
+      "Twihat le twinem pal jong leng,",
+      "Eden hon nom a leng jong leng,",
+      "Pathen in eipui le jing nai."
+    ],
+    [
+      "Ka thi teng keima Pathen in,",
+      "Jordan lui eipui galkai ding,",
+      "Van innom'a cheng jing tange,",
+      "Olmo lou Aman eipuinai."
+    ]
+  ],
+  "source": "Houbungla, hymn 17 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen in eipui le jing nai",
+    "Ama khut tah in eikai lei",
+    "Aseijui tahsan kichen tah,",
+    "Hinge eipui le jing jeh in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D.s",
+  "status": "active"
+}

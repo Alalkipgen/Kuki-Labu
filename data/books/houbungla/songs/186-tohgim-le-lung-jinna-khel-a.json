@@ -1,0 +1,46 @@
+{
+  "id": "t0186",
+  "work": {
+    "title": "TOHGIM LE LUNG JINNA KHEL A"
+  },
+  "language": "thadou",
+  "title": "TOHGIM LE LUNG JINNA KHEL A",
+  "firstLine": "Tohgim le lung jinna khella,",
+  "verses": [
+    [
+      "Tohgim le lung jinna khella,",
+      "Cholte din in nomtah aum;",
+      "Kikhel tih nei lou innom a,",
+      "Koi ham cholnga nomlou ding chu ?"
+    ],
+    [
+      "Pohgih noiya chol jongle chun,",
+      "Van phatna in nang ngai jang ding;",
+      "Dah-in ven tonsot anai tai,",
+      "Ngah in phun louvin ngah hat’in."
+    ],
+    [
+      "Na lampia ling um jeng jong le,",
+      "Pakai lu kimvel ngaiton lang;",
+      "Nalung sudong tajeng jongle,",
+      "Nang sanga thengjo asun tai."
+    ],
+    [
+      "Na jong le chun tong jing tangem,",
+      "Taona ima sumil louvin;",
+      "Na olna ding ni anai tai,",
+      "Ngah hat in phun louvin ngah in."
+    ]
+  ],
+  "source": "Houbungla, hymn 186 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ngah hat in lung nengin phun louvin,",
+    "Ngah hat in lung nengin phun louvin;",
+    "Ngah hat’in lung nengtah in,",
+    "Phun louvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C, s",
+  "status": "active"
+}

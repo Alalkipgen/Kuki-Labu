@@ -1,0 +1,46 @@
+{
+  "id": "t0356",
+  "work": {
+    "title": "LHANDAMPUN EIPUI NA CHANNA"
+  },
+  "language": "thadou",
+  "title": "LHANDAMPUN EIPUI NA CHANNA",
+  "firstLine": "Lhandampu eipuina chan’a,",
+  "verses": [
+    [
+      "Lhandampu eipuina chan’a,",
+      "Ka ngaichat jouse eipe jing;",
+      "Alungset ban chun eihoi jing,",
+      "Lam tina ken kajui ding."
+    ],
+    [
+      "Ka lampi thim hen jing jongle,",
+      "Ka thachol hen genthei jong leng;",
+      "Alungset nan eikipa sah,",
+      "Lam tina ken kajui ding."
+    ],
+    [
+      "Lei genthei nan eibom jongle,",
+      "Set twipi kinong jeng jongle;",
+      "Alungset banin eihoi jing,",
+      "Lam tina ken kajui ding."
+    ],
+    [
+      "Leiset genthei nan eihen teng,",
+      "A in noma din eikouve;",
+      "Kilungsetna twipi gal’a,",
+      "Lam tina ken kajui ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 356 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eipuina chan’a kajui ding,",
+    "Eipuina chan’a kajui ding;",
+    "Eipuina chan’a kajui ding,",
+    "Lam tina ken kajui ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

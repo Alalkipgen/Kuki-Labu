@@ -1,0 +1,42 @@
+{
+  "id": "t0462",
+  "work": {
+    "title": "KA THU TEP NA HI KEIMAN SUMIL LOUDING"
+  },
+  "language": "thadou",
+  "title": "KA THU TEP NA HI KEIMAN SUMIL LOUDING",
+  "firstLine": "Kathu tepna hi keiman sumil louding,",
+  "verses": [
+    [
+      "Kathu tepna hi keiman sumil louding,",
+      "I-man heimang lou ding kalha Nang akon,",
+      "Chuche phaicham’a chun jan muthim jong le,",
+      "Chugal chu Tonsot a vah jing jeng ahi."
+    ],
+    [
+      "Kakipa nahi iti musah ing-em?",
+      "Alungset thonlou le ahoidam jal’in,",
+      "Ahuhhing na thu midang hillhang leuvin,",
+      "Amahon asan teng athutep chang ding."
+    ],
+    [
+      "Na thutep gingchan keiman sumil pong e,",
+      "Kipa le vahchoi lasah nan mang nang e,",
+      "Golten eidalha hen einuse jong leu,",
+      "Jesun eingah in tun kipah jing tang e."
+    ]
+  ],
+  "source": "Houbungla, hymn 462 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ken sumil lou ding, dalha lou ding,",
+    "Kakhut in tuh ing-ting,",
+    "Ka ban’in pom ing-ting,",
+    "Ken sumil lou ding, dalha lou ding,",
+    "Na huhhingpa kahi",
+    "Ching jing jeng nang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ sₗ",
+  "status": "active"
+}

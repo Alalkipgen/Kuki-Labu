@@ -1,0 +1,47 @@
+{
+  "id": "t0620",
+  "work": {
+    "title": "LHAGAO HUNG LENGIN"
+  },
+  "language": "thadou",
+  "title": "LHAGAO HUNG LENGIN",
+  "firstLine": "Lhagao hung lengin Eden a thillui,",
+  "verses": [
+    [
+      "Lhagao hung lengin Eden a thillui,",
+      "Hung mangin tin nagam hoi kavet ding,",
+      "Chuteng kamu ding loupina jouse,",
+      "Vahchoina gin hui bangin nunginte."
+    ],
+    [
+      "O kipana malsomna ni loupi,",
+      "Nahin a lampi noma neipujin,",
+      "Jordan tuipilen chu kinong jongle,",
+      "Canan gamnom luipi kagalkai ding."
+    ],
+    [
+      "Lengthei jing vakhu bangin leng le leng,",
+      "Kahinna Calvary mol kalhun ding,",
+      "Chuteng chummun chu kadalhah kitteng,",
+      "Lalna gam nilhum louna kajot ding."
+    ],
+    [
+      "O kadamlai ni hi abei tengle,",
+      "Nopna khopi tollaija kalen ding,",
+      "Calvary thina pachat la sa ho,",
+      "Kipana chulthei louva lengkhom diu"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 103 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Immanuel nalungset kul sunga,",
+    "Gimna gal alen’e hung nai kit in,",
+    "Hung kile kit in kahinnau Nahi,",
+    "Nalungset kul sunga,",
+    "O gimna gal alen e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.53.",
+  "status": "active"
+}

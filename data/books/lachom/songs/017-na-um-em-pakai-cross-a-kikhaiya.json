@@ -1,0 +1,36 @@
+{
+  "id": "t0753",
+  "work": {
+    "title": "Na um em Pakai Cross a kikhaiya"
+  },
+  "language": "thadou",
+  "title": "Na um em Pakai Cross a kikhaiya",
+  "firstLine": "Na um em Pakai Cross a kikhaiya (2)",
+  "verses": [
+    [
+      "Na um em Pakai Cross a kikhaiya (2)"
+    ],
+    [
+      "Na um em thinga akhet beh - uva? (2)"
+    ],
+    [
+      "Na um em Anah teng asut uva? (2)"
+    ],
+    [
+      "Na um em nisan sal ding ada’a? (2)"
+    ],
+    [
+      "Na um em lhana alup sah - uva? (2)"
+    ]
+  ],
+  "source": "Lachom, hymn 17 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hichun phat khat, phat khat:",
+    "Eiki thinsah, thinsah, thinsah,",
+    "Na um em Pakai Cross’a kikhaiya?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Lathah No. 269",
+  "status": "active"
+}

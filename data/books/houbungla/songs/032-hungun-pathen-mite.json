@@ -1,0 +1,54 @@
+{
+  "id": "t0032",
+  "work": {
+    "title": "HUNGUN PATHEN MITE"
+  },
+  "language": "thadou",
+  "title": "HUNGUN PATHEN MITE",
+  "firstLine": "Hungun Pathen mite,",
+  "verses": [
+    [
+      "Hungun Pathen mite,",
+      "Kipa nop la sauvin;",
+      "Bethlehem'a cheu hite,",
+      "Hung loiyuvin;",
+      "Hungun gaveute,",
+      "Vantilte Lengpa so."
+    ],
+    [
+      "Sauvin van mi jousen,",
+      "Kipah in la sauvin;",
+      "Sauvin chungnung pen'a cheng,",
+      "Vantil japin;",
+      "Chung gam thenga chun,",
+      "Pathen mitheng len hen."
+    ],
+    [
+      "Leiya cheng asemsa,",
+      "Hing jousen la sauvin;",
+      "Vahchoiyun mihem'a peng,",
+      "Christa Pathen;",
+      "Van le lei Pakai,",
+      "Leng hat chungnung Jesu."
+    ],
+    [
+      "Nom hen Christa na min,",
+      "Leiya nahung peng tai;",
+      "Tonsot tonsot geiyin,",
+      "Na min ja um hen !",
+      "Pathen Thu gou chu,",
+      "Tahsa phen apeng tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 32 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hungun ! gahouvu hite,",
+    "Hungun ! gahouvu hite;",
+    "Hungun ! gahouvu hite,",
+    "Leng Christa."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A.d",
+  "status": "active"
+}

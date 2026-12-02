@@ -1,0 +1,51 @@
+{
+  "id": "t0636",
+  "work": {
+    "title": "SETGAL DOUNAN"
+  },
+  "language": "thadou",
+  "title": "SETGAL DOUNAN",
+  "firstLine": "Setgal dounan O van lengpa chun,",
+  "verses": [
+    [
+      "Setgal dounan O van lengpa chun,",
+      "Ling lukhuh akhuh ding lungin gelin;",
+      "Lungdongin Pa henga taovin,",
+      "Aul thisan’in alongin Gethsemani a;",
+      "A Lengpau mannun Israelten."
+    ],
+    [
+      "A Lengpau kaiyun Israelten,",
+      "Calvary lhang chunga akhenbeh un;",
+      "Achun lengtheinu Mary chun,",
+      "Atoipah donglai atanchu laina ngeiyin tin o;",
+      "Lalna gam chanjou i-Pakai chu."
+    ],
+    [
+      "Lungdon lungjin lhan thimpi sunga,",
+      "Pakai nunnem Lhagao ache ni chun;",
+      "Jerusalem Hou in thenga,",
+      "Ponjal loupi laiya lhangta sitlei kithingin;",
+      "Mitheng lhagao chu hinle kit’in."
+    ],
+    [
+      "Phat alhing setgal douna bangta,",
+      "Vannoi leiset Pakai le Christa gam;",
+      "Chonset gallen ajou soh tai.",
+      "Athisan lun gam alo tai Calvary lhanga;",
+      "Hichun champi hin Pakai mel a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 119 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lunglhai talou, lunglhai ta lou ,",
+    "Israelte lunglhai talou;",
+    "Achunga themmo achannun,",
+    "Mipin thu atan;",
+    "Pilat’in athutan le kit’in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 66",
+  "status": "active"
+}

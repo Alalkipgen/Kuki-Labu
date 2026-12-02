@@ -1,0 +1,34 @@
+{
+  "id": "t0169",
+  "work": {
+    "title": "DANIEL LOI BANGIN DINGUN PATHEN THUN NUNGUN"
+  },
+  "language": "thadou",
+  "title": "DANIEL LOI BANGIN DINGUN PATHEN THUN NUNGUN",
+  "firstLine": "Daniel loi bangin dingun Pathen thun nungun,",
+  "verses": [
+    [
+      "Daniel loi bangin dingun Pathen thun nungun,",
+      "Pahchaute loi lhom ho chun Daniel loi vahchoi-un;"
+    ],
+    [
+      "Mihat minthanga kisei vannoi chonsoh ho,",
+      "Pathen lama dia pang mihat sangja mangsoh ta."
+    ],
+    [
+      "Gospel ponlap dom sangun Gal jo na dingin,",
+      "Satan gal chu no mangun Daniel dingin aovun."
+    ]
+  ],
+  "source": "Houbungla, hymn 169 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Daniel bangin hangun,",
+    "Na changin dingin,",
+    "Na hannau chu leiset mi'n,",
+    "Heu hen pang det un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭, m",
+  "status": "active"
+}

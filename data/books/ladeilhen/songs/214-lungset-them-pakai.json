@@ -1,0 +1,39 @@
+{
+  "id": "t0731",
+  "work": {
+    "title": "LUNGSET THEM PAKAI"
+  },
+  "language": "thadou",
+  "title": "LUNGSET THEM PAKAI",
+  "firstLine": "Lungset them Pakai neihung villin,",
+  "verses": [
+    [
+      "Lungset them Pakai neihung villin,",
+      "Lhamonna o kanei jou tapoi:",
+      "Nang lou lungmonna ken neijou lou,",
+      "Neihung villin o ka Pakai deitah."
+    ],
+    [
+      "Genthei lengvai ka kana o hi",
+      "Na ngailutna thun neihung lhem ’in:",
+      "Ka pet ka haiya nang kamu teng,",
+      "Hinna thinglim noiya kichol donge."
+    ],
+    [
+      "Chemasa ngaite to kimu ding",
+      "Einem jing jenge kalunga hin,",
+      "Golngai te kimdel in lengun te,",
+      "Nei lhut loiyin o ka Pakai deitah."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 214 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka van in nom’a (2),",
+    "Neihung puiyin ei Lhandampu:",
+    "Ka van in nom’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.316",
+  "status": "active"
+}

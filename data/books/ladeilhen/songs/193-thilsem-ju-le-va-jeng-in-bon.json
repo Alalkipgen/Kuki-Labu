@@ -1,0 +1,39 @@
+{
+  "id": "t0710",
+  "work": {
+    "title": "THILSEM JU LE VA JENG IN BON"
+  },
+  "language": "thadou",
+  "title": "THILSEM JU LE VA JENG IN BON",
+  "firstLine": "Thilsem jule va jeng in bon,",
+  "verses": [
+    [
+      "Thilsem jule va jeng in bon,",
+      "Avahchoi ju le Pakai keiman,",
+      "Iti vahchoi louva ka um ding ham?",
+      "Ka O neisun mang chang kate."
+    ],
+    [
+      "Thilsem khaokho, khongbai jule va jeng’n bon,",
+      "A vahchoi ju le Pakai keiman,",
+      "Iti vahchoi louva ka um ding ham?",
+      "Pakai ka hinna Nang nahi."
+    ],
+    [
+      "Thilsem thing le go twi jeng in bon,",
+      "A vahchoi jule Pakai keiman,",
+      "Iti vahchoi louva ka um ding ham,",
+      "Pakai ka hinna Nang nahi."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 193 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai naloupi e Lhandampu,",
+    "Nasemsa lei mihem te hin,",
+    "Iti vahchoi louva kaum ding ham?",
+    "Pakai ka hinna Nangma nahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

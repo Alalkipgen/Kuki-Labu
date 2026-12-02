@@ -1,0 +1,46 @@
+{
+  "id": "t0374",
+  "work": {
+    "title": "JESU KEI EICHINGLEH EIHUHHING PU"
+  },
+  "language": "thadou",
+  "title": "JESU KEI EICHINGLEH EIHUHHING PU",
+  "firstLine": "Jesu kei eiching le Eihuhhingpu,",
+  "verses": [
+    [
+      "Jesu kei eiching le Eihuhhingpu,",
+      "Ka gingchai Nang; (2 vei)",
+      "Loupina chu ka tepkha masa tai,",
+      "Nangma ka tahsan lai hin."
+    ],
+    [
+      "Ka kimvel twipi kinong jeng jongle,",
+      "Ka gingchai Nang; (2 vei)",
+      "Songpi chunga kalha kaphut dettai,",
+      "Pakai Nang ka tahsane."
+    ],
+    [
+      "Muthimin eium kimvel jeng jongle,",
+      "Ka gingchai Nang; (2 vei)",
+      "Nangma thahat chu nitinin kamui,",
+      "Nangma ka tahsan lai hin."
+    ],
+    [
+      "Vo Jesu Eihuhhing, Eiching kagol,",
+      "Ka gingchai Nang; (2 vei)",
+      "Nangman neihoiyin neihuhhing jingin,",
+      "Nangma ka tahsan lai hin."
+    ]
+  ],
+  "source": "Houbungla, hymn 374 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka tahsane,",
+    "Jesu Eihuhhingpa Nang;",
+    "Loupina chu ka tepkha masa tai,",
+    "Nangma ka tahsan lai hin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

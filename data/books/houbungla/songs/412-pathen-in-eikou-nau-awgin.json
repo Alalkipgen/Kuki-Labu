@@ -1,0 +1,40 @@
+{
+  "id": "t0412",
+  "work": {
+    "title": "PATHEN IN EIKOU NAU AWGIN"
+  },
+  "language": "thadou",
+  "title": "PATHEN IN EIKOU NAU AWGIN",
+  "firstLine": "Pathen in eikou nao......Awgin,",
+  "verses": [
+    [
+      "Pathen in eikou nao......Awgin,",
+      "Ngaicheh-uvin......Vo Christian te,",
+      "Amang ding kon......Lhagao tamtah,",
+      "Holdoh ding in......Nang na kouve."
+    ],
+    [
+      "Athisan’a......Achohdoh sa,",
+      "Thoudoh-uvin......Vo Christian te,",
+      "Chonset po a......Ama ho din,",
+      "Kipana Thupha......Gasei peh un."
+    ],
+    [
+      "Pathen Chapa......Christa bou chun,",
+      "Chonset akon......Eihuhdoh ding,",
+      "Achamlou-va......Hung kisolpa,",
+      "Ama min in......Vahchoi-jute."
+    ]
+  ],
+  "source": "Houbungla, hymn 412 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eiho cheu te......Aman eikou,",
+    "Pathen thu chu......Hol uhite,",
+    "Christa hung teng...... Tohman sang ding,",
+    "Sana Lukhuh...... Akhuh peh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

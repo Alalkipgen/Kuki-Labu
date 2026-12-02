@@ -1,0 +1,39 @@
+{
+  "id": "t0512",
+  "work": {
+    "title": "VANNOI LEISET CHANG AT PHAT"
+  },
+  "language": "thadou",
+  "title": "VANNOI LEISET CHANG AT PHAT",
+  "firstLine": "Vannoi leiset chang at phat aihingtai,",
+  "verses": [
+    [
+      "Vannoi leiset chang at phat aihingtai,",
+      "Lou neipan asam’e",
+      "Kolkimvel ning li sung a akhop ding,",
+      "Asi jong atahjong."
+    ],
+    [
+      "Loupam lam’a chu vang chu chung a leng,",
+      "Vacha te hon abonchan sumang un,",
+      "Alei laija chu jong le lapong e,",
+      "Alhem chu kadeipoi."
+    ],
+    [
+      "Changtah chengse vang chu keh unte,",
+      "Tonsot a hing jing ding,",
+      "Vo ! changsi nang hoija na um ding ham,",
+      "Tiuvin te sam un te."
+    ]
+  ],
+  "source": "Houbungla, hymn 512 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lou neipen chang chil ding pholsung a,",
+    "Ajap phat le hung kikhen tan te,",
+    "Changsi vang chu phol pam’a um unte,",
+    "Hung kinung le lou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

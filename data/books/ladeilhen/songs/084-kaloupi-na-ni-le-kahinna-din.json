@@ -1,0 +1,52 @@
+{
+  "id": "t0601",
+  "work": {
+    "title": "KALOUPI NA NI LE KAHINNA DIN"
+  },
+  "language": "thadou",
+  "title": "KALOUPI NA NI LE KAHINNA DIN",
+  "firstLine": "Ka loupina ni le ka hinna din,",
+  "verses": [
+    [
+      "Ka loupina ni le ka hinna din,",
+      "Galgin um le kichat umlou na,",
+      "Gamthip’a kon in kamu phajou poi,",
+      "Chu gam lhun ding chu kalung kinem,"
+    ],
+    [
+      "Hiti phat chule chitin namtin ten,",
+      "Aloupina em gam vel’a chun,",
+      "Lhandampu mel emhoi le loupi chu,",
+      "Amuphat u le tahsan unte."
+    ],
+    [
+      "Ka Lhagao lungdong le genthei kom’a,",
+      "Kilungset na Christa thu hinna,",
+      "Ka dinga jong aphal tah jeh u chun,",
+      "Hallelujah vahchoi chim pong e."
+    ],
+    [
+      "Gamthim genthei muna kon vahmangsa,",
+      "Nitin’in lungjin nan eibom’e,",
+      "Lhandampu ang a kadin phat chule,",
+      "Ka lungjin na kakipana ding."
+    ],
+    [
+      "Ajou le Pathen Cha lungset te to,",
+      "Tonsot valpa ahsi emhoi chu,",
+      "Ka ding a um ahitai, abonchan,",
+      "Tonsot kipa la chu sa tange."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 84 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Galdot jing inge kalhun masang sen,",
+    "Kilungset na gam em le nopna,",
+    "Miten chu mun chu lungin geljong le,",
+    "Ka seithei poi athah in-alange."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 16.",
+  "status": "active"
+}

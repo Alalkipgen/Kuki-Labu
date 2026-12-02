@@ -1,0 +1,44 @@
+{
+  "id": "t0082",
+  "work": {
+    "title": "CHAMNA LE LUNGMON KADIN LUIYIN ALONG"
+  },
+  "language": "thadou",
+  "title": "CHAMNA LE LUNGMON KADIN LUIYIN ALONG",
+  "firstLine": "Chamna le lungmon kadin luiyin along,",
+  "verses": [
+    [
+      "Chamna le lungmon kadin luiyin along,",
+      "Lungdon twisanglen bang jong le;",
+      "Ka hetding dolse Nangman neihil chan chu,",
+      "A pha ta! a pha ta! ka dingin."
+    ],
+    [
+      "Thupha chun ka chonset pumpi asel tai,",
+      "Cross chunga akhenbeh soh tai;",
+      "Keiman tukal chonset po kit talou ding,",
+      "Vahchoiyin vahchoiyin ka lungin."
+    ],
+    [
+      "Christa chu hijing hen ka hinna bulpi,",
+      "Jordan in eiso khum jongle;",
+      "Keima dinga olmona ding um talou,",
+      "Chamna thupha chu neihil jingin."
+    ],
+    [
+      "Pakai nahung kit ding ni ka ngah jinge,",
+      "Van gam nom ka hung lhun kah sen;",
+      "Van sumkon gin le Nang O-gin ngah kahi,",
+      "Ka lha dia iti kinep um tam."
+    ]
+  ],
+  "source": "Houbungla, hymn 82 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A pha ta, ka dingin;",
+    "A pha ta, a pha ta, ka dingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. s",
+  "status": "active"
+}

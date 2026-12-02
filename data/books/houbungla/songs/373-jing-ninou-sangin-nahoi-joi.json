@@ -1,0 +1,46 @@
+{
+  "id": "t0373",
+  "work": {
+    "title": "JING NINOU SANGIN NAHOI JOI"
+  },
+  "language": "thadou",
+  "title": "JING NINOU SANGIN NAHOI JOI",
+  "firstLine": "Jing ninou sangin nahoijoi,",
+  "verses": [
+    [
+      "Jing ninou sangin nahoijoi,",
+      "Lhandampu le ka Lengpa;",
+      "Nahoi le navah emsel chu,",
+      "Ka lungin jaichim theilou."
+    ],
+    [
+      "Ponbang vamleh a kijem Nang,",
+      "Na Lallukhuh emsel toh;",
+      "Na vaihomna Leng gama chun,",
+      "Tonsot Pakai Nang nahi."
+    ],
+    [
+      "O na milungset loupi chu,",
+      "Na mikhoto chu haona;",
+      "Na lenggam kilungsetna chun,",
+      "Kei din jong mun aseme."
+    ],
+    [
+      "Hinlai sana gui atan teng,",
+      "Leiset hinkho hung mang ding;",
+      "Tang louvin chu gam hoiya chun,",
+      "Na vahchoi la ken sange."
+    ]
+  ],
+  "source": "Houbungla, hymn 373 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jing ninou sangin nahoi joi,",
+    "Sunlai ni sangin jong navah joi;",
+    "Loupi chungnung nang umna a,",
+    "Mei le thim aki hoh-e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. m",
+  "status": "active"
+}

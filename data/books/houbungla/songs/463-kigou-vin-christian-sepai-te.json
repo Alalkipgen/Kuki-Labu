@@ -1,0 +1,46 @@
+{
+  "id": "t0463",
+  "work": {
+    "title": "KIGOU VIN CHRISTIAN SEPAI TE"
+  },
+  "language": "thadou",
+  "title": "KIGOU VIN CHRISTIAN SEPAI TE",
+  "firstLine": "Kigou-vin Christian Sepai te,",
+  "verses": [
+    [
+      "Kigou-vin Christian Sepai te,",
+      "Galmi asangjan ahung e,",
+      "Gin umtah galmi ahung e,",
+      "Pathen galvon von’un pang un."
+    ],
+    [
+      "Galmi simsen lou hung jong le,",
+      "Christa eilam’a apan le,",
+      "Thonmo-a eihon ijo teidiu,",
+      "Galvon von-un dingdet jing un."
+    ],
+    [
+      "I-masang-uva gal miten,",
+      "Ei-um kimvel soh jeng jong leu,",
+      "Kul dalha lou-vin pang jingun,",
+      "Thonmo-a gal chu i-jo tei diu."
+    ],
+    [
+      "Galvon vonlou gal masang’a,",
+      "Iti na ding jou na ding em?",
+      "Galjona din Pathen galvon,",
+      "Kivon in galjo na ding in."
+    ]
+  ],
+  "source": "Houbungla, hymn 463 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gal sumkon gin ngai jing un,",
+    "Gal jona ponlap domsang un(domsang un)",
+    "Christa ponlap veovin lang,",
+    "Manou-vin galjona ding in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E.",
+  "status": "active"
+}

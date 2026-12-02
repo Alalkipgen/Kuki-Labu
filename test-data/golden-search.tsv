@@ -1,13 +1,34 @@
 query	expected_top3	note
-morning	sample/1,sample/2	title word (1); lyric line "till the morning light" (2)
-morn	sample/1,sample/2	substring via trigram: title (1); "morning" in a line (2)
-river	sample/3	title word
-day is done	sample/2	first line phrase
-flow on	sample/3	chorus line
-evening	sample/2	title word
-river song	sample/3	title phrase
-wake the morning	sample/1	first line phrase
-endless sea	sample/3	lyric line phrase
-sing sing	sample/1	chorus line
-praise	sample/1,sample/3	title word (1); substring of "praises" in a line (3)
+LEISET CHUNGA CHENG MIJOUSEN	houbungla/1	title (Houbungla 1)
+Leiset chunga cheng mijousen	houbungla/1	first line phrase
+Vahchoijun Amintheng chungnung	houbungla/1	lyric line
+EI HUHHING PAN EIPUILEN EICHING NAI	houbungla/11	title (Houbungla 11)
+Akhut phang kom tong sunga	houbungla/11	chorus line
+THISAN LUIPI KHAT ALONG	houbungla/51	title (Houbungla 51)
+Chonset asop lhauve,	houbungla/51	chorus line
+Lhumlam	houbungla/130	title word (Houbungla 130)
+GAMLA TAHA LHAGAO MANGDING ATAM'E	houbungla/259	title (Houbungla 259)
+LUNGSET NA MAN BEI CHU APHATA	houbungla/388	title (Houbungla 388)
+LAPI	houbungla/448,houbungla/517	title word: exact title (517); substring of 'Lapibu' in 448's title
+Pathen lungset khoto channa	houbungla/517	first line (Houbungla 517)
+Christian tahsan chate kiloi khomna,	houbungla/517	chorus line (Houbungla 517)
+O! LOUPI PEN HALLELUJAH.	ladeilhen/1	title (Ladeilhen 1)
+Loupi pen Halleluiyah	ladeilhen/1	title phrase (Ladeilhen 1)
+Halleluiyah, Halleluiyah, Amen.	ladeilhen/1	chorus line
+CHRISTA PENNA BETHLEHEM.	ladeilhen/11	title (Ladeilhen 11)
+Hung kinungle kittan Herod athitai,	ladeilhen/11	lyric line
+VO! MICHONSE HUHHINGPUN	ladeilhen/55	title (Ladeilhen 55)
+GAMNGAI KINEPNA	ladeilhen/110	title (Ladeilhen 110)
+O chen kalhagao lengvai,	ladeilhen/110	chorus line
+LENG LE LAL MUN LOUPI	ladeilhen/165	title (Ladeilhen 165)
+PATHENNIN MOPOHNA LENPEN CHU	ladeilhen/219	title (Ladeilhen 219)
+insung mite chun	ladeilhen/219	lyric line
+Vangphat tin konna	lachom/1	title + first line (Lachom 1)
+Kapau Pathen	lachom/5,lachom/3	first line words (Lachom 5)
+Huhhing kachan theina diuvin	lachom/10	lyric line (Lachom 10)
+hihen Pakai	houbungla/347,ladeilhen/217,lachom/13	lyric line (Lachom 13)
+Navah domsang un	lachom/15	title (Lachom 15)
+neingah jingin pakai	lachom/19	chorus line (Lachom 19)
+golgotha	houbungla/73,ladeilhen/189	shared word across books
+gethsemane	ladeilhen/18	single shared word
 zanzibar		no match expected

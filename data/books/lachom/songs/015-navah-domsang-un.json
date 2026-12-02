@@ -1,0 +1,31 @@
+{
+  "id": "t0751",
+  "work": {
+    "title": "Navah domsang un"
+  },
+  "language": "thadou",
+  "title": "Navah domsang un",
+  "firstLine": "Aw Sopi navah chu domsangun (3) Navah",
+  "verses": [
+    [
+      "Aw Sopi navah chu domsangun (3) Navah"
+    ],
+    [
+      "Aw Pate navah chu domsang un (3) chu."
+    ],
+    [
+      "Aw Nute navah chu domsang un (3) leiset."
+    ],
+    [
+      "Aw Chate navah chu domsang un (3).kimvel a"
+    ]
+  ],
+  "source": "Lachom, hymn 15 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Navah domsang un Vangam sepaite (3)",
+    "Navah chu leiset kimvel’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

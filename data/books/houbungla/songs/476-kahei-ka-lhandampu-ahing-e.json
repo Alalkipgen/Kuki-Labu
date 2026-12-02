@@ -1,0 +1,40 @@
+{
+  "id": "t0476",
+  "work": {
+    "title": "KAHEI KA LHANDAMPU AHING E"
+  },
+  "language": "thadou",
+  "title": "KAHEI KA LHANDAMPU AHING E",
+  "firstLine": "Kahei.ka Lha'ndampu ahing e,",
+  "verses": [
+    [
+      "Kahei.ka Lha'ndampu ahing e,",
+      "Leisetckung &%jng ding kit ding,",
+      "Kahei, Tonsot hinkem lou eipei,",
+      "Loupi thahat chungnung ahi."
+    ],
+    [
+      "Kahei, athutepsa chu thonlou,",
+      "Asei thucheng mangthah ngailou,",
+      "Chonset po kaphe hi mang jong le,",
+      "Kamu teiding Ama ol-le."
+    ],
+    [
+      "Kahei kachen na ding eigon peh,",
+      "Ama umna kei jong cheng ding,",
+      "Kalung kinepna chu ahinpoi,",
+      "Akhon nile kei dia hung ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 476 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahei kahei, Jesu chu ahing,",
+    "Leiset chung a hung ding kit ding,",
+    "Kahei kahei, hinna chu eipei,",
+    "Loupi chungnung thahat anei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. s",
+  "status": "active"
+}

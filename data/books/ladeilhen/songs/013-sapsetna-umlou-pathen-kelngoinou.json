@@ -1,0 +1,46 @@
+{
+  "id": "t0530",
+  "work": {
+    "title": "SAPSETNA UMLOU PATHEN KELNGOINOU"
+  },
+  "language": "thadou",
+  "title": "SAPSETNA UMLOU PATHEN KELNGOINOU",
+  "firstLine": "Sapset na umlou Pathen Kelngoi-nou,",
+  "verses": [
+    [
+      "Sapset na umlou Pathen Kelngoi-nou,",
+      "Laltouna chu aum, Jan aum lou,",
+      "Thaomei vah le nivah ngailou,",
+      "Pathen ngaitoh Tonsot’a vai homkhom ta ding."
+    ],
+    [
+      "Pakai Themgao ho Lhagao Pathen chun,",
+      "Thil hunglhung ding ho chu avetsah e,",
+      "Ngaijin hungloi ding kahi tai,",
+      "Hiche thusei doh nitchan anun nom ahi."
+    ],
+    [
+      "Aphat chu hung lhung loi ding ahitai",
+      "Chonpha lou chun chonphat lou boljing hen,",
+      "Mitheng ho chu Theng jing u hen,",
+      "Ana umjing tauhen kahung loi ding ahi."
+    ],
+    [
+      "Lhagao thusei doh ho lamang a chu,",
+      "Hinna thing le khopi Theng a achan,",
+      "Chu Pathen in alah mang ding,",
+      "Hi thu hetsah pa chun kahung loi ding ahi."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 13 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Amen! Hungin Pakai Jesu hung in,",
+    "Pakai Jesu a milungset chun,",
+    "Mitheng te ho chu umpi tauhen,",
+    "Hallelujah, Amen! (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 175",
+  "status": "active"
+}

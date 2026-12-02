@@ -1,0 +1,39 @@
+{
+  "id": "t0425",
+  "work": {
+    "title": "MOLLE LHANG HOITAH KHEL'A"
+  },
+  "language": "thadou",
+  "title": "MOLLE LHANG HOITAH KHEL'A",
+  "firstLine": "Molle lhang hoitah khel’a, meibol ahung kihodoh-a,",
+  "verses": [
+    [
+      "Molle lhang hoitah khel’a, meibol ahung kihodoh-a,",
+      "Twilong ho le vacha ho nisan ahin kho teng chule;",
+      "Vana lhagui hungsoh chun, Pa thutepna asu langji,",
+      "Meibol chu akiho teng eiho kihechen to tading."
+    ],
+    [
+      "Lunggim le lungkhamin ihinkho lampiu jot jeng jongle,",
+      "I loumau gamla henlang muthima na tong jongleu hen;",
+      "Lhandampun mi nunnomte hungun tia eikou-tengu le,",
+      "Chuche jingkah meibol kiho teng, eiho kikhom tading."
+    ],
+    [
+      "Laltouna kimvel’a eiho kipah a kikhom tei ding,",
+      "I ngai chengto kimuto a eiho kihechen tading;",
+      "Tantih neilouva eihon lhatdamna la isah diu,",
+      "Meibol chu akiho-a muthim chu akitol mang teng."
+    ]
+  ],
+  "source": "Houbungla, hymn 425 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eiho kihechen tading, tua ikihetto banga,",
+    "Chuche kipana jing nikho vahhoi chu aso tengle;",
+    "Meibol chu akiho teng, eiho kihechen to tading."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

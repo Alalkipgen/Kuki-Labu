@@ -1,0 +1,46 @@
+{
+  "id": "t0216",
+  "work": {
+    "title": "CHOLNGAH NA MUN NOM TAH AUM"
+  },
+  "language": "thadou",
+  "title": "CHOLNGAH NA MUN NOM TAH AUM",
+  "firstLine": "Cholngahna mun nomtah aum,",
+  "verses": [
+    [
+      "Cholngahna mun nomtah aum,",
+      "Luigal gam nom a chun;",
+      "Jan muthim beina kalchung peh-a khun,",
+      "Tohgim lhiso na bei."
+    ],
+    [
+      "Khopi hoitah vah jing jeng chu,",
+      "Anopje seithei lou;",
+      "Chua lut jousen Leng chu amu ding,",
+      "Akom’a cheng jing ding."
+    ],
+    [
+      "Lallukhuh chu koisa ahi,",
+      "Christan eipeh diu chu;",
+      "Thoh hatna ahung ding ngah jingte chu,",
+      "Chang ding aloupina."
+    ],
+    [
+      "Chu gam khopi kot hoitah-a,",
+      "I lut thei na diuvin;",
+      "Tonsot chullou khopi noma leng din,",
+      "Thigeiyin tahsan in."
+    ]
+  ],
+  "source": "Houbungla, hymn 216 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nei lamton, neina lamton,",
+    "Chu ni jinga niso vahhoi em’a chun;",
+    "Nei lamton, neina lamton,",
+    "Luigal a gam nom hoitah vah jinga chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

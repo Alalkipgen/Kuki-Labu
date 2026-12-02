@@ -1,0 +1,34 @@
+{
+  "id": "t0515",
+  "work": {
+    "title": "HICHE BOU KATHUM"
+  },
+  "language": "thadou",
+  "title": "HICHE BOU KATHUM",
+  "firstLine": "Pakai ka ding a ka ki nep nale ka hatna",
+  "verses": [
+    [
+      "Pakai ka ding a ka ki nep nale ka hatna",
+      "Lung dong in ti ja tapong e",
+      "Pakai ka songpi ka hat nale hinna",
+      "Ipi ging tangem keiman"
+    ],
+    [
+      "O Pakai ngailhan ka lung gim na O gin hi",
+      "Nang ma ka hoi mu kanome",
+      "Pakai nei lungset in lang nei na sangtan",
+      "Na mai vah nei mu sahdn",
+      "Na mai vah nei mu sah in O Pakai"
+    ]
+  ],
+  "source": "Houbungla, hymn 515 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hiche bou kathum, hiche bou kahol",
+    "Pakai in a tonsot a kachen thei na ding in",
+    "Hiche bou ka thum, Hiche bou kahol",
+    "Pa loupi na ka mu thei na ding in"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

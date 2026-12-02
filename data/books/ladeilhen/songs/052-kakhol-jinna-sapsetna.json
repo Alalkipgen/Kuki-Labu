@@ -1,0 +1,48 @@
+{
+  "id": "t0569",
+  "work": {
+    "title": "KAKHOL JINNA SAPSETNA."
+  },
+  "language": "thadou",
+  "title": "KAKHOL JINNA SAPSETNA.",
+  "firstLine": "Ka kholjin na sapset na mun,",
+  "verses": [
+    [
+      "Ka kholjin na sapset na mun,",
+      "Lungdon twisanglen kinong,",
+      "Panpi kangai ka Lhandampu,",
+      "Neihin huh in."
+    ],
+    [
+      "Ka damsung ni chom cha ahi,",
+      "Hetlou kah in jan mollep,",
+      "Setna meipi jing noija hin,",
+      "Nei huhhing in."
+    ],
+    [
+      "Ka damsung nikho manding dan,",
+      "Neihil jing in Lhandampu,",
+      "Ka phat hoilai hi Nang ding in,",
+      "Mang tang kate."
+    ],
+    [
+      "Leiset loupi naho sang in,",
+      "Na hoijoi ka lung sung a,",
+      "Sapsetna ling lukhuh jong chu,",
+      "Khuh jong le chun."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 52 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu nagam nalhung teng le,",
+    "Nei he jing in,",
+    "Leiset chonset asang taloi,",
+    "Ka doujou poi Pakai nunnem,",
+    "Jesu na gam nalhun tengle",
+    "Neihe jing in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 315",
+  "status": "active"
+}

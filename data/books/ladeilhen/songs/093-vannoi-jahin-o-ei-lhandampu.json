@@ -1,0 +1,46 @@
+{
+  "id": "t0610",
+  "work": {
+    "title": "VANNOI JAHIN O EI LHANDAMPU"
+  },
+  "language": "thadou",
+  "title": "VANNOI JAHIN O EI LHANDAMPU",
+  "firstLine": "Vannoija hin O Eilhandampu,",
+  "verses": [
+    [
+      "Vannoija hin O Eilhandampu,",
+      "Lungdong tah in ka um jinge,",
+      "Neipui jin na lampi lam’a,",
+      "O Eilhandampu."
+    ],
+    [
+      "Lungdon puldou le mitlhi lon’a",
+      "Genthei thoh a kaka na hi,",
+      "Pahbang molhen leiset gam hi,",
+      "Lung don kaka na,"
+    ],
+    [
+      "Ka ngaitah Pakai ang sung a chun,",
+      "Kikhen na thu seikit lou ding,",
+      "Kelngoi nou idiuva thi chu,",
+      "Lan vahchoi ute."
+    ],
+    [
+      "Valpa ahsi Lhandampu Lalmang,",
+      "Kalung sung set thim lah ahin,",
+      "Hungvah in na lampi theng tah,",
+      "Chu kamu na din,"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 93 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thina lui neipui gal kaijin,",
+    "Kale maona gal lam’a khun,",
+    "Goldei ikikhenpi ho toh,",
+    "Kipah in leng tau te."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.19.",
+  "status": "active"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t0224",
+  "work": {
+    "title": "I-NATOH ICHAISOH TENG"
+  },
+  "language": "thadou",
+  "title": "I-NATOH ICHAISOH TENG",
+  "firstLine": "I natoh ichaisoh teng,",
+  "verses": [
+    [
+      "I natoh ichaisoh teng,",
+      "Nisa hung lhum loi tading;",
+      "Chu teng lung lengvai lung mong tading,",
+      "Van le lei Pakai vang chun;",
+      "Eihin ban kaithou dingu,",
+      "Zion mol’a ikimu to diu"
+    ],
+    [
+      "Dam kokhuh thuh thim noiya,",
+      "Khopi huinun gin kichan;",
+      "Muthim in eium kimvel jingui,",
+      "Hinla Jesun eipui nai;",
+      "Sun nivah hoi nom’a din,",
+      "Leiset huipi nun kit lou na a."
+    ],
+    [
+      "I-lungu kicha hen lang,",
+      "Imitlhiu long jeng jongle;",
+      "Leiset lung ngaiyin dim jong leu hen,",
+      "I Pakai hung kittei ding;",
+      "In lama eipui tou ding,",
+      "Chuteng genthei kihe talou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 224 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu a ikimu diu, chua ikimu to diu,",
+    "Eilhatpau mel iput diu;",
+    "Chu gam nom hoitah a chun",
+    "Ikimu to cheh diu, chua ikimu to diu,",
+    "Aloupina ichan ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d.",
+  "status": "active"
+}

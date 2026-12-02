@@ -1,0 +1,52 @@
+{
+  "id": "t0408",
+  "work": {
+    "title": "CHRISTA CHONDAN PHA KAMU HI"
+  },
+  "language": "thadou",
+  "title": "CHRISTA CHONDAN PHA KAMU HI",
+  "firstLine": "Christa chondan pha kamu hi,",
+  "verses": [
+    [
+      "Christa chondan pha kamu hi,",
+      "Kipana la sang ting;",
+      "Ama keiya ahijeh-in,",
+      "Kipa la kasah ding."
+    ],
+    [
+      "Christa I-Thempu Leng chungnung,",
+      "I-Themgao loupi pen,",
+      "Thempu Lal chungnung van'a um,",
+      "Laltouna ana a chun."
+    ],
+    [
+      "Pathen jouse Pathen ahi,",
+      "Leng jouse leng chungnung;",
+      "Kei din nisa vah bang ahi,",
+      "Hinna le damtheina."
+    ],
+    [
+      "Christa kei din hinna ahi,",
+      "Kei dia thia thoukit chu;",
+      "Athisan lu eitopeh tai,",
+      "Ka deilhen pen ahi."
+    ],
+    [
+      "Christa ka ijakai ahi,",
+      "Ka lhamonna pen jong;",
+      "Ama kahinna bulpi pen,",
+      "Ka kipana lukhuh."
+    ]
+  ],
+  "source": "Houbungla, hymn 408 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa chondan pha kamu hi,",
+    "Kipah-in la sang ting;",
+    "Ama keiya ahijeh a,",
+    "Kipa la kasah ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

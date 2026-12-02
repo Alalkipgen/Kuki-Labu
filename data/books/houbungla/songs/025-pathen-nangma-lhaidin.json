@@ -1,0 +1,45 @@
+{
+  "id": "t0025",
+  "work": {
+    "title": "PATHEN NANGMA LHAIDIN"
+  },
+  "language": "thadou",
+  "title": "PATHEN NANGMA LHAIDIN",
+  "firstLine": "Pathen Nangma lhai din,",
+  "verses": [
+    [
+      "Pathen Nangma lhai din,",
+      "Ka kaikhom kit tauve;",
+      "Nei nung sun lou jenun Pathen,",
+      "Ka chonset jeng vangun."
+    ],
+    [
+      "Ka chonset apumpi,",
+      "Ka hinpoi na hengah;",
+      "Na ngaidam ding le sop theng din,",
+      "Na kom ka hin bel-e."
+    ],
+    [
+      "Ka chonset sim thei lou,",
+      "Sapset thei ka hiuve;",
+      "Hijong le Nangma mi lungset,",
+      "Hat jon sumang soh-in."
+    ],
+    [
+      "Hijeh chun ka taonau,",
+      "Ngaiyin lung theng homin;",
+      "Leiset lung ngai sumang soh-in,",
+      "Chonphat lung nei peuvin."
+    ],
+    [
+      "Pathen hou tha nom chu,",
+      "Vangpha le nom chungnung;",
+      "Athi teng vanna cheng jing ding,",
+      "Van muntheng nom laiya."
+    ]
+  ],
+  "source": "Houbungla, hymn 25 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "solfa": "Doh is A.sₗ",
+  "status": "active"
+}

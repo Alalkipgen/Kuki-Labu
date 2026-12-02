@@ -1,0 +1,46 @@
+{
+  "id": "t0240",
+  "work": {
+    "title": "LA TAH A KHOPI HUI NUNG GAL'A"
+  },
+  "language": "thadou",
+  "title": "LA TAH A KHOPI HUI NUNG GAL'A",
+  "firstLine": "La tah-a khopi hui nung gal’a,",
+  "verses": [
+    [
+      "La tah-a khopi hui nung gal’a,",
+      "Thimpi ajing;",
+      "Tonsot kipana vah alange,",
+      "Sun sangin avah joi."
+    ],
+    [
+      "La tah-a twipi nong gal lam’a,",
+      "Ngaite kaita;",
+      "Ngaite sei sana khopi hoi chu,",
+      "Loupia ilhun cheh diu."
+    ],
+    [
+      "La tah-a phaicham gal lam’a khun,",
+      "Kinepna um;",
+      "Eiho jong ama ho umna a,",
+      "Ikikhop kimsoh diu."
+    ],
+    [
+      "O numnom le kipa lenna a,",
+      "O ni loupi;",
+      "Chua genthei mitlhi long jouse,",
+      "Jesun theh hulta ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 240 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chua lungdon nat, kikhen kit,",
+    "Um talou hel ding;",
+    "Chu luigal a ngaicheng kimsoh ding,",
+    "Chu a ichenkhom diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "t0709",
+  "work": {
+    "title": "NGAILUT NA THENG"
+  },
+  "language": "thadou",
+  "title": "NGAILUT NA THENG",
+  "firstLine": "Ngailut na theng le chungnung pen,",
+  "verses": [
+    [
+      "Ngailut na theng le chungnung pen,",
+      "Van kipana leiya hung,",
+      "Na chen'a thei din nei sem’un,",
+      "Lungset na Lallukhuh chun,",
+      "Jesu Nangma lungset na hi,",
+      "Ngailut na thengtah ahi,"
+    ],
+    [
+      "Na mi ngailut na Lhagao-Theng,",
+      "Genthei jouse lung sung a,",
+      "Nangma kanei jeng na diu-vin,",
+      "Gotsa olna nei-peuvin,",
+      "Hatchungnung neihung puidoh un,",
+      "Na lungset na chang cheh din."
+    ],
+    [
+      "Na thilsem thah kei ho jouse,",
+      "Theng tah le nolna beihel,",
+      "Sochat na dih neimu sah un,",
+      "Nang a kon dih tah a chun,",
+      "Loupi tah a kikhel jing ding,",
+      "Van mun loupi ilhun kah-sen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 192 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sochat na Thupha neipeo-ve.",
+    "Angaicha jouse lung a."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

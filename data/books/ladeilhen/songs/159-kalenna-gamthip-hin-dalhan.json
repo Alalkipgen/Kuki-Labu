@@ -1,0 +1,47 @@
+{
+  "id": "t0676",
+  "work": {
+    "title": "KALENNA GAMTHIP HIN DALHAN"
+  },
+  "language": "thadou",
+  "title": "KALENNA GAMTHIP HIN DALHAN",
+  "firstLine": "Ka lenna gamthip hin dalhan,",
+  "verses": [
+    [
+      "Ka lenna gamthip hin dalhan,",
+      "Van Jerusalem thah nom’a;",
+      "Itih le kei jong kalhung dem?",
+      "Na tonsot gam in nom’a."
+    ],
+    [
+      "Kelngoite lenna mun loupi,",
+      "Ngaiyin nitin’in kamaove;",
+      "O Lhagao Theng hung lenglhan lang,",
+      "Na gam’a neipui lut’in."
+    ],
+    [
+      "Kotpi gin ngei chu ahongun,",
+      "Agin ngei chun kalung aleng;",
+      "Mitheng jouse lenna gam’a O,",
+      "Kei jong len ding kanom."
+    ],
+    [
+      "Chu mun’a chun Pakai deitah,",
+      "Amel nisa em banga em;",
+      "A-em chun kei eisalvah sel’e,",
+      "Kum khoa damna dingin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 159 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O ka ngai kikhen louna",
+    "Van in nom’a,",
+    "Hinna twi alonge;",
+    "Lhatdam chaten adon’un,",
+    "Kum khoa hinna changta."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.219",
+  "status": "active"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "t0574",
+  "work": {
+    "title": "TONG UTE CHRISTA DING IN"
+  },
+  "language": "thadou",
+  "title": "TONG UTE CHRISTA DING IN",
+  "firstLine": "Tong ute Christa ding in,",
+  "verses": [
+    [
+      "Tong ute Christa ding in,",
+      "Tonsot a khovah na mun,",
+      "Veovin mei gal’a,",
+      "Leiset mit a muphah lou,",
+      "Chua kicham na lui long,",
+      "Veovin mei gal’a."
+    ],
+    [
+      "Christa'n eipan piuvin te,",
+      "Lhepna luijin long jong le,",
+      "Veovin meigal’a,",
+      "Chonset thimpi jing jong le,",
+      "Eihuh ding ken kahenai,",
+      "Veovin mei gal’a."
+    ],
+    [
+      "Lhepna twi kinong gal’a,",
+      "Eihuh ding ken kanei nai,",
+      "Veovin mei gal’a,",
+      "A gam emnom laija din,",
+      "Akihong tai Van khopi,",
+      "Veovin mei gal’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 57 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na kal son un,",
+    "Van gam geijin(2)",
+    "Veuvin meipi gal'a,",
+    "Chu che gam tolpi sung a,",
+    "Phat khat teng ilhun kim diu,",
+    "Veovin mei gal’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.327.",
+  "status": "active"
+}

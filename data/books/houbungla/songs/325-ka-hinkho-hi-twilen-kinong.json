@@ -1,0 +1,46 @@
+{
+  "id": "t0325",
+  "work": {
+    "title": "KA HINKHO HI TWILEN KINONG"
+  },
+  "language": "thadou",
+  "title": "KA HINKHO HI TWILEN KINONG",
+  "firstLine": "Ka hinkho hi twilen kinong,",
+  "verses": [
+    [
+      "Ka hinkho hi twilen kinong,",
+      "Bangin huipin alet’e;",
+      "Kiselna ding mun kahol’e,",
+      "Pathen khut lim kahol’e."
+    ],
+    [
+      "Gim le hesoh toh jeng jong leng,",
+      "Ka dinga inlam ngaina;",
+      "Ken engbolna sang chomlou ding,",
+      "Lungset kouna bou sang ding."
+    ],
+    [
+      "Ka melma ten eidou jongle.",
+      "Satan’in thaje jongle;",
+      "Pathenin eiching jing nante,",
+      "Satanin eijou lou ding."
+    ],
+    [
+      "Chomkhat leiya Cross pu jong leng,",
+      "Setna huipi toh jong leng;",
+      "Ka lhagao Pakai khut’a um,",
+      "Pan acha eilha lou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 325 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kei eisel ding, kei eisel ding,",
+    "Twi le huipi phahlou na a;",
+    "Kei eisel ding, kei eisel ding,",
+    "Pathen khut’in eisel ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

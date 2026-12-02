@@ -1,0 +1,48 @@
+{
+  "id": "t0130",
+  "work": {
+    "title": "LHUMLAM GAM A KONIN"
+  },
+  "language": "thadou",
+  "title": "LHUMLAM GAM A KONIN",
+  "firstLine": "Lhum lam gam'a konin,",
+  "verses": [
+    [
+      "Lhum lam gam'a konin,",
+      "Thu ahung thang lhunge;",
+      "Hichu Christa lama tah panna thu ahi,",
+      "Ahung kitol tol’in;",
+      "Thing lhangin lan asai,",
+      "Christa lama dettah a tahpanna thu ahi."
+    ],
+    [
+      "Ngaiyuvin O gin chu,",
+      "Leiset hot ling soh O;",
+      "Hichu Christa lama tahpanna thu ahi,",
+      "Hangtah in tong panun;",
+      "Kiginnan kho sam’un,",
+      "Christa lama dettah a tahpanna thu ahi."
+    ],
+    [
+      "Khangdong tha ka pan’ui,",
+      "Tunin Jesu angah;",
+      "Hichu Christa lama tahpanna thu ahi,",
+      "Athupha phong leute;",
+      "Vannoi mi gam jousea,",
+      "Christa lama dettah a tahpanna thu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 130 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gal jona dingin, (2)",
+    "Pakaiyin kho asam’e,",
+    "Athun chonnu hite;",
+    "Gam lo loitau hite,",
+    "Christa lama dettah a;",
+    "Tahpanna thu ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭, sₗ",
+  "status": "active"
+}

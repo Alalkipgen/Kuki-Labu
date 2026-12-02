@@ -1,0 +1,40 @@
+{
+  "id": "t0155",
+  "work": {
+    "title": "NISUN VAH A CHUN CHEN NIPI VAH A CHUN"
+  },
+  "language": "thadou",
+  "title": "NISUN VAH A CHUN CHEN NIPI VAH A CHUN",
+  "firstLine": "Nisun vah a chun chen, nipi vah a chun,",
+  "verses": [
+    [
+      "Nisun vah a chun chen, nipi vah a chun,",
+      "Jinga pahcha pah le janlai dai lhah in;",
+      "Nitin in masonin dettah in pangun,",
+      "Lam tinna Jesu juijin."
+    ],
+    [
+      "Sun nisat emlai le, janlai muthimin,",
+      "Chamkang lou noulai le chuhlai go lonin;",
+      "Aman nakou ngaiyun asei thun nung un,",
+      "Lam tin’ah Jesu jui in."
+    ],
+    [
+      "Nisa vah emlai le thimpi jing a jong,",
+      "Khopi hui nunna le lungdon nah a jong;",
+      "Ami ngailut gingchan akhon ni geiyin,",
+      "Anung lhaso lou jen in."
+    ]
+  ],
+  "source": "Houbungla, hymn 155 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jui un keiman jong kajui-e,",
+    "Jui un niti’in jui un;",
+    "Aman napui le na channa,",
+    "Juijin Jesu chu alam tinnah."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

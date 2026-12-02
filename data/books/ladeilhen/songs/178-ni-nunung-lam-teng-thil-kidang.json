@@ -1,0 +1,48 @@
+{
+  "id": "t0695",
+  "work": {
+    "title": "NI NUNUNG LAM TENG THIL KIDANG"
+  },
+  "language": "thadou",
+  "title": "NI NUNUNG LAM TENG THIL KIDANG",
+  "firstLine": "Ni nunung lam teng thil kidang hung soh ding,",
+  "verses": [
+    [
+      "Ni nunung lam teng thil kidang hung soh ding,",
+      "Vetnom, datmo leh hetlou kidang hung soh ding,",
+      "Vetnom, datmo leh hetlou kidang ho,",
+      "Nidan tin'a hungsoh jing ding."
+    ],
+    [
+      "Keima gamnai teng neipap kiloset hung pung ding.",
+      "Kilung tona le dei le ngai hung chom ding;",
+      "Vai khat le vaikhat hung kidou to ding,",
+      "Thunoh lungjin nan lei lo ding."
+    ],
+    [
+      "Keima gam naiteng kami Israel kahin khop ding,",
+      "Gamtin’a soh bul’a atham nauva kon;",
+      "Gam lungset um chu hung kile kit ding,",
+      "Vannoiya hung thangsoh loi ding."
+    ],
+    [
+      "Pakai Pathenin athutheng bua eihil bang un,",
+      "Vannoiya cham le lungmonna um talou;",
+      "Nitin thilsoh le thuthang ho jousen,",
+      "Agam nai dan eihil jing’ui."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 178 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kiging’un kigouvin,",
+    "Pakai hungna ding nikho anai;",
+    "Kiging jingun aphat ding kihelou,",
+    "Khodah-un vejingun,(2)",
+    "Ahung nading lam chu;",
+    "Galdot jingun hung tei ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 338",
+  "status": "active"
+}

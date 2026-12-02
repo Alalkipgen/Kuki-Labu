@@ -1,0 +1,52 @@
+{
+  "id": "t0243",
+  "work": {
+    "title": "VAN MUN LOUPI NOM CHUNG A KHUN"
+  },
+  "language": "thadou",
+  "title": "VAN MUN LOUPI NOM CHUNG A KHUN",
+  "firstLine": "Van mun loupi nom chunga khu,",
+  "verses": [
+    [
+      "Van mun loupi nom chunga khu,",
+      "I-ngaiteu chengse chu cheng;",
+      "Amaho toh chengkhom ding chun,",
+      "Leiset thilse pailhauvin."
+    ],
+    [
+      "Tonsot in nom loupia chengte,",
+      "Insung khat cheng ahiuve;",
+      "Chu in nom loupia chu cheng din,",
+      "Chitin namtin akouve."
+    ],
+    [
+      "Eihuhhingpau loupi thina,",
+      "Ngailutna thu seileuvin;",
+      "Leiset nikho kemlai sung hin,",
+      "Tahsan um angailutna."
+    ],
+    [
+      "Khat chengin ichemang jingui,",
+      "Insung mi akem jingin;",
+      "Insung mijouse akemin,",
+      "Anunung ilunghel’e,"
+    ],
+    [
+      "Vannoi leiset abei nileh,",
+      "Tonsot van mun noma chun;",
+      "I-inko ngaite chengseu toh,",
+      "Kimin icheng khomna dem ?"
+    ]
+  ],
+  "source": "Houbungla, hymn 243 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vannoi leiset abei nungle,",
+    "Olle in nom hoiya chun;",
+    "Mitheng te lenna gam nom chu,",
+    "Van in a ichen ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A flat mₗ",
+  "status": "active"
+}

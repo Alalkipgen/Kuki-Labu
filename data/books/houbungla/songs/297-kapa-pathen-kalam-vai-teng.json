@@ -1,0 +1,45 @@
+{
+  "id": "t0297",
+  "work": {
+    "title": "KAPA PATHEN KALAM VAI TENG"
+  },
+  "language": "thadou",
+  "title": "KAPA PATHEN KALAM VAI TENG",
+  "firstLine": "Kapa Pathen kalamvai teng.",
+  "verses": [
+    [
+      "Kapa Pathen kalamvai teng.",
+      "Kalung sunga lam neihil’in;",
+      "Nangma thu bou ken ngah inge,",
+      "“Nang lung hinge,”"
+    ],
+    [
+      "Gentheiya kachang lhat tengle,",
+      "Goldei jouse umji talou;",
+      "Nang bou ka kingaina nahi,",
+      "“Nang lung hinge.”"
+    ],
+    [
+      "Ka ngaiye kalung hesoh teng,",
+      "Lhagao Theng eilhamon dingin;",
+      "Vo ka-Pathen Nang ka ngansei,",
+      "“Nang lung hinge.”"
+    ],
+    [
+      "Thinan kamit asin tengle,",
+      "Ka vangam ken hinjon tange;",
+      "Luigal gam nom hungkai tange,",
+      "“Nang lung hinge.”"
+    ]
+  ],
+  "source": "Houbungla, hymn 297 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "“Nang lung hinge”, (2 vei)",
+    "Kalungin sei hen neihil’in;",
+    "“Nalung hinge.”"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

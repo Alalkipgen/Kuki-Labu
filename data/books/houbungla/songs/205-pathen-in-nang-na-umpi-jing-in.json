@@ -1,0 +1,46 @@
+{
+  "id": "t0205",
+  "work": {
+    "title": "PATHEN IN NANG NA UMPI JING IN"
+  },
+  "language": "thadou",
+  "title": "PATHEN IN NANG NA UMPI JING IN",
+  "firstLine": "Pathenin nang na umpi jingin,",
+  "verses": [
+    [
+      "Pathenin nang na umpi jingin,",
+      "Chonna ding chan nahil jingin;",
+      "Ahon lah-a naching jingin,",
+      "Pathenin umpin kimu kahsen."
+    ],
+    [
+      "Pathenin nang na umpi jingin,",
+      "Alhavingin nahui jingin;",
+      "Niseh Van an in navah-in,",
+      "Pathenin umpin kimu kahsen."
+    ],
+    [
+      "Pathenin nang na umpi jingin,",
+      "Na lungdon na jousea na hun;",
+      "Abante nin napom jingin,",
+      "Pathenin umpin kimu kahsen."
+    ],
+    [
+      "Pathenin nang na umpi jingin,",
+      "Na chunga akhut pei jing hen;",
+      "Thi na lungdon sumang soh hen,",
+      "Pathenin umpin kimu kahsen."
+    ]
+  ],
+  "source": "Houbungla, hymn 205 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ikimu kit kahsen,",
+    "Jesu keng khopi muh a;",
+    "Ikimu kit kahsen,",
+    "Pathenin umpin kimu kahsen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭ m",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0134",
+  "work": {
+    "title": "HUNGUN CHRISTIAN TE LUNGKHAT HIU HITIN"
+  },
+  "language": "thadou",
+  "title": "HUNGUN CHRISTIAN TE LUNGKHAT HIU HITIN",
+  "firstLine": "Hungun Christiante lungkhat hiu hitin,",
+  "verses": [
+    [
+      "Hungun Christiante lungkhat hiu hitin,",
+      "Seiphong leute sochatna Thupha;",
+      "Thinglhang gamsunga mi acheng jouse,",
+      "Satan bulpu’vin akum tu’ve."
+    ],
+    [
+      "Mi sangja hijat hinna Thu mulou,",
+      "Vetem tauvin akihen nau bul;",
+      "Bulpu ngaiton lang i-nop pailhauvin;",
+      "Gasut lham ute bulpute chu."
+    ],
+    [
+      "Hungun sopite lungthah sem’utin,",
+      "Chalsahna din Pakai Jesu gam;",
+      "Kihabol cheh un tantih neilouvin,",
+      "Niloupi nia pam chanlou na din."
+    ]
+  ],
+  "source": "Houbungla, hymn 134 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hungun Christiante itha gomtou tin,",
+    "Sumang dingin idou Satan hat;",
+    "Hungun Christiante tha gomtou hitin,",
+    "I thahat pennau Jesu umna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

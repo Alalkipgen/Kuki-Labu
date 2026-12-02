@@ -1,0 +1,44 @@
+{
+  "id": "t0217",
+  "work": {
+    "title": "PATHEN THIL KIDANG BOL PACHATNA CHANG HEN"
+  },
+  "language": "thadou",
+  "title": "PATHEN THIL KIDANG BOL PACHATNA CHANG HEN",
+  "firstLine": "Pathen thil kidang bol pachatna chang hen,",
+  "verses": [
+    [
+      "Pathen thil kidang bol pachatna chang hen,",
+      "Achapa changkhat chu eihinpe tauve;",
+      "Chonse lhatna din ahinna ape tai,",
+      "Mitin lut theina dia hinna kot hongta,"
+    ],
+    [
+      "Lhatdam chamkimna hi thisan vang ahi,",
+      "Atahsan jouse dia Pathen thutep chu;",
+      "Chonse pen hijong le atahsan poule,",
+      "Jesu Christa ngaidamna chu chang tei ding."
+    ],
+    [
+      "Thil loupi kidang eiho eihil tauve,",
+      "Jesu Christa vanga kipah ihiuve;",
+      "Tu sanga theng jo, loupi, chule sang joa,",
+      "Huhhing kidang Jesu mel imu dingu."
+    ]
+  ],
+  "source": "Houbungla, hymn 217 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vahchoiyun, vahchoiyun,",
+    "Pathen thusei ngaiyun,",
+    "Vahchoiyun, vahchoiyun,",
+    "Kipah thanom tah-in;",
+    "Jesu Christa jal’in",
+    "Pa henga hungun,",
+    "Loupi pachat jouse",
+    "Pakaiya hihen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

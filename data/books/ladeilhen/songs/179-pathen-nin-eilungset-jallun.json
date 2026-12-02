@@ -1,0 +1,46 @@
+{
+  "id": "t0696",
+  "work": {
+    "title": "PATHEN NIN EILUNGSET JALLUN"
+  },
+  "language": "thadou",
+  "title": "PATHEN NIN EILUNGSET JALLUN",
+  "firstLine": "Pathen’in eilungset jal’un,",
+  "verses": [
+    [
+      "Pathen’in eilungset jal’un,",
+      "Phat chomkhat din ileng khom’un",
+      "Tun kikhenna ni alhung tai,",
+      "Ka lhauve damsel cheh-uvin."
+    ],
+    [
+      "Sopi ngaite kikhen nung teng,",
+      "Molle lhangin eikhen jong leu",
+      "I ki lungset nau mil pou te,",
+      "Lungset jing Valpan vah jing hen."
+    ],
+    [
+      "O sopi deite kilhah nan,",
+      "Ban jallin chibai ka bollui,",
+      "I mo-nau ki ngaidam’u te,",
+      "Pathen vang peh ichanna diu."
+    ],
+    [
+      "Sopite kikhen jong leu hen,",
+      "Ngailut nan eikan khom jing hen",
+      "Leiya kimu hih jong leu hen",
+      "Van gum’a din kinem’u te."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 179 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phat chomkhat kikhen jong leu hen",
+    "Khatvei ikimu to kit diu,",
+    "Pathen’in eiching jingu hen",
+    "I kimu to kit kah seuvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 261",
+  "status": "active"
+}

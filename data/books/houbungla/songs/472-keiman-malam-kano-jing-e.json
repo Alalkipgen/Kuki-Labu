@@ -1,0 +1,46 @@
+{
+  "id": "t0472",
+  "work": {
+    "title": "KEIMAN MALAM KANO JING E"
+  },
+  "language": "thadou",
+  "title": "KEIMAN MALAM KANO JING E",
+  "firstLine": "Keiman malam kano jing e,",
+  "verses": [
+    [
+      "Keiman malam kano jing e,",
+      "Niseh in kama chal jing e,",
+      "Ka tao jinge machalna din,",
+      "Nei dinsah in mun chungnung a."
+    ],
+    [
+      "Ka lungin lung olna neiloii,",
+      "Lung genthei le kichat mun’a,",
+      "Ka chen na ding innom tah chu,",
+      "Kalung tupna mun chung nung a."
+    ],
+    [
+      "Hesoh le genthei na gal’a,",
+      "Van gam nom kicholdo na a,",
+      "Lung ol le chamna aum’e,",
+      "Mun nom chungnung Pakai kom’a."
+    ],
+    [
+      "Ka nga jing mun nom chungnung chu,",
+      "Thohgim le hahsa toh jong leng,",
+      "Vahchoi na lan chung gam athong,",
+      "Mun nom’a Pakai neipui-jin."
+    ]
+  ],
+  "source": "Houbungla, hymn 472 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Neiphong in lang neidin sah in,",
+    "Tahsan in gamnom mung kate,",
+    "Lungset kipa vah umna mun,",
+    "Nei dinsah in mun chungnung a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

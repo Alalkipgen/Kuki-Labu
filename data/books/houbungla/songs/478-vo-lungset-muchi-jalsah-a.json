@@ -1,0 +1,43 @@
+{
+  "id": "t0478",
+  "work": {
+    "title": "VO LUNGSET MUCHI JALSAH A"
+  },
+  "language": "thadou",
+  "title": "VO LUNGSET MUCHI JALSAH A",
+  "firstLine": "Vo, lungset muchi jalsah a,",
+  "verses": [
+    [
+      "Vo, lungset muchi jalsah a,",
+      "Lou len bol nang ho,",
+      "Muchi chu hung khangtou vin tin,",
+      "Aga pha na-at ding."
+    ],
+    [
+      "Mitlhi pum hijong le tu-vin,",
+      "Muchi chu hing tei ding,",
+      "Atoh hah jong le mangpon te,",
+      "Pa gasah ding jal’in."
+    ],
+    [
+      "Pathen chang at gopkhom lhung ding,",
+      "Tong le gim ho jo teng,",
+      "Paolou kipan sana at un,",
+      "Khomkim tau-vin nate."
+    ]
+  ],
+  "source": "Houbungla, hymn 478 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jing le thai le",
+    "nalam lhah a,",
+    "Thutep muchi",
+    "llhah chu,",
+    "Aga min ho",
+    "molle phai-ja,",
+    "Achaina kigom ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

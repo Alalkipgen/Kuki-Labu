@@ -1,0 +1,45 @@
+{
+  "id": "t0077",
+  "work": {
+    "title": "KA LHAGAO HINNA DIN JESU"
+  },
+  "language": "thadou",
+  "title": "KA LHAGAO HINNA DIN JESU",
+  "firstLine": "Ka lhagao hinna din Jesu,",
+  "verses": [
+    [
+      "Ka lhagao hinna din Jesu,",
+      "Cross chunga kiphal in athi;",
+      "Nat athoh-e kei damna din,",
+      "Sei sangin eilungset."
+    ],
+    [
+      "Alung donna athoh theiyin,",
+      "Kineo sah in gim athoh-e;",
+      "Hin kemlou inei theina din,",
+      "Sei sangin eilungset."
+    ],
+    [
+      "Jesun ilung monna dingun,",
+      "Pathen hengah eitao peh ui;",
+      "Athisanin eilhat tauve,",
+      "Sei sangin eilungset."
+    ],
+    [
+      "Einai komle kalung kipah,",
+      "Olna kichat louna eipei;",
+      "Ama a kinepna thonlou,",
+      "Sei sangin eilungset'e."
+    ]
+  ],
+  "source": "Houbungla, hymn 77 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A sei sangun eilungset joi, (2)",
+    "Na satah in keima eilungsetne;",
+    "Jesun eilungset e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

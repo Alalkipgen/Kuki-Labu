@@ -1,0 +1,50 @@
+{
+  "id": "t0661",
+  "work": {
+    "title": "GAM NILHUM LOUNA VAN GAMA"
+  },
+  "language": "thadou",
+  "title": "GAM NILHUM LOUNA VAN GAMA",
+  "firstLine": "Gam ni lhum louna Van gama,",
+  "verses": [
+    [
+      "Gam ni lhum louna Van gama,",
+      "Van Mi thengten vai ahom’un;",
+      "Hallelujah Amen’in vai ahom’un,",
+      "Laltouna kimvel’in asauve;",
+      "Vahchoi la asauve."
+    ],
+    [
+      "Atheng pen’in aloupi pen,",
+      "Tiuvin bazza to kitoh-in;",
+      "Loupina le vahchoina chu changta hen,",
+      "Ti- in Vantil O ngei tah te chun;",
+      "Tang louvin kipah un."
+    ],
+    [
+      "Kumkho a Pakai chungnung pen,",
+      "Noimi ten jong pah- u hite;",
+      "I O nei chasun sun nun vahchoiyute,",
+      "Pakai lungset um nuina dingin;",
+      "Kipah - in la saute."
+    ],
+    [
+      "Noiya kipa la isah un,",
+      "Van mitheng akipah jiuve;",
+      "Kipah uvin tin Vantil thengte ho chun,",
+      "Hallelujah ti - in pahchaute;",
+      "Pakai vahchoi dingin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 144 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hallelujah(3) Amen’in la asauve,",
+    "Achoina chu Hallelujah Amen ti - in;",
+    "Aloupi -in atheng pen’e (2),",
+    "Hallelujah tiuvin van lam sangun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 135",
+  "status": "active"
+}

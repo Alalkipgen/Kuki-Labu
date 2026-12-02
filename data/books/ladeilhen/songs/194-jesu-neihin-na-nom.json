@@ -1,0 +1,45 @@
+{
+  "id": "t0711",
+  "work": {
+    "title": "JESU NEIHIN NA NOM"
+  },
+  "language": "thadou",
+  "title": "JESU NEIHIN NA NOM",
+  "firstLine": "Jesu nei hin na nom,",
+  "verses": [
+    [
+      "Jesu nei hin na nom,",
+      "Kipa na thuguh chu,",
+      "Ka Lhagao monna eipei,",
+      "Jesu neibou kipana."
+    ],
+    [
+      "Jesu ka nei hi seichoi,",
+      "Leng e vannoi jah,",
+      "Tahsan nan kamuchen tai,",
+      "Athina mel Cross chung a."
+    ],
+    [
+      "Jesu nei hin na nom,",
+      "Mihao ten nei jou lou,",
+      "Miching hon ahe them poi,",
+      "Koijeh a dangchah hintem."
+    ],
+    [
+      "Van Canan ka in ding,",
+      "Leiset kakhol jin na,",
+      "Aigupta ahah ta loi,",
+      "Ka Lal Jesu neipui jin"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 194 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu nei , chihna bulpi,",
+    "Jesu nei haona bukim,",
+    "Jesu nei chu vannoi ,",
+    "Toh kikhen na."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

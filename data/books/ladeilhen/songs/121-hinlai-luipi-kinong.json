@@ -1,0 +1,46 @@
+{
+  "id": "t0638",
+  "work": {
+    "title": "HINLAI LUIPI KINONG"
+  },
+  "language": "thadou",
+  "title": "HINLAI LUIPI KINONG",
+  "firstLine": "Hinlai luipi kinong gal lama chun,",
+  "verses": [
+    [
+      "Hinlai luipi kinong gal lama chun,",
+      "Kalungdei gam emhoi chu aum;",
+      "Kangahlel ngeiye Lhandampu lenna,",
+      "Nom lengkhom ding lhatdam ngaite to."
+    ],
+    [
+      "Kangai lheh e Pakai lunghel nihin,",
+      "Lungset’in chu gam neimusah in;",
+      "O hung emselin kalung sunga hin,",
+      "Chuteng lengthei ken ka- bang tange"
+    ],
+    [
+      "Tuhin eingah jing ngui kagol ngaiten,",
+      "Lhandampu lenna zion a chun;",
+      "O itih le keijong kaga lhung dem?",
+      "Deicheng to kikhen louna Zion."
+    ],
+    [
+      "Neihung puiyin lang O ei Lhandampu,",
+      "Kamaona gamthip muna konin;",
+      "Jon jingin ting kelngoinou Leng lenna,",
+      "O kikhen louna tonsot Khol mun."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 121 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nei lhut’in lang O Pakai dei um,",
+    "Lily pahna namuntheng hoi chu;",
+    "O itih le keijong kalhun dem?",
+    "Lhandampu mun sem kikhen louna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 71",
+  "status": "active"
+}

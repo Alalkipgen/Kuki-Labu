@@ -1,0 +1,45 @@
+{
+  "id": "t0278",
+  "work": {
+    "title": "VEN LHANDAMPU CALVARY CROSS CHUNG A"
+  },
+  "language": "thadou",
+  "title": "VEN LHANDAMPU CALVARY CROSS CHUNG A",
+  "firstLine": "Ven Lhandampu Calvary Cross chunga,",
+  "verses": [
+    [
+      "Ven Lhandampu Calvary Cross chunga,",
+      "Nang le kei din genthei athoh tai;",
+      "Lungset tah-in nang nakou ngaiyin,",
+      "Tahsanin sangin."
+    ],
+    [
+      "I chonsetnau jouse asoptheng tai,",
+      "Lhatdam ichan theina dinguvin;",
+      "Jesun hinna kot chu ahong tai,",
+      "Tahsanin sangin."
+    ],
+    [
+      "Ven Lhandampu lhan’a kon athoutai,",
+      "Aheng jonin mun a on-lai hin;",
+      "Mai lhaisel’a nang na lhamon ding,",
+      "Tahsanin sangin."
+    ],
+    [
+      "Tun chung van nom’a Jesu acheng tai,",
+      "Gentheite hesohna ve jingin;",
+      "Nang jong chu gama napui tou ding,",
+      "Tahsanin sangin."
+    ]
+  ],
+  "source": "Houbungla, hymn 278 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tahsan in sangin, (2 vei)",
+    "Cross chunga hinna twi alonge,",
+    "Tahsanin sangin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

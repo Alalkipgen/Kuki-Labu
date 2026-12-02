@@ -1,0 +1,46 @@
+{
+  "id": "t0118",
+  "work": {
+    "title": "NAGA CHE NAM NANGMA JESU HENGA CHU"
+  },
+  "language": "thadou",
+  "title": "NAGA CHE NAM NANGMA JESU HENGA CHU",
+  "firstLine": "Nagache nam nangma Jesu henga chun,",
+  "verses": [
+    [
+      "Nagache nam nangma Jesu henga chun,",
+      "Athisan in na kisop theng nam ?",
+      "A milungsetna chu na kinem nam nang?",
+      "Athisan in na kisop theng nam?"
+    ],
+    [
+      "Niseh in Jesu koma na umjing nam?",
+      "Thisana na ki soptheng hinam?",
+      "Ama chu lungmona na neinam nangma,",
+      "Athisan in na kisop theng nam?"
+    ],
+    [
+      "Hung toh nantem ahung nile Moulang chun,",
+      "A thisan’a navon athen soh;",
+      "Phasadem nan tem nalha vana kaldin,",
+      "A thisanin na kisop theng nam ?"
+    ],
+    [
+      "Na chonset nen bena navon chu pailhan,",
+      "A thisan in kisil thengin tun;",
+      "Nang dingin hinna twidung khat alonge,",
+      "Hia chun na chonset soptheng tan."
+    ]
+  ],
+  "source": "Houbungla, hymn 118 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Athisan … thenga chun,",
+    "Na chonset nasop theng soh nah em?",
+    "Navon nen chu kicheh a ngimsel soh nam?",
+    "A thisan chun na kisop theng soh nam?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. mₗ",
+  "status": "active"
+}

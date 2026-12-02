@@ -1,0 +1,39 @@
+{
+  "id": "t0011",
+  "work": {
+    "title": "EI HUHHING PAN EIPUILEN EICHING NAI"
+  },
+  "language": "thadou",
+  "title": "EI HUHHING PAN EIPUILEN EICHING NAI",
+  "firstLine": "Eihuhhingpan eipuilen eichingnai,",
+  "verses": [
+    [
+      "Eihuhhingpan eipuilen eichingnai,",
+      "Itobang hung lhung jongle kahoije,",
+      "Hui le go kithona'a eisel ding,",
+      "Akhut phang kom tong sunga."
+    ],
+    [
+      "Amilungset ban'in kei eikoi je,",
+      "Avan lungmon na thun eilha mon ne,",
+      "Pathen khut in eikoijin kahoije,",
+      "Akhut phang kom tong sunga."
+    ],
+    [
+      "Ami lungsetna ken sumil jou lou ding,",
+      "Ka Pathen toh eikhen jou ding umlou,",
+      "Itih chan hijong leh eilha lou ding,",
+      "Akhut phang kom tong sunga."
+    ]
+  ],
+  "source": "Houbungla, hymn 11 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Akhut phang kom tong sunga (2)",
+    "Itobang hung lhung jongle kahoije,",
+    "Akhut phang kom tong sunga."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

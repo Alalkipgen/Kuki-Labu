@@ -1,0 +1,46 @@
+{
+  "id": "t0529",
+  "work": {
+    "title": "CHAMKANGLOU NOULAI AHITAI."
+  },
+  "language": "thadou",
+  "title": "CHAMKANGLOU NOULAI AHITAI.",
+  "firstLine": "Chamkang lou nou lai ahitai,",
+  "verses": [
+    [
+      "Chamkang lou nou lai ahitai,",
+      "Theichang na jong anoutai,",
+      "Chi bang chun Lhenchom te jouse,",
+      "Pakai lem ding in nou kit hen."
+    ],
+    [
+      "Chulthei leihao pahcha jeng jong,",
+      "Phat chomcha khat ding jeng chan,",
+      "Namtui selin ahung pah in,",
+      "Namtin lung alhaisah soh ji."
+    ],
+    [
+      "Hijeh chun Sopi te hung un,",
+      "Leng Christa lunglhai ding in,",
+      "Gunchu tah in na tong ute,",
+      "Leiset hinkho abeikah in."
+    ],
+    [
+      "Phat loupi chu hung mang inte,",
+      "Gunchu le lung kinem’in,",
+      "Hung kigon phasa dem cheh in,",
+      "Pa Laltouna Theng a ding din."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 12 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hung un gel’un phat chedan hi,",
+    "Setna thisa tho phat ahitai,",
+    "Gam hung lhung ding kinem in,",
+    "Ngah jing u te phasadem cheh in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 136",
+  "status": "active"
+}

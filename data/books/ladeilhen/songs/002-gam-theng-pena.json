@@ -1,0 +1,55 @@
+{
+  "id": "t0519",
+  "work": {
+    "title": "GAM THENG PEN'A"
+  },
+  "language": "thadou",
+  "title": "GAM THENG PEN'A",
+  "firstLine": "Gamtheng pen’a Leng hung peng chu,",
+  "verses": [
+    [
+      "Gamtheng pen’a Leng hung peng chu,",
+      "Thangvan ahsi em in ajui-e,",
+      "Miching Ama jong ajinte chun,",
+      "Ahsi chu amu’ve,",
+      "Ken jong chu ahsi em nung chu juileng,",
+      "Pakai penna kho Bethlehem eilhut ding."
+    ],
+    [
+      "Ton Salem kho kotpi emhoi chu,",
+      "Eiho’a dingin ahong kittai,",
+      "Manna gamthip’a ana lengsa,",
+      "Van gam gou loding in,",
+      "Kipah’in saute Lengthah apengtai,",
+      "Leiset hi Tonsot langeiyin losoh hen."
+    ],
+    [
+      "Koiham alemlou ding Pakai,",
+      "Van Mitheng sangjan ahinlhau-ve,",
+      "Pakai ngaijin Van kho ahong tai,",
+      "Kap-in lei hin veuvin,",
+      "Thangvan ahsi jeng in jong hinjuiyin,",
+      "Apenna Bethlehem lhang eihin lhut tai."
+    ],
+    [
+      "Chung le noi mihem kidong ton,",
+      "Pakai pen thil jouse jong in phong,",
+      "Chung a cham leng noiya Sochatna,",
+      "Van le lei kilol ta,",
+      "Van khongpi ginghen lei hi kithing hen,",
+      "Chitin namtin’in Naosen Leng lem’ute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 2 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Bethlehem kalhun masangse-a.",
+    "Tanglouva ka che ding,",
+    "Sun ahsi em chun eipui jing inte,",
+    "Mary choilai naosen mel,",
+    "Ken kamu ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 74",
+  "status": "active"
+}

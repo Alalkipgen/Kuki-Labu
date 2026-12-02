@@ -1,0 +1,46 @@
+{
+  "id": "t0223",
+  "work": {
+    "title": "NISAT JINGNA GAM AUM E"
+  },
+  "language": "thadou",
+  "title": "NISAT JINGNA GAM AUM E",
+  "firstLine": "Nisat jingna gam aume,",
+  "verses": [
+    [
+      "Nisat jingna gam aume,",
+      "A gam sung vah jing jeng;",
+      "Itih chan’a ni lhum ngailou,",
+      "Avah a chu Jesu."
+    ],
+    [
+      "Cham lenna gam nom aume,",
+      "Thina twipi gal’a;",
+      "Khopi hui nun louna a chun,",
+      "Igou jouseu um hen."
+    ],
+    [
+      "In nom loupi tah atam’e,",
+      "Van in nom hoi tah chu;",
+      "Leiya i-ngailut te ho chun,",
+      "Eihung lamto dingu."
+    ],
+    [
+      "Leiset dalhah kal kangah lel,",
+      "Lei kem mang loi thei hi;",
+      "Chunga mitheng ho lah a chun,",
+      "Kalhah kal kangah lel"
+    ]
+  ],
+  "source": "Houbungla, hymn 223 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nun nem’a Cross iput le,",
+    "Lallukhuh isan ding;",
+    "Mitheng lah-a ichen teng",
+    "Tonsot’a ivah jing ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. mₗ",
+  "status": "active"
+}

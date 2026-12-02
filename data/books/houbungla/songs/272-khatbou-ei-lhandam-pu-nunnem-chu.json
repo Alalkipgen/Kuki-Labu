@@ -1,0 +1,40 @@
+{
+  "id": "t0272",
+  "work": {
+    "title": "KHATBOU EI LHANDAM PU NUNNEM CHU"
+  },
+  "language": "thadou",
+  "title": "KHATBOU EI LHANDAM PU NUNNEM CHU",
+  "firstLine": "Khat bou ahi Eilhandampu nunnem chu,",
+  "verses": [
+    [
+      "Khat bou ahi Eilhandampu nunnem chu,",
+      "Ama lungsetna kikan ihiuve;",
+      "Alungsetna chun eisuhal kit’u hen,",
+      "Meiyin kong hen mit kit louhel dingin."
+    ],
+    [
+      "Khat bou ahi Pakai ijen dingu chu,",
+      "Asei thu mangun juiyun nitinin;",
+      "Jabol’ute aponlap che nung juiyin,",
+      "Amintheng nunnom hen atonsot’in."
+    ],
+    [
+      "Khat bou ahi chungnungpen le loupipen,",
+      "Ama milungset chungnung neunnem pen;",
+      "Ja-tah in anung juiyin ponlap leh-un,",
+      "Tonsot in Amintheng nunnom hen."
+    ]
+  ],
+  "source": "Houbungla, hymn 272 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu minin sopite hunguvin,",
+    "Kun’u hite I-lamkaipau anga;",
+    "Kun’u hite A-ang sunga nemheuvin,",
+    "Aloupina ichoi-at kahseuvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

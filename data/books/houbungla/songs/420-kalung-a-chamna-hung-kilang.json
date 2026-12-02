@@ -1,0 +1,46 @@
+{
+  "id": "t0420",
+  "work": {
+    "title": "KALUNG A CHAMNA HUNG KILANG"
+  },
+  "language": "thadou",
+  "title": "KALUNG A CHAMNA HUNG KILANG",
+  "firstLine": "Kalung a chamna hung kilang(Chamna)",
+  "verses": [
+    [
+      "Kalung a chamna hung kilang(Chamna)",
+      "Kipana le olna langei (Langei)",
+      "Avel vel’in kasa jing e,",
+      "Pathen thilpeh chamna theng."
+    ],
+    [
+      "Cross chung a Christa cham lenna (Lenna)",
+      "Ka bat jouse aman asai (Asai)",
+      "Abul dang koiman phutdoh lou,",
+      "Chamna chu Pathen thilpeh."
+    ],
+    [
+      "Jesu ka Pakai ahinin (Pakai)",
+      "Kalung hi chamnan bou aloi (Aloi)",
+      "Aphat thei kemlou ka changtai,",
+      "Chamna theng Pathen thilpeh."
+    ],
+    [
+      "Jesua lungmong in kaum, (Ka-um)",
+      "Ama kom’a kasei chet teng le(Akom)",
+      "Chamna bou kanei ken kahei,",
+      "Chamna theng Pathen thilpeh."
+    ]
+  ],
+  "source": "Houbungla, hymn 420 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chamna theng pen,",
+    "Chunga kon thilpeh kidang (Chung a)",
+    "Aw, kidangtah kidang tah chamna,",
+    "Chamna theng Pathen thilpeh."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

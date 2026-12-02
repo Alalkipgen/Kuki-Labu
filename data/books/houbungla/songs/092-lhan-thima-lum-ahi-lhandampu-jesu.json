@@ -1,0 +1,36 @@
+{
+  "id": "t0092",
+  "work": {
+    "title": "LHAN THIMA LUM AHI LHANDAMPU JESU"
+  },
+  "language": "thadou",
+  "title": "LHAN THIMA LUM AHI LHANDAMPU JESU",
+  "firstLine": "Lhan thima lum ahi, Lhandampu Jesu;",
+  "verses": [
+    [
+      "Lhan thima lum ahi, Lhandampu Jesu;",
+      "Ni hunglhung ding ngah in Pakai Jesu."
+    ],
+    [
+      "Alhan ngau moh ahi, Lhandampu Jesu;",
+      "Khuhsin song moh ahin, Pakai Jesu."
+    ],
+    [
+      "Thinan ahenjou poi, Lhandampu Jesu;",
+      "Lhan sin song phujalta, Pakai Jesu."
+    ]
+  ],
+  "source": "Houbungla, hymn 92 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhan a konin athou tai,",
+    "A thahat in agalte jouvin;",
+    "Thina muthim gam jouvin ahung thoutai,",
+    "Tonsot loupi laltouna a tou dingin;",
+    "Athoutai, athou tai,",
+    "Halleluiyah athou tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s",
+  "status": "active"
+}

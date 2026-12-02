@@ -1,0 +1,43 @@
+{
+  "id": "t0539",
+  "work": {
+    "title": "KEIMA LEIJA KALENLAI HIN"
+  },
+  "language": "thadou",
+  "title": "KEIMA LEIJA KALENLAI HIN",
+  "firstLine": "Keima leija kalen lai hin,",
+  "verses": [
+    [
+      "Keima leija kalen lai hin,",
+      "Kalet kalal kathepdan chu seithei lou,",
+      "Sana dangka inhoi kidang,",
+      "Chutah chun ka Lhagao huhhing jou nadem?",
+      "Ohe! keima kahing jou tapoi."
+    ],
+    [
+      "Lazar leija alen lai hin,",
+      "Mihao pa dokhang noija anmal ho,",
+      "Kilo dingin kot a achei,",
+      "Ama phah chu mihaopan mun kidahta,",
+      "Ahinla Pathen in panpi na."
+    ],
+    [
+      "Mihao pan leiset dalhah a ,",
+      "Van gam pel’a meidil-a achephat in,",
+      "Lazar Abraham ang sung a,",
+      "Atou chu mun Lengpa akisih lheh e,",
+      "Ohe! keima kahing jou tapoi."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 22 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ahithei le O! Lazar kaleija hin,",
+    "Nakhut muh’a twi themkhat ,",
+    "Hinvat lhah sah in kaleiya hin,",
+    "Ohe! Keima kahing jou tapoi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 292.",
+  "status": "active"
+}

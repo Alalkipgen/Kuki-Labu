@@ -1,0 +1,44 @@
+{
+  "id": "t0637",
+  "work": {
+    "title": "O! CHUNG VAN LHAGAOTHENG"
+  },
+  "language": "thadou",
+  "title": "O! CHUNG VAN LHAGAOTHENG",
+  "firstLine": "O chungvan Lhagao Theng meile hui banga lamkai,",
+  "verses": [
+    [
+      "O chungvan Lhagao Theng meile hui banga lamkai,",
+      "Lal Immanuel hung nai Kit’in;",
+      "Leiset gamthip mun a kalen lai hin,",
+      "Hungvah kit’in chunga Valpa;",
+      "Ahsi em- hoitah chu."
+    ],
+    [
+      "Van Jerusalem kotpi ahon tengu le,",
+      "Langkachah tol laiya kalen ding;",
+      "Kaset jal’a lungdonna jouse hi,",
+      "Gamloupi kalhunna a chun,",
+      "Pahbang a -pah jing ding."
+    ],
+    [
+      "Kelngoi nou lalna gam nilhum ngailouna a,",
+      "Che masa golten leiset ngailou;",
+      "Kelngoi nou alemnauvin asauve,",
+      "Hinna thinglim noiya pon bang;",
+      "Leh silin alengui."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 120 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O chung valpa (2) emhoi,",
+    "Ei Lhandampu le ka- Pakai deipen nahi;",
+    "Lungdon twipi nongin gal",
+    "Hunglen jengjong le,",
+    "Hinna Pakai kabel ding tonsot’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 67",
+  "status": "active"
+}

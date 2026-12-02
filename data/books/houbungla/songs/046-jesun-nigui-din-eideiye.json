@@ -1,0 +1,46 @@
+{
+  "id": "t0046",
+  "work": {
+    "title": "JESUN NIGUI DIN EIDEIYE"
+  },
+  "language": "thadou",
+  "title": "JESUN NIGUI DIN EIDEIYE",
+  "firstLine": "Jesun nigui din eideiye,",
+  "verses": [
+    [
+      "Jesun nigui din eideiye,",
+      "Adinga salvah din;",
+      "Vah jinga Ama lunglhai din,",
+      "In, school, kichep na a."
+    ],
+    [
+      "Jesun eidei lungset nei din,",
+      "Mi jouse lungset din;",
+      "Kipa tha nopna vet sah din,",
+      "Chapang kei eideiye."
+    ],
+    [
+      "Ka lung sunga kon chonsetna,",
+      "Lunggel kon louna din;",
+      "Jesu henga ken thum jing ding,",
+      "I A dingin vah hing’e."
+    ],
+    [
+      "Jesu dingin nigui hing’e,",
+      "Leiya ka len lai sen;",
+      "Pakai na keiman tong jing ding,",
+      "Van in nom chenna din."
+    ]
+  ],
+  "source": "Houbungla, hymn 46 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nigui din eideiye",
+    "Jesun nigui din eideiye;",
+    "Nigui din eideiye,",
+    "Nigui hinge Ama din."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.sₗ",
+  "status": "active"
+}

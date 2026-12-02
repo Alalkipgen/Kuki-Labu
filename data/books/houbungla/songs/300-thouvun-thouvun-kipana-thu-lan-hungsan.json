@@ -1,0 +1,40 @@
+{
+  "id": "t0300",
+  "work": {
+    "title": "THOUVUN THOUVUN, KIPANA THU LAN HUNGSAN"
+  },
+  "language": "thadou",
+  "title": "THOUVUN THOUVUN, KIPANA THU LAN HUNGSAN",
+  "firstLine": "Thouvun thouvun, kipana thu lan hungsan,",
+  "verses": [
+    [
+      "Thouvun thouvun, kipana thu lan hungsan,",
+      "Thouvun thouvun, alemna la hi hung jomun;",
+      "Thouvun, thouvun leichung kipa adim tai,",
+      "Chung lam vah-in lei hi asalsoh tai;",
+      "Amol, alhang, dam phai kipah in agingsoh tai,",
+      "Thilsem jousen asempau alemui."
+    ],
+    [
+      "Tumun, bengun kipa nopdah khongpi,",
+      "Avel vel’in seiyun sauvin kipa nahi;",
+      "Leiyin ajom soh kahsen seiyun sauvin,",
+      "Vantil ho toh kitoh-in jom cheh-un;",
+      "Chonset thina konin ahuhhing tai leiset hi,",
+      "Tonsot hinna kipa lan hung lemun."
+    ]
+  ],
+  "source": "Houbungla, hymn 300 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chonset ajousoh-in Jehovah alal tai,",
+    "Nomun, nomun kipah-uvin Jehovah Leng;",
+    "Agam thahat phongun leiset chunga,",
+    "Aloupina ponlap dom sanguvin;",
+    "Aleng chang tai nomun, nomun,",
+    "Nomun, Jehovah Leng."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.s",
+  "status": "active"
+}

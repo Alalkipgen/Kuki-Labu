@@ -1,0 +1,46 @@
+{
+  "id": "t0501",
+  "work": {
+    "title": "APHAT DUNGJUI JIN ACHAL JING"
+  },
+  "language": "thadou",
+  "title": "APHAT DUNGJUI JIN ACHAL JING",
+  "firstLine": "Aphat dungjui-jin achal jing,",
+  "verses": [
+    [
+      "Aphat dungjui-jin achal jing,",
+      "Aniseh in a chal jing,",
+      "Leiset chung natoh dalha a,",
+      "Inlam jon in che tang e."
+    ],
+    [
+      "Kumho dung jui-jin che tang e.",
+      "Chung le noi thilsem jouse,",
+      "Lungsung a kipana dim jing,",
+      "Lengvai genthei adim’e."
+    ],
+    [
+      "Leiset chung Mile sangsom sangja,",
+      "Keiman kajot laise hin,",
+      "Kache velkol jou phat teng le,",
+      "Inlam jon’a kache ding."
+    ],
+    [
+      "Niseh in Pakai jah taovun,",
+      "Lamdih tah a eipui diu,",
+      "Chu tailou lamdih dang umlou,",
+      "Chubou chu lamdih ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 501 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aphat dung, phat dungjui jin",
+    "Che tang e",
+    "Che tang e, Che tang e, Inlam jon in,",
+    "Aphat dung, phat dungjui-jin che tang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, sₗ",
+  "status": "active"
+}

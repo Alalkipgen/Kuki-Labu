@@ -1,0 +1,46 @@
+{
+  "id": "t0333",
+  "work": {
+    "title": "ITI NOPTM JESU TAHSAN"
+  },
+  "language": "thadou",
+  "title": "ITI NOPTM JESU TAHSAN",
+  "firstLine": "Iti nop tam Jesu tahsan,",
+  "verses": [
+    [
+      "Iti nop tam Jesu tahsan,",
+      "Eithupeh dungjuiya chon;",
+      "Athutep dung juiya ol ding,",
+      "Ama he jinga um ding."
+    ],
+    [
+      "Iti noptam Jesu tahsan,",
+      "Eisil thenge thisanin;",
+      "Lungset o nemin eikouve,",
+      "Damna thisan luiya din."
+    ],
+    [
+      "Heng anome Jesu tahsan,",
+      "Set’a kona eilhat ding;",
+      "Olna kanei teng nang gama,",
+      "Nop le ol chamna kei ding."
+    ],
+    [
+      "Ka kipah-e Nathu kihil,",
+      "Lhandampu Jesu Christa;",
+      "Keiya Nang naum ken kahei,",
+      "Akhonni geiya dingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 333 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu, Jesu katahsane",
+    "Ka hechen’e dihtah-in;",
+    "Jesu, Jesu loupi Jesu,",
+    "Alungset tahsan ninge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. m",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0480",
+  "work": {
+    "title": "LAMLHUNG KEI-JIN PAKAI JIN EIPUI-JE"
+  },
+  "language": "thadou",
+  "title": "LAMLHUNG KEI-JIN PAKAI JIN EIPUI-JE",
+  "firstLine": "Lamlhung kei-jin Pakai jin eipui-je,",
+  "verses": [
+    [
+      "Lamlhung kei-jin Pakai jin eipui-je,",
+      "AmIn vahchoi-jun,",
+      "Van Mana chun eivah e,",
+      "Amintheng chu vahchoi-jun."
+    ],
+    [
+      "Ka Lhahsam teng Aman eipanpiji,",
+      "Amin vahchoi-jun,",
+      "Ka kichat teng eidal’e,",
+      "Amintheng chu vahchoi-jun."
+    ],
+    [
+      "Hinkho man themna eipen eipui-jing,",
+      "Amin vahchoi-jun,",
+      "Aman kei eidalha poi,",
+      "Amintheng chu vahchoi-jun."
+    ]
+  ],
+  "source": "Houbungla, hymn 480 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hallelujah hiche ka la,",
+    "A-itih a Jesu Jesu,",
+    "Sau-vin avahchoi na la chu,",
+    "Amin vahchoi-jun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. s",
+  "status": "active"
+}

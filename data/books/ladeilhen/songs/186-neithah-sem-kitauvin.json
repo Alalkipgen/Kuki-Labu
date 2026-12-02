@@ -1,0 +1,39 @@
+{
+  "id": "t0703",
+  "work": {
+    "title": "NEITHAH SEM KITAUVIN"
+  },
+  "language": "thadou",
+  "title": "NEITHAH SEM KITAUVIN",
+  "firstLine": "Neithah sem kit tao vin Pakai",
+  "verses": [
+    [
+      "Neithah sem kit tao vin Pakai",
+      "Lhepna twipi kinong laiya hin,",
+      "Lhasam’in ka um kit tauve",
+      "Neihung vil’un O Pakai tuni hin."
+    ],
+    [
+      "Na Lenggam na tong ho jouse,",
+      "Ngui le chao vin ka um gam taove,",
+      "O Van Lhagao-Theng tuni hin,",
+      "Neihung vil’un O Pakai tuni hin."
+    ],
+    [
+      "Pakai Nang dia kaki tep nau,",
+      "Ka sumil tauve nei ngaidam un,",
+      "Mitlhi long a tao kit ding in,",
+      "Nei hung vil’un O Pakai, tunin"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 186 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai na lhagao vin,",
+    "Halna nei hung peuvin lang,",
+    "Na mite kakipa theina diu vin,",
+    "Neithah sem kit tauvin O Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

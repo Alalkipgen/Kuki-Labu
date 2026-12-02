@@ -1,0 +1,39 @@
+{
+  "id": "t0669",
+  "work": {
+    "title": "O PAKAI YIN CHENNA DING MUN"
+  },
+  "language": "thadou",
+  "title": "O PAKAI YIN CHENNA DING MUN",
+  "firstLine": "O Pakaiyin chenna ding mun,",
+  "verses": [
+    [
+      "O Pakaiyin chenna ding mun,",
+      "Aga-semna a chun;",
+      "Vahchoina la sa galeng khom ding,",
+      "Goldei kikhen kitna jong um ta lou."
+    ],
+    [
+      "Chua lungdon ka- na beita,",
+      "Khopi thah nom’a chun;",
+      "Thina lui gal kai teng kachenna,",
+      "Ding gel’in ka- lai kabang thei jipoi."
+    ],
+    [
+      "Ajou le kho avah teng’le,",
+      "Goldei te leng’un te;",
+      "Chu a Pakai nei lhah sah-in lang,",
+      "Leiset ngai louva dalhah ka- nom’e."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 152 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O ka- ngah lei lenkhom ni ding chu,",
+    "Leiset ngailouva Zion Pakai lem le;",
+    "Goldei te kimni ding chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 172",
+  "status": "active"
+}

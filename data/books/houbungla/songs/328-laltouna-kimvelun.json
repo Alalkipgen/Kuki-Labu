@@ -1,0 +1,44 @@
+{
+  "id": "t0328",
+  "work": {
+    "title": "LALTOUNA KIMVEL’UN."
+  },
+  "language": "thadou",
+  "title": "LALTOUNA KIMVEL’UN.",
+  "firstLine": "Vanchung-a cheng chapang hoi hon,",
+  "verses": [
+    [
+      "Vanchung-a cheng chapang hoi hon,",
+      "Laltouna kivel’un,",
+      "Chonset na neilou chapang ten,",
+      "Pakai lhaila sauvin,"
+    ],
+    [
+      "Pon bang vamleh cheh kisil’un,",
+      "Iti kijem, lui tam?",
+      "Kemlou chung a cheng chapang ten,",
+      "Nitin kipah tah in."
+    ],
+    [
+      "Kihepi kipa damna gam,",
+      "Iti lhun’a hiuvam,",
+      "Leiset’a kona pui galkai,",
+      "Chapang te gol lem mun."
+    ],
+    [
+      "Lei-ja alen laijun Pakai,",
+      "Alung un angai-jun,",
+      "Tun nomtah in van’a cheng un,",
+      "Pakai nom amu’vin."
+    ]
+  ],
+  "source": "Houbungla, hymn 328 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Asam-ui.....“Nom hen, Nom hen”,",
+    "Pakai Lalmang chungnung pen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

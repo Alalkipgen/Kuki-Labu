@@ -1,0 +1,44 @@
+{
+  "id": "t0576",
+  "work": {
+    "title": "KAMA A LUIGAL A KHOPI"
+  },
+  "language": "thadou",
+  "title": "KAMA A LUIGAL A KHOPI",
+  "firstLine": "Kama a luigal’a khopi nom chu,",
+  "verses": [
+    [
+      "Kama a luigal’a khopi nom chu,",
+      "Lhun kangah lei khopi hoi chu,",
+      "Lungdei jouse a kimnau mun,",
+      "Mu kanom galdot chim pong e."
+    ],
+    [
+      "Chu khopi nom lam chu jon jing ute,",
+      "Lhasam louvin che jing ute,",
+      "Gal mon na ding mun umlou hel,",
+      "Pakai heng ilhun masang sen."
+    ],
+    [
+      "Hechen hileng O! Vahchoi chim lou ding,",
+      "Gal ginna a leng hi jong leng,",
+      "Vanmun loupi ka lhun teng le,",
+      "Vahchoi na la daingai lou ding."
+    ],
+    [
+      "O! Van Lhagao Thengpen hung leng in lang,",
+      "Lung a set kot hong kit in lang,",
+      "Na gam nom’a neipui lut un,",
+      "Kipana kem louna a chun."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 59 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! Chelai ihiu cholnga lou vin,",
+    "Pakai hatna ging chan khopi hoi jon’ute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.188.",
+  "status": "active"
+}

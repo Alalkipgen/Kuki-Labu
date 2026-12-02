@@ -1,0 +1,40 @@
+{
+  "id": "t0050",
+  "work": {
+    "title": "PAKAI HESOH THOH JAN CHU KANGAI TO LE"
+  },
+  "language": "thadou",
+  "title": "PAKAI HESOH THOH JAN CHU KANGAI TO LE",
+  "firstLine": "Pakai hesoh thoh jan chu ka ngaito le,",
+  "verses": [
+    [
+      "Pakai hesoh thoh jan chu ka ngaito le,",
+      "Kalung sunga thimpi ajinge;",
+      "Mihem dinga asem ni aso phat'in,",
+      "Ka lungsung thim jing avah soh tai."
+    ],
+    [
+      "Mi chonse A-anga kakithing thinge,",
+      "Ka kun'e lungset ngaidam thum nan;",
+      "\"Na chonset ka ngaidam tai\" ti o kajai,",
+      "\"Ka satai nabat jouse\" eiti."
+    ],
+    [
+      "Huhhingpan ei ngailut akidang lheh e,",
+      "Van'a laltouna ahin dalhai;",
+      "I hinna dingun Calvarya ahung thi,",
+      "Vahchoiyun Amin theng phong leuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 50 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Keima jeh in Calvary jonin achei,",
+    "Keima jeh in, keima jeh in;",
+    "Keima jeh in Calvary jonin achei,",
+    "Eilhatdoh nan athi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.sₗ",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0658",
+  "work": {
+    "title": "O KA- NGAINGEIYE"
+  },
+  "language": "thadou",
+  "title": "O KA- NGAINGEIYE",
+  "firstLine": "O ka - ngaingeiye gam loupi chu,",
+  "verses": [
+    [
+      "O ka - ngaingeiye gam loupi chu,",
+      "Mi thengte ho lenna gam chu;",
+      "Chu mun nom’a lengte ho chun,",
+      "Genthei ahetapoi, ka- na aum tapoi;",
+      "Chapang golngai um chu,",
+      "Kipah - in a Ihung tai."
+    ],
+    [
+      "Keihi itih le hung ding kahim?",
+      "Ti- in ka - kingai to jinge;",
+      "Kap lou thei chu ka- hi ta poi,",
+      "I chennau gam ngaiton, ilennau gam gel’in;",
+      "Van kho nom pul douvin,",
+      "Kap lou thei ka -hi poi."
+    ],
+    [
+      "Keivang chu O Pakai mitheng tah,",
+      "Na leiset sem ngui chunga hin;",
+      "Leiset gimna a hin napul kadou jou poi;",
+      "Nei sumil lou jenno.",
+      "Mi genthei cha ka- hi."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 141 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lei hi angai tapoi,",
+    "A dalhatai, hung kit nom lou;",
+    "A jotnau gamnom chu,",
+    "Kipah-in a lhungtai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.130",
+  "status": "active"
+}

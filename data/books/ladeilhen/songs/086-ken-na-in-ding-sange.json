@@ -1,0 +1,52 @@
+{
+  "id": "t0603",
+  "work": {
+    "title": "KEN NA IN DING SANGE."
+  },
+  "language": "thadou",
+  "title": "KEN NA IN DING SANGE.",
+  "firstLine": "Ken na in ding sange, hoitah le nomtah in,",
+  "verses": [
+    [
+      "Ken na in ding sange, hoitah le nomtah in,",
+      "Nalha chenna ding van chung a,",
+      "Gilkel dangchah umlou na van gam nom’a chun,",
+      "Tonsot kemthei lou gam nom’a (2)."
+    ],
+    [
+      "Chu gam nom tah chu ken kamang bang in kamui,",
+      "Nop le ol kemkit talou ding,",
+      "Agamla tapoi tun chu gam nom kangai chu,",
+      "Kei ding a innom asem chu."
+    ],
+    [
+      "Chu gam chu keichang in ding hilou nang ding jong,",
+      "Nazareth Jesu chenna chu,",
+      "Chu gam’a chengte iti noptam tonsot’a,",
+      "Aman eihepi jeh u chun."
+    ],
+    [
+      "Chu gam’a in chu anop ahoi seithei lou,",
+      "Chu a lung genthei gim beita,",
+      "O ngei tah le kipah tah a la mai sading,",
+      "Gamtin kimu to soh ta ding."
+    ],
+    [
+      "Hungun ka Sopite hung kipat un hungun,",
+      "Cheu hite Sion gam jon in,",
+      "Eihuhhingpan asah innom’a chu cheng din,",
+      "Thikit louna gam nom em’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 86 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thikit louna nat kit lou na,",
+    "Lungdon kichat tijat,",
+    "Lunghel umta lou ding,",
+    "Bei ta ding lhiso le kana."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.146.",
+  "status": "active"
+}

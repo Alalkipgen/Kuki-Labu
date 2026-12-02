@@ -1,0 +1,44 @@
+{
+  "id": "t0437",
+  "work": {
+    "title": "KADING SEIJA LHANDAMPU KHAT KANEI"
+  },
+  "language": "thadou",
+  "title": "KADING SEIJA LHANDAMPU KHAT KANEI",
+  "firstLine": "Kading sei-ja Lhandampu khat kanei,",
+  "verses": [
+    [
+      "Kading sei-ja Lhandampu khat kanei,",
+      "Leija gol lhomcha nei jong leng olmo lou ding,",
+      "Aman lungset le khoton kei eiching jinge,",
+      "Ama chu ven! Nanga dia Lhandampu jong ahi."
+    ],
+    [
+      "Ken Pa khat kaneije, Aman eipe-e ,",
+      "Tonsot hinkem lou dihtah le nun nom tah,",
+      "Aman kei van gam’a eihin kou loita ding,",
+      "Aman nangma jong chua din nakouve."
+    ],
+    [
+      "Ken ponsil kidang vamleh khat kanei-je,",
+      "Hiche san ding kinem-in ka ngah jing e,",
+      "Hiche ponbang vamleh kidang chu kasan teng,",
+      "Gol nangin jong nasan kamu ding hinam?"
+    ],
+    [
+      "Christa namu teng midang jong seipeh in,",
+      "Ka Lhandampu nang Lhandampu jong ahi.",
+      "Ama ho chu Pakai kom’a din taopeh in,",
+      "Pakai-jin nataona chu sang tei nante."
+    ]
+  ],
+  "source": "Houbungla, hymn 437 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nang din katao peh jing (3)",
+    "Katao peh jinge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}
