@@ -44,3 +44,9 @@ Self-enabling was tried (configure-pages `enablement: true`) and
 GitHub rejected it — "Resource not accessible by integration", the
 workflow token cannot create a Pages site — so this step is
 owner-only. Once the owner flips it, the next push deploys.
+
+## Deployment status
+
+GitHub Pages was enabled by the owner on 2026-12-02 (Settings → Pages →
+Source: GitHub Actions, build type: workflow). This note also serves as
+the push that triggers the first real deploy of the site.
