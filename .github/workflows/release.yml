@@ -16,6 +16,14 @@ jobs:
         # Plain validation: unsettled books may live in the repo. The
         # release pack below excludes them (the release rule).
         run: python3 tool/validate_data.py
+      - name: Release pack guard (never ship an empty hymn book)
+        # Pack exactly as the release build will, then refuse to go on
+        # if the pack came out empty — that happens when no book's
+        # rights are settled yet, and without this step the tag would
+        # silently ship a hymn book with zero hymns.
+        run: |
+          python3 tool/pack_data.py --release
+          python3 tool/check_release_pack.py app/src/main/assets/hymns-pack.json
       - name: Unit tests
         run: gradle test
       - name: Decode keystore
