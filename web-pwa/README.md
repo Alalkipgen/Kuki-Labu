@@ -40,3 +40,7 @@ this directory as-is.
 `.github/workflows/pages.yml` deploys this directory to GitHub Pages
 on every push to main that touches it. One owner step is required
 once: repo **Settings → Pages → Source = "GitHub Actions"**.
+Self-enabling was tried (configure-pages `enablement: true`) and
+GitHub rejected it — "Resource not accessible by integration", the
+workflow token cannot create a Pages site — so this step is
+owner-only. Once the owner flips it, the next push deploys.
