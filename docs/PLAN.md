@@ -583,9 +583,12 @@ the same commit as the work).
       test loads `test-data/golden-search.tsv`, query → expected
       top-3 entry keys, runs the real ranking path against a fixture
       corpus built from the committed pack, wired into CI; release
-      gate ≥ 90% top-3 asserted). Remaining: TSV grows from 12 to
-      ≥ 40 queries (misspellings + Aw/O variants) as the corpus and
-      `normalization.json` grow
+      gate ≥ 90% top-3 asserted). TSV growth to ≥ 40 queries —
+      LANDED 2026-12-02 (42 rows, incl. six Aw/O variant rows backed
+      by the first `normalization.json` entries, both spellings
+      attested in the corpus itself: `awgin`/`ogin`, `awnem`/`onem`).
+      Remaining: the set keeps growing with the corpus and
+      `normalization.json`
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`

@@ -1,6 +1,9 @@
 {
  "dataVersion": 1,
- "normalization": {},
+ "normalization": {
+  "awgin": "ogin",
+  "awnem": "onem"
+ },
  "books": [
   {
    "id": "houbungla",
