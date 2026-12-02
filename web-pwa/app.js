@@ -11,7 +11,10 @@
 // docs/PLAN.md §4.6, domain/Normalize.kt: lowercase, apply the variant
 // map (longest keys first), keep letters/digits/apostrophes/spaces.
 function normalizeText(raw, variants) {
-  let s = String(raw || '').toLowerCase();
+  // Fold typographic apostrophes to ASCII first (mirrors Normalize.kt):
+  // corpus titles use ’ while users type ', and the filter below would
+  // otherwise turn ’ into a space and break apostrophe searches.
+  let s = String(raw || '').toLowerCase().replace(/[’‘ʼ]/g, "'");
   const keys = Object.keys(variants || {}).sort((a, b) => b.length - a.length);
   for (const from of keys) s = s.split(from).join(variants[from]);
   s = s.replace(/[^\p{L}\p{N}'\s]/gu, ' ');
