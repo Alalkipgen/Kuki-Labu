@@ -1,0 +1,42 @@
+{
+  "id": "t0432",
+  "work": {
+    "title": "TWIKHANGLEN PANG A KON IN"
+  },
+  "language": "thadou",
+  "title": "TWIKHANGLEN PANG A KON IN",
+  "firstLine": "Twikhanglen pang a kon in, nang nakitol gamla tai,",
+  "verses": [
+    [
+      "Twikhanglen pang a kon in, nang nakitol gamla tai,",
+      "Nang nakitol, nakitol’in,",
+      "Twikhanglen le twipi kinong in natol gamla tai,",
+      "Ol ol’in nakitol mang e."
+    ],
+    [
+      "Huhhingna thaomei avah e nang din avel vel’in,",
+      "Nang nakitol, nakitol, nakitol’in,",
+      "Kong kaimun khelpeh a nakong kitol mangloi tading,",
+      "Ol ol’in nakitol, nakitol mange."
+    ],
+    [
+      "In lam jon dia naki kouna aw naja phatapoi,",
+      "Nang nakitol, nakitol, nakitol’in,",
+      "Vo Sopi, kouna aw hi phat aumpet hin ngaiphan,",
+      "Tonsot’a dia nakitol mang pai kah in."
+    ]
+  ],
+  "source": "Houbungla, hymn 432 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nakitol, nakitol mang e, Nang nakitol,",
+    "Tollin nakitol, ol’in nakitol mang e.",
+    "Twikhanglen muthim lam’a,",
+    "Pa lungsetna a konin nakitol mang e,",
+    "Manthah na mun lam jon-in,",
+    "Nang nakitol, nakitol, nakitolle."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

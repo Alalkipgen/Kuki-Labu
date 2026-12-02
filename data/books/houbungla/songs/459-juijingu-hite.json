@@ -1,0 +1,44 @@
+{
+  "id": "t0459",
+  "work": {
+    "title": "JUIJING’U HITE"
+  },
+  "language": "thadou",
+  "title": "JUIJING’U HITE",
+  "firstLine": "Jui-jing uhite Pakai-jin eipui nai,",
+  "verses": [
+    [
+      "Jui-jing uhite Pakai-jin eipui nai,",
+      "Meipi le twipin jong eikhang jou lou ding,",
+      "Vaihom pan Laltouna a atoupi jing.",
+      "Loupi na le Leng lukhuh isan ding u."
+    ],
+    [
+      "Cross kiput in lunggim thoh in icheuvin,",
+      "Hicheng chu Jesun eithoh joupi tauve,",
+      "Ngailut le khoto na athoh ahi,",
+      "I-hesoh na jouseu athoh tan ahi."
+    ],
+    [
+      "I-kimvel’u lungjin nan eidou jong leu,",
+      "Kicha louvin dettah in ding uhite,",
+      "I-lung u itobang in jong bolgim hen,",
+      "Pakai-jin hicheng chu eijo peh sohtai."
+    ],
+    [
+      "Tun vang Cross jangtah in kiput uhite,",
+      "Hesoh abeitai tang louvin la saute,",
+      "I-lha mong lheh un, inun’u anom’e,",
+      "Jesu Calvary lhang geijin jui-uhite."
+    ]
+  ],
+  "source": "Houbungla, hymn 459 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "I-galteu chu dou-ute (2)",
+    "Thon moa eiho jo ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. s",
+  "status": "active"
+}

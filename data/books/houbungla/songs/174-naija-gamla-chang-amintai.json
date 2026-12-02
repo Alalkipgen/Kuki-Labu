@@ -1,0 +1,40 @@
+{
+  "id": "t0174",
+  "work": {
+    "title": "NAIJA GAMLA CHANG AMINTAI"
+  },
+  "language": "thadou",
+  "title": "NAIJA GAMLA CHANG AMINTAI",
+  "firstLine": "Naiya gamla chang amin tai,",
+  "verses": [
+    [
+      "Naiya gamla chang amin tai,",
+      "Changvui akoisoh gam tai;",
+      "Naiya gamla a-angsoh tai,",
+      "Denna lep a phaicham’a."
+    ],
+    [
+      "Jingpi nison hin sol loiyin,",
+      "Sun nisat’in hin sol’in;",
+      "Ni lhumkon geiyin hin sol’in,",
+      "Gamtin chang at khom dingin."
+    ],
+    [
+      "Man gangun chang akoi jou tai,",
+      "Changvui min atkhom loiyun;",
+      "Nilhah tengle in lam jon’a,",
+      "Kipah a che ding nahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 174 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai chang at ding hin sol’in,",
+    "Na henga ka taonau hi;",
+    "Ngaiyin chang at ding hin sol’in,",
+    "Chang at kile get inte."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

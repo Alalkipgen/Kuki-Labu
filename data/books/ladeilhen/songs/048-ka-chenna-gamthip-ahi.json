@@ -1,0 +1,46 @@
+{
+  "id": "t0565",
+  "work": {
+    "title": "KA CHENNA GAMTHIP AHI"
+  },
+  "language": "thadou",
+  "title": "KA CHENNA GAMTHIP AHI",
+  "firstLine": "Ka chenna gam gamthip ahi Pakai,",
+  "verses": [
+    [
+      "Ka chenna gam gamthip ahi Pakai,",
+      "Lhepna meipi le lungdon na,",
+      "Alejin Lhandampu mel dei um,",
+      "Pakai Nakom’a umjing kanom."
+    ],
+    [
+      "Kama a Gethsemania lung dong in,",
+      "Na panpi ding koima umlou,",
+      "Keiman jong na khonung hinjui ding,",
+      "Pakai Nakom’a umjing kanom."
+    ],
+    [
+      "Boina meipi lah'a na em hoijin,",
+      "Kalung sung thim jing ahinsal,",
+      "Calvary ngailutna hung long chu,",
+      "Phong dingin nei kithopi'n Pakai."
+    ],
+    [
+      "Hahsa jong leng Nang a kahi Pakai,",
+      "Nang a dingin nei thah sah in,",
+      "Ka phat cheng Nang dinga man kanom,",
+      "Nang dingin nei thensah in Pakai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 48 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kataona ngaijin lang,",
+    "Kathum phatthei boh in,",
+    "Na Onem ngaijin ka um jing,",
+    "Na lhamon’a Na lhamon’a Aw chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.289.",
+  "status": "active"
+}

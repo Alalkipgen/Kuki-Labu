@@ -1,0 +1,46 @@
+{
+  "id": "t0279",
+  "work": {
+    "title": "KEIMA CROSS SEPAI CHU KAHI"
+  },
+  "language": "thadou",
+  "title": "KEIMA CROSS SEPAI CHU KAHI",
+  "firstLine": "Keima Cross sepai chu kahi,",
+  "verses": [
+    [
+      "Keima Cross sepai chu kahi,",
+      "Pakai seijui kahi;",
+      "Akin’a pang ding kicha lou,",
+      "Amin seichoi lenge."
+    ],
+    [
+      "Vanna kipaman sanna din,",
+      "Midang kitet lai hin;",
+      "Keima ka kicholdo ding ham,",
+      "Hiche leiset chunga"
+    ],
+    [
+      "Kadin leiya dou ding atam,",
+      "Thisan lui noh kahi;",
+      "Keiman leiya gol kanei poi,",
+      "Pakai bou eihu ding."
+    ],
+    [
+      "Keiman manong ting dou vinge,",
+      "Pakaiyin tha nei pen;",
+      "Genthei hesoh ding kaging poi,",
+      "Nei panpin Pakaiyin."
+    ]
+  ],
+  "source": "Houbungla, hymn 279 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Det tah-in dingun,",
+    "Kipa man sanna dingin;",
+    "Det tah-in dingun,",
+    "Lallukhuh hoi isan diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "t0611",
+  "work": {
+    "title": "I-LUNG LEN NIN"
+  },
+  "language": "thadou",
+  "title": "I-LUNG LEN NIN",
+  "firstLine": "I-lung len nin ngaito leuhen,",
+  "verses": [
+    [
+      "I-lung len nin ngaito leuhen,",
+      "I-lung don nin gahol leuhen,",
+      "Calvary’a ga kimun te,",
+      "Eiho dingin na thoh-in te",
+      "Pakai nunnem chu."
+    ],
+    [
+      "Achul ding a iphal lou pau,",
+      "Atoi ding a iphal lou pau,",
+      "Roman sepai engse te chun,",
+      "Asu chul’un asu toiyun,",
+      "Damna pahcha chu."
+    ],
+    [
+      "Laina jouse kikhom ute,",
+      "Pakai Christa chu op ding in,",
+      "I-awnei chasun sun-uvin,",
+      "Lhatau hite vahchoi-ute,",
+      "Damna pahcha chu,"
+    ],
+    [
+      "Pakai Jesu amat jan un,",
+      "Pakai Christa athi jan’in,",
+      "Banglouva lhilong numei ten,",
+      "Athokit mel aga muvin,",
+      "Ka lai abang ngui."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 94 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O hung vahchoijun athina chu,",
+    "Genthei te thu atan jou tai.",
+    "Leiset chonset apomang tai,",
+    "Vetchim lou Pa chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 1.",
+  "status": "active"
+}

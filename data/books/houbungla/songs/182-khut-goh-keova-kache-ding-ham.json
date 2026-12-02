@@ -1,0 +1,46 @@
+{
+  "id": "t0182",
+  "work": {
+    "title": "KHUT GOH KEOVA KACHE DING HAM?"
+  },
+  "language": "thadou",
+  "title": "KHUT GOH KEOVA KACHE DING HAM?",
+  "firstLine": "Khut goh keova kache ding ham,",
+  "verses": [
+    [
+      "Khut goh keova kache ding ham,",
+      "Ei Lhatpa lamto dinga ?",
+      "Ana nikhat jong tong louva,",
+      "Ima lan ding nei louva."
+    ],
+    [
+      "Thina in eikailut lou ding,",
+      "Tua Jesun ei huhhing ta;",
+      "Ka lamto ding bou khut goh a;",
+      "Phamo san kalung kham’e."
+    ],
+    [
+      "Ka sumang tai kum phalai cheng,",
+      "Kou la kakou kit thei tapon;",
+      "Hichu ajen nan mangta leng,",
+      "A lunggot molso ta ding."
+    ],
+    [
+      "Thina jan chun hinpha le chun,",
+      "Lhagao khat huhhing louvin;",
+      "Na huhhingpa loupi tah chu,",
+      "Ipin lamto tan natem ?"
+    ]
+  ],
+  "source": "Houbungla, hymn 182 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka che ding ham khut goh keova,",
+    "Eihuhhingpa lamtoa chu;",
+    "Lhagao khat beh keng lou hel’a,",
+    "Ka che ding ham khut goh a ?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D, s",
+  "status": "active"
+}

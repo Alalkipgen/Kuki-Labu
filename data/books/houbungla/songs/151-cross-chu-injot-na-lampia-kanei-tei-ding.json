@@ -1,0 +1,39 @@
+{
+  "id": "t0151",
+  "work": {
+    "title": "CROSS CHU INJOT NA LAMPIA KANEI TEI DING"
+  },
+  "language": "thadou",
+  "title": "CROSS CHU INJOT NA LAMPIA KANEI TEI DING",
+  "firstLine": "Cross chu in jotna lampia kanei tei ding,",
+  "verses": [
+    [
+      "Cross chu in jotna lampia kanei tei ding,",
+      "Chulou chu lamdang umlou;",
+      "Van khopi hoichu keiman mulou ding,",
+      "Ka mansah le Cross lampi chu."
+    ],
+    [
+      "Thisan bena lampi chu kaho tei ding,",
+      "Eihuhhingpa chenna chu;",
+      "Van chung innom jon’a kakal tou ding,",
+      "Lhagao Pathen toh chen na chu."
+    ],
+    [
+      "Vannoi lampi chu kalhadoh tai keiman,",
+      "Achung hokit louhel ding;",
+      "Jesun “Hungin” tin ka in ka jon’e,",
+      "Kot phunga einga jing na chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 151 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van in jotna Cross ahi, (2)",
+    "Kache pum hin ka lam mu kanome;",
+    "Van in jotna Cross ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

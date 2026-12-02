@@ -1,0 +1,40 @@
+{
+  "id": "t0271",
+  "work": {
+    "title": "LHATDAM KAHI AW KALHAGAO"
+  },
+  "language": "thadou",
+  "title": "LHATDAM KAHI AW KALHAGAO",
+  "firstLine": "Lhatdam kahi O ka lhagao,",
+  "verses": [
+    [
+      "Lhatdam kahi O ka lhagao,",
+      "Vahchoiyin na-Pakai;",
+      "Eihuhhingpa ka dinga thi,",
+      "Akom’a cholnga ding."
+    ],
+    [
+      "Calvary thing Cross chu kaven,",
+      "Hinna twi alonge;",
+      "Kalung thenglou asoptheng tai,",
+      "Sange avahchoi la."
+    ],
+    [
+      "Kabat jouse eisah peh tai,",
+      "Pakai thahatna chun;",
+      "Ka chonset sop thenga twi chu,",
+      "Pakai thisan ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 271 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhatdam kahi (2 vei)",
+    "Avahchoi la sange;",
+    "I-Paklai chu vahchoi jinge,",
+    "Aman eihuhhing tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭.sₗ",
+  "status": "active"
+}

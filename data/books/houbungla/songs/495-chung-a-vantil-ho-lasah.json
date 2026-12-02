@@ -1,0 +1,45 @@
+{
+  "id": "t0495",
+  "work": {
+    "title": "CHUNG A VANTIL HO LASAH"
+  },
+  "language": "thadou",
+  "title": "CHUNG A VANTIL HO LASAH",
+  "firstLine": "Chung a Vantil ho lasah,",
+  "verses": [
+    [
+      "Chung a Vantil ho lasah,",
+      "Phaicham sung kithong soh in,",
+      "Molle lhang jouse a jong,",
+      "Aw gin akithong matsoh."
+    ],
+    [
+      "Kelngoi ching ho ibol’a,",
+      "Hibang a nakipau ham?",
+      "Vantil ho lasah gin chu,",
+      "Ipi kipana thu ham?"
+    ],
+    [
+      "Bethlehem a hung ve uvin,",
+      "Vantil ho lasah thu chu,",
+      "Chibai boh ding in hungun,",
+      "Pakai Christa Leng pengthah."
+    ],
+    [
+      "Hungven gan ankong sung’a,",
+      "Lum kelngoi chinghon alem,",
+      "Mary Joseph in ngah in,",
+      "Lungset aum-dan chua."
+    ]
+  ],
+  "source": "Houbungla, hymn 495 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lou ......... pihen",
+    "Milungsetpa ............ Pathen,",
+    "Pathen .......... (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F, m",
+  "status": "active"
+}

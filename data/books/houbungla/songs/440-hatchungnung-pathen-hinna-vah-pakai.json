@@ -1,0 +1,44 @@
+{
+  "id": "t0440",
+  "work": {
+    "title": "HATCHUNGNUNG PATHEN HINNA VAH PAKAI"
+  },
+  "language": "thadou",
+  "title": "HATCHUNGNUNG PATHEN HINNA VAH PAKAI",
+  "firstLine": "Hatchungnung Pathen, Hinna vah Pakai,",
+  "verses": [
+    [
+      "Hatchungnung Pathen, Hinna vah Pakai,",
+      "Na Laltouna ka kun’in (2)",
+      "Na vahchoi la san Ka Pakai namin,",
+      "Na thilbol theina kidang (2)."
+    ],
+    [
+      "Hatchungnung Pathen Van munsanga tou,",
+      "Thilsem vahchoina Nang a,(2)",
+      "Vaihom na loupi nahom tonsot’in,",
+      "Pathen chungnung Pakai chu (2)."
+    ],
+    [
+      "Phatthei na Pakai tonsotna umjing,",
+      "Namtin na keng bul’a, (2)",
+      "Hatah in samhen Jehovah chungnung,",
+      "Vantil toh van’a la san (2)."
+    ]
+  ],
+  "source": "Houbungla, hymn 440 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vahchoi cheh un, Amintheng loupi,",
+    "Tonsot hinna Hatchungnung Pathen,",
+    "Van’a nalhatsa ten nathilbol theina,",
+    "Chu aphong sun le jan in aphong jing,",
+    "Lei twiso get le Van hon namin,",
+    "Kumkho in a vahchoi jing jeng-ui,",
+    "Van’a alaltouna tou Hatchungnung pen,",
+    "Pathen Amen (2)."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

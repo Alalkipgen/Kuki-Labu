@@ -1,0 +1,46 @@
+{
+  "id": "t0181",
+  "work": {
+    "title": "LENG SEPAI IHIUVE"
+  },
+  "language": "thadou",
+  "title": "LENG SEPAI IHIUVE",
+  "firstLine": "Leng sepai ihiuve, thisan’a kilhatsa,",
+  "verses": [
+    [
+      "Leng sepai ihiuve, thisan’a kilhatsa,",
+      "Min khumsa galsatpi dinga;",
+      "Pakai Christa Leng chu; kichat a um vangin,",
+      "Kipah-in la saute;",
+      "Leng sepai Lamkai chungnung chun,",
+      "I-lung hahsat jing ding."
+    ],
+    [
+      "Leng sepai ihiuve kipah-in choileuvin,",
+      "Cross chunga kithatpa min ngei;",
+      "Achunga kisun chu; Leng sepai ihiuve,",
+      "Hahkam jeng jong leu hen;",
+      "Leng chungnung Jesu choi-at nan,",
+      "Hesoh na jong thoh un."
+    ],
+    [
+      "Leng sepai ihiuve, Ama toh pangkhom chu,",
+      "Tun Amatoh thoh khom hen lang;",
+      "Pampai hijong leu hen; a ponlap dom sangun,",
+      "Phat lhin ding kon ahi;",
+      "Lallukhuh sanni anaiye,",
+      "Leng sepaite dingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 181 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Leng sepai ihiuve,",
+    "A vahchoi la saute;",
+    "Tahsan nei jing nading bolun,",
+    "I-lengpau loupi chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, sₗ",
+  "status": "active"
+}

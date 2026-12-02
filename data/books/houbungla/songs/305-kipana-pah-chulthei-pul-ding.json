@@ -1,0 +1,54 @@
+{
+  "id": "t0305",
+  "work": {
+    "title": "KIPANA PAH CHULTHEI PUL DING"
+  },
+  "language": "thadou",
+  "title": "KIPANA PAH CHULTHEI PUL DING",
+  "firstLine": "Kipana pah chulthei pul ding,",
+  "verses": [
+    [
+      "Kipana pah chulthei pul ding,",
+      "Kem thei louva pah kit ding,",
+      "Chunga meivom kaikhomna le,",
+      "Thimjin kit um talou ding,",
+      "Jing ninou soh emsel’a chun,",
+      "Kipan tantih nei talou;",
+      "Chung gamtheng emnom tah a chun,",
+      "Mi thengten la asauve."
+    ],
+    [
+      "Leiset’a kilungsetna gui,",
+      "Thina in sutan jita;",
+      "Iki ngainau jong lhou theilou,",
+      "Mihem ikikim thei poi :",
+      "Chung gam ilhun teng vangule,",
+      "Kilungset gui tanlou ding;",
+      "I ngai jouseu kimsoh tading,",
+      "Kikhen kit umtalou ding."
+    ],
+    [
+      "I hinkhou hi alhin teng leh,",
+      "Eijong chua ichen ding;",
+      "Chonset thina le gentheina,",
+      "Mangin jong mat kit lou ding;",
+      "Chan anu kimu kitta ding,",
+      "Nun acha kimu kit ding;",
+      "Gamtin’a lum i-ngai hou chu,",
+      "Chu gama imu cheh diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 305 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ikimu to kit cheh diu,",
+    "Chung gam mitheng ho laiya;",
+    "Chu luigal gam nom tah a,",
+    "Che masa i-ngai cheng toh;",
+    "Ikimu to kit cheh diu,",
+    "Chunggam mitheng ho laiya."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m.",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0506",
+  "work": {
+    "title": "AMANU CHUN ABOLTHEI CHAN"
+  },
+  "language": "thadou",
+  "title": "AMANU CHUN ABOLTHEI CHAN",
+  "firstLine": "Pakai-ja dia thilpha bol numeinu,",
+  "verses": [
+    [
+      "Pakai-ja dia thilpha bol numeinu,",
+      "Aneisun thao namtui hinchoi-jin,",
+      "Angailut Pakai chunga asunglhai,",
+      "Seijui ho aphun taove."
+    ],
+    [
+      "Na phat mantam Pakai-ja din mangchan,",
+      "Lhagao mang ding simsenlou aum.",
+      "Huhdoh din Pakai-jin eisolluve,",
+      "Pang ute gamsung nute."
+    ],
+    [
+      "Na insung a naji nacha vephan,",
+      "A mangthai ding khat tou umkhan te,",
+      "Nangma mopohna ahi ching theijin,",
+      "Taona toh thon pang jing in."
+    ],
+    [
+      "Kipan-ute gamsung salvah na din,",
+      "Mung le ithau gomtou tin,",
+      "Lhagao mangthai ho huhdoh na dingin,",
+      "Lung le tha pantau hite."
+    ]
+  ],
+  "source": "Houbungla, hymn 506 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Amanu hin abolthei chan,",
+    "Pakai chung a abol ahi.",
+    "Nang in jong nabol thei chan chu,",
+    "Pakai-ja din tongpan tan."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0568",
+  "work": {
+    "title": "HALLELUIYAH! HALLELUIYAH!"
+  },
+  "language": "thadou",
+  "title": "HALLELUIYAH! HALLELUIYAH!",
+  "firstLine": "Hallelujah, Hallelujah !",
+  "verses": [
+    [
+      "Hallelujah, Hallelujah !",
+      "Leng Christa chu ahung pengtai,",
+      "Vantil ten Ama ahin lhai,",
+      "Bethlehem daiYa chun,",
+      "Leng Christa chu ahung pengtai,",
+      "Loupi hen atiuve."
+    ],
+    [
+      "Avahchoi vantil lasa hon,",
+      "Lungsung imu akai thouve,",
+      "Valpa ahsi lamkai vah chun,",
+      "Miching ho apuijun,",
+      "O! keima jong neipui jin lang,",
+      "Bethlehem daiya chun."
+    ],
+    [
+      "Hallelujah! Hallelujah !",
+      "Ka Lhandampu penna mun chu,",
+      "Tahsa mit in kagaldot e,",
+      "O! Mu kanom ngeije,",
+      "Hungvah kit in Valpa Ahsi,",
+      "Keima jong neipuijin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 51 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O!....Bethlehem jon’ute,",
+    "Vanlal cha penna chu,",
+    "Samang jalna gan kong sung a,",
+    "Lhandampu kamu nin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.314.",
+  "status": "active"
+}

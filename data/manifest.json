@@ -2,9 +2,19 @@
   "dataVersion": 1,
   "books": [
     {
-      "id": "sample",
-      "title": "Sample Book (Demo)",
-      "rightsStatus": "public-domain"
+      "id": "houbungla",
+      "title": "Houbungla",
+      "rightsStatus": "unsettled"
+    },
+    {
+      "id": "ladeilhen",
+      "title": "Ladeilhen",
+      "rightsStatus": "unsettled"
+    },
+    {
+      "id": "lachom",
+      "title": "Lachom",
+      "rightsStatus": "unsettled"
     }
   ]
 }

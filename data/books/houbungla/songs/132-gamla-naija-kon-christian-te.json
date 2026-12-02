@@ -1,0 +1,40 @@
+{
+  "id": "t0132",
+  "work": {
+    "title": "GAMLA NAIJA KON CHRISTIAN TE"
+  },
+  "language": "thadou",
+  "title": "GAMLA NAIJA KON CHRISTIAN TE",
+  "firstLine": "Gamla naiya kon Christian te,",
+  "verses": [
+    [
+      "Gamla naiya kon Christian te,",
+      "Hikom a ikikhomui tun;",
+      "Jesu thu kihil a sim din,",
+      "Van kipa kinep dimset chu."
+    ],
+    [
+      "Akikhomsen la sau hite,",
+      "I-Lengpau Christa vahchoi la;",
+      "Khangdongin lam amuna ding,",
+      "Hinna gam jotna lampi chu."
+    ],
+    [
+      "Pakai natong jing uhite,",
+      "Kinepna ineisau ngaiton;",
+      "Alungset gingchan jui ute,",
+      "Chung a iki khop kah seuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 132 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eiho hapan loi hin, Amin’a kikhom min,",
+    "Lungkhat le thakhat in Amin phongjal leute;",
+    "Pathen le igamsung din pangdet cheh-ute,",
+    "Phattheina a eichin jingna dingun taovun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C, s",
+  "status": "active"
+}

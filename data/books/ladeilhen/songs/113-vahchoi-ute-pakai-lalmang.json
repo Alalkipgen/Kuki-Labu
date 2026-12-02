@@ -1,0 +1,46 @@
+{
+  "id": "t0630",
+  "work": {
+    "title": "VAHCHOI UTE PAKAI LALMANG"
+  },
+  "language": "thadou",
+  "title": "VAHCHOI UTE PAKAI LALMANG",
+  "firstLine": "Vahchoiyute Pakai Lalmang Leng chungnung,",
+  "verses": [
+    [
+      "Vahchoiyute Pakai Lalmang Leng chungnung,",
+      "Alungsetnan eihin hoiyun;",
+      "Thi-na le natna konnin ei huhhing ngui,",
+      "Damselin ikimu to kit cheh tauve."
+    ],
+    [
+      "Chamna Lengpa Pakai golnop len beita,",
+      "Kipa nopna jouse bei ta;",
+      "Tichun eiho jong gemtina chehchao vin,",
+      "Mol le lhang dam phaiyin eina khanguve."
+    ],
+    [
+      "Kahung lam touve hiche Welcome phunga",
+      "Ka banjet’in ka sanguve;",
+      "Christa chamna le lung olna chang cheh-un,",
+      "Nop-ni loupi ni hihen Christa minin."
+    ],
+    [
+      "Kipa nopna halna thah-in lengkit’in",
+      "Lung le lhagao nguisa jong hi;",
+      "I chennau thinglhang le, i-pheu gongsa jong,",
+      "Leng Christa lem dingin nou kit hen tunin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 113 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O vahchoiyute ei Huhhingpao chu, ,",
+    "Sim le mal sah le lhanga cheh chausa;",
+    "Lem louvin ikimu kit nun Pakai min’in;",
+    "Alemnan O ging hen Hallelujah."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 284",
+  "status": "active"
+}

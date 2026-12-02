@@ -1,0 +1,45 @@
+{
+  "id": "t0654",
+  "work": {
+    "title": "LEI HI ANGUIJOUTAI"
+  },
+  "language": "thadou",
+  "title": "LEI HI ANGUIJOUTAI",
+  "firstLine": "Lei hi angui joutai,",
+  "verses": [
+    [
+      "Lei hi angui joutai,",
+      "Achunga mihem te le;",
+      "Setna le lunghel nan ahin lo- tai,",
+      "I mi ngai um- hou le;",
+      "Golpha alem jou tai."
+    ],
+    [
+      "Tahna gam asemtai,",
+      "O tonsot gam lhun ding chu;",
+      "Lei gimna hi lhang bangin chim jongle.",
+      "Christa na tahsan le;",
+      "Gam thah-a na ten ding."
+    ],
+    [
+      "Tilla pi le puten,",
+      "Amu phah louvu gam chu;",
+      "Thisan jal’in keiman kahin mu- tai,",
+      "A che- na lampi chu;",
+      "Lal Christa chu ahi."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 137 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai nunnem’in,",
+    "Gam thah aga sem chu;",
+    "O ka - lhagao nang jong,",
+    "Chu gam chu hin jon tan;",
+    "Leiset dalhah phat’a,",
+    "Na lenna mun dingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 121",
+  "status": "active"
+}

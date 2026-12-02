@@ -1,0 +1,46 @@
+{
+  "id": "t0258",
+  "work": {
+    "title": "NANGMA A KAHI AW EILHANDAMPU"
+  },
+  "language": "thadou",
+  "title": "NANGMA A KAHI AW EILHANDAMPU",
+  "firstLine": "Nangma a kahi O Eilhandampu,",
+  "verses": [
+    [
+      "Nangma a kahi O Eilhandampu,",
+      "Nalungset O nem kajai;",
+      "Kalung sunga hin tahsanna khang hen,",
+      "Nang kahin nai theina din."
+    ],
+    [
+      "Na natong dingin Pakai nei thenson,",
+      "Na lungset thahatna chu;",
+      "Ka lhagao mang ding Nangah kingai hen,",
+      "Nangma a kalung mong hen."
+    ],
+    [
+      "Nangma ang sungah taovin ka kum’e,",
+      "Laltouna angin kabol;",
+      "Ka Pathen Na anga ka dilsuh hi",
+      "Gol banga Nang bel kahi."
+    ],
+    [
+      "Thina twikhanglen gal’a lungsetna,",
+      "Aume kamu phah lou;",
+      "Kipana chungnung aume chua,",
+      "Ka lhun teng keima san ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 258 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Neipui naiyin Pakai neipuiyin,",
+    "Nathina Cross phunga chun;",
+    "Neipui naiyin naiyin, Pakai neipuiyin,",
+    "Na thisan lonna a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "t0289",
+  "work": {
+    "title": "MOL LE LHANG AMUN TIN'A MIN"
+  },
+  "language": "thadou",
+  "title": "MOL LE LHANG AMUN TIN'A MIN",
+  "firstLine": "Molle lhanga mun tina min,",
+  "verses": [
+    [
+      "Molle lhanga mun tina min,",
+      "Ngaiyun Gospel sumkon gin !",
+      "Lhagao tilkhouna thu ngaiyun,",
+      "Eikounau thupeh ahi."
+    ],
+    [
+      "Kivon’uvin pakai galvon,",
+      "Ponlap loupi dom sangun;",
+      "Thudih a galsat ihiu leh,",
+      "Vantilten eihu’vinte."
+    ],
+    [
+      "Mut gingun sumkon ging tah-in,",
+      "Samun galsat jona joy;",
+      "“Jesu Christa din” tin samun,",
+      "Jona chu eiho chan ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 289 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kigoltoh-un, galsat dingin, (2 vei)",
+    "Ngaiyun sumkonin nakou, ngaiyun, ngaiyun;",
+    "Ngaiyun Christian sepai ten."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d.",
+  "status": "active"
+}

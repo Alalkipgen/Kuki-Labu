@@ -1,0 +1,40 @@
+{
+  "id": "t0129",
+  "work": {
+    "title": "CHRISTIAN SEPAI KONUN, GAL SAT IN CHEUVIN"
+  },
+  "language": "thadou",
+  "title": "CHRISTIAN SEPAI KONUN, GAL SAT IN CHEUVIN",
+  "firstLine": "Christian Sepai kon un, galsat in cheuvin,",
+  "verses": [
+    [
+      "Christian Sepai kon un, galsat in cheuvin,",
+      "Jesu lam jeng veuvin, I-Lamkaipau chu;",
+      "Leng Christa akontai, Satan galsat din,",
+      "Ama alamkai tai ponlap che veuvin."
+    ],
+    [
+      "Galmi janel banga Pathen mite kon,",
+      "Mitheng ho chena nung juiya ihiuve;",
+      "A chom chom iumpoi, I boncha pumkhat,",
+      "I kinepnau jong khat, I kainau khat bou."
+    ],
+    [
+      "Leiset lengho gamle, A lalnau mang ding,",
+      "Christa Houbung vang chu, mantih neilou ding;",
+      "Gim, hesoh, lungdonna, kiseikit lou ding,",
+      "A tonsot tonsot’a Christa vaihom ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 129 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christian sepai kon’un,",
+    "Satan galsat din;",
+    "Jesu lam jeng veuvin,",
+    "I-Lamkai pau chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. s",
+  "status": "active"
+}

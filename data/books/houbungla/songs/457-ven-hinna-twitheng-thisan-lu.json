@@ -1,0 +1,45 @@
+{
+  "id": "t0457",
+  "work": {
+    "title": "VEN HINNA TWITHENG THISAN LU"
+  },
+  "language": "thadou",
+  "title": "VEN HINNA TWITHENG THISAN LU",
+  "firstLine": "Ven hinna twitheng thisan lu,",
+  "verses": [
+    [
+      "Ven hinna twitheng thisan lu,",
+      "Tun jong along jinge,",
+      "Huhhingpa thisan luipi chu,",
+      "Buh bang a then na chu. (2)"
+    ],
+    [
+      "Huhhingpan Calvary lhang a,",
+      "Lung dong tah athoh in,",
+      "Hichun thisan le twi along,",
+      "Buhbang a then na chu (2)."
+    ],
+    [
+      "Heng ibon-un chethei ute,",
+      "Chu thisan lui-ja chun,",
+      "Thisan theng bou tahsan ute,",
+      "Buh bang a thenna chu (2)."
+    ],
+    [
+      "Pakai chuahung phat teng le,",
+      "Amite chu pui ding,",
+      "Thisan lui tahsan ho bou chun,",
+      "Van gam chu chang un te (2)."
+    ]
+  ],
+  "source": "Houbungla, hymn 457 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Buhbang a thenna a chun kisil’in,",
+    "Koi hile akisil nom chan,",
+    "Chonset alhau lheng thei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

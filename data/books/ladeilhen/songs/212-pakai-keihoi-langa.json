@@ -1,0 +1,46 @@
+{
+  "id": "t0729",
+  "work": {
+    "title": "PAKAI KEIHOI LANGA"
+  },
+  "language": "thadou",
+  "title": "PAKAI KEIHOI LANGA",
+  "firstLine": "Pakai kei hoilanga che tangem,",
+  "verses": [
+    [
+      "Pakai kei hoilanga che tangem,",
+      "O kei nei neihil’in:",
+      "Nathu tah neihet doh sah kit’in,",
+      "O kei neihil’in nalam dih."
+    ],
+    [
+      "Nathu dih-a kon kagam la tai,",
+      "O neipui naiyin:",
+      "Lunga gel’in kei hungthei ponge,",
+      "Naban thahat chun neikaiyin."
+    ],
+    [
+      "Nangma jen din kana kiphal’in,",
+      "Hatmo na-anga:",
+      "Tun nadin sonlel mel kaputai,",
+      "Naban thahat chun neikaiyin."
+    ],
+    [
+      "Thutah-a chonphat le chonnem’in,",
+      "O kei neivon’in:",
+      "Lei lungngai ho dalha soh- ing ting,",
+      "Kumkhon nangma jen jing tange."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 212 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Pakai... Lhagaovin,",
+    "Kalunga thu sei kit’in:",
+    "Pakai na Lhagao chu,",
+    "Kalung sunga hin hung cheng’in"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.298",
+  "status": "active"
+}

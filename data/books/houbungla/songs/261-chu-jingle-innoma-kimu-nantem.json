@@ -1,0 +1,40 @@
+{
+  "id": "t0261",
+  "work": {
+    "title": "CHU JINGLE INNOM'A KIMU NANTEM?"
+  },
+  "language": "thadou",
+  "title": "CHU JINGLE INNOM'A KIMU NANTEM?",
+  "firstLine": "Chu jingle in nom’a kimu nautem ?",
+  "verses": [
+    [
+      "Chu jingle in nom’a kimu nautem ?",
+      "Twikhanglen pang emnom tah a chun;",
+      "Che masa ngai cheng eingah jing hotoh,",
+      "Kimu to iti anop tadem !"
+    ],
+    [
+      "Chu nile in nom’a kimu nautem ?",
+      "Hiche leiset gentheina dalhan;",
+      "Lhatsate la sah ijomna diuvem,",
+      "Kimu to iti anop tadem !"
+    ],
+    [
+      "Chu jingle in nom’a kimu nautem ?",
+      "Eilhandampu nunnom mel mu din;",
+      "Ngai cheng toh ikihe cheh nadiuvem,",
+      "Kimu to iti anop tadem!"
+    ]
+  ],
+  "source": "Houbungla, hymn 261 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kikhop ding, kikhop ding,",
+    "Twikhanglen pang emnom tah-a chun;",
+    "Kikhop ding, kikhop ding,,",
+    "I ngai chengtoh kimu to cheh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. m.",
+  "status": "active"
+}

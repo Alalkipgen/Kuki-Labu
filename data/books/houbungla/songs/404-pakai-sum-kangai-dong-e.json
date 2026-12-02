@@ -1,0 +1,52 @@
+{
+  "id": "t0404",
+  "work": {
+    "title": "PAKAI SUM KANGAI DONG E"
+  },
+  "language": "thadou",
+  "title": "PAKAI SUM KANGAI DONG E",
+  "firstLine": "Pakai sum ka ngai donge,",
+  "verses": [
+    [
+      "Pakai sum ka ngai donge,",
+      "Sana le dangka toh;",
+      "Van gam thupha ka gel leh,",
+      "Asunga lut theinan;",
+      "Vangam hinna bua chu,",
+      "Kamona ngaidam a;",
+      "Eihuhhingpun neihil’in,",
+      "Ka min kikhum taime ?"
+    ],
+    [
+      "Pakai kamona tamtah,",
+      "Luipeo songnel jat pha;",
+      "Huhhingpu na thisanin,",
+      "Bou asoplheng soh thei,",
+      "Na thutep chu sut’a um;",
+      "Lekhabu theng sunga,",
+      "“Na chonset boh lheh jongle,",
+      "Soptheng nange” ati."
+    ],
+    [
+      "O chu khopi nom hoiya,",
+      "A in ni sanga vah :",
+      "Huhhingsa cheng lhagao chun,",
+      "Ponbang lul asil’ui;",
+      "Chonset le boh beisohta,",
+      "Vantil nga khopia chun;",
+      "Chu mun nom lo dinga chu,",
+      "Kamin kikhum taime ?"
+    ]
+  ],
+  "source": "Houbungla, hymn 404 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka min kikhum taime ?",
+    "Huhhinga um dinga;",
+    "Van gam hinna lekhabua,",
+    "Ka min kikhum taime ?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ sₗ",
+  "status": "active"
+}

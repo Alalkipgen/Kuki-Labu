@@ -1,0 +1,46 @@
+{
+  "id": "t0048",
+  "work": {
+    "title": "JESU BANGA GOLPHA LUNGNENG UM LOU"
+  },
+  "language": "thadou",
+  "title": "JESU BANGA GOLPHA LUNGNENG UM LOU",
+  "firstLine": "Jesu banga golpha lungneng umlou,",
+  "verses": [
+    [
+      "Jesu banga golpha lungneng umlou,",
+      "Khat jengcha jong umlou;",
+      "I lhau nat thoidam thei adang umlou,",
+      "Khat jengcha jong umlou."
+    ],
+    [
+      "Ama banga Theng le alen umlou,",
+      "Khat jengcha jong umlou;",
+      "Hibang gol lungnem le pha dang umlou,",
+      "Khat jengcha jong umlou."
+    ],
+    [
+      "A mithengte adalhah khah um em ?",
+      "Khat jengcha jong umlou.",
+      "Mi chonsete adeimo khah um am ?",
+      "Khat jengcha jong umlou."
+    ],
+    [
+      "Jesu banga pha eina kipe kham ?",
+      "Khat jengcha jong umlou;",
+      "Van in'a chengdin ei deimou vintem ?",
+      "Khat jengcha jong umlou."
+    ]
+  ],
+  "source": "Houbungla, hymn 48 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesun ilung gimnau ahenai,",
+    "Eipui lhung tei dingu Vangam;",
+    "Jesu banga golpha lungneng umlou,",
+    "Khat jengcha jong umlou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F.m",
+  "status": "active"
+}

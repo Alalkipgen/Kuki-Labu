@@ -1,0 +1,40 @@
+{
+  "id": "t0056",
+  "work": {
+    "title": "O EI LHANDAMPU THISAN SONA CHU"
+  },
+  "language": "thadou",
+  "title": "O EI LHANDAMPU THISAN SONA CHU",
+  "firstLine": "O Eilhandampu thisan sona chu,",
+  "verses": [
+    [
+      "O Eilhandampu thisan sona chu,",
+      "Nopna le ol chamlhatna ahitai;",
+      "Sapsetna changin along toh-in,",
+      "Namtin alhatdam lungset in."
+    ],
+    [
+      "Cross chunga Lhandampu nangma dingin,",
+      "Genthei lengvaiyin, linglukhuh akhuh;",
+      "Nasetna kisei kit talou ding,",
+      "Lungsetna ngaidam nahitai."
+    ],
+    [
+      "Noplen ihiuve lungdon lungjin bei,",
+      "Jesun ahoiye alhatdamte chu;",
+      "\"Hungin\"  tin nakou lunglhai sellin,",
+      "Hungin Aman na ngaidam tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 56 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O lungsetna sangin mi chonsen,",
+    "O lungsetna sopi'n tahsanin;",
+    "Tonsot a kon Cross limdam noiya,",
+    "Lhandampun nakou aw nemin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

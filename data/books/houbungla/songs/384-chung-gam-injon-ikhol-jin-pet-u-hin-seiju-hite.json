@@ -1,0 +1,46 @@
+{
+  "id": "t0384",
+  "work": {
+    "title": "CHUNG GAM INJON IKHOL JIN PET U HIN SEIJU HITE"
+  },
+  "language": "thadou",
+  "title": "CHUNG GAM INJON IKHOL JIN PET U HIN SEIJU HITE",
+  "firstLine": "Chung gam injon ikholjin pet’u hin seiyu hite,",
+  "verses": [
+    [
+      "Chung gam injon ikholjin pet’u hin seiyu hite,",
+      "Lhatdamna loupi tah thupha chu;",
+      "Sau hite kipah le la ngeiyin lungsetna O chu,",
+      "Lhatdamna loupi tah thupha chu."
+    ],
+    [
+      "Athu theng phongdoh dingte thisanin asop thenge,",
+      "Lhatdamna loupitah thupha chu;",
+      "Alungsetna kemlou vah chun muthim asalvah-e,",
+      "Lhatdamna loupitah thupha chu."
+    ],
+    [
+      "Galsat muna la isah diu hichu galjona la,",
+      "Lhatdamna loupi tah thupha chu;",
+      "Kivet chilna gam idalhah kahseuva isah diu,",
+      "Lhatdamna loupitah thupha chu."
+    ],
+    [
+      "Lhathengten tumging jouse toh thon sahjou tih neilou,",
+      "Lhatdamna loupitah thupha chu;",
+      "Lhatdamna vou hoitah a chu Jesu avahchoi diu,",
+      "Lhatdamna loupi tah thupha chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 384 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sei leuvin, sei leuvin,",
+    "Sei phongun phungtin namtina;",
+    "Sei leuvin, Sei leuvin,",
+    "Lhatdamna loupi tah thupha chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

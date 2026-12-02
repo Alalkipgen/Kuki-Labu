@@ -1,0 +1,46 @@
+{
+  "id": "t0397",
+  "work": {
+    "title": "THEIGA TIN KIMNA GAM LOUPI"
+  },
+  "language": "thadou",
+  "title": "THEIGA TIN KIMNA GAM LOUPI",
+  "firstLine": "Theiga tin kimna gam loupi,",
+  "verses": [
+    [
+      "Theiga tin kimna gam loupi,",
+      "Alhang emsel chul ngailou;",
+      "Chua hinna twi theng along,",
+      "Vana nopna akim’e."
+    ],
+    [
+      "Malam jon’a kongtol kahi,",
+      "Lhatdam ten eijap jingui;",
+      "Pa lungset kouna thong kajai,",
+      "Mitheng ho lah-a kon chun."
+    ],
+    [
+      "Chua chun kong acholdo tai,",
+      "Sana luipang em nom’a;",
+      "Twikhanglen kinong kitol mangta,",
+      "Nisavah emsel soh ta."
+    ],
+    [
+      "Chua lhepna kon ihoi diu,",
+      "Hinlai huipi abei teng;",
+      "Eihuhhing pau lungsetna thu,",
+      "Vahchoina tang talou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 397 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khopi hui…ging talou ding,",
+    "Tonsot luigal lam’a chun;",
+    "Thihhat seplhan kong tol’an,",
+    "Kahoiye luipang noma."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

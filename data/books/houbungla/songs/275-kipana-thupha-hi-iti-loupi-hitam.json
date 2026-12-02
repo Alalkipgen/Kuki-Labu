@@ -1,0 +1,42 @@
+{
+  "id": "t0275",
+  "work": {
+    "title": "KIPANA THUPHA HI ITI LOUPI HITAM?"
+  },
+  "language": "thadou",
+  "title": "KIPANA THUPHA HI ITI LOUPI HITAM?",
+  "firstLine": "Kipana Thupha hi iti loupi hitam?",
+  "verses": [
+    [
+      "Kipana Thupha hi iti loupi hitam?",
+      "Janhi, tuni, tonsot na Jesu abang ahi.",
+      "Michonse ho jong angailutna aum jinge.",
+      "Hesoh genthei lengvai te Aman na kouvui tun."
+    ],
+    [
+      "Masang laija pat Jesu milungset na ho hi,",
+      "Tulai-ja Jesu lungsetna toh achom umlou,",
+      "Michonse ho lungset aw nem in akou jinge,",
+      "Ama kouna ngaijun aw michonse teho tun."
+    ],
+    [
+      "Peter chu ijatvei achonset kingaidam em?",
+      "Thomas jong chu ijat vei ana kisei peh em?",
+      "Ama a kisem thah ho jouse chu ngaidam ding,",
+      "Tun jong eiho eikouvui Hungun tin, eikouvui."
+    ]
+  ],
+  "source": "Houbungla, hymn 275 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Janhi, Tuni, Tonsot geija Jesu abang hi,",
+    "Tilsem jouse phat khat tengle",
+    "Mangthah kittei ding,",
+    "Pakai Pathen min vang chu mang louding,",
+    "Aboncha phat khat leh",
+    "Mangthah soh helding ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B. sₗ",
+  "status": "active"
+}

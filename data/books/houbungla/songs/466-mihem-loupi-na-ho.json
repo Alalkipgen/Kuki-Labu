@@ -1,0 +1,43 @@
+{
+  "id": "t0466",
+  "work": {
+    "title": "MIHEM LOUPI NA HO"
+  },
+  "language": "thadou",
+  "title": "MIHEM LOUPI NA HO",
+  "firstLine": "Mihem loupina ho jouse,",
+  "verses": [
+    [
+      "Mihem loupina ho jouse,",
+      "Hung mang loiding ahi,",
+      "Lei thilsem ho hung kikhel ding,",
+      "Thil lui chengse hung kisem thah in-tin,",
+      "Pakai Loupi na hung kilang ding."
+    ],
+    [
+      "Lei loupina ho jouse jong,",
+      "Phat chomkhat ding a bou,",
+      "Leipah hoina pahbang molding,",
+      "Pakai chen’a Van Jerusalem’a,",
+      "Kemtih neilou-va aw ilen diu."
+    ],
+    [
+      "Lei nopna le lalna jouse,",
+      "Hung mangthah ding ahi,",
+      "Lei gentheina pel kanom’e,",
+      "Lungdon umkit louna chung gama chu,",
+      "Leiset dalhah a len kanom’e."
+    ]
+  ],
+  "source": "Houbungla, hymn 466 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chugam ilhun teng leh,",
+    "Genthei kana umta lou ding,",
+    "Pakai gam sem Jerusalem.",
+    "Pahbang pahna a i-lending."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0322",
+  "work": {
+    "title": "I-PAKAI VAH A CHU AMA JUI IHIUVE"
+  },
+  "language": "thadou",
+  "title": "I-PAKAI VAH A CHU AMA JUI IHIUVE",
+  "firstLine": "I Pakai vah chu Amu jui ihiuve,",
+  "verses": [
+    [
+      "I Pakai vah chu Amu jui ihiuve,",
+      "Loupina ichan diu aume;",
+      "Alunga ichon leh, Aman eiumpi diu,",
+      "Huhhingpa ahi tahsan jingin."
+    ],
+    [
+      "Chung meithim kalou ding, gim hesoh beita ding,",
+      "Pakai chenna chunggam noma chun;",
+      "Thi le nat um talou, lhi lonna beita ding;",
+      "Phattheina ahi tahsan jingin."
+    ],
+    [
+      "Ami lungsetna chu, mihemten sim joulou,",
+      "Alatouna ilhun tengule;",
+      "Thisana alhatsa, Ami lungsette chu;",
+      "Kipa na chang ding tahsan jingin."
+    ],
+    [
+      "Pakai khopi muh a, nom tah-a kitou ding,",
+      "Ama toh laitol ilenkhom diu;",
+      "Chung mithengte jousen, Amasei ngai cheh ding;",
+      "Lung olmo louvin tahsan jingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 322 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tahsan jingin Pakai tahsan jingin,",
+    "Nopna ding lamdang umlou,",
+    "Pakai tahsan tailou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. d",
+  "status": "active"
+}

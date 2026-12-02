@@ -1,0 +1,47 @@
+{
+  "id": "t0108",
+  "work": {
+    "title": "JING NISO VAH NIA MIHEM CHAPA AHUNG NI LE"
+  },
+  "language": "thadou",
+  "title": "JING NISO VAH NIA MIHEM CHAPA AHUNG NI LE",
+  "firstLine": "Jing niso vah loupi nia Mihem Chapa ahung nile,",
+  "verses": [
+    [
+      "Jing niso vah loupi nia Mihem Chapa ahung nile,",
+      "A vah loupi chungnung chu imu dingu;",
+      "Kol kimvel'a kon'a amite akoukhom teng chule,",
+      "Alhatsa te kikhop loupi ni hi ding."
+    ],
+    [
+      "Jesun nunnom'a thite akouva atho tengu le,",
+      "Lhankhuh thim sung le twikhanglen a kona;",
+      "Vou kikhel'a vanlai jol'a alamto dingu ahi,",
+      "Iti kipa thanop a umta dingem."
+    ],
+    [
+      "Van khopi vah hoi sunga chu inhoi tamtah i-muva,",
+      "Olna twipi pang chu ilhun tengu le;",
+      "Thinan eikhensau i-ngai chengseu toh ichenkhom tengle,",
+      "Kikhop ni kilamto loupi ni hi ding."
+    ],
+    [
+      "Leng chu hung tei ding ahi, ahung phat anai tul tul tai,",
+      "Ei tepnau nopni loupi chu imu diu;",
+      "Chuteng le mitphet kah louva ivouvu hi kikhel ding,",
+      "Ama koma ichen jing dingu hita."
+    ]
+  ],
+  "source": "Houbungla, hymn 108 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kikhoppi chungnung ni hi ding,",
+    "Nop kemlou gam'a kikhoppi loupi;",
+    "Chungnung ni hi ding,",
+    "Kikhoppi chungnung ni hi ngei ding,",
+    "Lhatsa hingte kikhop loupi ni hi ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. m",
+  "status": "active"
+}

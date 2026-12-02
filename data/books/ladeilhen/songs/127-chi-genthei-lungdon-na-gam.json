@@ -1,0 +1,46 @@
+{
+  "id": "t0644",
+  "work": {
+    "title": "CHI GENTHEI LUNGDON NA GAM"
+  },
+  "language": "thadou",
+  "title": "CHI GENTHEI LUNGDON NA GAM",
+  "firstLine": "Chi genthei lungdon na, gama hin,",
+  "verses": [
+    [
+      "Chi genthei lungdon na, gama hin,",
+      "Lungdon mitlhi pum’in kangah e;",
+      "Tang lou’in Pakai nei um pin lang,",
+      "Nam genthei lengvai pah banga pah ding."
+    ],
+    [
+      "Na gam nom jot dalha jeng jong leng,",
+      "Mong pong kate Pakai Nang tailou;",
+      "Senlai nao banga kakapet hin,",
+      "Namtin lungmol lah a Nang hung vah-in."
+    ],
+    [
+      "Chonset’ in eihinnai jeng jong le,",
+      "Thina thimpi noiya um jong leng;",
+      "Pakai neipen Hinna Lhagao hi",
+      "Nalungsetna chu pah banga pah ding."
+    ],
+    [
+      "Genthei jal’a O van Lal lukhuh,",
+      "Chonset genthei munna a hungun;",
+      "Nagam le chi kah a gentheina,",
+      "Ka pa anga pah namtuiyin apah."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 127 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O hung lengin Pakai kangaiye,",
+    "Calvarya nalung setna’chu;",
+    "Pon bangin jah- in kachung’uva,",
+    "Nam genthei lengvai pah banga pah ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 95",
+  "status": "active"
+}

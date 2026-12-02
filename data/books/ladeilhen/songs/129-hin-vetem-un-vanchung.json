@@ -1,0 +1,40 @@
+{
+  "id": "t0646",
+  "work": {
+    "title": "HIN VETEM UN VANCHUNG"
+  },
+  "language": "thadou",
+  "title": "HIN VETEM UN VANCHUNG",
+  "firstLine": "Hin vetem’un vanchung mei lah a khun,",
+  "verses": [
+    [
+      "Hin vetem’un vanchung mei lah a khun,",
+      "Alennau Zion lhanga khun;",
+      "Tol alengui lungkhat cheh in,",
+      "Angaipouve leiset chulna mun hi."
+    ],
+    [
+      "Lei ngai louvin alengui gam thenga,",
+      "Kile-na thusei louvin chen;",
+      "Leiset hi lengvaina gam hin,",
+      "Pallai ni achullin akem jitai."
+    ],
+    [
+      "O phat hunglhung ding chu kangah lel e,",
+      "Kipana gal’a nei puiyin;",
+      "O kikhen lou ding lung deite",
+      "Tonsot’in pah un Lhandampu Pakai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 129 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungsetna um leuvin",
+    "Kap-in, Pakai na gam ngaiyin;",
+    "A leng dildellui lung khat -in,",
+    "Pakai chu tahsan’un"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 97",
+  "status": "active"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "t0396",
+  "work": {
+    "title": "JESUN LUNGSET CHAPANG HO"
+  },
+  "language": "thadou",
+  "title": "JESUN LUNGSET CHAPANG HO",
+  "firstLine": "Jesun lungset chapang ho, A anga din akou;",
+  "verses": [
+    [
+      "Jesun lungset chapang ho, A anga din akou;",
+      "Aman hinkho thah apei, Vangam kot ahon peh."
+    ],
+    [
+      "Jesun lungset chapang ho, Alungset seijou lou;",
+      "Alung gimnau ahenai, Khat chengin apanpi."
+    ],
+    [
+      "Jesun lungset chapang ho, Phattheina vang pejing,",
+      "Alungset nan ngah jing, Iman suse lou ding,"
+    ],
+    [
+      "Jesun lungset chapang ho, Apanpi niseh-in;",
+      "Kipah thanom tah-in, Na kouna ngai jin."
+    ],
+    [
+      "Jesun lungset chapang ho, Adeiye agol din;",
+      "Aman iti jeng jongle, Tonsot’a um pi jing."
+    ]
+  ],
+  "source": "Houbungla, hymn 396 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesun chapang ho,",
+    "Lungset tah-in akou;",
+    "Hinkho thah chu ape jinge,",
+    "Chapang golpha Ama."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "t0398",
+  "work": {
+    "title": "CHUA TONSOT KHOPI HOI LE IN VAH JINGJENG"
+  },
+  "language": "thadou",
+  "title": "CHUA TONSOT KHOPI HOI LE IN VAH JINGJENG",
+  "firstLine": "Chua tonsot khopi hoile in vah jing jeng.",
+  "verses": [
+    [
+      "Chua tonsot khopi hoile in vah jing jeng.",
+      "Chua kipana jeng jan muthim umtalou;",
+      "Laltouna kimvel’a chun van miten la asauve,",
+      "O inhoi loupi tah a chu namel hoi kamu ding."
+    ],
+    [
+      "Pahcha hoi chul ngailou chuche khopi hoiya,",
+      "Jesu vahchoinan mithengten la asauve;",
+      "O iti ngeitam kipana Laltouna kimvel’a,",
+      "O inhoi loupi tah a chu namel hoi kamu ding."
+    ],
+    [
+      "Kei jong lhungloi tading chunggam khopi nom chu,",
+      "Pakaiyin kei eilhatta ken thi ging talou;",
+      "Kamit’in muloi tading Laltouna muna atou.",
+      "O chuteng keiman inhoi loupi chungnung kamu ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 398 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Innom loupitah vah jing aum,",
+    "Pakai sem khopi le inhoi nomtah chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

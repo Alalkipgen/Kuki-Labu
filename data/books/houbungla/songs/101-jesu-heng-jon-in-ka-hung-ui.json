@@ -1,0 +1,40 @@
+{
+  "id": "t0101",
+  "work": {
+    "title": "JESU HENG JON IN KA HUNG UI"
+  },
+  "language": "thadou",
+  "title": "JESU HENG JON IN KA HUNG UI",
+  "firstLine": "Jesu heng jon in kahung ui,",
+  "verses": [
+    [
+      "Jesu heng jon in kahung ui,",
+      "Ka jaovin eilam to nau,",
+      "A phat na chu ka tahsanun,",
+      "A hepia kakipah ui."
+    ],
+    [
+      "Jesu heng jon in kahung ui,",
+      "Kahing na ding un athi,",
+      "Keiho eilem nom un ahi,",
+      "Ngaidam din eingah jing un ahi."
+    ],
+    [
+      "Jesu heng jonin kahung ui,",
+      "Cross phung chu kahin jon un,",
+      "Eilhat nau kin achai na din,",
+      "Lamdang neilou kahiuve."
+    ]
+  ],
+  "source": "Houbungla, hymn 101 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahung-ui inlam jon in kahung-ui,",
+    "Muthim'a kon khovah lam kahin jon ui,",
+    "Kahung-ui in lam jon in kahung ui,",
+    "Kahung ui tujan in ah."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "t0366",
+  "work": {
+    "title": "TUN ATHANG DING LE A GAL JOU DINGIN"
+  },
+  "language": "thadou",
+  "title": "TUN ATHANG DING LE A GAL JOU DINGIN",
+  "firstLine": "Tun athang dingle agaljou dingin,",
+  "verses": [
+    [
+      "Tun athang dingle agaljou dingin,",
+      "Lalmang Pakai ading tai;",
+      "Asepai hat sangja chu aloiyin,",
+      "Gal kisatna munna chun,",
+      "Malam jonin aloite chun,",
+      "Semtoh dingin angaiton;",
+      "Alamkai pau vahchoi dingin,",
+      "A aovui kipah tah-in."
+    ],
+    [
+      "Tun athang dingle agaljou din,",
+      "Koi ham leng kidang tah chu ?",
+      "Asepai anung juite jouse chun,",
+      "Itih a vahchoi chimlou;",
+      "Ka Pakai le Lhandampu chu,",
+      "Lhandampu lalpen ahi,",
+      "Agam thenga chun van ahsi,",
+      "Bangin a em’ui kum khon."
+    ],
+    [
+      "Tun athang dingle agaljou din,",
+      "Nang leng chungnung mang chungnung;",
+      "Lei laltouna le aloupina chu,",
+      "Sepai sangja kumkhoa din;",
+      "Ginchatna ding thumte chu,",
+      "Adougal ajo tengle;",
+      "Pakai laltouna muna chun,",
+      "Olna loupi changta ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 366 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gal gin um chu koiham ajou ding,",
+    "Koimacha umlou ahat;",
+    "Mithengte le ginchat te din,",
+    "Jona thutepsa ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. d.",
+  "status": "active"
+}

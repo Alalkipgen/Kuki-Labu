@@ -1,0 +1,38 @@
+{
+  "id": "t0171",
+  "work": {
+    "title": "VAN'A PONLAP KHU HUNG VEUVIN HUNG UN SOPI"
+  },
+  "language": "thadou",
+  "title": "VAN'A PONLAP KHU HUNG VEUVIN HUNG UN SOPI",
+  "firstLine": "Van’a ponlap khu hung veuvin hungun Sopite !",
+  "verses": [
+    [
+      "Van’a ponlap khu hung veuvin hungun Sopite !",
+      "Galmi thah sangja ahunge, Gal ijo tei diu !"
+    ],
+    [
+      "Veuvin asangja ahunge, Satan sepaite !",
+      "Eima sepaite kicha-in, alungthoi gam tai !"
+    ],
+    [
+      "Gal jona ponlap khu veuvin ! ngaiyun sumkon gin !",
+      "Pakai mina ijo tei diu, Galte tam jong le."
+    ],
+    [
+      "Gal kisat ahahsat vangin eipanpi tamna,",
+      "Igal Lamkai hattah Jesu, I-ham igin diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 171 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kul dalha hih un ka hunge !",
+    "Tin Jesun a sam;",
+    "Nang thahat vangin lha ponge,",
+    "Neipen Lengpan tha."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D, s",
+  "status": "active"
+}

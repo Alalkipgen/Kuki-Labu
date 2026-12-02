@@ -1,0 +1,40 @@
+{
+  "id": "t0149",
+  "work": {
+    "title": "GEISANG LOU JENUN MI CHONSE HO"
+  },
+  "language": "thadou",
+  "title": "GEISANG LOU JENUN MI CHONSE HO",
+  "firstLine": "Geisang lou jennun michonse ho,",
+  "verses": [
+    [
+      "Geisang lou jennun michonse ho,",
+      "Christa na hinna diu a ume;",
+      "Tunin nakouve, O nem tah in,",
+      "“Hinna penge” ati."
+    ],
+    [
+      "Jesun na kouve ngaiyin chonsen,",
+      "“Hungun chapang ho” hitin ati;",
+      "Hung loiyun chonse lung lengvai te,",
+      "Pakai Christa sangin."
+    ],
+    [
+      "Kho pholouvin um hih un mite,",
+      "Tunin hin Jesun nang nakouve;",
+      "Hungun mi chonse lungbei olmo,",
+      "Na chonset lung khel’in."
+    ]
+  ],
+  "source": "Houbungla, hymn 149 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nom hen, nom hen Pakai Christa min,",
+    "Ka chonset eisop lheng peh pa chu;",
+    "A kom’a tonsot’a ka chen ding,",
+    "Van chunga in thenga."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

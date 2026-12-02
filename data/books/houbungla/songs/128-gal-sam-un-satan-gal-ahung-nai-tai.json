@@ -1,0 +1,40 @@
+{
+  "id": "t0128",
+  "work": {
+    "title": "GAL SAM UN SATAN GAL AHUNG NAI TAI"
+  },
+  "language": "thadou",
+  "title": "GAL SAM UN SATAN GAL AHUNG NAI TAI",
+  "firstLine": "Gal sam’un Satan gal ahung naitai,",
+  "verses": [
+    [
+      "Gal sam’un Satan gal ahung naitai,",
+      "Christa din ponlap dom sangun;",
+      "Galvon von’un dingdet cheh uvin,",
+      "Athu theng chu lum le phon sung in."
+    ],
+    [
+      "Gal hahsa hen lang itobang jong le,",
+      "I jo tei diu ahi thon mo’a;",
+      "Khovah lum sungin lhagao chem pan un,",
+      "Jona chu eiho chan ding ahi."
+    ],
+    [
+      "Vo! Vannoi Pathen ka kounau ngaijin,",
+      "Nei hu’vin na milungset chun;",
+      "Galsat kichaiya gal kijo teng le,",
+      "Lallukhuh kasan theina ding un."
+    ]
+  ],
+  "source": "Houbungla, hymn 128 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kon’un galmi loi kisemtoh un lang,",
+    "Pangdet cheh un thu hi ban tol’un;",
+    "Malam nouvin Hosana tin ao-vun,",
+    "Christa gal lamkai pipen ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

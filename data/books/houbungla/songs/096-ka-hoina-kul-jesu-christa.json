@@ -1,0 +1,40 @@
+{
+  "id": "t0096",
+  "work": {
+    "title": "KA HOINA KUL JESU CHRISTA"
+  },
+  "language": "thadou",
+  "title": "KA HOINA KUL JESU CHRISTA",
+  "firstLine": "Ka hoina kul Jesu Christa,",
+  "verses": [
+    [
+      "Ka hoina kul Jesu Christa,",
+      "Khopi huiya Jesu ka bel;",
+      "I tobang lungdon um jongle,",
+      "Khopi huiya Jesu kabel."
+    ],
+    [
+      "Khopi huiyin eipha jongle,",
+      "Khopi huiya Jesu ka bel;",
+      "Setto louna chu lha ponge,",
+      "I tihchan hijong le Jesu."
+    ],
+    [
+      "Ka kiselna ka van Kulpi,",
+      "Khopi huiya Jesu ka bel;",
+      "I tobang hahsa hung jong le,",
+      "Khopi huiya ka bel Nangma."
+    ]
+  ],
+  "source": "Houbungla, hymn 96 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka lungdonna a Jesu kom ka bel ken,",
+    "Ka lungdonna, ka lung donna;",
+    "Ka lungdonna a Jesu chu ka kulpi,",
+    "Khopi huiya Jesu ka bel."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

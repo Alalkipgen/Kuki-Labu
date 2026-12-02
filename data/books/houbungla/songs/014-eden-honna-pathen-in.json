@@ -1,0 +1,46 @@
+{
+  "id": "t0014",
+  "work": {
+    "title": "EDEN HONNA PATHEN IN"
+  },
+  "language": "thadou",
+  "title": "EDEN HONNA PATHEN IN",
+  "firstLine": "Eden honna Pathen in,",
+  "verses": [
+    [
+      "Eden honna Pathen in,",
+      "Anasem in nu le pa,",
+      "Ana gomin lultah in,",
+      "Phattheina tincheng apei."
+    ],
+    [
+      "Pentil thu umchan bangin,",
+      "Akichengtai hiteni,",
+      "Anu apa hindalhan,",
+      "Kikhen kit tih neilou din."
+    ],
+    [
+      "Kilungset to geltah in,",
+      "Kivahto jing jeng lhon hen,",
+      "Apheu alhau khat hihen,",
+      "Lung khat in cheng hon hen."
+    ],
+    [
+      "Pathen hou-in kumtu hen",
+      "Chung gam ajot teng jong leh,",
+      "Mun khat'a kaltou lhon hen,",
+      "Vangam nom'a cheng dingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 14 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen Adam le Eve",
+    "Nana gomin pentil in,",
+    "Tun jong hiteni gomin,",
+    "Phattheina chamkin in pen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

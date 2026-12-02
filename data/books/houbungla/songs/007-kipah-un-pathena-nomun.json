@@ -1,0 +1,46 @@
+{
+  "id": "t0007",
+  "work": {
+    "title": "KIPAH UN PATHENA NOMUN"
+  },
+  "language": "thadou",
+  "title": "KIPAH UN PATHENA NOMUN",
+  "firstLine": "Kipah un Pathena nomun,",
+  "verses": [
+    [
+      "Kipah un Pathena nomun,",
+      "Lungthengsel Mithengte jouse;",
+      "Pathenchu gingun tahsan un,",
+      "Genthei gim lungdon pailhauvin."
+    ],
+    [
+      "Nomun Ama Pakai ahi,",
+      "Vannoi leiset le van chunga",
+      "Aman gam thum vaipi apoi,",
+      "Eihuhhing hatchungnung ahi."
+    ],
+    [
+      "Muthim in nang khu jong le chun,",
+      "Jana vanpi nim bang jong le;",
+      "Ima lungdonna neilouvin,",
+      "Pathen jenga tahsan jingun."
+    ],
+    [
+      "Kipah in Pathen a nomun,",
+      "A vahchoina la ngei sauvin;",
+      "Sauvin na-aw sansah un lang,",
+      "Ao vun Halleluijah tiuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 7 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nomun......Nomun,",
+    "Kipah un Pathen'a nomun;",
+    "Nomun.......Nomun,",
+    "Kipah un Pathen'a nomun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

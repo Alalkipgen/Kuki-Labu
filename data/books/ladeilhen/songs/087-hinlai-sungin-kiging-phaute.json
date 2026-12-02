@@ -1,0 +1,46 @@
+{
+  "id": "t0604",
+  "work": {
+    "title": "HINLAI SUNGIN KIGING PHAUTE"
+  },
+  "language": "thadou",
+  "title": "HINLAI SUNGIN KIGING PHAUTE",
+  "firstLine": "Hinlai sung in kiging phaute,",
+  "verses": [
+    [
+      "Hinlai sung in kiging phaute,",
+      "Set le manna lah a hin,",
+      "Ajou le Canan gam nom’a.",
+      "Goldei te toh lengkhom taute."
+    ],
+    [
+      "Ka ngai ngeije Immanuel,",
+      "Lei lungdon gam thip ahin,",
+      "Meilah a na hung kit nile",
+      "Ka lei lungdon na beitan te."
+    ],
+    [
+      "Tonggim te le pohgih te chu,",
+      "Luigal’a achol ngauve,",
+      "Olle Canaan gam nom’a chun.",
+      "Goldei te toh lengkhom taute."
+    ],
+    [
+      "Tonna Eden hontheng a chun,",
+      "Adam le Evi chu O,",
+      "Seingai louvin aum lhon in,",
+      "Set genthei na alha Ihontai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 87 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O leiset na lalte chu'",
+    "Tonsot gam Ihung thei lou ding,",
+    "Luigal’a hinna lallukhuh chu",
+    "O genthei chaten khuh tauvin te."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 217.",
+  "status": "active"
+}

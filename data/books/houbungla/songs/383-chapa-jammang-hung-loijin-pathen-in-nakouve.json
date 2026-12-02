@@ -1,0 +1,40 @@
+{
+  "id": "t0383",
+  "work": {
+    "title": "CHAPA JAMMANG HUNG LOIJIN PATHEN IN NAKOUVE"
+  },
+  "language": "thadou",
+  "title": "CHAPA JAMMANG HUNG LOIJIN PATHEN IN NAKOUVE",
+  "firstLine": "Chapa jammang hung loiyin Pathenin nakouve,",
+  "verses": [
+    [
+      "Chapa jammang hung loiyin Pathenin nakouve,",
+      "Ngaiyin Aman nakouve nakou jinge;",
+      "Ana vahmang jeng jong le chun hungtan tuni hin,",
+      "Lungset O’n nakou nakouve."
+    ],
+    [
+      "Thoh hat le lungset tongnem Pan nangma nakouve,",
+      "Ngaiyin Aman nakouve nakou jinge;",
+      "Hung kinungle kittan Lhathengin nakou pet hin,",
+      "Lungset O’n nakou nakouve."
+    ],
+    [
+      "Hungtan Napa innah nang chan ding anneh aum,",
+      "Ngaiyin Aman nakouve nakou jinge;",
+      "Van golvah ankong nangma ngah-in aum jinge,",
+      "Ngaiyin lungset O’n na-kouve."
+    ]
+  ],
+  "source": "Houbungla, hymn 383 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nangma nakouve,",
+    "Lung genthei nangma hungin;",
+    "Nangma nakouve,",
+    "Lung genthei nangma hungin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

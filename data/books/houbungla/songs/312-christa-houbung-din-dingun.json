@@ -1,0 +1,40 @@
+{
+  "id": "t0312",
+  "work": {
+    "title": "CHRISTA HOUBUNG DIN DINGUN"
+  },
+  "language": "thadou",
+  "title": "CHRISTA HOUBUNG DIN DINGUN",
+  "firstLine": "Christa Houbung din dingun,",
+  "verses": [
+    [
+      "Christa Houbung din dingun,",
+      "Lungkhat le tha khat in,",
+      "Avahchoina seiyun genthei kithopiute;",
+      "Mangsa hol’u hite. Christa Houbung din."
+    ],
+    [
+      "Christa Houbung din taovun, tong’ute nitinin,",
+      "Lunglut le hakat in, toh-in kitet’ute;",
+      "Kitep nit’u hite,",
+      "Christa Houbung din."
+    ],
+    [
+      "Christa Houbung din saute, Hosana tin saute.",
+      "Nomlen ihiuva pat, eitep peh-ui jona;",
+      "Kitep nit u hite,",
+      "Christa Houbung din."
+    ]
+  ],
+  "source": "Houbungla, hymn 312 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa Houbung din dingun,",
+    "Lungkhat le thakhat’in;",
+    "Peu hite ithau tua pat’in,",
+    "Christa Houbung din."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. s",
+  "status": "active"
+}

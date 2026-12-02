@@ -1,0 +1,46 @@
+{
+  "id": "t0140",
+  "work": {
+    "title": "PHATTHEI NA GOHONG HUNG JUHEN"
+  },
+  "language": "thadou",
+  "title": "PHATTHEI NA GOHONG HUNG JUHEN",
+  "firstLine": "Phattheina go hong hungju hen,",
+  "verses": [
+    [
+      "Phattheina go hong hungju hen,",
+      "Lungsetna eitepna sau;",
+      "Juhsah jing jeng hen niseh in,",
+      "Jesun hinjuh lhah sah in."
+    ],
+    [
+      "Go hungjun phattheina go hong,",
+      "Lhagao thisa thoukit hen,",
+      "Thinglhang le phaicham dam jol’a,",
+      "Hung chin in phattheina go."
+    ],
+    [
+      "Phattheina go hong hungju hen,",
+      "Pathen hin sollhan tunin;",
+      "Kalung nguisau halsah kit hen,",
+      "Nei tepnau guilhun sah in."
+    ],
+    [
+      "Phattheina go hong hungju hen,",
+      "Juhsah in tuni tah in;",
+      "Ka setnau jouse sop thengin,",
+      "Jesu kakou petchau hin."
+    ]
+  ],
+  "source": "Houbungla, hymn 140 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phattheina go hong,",
+    "Ka ngaiyui phattheina chu;",
+    "Malkhou tah in hinjuhsah in,",
+    "Hungju hen ka chunguva."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

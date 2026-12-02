@@ -1,0 +1,50 @@
+{
+  "id": "t0685",
+  "work": {
+    "title": "PATHEN VANGBOH NA JALLIN"
+  },
+  "language": "thadou",
+  "title": "PATHEN VANGBOH NA JALLIN",
+  "firstLine": "Pathen vangboh na jalin tuni hin,",
+  "verses": [
+    [
+      "Pathen vangboh na jalin tuni hin,",
+      "Lamto dingin ka hunguve;",
+      "Cholle nanga hung kalsong u-le nao,",
+      "Ban jet’in kasanguve"
+    ],
+    [
+      "Molle lhangin eikhan jeng jongu le,",
+      "Pa malsom nan eikan khomui;",
+      "I kimuto kit tauve tuni hin ,",
+      "Nalung kipa sah cheh-un."
+    ],
+    [
+      "Man tih- na nei lou hihen Welcome hi,",
+      "Akipatna joh bou hi hen;",
+      "Simle mal a um lhenchomte jouse,",
+      "Pathen nin ei um piu hen."
+    ],
+    [
+      "Kilemna le kimai gopna Welcome,",
+      "Lungset ngailut kipun khomna;",
+      "Chung Pathen vangboh apatna hi hen,",
+      "Ngailutna chamkim jing hen."
+    ],
+    [
+      "Christa mina hung kalsong sopite,",
+      "Kinemin ka ngah jinguve;",
+      "Itoh khomnau jouse aboncha hin,",
+      "Christa min in hi jing hen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 168 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka sanguve, ka lemuve,",
+    "Christa mina hunga sopite nabon chauvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 266",
+  "status": "active"
+}

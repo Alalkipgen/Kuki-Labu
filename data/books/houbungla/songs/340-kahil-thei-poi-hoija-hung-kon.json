@@ -1,0 +1,45 @@
+{
+  "id": "t0340",
+  "work": {
+    "title": "KAHIL THEI POI HOIJA HUNG KON"
+  },
+  "language": "thadou",
+  "title": "KAHIL THEI POI HOIJA HUNG KON",
+  "firstLine": "Ka hil theipoi hoiya hungkon,",
+  "verses": [
+    [
+      "Ka hil theipoi hoiya hungkon,",
+      "Ka lunga chamna hi;",
+      "Chamnan alo bou hi kahei,",
+      "Damheova ahin lo,"
+    ],
+    [
+      "Toh gim noiya um hijong leng,",
+      "Luipi kisel long jing;",
+      "Ka lha lengvai dangnou jing ding,",
+      "Changa lunghel lou ding."
+    ],
+    [
+      "Ka seithipoi a-ngailutna,",
+      "Chungnung eipeh-u hi;",
+      "Kalung sung thimjing semhohta,",
+      "Tahsan jal bou ahi."
+    ],
+    [
+      "Kahil theipoi ipia eilhen,",
+      "Gim thoh le thi dinga;",
+      "Hinla athoh khompi hileng,",
+      "Ama toh leng chang ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 340 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka lunga chamna luipi along (2 vei)",
+    "Ka vel’a setna twi nong jongle;",
+    "Christan eiumpi nai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

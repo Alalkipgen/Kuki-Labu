@@ -1,0 +1,58 @@
+{
+  "id": "t0355",
+  "work": {
+    "title": "HUNGUN PATHEN CHATE HUNGUN"
+  },
+  "language": "thadou",
+  "title": "HUNGUN PATHEN CHATE HUNGUN",
+  "firstLine": "Hungun Pathen chate hungun,",
+  "verses": [
+    [
+      "Hungun Pathen chate hungun,",
+      "Na sempau Pathen henga;",
+      "Athupha hinna le damna,",
+      "Hung ngaiyun kahinpoi ken."
+    ],
+    [
+      "Indoi, seldoi, uitheng kithoi,",
+      "Pailha soh-un abonchan;",
+      "Apanna, aphatna umlou,",
+      "Jou kibol thu aboncha."
+    ],
+    [
+      "Thu kitan ni sochat theina,",
+      "Jesu thisan jengcha bou;",
+      "Chuti lou chun adang umlou,",
+      "Jesu bou chu sochatna."
+    ],
+    [
+      "Phat anai tai ni alhing tai,",
+      "Man gangun tahsan loiyun;",
+      "Achuti loule homlou ding ,",
+      "Pathen thupi tanni ding,"
+    ],
+    [
+      "Hung kumlhan tin Christa mong chu,",
+      "Avantil theng sangja toh;",
+      "Vannoi mihem khom soh-in tin,",
+      "Thu atan ding aboncha."
+    ],
+    [
+      "Chuni athu tan nia ding din,",
+      "Hung kigon phasa demin;",
+      "“Naphai” tia na lah theina din,",
+      "Kunin taovin A-anga."
+    ]
+  ],
+  "source": "Houbungla, hymn 355 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hibou hinna le damna thu,",
+    "Sochatna nopna lungmonna;",
+    "Achapa Jesu Christa chun,",
+    "Hung kumlhan eihung peuve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. sₗ",
+  "status": "active"
+}

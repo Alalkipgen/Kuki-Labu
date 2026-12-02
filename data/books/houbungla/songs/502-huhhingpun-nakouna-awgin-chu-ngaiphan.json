@@ -1,0 +1,40 @@
+{
+  "id": "t0502",
+  "work": {
+    "title": "HUHHINGPUN NAKOUNA AWGIN CHU NGAIPHAN"
+  },
+  "language": "thadou",
+  "title": "HUHHINGPUN NAKOUNA AWGIN CHU NGAIPHAN",
+  "firstLine": "Huhhingpun nakouna awgin chu ngaiphan,",
+  "verses": [
+    [
+      "Huhhingpun nakouna awgin chu ngaiphan,",
+      "Tonggim te kaheng a hungun choldou-vin,",
+      "Hungun geisang lou-vin keiman ngai-jang ding,",
+      "Na chonset pohgih chu seplhan kaheng a."
+    ],
+    [
+      "Lungkham le lunggim genthei a nava lem?",
+      "Boina lung khamna jouse pailha soh in,",
+      "Phat mona le lungthim boina nanei jem?",
+      "Jesu kom’a na pohgih ngan choldo tan."
+    ],
+    [
+      "Chonset muthim le boina meipi jing a,",
+      "Damun meikong le kokhuh thim jing sung a,",
+      "Chonset nan suhmang dia napui mang teng le,",
+      "Kelngoi chingpha kouna Aw ngai-jin choldon."
+    ]
+  ],
+  "source": "Houbungla, hymn 502 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hungun keiman cholngah sah ung-e,",
+    "Ka namkol jon kibun ka phatthei chang un,",
+    "Keima lungneng kahi phatna song un,",
+    "Kanam kol kibu-vin na pohgih jang ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C, m",
+  "status": "active"
+}

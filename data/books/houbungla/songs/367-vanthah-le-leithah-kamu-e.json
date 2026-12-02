@@ -1,0 +1,46 @@
+{
+  "id": "t0367",
+  "work": {
+    "title": "VANTHAH LE LEITHAH KAMU E"
+  },
+  "language": "thadou",
+  "title": "VANTHAH LE LEITHAH KAMU E",
+  "firstLine": "Vanthah le leithah kamu-e,",
+  "verses": [
+    [
+      "Vanthah le leithah kamu-e,",
+      "Van masa le leilui mang ding;",
+      "Twikhanglen jong umtalou ding,",
+      "Khotheng hoile Jerusalem."
+    ],
+    [
+      "Pathen mi ahi amaho,",
+      "A-pa Pathen mi ahijeh;",
+      "Amitlhiu athehhul peh in,",
+      "Thina umkit talou hel ding."
+    ],
+    [
+      "Lunghel ka le nat abeitai,",
+      "Thil masa jong mang ding ahi;",
+      "Chule laltouna kona chun,",
+      "“Ven thil kasem thah-e” ati."
+    ],
+    [
+      "“Hi thu hi kisut’in” ati.",
+      "“Thil hung lhung ding ahi,” ati,",
+      "“Kei Alpha le Omega hing,",
+      "Hinna twi manbeiyin penge.”"
+    ]
+  ],
+  "source": "Houbungla, hymn 367 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gamthah a Mou neipu aum,",
+    "Pathen’a kon mikhat kamui;",
+    "Laltouna kon ahinsei chu,",
+    "Pathen mihem lah a alhai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

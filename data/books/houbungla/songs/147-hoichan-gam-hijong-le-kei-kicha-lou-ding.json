@@ -1,0 +1,38 @@
+{
+  "id": "t0147",
+  "work": {
+    "title": "HOICHAN GAM HIJONG LE KEI KICHA LOU DING"
+  },
+  "language": "thadou",
+  "title": "HOICHAN GAM HIJONG LE KEI KICHA LOU DING",
+  "firstLine": "Hoichan gam hijongle kei kicha lou ding,",
+  "verses": [
+    [
+      "Hoichan gam hijongle kei kicha lou ding,",
+      "Jesun eilhonpia eipuina channa chu;",
+      "Ama beiya lung kipa thanopna bei,",
+      "Jesun eilhonpina a kei kicha lou."
+    ],
+    [
+      "Kei ka chang hilou Jesun eilhonpi nai,",
+      "Gol le pai thon jong le Ama kanei nai;",
+      "Lam hahsa lama Aman eipui jongle,",
+      "Jesu toh umna chu vahchoina in hi."
+    ],
+    [
+      "Jesun ei lhonpina chan’a kei nom’a,",
+      "Imu thei kavel iti thim jeng jong le;",
+      "Lung lhaisel’a ka jingtho ding chu kahei,",
+      "Jesu toh umna chan chu innom ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 147 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hoi chan’a hijong le kei kicha lou ding,",
+    "Jesun eilhonpia bit keicha kei che ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

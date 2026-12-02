@@ -1,0 +1,46 @@
+{
+  "id": "t0172",
+  "work": {
+    "title": "NATONG IN KON UTE EIHO PATHEN SOHTE"
+  },
+  "language": "thadou",
+  "title": "NATONG IN KON UTE EIHO PATHEN SOHTE",
+  "firstLine": "Na tongin kon’ute eiho Pathen sohte,",
+  "verses": [
+    [
+      "Na tongin kon’ute eiho Pathen sohte,",
+      "I-Pakai nungjuiyin cheu hite na tongin;",
+      "Aman eipeh lungthim thah chu pannu hite,",
+      "Ikhut’a itoh thei chan tong cheh uhite."
+    ],
+    [
+      "Na tong cheh uhite agilkel va na ding,",
+      "Lhagao dangchah ho dangnou nadin peu hite;",
+      "I loupina dingu Cross thu seileu hite,",
+      "“Man beiyin eihuhhingui” tin samleu hite."
+    ],
+    [
+      "Ibonchan cheu hitin na gatong uhite,",
+      "Chonset muthim gam chu apumpin mangsoh hen,",
+      "Jehovah mintheng loupi chu kilang soh hen,",
+      "“Man beiyin eihuhhingui” tin samleu hite."
+    ],
+    [
+      "Pontho tah in pangun Pakai thahat panun,",
+      "Toh phatman isan diu Pathen’in eipeh diu;",
+      "Lhatsa mithengte toh vana ichen khom diu,",
+      "“Man beiyin eihhuhingui” tin samleu hite."
+    ]
+  ],
+  "source": "Houbungla, hymn 172 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tongute … ha tah in,",
+    "Na tongun … pon tah in;",
+    "Ngah ute … ki nemin,",
+    "Bang poute Pakai hung kah sen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

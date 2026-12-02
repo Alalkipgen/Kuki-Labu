@@ -1,0 +1,40 @@
+{
+  "id": "t0365",
+  "work": {
+    "title": "AMA MIN NGEI KITHANG TAH CHU"
+  },
+  "language": "thadou",
+  "title": "AMA MIN NGEI KITHANG TAH CHU",
+  "firstLine": "Ama min ngei kithang tah chu,",
+  "verses": [
+    [
+      "Ama min ngei kithang tah chu,",
+      "Themgao hon aheuve;",
+      "Ahung ding ahe masauve,",
+      "Vannoi chamna Pakai."
+    ],
+    [
+      "Ama mintheng avahchoiyun,",
+      "Vana um lhatheng ten;",
+      "Loupi chungnung pen Ama min,",
+      "Eiho kingaina ding."
+    ],
+    [
+      "Choiyun Ama mintheng tah chu,",
+      "Hatchungnung pen Ama;",
+      "Ama vanga thahat kimu,",
+      "Vangam lhun theina ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 365 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kidang tah a thusei thempa !",
+    "Hatchungnung pen Pakai !",
+    "Tonsot hinna Pakai Ama !",
+    "Pathen Chapa ahi !"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s",
+  "status": "active"
+}

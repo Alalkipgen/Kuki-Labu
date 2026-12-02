@@ -1,0 +1,40 @@
+{
+  "id": "t0269",
+  "work": {
+    "title": "NASET POHGIH A KON THENG NAN NATEM"
+  },
+  "language": "thadou",
+  "title": "NASET POHGIH A KON THENG NAN NATEM",
+  "firstLine": "Naset pohgih a kon theng nan natem ?",
+  "verses": [
+    [
+      "Naset pohgih a kon theng nan natem ?",
+      "Thisan bou ahi, na thenna ding;",
+      "Setna jouse nangman jou nan natem,",
+      "Thisan thahat bou chu ahi."
+    ],
+    [
+      "Buhbang sangin nang bangjou nan natem ?",
+      "Thisan bou ahi, na banna ding;",
+      "Setnan mihem hinkho alen mangpi,",
+      "Thisan thahat bou chu ahi."
+    ],
+    [
+      "Na Lengpa Jesu natong nan natem ?",
+      "Thisan bou ahi, na tohna ding;",
+      "Nitin Ama navahchoi ding hinam ?",
+      "Thisan thahat bou chu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 269 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thisan bou chun na kidang atong,",
+    "Kelngoinou thisanin;",
+    "Thisan bou chun na kidang atong,",
+    "Kelngoinou thisan lutah chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭.sₗ",
+  "status": "active"
+}

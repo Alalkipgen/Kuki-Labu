@@ -1,0 +1,46 @@
+{
+  "id": "t0588",
+  "work": {
+    "title": "I-LENNAU LEIMUN THIP"
+  },
+  "language": "thadou",
+  "title": "I-LENNAU LEIMUN THIP",
+  "firstLine": "I-lennau lei munthip a kon in,",
+  "verses": [
+    [
+      "I-lennau lei munthip a kon in,",
+      "Ingaiyui gamtheng chu,",
+      "Ache masa igolten eingah jing-ui,",
+      "Twipi nong gal gamnom’a chun."
+    ],
+    [
+      "Nama sanga nalhem lha dingin,",
+      "Lhepna twi long jong le,",
+      "Kichalou vin ven ponlap chu jon jingin,",
+      "Hung kile kit thei nahi tapoi."
+    ],
+    [
+      "Van mun theng nom’a lengte ho chun,",
+      "Lei kana hin veuvin,",
+      "Lungdon puldouva umte chu amu-ve,",
+      "Ahin sang ui akhut jet in."
+    ],
+    [
+      "Vo! Goldei chu mun chu najon tai,",
+      "Nunglam hin ngai louvin,",
+      "Ache masa igollaija leng ding in,",
+      "Pakai Christan pui lhung teijin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 71 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gol’in ven ponlap nama sang a,",
+    "Kouna O nem chu ngaiphan jon jing in,",
+    "Kicha hih in, Van lamthom’a,",
+    "Goldei ten na ngah na."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.154.",
+  "status": "active"
+}

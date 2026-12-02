@@ -1,0 +1,46 @@
+{
+  "id": "t0286",
+  "work": {
+    "title": "JESU KALUNG IN KADEI PEN"
+  },
+  "language": "thadou",
+  "title": "JESU KALUNG IN KADEI PEN",
+  "firstLine": "Jesu kalungin kadei pen,",
+  "verses": [
+    [
+      "Jesu kalungin kadei pen,",
+      "Vang neipeh chu muchen thei leng;",
+      "O nadei bang tah-in neipen,",
+      "Nangma bou chu lungset theina."
+    ],
+    [
+      "Pathen Nangin kei neilungset,",
+      "Chonse ho jong nanga ahi;",
+      "Kipah tah-in Nang ka sange,",
+      "Mu kanome nei lungsetna."
+    ],
+    [
+      "Kholmun olna gam nom’a chun,",
+      "Pahcha hoitah gamu jong leng;",
+      "Lhagao hatmo hatsahna ding,",
+      "Na lungsetna kalhah umlou."
+    ],
+    [
+      "Lungset tah-in halna neipen,",
+      "Na gam loupi neimu sah-in;",
+      "Na lhenchomte kipana ding,",
+      "Neihol nau chu neimu sah-in."
+    ]
+  ],
+  "source": "Houbungla, hymn 286 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungthim giltah nei hin peuvin,",
+    "Na khopi hoi chu muna din;",
+    "Ka lungthim hi hinvah sah-in,",
+    "Kei dinga um van’a Pathen,"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "t0310",
+  "work": {
+    "title": "TAONA LOLHIN SAH PEN PATHEN"
+  },
+  "language": "thadou",
+  "title": "TAONA LOLHIN SAH PEN PATHEN",
+  "firstLine": "Taona lolhin sah pen Pathen,",
+  "verses": [
+    [
+      "Taona lolhin sah pen Pathen,",
+      "Lhamona kathum e,",
+      "Lungdong in hesoh jeng jong leng,"
+    ],
+    [
+      "Nangma bang a um kanom’e,",
+      "Nangbou ei ngailu pen,",
+      "Thengsel chan umthei hih jong leng,"
+    ],
+    [
+      "Na nopna chang hoi kahipoi,.",
+      "Chonse kahijeh in,",
+      "Nang kom’a hung ding a lomlou,"
+    ],
+    [
+      "Ule nao kain ko ten jong,",
+      "Eideimon eitheu hen,",
+      "Golcheng in eidalha jong le,"
+    ],
+    [
+      "Hi leiset na nahung kumlhan,",
+      "Thingpel’a nahung thin,",
+      "Van’a neitao peh jing jeh un,"
+    ],
+    [
+      "Houbung lah a umthei ding in,",
+      "Thina ging talou vin,",
+      "Van’a kitup tah a umdin,"
+    ],
+    [
+      "Mihem thi le hing thu tan’a.",
+      "Loupile ja um’a,",
+      "Meilom’a nahung kum phat teng,"
+    ]
+  ],
+  "source": "Houbungla, hymn 310 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai neithe hih in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. s",
+  "status": "active"
+}

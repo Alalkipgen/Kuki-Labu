@@ -1,0 +1,40 @@
+{
+  "id": "t0251",
+  "work": {
+    "title": "HICHE SETNA LEI CHUNGA HIN"
+  },
+  "language": "thadou",
+  "title": "HICHE SETNA LEI CHUNGA HIN",
+  "firstLine": "Hiche setna leichunga hin,",
+  "verses": [
+    [
+      "Hiche setna leichunga hin,",
+      "Gim toh jong leng olmo lou ding;",
+      "Ka ma a nopna aume,",
+      "Leiset da lhang ting kache ding."
+    ],
+    [
+      "Huipi le go kitho jong le,",
+      "Gimna jouse chu thoh jong leng;",
+      "Hicheng chu ken dalha tading,",
+      "Van chung gam nom ka lhun teng leh."
+    ],
+    [
+      "Ka kinepna kamu tenga,",
+      "Van gam nom tah kalhun tengle;",
+      "Christa koma kei cheng jing ding,",
+      "Van chung gam nom ka Pa gama."
+    ]
+  ],
+  "source": "Houbungla, hymn 251 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chuche gam nom tah van gama,",
+    "Huhhingpan kipan eingah-e;",
+    "Ama koma cheng jing dingin,",
+    "Genthei lengvai thoh talou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

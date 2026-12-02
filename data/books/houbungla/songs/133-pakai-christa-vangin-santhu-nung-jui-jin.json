@@ -1,0 +1,40 @@
+{
+  "id": "t0133",
+  "work": {
+    "title": "PAKAI CHRISTA VANGIN SANTHU NUNG JUI JIN"
+  },
+  "language": "thadou",
+  "title": "PAKAI CHRISTA VANGIN SANTHU NUNG JUI JIN",
+  "firstLine": "Pakai Christa vangin danthu nungjuiyin,",
+  "verses": [
+    [
+      "Pakai Christa vangin danthu nungjuiyin,",
+      "Hin kemlou chu Ama vahchoina dingin;",
+      "Kipah le thanom tah in vahchoi cheh un,",
+      "Pakai danthu nung juiyin sauvin."
+    ],
+    [
+      "Danthu jui chu imatih in lha ponge,",
+      "Lhahchomna le kichatna Aman eihoi;",
+      "Mantih neilou thu chu Ama a ahi,",
+      "Pakai danthu juiyin dinguvin."
+    ],
+    [
+      "Athu nungjui ding keima olmo lou ding,",
+      "Lhagao Thengin eikou chu ken ngai jing ding;",
+      "Tonsot’in Pakai vahchoiyin ol tange.",
+      "Pakai nopna chun um jing tange."
+    ]
+  ],
+  "source": "Houbungla, hymn 133 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Dingun ! dingun !",
+    "Pakai Jesu a dingun athutep juiyun;",
+    "Dingun ! dingun !",
+    "Pakai thutep juiyin kadinge kei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭, sₗ",
+  "status": "active"
+}

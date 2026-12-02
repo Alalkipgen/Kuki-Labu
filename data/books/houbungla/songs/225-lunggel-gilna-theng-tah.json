@@ -1,0 +1,45 @@
+{
+  "id": "t0225",
+  "work": {
+    "title": "LUNGGEL GILNA THENG TAH"
+  },
+  "language": "thadou",
+  "title": "LUNGGEL GILNA THENG TAH",
+  "firstLine": "Lunggel gilna theng tah,",
+  "verses": [
+    [
+      "Lunggel gilna theng tah,",
+      "Ka lung’ah alange;",
+      "Kanai cheh tai in lam tunin,",
+      "Tu masanga sang chun."
+    ],
+    [
+      "Kanai tai Pa in,",
+      "Umna mun nom tamna;",
+      "Laltouna bang chu kanai tai,",
+      "Tonsot hinna van gam."
+    ],
+    [
+      "Pohgih genthei beina,",
+      "Hinna gam kanai tai;",
+      "Cross dalha lallukhuh sang ding,",
+      "Kon ka hitai keima."
+    ],
+    [
+      "Kalam jot nei lhonpin,",
+      "Nei phongin kalhuh teng;",
+      "Tunia kon kalhunna ding in,",
+      "Naiyin ka kingaitoi."
+    ]
+  ],
+  "source": "Houbungla, hymn 225 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "In kanaiye, in kanaiye,",
+    "Kanai cheh tai in lam tunin;",
+    "Tu masanga sang chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

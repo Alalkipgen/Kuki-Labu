@@ -1,0 +1,45 @@
+{
+  "id": "t0280",
+  "work": {
+    "title": "JESU THISAN IN KATHENG TAI"
+  },
+  "language": "thadou",
+  "title": "JESU THISAN IN KATHENG TAI",
+  "firstLine": "Jesu thisanin katheng tai,",
+  "verses": [
+    [
+      "Jesu thisanin katheng tai,",
+      "I kimu to diu luigalla;",
+      "Kipah tah-a ikikhop diu,",
+      "Kikhen kitna umta louding, luipi kinong gal’a."
+    ],
+    [
+      "Kavan innom kalung mit’in,",
+      "Kamui iham ken kagin ding;",
+      "“Nalhi thehhul ding Pathenin”",
+      "Tin vantilte sei o kajai, luipi kinong gal’a."
+    ],
+    [
+      "Chua ngai chengto kimu ding,",
+      "Iti thanop aum tadem;",
+      "Kotpi hoi le tolpi nom chu,",
+      "Anop ahoi chul talou ding, luipi kinong gal’a."
+    ],
+    [
+      "Ka ngai Lhandampun eipui le,",
+      "Keijong chu gamnom kalhun ding;",
+      "Bang louvin ken vahchoi tange,",
+      "Genthei lengvai umtalou ding, luipi kinong gal’a."
+    ]
+  ],
+  "source": "Houbungla, hymn 280 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Luipi kinong gal’a (4 vei)",
+    "I-kimu to cheh diu; (4 vei)",
+    "Kikhen kitta lou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s.",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0589",
+  "work": {
+    "title": "LUNGSETNA AKI-HOM’E"
+  },
+  "language": "thadou",
+  "title": "LUNGSETNA AKI-HOM’E",
+  "firstLine": "Lungsetna aki-hom’e,;",
+  "verses": [
+    [
+      "Lungsetna aki-hom’e,;",
+      "Chitin le namtin ding in,",
+      "Phatthei phung chu pah-uvin,",
+      "Lal loupi chungnung ahi."
+    ],
+    [
+      "Vangphat kihom pet ahi,",
+      "Lut-uvin gam nom’a chun.",
+      "Na chonset jouse pouvin,",
+      "Ngaidam inte lungset in."
+    ],
+    [
+      "Tepna gam chang dia gotsa,",
+      "Sopi gammang kit dan lang,",
+      "Kouna O chu ngai jing in,",
+      "Canaan Pakai chu ahi."
+    ],
+    [
+      "Kipa O ngei kajatai,",
+      "Vah loupi kamu phat in,",
+      "Dettah in lung ol eipei,",
+      "Lhatna thisan kachang tai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 72 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chonse lung genthei lengvai,",
+    "Lungset na gam nom chang un,",
+    "Thisan theng tah a eilhat jal’un,",
+    "Adei jouse hung uvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 128.",
+  "status": "active"
+}

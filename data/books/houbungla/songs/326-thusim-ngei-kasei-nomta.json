@@ -1,0 +1,40 @@
+{
+  "id": "t0326",
+  "work": {
+    "title": "THUSIM NGEI KASEI NOMTA"
+  },
+  "language": "thadou",
+  "title": "THUSIM NGEI KASEI NOMTA",
+  "firstLine": "Thusim ngei kasei nom ta ! Mulou chunggam thu chu;",
+  "verses": [
+    [
+      "Thusim ngei kasei nom ta ! Mulou chunggam thu chu;",
+      "Christa le Aloupina, Christa mi lungsetna;",
+      "Thusim ngei kasei nomta ! Thudih ahi kahei;",
+      "Hichu kalung lhaina pen ! Idangin khellou ding."
+    ],
+    [
+      "Thusim ngei kasei nomta ! Thu kidang tah ahi;",
+      "Kasei chanin kalung ah, Gil cheh cheh in kahei;",
+      "Thusim ngei kasei nomta ! Ahelou mi atam;",
+      "Sochatna thupha kidang, Pathen thudih ahi."
+    ],
+    [
+      "Thusim ngei kasei nomta ! Ahe theite dinga;",
+      "Ngainom um cheh ngai chimlou, Lung kicholdona thu;",
+      "Thusim ngei kasei nom ta ! Lathah ngei ngei kasei;",
+      "Hichu thusimlui chungnung; Ken ka lhangai jinge."
+    ]
+  ],
+  "source": "Houbungla, hymn 326 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thusim ngei ka ngainom ta !",
+    "Thusimlui ngei chungnung chu;",
+    "Hichu keidia loupi pen,",
+    "Christa milungsetna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "t0663",
+  "work": {
+    "title": "PAKAI THOHNA KANGAITO LEH"
+  },
+  "language": "thadou",
+  "title": "PAKAI THOHNA KANGAITO LEH",
+  "firstLine": "Pakai thohna kangai to le",
+  "verses": [
+    [
+      "Pakai thohna kangai to le",
+      "Kaplou thei kahipoi, -",
+      "Amai abehnau le",
+      "Avohnau atamnao,",
+      "Kageldoh nile ken ka lan kasai."
+    ],
+    [
+      "Juda ten them chansah lou din,",
+      "Ngaito jeng ta jong leu,",
+      "Ken vang kangaito poi,",
+      "Pakai nunnem ahi",
+      "Eiho chonset jallin mo achangtai."
+    ],
+    [
+      "Lhandampu thi mipi lungdong,",
+      "Lungdong lou jong aum,",
+      "Kappum-in along chu",
+      "Ajong un hon lam’a",
+      "Lhan’a alupsah un I-Pakai chu."
+    ],
+    [
+      "Athoukittai I-Pakaichu",
+      "Olna gam jonding in,",
+      "Olivet lhang chung a",
+      "Meipin ahin tom’e.",
+      "Olna gam ajontai, I-Pakai chun."
+    ],
+    [
+      "Olna vangam najot phat in,",
+      "Leiset angui jenge,",
+      "Hungkile kit maitan,",
+      "Vannoi gimna ahin,",
+      "Na lhatdam na seiyin kipah-ute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 146 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Iti nattam eilhatdam nau (2)",
+    "Leiset Lhandampu chu",
+    "Akaiyun lhang lam’a",
+    "Pakai nunnem ahi genthei jong le"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 32",
+  "status": "active"
+}

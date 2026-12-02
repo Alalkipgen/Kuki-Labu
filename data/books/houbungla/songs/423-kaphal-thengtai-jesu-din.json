@@ -1,0 +1,52 @@
+{
+  "id": "t0423",
+  "work": {
+    "title": "KAPHAL THENGTAI JESU DIN"
+  },
+  "language": "thadou",
+  "title": "KAPHAL THENGTAI JESU DIN",
+  "firstLine": "Kaphal thengtai Jesu din,",
+  "verses": [
+    [
+      "Kaphal thengtai Jesu din,",
+      "Leiset gou ima hilou,",
+      "Anopna jouse sumil’in,",
+      "Calvary bou gel jing in,",
+      "Gollin deimon eithe henlang,",
+      "Vannoi-jin eidou jongleh,",
+      "Eidin huding golpha kanei,",
+      "Kotpi hoi kihon tengleh."
+    ],
+    [
+      "Jesun aw nem’a eikouva,",
+      "Vantil ten eijap teng le,",
+      "Ka Pakai-ja kingai jing ding,",
+      "Thina phaicham jot jong leng,",
+      "Athutep manlu phong jing ding,",
+      "Leiset gou sana tobang,",
+      "Na ang a thina ging louding,",
+      "Kotpi hoi kihon teng le."
+    ],
+    [
+      "Jordan twipi kinong gal'a,",
+      "Thina twipi len gal'a,",
+      "Hinna thingphung hoi apah in,",
+      "Hinna twi jong alonge,",
+      "Van Mitheng te chenna gamnom",
+      "Kipana tantih neita lou,",
+      "Vantil ten eingah jing-uve,",
+      "Kotpi hoitah phung a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 423 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahinkho jing ninou bang,",
+    "Nilhah phat hung lhung loi ding,",
+    "Hijong le gimna kaneipoi,",
+    "Kotpi hoi kihon teng le."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

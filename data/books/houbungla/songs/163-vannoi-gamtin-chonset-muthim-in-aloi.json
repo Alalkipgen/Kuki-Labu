@@ -1,0 +1,46 @@
+{
+  "id": "t0163",
+  "work": {
+    "title": "VANNOI GAMTIN CHONSET MUTHIM IN ALOI"
+  },
+  "language": "thadou",
+  "title": "VANNOI GAMTIN CHONSET MUTHIM IN ALOI",
+  "firstLine": "Vannoi gamtin chonset muthimin aloi,",
+  "verses": [
+    [
+      "Vannoi gamtin chonset muthimin aloi,",
+      "Hinna thun salvah un;",
+      "Lhagao huhhinga um noma atam'e,",
+      "Hinna thun salvah un."
+    ],
+    [
+      "Jet le veiya igam miten eikou-vui,",
+      "Hinna thun salvah un;",
+      "Kipah tah le thanom tah in choileu te,",
+      "Hinna thun salvah un."
+    ],
+    [
+      "Hinna Thupha mijousen amuthei nan,",
+      "Hinna thun salvah un;",
+      "Hinna Thuphan gamtin alosohna din,",
+      "Hinna thun salvah un."
+    ],
+    [
+      "Hinna thu lhacha ipan hi chim poute,",
+      "Hinna thun salvah un;",
+      "Van’a ivon diu thilpha khol ihiuve,",
+      "Hinna thun salvah un."
+    ]
+  ],
+  "source": "Houbungla, hymn 163 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sochatna hinna Thupha vah chun,",
+    "Agamtin salvah soh hen;",
+    "Sochatna hinna Thupha vah chun,",
+    "Tonsot geiyin salvah hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ sₗ",
+  "status": "active"
+}

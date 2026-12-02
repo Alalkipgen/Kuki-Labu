@@ -1,0 +1,40 @@
+{
+  "id": "t0114",
+  "work": {
+    "title": "MUTHIM UM TALOU DING JESU HUNG TENG"
+  },
+  "language": "thadou",
+  "title": "MUTHIM UM TALOU DING JESU HUNG TENG",
+  "firstLine": "Muthim um talou ding Jesu hung teng, (3)",
+  "verses": [
+    [
+      "Muthim um talou ding Jesu hung teng, (3)",
+      "A ngailut cheng puikhom’a."
+    ],
+    [
+      "Lungdonna beita ding Jesu hung teng,(2)",
+      "Jing khovah loupia Jesu hungteng,",
+      "A ngailut cheng puikhom’a."
+    ],
+    [
+      "Kana um talou ding Jesu hung teng. (3)",
+      "Mithengte lakhoma Jesu hungteng,",
+      "A ngailut cheng puikhom’a."
+    ],
+    [
+      "Kikhen kit talou ding Jesu hung teng,(3)",
+      "Kilemna la sading Jesu hungteng,",
+      "A ngailut cheng puikhom’a."
+    ]
+  ],
+  "source": "Houbungla, hymn 114 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A ngailut cheng puikhom’a. (2)",
+    "Muthim um talou ding Jesu hung teng,",
+    "A ngailut cheng puikhom’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. d",
+  "status": "active"
+}

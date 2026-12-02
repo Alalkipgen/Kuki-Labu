@@ -1,0 +1,40 @@
+{
+  "id": "t0353",
+  "work": {
+    "title": "VANGGIL CHUNG LAM'A KHUN"
+  },
+  "language": "thadou",
+  "title": "VANGGIL CHUNG LAM'A KHUN",
+  "firstLine": "Vangil chung lam'a khun Vantil ten la asai,",
+  "verses": [
+    [
+      "Vangil chung lam'a khun Vantil ten la asai,",
+      "Alengpau vahchoina la ngei chu,",
+      "Laltouna kimvel'in long del'in asauve,",
+      "Achainau la ngei Van kipana,"
+    ],
+    [
+      "Pathen le Chapa chen na chu a vah jing,",
+      "Muthim thahat na aum tapoi.",
+      "Chu khopi kot jouse chu Sana a kijem,",
+      "Kelngoi nou chu avah jiing jenge."
+    ],
+    [
+      "Tonsot kipana gam ilhun phat teng uleh,",
+      "Kana lhisona beisoh tading,",
+      "Kel leh dangchah natna jong kihe talou ding,",
+      "Kelngoinou kvah choi jng tading."
+    ]
+  ],
+  "source": "Houbungla, hymn 353 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A vahchoi:- Avahchoi jui chunga Van mitheng te hon jong,",
+    "Kelngoinou :- Kelngoinou lem la asauve.",
+    "Chu lathah :- Chu lathah ngei a-itih a chultih neilou",
+    "Kelngoinou :- Kelngoinou chu avah jing jeng e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭.",
+  "status": "active"
+}

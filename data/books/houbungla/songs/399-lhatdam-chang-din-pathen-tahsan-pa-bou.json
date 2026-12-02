@@ -1,0 +1,38 @@
+{
+  "id": "t0399",
+  "work": {
+    "title": "LHATDAM CHANG DIN PATHEN TAHSAN PA BOU"
+  },
+  "language": "thadou",
+  "title": "LHATDAM CHANG DIN PATHEN TAHSAN PA BOU",
+  "firstLine": "Lhatdam chang din Pathen thu tahsanpa bou,",
+  "verses": [
+    [
+      "Lhatdam chang din Pathen thu tahsanpa bou,",
+      "Hichu loupi chamkimna;",
+      "Van noma leng le jing ding lungset jal’a,",
+      "Hichu loupi chamkimna."
+    ],
+    [
+      "Koiman eichingpoi ka Pakai hang tah-in,",
+      "Hichu loupi chamkimna;",
+      "Ama a kon gamla jong leng eive jing,",
+      "Hichu loupi chamkimna."
+    ],
+    [
+      "Leiset’a Amintheng jal’a athoh gim,",
+      "Hichu loupi chamkimna,",
+      "A lungsetna homjal’in Cross kiput’in,",
+      "Hichu loupi chamkimna."
+    ]
+  ],
+  "source": "Houbungla, hymn 399 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Loupi, loupi ! hichu loupi chamkimna,",
+    "Loupi, loupi ! hichu loupi chamkimna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F♭. d",
+  "status": "active"
+}

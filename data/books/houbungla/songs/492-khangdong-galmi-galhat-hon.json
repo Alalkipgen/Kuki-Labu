@@ -1,0 +1,44 @@
+{
+  "id": "t0492",
+  "work": {
+    "title": "KHANGDONG GALMI GALHAT HON"
+  },
+  "language": "thadou",
+  "title": "KHANGDONG GALMI GALHAT HON",
+  "firstLine": "Khangdong galmi galhat hon",
+  "verses": [
+    [
+      "Khangdong galmi galhat hon",
+      "Kipa na la domsang un,",
+      "Lamto na thu seiphong un Jesu hing,",
+      "Khatvei nang le keidia thi i-setnau thingchung a pon,",
+      "Tun eiho onsah ding in Jesu hing."
+    ],
+    [
+      "Chapang te anomlen lai khangdong te din kipana,",
+      "Lei le twilen chung a san Jesu hing,",
+      "Nang le mijouse dia vah chonse te dia mutheina,",
+      "Jesu a hinna mu ding Jesu hing."
+    ],
+    [
+      "Jesu hin phatthei na thu Leng le Pakai ho Pakai,",
+      "Thahat in Cross domsang in Jesu hing,",
+      "Ikihen nau susen eidal tan ho sumang sohin,",
+      "Eiho din thina jou-vin Jesu hing."
+    ]
+  ],
+  "source": "Houbungla, hymn 492 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Setna hunglhung ding le",
+    "Nakhang che ding ngah hih-in,",
+    "Na chena jousea kipah tahin",
+    "Jesu din san,",
+    "Kipna lan domsang un",
+    "Lei le van’a seiphong un,",
+    "Phatthei na Kipana thu Jesu hing."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭.",
+  "status": "active"
+}

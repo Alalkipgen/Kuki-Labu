@@ -1,0 +1,40 @@
+{
+  "id": "t0497",
+  "work": {
+    "title": "KEI PAKAI HINKHO A LEN KANOM E"
+  },
+  "language": "thadou",
+  "title": "KEI PAKAI HINKHO A LEN KANOM E",
+  "firstLine": "Kei Pakai hinkho a len kanom’e.",
+  "verses": [
+    [
+      "Kei Pakai hinkho a len kanom’e.",
+      "Jesu umchan bang in kaum nom’e,",
+      "Lung ngamtah in Ama lhachan pang ing-e,",
+      "Ken tongpan ing-e Jesun asei bang in."
+    ],
+    [
+      "Jesu hinkho keima ding a ahi,",
+      "Tohthei na thahat keima jong neipen,",
+      "Keiman hinna Thupha seiphong leng kate,",
+      "Lhagao-Theng in keima neilah lut sah in."
+    ],
+    [
+      "Jesu hinkhoa kei len kanom ngei,",
+      "Lungset Aw nem-in kalung sung sun hen,",
+      "Aw nei lamkai-jin hoitho na a kon in,",
+      "Pakai ding in manchah pha nei hisah in."
+    ]
+  ],
+  "source": "Houbungla, hymn 497 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Jesu kalung sung thensah in,",
+    "Nangma lhachan neipan sah in Pakai.",
+    "Lungset tah in keima neihuh hing in,",
+    "Nangma hinkho a len ding kanom’ e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D, s",
+  "status": "active"
+}

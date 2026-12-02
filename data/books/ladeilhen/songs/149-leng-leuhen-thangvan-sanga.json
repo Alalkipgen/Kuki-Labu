@@ -1,0 +1,52 @@
+{
+  "id": "t0666",
+  "work": {
+    "title": "LENG LEUHEN THANGVAN SANGA"
+  },
+  "language": "thadou",
+  "title": "LENG LEUHEN THANGVAN SANGA",
+  "firstLine": "Lengleng leu hen thangvan sanga,",
+  "verses": [
+    [
+      "Lengleng leu hen thangvan sanga,",
+      "Mei le ahsi kaina khu;",
+      "Ga- leng leu hen tonsot Gam nom,",
+      "Salem thah Khopi chul lou;",
+      "A kul sung langkachah twiyin,",
+      "Alon khum agam jouse;",
+      "Na hinnan Khopi asal-e,",
+      "Na lungset Gam emsel’a. i"
+    ],
+    [
+      "Chu Gam em’a leng te ho chun,",
+      "Leiset thina dalha ta;",
+      "A bon’un Pathen Gam nom a ,",
+      "A mitlhiu long ta lou ding;",
+      "Buhbang bangin a thengsel un,",
+      "Leiset melput kikhel ta;",
+      "Chungto nisa thoh ta lou ding,",
+      "Goldei te to leng-khom ding."
+    ],
+    [
+      "Ton a goldei tah te ho to,",
+      "Chu Gam nom’a lasa ding;",
+      "Leisetna kaum lai bangin,",
+      "Ngaita lou ding Gam nom chu;",
+      "Masanga ka- ka na ho chu,",
+      "Goldei te to kimu ta;",
+      "Tun leiset miten ngah lel’un,",
+      "A hin thing na lim noiya."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 149 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka- ngai ngeiye tonsot Gam nom,",
+    "Vantil to ka- Pa um na;",
+    "A loupina pahcha bangin,",
+    "Hinna twi a long dildel."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 152",
+  "status": "active"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "t0002",
+  "work": {
+    "title": "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
+  },
+  "language": "thadou",
+  "title": "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN",
+  "firstLine": "Eisem'a eihuhhing pau chu vahchoijun",
+  "verses": [
+    [
+      "Eisem'a eihuhhing pau chu vahchoijun",
+      "Lhan le thina konin eilhat taove.",
+      "Alet Aloupi jabollun vahchoijun",
+      "Huhhing hat loupi chungnung tah ahi."
+    ],
+    [
+      "Eilungset eihonguva chu vahchoijun",
+      "Ikiselnao songpi le kulpiu",
+      "Eichinguva eikaihoi uva ahi",
+      "Tuidap lonna vahom phaicham lhunga."
+    ],
+    [
+      "Eisempao phat konna chu vahchoi chehun",
+      "Alet le Aloupina vahchoijun,",
+      "Athu ging chauvin Alungset kinemun.",
+      "Angailutna eituh jing diuva chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 2 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vahchoi jingun",
+    "Chungnung pena loupi",
+    "Chungnung chu vahchoijun,",
+    "Vahchoi jingun",
+    "Pakai le Leng chu vahchoi jingun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C m",
+  "status": "active"
+}

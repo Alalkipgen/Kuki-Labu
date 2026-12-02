@@ -1,0 +1,46 @@
+{
+  "id": "t0117",
+  "work": {
+    "title": "CHONSE SUGENTHEI LHAGAO HO"
+  },
+  "language": "thadou",
+  "title": "CHONSE SUGENTHEI LHAGAO HO",
+  "firstLine": "Chonset suhgenthei Lhagao ho,",
+  "verses": [
+    [
+      "Chonset suhgenthei Lhagao ho,",
+      "Jesu tahsan leuchun;",
+      "Aman olsah taovin nate,",
+      "Athu tahsan leu chun."
+    ],
+    [
+      "Jesun athisan lu ason,",
+      "Hinna nom ei peuve;",
+      "Thisan luiya chun kiphum’un,",
+      "Buh banga sop bang ding."
+    ],
+    [
+      "Jesu lampi dihtah ahi,",
+      "Olna gamnom jotna;",
+      "Geisang louvin tahsan loiyin,",
+      "Phatthei nachan kim ding."
+    ],
+    [
+      "Ahile gam loupi jonin,",
+      "Hung lhauvin loi theng a;",
+      "Gam loupia innom’a cheng din,",
+      "Nop kemlou van in’ah."
+    ]
+  ],
+  "source": "Houbungla, hymn 117 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tahsan jengun, tahsan jengun,",
+    "Tahsan jengun tun;",
+    "Huhhing teiding, huhhing tei ding,",
+    "Nang na huhhing ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0139",
+  "work": {
+    "title": "O SOPI NANGMAN VANGAM MUCHI CHU"
+  },
+  "language": "thadou",
+  "title": "O SOPI NANGMAN VANGAM MUCHI CHU",
+  "firstLine": "O sopi nangman vangam muchi chu,",
+  "verses": [
+    [
+      "O sopi nangman vangam muchi chu,",
+      "Jingkah seh'a nathe jing hinam?",
+      "O sopi nangman vangam muchi chu,",
+      "Janthip gei-a nathe jing hinam?"
+    ],
+    [
+      "O sopi nangman vangam muchi chu,",
+      "Jan thip gei-a nathe jing hinam?",
+      "O sopi nangman vangam muchi chu,",
+      "Lungtheng sel'a nathe jing hinam?"
+    ],
+    [
+      "O sopi nangman vangam muchi chu,",
+      "Lei phalah a nathe jing hinam?",
+      "O sopi nangman vangam muchi chu,",
+      "Miho henga nathe jing hinam?"
+    ]
+  ],
+  "source": "Houbungla, hymn 139 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chang ki at phat chu ahung nai tai,",
+    "Chang ki-at chu kichai loi tading,",
+    "Nangma changpang chu adim na din,",
+    "Pontho tah in tong in nasan ding atam'e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0106",
+  "work": {
+    "title": "JING NISO EMSEL A KAJING THO TENG"
+  },
+  "language": "thadou",
+  "title": "JING NISO EMSEL A KAJING THO TENG",
+  "firstLine": "Jing niso emsel'a ka jingtho teng,",
+  "verses": [
+    [
+      "Jing niso emsel'a ka jingtho teng,",
+      "Nisa hoi chun lhumtih nei talou ding;",
+      "Tonsotna avah emhoi chullou ding,",
+      "Chonse keima kalung lhaisel tading."
+    ],
+    [
+      "Na loupi mailhai mel chu kamu teng,",
+      "Lhatsa nacha deite na ngongkoi ding;",
+      "Lungset thilpeh-in kot chu nahon teng,",
+      "Chonse keima kalung lhaisel tading."
+    ],
+    [
+      "Che masa ka ngaicheng mel kamu teng,",
+      "Iti kipa'ngem ken ngongkoi cheh ding;",
+      "Ka dinga naphat ken simjoulou ding,",
+      "Chonse keima kalung lhaisel tading."
+    ],
+    [
+      "Eihuhhingpa Christa mel kamu teng,",
+      "Kei jal'a athi ken sumil lou ding;",
+      "Tonsot chullou lan ken vahchoi tange,",
+      "Chonse keima kalung lhaisel tading."
+    ]
+  ],
+  "source": "Houbungla, hymn 106 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kalung lhaisel ta ding, (2)",
+    "Jing niso emsel'a ka jingtho teng;",
+    "Kalung lhaisel tading, (2)",
+    "Jing niso emsel'a ka jingtho teng."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

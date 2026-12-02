@@ -1,0 +1,40 @@
+{
+  "id": "t0288",
+  "work": {
+    "title": "PAKAI CHRISTA LENG CHU VAHCHOI-JUN"
+  },
+  "language": "thadou",
+  "title": "PAKAI CHRISTA LENG CHU VAHCHOI-JUN",
+  "firstLine": "Pakai Christa Leng chu vahchoiyun,",
+  "verses": [
+    [
+      "Pakai Christa Leng chu vahchoiyun,",
+      "Atonsot’in vahchoiyin um hen;",
+      "Loupi jana ama a ahi,",
+      "Tun jong atonsot’in."
+    ],
+    [
+      "Chunga vantil sangjan alemui,",
+      "Laltouna kimin la asauve;",
+      "Namtinin jomun kipana la,",
+      "Vahchoiyun Leng chungnung."
+    ],
+    [
+      "Chonset galjou Ama bou ahi,",
+      "Ichunguva Aman vaihom hen;",
+      "Amin’a eiman jong ijo ding,",
+      "Tonsot’in Vahchoiyun."
+    ]
+  ],
+  "source": "Houbungla, hymn 288 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vahchoiyute, vahchoiyute,",
+    "Gam loupia Leng vahchoiyu hite;",
+    "Vahchoi cheh-u hite;",
+    "A lemnan o ging hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.d",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0490",
+  "work": {
+    "title": "VAN GAM LHUNG DIA NAKIGOT EM?"
+  },
+  "language": "thadou",
+  "title": "VAN GAM LHUNG DIA NAKIGOT EM?",
+  "firstLine": "Van gam lhung dia nakigot em?",
+  "verses": [
+    [
+      "Van gam lhung dia nakigot em?",
+      "Tahsan un kiging phau-vin,",
+      "Koi hile kathu tahsan’a,",
+      "Van gam nom chu chang inte."
+    ],
+    [
+      "Bible Theng in asei thu hi,",
+      "Pathen in mihem thu ding,",
+      "Lhagao hinna thu chan asei,",
+      "Tahsan un chonset pailhan."
+    ],
+    [
+      "Christa hin nom jouse chu,",
+      "Lhatdamna lam hinhol’in,",
+      "Hinlai chonset pailhah na din,",
+      "Lhagao hina eipeove."
+    ]
+  ],
+  "source": "Houbungla, hymn 490 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van gam nom seithei lou,",
+    "Lhenchom te dia kisem chu,",
+    "Jon-uvin gamtheng chu,",
+    "Jubilee a hung kai cheh un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

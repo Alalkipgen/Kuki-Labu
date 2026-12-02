@@ -1,0 +1,46 @@
+{
+  "id": "t0184",
+  "work": {
+    "title": "HINNA GUI JAN LHAN THI DING MI AUM"
+  },
+  "language": "thadou",
+  "title": "HINNA GUI JAN LHAN THI DING MI AUM",
+  "firstLine": "Hinna gui janlhan thiding mi aum,",
+  "verses": [
+    [
+      "Hinna gui janlhan thiding mi aum,",
+      "Chonset twikhanglen nong laiya umte;",
+      "Koiham tuinonglai pal’a mi huhding ?",
+      "Hinna gui janlhan mi gahuh doh loiyin."
+    ],
+    [
+      "Hinna gui janlhan natha le lung thon,",
+      "Ngaiyin lhagao mang din nang nakouve;",
+      "Vetan chonset twilen’a thiding mi,",
+      "Hinna kong kailhan mi mang ding huhhingin."
+    ],
+    [
+      "Hinna gui janlhan mi mang ding ngaiton,",
+      "Chonset twipin chup le homjou lou ding;",
+      "Huipi, gopi kithon hinpha taleu,",
+      "Mang teidiu chen nangman ga huhdoh loiyin."
+    ],
+    [
+      "Mi mang ding lah phat kikhel loi tading,",
+      "Lhagao tamtah mangthai ding tonsot’a;",
+      "Geisang louvin chen hinna kong kengin,",
+      "Hinna gui janlhan mi mang ding huhdoh-in."
+    ]
+  ],
+  "source": "Houbungla, hymn 184 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hinna gui janlhan, (2 vei)",
+    "Twiya mi mang ding ahi;",
+    "Hinna gui janlhan, (2 vei)",
+    "Twiya mi alha lut’e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, sₗ",
+  "status": "active"
+}

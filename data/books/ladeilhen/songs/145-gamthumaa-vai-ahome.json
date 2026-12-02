@@ -1,0 +1,52 @@
+{
+  "id": "t0662",
+  "work": {
+    "title": "GAMTHUMA’A VAI AHOME"
+  },
+  "language": "thadou",
+  "title": "GAMTHUMA’A VAI AHOME",
+  "firstLine": "Gam thum’a vai ahome,",
+  "verses": [
+    [
+      "Gam thum’a vai ahome,",
+      "Van gam Lengpa Jesu chun;",
+      "Ama vai homna gam’a,",
+      "Sun le jan aum tapoi ati."
+    ],
+    [
+      "Twi leile vanchung gam,",
+      "Ama vai homna ahi;",
+      "Jesu sanga lenjo ding,",
+      "Chung le noiya hin kimu pon te."
+    ],
+    [
+      "Thingpel chunga akhaiyun,",
+      "Lhandampu Jesu Christa;",
+      "Setna ima anei poi,",
+      "Hibang genthei hi athoh vangin."
+    ],
+    [
+      "Rom sepai engse ho chun,",
+      "Engse tah- in ana bol seuve;",
+      "Pilat’in huhhing agon,",
+      "Ahivangin a huhhing jou poi."
+    ],
+    [
+      "A lennau Galil gam’a,",
+      "Pakai van’a akaltai;",
+      "Akal pet chun a loi hon,",
+      "Van lam asangun aka-tauve."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 145 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kavah choiye Jcsu ken,",
+    "Na let na hatna jouse chu;",
+    "Nasoh kei dinhin ngaiton,",
+    "Ka lengvaina jouse hi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 143",
+  "status": "active"
+}

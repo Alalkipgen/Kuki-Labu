@@ -1,0 +1,46 @@
+{
+  "id": "t0228",
+  "work": {
+    "title": "KOTKHAH LEN CHU HON IN AUM"
+  },
+  "language": "thadou",
+  "title": "KOTKHAH LEN CHU HON IN AUM",
+  "firstLine": "Kotkhah len chu honin aum,",
+  "verses": [
+    [
+      "Kotkhah len chu honin aum,",
+      "Kotkhah loupi hoitah chu;",
+      "Kei dinga hon’a um ahi,",
+      "Lhandampu lungset jal’a"
+    ],
+    [
+      "Lhatdamna a konin kot chu,",
+      "Mijouse din hon ahi;",
+      "Ahao, avai, alen, aneo,",
+      "Nam jouse dinga ahi."
+    ],
+    [
+      "Na dougal’u hat jeng jongle,",
+      "Manouvin kot hon pet hin;",
+      "Cross in lallukhuh chu lo’uvin,",
+      "Tonsot thutep molso na."
+    ],
+    [
+      "Leiset’a Cross pu jongleu hen,",
+      "Luigal’a itol koi ding;",
+      "Hinna lallukhuh isan diu,",
+      "Van’a ngailutna pung ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 228 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O lungsetna loupi tah chu,",
+    "Kot chu koi dinga na hon em ?",
+    "Kei ding ..... kei ding,",
+    "Kei dinga na hon nem !."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "t0714",
+  "work": {
+    "title": "U-LE NAO I-GOLNOP BEITA"
+  },
+  "language": "thadou",
+  "title": "U-LE NAO I-GOLNOP BEITA",
+  "firstLine": "U-le nao igolnop beita,",
+  "verses": [
+    [
+      "U-le nao igolnop beita,",
+      "Kikhenna ni ahung lhung tai;",
+      "Leiset gimna da-na ahin,",
+      "Kikhen ding ihiuve."
+    ],
+    [
+      "O sopite gel cheh-uvin,",
+      "Leiset hinkho hi mangta le;",
+      "Ikimu lou lam jong hetlou,",
+      "Van gam ilhun mauvin."
+    ],
+    [
+      "O sopite i-themmo nau,",
+      "Kingaidam to cheh-u hite;",
+      "Pakai lungsetna noiya hin,",
+      "Mong’in kikhen taute."
+    ],
+    [
+      "Leiset golnop ima hilou,",
+      "Nikhat thu dinga bou ahi;",
+      "Hibanga chu ihinkhou jong,",
+      "Nitin in akem jing."
+    ],
+    [
+      "Van gam thah chu ilhun tengle,",
+      "Tua lunghel bang um talou ding;",
+      "Kilungsetna kem talou ding,",
+      "Kipan vaihom tante."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 197 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O gel jingin Pakai lungsetna, (2)",
+    "Kalhai, U-le nao damsel cheh-ute."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.174",
+  "status": "active"
+}

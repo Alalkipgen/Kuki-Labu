@@ -1,0 +1,39 @@
+{
+  "id": "t0001",
+  "work": {
+    "title": "LEISET CHUNGA CHENG MIJOUSEN"
+  },
+  "language": "thadou",
+  "title": "LEISET CHUNGA CHENG MIJOUSEN",
+  "firstLine": "Leiset chunga cheng mijousen",
+  "verses": [
+    [
+      "Leiset chunga cheng mijousen",
+      "La ngeijin Pakai vahchoijun",
+      "A anga kunun Chibaijun",
+      "Kipah in hungun aangah."
+    ],
+    [
+      "Eisempao Pathen Pakai chun",
+      "Eina semun eivah jingui",
+      "Eiho Ama a ihiuve",
+      "Asemsa amite ihiu."
+    ],
+    [
+      "Vahchoi pumin a aang jonun",
+      "Kipahin naijun thanomin,",
+      "Vahchoijun Amintheng chungnung",
+      "Ibolding doltah cheh ahi."
+    ],
+    [
+      "Leile van Pathen Theng chungnung",
+      "Amilungset tena neilou",
+      "Tonsot'a abang hijing jeng",
+      "Kitah jing tonsot tonsot'a."
+    ]
+  ],
+  "source": "Houbungla, hymn 1 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "solfa": "Doh is G.d",
+  "status": "active"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "t0484",
+  "work": {
+    "title": "MEIVOM KAINA CHUNG PEN A KHUN"
+  },
+  "language": "thadou",
+  "title": "MEIVOM KAINA CHUNG PEN A KHUN",
+  "firstLine": "Meivom kaina chung peh a khun,",
+  "verses": [
+    [
+      "Meivom kaina chung peh a khun,",
+      "La hung kisa koisah ham?",
+      "Ami ngailut na le thahat,",
+      "Na la ngeitah in sau-vin."
+    ],
+    [
+      "Kelngoinou chu alamkai jin,",
+      "Ama avahchoi jing-ui,",
+      "Hinna an in avah jing e,",
+      "Thisana Ihatdoh sate."
+    ],
+    [
+      "Laltouna kimvel’a touva,",
+      "La ngei sa jing a koiham?",
+      "Leiset genthei na mun dalha,",
+      "Van’a kicholdo ahi."
+    ],
+    [
+      "Pathen Kelngoinou lamkai jin,",
+      "Sun le jan in atong un,",
+      "Aman van an chun avah in,",
+      "Alhiu atheh hul peh in."
+    ],
+    [
+      "Amin ngei tah lhatdam na chun,",
+      "Theng chungnung Christa ang a,",
+      "Amit mu-vin akikhel’un,",
+      "Laltouna kimvel’a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 484 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kelngoi nou thisan theng a",
+    "Avon sop theng a Mitheng te ahi. (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. s",
+  "status": "active"
+}

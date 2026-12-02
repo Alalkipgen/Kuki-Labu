@@ -1,0 +1,41 @@
+{
+  "id": "t0294",
+  "work": {
+    "title": "THINA LUIGAL'A KHOPI HOITAH AUM'E"
+  },
+  "language": "thadou",
+  "title": "THINA LUIGAL'A KHOPI HOITAH AUM'E",
+  "firstLine": "Thina luigal a khopi hoitah aum’e,",
+  "verses": [
+    [
+      "Thina luigal a khopi hoitah aum’e,",
+      "Aloupije koiman seijou lou;",
+      "Chua ni lhum ngailou thingna jong pul ngailou,",
+      "Chung sana khopi nomtah a chun."
+    ],
+    [
+      "Chung gama Leng chu Eihuhhingpa le Pakai,",
+      "Genthei molso chengtoh achengui;",
+      "Chua chun ahsi bangin a emsel jingui,",
+      "Chung sana khopi nomtah a chun."
+    ],
+    [
+      "Lhagao mangsa Cross phunga lhutsoh uhite,",
+      "Kelngoi hon lah a lhalut ute;",
+      "Hichu idinguva van Lallukhuh hi ding,",
+      "Chung sana khopi nomtah chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 294 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chua ni lhum ngailou",
+    "Thingna jong pul ngailou,",
+    "Chu gama chu Lhandampu le",
+    "Mithengte cheng;",
+    "Chung sana khopi nomtah a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0378",
+  "work": {
+    "title": "THIL HUNGLHUNG DING KASEI THEI POI"
+  },
+  "language": "thadou",
+  "title": "THIL HUNGLHUNG DING KASEI THEI POI",
+  "firstLine": "Thil hung lhung ding kasei theipoi,",
+  "verses": [
+    [
+      "Thil hung lhung ding kasei theipoi,",
+      "Pathen chen na vangam nom chu,",
+      "Angailut na hen ka tahsan,",
+      "Alampi olna eipui ding."
+    ],
+    [
+      "Thil um ding dan kahe theipoi,",
+      "Aman ka pohgih angai jang ding,",
+      "Olna eipeh chu ken kahei,",
+      "Lallukhuh chu ken kasan ding."
+    ],
+    [
+      "Alampi hah hen tou jong le,",
+      "Gim genthei thimpi jing jong le,",
+      "Hichu phat khat le mang thah ding,",
+      "Nikhat Van innoma Ihung ding."
+    ],
+    [
+      "Chemasa igol ngaihou toh,",
+      "Lung khatna ilenkhom kitdiu,",
+      "Angailut kidang la sading,",
+      "Kimai toa Ama imu di"
+    ]
+  ],
+  "source": "Houbungla, hymn 378 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ama lampi .... keiman kahei,",
+    "Eiching jing e....aniseh in,",
+    "Alungdei lam kin ka bol ding,",
+    "Aman eipui keiman kahei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

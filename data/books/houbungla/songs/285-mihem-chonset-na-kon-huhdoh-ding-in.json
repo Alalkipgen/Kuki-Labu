@@ -1,0 +1,40 @@
+{
+  "id": "t0285",
+  "work": {
+    "title": "MIHEM CHONSET NA KON HUHDOH DING IN"
+  },
+  "language": "thadou",
+  "title": "MIHEM CHONSET NA KON HUHDOH DING IN",
+  "firstLine": "Mihem chonsetna kon huhdoh dingin,",
+  "verses": [
+    [
+      "Mihem chonsetna kon huhdoh dingin,",
+      "Jesu hunga ahi leiya;",
+      "Aman ling lukhuh chu akikhuh-in,",
+      "Calvary lhanga kei chunan athi."
+    ],
+    [
+      "Jesu van’a chea gacheng kit dingin,",
+      "Buikhuh a kon athou kittai;",
+      "Leiya ama ahung kum kit nileh,",
+      "Aloite van gama apui tou ding."
+    ],
+    [
+      "Na chonset nau Jesu henga phongun,",
+      "Man beiyin lhat nauvin nate;",
+      "Jesu henga hungun vang thum dingin,",
+      "Ama kom’a thilpha akim soh-e."
+    ]
+  ],
+  "source": "Houbungla, hymn 285 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ahingin van’a akal tai,",
+    "Aman ka chonset angaidam soh tai;",
+    "Ahingin vana akal tai,",
+    "Hung kit tei ding nikhat leh."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B.",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0523",
+  "work": {
+    "title": "KUMLHUNG IN NEICHING UN,"
+  },
+  "language": "thadou",
+  "title": "KUMLHUNG IN NEICHING UN,",
+  "firstLine": "Kumlhung in neiching un damsel’in,",
+  "verses": [
+    [
+      "Kumlhung in neiching un damsel’in,",
+      "Neiching jing un chuh le khal’in,",
+      "Lemlou-vin eihoijun Pakaiyin,",
+      "Ikipanau nilep hi imutauve."
+    ],
+    [
+      "Tujing Van Lal Lengpa lemna hin,",
+      "Hung lhacheh un na'in kou-vin,",
+      "Kipah thanom tah in hung lhauvin,",
+      "Mijouse lungsung chu kipanan lohen."
+    ],
+    [
+      "Namtin phungtin mi jouse dingin,",
+      "Ahung peng e genthei thoh in,",
+      "Genthei hesohna ajousoh in,",
+      "Eiho chonset jouse apomang sohtai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 6 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chungle noiya Pakai lem'u hite,",
+    "Huhhingpa leiya penni hin,",
+    "Kipah thanom tah in hung lhauvin,",
+    "Lhaisel’in lemu-te Eihuhhingpau chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 157",
+  "status": "active"
+}

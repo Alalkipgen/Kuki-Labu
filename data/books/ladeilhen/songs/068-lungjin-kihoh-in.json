@@ -1,0 +1,42 @@
+{
+  "id": "t0585",
+  "work": {
+    "title": "LUNGJIN KIHOH IN"
+  },
+  "language": "thadou",
+  "title": "LUNGJIN KIHOH IN",
+  "firstLine": "Lungjin kihoh in ka gam jon inge,",
+  "verses": [
+    [
+      "Lungjin kihoh in ka gam jon inge,",
+      "Leiset ahin kalha among theilou,",
+      "Pakai sem Salem thah gakhol lenge."
+    ],
+    [
+      "Ka-kap e Pakai namel mulou vin,",
+      "Ka lung lengin nilhum khovah joulou,",
+      "Zion kulpi hoilam’a um nahim?"
+    ],
+    [
+      "Kholmun ni em hoi kalam muthim’a,",
+      "Hungvah in lang Pakai; Kagam mangtai,",
+      "Lungjin na le lhanthim in eikhang e."
+    ],
+    [
+      "Ka hinlai nihi lhan’a kapel ding,",
+      "Lhatdam ten einga nau kajot jing ding,",
+      "Luipi lon gin thipma kicholdong e."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 68 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! Thokitna Niloupi thina joupa,",
+    "Khotheng noma chun neilhut in,",
+    "Luikam hoijo a-chun,",
+    "Lungjin thina jouvin kenjong sange."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.78.",
+  "status": "active"
+}

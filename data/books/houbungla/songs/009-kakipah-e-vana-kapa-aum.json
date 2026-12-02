@@ -1,0 +1,46 @@
+{
+  "id": "t0009",
+  "work": {
+    "title": "KAKIPAH E VAN'A KAPA AUM"
+  },
+  "language": "thadou",
+  "title": "KAKIPAH E VAN'A KAPA AUM",
+  "firstLine": "Kakipah e van'a ka Pa aum,",
+  "verses": [
+    [
+      "Kakipah e van'a ka Pa aum,",
+      "Athupha lungmon na thu eihille.",
+      "Athupha bua thu kidang tah kamui;",
+      "Hibang thupha Jesun eilungsetna."
+    ],
+    [
+      "Ken Ama sumil in lamvai jong leng,",
+      "Mang ta jong leng aman eilungset ne,",
+      "Aman eilungset ken kagel doh teng,",
+      "Kalut kit jitai Ama khut sunga."
+    ],
+    [
+      "Keiman langei khat ana sathei leng,",
+      "Leng loupi chungnung ni kamu nile,",
+      "Hichu hiding katonsot chulmo la,",
+      "Jesun eilungset na akidang e."
+    ],
+    [
+      "Kichen tah a lungmonga kahi tai,",
+      "Jesu tahsanna nomsa kahitai,",
+      "Kalunga kon Satan ajam ji tai,",
+      "Jesun eilungset keiman kasei teng."
+    ]
+  ],
+  "source": "Houbungla, hymn 9 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kakipah e, Jesun eilungset,",
+    "Kei eilungset, Kei eilungset,",
+    "Kakipah-e, Jesun eilungset,",
+    "Kei jong eilungset ne."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0507",
+  "work": {
+    "title": "PATE CHENTAH IN VEN"
+  },
+  "language": "thadou",
+  "title": "PATE CHENTAH IN VEN",
+  "firstLine": "Vekit in chentah in dah in lang,",
+  "verses": [
+    [
+      "Vekit in chentah in dah in lang,",
+      "Aw Pa namu ding phat anaitai,",
+      "Naji nacha te kina nauvin tem,",
+      "Dalhah nanei khah dem vekit in."
+    ],
+    [
+      "Pakai jin ati kahung ding teng,",
+      "Ling kihot ding kel hung lha ding,",
+      "Kidou thuthang ding ngailutna daiding,",
+      "Pakai thutep adihlou umlou."
+    ],
+    [
+      "Hunglhung loijin te Pakai nikho,",
+      "Ngailutna phat hung beiloi ta ding,",
+      "Keichang ka soKchai tikhan nate,",
+      "Nachate kim nauvem vekit in."
+    ],
+    [
+      "Sun le jan chol louva lhatsa te,",
+      "Khongpi le Baza tumging to thon,",
+      "Hinna thinglim hintwi don ding,",
+      "Napang nadiu vem na inkou-vin."
+    ]
+  ],
+  "source": "Houbungla, hymn 507 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Noah daijilai miten nuisat un,",
+    "Tuilet ding kicha louvin mong un,",
+    "Pakai kouna aw hung ging le,",
+    "Na jaona diuvem na in kouvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

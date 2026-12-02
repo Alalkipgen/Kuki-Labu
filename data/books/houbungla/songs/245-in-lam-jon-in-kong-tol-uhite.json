@@ -1,0 +1,46 @@
+{
+  "id": "t0245",
+  "work": {
+    "title": "IN LAM JON IN KONG TOL UHITE"
+  },
+  "language": "thadou",
+  "title": "IN LAM JON IN KONG TOL UHITE",
+  "firstLine": "In lam jonin kong tol’u hite,",
+  "verses": [
+    [
+      "In lam jonin kong tol’u hite,",
+      "Pathen Thupha kinepna chu;",
+      "Vannoi gam tina seiphong leute,",
+      "Van gam in noma chen theina din."
+    ],
+    [
+      "In lam jonin kong tol’u hite,",
+      "Kicha louhel’in cheu hite;",
+      "Lungmonna mun ilhun tengu leh,",
+      "Vangam loupi vah hoi imu diu."
+    ],
+    [
+      "Gam sung chu molle lhang emsel soh,",
+      "Pahcha hoi namtuiyin chansoh;",
+      "Chua chu eingailua Eilhatpau,",
+      "Vahchoiya kipa la isah diu."
+    ],
+    [
+      "Chua damna huilhi nem nung jing,",
+      "Luipang noma khovah nom jing;",
+      "I-ngai chengseu imusoh kei diu,",
+      "Thi le nat lungdon um talou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 245 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhiso nungle kikhom ding vangam noma,",
+    "Tohgim nungle tonsot’a cholnga ding;",
+    "Lhatsa mithengte kipa lasah khu ngaiyun,",
+    "Van in nomtah a khun akikhomui."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

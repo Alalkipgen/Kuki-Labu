@@ -1,0 +1,46 @@
+{
+  "id": "t0081",
+  "work": {
+    "title": "TWISOH LAIYA UM MITEHO KOI HAM?"
+  },
+  "language": "thadou",
+  "title": "TWISOH LAIYA UM MITEHO KOI HAM?",
+  "firstLine": "Twi soh laiya um hite ho koi ham ?",
+  "verses": [
+    [
+      "Twi soh laiya um hite ho koi ham ?",
+      "Hesoh le thiding koncha um jinga;",
+      "Huhhing ngaiya Christa so,",
+      "Kelngoi thisanna kisop."
+    ],
+    [
+      "Ama hohi Pakai Jesu tahsan,",
+      "Ging tah a Pakai hil nitsoh keiya;",
+      "Ama jenga ki ngaiya,",
+      "Kelngoi thisana kisop."
+    ],
+    [
+      "Leiya gim genthei hesoh thoh soh a,",
+      "Lung thengsel a Ama lam jeng sanga;",
+      "Tua lungmonga kicholdo,",
+      "Kelngoi thisana kisop."
+    ],
+    [
+      "Tun vang luigal gamnom akai soh un,",
+      "Thi le lungdon gimna a beisoh tai;",
+      "Tonsot nopna gam kaita,",
+      "Kelngoi thisana kisop."
+    ]
+  ],
+  "source": "Houbungla, hymn 81 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jerusalem thah kotpia chun lutjel jengun,",
+    "Kelngoi thisana kisop;",
+    "Jerusalem thah kotpia chun lutjel jengun,",
+    "Kelngoi thisana kisop."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

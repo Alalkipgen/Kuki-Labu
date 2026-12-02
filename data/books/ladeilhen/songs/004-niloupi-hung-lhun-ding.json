@@ -1,0 +1,46 @@
+{
+  "id": "t0521",
+  "work": {
+    "title": "NILOUPI HUNG LHUN DING."
+  },
+  "language": "thadou",
+  "title": "NILOUPI HUNG LHUN DING.",
+  "firstLine": "Ni loupi hunglhun ding ni anaitai,",
+  "verses": [
+    [
+      "Ni loupi hunglhun ding ni anaitai,",
+      "Chamna Lengpa le lhatsa goldei te,",
+      "Thangvan jol’a khongpi le Baza thon,",
+      "Eihin kou ding lhatsa goldei ten."
+    ],
+    [
+      "Malaiya Noah damlai nikho chu,",
+      "Geldoh-uvin lang setna dalhau vin,",
+      "Hung mang in tin ichennau gamlui hi,",
+      "Namtin Jordan lui galkai tante."
+    ],
+    [
+      "Chu gam loupi chu ahunglhun teng le,",
+      "Leiya lhenchom te lhatdam chang ta ding,",
+      "Lungdon na le kana kinem sentin,",
+      "Lhatdam changte kileng khom soh ding."
+    ],
+    [
+      "Leiya lhenchom chaten gel jing-uvin,",
+      "Chu gam loupi hunglhun na ding ni chu,",
+      "Leng jouse Leng le Pakai Chungnung chu,",
+      "Damlaiyin lem-ute Leng Christa."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 4 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gel jingin Ni Loupi",
+    "Phasa dem’in um-un lang,",
+    "Laltouna theng a ding ding in,",
+    "Pakai na tong cheh u te."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 120",
+  "status": "active"
+}

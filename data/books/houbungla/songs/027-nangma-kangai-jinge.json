@@ -1,0 +1,52 @@
+{
+  "id": "t0027",
+  "work": {
+    "title": "NANGMA KANGAI JINGE"
+  },
+  "language": "thadou",
+  "title": "NANGMA KANGAI JINGE",
+  "firstLine": "Nangma ka ngai jinge,",
+  "verses": [
+    [
+      "Nangma ka ngai jinge,",
+      "Lungset Pakai,",
+      "Na kam ngei aw dam chun,",
+      "Eilungmon thei."
+    ],
+    [
+      "Nangma kangai jinge,",
+      "Neingah jingin,",
+      "Lhepnan eijou lou ding,",
+      "Nei umpi le."
+    ],
+    [
+      "Nangma kangai jinge,",
+      "Gim le nopna,",
+      "Nangma beiya keima",
+      "Hing jou lou ding."
+    ],
+    [
+      "Nangma kangai jinge,",
+      "Lungtheng neipen,",
+      "Kachunga nalung chan",
+      "Bulhit soh in."
+    ],
+    [
+      "Niseh in ka ngaiye,",
+      "Vo ka Pathen,",
+      "Nangma chan nei sem",
+      "Bulhing soh in keima."
+    ]
+  ],
+  "source": "Houbungla, hymn 27 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka ngaiye, Nang ka ngaiye,",
+    "Phattin nidan tinin;",
+    "Phattheina nei pen Jesu,",
+    "Tun ka hunge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. d",
+  "status": "active"
+}

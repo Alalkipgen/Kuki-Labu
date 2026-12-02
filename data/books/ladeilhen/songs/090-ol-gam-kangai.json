@@ -1,0 +1,51 @@
+{
+  "id": "t0607",
+  "work": {
+    "title": "OL GAM KANGAI"
+  },
+  "language": "thadou",
+  "title": "OL GAM KANGAI",
+  "firstLine": "Ol gam kangai ka lal len’a,",
+  "verses": [
+    [
+      "Ol gam kangai ka lal len’a,",
+      "Lungdon umlou na van gam chu,",
+      "Itih le kalhung dem, kalungdon na mitlhi hi,",
+      "Itih le hul ding ham, tia kagel lai hin,",
+      "Ka ngai Pakai neihung puijin."
+    ],
+    [
+      "Leiset gimna thoh jou te chun,",
+      "Chua pon in lim asong un,",
+      "Eihin son khum-uve, Ol na thinglim umtalou,",
+      "Ol na thinglim umlou, Leiset gimna ahin,",
+      "Lhep na nisa chu ahah e."
+    ],
+    [
+      "Hi leiset gim na gamthip’a,",
+      "Ol mun um am tin ka hol le,",
+      "Ol na gam aumpoi, Gam hunglhung ding chu hilou,",
+      "Leiset gimna ahi, ti hi kaki het in,",
+      "Hinna thinglim dam noi ka ngai."
+    ],
+    [
+      "Hinna thingphung lim noija chun,",
+      "Mitheng te kicholdo jou ta,",
+      "Kei hi iti kicholdo thei louva ka um ham?",
+      "Ka leiset vou thenglou, Van vouvin neikhel’in.",
+      "Kei jong tun kicholdo tang e."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 90 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hinna thinglim damnoiya chun,",
+    "Nei kicholdo sah in Pakai,",
+    "Lhepna nisa hi kadou joupoi,",
+    "Hinna thinglim dam noija chun,",
+    "Nei kicholdo sah in Pakai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 21.",
+  "status": "active"
+}

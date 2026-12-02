@@ -1,0 +1,40 @@
+{
+  "id": "t0734",
+  "work": {
+    "title": "PHAT KA NEI JOUSEA HIN"
+  },
+  "language": "thadou",
+  "title": "PHAT KA NEI JOUSEA HIN",
+  "firstLine": "Phat ka nei jousea hin Pakai vahchoi jing ding,",
+  "verses": [
+    [
+      "Phat ka nei jousea hin Pakai vahchoi jing ding,",
+      "Ka kamsung jong hi Pakai vahchoina hihen:",
+      "Pakai vahchoi tailou keiman kipana dang nei lou,",
+      "O ngeitah in vahchoi jing e."
+    ],
+    [
+      "Ka Pakai nangma ginglou mi hi jong leng,",
+      "Neichang lha loujenin hinlai damsunga hin:",
+      "Nagam hung lhun kahsen nang in neipom jing in pakai,",
+      "Vahchoi jing ding hinlai khankhon,"
+    ],
+    [
+      "Tanglouva phat na le hepinan ka hinkho,",
+      "Lhumkeiya ei jui ding hinlai damsunga hin:",
+      "Kei jong tonsot a dia Pakai ang sung a ka chen ding,",
+      "Chuteng kipana kim tante."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 217 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai ka hollin Aman eihou tai,",
+    "Kagin jouse a kon eihuh tai:",
+    "Lengvai genthei kei eihuhhingpa Pakai Jesu,",
+    "Kahin kum khon vahchoi tang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 332",
+  "status": "active"
+}

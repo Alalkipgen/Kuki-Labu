@@ -1,0 +1,54 @@
+{
+  "id": "t0422",
+  "work": {
+    "title": "PATHEN KOUNA NGAISAH LOUVA"
+  },
+  "language": "thadou",
+  "title": "PATHEN KOUNA NGAISAH LOUVA",
+  "firstLine": "Pathen kouna ngaisah louva,",
+  "verses": [
+    [
+      "Pathen kouna ngaisah louva,",
+      "Leiset nopna umden kahin,",
+      "Chemang loi ding leiset hinkho,",
+      "Ka Lhagao kap’a peng ding ham?"
+    ],
+    [
+      "Pathen kouna kihet louva,",
+      "Nahsah louva um ding ka him?",
+      "Ngailut na hi toumun’a,-",
+      "Donlou-va geisang ding kahim?"
+    ],
+    [
+      "Pathen kouna kotkiu jing a,",
+      "Lungkot khah cheh cheh ding kahim,",
+      "Eingah jing e ami hidin,",
+      "A van Lhagao taitom pong e."
+    ],
+    [
+      "Pathen in eikou jing na aw,",
+      "Ngailou-va buPa um kahim,",
+      "Geisang jongleng eingah jing,",
+      "Kasang tai eikou jing na aw."
+    ],
+    [
+      "Pathen kouna geisang lou ding,",
+      "Kalung in ngahsot lou hePa,",
+      "Ka lhai gimna leiset,",
+      "Pathen kouna aw kasang"
+    ]
+  ],
+  "source": "Houbungla, hymn 422 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na kouve ngai jing in (2)",
+    "Pathen in nakou,",
+    "Na kouve, na kou jinge,",
+    "Nakouve, nakouna aw ngaiphan,",
+    "Aman nakou jing na kouna",
+    "Aw ngaiphan."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

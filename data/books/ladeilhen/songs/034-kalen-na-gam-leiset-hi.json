@@ -1,0 +1,46 @@
+{
+  "id": "t0551",
+  "work": {
+    "title": "KALEN NA GAM LEISET HI"
+  },
+  "language": "thadou",
+  "title": "KALEN NA GAM LEISET HI",
+  "firstLine": "Kalen na gam leiset hi,",
+  "verses": [
+    [
+      "Kalen na gam leiset hi,",
+      "Tolthing na nou lai bang in,",
+      "Nou jing hen bolna tolsung,",
+      "Lenna gam tolthing sahei."
+    ],
+    [
+      "Ka penna lhang hoi gam hi,",
+      "Nunnom in kithang jing hen,",
+      "Tolthing ngui Saron pah in,",
+      "Chullou vin chansoh jing hen."
+    ],
+    [
+      "Gol toh kalen na gam hi,",
+      "Lhatsate lenkhong gin na,",
+      "Hijing hen Atonsot in,",
+      "Christa vahchoi na hihen."
+    ],
+    [
+      "Mol lah a molhoi chungnung,",
+      "Lhang lah a lhang hoi chungnung,",
+      "Pakai vahchoi na O gin,",
+      "Thong jing hen na gamsung a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 34 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kalen na gam leiset hi,",
+    "Chung Pathen vangpeh chang hen,",
+    "Christian khangthah jouse din,",
+    "Pa vahchoina hi jing hen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.262.",
+  "status": "active"
+}

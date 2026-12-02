@@ -1,0 +1,40 @@
+{
+  "id": "t0165",
+  "work": {
+    "title": "KA DINGE DETTAH IN GALVON PO KAHI"
+  },
+  "language": "thadou",
+  "title": "KA DINGE DETTAH IN GALVON PO KAHI",
+  "firstLine": "Ka dinge dettah in galvon po kahi,",
+  "verses": [
+    [
+      "Ka dinge dettah in galvon po kahi,",
+      "Ka ngah jinge Lengpan thu eipeh ding;",
+      "Malam nonge Lengin thu eipeh le,",
+      "A kom’a ding ingting Ama jen lenge."
+    ],
+    [
+      "Ka ding jinge dettah in galvon choiyin,",
+      "Phasa demin chem le thal lum kathoi;",
+      "Gal kisat gin ngah in ka dinge kei,",
+      "“Pakai ka ding nai” kati theina dingin."
+    ],
+    [
+      "Von po bou hijong leng chan kanei tei ding,",
+      "Loupina kemlou le Lallukhuh hoi;",
+      "Tahsan neiya gal kasat jousea chu,",
+      "Pathen anga maipha chang tei ding keima."
+    ]
+  ],
+  "source": "Houbungla, hymn 165 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "\"Ngaiyun ma lam novin\" tia gal sam khu,",
+    "Anu nungui ven mi kichase ho;",
+    "{Pakaiyin keima einganse tei ding,",
+    "Agalvon choi bou kahi jeng vangin.} (2 vei)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0281",
+  "work": {
+    "title": "VANGSET NAN EIPHA HENLANG"
+  },
+  "language": "thadou",
+  "title": "VANGSET NAN EIPHA HENLANG",
+  "firstLine": "Vangsetnan eipha hen lang,",
+  "verses": [
+    [
+      "Vangsetnan eipha hen lang,",
+      "Twilen kinong bang jongle;",
+      "Kei lungmongin um nange,",
+      "Khopi hui hung nung jongle;",
+      "Kong kaina phatah kanei,",
+      "Tonsot’a seithei lou ding."
+    ],
+    [
+      "Kavel’a twipi kinong,",
+      "Vangsetna tamtah soh thei;",
+      "Ichung meijin le thim soh,",
+      "Twipi kiting hung sang cheh;",
+      "Hiche mun’a um kahi,",
+      "Ka kong kaina adet nai."
+    ],
+    [
+      "Gentheina tah mun’a hin,",
+      "Hesoh nan eichup jongle;",
+      "Hui mut’in thi thei jong leng,",
+      "Ken kaki topi ngam nai;",
+      "Niseh-in thim jeng jongle,",
+      "Kong kaina phatah kanei."
+    ]
+  ],
+  "source": "Houbungla, hymn 281 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka kong ngahmun adet nai,",
+    "Khopihui hung nung jongle;",
+    "Ka ngahmun neo jeng jongle,",
+    "Ken lhahchomna neilou ding,"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

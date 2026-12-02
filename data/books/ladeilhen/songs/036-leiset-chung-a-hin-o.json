@@ -1,0 +1,54 @@
+{
+  "id": "t0553",
+  "work": {
+    "title": "LEISET CHUNG A HIN O"
+  },
+  "language": "thadou",
+  "title": "LEISET CHUNG A HIN O",
+  "firstLine": "Leiset chung a hin O!",
+  "verses": [
+    [
+      "Leiset chung a hin O!",
+      "Chungleng va bang a kalen lai hin,",
+      "Eisu lung jing ding lhepna ahat,",
+      "Nung le ma chem le thal",
+      "Ahem’e ka ding in nitin in,",
+      "Lungmong le lha mong thei lou kahi tai."
+    ],
+    [
+      "Nitin in lhepna meipi,",
+      "Jing in eijin khum jeng jong le,",
+      "Pakai hatnan eikhu jing tahen,",
+      "Ulenao cham del’in,",
+      "Christan eipeh u na tong ute,",
+      "Pahbang a ihinkhou amol kahsen."
+    ],
+    [
+      "Kipah in kahung peng e,",
+      "Chungnung pen Christa kom’a chun,",
+      "Lal loupi bon noi leiset na leng,",
+      "Christa ding a kahin...",
+      "Kho hi genthei thoh dia ka phal leh,",
+      "I-louva kei lung kisih ding kahim?"
+    ],
+    [
+      "Leiset chung a kagol,",
+      "Te le ka jat chanpi te ho chu,",
+      "Ithemmo nau kingaidam ute,",
+      "Christa Lalmun loupi,",
+      "Salem gam nom ichanna ding un,",
+      "Khat le khat ki ngaidam to cheh ute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 36 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai lungset twikhanglen ging tobang,",
+    "Hoija tham’a lung lengvai le kahim!",
+    "Chung Pathen in setlei chung a hin O!",
+    "Ana tong ding a eilhamon hinai mo?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.155.",
+  "status": "active"
+}

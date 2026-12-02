@@ -1,0 +1,46 @@
+{
+  "id": "t0176",
+  "work": {
+    "title": "MUN A-ONG NALAIYE KOU KHOM UN"
+  },
+  "language": "thadou",
+  "title": "MUN A-ONG NALAIYE KOU KHOM UN",
+  "firstLine": "Mun a ong na laiye koukhom’un,",
+  "verses": [
+    [
+      "Mun a ong na laiye koukhom’un,",
+      "Lengpa golvah ankong um din;",
+      "Kou khom’uvin lang a In mi dim hen,",
+      "Mivaicha gilkelten neu hen."
+    ],
+    [
+      "Mun a ong nalaiye kou kit-nun,",
+      "Amavang eingaisah lou le;",
+      "Kou na ngailouva kilep mang ho,",
+      "Koiman kou kitta lou hel ding."
+    ],
+    [
+      "Mun a ong nalaiye kou kit-nun,",
+      "Chung’a Pathen thupeh a-hi;",
+      "Lung set hongsung’a gapui khom’un,",
+      "Huhhingpa lungsetna a chun;"
+    ],
+    [
+      "Genthei lengvai le ahao din jong,",
+      "Vanna mun a ong nalai-ye;",
+      "Koukhom loiyun kot kihon pet hin,",
+      "Gunchun hilchen kimvel leuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 176 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lam lenna le dai pam’a potnun,",
+    "Setna lamthim’a umte chu,",
+    "Chen lang ngailut le lungset thon lang,",
+    "Vahvei ho gapui khom’un"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭, sₗ",
+  "status": "active"
+}

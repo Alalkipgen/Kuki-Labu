@@ -1,0 +1,40 @@
+{
+  "id": "t0332",
+  "work": {
+    "title": "ALHA LIM NOIJA UM KAHIN KAHOI JE"
+  },
+  "language": "thadou",
+  "title": "ALHA LIM NOIJA UM KAHIN KAHOI JE",
+  "firstLine": "Alhalim noiya um kahin kahoiye,",
+  "verses": [
+    [
+      "Alhalim noiya um kahin kahoiye,",
+      "Jan muthim hen khopihui nung jongle;",
+      "Ka tahsane, Aman kei eilha lou ding,",
+      "Eihuhhingin kei Ama cha kahi."
+    ],
+    [
+      "Alhalim noi mongtah a ka kiselna,",
+      "Kalung leh katha akicholdo tai;",
+      "Noi leiset’a kei din monna aumpoi,",
+      "Alhalim noiya bou monna kanei."
+    ],
+    [
+      "Alhalim noi, iti noptam kipana,",
+      "Kei kisel ding lunggim kichai kahsea;",
+      "Tijat lunggimin kei eipha talou ding,",
+      "Pakaiya kumkhon kicholdo tange."
+    ]
+  ],
+  "source": "Houbungla, hymn 332 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Alha lim noi, (2 vei)",
+    "Lungset jal’a kahoina;",
+    "Alhalim noiya kalha cheng ding,",
+    "Atonsot’a cheng jing ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. m",
+  "status": "active"
+}

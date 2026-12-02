@@ -1,0 +1,50 @@
+{
+  "id": "t0162",
+  "work": {
+    "title": "SEI IN THUSIM LUI THU CHU"
+  },
+  "language": "thadou",
+  "title": "SEI IN THUSIM LUI THU CHU",
+  "firstLine": "Seiyin thusim lui thu chu,",
+  "verses": [
+    [
+      "Seiyin thusim lui thu chu,",
+      "Mulou van chung gam thu;",
+      "Pakai Jesu Loupi le,",
+      "Ami lungset thu chan;",
+      "Seiyin thusim chu ol chan,",
+      "Chapang kihil bang chun;",
+      "Keima mi chonse le lung,",
+      "Neilou olmo ngai din."
+    ],
+    [
+      "Seiyin thusim lui thu chu,",
+      "Kachin jing theina din;",
+      "Mihemte chonset jal’a;",
+      "Jesu leiya pen thu,",
+      "Sei-jin hi chu niseh in,",
+      "Thupha kidang ahi;",
+      "Lungdon le olmo kom’a,",
+      "Kalung monna ahi."
+    ],
+    [
+      "Seiyin thusim lui thu chu,",
+      "Lungdon olmo komle;",
+      "Hiche leiset gou homkeu,",
+      "Nop le ol jong chutia;",
+      "Hi leiset ka dalhah a,",
+      "Van gam nom kalhun man;",
+      "Seijin thusim lui thu chu,",
+      "Jesu mi huhhing thu."
+    ]
+  ],
+  "source": "Houbungla, hymn 162 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Seijin thusim lui thu, (3)",
+    "Jesu milungset thu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. m",
+  "status": "active"
+}

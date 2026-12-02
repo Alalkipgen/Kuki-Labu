@@ -1,0 +1,40 @@
+{
+  "id": "t0368",
+  "work": {
+    "title": "PAKAI THUPEH KAHIN POI"
+  },
+  "language": "thadou",
+  "title": "PAKAI THUPEH KAHIN POI",
+  "firstLine": "Pakai thupeh kahinpoi Halleluijah !",
+  "verses": [
+    [
+      "Pakai thupeh kahinpoi Halleluijah !",
+      "Hichu nangho dinga hinna;",
+      "Hi Ama thupeh ahi Halleluijah !",
+      "Veuvin na hinna diu chu ahi."
+    ],
+    [
+      "Lungset a thah kahin poi Halleluijah,",
+      "Nangho ding ahi goldei ho;",
+      "Chung gama hungkon ahi Halleluijah !",
+      "Pakai Jesun eihilchen tauve."
+    ],
+    [
+      "Hinna nahinpe tauve Halleluijah !",
+      "Na lhagao tonsot’a hing ding;",
+      "Pakai jeng bou veleu chun Halleluijah !",
+      "Ama tahsan bou chu sochatna."
+    ]
+  ],
+  "source": "Houbungla, hymn 368 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ven lang hingun sopite,",
+    "Na hinnau Jesu veuvin;",
+    "Hi Ama thupeh ahi Halleluijah,",
+    "Veuvin na hinna diu chu ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

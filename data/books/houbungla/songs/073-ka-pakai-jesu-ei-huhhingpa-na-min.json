@@ -1,0 +1,46 @@
+{
+  "id": "t0073",
+  "work": {
+    "title": "KA PAKAI JESU EI HUHHINGPA NA MIN"
+  },
+  "language": "thadou",
+  "title": "KA PAKAI JESU EI HUHHINGPA NA MIN",
+  "firstLine": "Ka Pakai Jesu eihuhhingpa namin,",
+  "verses": [
+    [
+      "Ka Pakai Jesu eihuhhingpa namin,",
+      "Vannoi leiset miten ja cheh hen;",
+      "Na mi semte na itna le chuna in,",
+      "Vannoi leiset min nahung penge."
+    ],
+    [
+      "Leiset mihem van mi achan ding deinan,",
+      "Nangma leiset min nahung penge;",
+      "Vana kemlouva atha olna dingun,",
+      "Nangman chol tintang nahung thoh-e."
+    ],
+    [
+      "Amaho tonsot a anopna dingun,",
+      "Gim le genthei tin nahung thoh-e;",
+      "A gilkel kit louna dingun kelle chah,",
+      "Nathoh in najon tai Golgotha."
+    ],
+    [
+      "A thi kit louna dingu le tonsot a,",
+      "Hin kemlou anei theina dingun;",
+      "Kem louva ahin jingna dingun Nangma,",
+      "Calvary Cross chunga nahung thi."
+    ]
+  ],
+  "source": "Houbungla, hymn 73 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Jesu eihuhhingpa,",
+    "Nangma bou hinna le damna;",
+    "Na Mintheng chungnung,",
+    "Pakai ho Pakai, leng ho Leng hatchungnung."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

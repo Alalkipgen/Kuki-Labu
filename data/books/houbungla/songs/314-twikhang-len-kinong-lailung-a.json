@@ -1,0 +1,46 @@
+{
+  "id": "t0314",
+  "work": {
+    "title": "TWIKHANG LEN KINONG LAILUNG A"
+  },
+  "language": "thadou",
+  "title": "TWIKHANG LEN KINONG LAILUNG A",
+  "firstLine": "Twikhanglen kinong lailunga,",
+  "verses": [
+    [
+      "Twikhanglen kinong lailunga,",
+      "Tonsot gam jon, kitol nahi;",
+      "Na kong lamkai len thupeh chun,",
+      "“Tol’in, tol’in tol’in”"
+    ],
+    [
+      "Na chung thimpi ajing jinge,",
+      "Twipam naiya chol jongle chun,",
+      "Ngaiyin chunga o’n natil’e,",
+      "“Tol’in, tol’in, tol’in”"
+    ],
+    [
+      "Malam no dingin naloite,",
+      "Tijat in dau hen kong tol ding;",
+      "Gel ding dang nang din aumpoi,",
+      "Tol’in, tol’in, tol’in."
+    ],
+    [
+      "Twinongin nakong nuhhen lang,",
+      "Thachol’in lhasam jongle chun !",
+      "Pathen thupeh chu thon ponte,",
+      "Tol’in tol’in tol’in."
+    ]
+  ],
+  "source": "Houbungla, hymn 314 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tol’in, tol’in khohui thiploi tante,",
+    "Tonsot’in muthim jing ponte,",
+    "Tol’in, tol’in,",
+    "Hing jing Pathen thupeh ahi tol’in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

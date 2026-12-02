@@ -1,0 +1,47 @@
+{
+  "id": "t0267",
+  "work": {
+    "title": "VEUVIN LUNGSET NA KEMLOU HI"
+  },
+  "language": "thadou",
+  "title": "VEUVIN LUNGSET NA KEMLOU HI",
+  "firstLine": "Veuvin lungsetna kemlou hi,",
+  "verses": [
+    [
+      "Veuvin lungsetna kemlou hi,",
+      "Pan eipeh-u ahi;",
+      "Setna lamvai mangsa eiho,",
+      "Pathen cha kivo ding."
+    ],
+    [
+      "Thisan jal’a ngaidam chang ten,",
+      "Lungsetna heu hite;",
+      "Alungsetna O ja jing ding,",
+      "Pathen naiyu hite."
+    ],
+    [
+      "Loupina ichan diu ni chu,",
+      "Tun hung lhung loi tante;",
+      "I-Pakai imu tengu leh,",
+      "Ama mel iput diu."
+    ],
+    [
+      "Phatthei ichanna dinguvin,",
+      "Tahsan theng hiu hite;",
+      "Thoukit Pakai anga din teng,",
+      "Amai lhai imu diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 267 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Veuvin lungsetna kemlou,",
+    "Lungsetna kemlou Pan “Cha” tia",
+    "Eikounau ‘ o nem chu;",
+    "Van vouva eikikhel teng,",
+    "Pathen cha eikikou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭.d",
+  "status": "active"
+}

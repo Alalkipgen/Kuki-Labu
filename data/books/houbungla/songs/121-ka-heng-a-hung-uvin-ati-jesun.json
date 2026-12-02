@@ -1,0 +1,39 @@
+{
+  "id": "t0121",
+  "work": {
+    "title": "KA HENG A HUNG UVIN ATI JESUN"
+  },
+  "language": "thadou",
+  "title": "KA HENG A HUNG UVIN ATI JESUN",
+  "firstLine": "“Ka henga hung’uvin” ati Jesun,",
+  "verses": [
+    [
+      "“Ka henga hung’uvin” ati Jesun,",
+      "Hinna Pakai nalung kipa sah chun;",
+      "“Lungkham’a lung gentheiya umte ho,",
+      "Ka henga hungun ken olsah inge\"."
+    ],
+    [
+      "Chonset pohna a pohgih lengvai ho,",
+      "Jesun na khoton na kouvui hungun;",
+      "Na lungdon hesoh bei sohna dingin,",
+      "“Ka henga hungun keiman ol penge.”"
+    ],
+    [
+      "Chonset le suhkhel’a thiding kon ho,",
+      "Khangun, Pathen kichauvin lung gel’un;",
+      "Na tahsanmo pailhan tahsanin tun,",
+      "“Ka henga hungun keiman ol penge.”"
+    ]
+  ],
+  "source": "Houbungla, hymn 121 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hungun keima henga hungun,",
+    "Ka henga hungun keiman olsah inge;",
+    "Keiman ol penge, keiman ol penge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

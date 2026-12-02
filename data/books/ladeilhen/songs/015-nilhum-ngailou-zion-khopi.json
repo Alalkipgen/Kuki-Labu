@@ -1,0 +1,40 @@
+{
+  "id": "t0532",
+  "work": {
+    "title": "NILHUM NGAILOU ZION KHOPI"
+  },
+  "language": "thadou",
+  "title": "NILHUM NGAILOU ZION KHOPI",
+  "firstLine": "Ni lhum ngailou Zion khopi,",
+  "verses": [
+    [
+      "Ni lhum ngailou Zion khopi,",
+      "Ngaiyin kamao kakap sun nitin in,",
+      "Pon loupi sillin leng in lhatsa te",
+      "Keidia jong mun umna chu gam’a chun."
+    ],
+    [
+      "Ahoina seijou lou gam chu,",
+      "Thisan in ahong tai Zalenna gam,",
+      "Ka Lhagao chu gamnom chu hol’in lang,",
+      "Leiset gam hi chul kittei ding ahi."
+    ],
+    [
+      "Lungdei lhatdam te lenna mun,",
+      "Lhun theilou kadip dam e Lhandampu",
+      "Nei siltheng in Lhagao-vin neipuiyin,",
+      "Lal lungnem gam hoi chu ka ngai ngeije."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 15 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka ngaitave, ka ngaitave,",
+    "Amun loupi hoina jouse sang in,",
+    "Lungsetpa Lal Christa meldei um chu,",
+    "Mu kanom kalung kham banna ding in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.203",
+  "status": "active"
+}

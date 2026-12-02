@@ -1,0 +1,40 @@
+{
+  "id": "t0707",
+  "work": {
+    "title": "HI LEISET HESOH LUNGHEL"
+  },
+  "language": "thadou",
+  "title": "HI LEISET HESOH LUNGHEL",
+  "firstLine": "Hi leiset hesoh lunghel gim mun hi,",
+  "verses": [
+    [
+      "Hi leiset hesoh lunghel gim mun hi,",
+      "Namelhoi toiyin chul jita;",
+      "Napah jin chomkhat gol mel kiplouvin,",
+      "Hamna le lhisonan nungjui jita."
+    ],
+    [
+      "Gal hat chungnung pen aum nahet em?",
+      "Leiset phe keo that theiya thi;",
+      "Ging po-te olmo hih-in kalhai gol,",
+      "I kimu to kit lou lam jong hetlou."
+    ],
+    [
+      "Mikhat aum’e nahet em? gal hat!",
+      "Mikhel gal hat Pakai Christa;",
+      "Nikhat hung lamkaiya gal hinsat ding,",
+      "Thi ahinjo ding mitin jouse mua."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 190 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Deikip lelna leiset mun hi,",
+    "Ohe anai golngai kikhenna mun hi;",
+    "Nikhat nunnopna lei thah-a,",
+    "Kimu to kit kinem in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.140",
+  "status": "active"
+}

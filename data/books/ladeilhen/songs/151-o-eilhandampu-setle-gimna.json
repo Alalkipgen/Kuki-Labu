@@ -1,0 +1,40 @@
+{
+  "id": "t0668",
+  "work": {
+    "title": "O! EILHANDAMPU SETLE GIMNA"
+  },
+  "language": "thadou",
+  "title": "O! EILHANDAMPU SETLE GIMNA",
+  "firstLine": "O ei Lhandampu set le gimila noiya hin,",
+  "verses": [
+    [
+      "O ei Lhandampu set le gimila noiya hin,",
+      "Lhagaovin nei pui len lang;",
+      "Na thisan’a nalhat sate chun na lem’un ,",
+      "Chamna lui dunga acholdouve."
+    ],
+    [
+      "Lei hi Pakai thil peh loupi masa ahi,",
+      "Kasei thei poi nei lungset;",
+      "Van mun loupi nalungsetna bulhing ahi,",
+      "Calvary lhanga nei hung lhatna."
+    ],
+    [
+      "Thil dang sangin na loupi e ei Lhandampu,",
+      "Nakhut so hoi kinepna;",
+      "Jing niso sangin na hoiye ei Lhandampu,",
+      "Nalung set thu kisei jou thei lou."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 151 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chamna luipi hung long hen,",
+    "Leiset gim munna hin;",
+    "Van Lal cha ei Huhhingpa,",
+    "Ka ma'ah pah hoiyin pah jingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.158",
+  "status": "active"
+}

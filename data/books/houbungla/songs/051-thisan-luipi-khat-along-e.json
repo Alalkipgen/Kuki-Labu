@@ -1,0 +1,46 @@
+{
+  "id": "t0051",
+  "work": {
+    "title": "THISAN LUIPI KHAT ALONG E"
+  },
+  "language": "thadou",
+  "title": "THISAN LUIPI KHAT ALONG E",
+  "firstLine": "Thisan luipi khat alonge,",
+  "verses": [
+    [
+      "Thisan luipi khat alonge,",
+      "Christa thajunga kon;",
+      "Mi chonseten chu luiya chun,",
+      "Chonset asop lhauve."
+    ],
+    [
+      "Cross chunga um thi dingsa chu,",
+      "Thisan lui chu amui;",
+      "Kei jong ama banga chonse,",
+      "Ka chonset sop thengin."
+    ],
+    [
+      "Na thisan lui nah chu keiman,",
+      "Tahsanin ka mutai;",
+      "O ngeiyin Nang vahchoina la,",
+      "Kathi kahsen sange."
+    ],
+    [
+      "Ka leiset hinkho abeiya,",
+      "Lhan'a kon katho teng;",
+      "Van'a o-ngei cheh in sange,",
+      "Na vahchoi tang louvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 51 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chonset asop lhauve,",
+    "Chonset asop lhauve;",
+    "Mi chonse ten chu luiya chun,",
+    "Chonset asop lhauve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.d",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0683",
+  "work": {
+    "title": "CHANG AT NADING PHAT ANAI TAI."
+  },
+  "language": "thadou",
+  "title": "CHANG AT NADING PHAT ANAI TAI.",
+  "firstLine": "Chang atna ding phat anai tai,",
+  "verses": [
+    [
+      "Chang atna ding phat anai tai,",
+      "Kiging jingun nidan tinin;",
+      "Thina lhanmol nalep kah-in,",
+      "Pakaiya dingin na tongun."
+    ],
+    [
+      "Chang at phat ahung lhun tengle,",
+      "Pakaiyin chang a atkhom ding;",
+      "O sopi lungmong ta-hih-in,",
+      "Lhagao mang hon nakou jinge."
+    ],
+    [
+      "Loujao ho khu vetem’uvin,",
+      "Anatong ding mi aum poi;",
+      "Tuhin chen lang Pakai dingin,",
+      "Kipah tah-in natong pan tan."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 166 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khodah uvin loujao ho khu veuvin,",
+    "Chang amin’in akoi gam tai;",
+    "Natong ding ahinsol na din,",
+    "Louneipu heng’a tao jingun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.245",
+  "status": "active"
+}

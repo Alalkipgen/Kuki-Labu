@@ -1,0 +1,41 @@
+{
+  "id": "t0499",
+  "work": {
+    "title": "MUTHIM LE CHONSET NA LAMPIA KEI CHE TAPONG E"
+  },
+  "language": "thadou",
+  "title": "MUTHIM LE CHONSET NA LAMPIA KEI CHE TAPONG E",
+  "firstLine": "Muthim le chonset na lampia kei che tapong e,",
+  "verses": [
+    [
+      "Muthim le chonset na lampia kei che tapong e,",
+      "Leiset gimnan eikipasah lou,",
+      "Van innom jon‘a che teho nungjui chu kahi,",
+      "Kalampi chun loupina eilhut ding."
+    ],
+    [
+      "Hinna lampi chu kichi henlang hah jeng jong le,",
+      "Ama vahchun eipui le jing nai,",
+      "Keiman Jesu lhalou ding itih chan hijong le,",
+      "Kajotna mun loupi lhun theina ding."
+    ],
+    [
+      "Lui gal a khun khopi ningli hoi nomtah aum,;",
+      "Hiche in chu keima ding ahi.",
+      "Ka-kholjin kachai teng keiman Ama kamu ding,",
+      "Kei mun loupi jon kahina nalaije"
+    ]
+  ],
+  "source": "Houbungla, hymn 499 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Keima lampia (2)",
+    "Kei mun loupi jotna lampi aum,",
+    "Song mantam kotpi mun chu,",
+    "Lhandampun einga na mun,",
+    "Mun loupi jotna geina lai kahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B, mₗ",
+  "status": "active"
+}

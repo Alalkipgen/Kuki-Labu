@@ -1,0 +1,41 @@
+{
+  "id": "t0298",
+  "work": {
+    "title": "KA NGAINOM'E JESU THUSIM NGEI"
+  },
+  "language": "thadou",
+  "title": "KA NGAINOM'E JESU THUSIM NGEI",
+  "firstLine": "Kangai nome Jesu thusim ngei,",
+  "verses": [
+    [
+      "Kangai nome Jesu thusim ngei,",
+      "Huhhingpa kidang tah ahi;",
+      "Chonse lhatna thi geiya thoh pa,",
+      "Ken seilenge avel vel’in."
+    ],
+    [
+      "Van mun loupia konin hung kum lhan,",
+      "Athisanin eilhat tauve;",
+      "Tonsot hinna eichoh peh tauve,",
+      "Huhhing thahat chungnung ahi."
+    ],
+    [
+      "Ami hepina luiyin along,",
+      "Ami ngailutje tena bei;",
+      "Alungset tonsot geiya lhingset,",
+      "Hichun keijong eihuhhing tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 298 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O thusim ngei, thusim ngei kidang,",
+    "Chullouva kisei thusim ngei;",
+    "Loupin seithang jing tange,",
+    "Thusim ngei kidang hi;",
+    "Amel hoi kamu na a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. sₗ",
+  "status": "active"
+}

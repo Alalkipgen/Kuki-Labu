@@ -1,0 +1,46 @@
+{
+  "id": "t0211",
+  "work": {
+    "title": "HINLAI NATOH KACHAI A TWISOH KA GALKAI TENG LE"
+  },
+  "language": "thadou",
+  "title": "HINLAI NATOH KACHAI A TWISOH KA GALKAI TENG LE",
+  "firstLine": "Hinlai natoh kachaiya twiso ka galkai tengle,",
+  "verses": [
+    [
+      "Hinlai natoh kachaiya twiso ka galkai tengle,",
+      "Jing niso loupi vahhoi chu kamu teng;",
+      "Agal langkhat kalhun teng Eilhatpa chu ken he ding,",
+      "Nui heova eina lamto masa pen ding."
+    ],
+    [
+      "Huhhingsa ken kipah-a Pakai mai kamu tengle,",
+      "Lungset’a Amit ha hoi chu kamu ding;",
+      "Ei hepi lungset ngailut iti ka vahchoi tadem?",
+      "Van chunga innom gotsa eikoipeh chu."
+    ],
+    [
+      "Che masa ka ngai ho chun hungin tin eijap jingui,",
+      "Kaki khennau luipanga kikhom kit ding;",
+      "Eden phaihoi tah-a la ngeiyin eilamtou vinte,",
+      "Kei vang Pakai mu masah pen ka nome."
+    ],
+    [
+      "Akhopi kot hoiya chu pon bangleh eisil peh-a,",
+      "Lhiso kit louna a chu eipui lut ding;",
+      "Tonsot kipana la chu avahchoi na kasah ding,",
+      "Keivang ka Pakai mu masah pen kanom."
+    ]
+  ],
+  "source": "Houbungla, hymn 211 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ken hejeng ding, ken hejeng ding,",
+    "Alhatsa akoma kadin teng;",
+    "Ken hejeng ding, ken hejeng ding,",
+    "Akhut thingkil maha chu heding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. d",
+  "status": "active"
+}

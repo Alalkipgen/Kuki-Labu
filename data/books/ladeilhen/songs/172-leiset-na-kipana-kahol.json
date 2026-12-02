@@ -1,0 +1,40 @@
+{
+  "id": "t0689",
+  "work": {
+    "title": "LEISET NA KIPANA KAHOL."
+  },
+  "language": "thadou",
+  "title": "LEISET NA KIPANA KAHOL.",
+  "firstLine": "Leisetna kipana kahol lai hin,",
+  "verses": [
+    [
+      "Leisetna kipana kahol lai hin,",
+      "Eihuhhingpun eikou ngailutna in;",
+      "Lei kipana dalhan ka tahsan tai,",
+      "Van kipana keiya anahi tai."
+    ],
+    [
+      "Cholngahna le monna kana hol’in,",
+      "Monna dang aumpoi, Christa lou chu;",
+      "Ama-a ka pohgih ka ngah phat’in,",
+      "Lungkhamna ding dang umkit talou ding."
+    ],
+    [
+      "Ka tahsa le hinna kahin petai,",
+      "Nangin lan lang Pakai neihin mangin;",
+      "Sang tamtah thim noiya tou nalai ho,",
+      "Navah loupi sunga alen theinan."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 172 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Jesu eihuhhingpu,",
+    "Nangbou ka kipana nahi;",
+    "Ka hinna nangin neiyin lang,",
+    "Kipana kim tante."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.299",
+  "status": "active"
+}

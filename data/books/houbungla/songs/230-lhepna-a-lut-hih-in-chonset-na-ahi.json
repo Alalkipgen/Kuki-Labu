@@ -1,0 +1,40 @@
+{
+  "id": "t0230",
+  "work": {
+    "title": "LHEPNA A LUT HIH IN CHONSET NA AHI"
+  },
+  "language": "thadou",
+  "title": "LHEPNA A LUT HIH IN CHONSET NA AHI",
+  "firstLine": "Lhepna a lut hih-in chonsetna ahi,",
+  "verses": [
+    [
+      "Lhepna a lut hih-in chonsetna ahi,",
+      "Najo na chun midang jong aloi lut ding;",
+      "Hang tah-in malam non muthim galkaiyin,",
+      "Sang jingin Christa chu Aman nahuh ding."
+    ],
+    [
+      "Nungsun in gol phalou kivoppi hih-in,",
+      "Pathen mintheng chu lutah-in panin lang;",
+      "Lunggel hat’in gun chun mi hepi pon thon,",
+      "Sang jingin Christa chu Aman nahuh ding."
+    ],
+    [
+      "Adinga doujou chu lallukhuh apei,",
+      "Thisan’a ijo diu lhu lhoi jongleu hen;",
+      "Eihuhhingpau Jesun thahat aneiye,",
+      "Sang jingin Christa chu Aman nahuh ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 230 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nahu din Christa ngeh-in,",
+    "Pen nate lungmon tha hat;",
+    "Aman nang nahuh nom’e,",
+    "Aman nang nahuh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. m",
+  "status": "active"
+}

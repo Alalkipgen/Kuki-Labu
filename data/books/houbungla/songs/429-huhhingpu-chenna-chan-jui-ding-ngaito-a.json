@@ -1,0 +1,41 @@
+{
+  "id": "t0429",
+  "work": {
+    "title": "HUHHINGPU CHENNA CHAN JUI DING NGAITO A"
+  },
+  "language": "thadou",
+  "title": "HUHHINGPU CHENNA CHAN JUI DING NGAITO A",
+  "firstLine": "Huhhingpu chena chan jui ding ngaito a,",
+  "verses": [
+    [
+      "Huhhingpu chena chan jui ding ngaito a,",
+      "Juijing ding Eihuhhingpau le Lengpa,",
+      "Ama tah in ihinkhou asempha tai,",
+      "Iti ngeitan tern ila ngei sahdiu."
+    ],
+    [
+      "Naicheh jeng ute Ama eilamkai pau,",
+      "Eipui mangthei lhepna toh jong leo hen,",
+      "Aban thahat ihoinao tahsan jing a,",
+      "Iti nop tantem ithangvah jing diu."
+    ],
+    [
+      "Tahsan jal’a Huhhingpu nung jui jing a,",
+      "Hahsa jong le ijui jing diu ahi,",
+      "Aieng hina loupi imu teng ule,",
+      "Iti nop tantem Ama toh chen khom"
+    ]
+  ],
+  "source": "Houbungla, hymn 429 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Iti hoi hitam, Huhhingpu nungjui ding hi,",
+    "W -",
+    "Vah a chele a , Vah a chele a,",
+    "Iti hoi hitam, Huhhingpu nungjui ding hi,",
+    "Lamdih a eipui."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭. s",
+  "status": "active"
+}

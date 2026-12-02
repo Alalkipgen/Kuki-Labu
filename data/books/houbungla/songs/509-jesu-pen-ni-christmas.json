@@ -1,0 +1,41 @@
+{
+  "id": "t0509",
+  "work": {
+    "title": "JESU PEN NI CHRISTMAS"
+  },
+  "language": "thadou",
+  "title": "JESU PEN NI CHRISTMAS",
+  "firstLine": "Jesu pen ni Chrismas ahin,",
+  "verses": [
+    [
+      "Jesu pen ni Chrismas ahin,",
+      "Hung-uvin Sopi golle paite,",
+      "Eiho dingin ni loupi pen,",
+      "Kumlhung a ikinepnau."
+    ],
+    [
+      "Valpa hungvah solam’a kon,",
+      "Jing ninou bang in ahung soh in,",
+      "Hichun vannoi ahin sal’in,",
+      "Sun le jan in avah jing."
+    ],
+    [
+      "Solam miching te ho jong chun,",
+      "Pakai pen kipapi na jal’in,",
+      "Manlu Sana, Bego, Mor lin,",
+      "Pakai aga lem-uve,",
+      "Athina Cedar thingphung noija chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 509 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Avahchoi na la sacheh uvin,",
+    "Leng pengthah loupi Jesu,",
+    "Mihem te lhatdoh ding Pa chu,",
+    "Apengtai Bethlehem’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, sₗ",
+  "status": "active"
+}

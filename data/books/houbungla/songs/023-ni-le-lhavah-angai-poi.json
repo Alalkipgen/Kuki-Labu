@@ -1,0 +1,40 @@
+{
+  "id": "t0023",
+  "work": {
+    "title": "NI LE LHAVAH ANGAI POI"
+  },
+  "language": "thadou",
+  "title": "NI LE LHAVAH ANGAI POI",
+  "firstLine": "Ni le lhavah angai poi,",
+  "verses": [
+    [
+      "Ni le lhavah angai poi,",
+      "Mi thengte chenna chu;",
+      "A chua setna um talou,",
+      "Pathen chenna ahi."
+    ],
+    [
+      "Lungdon lungjin umtalou,",
+      "Cholte kitha ol ta;",
+      "Van vou thah in lhai sellin,",
+      "Chu gama alengui."
+    ],
+    [
+      "Chu gam khopi em hoi chu,",
+      "Kul le kotpi emsel;",
+      "Kelngoi nou vah-in sallin,",
+      "Sun le jan um talou."
+    ]
+  ],
+  "source": "Houbungla, hymn 23 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu gam nom chu,",
+    "Mitin kinepna ahi;",
+    "Lhandampu lenna ichenna diu,",
+    "Mitin kinepna ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. m",
+  "status": "active"
+}

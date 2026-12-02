@@ -1,0 +1,46 @@
+{
+  "id": "t0102",
+  "work": {
+    "title": "ITI NOP TAM PAKAI A"
+  },
+  "language": "thadou",
+  "title": "ITI NOP TAM PAKAI A",
+  "firstLine": "Iti nop hitam Pakaiya,",
+  "verses": [
+    [
+      "Iti nop hitam Pakaiya,",
+      "Ki ngaiya cholnga ding;",
+      "Na thahat chun nei tung dingin,",
+      "Ka lung lhahna channa."
+    ],
+    [
+      "Ka lunggel jouse Nachunga,",
+      "Ngaleng Nalung ahi;",
+      "Ka lung hesoh genthei jouse,",
+      "Nangman na hesoh nai."
+    ],
+    [
+      "Na mi lungset khoto ging chan,",
+      "Nangma lam jeng kavei;",
+      "Ka lungdon hesoh na channa,",
+      "Nangman lungmon neipen."
+    ],
+    [
+      "I bol'a ka lungkham ding ham ?",
+      "Khonung thu ding gelna;",
+      "Ipi ka kichatpi ding ham ?",
+      "Pakaiya kingai leng."
+    ]
+  ],
+  "source": "Houbungla, hymn 102 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na lunggel lungkhamna jouse,",
+    "Sep lhan abonchan Achunga;",
+    "Na lunggel lungkhamna jouse,",
+    "Aman na khankho ding agelnai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

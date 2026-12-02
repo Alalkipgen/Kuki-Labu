@@ -1,0 +1,52 @@
+{
+  "id": "t0556",
+  "work": {
+    "title": "GALDOT TEM UN VAN KHOPI CHU"
+  },
+  "language": "thadou",
+  "title": "GALDOT TEM UN VAN KHOPI CHU",
+  "firstLine": "Galdot tem un Van khopi chu,",
+  "verses": [
+    [
+      "Galdot tem un Van khopi chu,",
+      "Kikhen louna gam chu alang,",
+      "Ikikhen nau ni alhung e,",
+      "Ka ngai kikhen lou na."
+    ],
+    [
+      "O! ka ngai kikhen lou na gam,",
+      "Nom’a ilen na diu mun chu,",
+      "Itih tah le ahung lhung dem,",
+      "Kikhen lou na khopi."
+    ],
+    [
+      "Genthei thoh a ikikhen u,",
+      "Itih le kikhom u hitem.",
+      "Leiset gim mun ikhel phat le,",
+      "Kipan kikhom ute."
+    ],
+    [
+      "Ka ngai kikhen lou na khopi,",
+      "Leiset a ikikhen u hi,",
+      "Lungdon ngah na ding aumpoi,",
+      "Leiset gim mun ahi."
+    ],
+    [
+      "Ikikhen’a kaka bang hin,",
+      "Van mun loupi kagal dot le,",
+      "Kikhen aumlou kahet nin,",
+      "O! Lhunkal kangah lel."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 39 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Achom ngeije lei kipana,",
+    "Pahbang in achul kit jin,",
+    "Kikhen lou thei ihipouve,",
+    "Ilennao adan jeh in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.112.",
+  "status": "active"
+}

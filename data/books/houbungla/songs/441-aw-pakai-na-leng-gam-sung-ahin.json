@@ -1,0 +1,47 @@
+{
+  "id": "t0441",
+  "work": {
+    "title": "AW PAKAI NA LENG GAM SUNG AHIN"
+  },
+  "language": "thadou",
+  "title": "AW PAKAI NA LENG GAM SUNG AHIN",
+  "firstLine": "Aw Pakai na Leng gam sung ahin,",
+  "verses": [
+    [
+      "Aw Pakai na Leng gam sung ahin,",
+      "Hot le pai jin kaum tai,",
+      "Kama’a lhepna setgal alen,",
+      "Nang in neipui-jin Aw Pakai."
+    ],
+    [
+      "Leisetna ka gol ngaite ho jong,",
+      "Kadin melma asoh gamtai,",
+      "Leiset na ka chun le ka jo jong,",
+      "Kading in melma asohtai."
+    ],
+    [
+      "Pakai keima hoi-ja um tang em ?",
+      "Vannoi-jin eiho sohtai,",
+      "Munthip le gamthip kachan ding ham,",
+      "Heng’e chu mun chu kei chan ding."
+    ],
+    [
+      "Kajui ngampoi Pakai na lampi,",
+      "Athuh in akhoh ngei-je,",
+      "Kichat na nungjam kit lou ding in,",
+      "Na khut in neikai jing jeng in"
+    ]
+  ],
+  "source": "Houbungla, hymn 441 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka leiset hinlai khan kho,",
+    "Hung kile kit lou ding hitam ?",
+    "Aw Pakai nagam jal’in,",
+    "Na-insung nopna damlai nikho,",
+    "Aw he pahbang in amoltai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A.",
+  "status": "active"
+}

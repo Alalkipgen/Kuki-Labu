@@ -1,0 +1,38 @@
+{
+  "id": "t0542",
+  "work": {
+    "title": "SETNA KULPI LAM A CHUN"
+  },
+  "language": "thadou",
+  "title": "SETNA KULPI LAM A CHUN",
+  "firstLine": "Setna kulpi lam’a chun gachen lang,",
+  "verses": [
+    [
+      "Setna kulpi lam’a chun gachen lang,",
+      "Chu lam’a kipana kahol laijin,",
+      "Chu lui thina a O thong chu kajai,",
+      "Kichat in kadim set kittai."
+    ],
+    [
+      "Chonset ga chu thina ahung hitai,",
+      "Kapal ngampoi thina luipi len chu,",
+      "Hinla chena lamdang umlou Pakai,",
+      "Lhamon sah Nangma kangaije."
+    ],
+    [
+      "Kum tamtah pi kanuse jou jong hin,",
+      "Lungset na in neina ching jing jeng in,",
+      "I-jakai ja ka ijakai Pakai,",
+      "Leichung hi vahchoi lan lohen."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 25 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vo Jesu keilam hinve kit in,",
+    "Pakai kei lamvai jin kavah mang e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.192.",
+  "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "t0093",
+  "work": {
+    "title": "JESU SEINAN KA JAI"
+  },
+  "language": "thadou",
+  "title": "JESU SEINAN KA JAI",
+  "firstLine": "Jesu seinan kajai,",
+  "verses": [
+    [
+      "Jesu seinan kajai,",
+      "\"Tha lhom nahi ngut nai;",
+      "Tha lhom chaten thum un,",
+      "Pekim inge Keiman.\""
+    ],
+    [
+      "Imacha kanei poi,",
+      "Na lungset ngehna ding;",
+      "Nangman neisop thengin,",
+      "Calvary thisan chun."
+    ],
+    [
+      "Keima kathi tenga,",
+      "Ka lhagao van kal teng;",
+      "Jesun eilhat jallin,",
+      "Kei vangam lhung ta ding."
+    ],
+    [
+      "Lal touna kadin teng,",
+      "Ama ang sunga chun;",
+      "Ka galvon pailhang ting,",
+      "Jesu ang sunga chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 93 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka bat jouse chu, Jesun asalhai,",
+    "Ka chonsetna jouse jong;",
+    "Aman asop lheng tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

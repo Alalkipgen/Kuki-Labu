@@ -1,0 +1,46 @@
+{
+  "id": "t0483",
+  "work": {
+    "title": "BIBLE IN VANNOI LOSOH DING"
+  },
+  "language": "thadou",
+  "title": "BIBLE IN VANNOI LOSOH DING",
+  "firstLine": "Bible in vannoi losoh ding,",
+  "verses": [
+    [
+      "Bible in vannoi losoh ding,",
+      "Hichu eiho loupi na ding,",
+      "Namtin in aloupina chu,",
+      "Phat theina haona anei ding."
+    ],
+    [
+      "Sana khopi emsung a chun,",
+      "Sun le jan’a nisa vah jing,",
+      "Meithim jong kihoh doh soh ding,",
+      "Chonset natoh jong kichai ding."
+    ],
+    [
+      "Eihon Pathen mai imudiu,",
+      "Alungset nan sal emjing ding,",
+      "Hiche loupi kamu teng leh,",
+      "Kei iti kaki pah ta dem?"
+    ],
+    [
+      "Choldo na apeNunggim te,",
+      "Mitlhi longte jong kihoh soh,",
+      "Thahat apei cholte ding in,",
+      "Kumkho-a kinepna pejing."
+    ]
+  ],
+  "source": "Houbungla, hymn 483 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen lungset vahhoi loupi,",
+    "Twikhanglen le leiset chung a,",
+    "Kithang jing jeng in sun le jan in,",
+    "Pathen in eihil Tonsot’ in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

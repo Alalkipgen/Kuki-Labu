@@ -1,0 +1,40 @@
+{
+  "id": "t0503",
+  "work": {
+    "title": "SAUVIN LHATDAMSA TE HO PHAT CHESA GELLOU VIN"
+  },
+  "language": "thadou",
+  "title": "SAUVIN LHATDAMSA TE HO PHAT CHESA GELLOU VIN",
+  "firstLine": "Sauvin lhatdamsa te ho phat chesa gellou-vin,",
+  "verses": [
+    [
+      "Sauvin lhatdamsa te ho phat chesa gellou-vin,",
+      "Ka tahsan chunggam lhungin kipana la ngeitah,",
+      "Ven phatthei na molchung a Kading in Muntheng a,",
+      "Ka galdot e Jordan galjKamui gamtep gam chu."
+    ],
+    [
+      "Sauvin lhatdamsa te ho, Leiset hinlai sung hin,",
+      "Jesu vahchoi na langei, kem mang jing niseh in,",
+      "Thusim lui chu sa jing in, A ngailut lhatdam na,",
+      "Hiche chullou langei hin, Chung gam Intheng aloi."
+    ],
+    [
+      "Sauvin lhatdamsa te ho, phatsot um talou ding,",
+      "Ipau gamtheng Ihunkah sea I-ngai cheng hon eingah-ui,",
+      "Luipang a lamto ding in kilamto ding luigal’a,",
+      "Kana umtalou ding eingah ui gol ngaiten."
+    ]
+  ],
+  "source": "Houbungla, hymn 503 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sauvin langei chungnung in,",
+    "Na aw nei sun sun in,",
+    "Mitheng kilhen ding ngaito",
+    "Kipanan eilotai"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F, s",
+  "status": "active"
+}

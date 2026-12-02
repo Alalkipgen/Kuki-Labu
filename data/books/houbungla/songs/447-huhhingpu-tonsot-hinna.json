@@ -1,0 +1,40 @@
+{
+  "id": "t0447",
+  "work": {
+    "title": "HUHHINGPU TONSOT HINNA"
+  },
+  "language": "thadou",
+  "title": "HUHHINGPU TONSOT HINNA",
+  "firstLine": "Huhhingpu Tonsot hinna,",
+  "verses": [
+    [
+      "Huhhingpu Tonsot hinna,",
+      "Na kom’a ' um jing bou kanom’e,",
+      "Na thisan in neisop min,",
+      "Kumsot in nei umpi jing in lang."
+    ],
+    [
+      "Hi leiset lhachom tah a,",
+      "Ka len laisen neipui hoi jing in,",
+      "Nang song in mangthah ponge,",
+      "Ka lampi jong mansah thei pong e."
+    ],
+    [
+      "Nang lha ngai din neijol’in,",
+      "Ka hinkho jing a mang loi thei hi,",
+      "Ka lei hinkho mang jong le,",
+      "Van khopi vah nom’a ka urn ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 447 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Niseh in Niseh in,",
+    "Na thahat nan neihun lang,",
+    "Nami khoto them na in,",
+    "Vo Pakai neihin umpi jing in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

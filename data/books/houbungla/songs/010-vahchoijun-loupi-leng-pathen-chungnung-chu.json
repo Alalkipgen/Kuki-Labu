@@ -1,0 +1,44 @@
+{
+  "id": "t0010",
+  "work": {
+    "title": "VAHCHOIJUN LOUPI LENG PATHEN CHUNGNUNG CHU"
+  },
+  "language": "thadou",
+  "title": "VAHCHOIJUN LOUPI LENG PATHEN CHUNGNUNG CHU",
+  "firstLine": "Vahchoijun Loupi Leng Pathen chungnung chu",
+  "verses": [
+    [
+      "Vahchoijun Loupi Leng Pathen chungnung chu",
+      "Vahchoijun thil kidang ei bol peh jallun,",
+      "Umpi jing eithu tep ichenau chan'a",
+      "Meikou le meilom'a eipui le jallun."
+    ],
+    [
+      "Vahchoi jun manbeija mijouse alhat,",
+      "Hinna twinah eipe, eidamsah thei chu,",
+      "Eilungset eihepiu, lungsetna jallin,",
+      "Itaonao Asange ti kihet jallin."
+    ],
+    [
+      "Vahchoijun lungsetna, gui eilhat-uva,",
+      "Van chunga thipha toh eikan gom uva,",
+      "Tahsanna gal jona kinepna vah jing,",
+      "Ingai cheng chen khom na agam nom ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 10 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van Mitheng vah jousen,",
+    "Vahchoi vahchoijun,",
+    "Choi-an un amiten,",
+    "Amai mucheng chun.",
+    "Agam sung loupia chun, Phat kitol laisen,",
+    "Anatoh ho jousen (2)",
+    "Pathen vahchoi cheh ding,",
+    "Kalhan vahchoi jin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ d",
+  "status": "active"
+}

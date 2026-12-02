@@ -1,0 +1,46 @@
+{
+  "id": "t0247",
+  "work": {
+    "title": "GOSPEL DAH GIN ATHONG E, TWIKHANGLEN LE LEICHUNG A"
+  },
+  "language": "thadou",
+  "title": "GOSPEL DAH GIN ATHONG E, TWIKHANGLEN LE LEICHUNG A",
+  "firstLine": "Gospel dah gin athonge, twikhanglen le lei chunga,",
+  "verses": [
+    [
+      "Gospel dah gin athonge, twikhanglen le lei chunga,",
+      "Manbeiya huhhingna Thupha,",
+      "Nang le keima eihung pei;",
+      "Pathenin vannoi mi, angailut behseh jeh-in,",
+      "Achapa changkhat eipeuve,",
+      "Atahsan chan hinna din."
+    ],
+    [
+      "Gospel dah in eikouvui, golvahna ankong um din;",
+      "Eikounau ngaidao lou jenun,",
+      "Lungsetna eikounau chu;",
+      "“Hinna changlhah kahi, Lhagao gilkel’an neuvin,",
+      "Na chonset itobang jong le,",
+      "Aboncha chu bangsoh ding”"
+    ],
+    [
+      "Gospel gin kipa umtah, athongin gam tin aloi;",
+      "Ngaidam chamkimna thu apoi,",
+      "“Cross a Jesu thi vangin;",
+      "Hapa kipana thu, kapoh peh-e mijouse”",
+      "Huhhingpa chu ahung peng tai,",
+      "Leng le Pakai Christa chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 247 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gospel dah aginge,",
+    "Twikhanglen le lei chunga;",
+    "Gospel dah manbeiyin,",
+    "Nang le kei eihung peuve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. sₗ",
+  "status": "active"
+}

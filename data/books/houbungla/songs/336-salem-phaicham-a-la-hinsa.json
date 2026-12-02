@@ -1,0 +1,53 @@
+{
+  "id": "t0336",
+  "work": {
+    "title": "SALEM PHAICHAM A LA HINSA"
+  },
+  "language": "thadou",
+  "title": "SALEM PHAICHAM A LA HINSA",
+  "firstLine": "Salem phaicham’a la hinsa,",
+  "verses": [
+    [
+      "Salem phaicham’a la hinsa,",
+      "Vantil ho chu koiloi hiuvin tem?",
+      "Zion lhang a kon kisam aw, ,",
+      "Kipa Awgin thutheng ahi."
+    ],
+    [
+      "Veovin iti kipa umtam?",
+      "Leng ho Leng le Pakai ho Pakai,",
+      "Samun Hossana Hossana tin,",
+      "Eihon jong vahchoi-jute."
+    ],
+    [
+      "Sam un Hossana, Hossana,",
+      "David phung a hungpeng chapa chu,",
+      "Vannoi-ja le Van chung gam’a,",
+      "Ama min chu Loupi jing ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 336 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Leng hung chu Amintheng Loupin",
+    "Umjing jeng tahen,",
+    "Pathen min’a hung chu, Vahchoi jin",
+    "Umjing jeng hen,",
+    "Pathen min’a hung chu vahchoi-jin",
+    "Umjing jenghen.",
+    "3 SP.",
+    "Hosanna\tHosanna\t\tHosanna",
+    "Hosanna, Hosanna, Hosanna",
+    "Hosanna",
+    "3 Part.",
+    "Vahchoi-jute..........Hosanna",
+    "Hosanna,............ David cha,",
+    "Pathen min'in......Hosanna,",
+    "Hosanna Hailou jen un, Hailou jen un,",
+    "Sam un Hosanna, Hosanna tin,",
+    "Hosanna, Hosanna, Hosanna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. d",
+  "status": "active"
+}

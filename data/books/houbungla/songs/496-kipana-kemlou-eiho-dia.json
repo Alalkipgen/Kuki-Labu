@@ -1,0 +1,41 @@
+{
+  "id": "t0496",
+  "work": {
+    "title": "KIPANA KEMLOU EIHO DIA"
+  },
+  "language": "thadou",
+  "title": "KIPANA KEMLOU EIHO DIA",
+  "firstLine": "Kipana kemlou eiho dia,",
+  "verses": [
+    [
+      "Kipana kemlou eiho dia,",
+      "Jesu Christa vang ahi,",
+      "“Pathen Cha” tia kivo na,",
+      "Min jong eipeu-ve eiho din."
+    ],
+    [
+      "Pakai a lung sung vahsel ding,",
+      "Limgeh cha Pathen mu ding,",
+      "Thengsel’a ahung vah teng,",
+      "Eihuhhingpao imusgh-diu."
+    ],
+    [
+      "Lungsetna avou kikhel ding,",
+      "Pakai mel iput-dingu,",
+      "Christan eithu teppeh tauve,",
+      "Pakai-ja chan eiho ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 496 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen Cha tia kikou gol eiho cheng,",
+    "Tua ipi soh ding ham ti hetlou lai,",
+    "Pakai imuteng ihet diu (2).",
+    "Pakai melbang a eiho i-umdiu,",
+    "Aloupina eiho a hiding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C, s",
+  "status": "active"
+}

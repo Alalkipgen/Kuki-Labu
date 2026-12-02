@@ -1,0 +1,48 @@
+{
+  "id": "t0234",
+  "work": {
+    "title": "NEH LHIN NA GAM CHU KA LHUNG TAI"
+  },
+  "language": "thadou",
+  "title": "NEH LHIN NA GAM CHU KA LHUNG TAI",
+  "firstLine": "Neh lhinna gam chu kalhung tai,",
+  "verses": [
+    [
+      "Neh lhinna gam chu kalhung tai,",
+      "Ahaona jouse chu keiya;",
+      "Agam vah jing phattheina chu,",
+      "Kana jan muthim beisohta."
+    ],
+    [
+      "Huhhing Jesun eilhonpi lei,",
+      "Loinom laiya lha ka hitai;",
+      "Aman damheo chan eikai lei,",
+      "Van gam kai kimvel sunga hin."
+    ],
+    [
+      "Huilhi namtui nung chu hinna,",
+      "Athingna jouse chu damna;",
+      "Pahhoi namtui pah chul ngailou,",
+      "Tonsot hintwi long kang ngailou."
+    ],
+    [
+      "Ponbang vamleh cheh a kivon,",
+      "Lhatdam janel chung van gam mi;",
+      "Huhhingpa la ngei long del’in,",
+      "Vantil sangja toh asauve."
+    ]
+  ],
+  "source": "Houbungla, hymn 234 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gam nom hoitah, gam nom chungnung,",
+    "Na molsang chunga ka dinge;",
+    "Twikhanglen gal lam ka dot le,",
+    "Ka dinga in nom gotsa chu;",
+    "Aloupi vah jing chu kamui,",
+    "Ka van tonsot in nom hoi chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

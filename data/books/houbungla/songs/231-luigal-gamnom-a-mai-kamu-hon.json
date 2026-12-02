@@ -1,0 +1,52 @@
+{
+  "id": "t0231",
+  "work": {
+    "title": "LUIGAL GAMNOM A MAI KAMU HON"
+  },
+  "language": "thadou",
+  "title": "LUIGAL GAMNOM A MAI KAMU HON",
+  "firstLine": "Luigal gam nom a mai kamu hon,",
+  "verses": [
+    [
+      "Luigal gam nom a mai kamu hon,",
+      "Jing banga hoi le ni bang vah-in,",
+      "Lhaset, lungkham, lungdon beisoh-in,",
+      "Eiveuvin eigaldot jing jengui."
+    ],
+    [
+      "Van gam nom a cheng nu le pa ten,",
+      "Acha ngaiteu cheng tol galkai din;",
+      "Kongtol miho kong lhun kal ngahlel,",
+      "Angah jingui kong kaimun a chun."
+    ],
+    [
+      "Sopi ngai cheng chua che jouta,",
+      "Ache ding midang ho chu ngah-in;",
+      "Van mite banga pon bang silhon,",
+      "Noiya kon mi che ding angah-ui."
+    ],
+    [
+      "Van in nom lhungsa chapang ngaiten,",
+      "“Hungun” tin eijap jingui veuvin;",
+      "Ni guiya em le dai bang chimin,",
+      "Anu, nangma na galdot jingui."
+    ],
+    [
+      "Huhhingpa Jesu jing Valpa chun,",
+      "Mihem mangsa chu aholdoh lei;",
+      "Eikounau kipa um chu ngaiyun,",
+      "“Hungin chonse mangsa” ati chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 231 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hilam veuvin eigaldot jingui,",
+    "Ngaiten eigaldot eingah jingui;",
+    "Jing banga hoi le ni bang em’in,",
+    "Lungdei hon van’ah eingah jingui."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

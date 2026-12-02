@@ -1,0 +1,51 @@
+{
+  "id": "t0680",
+  "work": {
+    "title": "KA NGAIYE PAKAI JESU"
+  },
+  "language": "thadou",
+  "title": "KA NGAIYE PAKAI JESU",
+  "firstLine": "Ka ngaiye Pakai Jesu nagam sem,",
+  "verses": [
+    [
+      "Ka ngaiye Pakai Jesu nagam sem,",
+      "Jordan gal’a gamnom tah chu;",
+      "Nei puilhung in Salem thah a chun."
+    ],
+    [
+      "Meivom kal’a kipana gam nom’a,",
+      "Nei puilut in chu gam nom’a;",
+      "Khojin louna gam nom’a chun."
+    ],
+    [
+      "Mang jeng tahen leiset lunghel mun hi,",
+      "Neipui lut’in o ka Pakai;",
+      "Lunghel louna gamnom’a chun."
+    ],
+    [
+      "Chu gam khopi nom chu kalhun tengle,",
+      "Leiset gimna hi ngai louvin;",
+      "Hallelujah Pakai ang’a."
+    ],
+    [
+      "O Pakai nagam sem sana khopi,",
+      "Ngaiyin kalha alengvaiye;",
+      "O Pakai neihung puidoh-in."
+    ],
+    [
+      "O Pakai Lhatheng bang lengthei hileng,",
+      "Hung leng tange Salem nom’a;",
+      "Lily pah hoi pahna gam’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 163 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O kipana gamnom lenna gam’a,",
+    "Kilungsetna Pakai khopi;",
+    "Pahcha hoitah pahna gam’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.238",
+  "status": "active"
+}

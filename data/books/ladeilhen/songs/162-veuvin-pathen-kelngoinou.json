@@ -1,0 +1,46 @@
+{
+  "id": "t0679",
+  "work": {
+    "title": "VEUVIN PATHEN KELNGOINOU"
+  },
+  "language": "thadou",
+  "title": "VEUVIN PATHEN KELNGOINOU",
+  "firstLine": "Veuvin Pathen Kelngoinou chonset poh,",
+  "verses": [
+    [
+      "Veuvin Pathen Kelngoinou chonset poh,",
+      "Calvary kiti lhang chunga;",
+      "Sapsetna thing chunga chun khai sangun,",
+      "Kei din Athisan lu alonglhai."
+    ],
+    [
+      "Lungsetna twi theng chu along tai tun,",
+      "Lhandampu thina munna chun;",
+      "Sun le janin chen hiche munna chun,",
+      "Ka Lhandampu nunnem henga chun."
+    ],
+    [
+      "Hiche thisan luiya kisil jouse,",
+      "Asetnau buh banga bang ding;",
+      "Von chonset nen chu hung sop thenguvin,",
+      "‘Hungun’ tin Lhandampun aseiye."
+    ],
+    [
+      "Leiset chunga hin ken mansah ponge,",
+      "Ka Pakai ka Lhandampu thina;",
+      "O Lhagao thengtah chun nei kithopin,",
+      "Na meldei um chu nei musah-in."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 162 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhandampu nah theng sunga chun,",
+    "Thisan le twi chu along lhai;",
+    "Ka lunga sumil ponge,",
+    "Chonset thenna lui chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.232",
+  "status": "active"
+}

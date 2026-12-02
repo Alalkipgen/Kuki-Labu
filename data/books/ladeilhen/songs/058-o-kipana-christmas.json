@@ -1,0 +1,45 @@
+{
+  "id": "t0575",
+  "work": {
+    "title": "O KIPANA CHRISTMAS"
+  },
+  "language": "thadou",
+  "title": "O KIPANA CHRISTMAS",
+  "firstLine": "O! Kipana Christmas ka vahchoi lai hin,",
+  "verses": [
+    [
+      "O! Kipana Christmas ka vahchoi lai hin,",
+      "Kum hung lhung lha ding hi jui go-a,",
+      "Aban a tuh a nunglam heikit ding in,",
+      "Ka ngai na laijui."
+    ],
+    [
+      "Kum hunglhung ding hi juilou thei kahipoi,",
+      "Nikhat jong umthei ding kahipoi,",
+      "Na kipanau tun ache ding kahitai,",
+      "Damsel’un Chibai."
+    ],
+    [
+      "Pakai lungset jaTa kimu kit ding in,",
+      "Ngah jing unlang kum hung lhun ding chu,",
+      "Malsomna thah hinchoi jin hung kit nange,",
+      "Damsel chan Chibai."
+    ],
+    [
+      "Na hungkit lamteng kimu kit tei ding in,",
+      "Kipah thanom tah in hung kit in,",
+      "Na sei malsomna gapha hinchoi jin lang,",
+      "Kipana Christmas."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 58 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Khongaijun(2) ka ngaijui, kho ngaijin,",
+    "Khannou gol na lem le hallai bang joulou,",
+    "Kipana Christmas."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.122.",
+  "status": "active"
+}

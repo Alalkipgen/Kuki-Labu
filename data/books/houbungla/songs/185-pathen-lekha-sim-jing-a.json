@@ -1,0 +1,46 @@
+{
+  "id": "t0185",
+  "work": {
+    "title": "PATHEN LEKHA SIM JING A"
+  },
+  "language": "thadou",
+  "title": "PATHEN LEKHA SIM JING A",
+  "firstLine": "Pathen lekha sim jinga,",
+  "verses": [
+    [
+      "Pathen lekha sim jinga,",
+      "Asun ajan’a ngaitoa;",
+      "Agunchu athanom pan,",
+      "Pathen phatthei peh amui."
+    ],
+    [
+      "Mi chonse houlimpi lou,",
+      "Mi gilou nungjui louva;",
+      "Mi seise te kom dalha,",
+      "Mi chun chonset apailhai."
+    ],
+    [
+      "Lui panga thingphung keh chu,",
+      "Anan goptih nei talou;",
+      "Hiche thing hinthei bang chun,",
+      "Mitheng nop jong kem theilou."
+    ],
+    [
+      "Chonse vang chu tobang lou,",
+      "Huiya vai kithe bang ding;",
+      "Pathen thupi tan nileh,",
+      "Mi chonse chu pampai ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 185 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hijeh chun sun le janin,",
+    "Lung ngainan nei jingun lang;",
+    "A thulu ching jing jengin,",
+    "Phattheina hin kemlou na."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

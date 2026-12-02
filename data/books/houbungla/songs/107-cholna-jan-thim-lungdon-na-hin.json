@@ -1,0 +1,52 @@
+{
+  "id": "t0107",
+  "work": {
+    "title": "CHOLNA JAN THIM LUNGDON NA HIN"
+  },
+  "language": "thadou",
+  "title": "CHOLNA JAN THIM LUNGDON NA HIN",
+  "firstLine": "Cholna janthim lungdonna hin,",
+  "verses": [
+    [
+      "Cholna janthim lungdonna hin,",
+      "Meipi jing bangin eitom;",
+      "Kho hungvah ding kon ahitai,",
+      "Van'a ni hungsoh ding chu;",
+      "Zion molsang vum'a kona,",
+      "Eikounau O jau hitin;",
+      "Kipah tah-a kikhom soh ding,",
+      "Leng ahung teng le."
+    ],
+    [
+      "Jesu thisan'a lhatsate,",
+      "So le lhum lam'a konin;",
+      "Kipah in hung kikhomun tin,",
+      "Olna gam tep noma chun;",
+      "Vannoi chitin le namtin mi,",
+      "Gam tina kon hung ho chu;",
+      "Kipah tah a kikhom soh ding,",
+      "Leng ahung teng le."
+    ],
+    [
+      "Asun ajan a ngah ho chu,",
+      "Tahsan'a athua nunga;",
+      "Tang louva ana tong jing ho,",
+      "Lhagao chemjam pante chu;",
+      "Vannoi leiset thim lah a hi,",
+      "A thaomei vah jing ho chu;",
+      "Kipah thanom'a khomsoh ding,",
+      "Leng ahung teng le."
+    ]
+  ],
+  "source": "Houbungla, hymn 107 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gentheite kipah un,",
+    "Na loupina diu ni chu ahung naitai;",
+    "Gentheite kipah un, Leng chungnung,",
+    "I ngau chu hung ding ahitai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0702",
+  "work": {
+    "title": "ALALNA GAM HIN DALHAN"
+  },
+  "language": "thadou",
+  "title": "ALALNA GAM HIN DALHAN",
+  "firstLine": "Alalna gam chu hin dalhan,",
+  "verses": [
+    [
+      "Alalna gam chu hin dalhan,",
+      "Kadin Lal Immanuel,",
+      "Lhatdam na ingaichat u chu,",
+      "Tu tah hin ahung lhung tai."
+    ],
+    [
+      "Chun nunom’a choiyin Mary’n,",
+      "Apenna bong in neovah,",
+      "Ajalna gan ankong mang in,",
+      "Ajalna vah mei bang in."
+    ],
+    [
+      "Kipa thilpeh nei umnao vem?",
+      "Lengvaiya naosen peng chu,",
+      "Sim le mal’a miching te le,",
+      "Kelngoi ching hon alem-ui."
+    ],
+    [
+      "A dingin pahbang in pah un,",
+      "Ama vahchoi jing ute,",
+      "Thina thim noija lhat tadiu,",
+      "Van Jubilee ahung lhung tai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 185 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Bethlehem daipam’a chun,",
+    "Van miten la asauve,",
+    "Chungnung pen’a loupi pen hen,",
+    "Leichung a cham na lenghen tiuvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.148",
+  "status": "active"
+}

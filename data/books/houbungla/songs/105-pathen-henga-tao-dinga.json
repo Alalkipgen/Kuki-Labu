@@ -1,0 +1,39 @@
+{
+  "id": "t0105",
+  "work": {
+    "title": "PATHEN HENGA TAO DINGA"
+  },
+  "language": "thadou",
+  "title": "PATHEN HENGA TAO DINGA",
+  "firstLine": "Pathen henga tao dinga lungnem'a kunpet hi,",
+  "verses": [
+    [
+      "Pathen henga tao dinga lungnem'a kunpet hi,",
+      "Iti noptam Huhhingpa anga taopet hi !",
+      "Tahsan'a bel ihiu le Aman eihuhhing diu,",
+      "Chol dinga olna ahi, tao hi iti nop tam !"
+    ],
+    [
+      "Pathen henga tao dinga lungnem'a kunpet hi,",
+      "\"Nalung khamnau jouse ka ang a seplhauvin\";",
+      "Tia lungset khoto tah a eiseipeh tengu le,",
+      "Chol dinga olna ahi, tao hi iti nop tam !"
+    ],
+    [
+      "Pathen henga tao dinga lungnem'a kunpet hi,",
+      "Ama lung tohte gentheina amu soh in;",
+      "Alungset lhaving noiya ni tinin ahoiye,",
+      "Chol dinga olna ahi, tao hi iti nop tam !"
+    ]
+  ],
+  "source": "Houbungla, hymn 105 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tao hi lung ol pet, (2)",
+    "Chol dinga olna ahi,",
+    "Tao hi iti nop tam !"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

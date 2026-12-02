@@ -1,0 +1,41 @@
+{
+  "id": "t0402",
+  "work": {
+    "title": "PATHEN LUNGSET NA KIDANG VAHCHOI LAN SAU VIN"
+  },
+  "language": "thadou",
+  "title": "PATHEN LUNGSET NA KIDANG VAHCHOI LAN SAU VIN",
+  "firstLine": "Pathen lungset na kidang vahchoi lan sau-vin",
+  "verses": [
+    [
+      "Pathen lungset na kidang vahchoi lan sau-vin",
+      "Tang louva eikai hoinau jal’in,",
+      "Thao namtui bang jingjeng henjkiphal theng nau,",
+      "A-ang a itao khom nauva jong."
+    ],
+    [
+      "Athilpeh kidang ho jal’in vahchoi-jute,",
+      "A lungset na eimu sah jal’un,",
+      "Achapa Jesu a ihung chenkhom pi nau hin,",
+      "A laltouna inai cheh taove."
+    ],
+    [
+      "Tao-ute aphat thei icha’na ding-uvin, PH",
+      "Ihinkhou lampi avah jing na din,",
+      "I-Lhagao hinkhou Ama a aum jing a,",
+      "A-Leng gam ilo thei cheh na diuvin."
+    ]
+  ],
+  "source": "Houbungla, hymn 402 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Athilbol kidang ho jal’in vahchoi-jute,",
+    "Seiphong leo hite aphat na jong,",
+    "Thao namtui bang jing jenghen,",
+    "Ikiphal theng nau,",
+    "A-ang a itao khomnau a jong."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

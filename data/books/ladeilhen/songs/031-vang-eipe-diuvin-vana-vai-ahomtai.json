@@ -1,0 +1,46 @@
+{
+  "id": "t0548",
+  "work": {
+    "title": "VANG EIPE DIUVIN VAN'A VAI AHOMTAI"
+  },
+  "language": "thadou",
+  "title": "VANG EIPE DIUVIN VAN'A VAI AHOMTAI",
+  "firstLine": "Vang eipe diuvin Van’a",
+  "verses": [
+    [
+      "Vang eipe diuvin Van’a",
+      "Vai ahom kittai,",
+      "Eden kotkhah ahong kittai,",
+      "Lut in Zion kho avah tai."
+    ],
+    [
+      "Jan langei tah chun leiset",
+      "Hi angui jeng e,",
+      "Eden a lhute athoutai,",
+      "Hoiham sun ahsi atiu chu."
+    ],
+    [
+      "Leng jouse Leng le Zion’a",
+      "Vaihom pa chu,",
+      "Mihem ten sumil thei lou ding,",
+      "Alungset na akidang e."
+    ],
+    [
+      "Alem la sauvin van",
+      "Mitheng te jouse chun,",
+      "Twiso get le leiset jong hin,",
+      "Zion lohen, Hallelujah!"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 31 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pah un! Pah un! Lhandampu,",
+    "Kelngoi nou ahung tai,",
+    "Lem-un Hallelujah! Amen!",
+    "Hallelujah! Huhhing ding in Ahungtai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.98.",
+  "status": "active"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t0635",
+  "work": {
+    "title": "KASET JALLIN"
+  },
+  "language": "thadou",
+  "title": "KASET JALLIN",
+  "firstLine": "Kaset jallin O Pakaiyin alemloi,",
+  "verses": [
+    [
+      "Kaset jallin O Pakaiyin alemloi,",
+      "Athohna seithei lou agimna seijou lou;",
+      "O Amel dei um thisan asoh joutai,"
+    ],
+    [
+      "Pakai hesohna Ongei lungset ngui chun,",
+      "Setlei athongsoh in lhagao mangsa thouvin;",
+      "O setna kulsunga henkol kaite jong."
+    ],
+    [
+      "Pakai lemna chu kolkimvel’a phongun,",
+      "Sim le, mal’a minjong athohna chu heuhen;",
+      "O Pakai ti- in ka- lan hung lemu hen."
+    ],
+    [
+      "Genthei tintang thoh in eilhatdoh tauve,",
+      "Thisan man ihiuve setna kon lhatdamsa;",
+      "O Pan eiholnau gamnom eihut tauve."
+    ],
+    [
+      "Kahinna thing phungle Nang kakipana,",
+      "Na milungset jal’in dalhangting lei lungjin;",
+      "O Salem thah-a sun navang neinouvin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 118 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van Lal Leng aleme(2)",
+    "Amite chuna-in kilna thihhem le;",
+    "Nah-a hemma chu thoh in,",
+    "Lhanmol ngui ajontai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 61",
+  "status": "active"
+}

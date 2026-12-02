@@ -1,0 +1,46 @@
+{
+  "id": "t0213",
+  "work": {
+    "title": "I-SEI JING U OLNA GAMNOM"
+  },
+  "language": "thadou",
+  "title": "I-SEI JING U OLNA GAMNOM",
+  "firstLine": "Isei jingu olna gam nom,",
+  "verses": [
+    [
+      "Isei jingu olna gam nom,",
+      "Avah a vah jing jeng ahi;",
+      "Aloupi kisei jinga ahi,",
+      "Chua chen anomna dinge."
+    ],
+    [
+      "Loupina chang ho von hoi chu,",
+      "Ngailutna le lungmon ahi;",
+      "Chung gam la ngei kisahna chu,",
+      "Chua chen anomna dinge."
+    ],
+    [
+      "Chonset beina gam iseiyu,",
+      "Lhepna lungdon genthei umlou;",
+      "Thu noh baotam beihel sohta,",
+      "Chua chen anomna dinge."
+    ],
+    [
+      "Nopna gimna a Pakaiyin,",
+      "Kalha van’a cheng din chingin;",
+      "Chu gam a chen anopje chu,",
+      "Keihon jong heloi tauvinge."
+    ]
+  ],
+  "source": "Houbungla, hymn 213 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu gam a chu gam a,",
+    "Chen iti anop ta ding ngem;",
+    "Chu gam a chu gam a,",
+    "Chen iti anop ta ding ngem."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. s",
+  "status": "active"
+}

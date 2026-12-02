@@ -1,0 +1,40 @@
+{
+  "id": "t0514",
+  "work": {
+    "title": "SANAKHANG LHAHNA"
+  },
+  "language": "thadou",
+  "title": "SANAKHANG LHAHNA",
+  "firstLine": "Pathen milungset them le khoto na jallin",
+  "verses": [
+    [
+      "Pathen milungset them le khoto na jallin",
+      "Khanglai nachan khom pi keihon tuni",
+      "Apa acha le lhagao theng mintheng pan in",
+      "Kahin lha uve na sana khang hoi"
+    ],
+    [
+      "Gol le pai dalha a na che na ding muna",
+      "Insung khosung dia lallukhuh hi din",
+      "Lenlai ni toh khel kon kingai dam chehin",
+      "Kipah thanom in nang kahin lha uve"
+    ],
+    [
+      "Khol jin na gama phat chomkhat ilengkhom un",
+      "Chung Pathen phat gon ache dungjui in",
+      "Ahung lhung tai eiho din kilhah na nikho",
+      "Khen na kol ninou ahung soh kit tai"
+    ]
+  ],
+  "source": "Houbungla, hymn 514 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kalha uve na sana khnghoi cheta ding",
+    "Pathen vangboh chang pum in",
+    "Nalung le natha pan in",
+    "Christain insung khan sah din",
+    "Khan-nou golcheng in kalha ve tunin"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

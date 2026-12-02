@@ -1,0 +1,52 @@
+{
+  "id": "t0103",
+  "work": {
+    "title": "UM KAHI JESU KHUT A"
+  },
+  "language": "thadou",
+  "title": "UM KAHI JESU KHUT A",
+  "firstLine": "Um kahi Jesu khut’a,",
+  "verses": [
+    [
+      "Um kahi Jesu khut’a,",
+      "A angsung lim dam'a;",
+      "Eilungset kemlou lim’a,",
+      "Ka lhan nomsa jing ding;",
+      "Ngai temuvin Vantil ten,",
+      "Ka din la asauve;",
+      "Van chung gamtheng em nom'a,",
+      "Van gam khovah noma."
+    ],
+    [
+      "Um kahi Jesu khut'a,",
+      "Lungdonna um talou;",
+      "Leiset lung ngai beita ding,",
+      "Chonset leng talou ding;",
+      "Ka ongtai gimna a kon,",
+      "Kichat tijat umlou;",
+      "Chomkhat lungdon le genthei,",
+      "Ka le lhiso na dim."
+    ],
+    [
+      "Jesu keima lung kaina,",
+      "Keima huhnan athi;",
+      "Songpi bang hen ka tahsan,",
+      "Det jing hen Christa ahi;",
+      "Nei umpin, nei ngah jingin,",
+      "Jan muthim bei kahsen;",
+      "Jing khovah hoi kamu man,",
+      "Vah jing van gam nom'a."
+    ]
+  ],
+  "source": "Houbungla, hymn 103 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Um kahi Jesu khut'a,",
+    "A ang sung lim dam'a;",
+    "Ei lungset kemlou lim'a,",
+    "Ka lhan nomsa jing ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

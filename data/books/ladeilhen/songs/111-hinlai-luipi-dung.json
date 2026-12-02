@@ -1,0 +1,46 @@
+{
+  "id": "t0628",
+  "work": {
+    "title": "HINLAI LUIPI DUNG"
+  },
+  "language": "thadou",
+  "title": "HINLAI LUIPI DUNG",
+  "firstLine": "Hinlai luipi dung hi gaholle jong leng,",
+  "verses": [
+    [
+      "Hinlai luipi dung hi gaholle jong leng,",
+      "Malam khonom Canaan kagaldot e;",
+      "Kakipana Lallukhuh anaita e,",
+      "Kap in leisetna hin umsot taponge."
+    ],
+    [
+      "Ka vaveina luidung hi sao jeng jongle,",
+      "Lamkai Valpa chu vejinging kate;",
+      "Kong kaina lhangtheng chu eilhuttei inte,",
+      "Chu a lungset le golngaite kimtante."
+    ],
+    [
+      "Jon jinging ting tonsot hui lhi theng nunna,",
+      "Kelngoi Nou le van Pahcha umna chu;",
+      "Chul louvin Pahcha hoi ana uminte,",
+      "Thisan jalin chua eilhut teiyinte."
+    ],
+    [
+      "Van khonom kisei tol’a kalen phatle,",
+      "Nunglam gentheina hi ngai taponge;",
+      "Pakai tepna gam nom lungmonna a chun,",
+      "Kemlouvin kum khon a em in sallin te."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 111 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sot taponte hinlai lungdon lungjin",
+    "Eikou nau O nem chu kajah in,",
+    "Laltouna anga einga lel nau O chu",
+    "\"Lungset te kana thu chu asei uve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 26",
+  "status": "active"
+}

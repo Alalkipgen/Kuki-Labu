@@ -1,0 +1,40 @@
+{
+  "id": "t0391",
+  "work": {
+    "title": "LUNG GENTHEI HO JESU NALUNG A LUTSAH UN"
+  },
+  "language": "thadou",
+  "title": "LUNG GENTHEI HO JESU NALUNG A LUTSAH UN",
+  "firstLine": "Lung genthei ho Jesu nalunga lutsah-un,",
+  "verses": [
+    [
+      "Lung genthei ho Jesu nalunga lutsah-un,",
+      "Chu teng ilungdon nau jouse beisoh tante;",
+      "Jesu to ikivop teng Athupeh chan mangleu hen,",
+      "Kipah thanom tah in lengkhom tauhite."
+    ],
+    [
+      "Lung genthei ho Jesu nalunga lutsah-un,",
+      "Chutengle ilung sungu salvah sohta ding;",
+      "Jesu lamkaina a chun eihon anungjui leu hen,",
+      "Lungnem tah-in Amato lengkhom taute."
+    ],
+    [
+      "Lung genthei ho Jesu nalunga lutsah-un,",
+      "Chuteng le Amatoh chengkhom jing tau hite;",
+      "Hi leiset idalhah a van gam’a ichen tengle,",
+      "Ikipanau tonsot’a kemta lou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 391 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesu ilunga alut teng,",
+    "Itihchan hijongle athu mangkit talou ding;",
+    "Jesu ilunga alut teng,",
+    "Chamna le lungmonna mijousen heta ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭ d",
+  "status": "active"
+}

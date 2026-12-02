@@ -1,0 +1,46 @@
+{
+  "id": "t0467",
+  "work": {
+    "title": "TAHSAN IN GAMNOM UM KAHEI"
+  },
+  "language": "thadou",
+  "title": "TAHSAN IN GAMNOM UM KAHEI",
+  "firstLine": "Tahsan in gamnom aum kahei,",
+  "verses": [
+    [
+      "Tahsan in gamnom aum kahei,",
+      "Aloupi je seithei lou heLchu,",
+      "Tonsot’a ni sang a vah a chun,",
+      "Jesu toh chu a um kanom’e."
+    ],
+    [
+      "Pathen Lekha bu thu kasim’a,",
+      "Vangboh pehna mua kaki san le,",
+      "Gilkel dangchah hesoh beita ding,",
+      "Lhasam te chugam’a choldo ding."
+    ],
+    [
+      "Koiham van gam nopje seithei ding,",
+      "Lungjin lungdon lengvai beitan te,",
+      "Thi le puldou ka le natna jong,",
+      "Thikit na jong umta lou hel ding."
+    ],
+    [
+      "Chuche gam nom’a chu cheng ding in,",
+      "Pathen in mi chonse te akou,",
+      "Koi hijeng jong le anom chan chu,",
+      "Chuche gam nom’a chun cheng unte."
+    ]
+  ],
+  "source": "Houbungla, hymn 467 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chua um, Chua um,",
+    "Jesu toh chua um kanom’e,",
+    "Chua um, Chua um,",
+    "Jesu toh chua um kanom’e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

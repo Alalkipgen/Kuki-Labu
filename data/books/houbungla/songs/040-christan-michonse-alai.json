@@ -1,0 +1,46 @@
+{
+  "id": "t0040",
+  "work": {
+    "title": "CHRISTAN MICHONSE ALAI"
+  },
+  "language": "thadou",
+  "title": "CHRISTAN MICHONSE ALAI",
+  "firstLine": "Christan michonse alai,",
+  "verses": [
+    [
+      "Christan michonse alai,",
+      "Mi jouse gasei peh un;",
+      "Lam hilouva chete le,",
+      "Lamvaiya gam mangsa ho."
+    ],
+    [
+      "Hungun ol peuvin nate,",
+      "Tahsan'un Christa thusei;",
+      "Aman mi chonse alai.",
+      "Nangma jong thonmoa la ding."
+    ],
+    [
+      "Ka mona aum tapoi,",
+      "Lung theng sel'a kahi tai;",
+      "Ka chonset nen asop tai,",
+      "Dan thu peh ka gingta poi."
+    ],
+    [
+      "Christan mi chonse alai,",
+      "Keima jong eipampai poi;",
+      "Chonset kisop ngim soh a,",
+      "Vanmi hi ding kahitai."
+    ]
+  ],
+  "source": "Houbungla, hymn 40 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lan sauvin avel vel'in,",
+    "Mi chonse Christan alai;",
+    "Ahet thei nauvin hil un,",
+    "Christan mi chonse alai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D.m",
+  "status": "active"
+}

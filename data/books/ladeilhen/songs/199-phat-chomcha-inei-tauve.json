@@ -1,0 +1,43 @@
+{
+  "id": "t0716",
+  "work": {
+    "title": "PHAT CHOMCHA INEI TAUVE"
+  },
+  "language": "thadou",
+  "title": "PHAT CHOMCHA INEI TAUVE",
+  "firstLine": "Phat chomcha inei tauve,",
+  "verses": [
+    [
+      "Phat chomcha inei tauve,",
+      "Goldei ilenkhom nadiu;",
+      "Leiset genthei lunghelna chun,",
+      "Keiho nei hin ngailou jenun aw;",
+      "Tonsot gam lhun ding kinem’in."
+    ],
+    [
+      "Lunghel tincheng thoh khom’a,",
+      "Ngai chullou khenpi sate;",
+      "Chungto nisa hung nem’in lang,",
+      "Lhepna meipi hung jing jongle,",
+      "Alampiu Pakai salvah-in."
+    ],
+    [
+      "Zion thusim seikhom din,",
+      "I-lennau dang jeng jongle;",
+      "Hinna Vah emsel mun’a chun,",
+      "Mitheng ho le Vantil Theng to;",
+      "Tonsotna kileng khomta ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 199 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdei golte kipah-in chen,",
+    "Damsel’in o Mangpha;",
+    "Ki galvon in; mei le thisan,",
+    "Lal Immanuel gam umdan in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.215",
+  "status": "active"
+}

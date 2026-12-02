@@ -1,0 +1,40 @@
+{
+  "id": "t0629",
+  "work": {
+    "title": "PATHEN KEI MI GENTHEI"
+  },
+  "language": "thadou",
+  "title": "PATHEN KEI MI GENTHEI",
+  "firstLine": "Pathen kei mi genthei.",
+  "verses": [
+    [
+      "Pathen kei mi genthei.",
+      "Gam lungset hungmang ding pel kanome;",
+      "Pakai na anga kicholdo tange,",
+      "Mei le twilen’ in eiphah louna din."
+    ],
+    [
+      "Kangaiye van Jerusalem,",
+      "Gam thah hung lhung dinga len kanome;",
+      "O Van Lhagao hung lengin neipuiyin,",
+      "Kadou joupoi hi leiset gimna hi."
+    ],
+    [
+      "Song mantam chitin aseme,",
+      "Pakai lenna gam lungmona a chun;",
+      "Leng tange chu gam in emnoma chun,",
+      "Leiset lungngai pon banga chul kit ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 112 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka tonsot in, (2)",
+    "Dinga Pakaiyin eisempeh le;",
+    "Sana kotpi hoi chu,",
+    "Mu kanom lungdon umlouna Gam chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 31",
+  "status": "active"
+}

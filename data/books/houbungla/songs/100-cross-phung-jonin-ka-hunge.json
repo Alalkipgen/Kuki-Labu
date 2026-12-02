@@ -1,0 +1,46 @@
+{
+  "id": "t0100",
+  "work": {
+    "title": "CROSS PHUNG JONIN KA HUNGE"
+  },
+  "language": "thadou",
+  "title": "CROSS PHUNG JONIN KA HUNGE",
+  "firstLine": "Cross phung jonin ka hunge,",
+  "verses": [
+    [
+      "Cross phung jonin ka hunge,",
+      "Mi genthei hesoh lengvai;",
+      "Keima mi chonse chungnung,",
+      "Tun vang lhatdam ka chang tai."
+    ],
+    [
+      "Chonset in eihen sot tai,",
+      "Lungin Nang ka lha ngaiyin;",
+      "Nem heocha neikou kajai,",
+      "Ka hung tai Nang lim jonin."
+    ],
+    [
+      "Kalung le kanei jouse,",
+      "Abonchan Nang ka petai;",
+      "Ka lhagao le ka tahsa,",
+      "A bonchan Nanga hihen."
+    ],
+    [
+      "Jesu hung keima hinna,",
+      "Aman kei eisop theng tai;",
+      "Atonsot atonsot in,",
+      "Loupi jinghen Kelngoi nou."
+    ]
+  ],
+  "source": "Houbungla, hymn 100 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Nang ka tahsan e,",
+    "Calvary van Kelngoi nou;",
+    "Ka kun e na Cross noiya,",
+    "Nei lungset in nei huh in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "t0421",
+  "work": {
+    "title": "JAN KHOVAH VAOKAM'A TONGGIM NAHIM?"
+  },
+  "language": "thadou",
+  "title": "JAN KHOVAH VAOKAM'A TONGGIM NAHIM?",
+  "firstLine": "Jan khovah vaokam’a tonggim nahim?",
+  "verses": [
+    [
+      "Jan khovah vaokam’a tonggim nahim?",
+      "Twi lailung a tol’in seplhan,",
+      "Twi-thuh a jong nalen ho seplhan,",
+      "Twilai lung a tollin seplhan,",
+      "Hia chun phatthei nan nangah jing e,",
+      "Panna bei twidong lah dalhan,",
+      "Tonggim kitlou ding twi kinong lai-ja,",
+      "Seplhan Pakai thupeh in."
+    ],
+    [
+      "Phatsot na nga jeh a lunglha nahim?",
+      "Twilai lung a tol’in seplhan,",
+      "Christa tahsan in na din jouna din,",
+      "Twilai sung a seplhan,",
+      "Kemtih neilou napa kom’a,",
+      "Tuhin thum in nataona sang tei ding,",
+      "Na ngaichat jouse pe ding."
+    ],
+    [
+      "Thachol jouse tuninJesun nakou,",
+      "Twilai lung a tol’in seplhan,",
+      "A ngailutna aw sang in na-ol ding,",
+      "Twilai lung a seplhan,",
+      "Chonset na twipam donglah hin dalhan,",
+      "Hinna ding ima umlou,",
+      "Jesu lam jeng ven Ama bou hinna."
+    ]
+  ],
+  "source": "Houbungla, hymn 421 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Seplhan seplhan twi lailung a",
+    "Tol’in seplhan,",
+    "Pathen lungset na twikhang len bang,",
+    "Pakai thupeh in sep in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0215",
+  "work": {
+    "title": "VAN A TONSOT NOPNA AUM E"
+  },
+  "language": "thadou",
+  "title": "VAN A TONSOT NOPNA AUM E",
+  "firstLine": "Vana tonsot nopna aume,",
+  "verses": [
+    [
+      "Vana tonsot nopna aume,",
+      "Ipau Pathen chu gam ngah ahi;",
+      "A emsel in avah jing jenge,",
+      "A itih a chua mu thim lou."
+    ],
+    [
+      "Chu gama nisa sat um talou,",
+      "Thi le man nat genthei gim beita;",
+      "Kel le chah imajouse beita,",
+      "Kem thei louva tonsot’a nopna."
+    ],
+    [
+      "Chu gam a chu Vantil thengte cheng,",
+      "Van mi thengte jouse jong chu cheng,",
+      "Van lallukhuh akikhuh cheh-ui,",
+      "Tonsot a nomsa jing ahiuve."
+    ]
+  ],
+  "source": "Houbungla, hymn 215 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu gamnom lhung dinga,",
+    "Kei kache ding chua cheng dinga;",
+    "Chu gamnom lhung dinga,",
+    "Kei kache ding chua cheng dinga."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

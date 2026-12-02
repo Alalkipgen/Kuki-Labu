@@ -1,0 +1,40 @@
+{
+  "id": "t0470",
+  "work": {
+    "title": "LUNGSETNA THON AMASANGSA HOLDOH UN"
+  },
+  "language": "thadou",
+  "title": "LUNGSETNA THON AMASANGSA HOLDOH UN",
+  "firstLine": "Lungset na thon amangsa holdoh un,",
+  "verses": [
+    [
+      "Lungset na thon amangsa holdoh un,",
+      "Gamla tah molchung lam ageitai ,",
+      "Pakai-jin eiho eikou-vui tunin,",
+      "“Ka henga hung un”tin asam jing."
+    ],
+    [
+      "Amangsa Jesu henga hinpui-jun,",
+      "Lhagaova genthei lung lengvai te,",
+      "Sochatna lampia hin puilut’un,",
+      "Mangsa te hinna lampi hil’un."
+    ],
+    [
+      "Lungsetna tanglou-vin seiphong leute,",
+      "Niseh in Christa nung jui-ute,",
+      "Kipah thanom in Jesun eipui nai,",
+      "Hinna lampi Jesu thu hil’un."
+    ]
+  ],
+  "source": "Houbungla, hymn 470 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Molchung lam ageitai kou loi-jun,",
+    "Hung kile kit’in tin kou loi-jin mangang un,",
+    "Lhandampu kul sung a lutloi-jun,",
+    "Kelngoinou Jesu set jehin aki-that tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0438",
+  "work": {
+    "title": "JESU THA HATNA A KINGAIJIN"
+  },
+  "language": "thadou",
+  "title": "JESU THA HATNA A KINGAIJIN",
+  "firstLine": "Jesu tha hatna a kingaijin,",
+  "verses": [
+    [
+      "Jesu tha hatna a kingaijin,",
+      "Kithopin nate khoto tahin;",
+      "Angailut thonlou nakinep le,",
+      "Phatthei boh in nate."
+    ],
+    [
+      "Jesu thahatna a kingai in,",
+      "Nalam muthim jing salvah inte;",
+      "Napuina chan a kipah in chen,",
+      "Asei chan jui jing."
+    ],
+    [
+      "Jesu thahatna a kingai-in,",
+      "Na lung khamna se Ama not in;",
+      "Na chonset poh chu gih lheh jong le,",
+      "Ahenga tao jingin."
+    ],
+    [
+      "Jesu thahatna a kingai-in,",
+      "Na ima jouse chu Ama pen;",
+      "Ngailut le khotona a dim chun,",
+      "Phatthei boh nan nate."
+    ]
+  ],
+  "source": "Houbungla, hymn 438 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Athahat angailut kinem in,",
+    "Athahat angailutna kilang;",
+    "Athahat le van in khu ven lang,",
+    "Pakai chu tahsan jingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G",
+  "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "t0375",
+  "work": {
+    "title": "PATHEN MIKHOTO NA KEMLOU"
+  },
+  "language": "thadou",
+  "title": "PATHEN MIKHOTO NA KEMLOU",
+  "firstLine": "Pathen mi khotona kemlou,",
+  "verses": [
+    [
+      "Pathen mi khotona kemlou,",
+      "I lamvai nau lam jousea;",
+      "Lengvai gentheite salvah jing,",
+      "Pathen chu vah le lungset."
+    ],
+    [
+      "Phat kikhel jing nitin kikhel,",
+      "Mite kem khang kikhel jing;",
+      "Pa lungset vang kemtih umlou,",
+      "Pathen chu vah le lungset."
+    ],
+    [
+      "Nidan khat jeng jong kikhel lou,",
+      "Pathen phatna kilang jing;",
+      "Mite Pathen vah le lungset,",
+      "Pathen chu vah le lungset."
+    ]
+  ],
+  "source": "Houbungla, hymn 375 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen chu vah le lungset,",
+    "Pathen chu vah le lungset."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

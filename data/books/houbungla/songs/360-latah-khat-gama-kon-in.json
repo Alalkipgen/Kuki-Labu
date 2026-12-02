@@ -1,0 +1,47 @@
+{
+  "id": "t0360",
+  "work": {
+    "title": "LATAH KHAT GAMA KON IN"
+  },
+  "language": "thadou",
+  "title": "LATAH KHAT GAMA KON IN",
+  "firstLine": "Latah khat gama konin,",
+  "verses": [
+    [
+      "Latah khat gama konin,",
+      "Amangsa ahol jinge;",
+      "Ngaiyun kelngoi Chingphan nitin’in eikou,",
+      "Mol le lhang le phaichama,",
+      "Nisa vah le go noiya,",
+      "Aman eihol jingui avah mangsa te."
+    ],
+    [
+      "Ven akeng thisan sohta !",
+      "Bolsetna ling dimset ta !",
+      "Ama phaichama daiya alen laiyin,",
+      "Kol lah le song thop lah a,",
+      "Hakat tah in eihil’ui;",
+      "Aman eihol’ui amite huhhing din."
+    ],
+    [
+      "O ! kichaita chujan chu,",
+      "Amangsa kihol kimta;",
+      "Mol le lhang thim lah a kona hung nauvam ?",
+      "Hungun kelngoi chingpu nung;",
+      "Juiyute thanom tah in;",
+      "Pakaiyin nemheocha eipui lai sungin."
+    ]
+  ],
+  "source": "Houbungla, hymn 360 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gamla kon, gamla kon,",
+    "Aman eihol jingui avah mangsate;",
+    "Molle lhang le phaicham a,",
+    "Nisa vah le go noiya,",
+    "Ngaiyun kelngoi Chingphan nitin’in eikou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

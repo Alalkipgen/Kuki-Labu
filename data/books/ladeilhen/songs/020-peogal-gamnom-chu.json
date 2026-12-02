@@ -1,0 +1,46 @@
+{
+  "id": "t0537",
+  "work": {
+    "title": "PEOGAL GAMNOM CHU"
+  },
+  "language": "thadou",
+  "title": "PEOGAL GAMNOM CHU",
+  "firstLine": "Peogal gamnom chu kalhun teng le,",
+  "verses": [
+    [
+      "Peogal gamnom chu kalhun teng le,",
+      "Leiset hung mang ding hi dalha tang ting,",
+      "Tahsa hinna hi ngaita ponge,",
+      "Hinna thing leh Pakai tuh tange."
+    ],
+    [
+      "Chu gam kavet le kalung alai,",
+      "Kelngoinou le alhatsa te lenna,",
+      "Lei ngailou-vin einung ngattaove,",
+      "Chugam chu kalhun thei hih tadi."
+    ],
+    [
+      "Ajou teng le kho hung vah inte,",
+      "Ti kahet le kaka pet kahai jin,",
+      "Lei gentheina eitom teho hi,",
+      "Dalha tange chu gam nom’a chun."
+    ],
+    [
+      "Chua chun malaija lem sate,",
+      "Kipah in aleng-ui genthei chate,",
+      "Lhandampu le alhatsa te toh,",
+      "Kikhen louva ilen phat diu chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 20 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kangai tave peogal gamnom,",
+    "Thoukit chate lenna kholai chu,",
+    "Thina puldou le kana umlou,",
+    "O! peogal keidin hung kihong in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.101.",
+  "status": "active"
+}

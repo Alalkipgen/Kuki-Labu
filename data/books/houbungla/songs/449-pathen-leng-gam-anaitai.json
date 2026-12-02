@@ -1,0 +1,42 @@
+{
+  "id": "t0449",
+  "work": {
+    "title": "PATHEN LENG GAM ANAITAI"
+  },
+  "language": "thadou",
+  "title": "PATHEN LENG GAM ANAITAI",
+  "firstLine": "l. Tahsan neilou mihem te ho gamsung a,",
+  "verses": [
+    [
+      "l. Tahsan neilou mihem te ho gamsung a,",
+      "Chonset muthim meipi ajinge,",
+      "Amahon neihuh hing un tin asam jing,",
+      "Chonset muthim gam sumang soh-un."
+    ],
+    [
+      "Chonset muthim noija tou mihem te ho,",
+      "Hilluvin Pathen mi huhhing na,",
+      "Christian galmi sangsom sangja kijot un,",
+      "Gal lamkai Jesu alamkaije."
+    ],
+    [
+      "Lamvaija gammang kon Lhagao ho jouse,",
+      "Puidoh un chonset muthim’a kon,",
+      "Gahil lhang leovin chonset muthim gamtin,",
+      "Vannoi gamtin phungtin losoh hen."
+    ]
+  ],
+  "source": "Houbungla, hymn 449 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen lenggam chu ahung nai",
+    "Lheh jeng tai,",
+    "Thusim hi gasei peh soh keijun,",
+    "Pathen mi huhhing loupi,",
+    "Chungnung thu hi,",
+    "Vannoi leiset akho khong soh ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A",
+  "status": "active"
+}

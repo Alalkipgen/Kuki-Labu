@@ -1,0 +1,40 @@
+{
+  "id": "t0524",
+  "work": {
+    "title": "LEISET KHANG HI SOT TALOU DING"
+  },
+  "language": "thadou",
+  "title": "LEISET KHANG HI SOT TALOU DING",
+  "firstLine": "Leiset khang hi sot talou ding; phat anaitai,",
+  "verses": [
+    [
+      "Leiset khang hi sot talou ding; phat anaitai,",
+      "O! michonse khang lamvai mite,",
+      "Lei lung ngaina; O na jouse chu,",
+      "Nungsun’in Pakai beltan."
+    ],
+    [
+      "Tuhin vang O! ihepou ve thil hung lhung ding,",
+      "Hinna thu chu inot thap tauve,",
+      "Acham’a chon seingai lou te chu,",
+      "Gim hesoh thoh jou lou ding."
+    ],
+    [
+      "Setna thimpi jing laha hin O! Ka-Pakai,",
+      "Na Lhagao-Theng chun hinsal vah in,",
+      "Chonset na hung kilang doh soh ding,",
+      "Set banga Nang kajui diu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 7 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O! leinopna pah ilou na ngai,",
+    "Tonsot geiya imona diu chu,",
+    "Dalha tan; ngaikit loujeno O! Sopi,",
+    "Pakaiya kinem in kumkhon."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 164",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0041",
+  "work": {
+    "title": "I HAM EI SOP THENG THEIYA"
+  },
+  "language": "thadou",
+  "title": "I HAM EI SOP THENG THEIYA",
+  "firstLine": "I ham eisop theng theiya ?",
+  "verses": [
+    [
+      "I ham eisop theng theiya ?",
+      "I dang bei Jesu thisan bou;",
+      "Ka chonset sop theng soh thei,",
+      "I dang bei Jesu thisan bou."
+    ],
+    [
+      "Chonset suhmang soh theina,",
+      "I dang bei Jesu thisan bou;",
+      "Kei chonphat na theng jou lou,",
+      "I dang bei Jesu thisan bou."
+    ],
+    [
+      "Chu bou eiki ngaidamna,",
+      "I dang bei Jesu thisan bou;",
+      "Set'a kon'a then theina,",
+      "I dang bei Jesu thisan bou."
+    ],
+    [
+      "Chu bou nop le lungmona,",
+      "I dang bei Jesu thisan bou;",
+      "Chu bou hinna le damna,",
+      "I dang bei Jesu thisan bou."
+    ]
+  ],
+  "source": "Houbungla, hymn 41 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu thisan luipi chun,",
+    "Buhbang eiso sah thei;",
+    "A dang ima umlou,",
+    "I dang bei Jesu thisan bou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.d",
+  "status": "active"
+}

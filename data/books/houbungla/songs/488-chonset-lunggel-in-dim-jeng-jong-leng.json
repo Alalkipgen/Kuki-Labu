@@ -1,0 +1,46 @@
+{
+  "id": "t0488",
+  "work": {
+    "title": "CHONSET LUNGGEL IN DIM JENG JONG LENG"
+  },
+  "language": "thadou",
+  "title": "CHONSET LUNGGEL IN DIM JENG JONG LENG",
+  "firstLine": "Chonset lunggel’in dim jeng jong leng,",
+  "verses": [
+    [
+      "Chonset lunggel’in dim jeng jong leng,",
+      "Tahsan jal’in Pakai kahung e,",
+      "Na soptheng ding le onsah ding in,",
+      "Innah kahung e."
+    ],
+    [
+      "Apan vahmang chapa ahol bang,",
+      "Chonsetna dim damlou panpi bei,",
+      "Nangman kei neihoi doh in tin,",
+      "Innah kahung e."
+    ],
+    [
+      "Nei kouna awnem chu ken kajai,",
+      "Hibang golpha iti ken mung-em?",
+      "Ka themmo kichatna lamang in,",
+      "Innah kahung e."
+    ],
+    [
+      "Jesu thisan manlu tah long chun,",
+      "Buhsanga bangjon eisop theng tai,",
+      "Nangma jeng bou kinepna bulpi,",
+      "In nah kahung e."
+    ]
+  ],
+  "source": "Houbungla, hymn 488 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahung e, Kahung e,",
+    "Setna lampia vahle sotta lou ding,",
+    "Kei kahung e, kahung e,",
+    "Pakai Jesu kei kahung e."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭.sₗ",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0643",
+  "work": {
+    "title": "KALAL LENNA GAM"
+  },
+  "language": "thadou",
+  "title": "KALAL LENNA GAM",
+  "firstLine": "Ka Lal lenna gam ngai um chu,",
+  "verses": [
+    [
+      "Ka Lal lenna gam ngai um chu,",
+      "Lhatdam chate noma lenna salem Kul sung;",
+      "Van Mithengte le gol deite alengui."
+    ],
+    [
+      "O Pakaiyin athohna mun,",
+      "Calvary chu hungnaiyin lang kalhagao din;",
+      "Hung naiyin Calvary lhang sapset mun chu."
+    ],
+    [
+      "Kalhagao chen chu manna chun,",
+      "Ga choldo tan i-Pakai mun, sem thah a chun;",
+      "Senlai nao banga kana umta lou ding."
+    ],
+    [
+      "Pakai vetan ka- lennau gam,",
+      "Lungdon puldou leiset gam hi, iti hahtam;",
+      "Kangai Jordan Iuigal Salem kulsung chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 126 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Hallelujah. Hallelujah Hallelujah,",
+    "Tin pachat la asauve chemasa ten."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 90",
+  "status": "active"
+}

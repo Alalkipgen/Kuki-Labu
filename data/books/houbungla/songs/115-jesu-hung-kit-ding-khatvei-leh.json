@@ -1,0 +1,44 @@
+{
+  "id": "t0115",
+  "work": {
+    "title": "JESU HUNG KIT DING KHATVEI LEH"
+  },
+  "language": "thadou",
+  "title": "JESU HUNG KIT DING KHATVEI LEH",
+  "firstLine": "Jesu hung kit ding khatvei le, ahung ding kigingin!",
+  "verses": [
+    [
+      "Jesu hung kit ding khatvei le, ahung ding kigingin!",
+      "Avan inom’a kon hung ding, ahung ding kiging un!",
+      "I Pakaiyu dihtah ahi,",
+      "Ama lhenchomte nunnom ding;",
+      "Apa Laltouna anga din, ahungding kigingin!"
+    ],
+    [
+      "Ama leiya hungkit loi ding, ahung ding kigingin,",
+      "Alet alal akipan tai, ahung ding kigingin!",
+      "Vana Halleluijah ging ding,",
+      "Huhhingna hinpo ding Jesun;",
+      "Na Lengpa lamdot din navon, ahung ding kigingin!"
+    ],
+    [
+      "Veuvin ahunge kigingin, ahung ding kigingin!",
+      "Sumkon’a eikouvah dingu, ahung phat kigingin!",
+      "Lhagao nei mite jouse chu,",
+      "Thupi tana ahin kou chu,",
+      "Pakai anga idin cheh diu, ahung phat kigingin!"
+    ]
+  ],
+  "source": "Houbungla, hymn 115 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na neipa hung ding phat na kigin nam?",
+    "Lungmona kham’a na kigin nah em?",
+    "Jingkah, sun, jan hetthei lou;",
+    "Ngim’a vah nam na thaomei,",
+    "Lung detna na ginnah em na neipa?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

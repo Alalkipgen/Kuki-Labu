@@ -1,0 +1,40 @@
+{
+  "id": "t0403",
+  "work": {
+    "title": "I SEIJING U KHOPI NOM CHU"
+  },
+  "language": "thadou",
+  "title": "I SEIJING U KHOPI NOM CHU",
+  "firstLine": "I-seijing u khopi nom chu,",
+  "verses": [
+    [
+      "I-seijing u khopi nom chu,",
+      "Pakai sem Zion khopi,",
+      "Athun kichai tih neilou ding,",
+      "Chung gam’a chenna asem."
+    ],
+    [
+      "Huhhingpu chen na Zion,",
+      "Kei jong nikhat ka len ding,",
+      "Vannoi leiset chim jong le,",
+      "Namtin loupi vahchoi ding."
+    ],
+    [
+      "Vannoi nopsah na mangthah ding,",
+      "Kiletsah hoitho na jong,",
+      "Kipa nopna chamkim chu,",
+      "Zion’a leng ten muding."
+    ]
+  ],
+  "source": "Houbungla, hymn 403 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tonsot songpi’a kiphut doh,",
+    "Imachan sulong lou ding,",
+    "Huhhing na hong sung a chun,",
+    "Melma ten chan neilou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ sₗ",
+  "status": "active"
+}

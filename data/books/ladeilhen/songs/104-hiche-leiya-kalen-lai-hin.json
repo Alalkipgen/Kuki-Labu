@@ -1,0 +1,47 @@
+{
+  "id": "t0621",
+  "work": {
+    "title": "HICHE LEIYA KALEN LAI HIN"
+  },
+  "language": "thadou",
+  "title": "HICHE LEIYA KALEN LAI HIN",
+  "firstLine": "Hiche leiya kalen lai hin,",
+  "verses": [
+    [
+      "Hiche leiya kalen lai hin,",
+      "Lungdonna jengbou kamui,",
+      "Thina Jordan lui kagal kai teng",
+      "Pakai deina anga kaum ding."
+    ],
+    [
+      "Gentheiya ana um te ho jong,",
+      "Mun loupi chu alhun teng;",
+      "Che masate le Van mitheng ten,",
+      "Salem Pakai chu avahchoiyui"
+    ],
+    [
+      "Tonsot hinna la sate chun,",
+      "Eikouve che -masa ten;",
+      "Ama ho Ogin kajah phat in,",
+      "Chu mun ngaina-in keima ka kap,"
+    ],
+    [
+      "Ka ngaiye Nang Immanuel,",
+      "Nasem Salem thah hoi chu;",
+      "Genthei munna cheng kahi Pakai,",
+      "O! nangin kei neihung pui doh in"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 104 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O neimu sah- in nasem Salem",
+    "Goldei mitheng te lenna;",
+    "Kikhen louna gam,",
+    "Lei lungjinna hin dalhah a;",
+    "O itih le kahung lhung tadem!"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.3",
+  "status": "active"
+}

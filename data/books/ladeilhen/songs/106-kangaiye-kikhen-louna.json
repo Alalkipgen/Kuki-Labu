@@ -1,0 +1,50 @@
+{
+  "id": "t0623",
+  "work": {
+    "title": "KANGAIYE KIKHEN LOUNA."
+  },
+  "language": "thadou",
+  "title": "KANGAIYE KIKHEN LOUNA.",
+  "firstLine": "Ka ngaiye kikhen louna,",
+  "verses": [
+    [
+      "Ka ngaiye kikhen louna,",
+      "Pathen chenna Gam chu;",
+      "Kolni hungsoh kit ding,",
+      "Iki khenna dingin;",
+      "Kangai kikhen louna Zion gam chu."
+    ],
+    [
+      "Van Jerusalem noma,",
+      "Hinna twi alonge;",
+      "Mit na mulou gam le,",
+      "Hinna thing lim noiya;",
+      "Salem tolpi sunga nei puilut in."
+    ],
+    [
+      "Lalna Kulpi sunga chun,",
+      "Van kelngoite aleng;",
+      "Janthim lungdonna le,",
+      "Kana aum tapoi;",
+      "Eilhut inte Pakaiyin Salem chu."
+    ],
+    [
+      "Lalna Kulpi thu chan chu,",
+      "Seijou gol ahipoi;",
+      "Pakai Lhandampu le,",
+      "Van mithengte lenna;",
+      "Ka Pakai lenna Zion lhang hoi chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 106 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka ngai van Pahcha pahna,",
+    "Kikhen louna khopi;",
+    "Pakai melle hinna thingphung,",
+    "Saron Pah hoi a Pah."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 7",
+  "status": "active"
+}

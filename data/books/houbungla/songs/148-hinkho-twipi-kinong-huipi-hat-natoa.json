@@ -1,0 +1,46 @@
+{
+  "id": "t0148",
+  "work": {
+    "title": "HINKHO TWIPI KINONG HUIPI HAT NATOA"
+  },
+  "language": "thadou",
+  "title": "HINKHO TWIPI KINONG HUIPI HAT NATOA",
+  "firstLine": "Hinkho twipi kinong huipi hat natoa,",
+  "verses": [
+    [
+      "Hinkho twipi kinong huipi hat natoa,",
+      "Mang soh a kingaito a nalung lhah teng;",
+      "Na phattheina jouse abanchan simmin,",
+      "Pakai thilbol cheng chun kinsah in nate."
+    ],
+    [
+      "Pohgih poa lungkham lungdonga na um’em ?",
+      "Naput dinga kigotpeh Cross chu gih sam ?",
+      "Phattheina sim le chun ginchat lel bei ding,",
+      "Sun nisa vah bangin vah jing tan nate."
+    ],
+    [
+      "Mi sumnei, selnei, gamnei navet kom le,",
+      "Christan natepsa hao seitheilou ngaiton;",
+      "Ahao choh joulou phattheina chu simin,",
+      "Toh phatman nasan ding van’a atam’e."
+    ],
+    [
+      "Hijeh chun gim genthei iti hah jong le,",
+      "Lunglha hih in Pathen achungnung pen’e;",
+      "Phattheina simin vantil’in nangah nai,",
+      "Nalam lhung keiya nalhonpi diu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 148 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na phattheina abanchan simin,",
+    "Amin son lang abanchan simin;",
+    "Pakaiyin na bolpeh chengse chu,",
+    "Pakai thilbol chengchu kidang san nate."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0086",
+  "work": {
+    "title": "PAKAI JESU EI HUHHINGPAN"
+  },
+  "language": "thadou",
+  "title": "PAKAI JESU EI HUHHINGPAN",
+  "firstLine": "Pakai Jesu eihuhhingpan,",
+  "verses": [
+    [
+      "Pakai Jesu eihuhhingpan,",
+      "Athoh in thi hahsa;",
+      "A thisan lu chu atoh-e,",
+      "Mi chonse eihuh nan."
+    ],
+    [
+      "Keima mi chonse huhna a,",
+      "A thisan ato chun;",
+      "Nisan jong athoh ve ngam lou,",
+      "A mai asel jenge."
+    ],
+    [
+      "Ka chonset mai hi jachatna,",
+      "Bei hen Cross kamu nin;",
+      "Ka lung jong lungset in jol hen,",
+      "Ka mit lhi jong long hen."
+    ],
+    [
+      "Ka mitlhi luiyin long jongle,",
+      "Nei lungset sajou lou;",
+      "Vo Jesu kalha Nang kapei,",
+      "Ima dang ka-neilou."
+    ]
+  ],
+  "source": "Houbungla, hymn 86 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Cross phunga, Cross phunga khovah kamuna-a,",
+    "Hia chun ka chonset poh tol a lhan;",
+    "Hichun khovah ken tahsanin kamui,",
+    "Tunvang keiman nom kasa jing tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. d",
+  "status": "active"
+}

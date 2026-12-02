@@ -1,0 +1,50 @@
+{
+  "id": "t0141",
+  "work": {
+    "title": "KAN EIHUHHING LOU DING"
+  },
+  "language": "thadou",
+  "title": "KAN EIHUHHING LOU DING",
+  "firstLine": "Kan eihuhhing lou ding,",
+  "verses": [
+    [
+      "Kan eihuhhing lou ding,",
+      "Kalhin kamai phet jong leng;",
+      "Ka lungdon subei lou ding,",
+      "Kumsot chonset beilou ding,",
+      "Kan eihuhhing lou ding."
+    ],
+    [
+      "Toh-in eihuhhing lou ding,",
+      "Iti chonphat jeng jong leng;",
+      "Itobangin hou jong leng,",
+      "Ka lung thahsah theilou ding,",
+      "Toh in eihuh lou ding."
+    ],
+    [
+      "Ngah leng kei hing lou ding,",
+      "Panpi bei mi mangsa kei;",
+      "Lungset’a eikou pet hin,",
+      "Ngah leng keima thita ding,",
+      "Ngah leng kei hinglou ding."
+    ],
+    [
+      "Christa tahsan hinna,",
+      "Pathen Chapa Jesu chu;",
+      "A tohchan ken gingcha leng,",
+      "A bantha'n eihuhhing ding,",
+      "Christa tahsan hinna."
+    ]
+  ],
+  "source": "Houbungla, hymn 141 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kei chuna Jesu thita,",
+    "Thingpel’a kikhen behta;",
+    "Eingah-e huhhing dingin,",
+    "Huhhing jou Ama bou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. s",
+  "status": "active"
+}

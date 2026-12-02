@@ -1,0 +1,40 @@
+{
+  "id": "t0116",
+  "work": {
+    "title": "THINGPEL A KITHATPA THUJOP CHENGSE LE"
+  },
+  "language": "thadou",
+  "title": "THINGPEL A KITHATPA THUJOP CHENGSE LE",
+  "firstLine": "Thingpel’a kithatpa thujop chengse le,",
+  "verses": [
+    [
+      "Thingpel’a kithatpa thujop chengse le,",
+      "Pathen Chapa changkhat tahsan chengse chun;",
+      "Sochatna chamkim’a anei ding ahi,",
+      "Aman huhhingna thahat anei jeh chun."
+    ],
+    [
+      "Koi hijongle Pathen Thupha jop chan chu,",
+      "Chonset keuna a thisan tahsan chan chu;",
+      "Tonsot hin kemlou anei ding ahi,",
+      "Aman huhhingna thahat anei jeh chun."
+    ],
+    [
+      "Koi hile alung heiya chonset pailha,",
+      "Pakai lutna dinga lungkot honga chun;",
+      "Ahuhhing chamkim’a nomsa ding ahi,",
+      "Huhhing ding sadem’a um ahijeh chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 116 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Sopi Pakaiyin nangma nakou kouve,",
+    "Ami lungset khoto chu manbei ahi;",
+    "Mi chonse lhatnan athisan alongin,",
+    "Ama bou huhhing chamkim soh thei ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

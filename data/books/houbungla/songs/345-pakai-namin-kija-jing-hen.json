@@ -1,0 +1,46 @@
+{
+  "id": "t0345",
+  "work": {
+    "title": "PAKAI NAMIN KIJA JING HEN"
+  },
+  "language": "thadou",
+  "title": "PAKAI NAMIN KIJA JING HEN",
+  "firstLine": "Pakai namin kija jing hen,",
+  "verses": [
+    [
+      "Pakai namin kija jing hen,",
+      "Na lenggam chal jing hen,",
+      "Mitin Na anga thipchet ding,",
+      "Na gam hung lhun ni le."
+    ],
+    [
+      "Nangma Hou-in ka molsouve,",
+      "Na hoidamna jal’in;",
+      "Na intheng lomtah hi dingin,",
+      "Lomin sem chamkimin."
+    ],
+    [
+      "Maicham thilto taona muntheng,",
+      "Chonse lungheina mun;",
+      "Na gam chal le naloupina,",
+      "Kin loupi, neina ding."
+    ],
+    [
+      "Kivop jingin na-Hou-in hi,",
+      "Thunoh lungjin dal’in;",
+      "Na O jaidamin hil jingin,",
+      "Nagam hunglhun kahsen."
+    ]
+  ],
+  "source": "Houbungla, hymn 345 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai thenson…. hiche in hi,",
+    "Hin bunglhan Lhagao Theng;",
+    "Cheng hen namite lunggil’a,",
+    "Phatthei chamkim hin pen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d",
+  "status": "active"
+}

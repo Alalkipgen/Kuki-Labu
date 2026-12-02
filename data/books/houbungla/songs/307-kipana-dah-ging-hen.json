@@ -1,0 +1,50 @@
+{
+  "id": "t0307",
+  "work": {
+    "title": "KIPANA DAH GING HEN"
+  },
+  "language": "thadou",
+  "title": "KIPANA DAH GING HEN",
+  "firstLine": "Kipana dah ging hen nalunggil sunga,",
+  "verses": [
+    [
+      "Kipana dah ging hen nalunggil sunga,",
+      "Chamna le lungmon nan nang nuselou ding;",
+      "Lamjang khul chu jot’in lang.",
+      "Nitin Pakai din hingin;",
+      "Pakai nalung sunga, nopdah aging ding."
+    ],
+    [
+      "Hia kon chun nangman Pakai lungsetna,",
+      "Navel’a muthim mite hetsah dingin;",
+      "Lungsetna thupha seiyin,",
+      "Lungset neiyin na tongin :",
+      "Pakai nalung sunga nopdah a ging ding."
+    ],
+    [
+      "Inpi najot laiyin bolset nato ding,",
+      "Mihem mit’a mutheilou lungset jona;",
+      "Pen nate Jesun nitin,",
+      "Navel’a ding jinginte;",
+      "Pakai nalung sunga, nopdah a ging ding."
+    ],
+    [
+      "Na hinlai dam sungin Pakai na tongin,",
+      "Nang kipen lang natoh theina lama chun;",
+      "Nalung thengsel’in mangin,",
+      "Lungsetna nangin molson;",
+      "Pakai nalung sunga nopdah a ging ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 307 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nop dah ging hen nalunga, (2 vei)",
+    "Nachena chan’a Pakai.",
+    "Amin chu lum’in songin;",
+    "Pakai nalung sunga nopdah a ging ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

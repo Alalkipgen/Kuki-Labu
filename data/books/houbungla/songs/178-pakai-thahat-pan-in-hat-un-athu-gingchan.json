@@ -1,0 +1,40 @@
+{
+  "id": "t0178",
+  "work": {
+    "title": "PAKAI THAHAT PAN IN HAT UN ATHU GINGCHAN"
+  },
+  "language": "thadou",
+  "title": "PAKAI THAHAT PAN IN HAT UN ATHU GINGCHAN",
+  "firstLine": "Pakai thahat panin hat’un athu ging chan,",
+  "verses": [
+    [
+      "Pakai thahat panin hat’un athu ging chan,",
+      "Athupha theng phongun lhangsam leuvin;",
+      "Galsat lungdonna a jong Aman eikaihoi jing ding,",
+      "Pakai mina koi ham eidou thei diu ?"
+    ],
+    [
+      "Pakai thahat panin hat’un athu gingchan,",
+      "Gal masanga kon nungjam kit lou ding;",
+      "Ama nakoma ding jing ding nagalsat huding a,",
+      "Malam nouvin athahat chu panun."
+    ],
+    [
+      "Pakai thahat pan'un hat un athu gingchan,",
+      "Itih channa athutep thon ngailou;",
+      "Aman nakhut jetlam atuh jinge kicha hih-in,",
+      "Pakai chu tahsan jingin dingdet’in."
+    ]
+  ],
+  "source": "Houbungla, hymn 178 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ding det un thudih a,",
+    "Leng thupeh ngaiyun galjo na ding;",
+    "Pakai choi atna dingin athutep hi molso din,",
+    "Pakai thahat panin ding det’un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. s",
+  "status": "active"
+}

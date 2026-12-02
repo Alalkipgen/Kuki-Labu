@@ -1,0 +1,43 @@
+{
+  "id": "t0531",
+  "work": {
+    "title": "LEISET DALHAU HITIN"
+  },
+  "language": "thadou",
+  "title": "LEISET DALHAU HITIN",
+  "firstLine": "Leiset dalhau hitin,",
+  "verses": [
+    [
+      "Leiset dalhau hitin,",
+      "Nunglam ngaita lou-vin,",
+      "Kipa chemasa ten,",
+      "Luigal gam nom’a eingah ui,",
+      "Tonsot nopna a chun."
+    ],
+    [
+      "Vetan Pakai kalen,",
+      "Nao lung jinna gam hi,",
+      "Gamthip genthei ahi,",
+      "Thina in gol eikhen jiuve,",
+      "Na gam lhun masang sen."
+    ],
+    [
+      "Lal Immanuel kho,",
+      "Pi nom Zion’a chun,",
+      "Khenna hi umta lou,",
+      "Chua genthei chate jouse,",
+      "Kimu to ka ngah lel."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 14 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka le lungjin na gam,",
+    "Leiset ka chenna hi,",
+    "Kilung tona Zion lhang a,",
+    "Jalen kal kangah lei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 206",
+  "status": "active"
+}

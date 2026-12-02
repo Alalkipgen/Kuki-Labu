@@ -1,0 +1,45 @@
+{
+  "id": "t0068",
+  "work": {
+    "title": "PAKAI JESU KEN NANG KA KAI"
+  },
+  "language": "thadou",
+  "title": "PAKAI JESU KEN NANG KA KAI",
+  "firstLine": "Pakai Jesu ken Nang ka kai,",
+  "verses": [
+    [
+      "Pakai Jesu ken Nang ka kai,",
+      "Nei huhhing loule kei kathi;",
+      "Sochatna hinna ka thum e,",
+      "Neilan iti jong leng."
+    ],
+    [
+      "Lungdong le themmo kei kahi,",
+      "Ka dinga na thisan long chun;",
+      "Athah in neisem kit in lang,",
+      "Neilan iti jong leng."
+    ],
+    [
+      "Kinepna neilou ka hitai,",
+      "Ka kiholna ka sukhel tai;",
+      "Nei huhhingin nei lungset in,",
+      "Neilan iti jong leng."
+    ],
+    [
+      "Na banjet chun neipom jingin,",
+      "Na lungdei bangin nei chingin;",
+      "Nalung chamtah in nei heiyin,",
+      "Neilan iti jong leng."
+    ]
+  ],
+  "source": "Houbungla, hymn 68 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Neilan iti jong leng, (2)",
+    "Jesu Christa thi man jeh chun;",
+    "Neilan iti jong leng."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0067",
+  "work": {
+    "title": "PAKAI NA NATOH HI"
+  },
+  "language": "thadou",
+  "title": "PAKAI NA NATOH HI",
+  "firstLine": "Pakai na natoh hi,",
+  "verses": [
+    [
+      "Pakai na natoh hi,",
+      "Hin suhal kit in lang;",
+      "Nana tongte thahat hinpen,",
+      "Na hatna kilang hen."
+    ],
+    [
+      "Pakai na na tongte,",
+      "Sei themna tha pen lang;",
+      "Gamtin lhagao huhhing nau hen,",
+      "Na mintheng loupi hen."
+    ],
+    [
+      "Pakai mijouse lung,",
+      "Hin suhal soh keiyin;",
+      "Nangma mi lungsetna heu hen,",
+      "Lungsetna mei kong hen."
+    ],
+    [
+      "Pakai halna hin lhan,",
+      "Pentecost ni hinlhan;",
+      "Nangma Mintheng chu loupi hen,",
+      "Vahchoiyin umjing hen."
+    ]
+  ],
+  "source": "Houbungla, hymn 67 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai na natoh hi,",
+    "Hin suhal kit in lang;",
+    "Hung kumlhan lang tha nei peuvin,",
+    "Phattheina hin bung lhan."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

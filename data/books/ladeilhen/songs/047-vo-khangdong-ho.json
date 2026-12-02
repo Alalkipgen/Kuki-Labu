@@ -1,0 +1,50 @@
+{
+  "id": "t0564",
+  "work": {
+    "title": "VO KHANGDONG HO"
+  },
+  "language": "thadou",
+  "title": "VO KHANGDONG HO",
+  "firstLine": "Vo! Khangdong ho na khang hoi lai,",
+  "verses": [
+    [
+      "Vo! Khangdong ho na khang hoi lai,",
+      "Pakaija din peuvin,",
+      "Na khanghoi lai Pakai jin amangcha nom’e,",
+      "Na huhhingpa na chu tong in,",
+      "Sana khang hoi lai jin."
+    ],
+    [
+      "Phat le nikho akem jinge,",
+      "Khankho jong akem jing,",
+      "Phat tampi chejou ta nile lha kiheita,",
+      "Vo! khangdong ho napah hoilai hin,",
+      "Pakai na tong in."
+    ],
+    [
+      "Pakai jin ati na khangdong,",
+      "Hoilai jin na tong in,",
+      "Ajou le na khanghoi lai molpang lep inte,",
+      "Tu hinkho hoilaiyin tongin",
+      "Tong in tohphat ahi."
+    ],
+    [
+      "Nangho cheuvin namtin heng a,",
+      "Sochat na thu hil’un,",
+      "Koi hile atahsan jousen hinna mu ding,",
+      "Na khanghoi lai kilet kah in,",
+      "Pakai na chu tong in."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 47 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na.......khangdong hoilai jin,",
+    "Nasempa Pathen geldoh in,",
+    "Na khanghoi lai Pakai ding in,",
+    "Tong in thanom tah in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.310.",
+  "status": "active"
+}

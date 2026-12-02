@@ -1,0 +1,50 @@
+{
+  "id": "t0487",
+  "work": {
+    "title": "KEIMAN LHANDAMPU LOUPI TAH KANEI JE"
+  },
+  "language": "thadou",
+  "title": "KEIMAN LHANDAMPU LOUPI TAH KANEI JE",
+  "firstLine": "Keiman Lhandampu loupi tah kanei-je,",
+  "verses": [
+    [
+      "Keiman Lhandampu loupi tah kanei-je,",
+      "Lei golngai lhom jong le Lhandampu kanei,",
+      "Aman tun eingah jing e, lungset le hepin,",
+      "Ka Lhandampu nang Lhandampu jong hinam ?"
+    ],
+    [
+      "Keiman Pa khat kanei, Tonsot kinepna,",
+      "Thahat le lung ol eipeh ka-vahchoi-je,",
+      "Eihin kou loi ta ding Van’a kimu to din,",
+      "Nang jong keitoh kilhon’in puinan natem?"
+    ],
+    [
+      "Von bang leh le loupi tahsan ding kanei,",
+      "Loupi tah a kamu ding kangah jing e,",
+      "Vah tah le valtah kasan ni teng chu le,",
+      "Vo, Gol nangman jong khat nasan mu nang katem?"
+    ],
+    [
+      "Chamna kanei luidung bang in aneme,",
+      "Leiset golten chuche chamna hekha lou,",
+      "Eilhandampu bou apu le eipe ahi,",
+      "Aw Nang na kipeh jong hinhet peh nang em?"
+    ],
+    [
+      "Jesu nanei teng hil’in athu midang,",
+      "Ka Lhandampu nang Lhandampu jong ahi,",
+      "Jauvin Lhandampun loupia hin puikhom ding,",
+      "Na taona Pathen in nasan peh tei nante."
+    ]
+  ],
+  "source": "Houbungla, hymn 487 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Nang dingin ka Jaove, (3)",
+    "Ka taove, nang ding in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G.",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0511",
+  "work": {
+    "title": "KICHAMNA LENG PALAI"
+  },
+  "language": "thadou",
+  "title": "KICHAMNA LENG PALAI",
+  "firstLine": "Pathen in vannoi leiset mite ho angailui,",
+  "verses": [
+    [
+      "Pathen in vannoi leiset mite ho angailui,",
+      "Achapa Jesu Christa eipeuve (Eipeuve)",
+      "Vannoi mite le Pathen kicham na Leng Palai chu,",
+      "Vannoi themmo na achapan asem."
+    ],
+    [
+      "Pathen in ami huhhingna le lungmonna thua,",
+      "Alhacha natong din einganseu ve (einganseuve)",
+      "Muntin, Ningtin, Gamtin’a Christa Thupha pole din",
+      "Nangho cheuvin tin ei eisol’ui."
+    ],
+    [
+      "Corinth nina Bung nga Chang somni na sunga chun",
+      "Christa Leng Palai nahi eitiuve (eitiuve),",
+      "Pathen le ahelou te, ho kaha chamna leng a,",
+      "Pang ding chu khangdong teho ihiuve."
+    ]
+  ],
+  "source": "Houbungla, hymn 511 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Tun eiho mopohna ahi Leng Palai (Leng Palai)",
+    "Pathen ngailut lungmon na (Alung mon’a)",
+    "Hepha lou ingaiteu muntin’a,",
+    "Um amaho gasei peh ding.",
+    "Christa Leng Palai na tong ute (na tong ute)"
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

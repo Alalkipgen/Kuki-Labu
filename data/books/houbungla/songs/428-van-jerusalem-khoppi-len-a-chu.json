@@ -1,0 +1,54 @@
+{
+  "id": "t0428",
+  "work": {
+    "title": "VAN JERUSALEM KHOPPI LEN A CHU"
+  },
+  "language": "thadou",
+  "title": "VAN JERUSALEM KHOPPI LEN A CHU",
+  "firstLine": "Van Jerusalem khoppi len’a chu,",
+  "verses": [
+    [
+      "Van Jerusalem khoppi len’a chu,",
+      "Kikhoppi na hung um ding ahitin,",
+      "I-Pakai Jesun ahin lhang sam’e,",
+      "Chitin Namtin lah a ahung phong dohtai."
+    ],
+    [
+      "Van Jerusalem khoppi na ding chu",
+      "Lhunkim na ding chu ahung naitai,",
+      "Chu mun’a chedia nakigot hinam?",
+      "Nang jong chelou nahim khoppi na a."
+    ],
+    [
+      "Chu’a khoppi na a vaihom turn ding chu,",
+      "I-Pakai Pathen le Kelngnoinou hiding,",
+      "Chu’a jan muthim umkit talou ding,",
+      "Pakai Pathen Kelngoinou chu vah hiding."
+    ],
+    [
+      "Van Jerusalem khoppi na ding chu,",
+      "Thil thenglou kidah bolho le jou seiho,",
+      "Pangthei him him ponte, Chu mun’a ding chun.",
+      "Kelngoinou lekhabu’a amin khumlou chu."
+    ],
+    [
+      "Van Jerusalem khoppia che ho,",
+      "Samgi khen bang a khenna umkit talou ding,",
+      "Kile kitna jong umkit talou ding,",
+      "Damtan Aw Chibai umkit talou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 428 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van Jerusalem’a kikhom ho jouse,",
+    "Hinna thinglim dam diodeu noija chun,",
+    "Thil gingthei jouse thon,",
+    "Pakai a vahchoi-jui,",
+    "Nang jong napang theina dem,",
+    "Chu mun’a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A.",
+  "status": "active"
+}

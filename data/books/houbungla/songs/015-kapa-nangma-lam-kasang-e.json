@@ -1,0 +1,46 @@
+{
+  "id": "t0015",
+  "work": {
+    "title": "KAPA NANGMA LAM KASANG E"
+  },
+  "language": "thadou",
+  "title": "KAPA NANGMA LAM KASANG E",
+  "firstLine": "Kapa Nangma lam kasang e,",
+  "verses": [
+    [
+      "Kapa Nangma lam kasang e,",
+      "Eihu ding dang umlou,",
+      "Nei dalhan kichon mang le chun,",
+      "Hoija iti tangem?"
+    ],
+    [
+      "Na chapa Jesun athoh in,",
+      "Kahai thei masang in,",
+      "Nat thohlel gimna athoh tai,",
+      "Ka lhagao huhhing nan."
+    ],
+    [
+      "Jesu Nang katahsan thei tai,",
+      "Na thahat chu kahei;",
+      "Ka ngaichat jouse tun neipen,",
+      "Kalung kipah jing hen."
+    ],
+    [
+      "Jesu Nangma lam kasang-e,",
+      "Kamit khamna neiven,",
+      "Neipen na thilpha lutah chu,",
+      "Hibou chu kahinna."
+    ]
+  ],
+  "source": "Houbungla, hymn 15 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Katahsanne, katahsanne,",
+    "Kei jalla Jesu thu,",
+    "Ama thisan lutah achun,",
+    "Ka chonset theng sohding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

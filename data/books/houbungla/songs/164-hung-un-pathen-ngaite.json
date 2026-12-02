@@ -1,0 +1,46 @@
+{
+  "id": "t0164",
+  "work": {
+    "title": "HUNG UN PATHEN NGAITE"
+  },
+  "language": "thadou",
+  "title": "HUNG UN PATHEN NGAITE",
+  "firstLine": "Hungun Pathen ngaite,",
+  "verses": [
+    [
+      "Hungun Pathen ngaite,",
+      "Kipah in la sauvin;",
+      "Kipah in la sacheh unlang, (2 vei)",
+      "Kikhom’un kimvel’un.(2 vei)"
+    ],
+    [
+      "Pathen hepha louten,",
+      "Vahchoi da jeng jong leu;",
+      "Eiho Pathen chate sen vang, (2 vei)",
+      "Phongun nalung kipau.(2 vei)"
+    ],
+    [
+      "Pathen kihouna a,",
+      "Asang jan tha nom’un;",
+      "Vanna khopi hoi ilhun man, (2 vei)",
+      "I len mam gam em’a. (2 vei)"
+    ],
+    [
+      "Chu a lhi kangsoh ding,",
+      "Kipa la isah diu;",
+      "Immanuel cha ihi diu, (2 vei)",
+      "Van khopia ilen diu. (2 vei)"
+    ]
+  ],
+  "source": "Houbungla, hymn 164 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Cheu hite Zion ah,",
+    "Zion gam nom chungnung em’a;",
+    "Cheu hite Zion gam noma,",
+    "Pathen khopi nomtah a chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

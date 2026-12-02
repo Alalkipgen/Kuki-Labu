@@ -1,0 +1,52 @@
+{
+  "id": "t0079",
+  "work": {
+    "title": "MITHENG SANGSOM JAT SANGSOM"
+  },
+  "language": "thadou",
+  "title": "MITHENG SANGSOM JAT SANGSOM",
+  "firstLine": "Mitheng sangsom jat sangsom,",
+  "verses": [
+    [
+      "Mitheng sangsom jat sangsom,",
+      "Huhhingsa galmi hon;",
+      "Pon bang jeng akisil cheh un ,",
+      "Khovah mun ajonun;",
+      "Thina, chonset achaiyun,",
+      "A galsat ajou vun;",
+      "Sana kotpi a alut tauve,",
+      "Jo la asa lut un."
+    ],
+    [
+      "Halleluiyah asamun,",
+      "Van le lei adipmun;",
+      "Selangdah sangsom gin ngeiyin,",
+      "Jo la ngei asauvin;",
+      "Leiset thilsem jouse le,",
+      "Chitin namtin semnia;",
+      "Pat a hesohna jouse chu,",
+      "Akisa chai soh tai."
+    ],
+    [
+      "Canaan gam nom hoitah chu,",
+      "Mithengte len bolna;",
+      "Anopsah jeu seithei louvin,",
+      "Kikhen kit umlou ding;",
+      "Mi mai vahsel sohta ding,",
+      "Mitlhi so um talou;",
+      "Genthei lengvai nulou palou,",
+      "Meithai pagong umlou."
+    ]
+  ],
+  "source": "Houbungla, hymn 79 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Halleluiyah ! Halleluiyah,",
+    "Akithatsa Kelngoinou;",
+    "Halleluiyah ! Halleluiyah,",
+    "Ahingdoh kit a chu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. m",
+  "status": "active"
+}

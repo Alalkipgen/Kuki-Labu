@@ -1,0 +1,40 @@
+{
+  "id": "t0570",
+  "work": {
+    "title": "IDAMLAI NI PHAT CHOMCHA"
+  },
+  "language": "thadou",
+  "title": "IDAMLAI NI PHAT CHOMCHA",
+  "firstLine": "I-damlai ni phat chom cha hi,",
+  "verses": [
+    [
+      "I-damlai ni phat chom cha hi,",
+      "Beivah ding ahitai,",
+      "Sopi kingaiton phat aum tapoi,",
+      "Na lung heijin vangam ahung naitai."
+    ],
+    [
+      "O hinna thu mulou ho khu,",
+      "Vetem un Sopite,",
+      "Tonsot thi-nina mun lam chu jon in ,",
+      "Akitol-ui mitlhi long pum pum in"
+    ],
+    [
+      "Phat kipa-um chomcha sung hin,",
+      "Pakai na tong ute,",
+      "Ageisang tai; O! Phat aum tapoi,",
+      "Kipan ute Pakai na tong ding in."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 53 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phat aboitai, phat abeitai,",
+    "Lungsetna khang alem jing e,",
+    "I-Pakai chu hungloi jinte,",
+    "Na lung heijun van gam ahung naitai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.322.",
+  "status": "active"
+}

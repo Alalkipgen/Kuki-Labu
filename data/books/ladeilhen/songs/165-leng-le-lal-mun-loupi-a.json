@@ -1,0 +1,39 @@
+{
+  "id": "t0682",
+  "work": {
+    "title": "LENG LE LAL MUN LOUPI A"
+  },
+  "language": "thadou",
+  "title": "LENG LE LAL MUN LOUPI A",
+  "firstLine": "Leng le lal mun loupia vahle jongleu hen,",
+  "verses": [
+    [
+      "Leng le lal mun loupia vahle jongleu hen,",
+      "I-in neocha sanga nomjo mundang umlou;",
+      "Chunga valpa ahsiten eigaldot jing,",
+      "Lei chunga hin lung ngahna ding mundang umlou."
+    ],
+    [
+      "Kipa thanop loupina amol loiyin,",
+      "O ka bi-in neocha chu mukit ka nom’e;",
+      "Chung leng vacha ten nom’in jai la’n oiyun,",
+      "O nei mu sah kit’in silung monna din."
+    ],
+    [
+      "In dalha phatsotpi ache mang nungin,",
+      "Kalungin gah ngaitong ka in neocha chu;",
+      "Thil hoi le loupi dang ijat tamnan jong,",
+      "Kalungin ahin nungsun’in ahin seiye."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 165 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "In nom, ka In nom,",
+    "Ka in neocha sanga nomjo;",
+    "Mun dang umlou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.243",
+  "status": "active"
+}

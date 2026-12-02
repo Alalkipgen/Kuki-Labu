@@ -1,0 +1,49 @@
+{
+  "id": "t0352",
+  "work": {
+    "title": "I PAKAI JU CHU LEISET MITEN ANAHEPOI"
+  },
+  "language": "thadou",
+  "title": "I PAKAI JU CHU LEISET MITEN ANAHEPOI",
+  "firstLine": "I-Pakai-ju chu leiset miten anahepoi,",
+  "verses": [
+    [
+      "I-Pakai-ju chu leiset miten anahepoi,",
+      "Mi tamtah in tuni geijin asang thei pouve,",
+      "Ama hungloi ta ding, tahbeh a hung loi ding,",
+      "Lallukhuh san’a ding phat sotta lou hel ding."
+    ],
+    [
+      "Van gam vah chu atahsan te ding a bou ahi.",
+      "Jesun Amaho chu ponbang vamleh silpeh ding,",
+      "Huhhingpa mel amuteng mailhai sel ta ding,",
+      "Lallukhuh isanaa diu nikho teng chule."
+    ],
+    [
+      "Genthei na ho mil’ing ting chonset nuse tang e,",
+      "Lunggim hesoh kichat na ding umtalou hel ding,",
+      "Huhhingpa kamu teng kipana dim tante,",
+      "Lallukhuh sana ding hung lhung ding ahitai."
+    ],
+    [
+      "Kipana nikho chu itih le ahung Ihung dem?",
+      "Lunglhai sel’a eihon inga jing dingu ahi.",
+      "Amangsa Kelngoi ho chu gahol’uhite,",
+      "Lallukhuh sang a ipancheh ding u ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 352 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pakai Laltouna a atou ding",
+    "Phat ahung nai tai,",
+    "Pakai Pathen chu vanlai jol’a",
+    "Kona hungkum ding,",
+    "Ama ngah jing ho kipana",
+    "Dimset ding ahiuve,",
+    "Lallukhuh san’a ding phat sotta lou ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

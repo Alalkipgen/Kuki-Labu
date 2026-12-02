@@ -1,0 +1,40 @@
+{
+  "id": "t0145",
+  "work": {
+    "title": "ADANG CHE NUNG A MOLCHUNG A"
+  },
+  "language": "thadou",
+  "title": "ADANG CHE NUNG A MOLCHUNG A",
+  "firstLine": "Adang che nunga mol chunga,",
+  "verses": [
+    [
+      "Adang che nunga mol chunga,",
+      "Kelngoi vah mang keiman;",
+      "Hinna lungmonna hong sung lam,",
+      "Iti holdoh tang ngem ?"
+    ],
+    [
+      "Kana vahmang lengvai yin kei,",
+      "Pathen heng jon louvin;",
+      "“Hilam khu lama” eitiuvin,",
+      "Thutah la kahol mon."
+    ],
+    [
+      "Hinna lam le thutah Jesu,",
+      "Henge ka chei, tukal;",
+      "Mangthah kit talouhel dingin,",
+      "A anga ka lut tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 145 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kei kahi, hinna lam leh thutah,",
+    "Keima louvin koima Pa kom alhung theipoi;",
+    "Kei kahi, hinna lam le thutah,",
+    "Keima louvin koima Pa kom alhung theipoi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭ m",
+  "status": "active"
+}

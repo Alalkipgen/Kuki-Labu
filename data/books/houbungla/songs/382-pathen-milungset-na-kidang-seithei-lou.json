@@ -1,0 +1,53 @@
+{
+  "id": "t0382",
+  "work": {
+    "title": "PATHEN MILUNGSET NA KIDANG SEITHEI LOU"
+  },
+  "language": "thadou",
+  "title": "PATHEN MILUNGSET NA KIDANG SEITHEI LOU",
+  "firstLine": "Pathen milungset kidang seithei lou,",
+  "verses": [
+    [
+      "Pathen milungset kidang seithei lou,",
+      "Mitna jong muphah joulou thil ahi,",
+      "Lungthim jeng a jong gelphah jou hilou,",
+      "Mangthah lou-va keima ding."
+    ],
+    [
+      "Vannoi leiset thil nuse ngap cha a,",
+      "Let na Ie Lalna ho jong khoh sah lou,",
+      "Lungmon na le kipana ho jouse hi,",
+      "Lungset jal’a bou ahi,"
+    ],
+    [
+      "Ka chonset na itobang hijong leh,",
+      "Pathen in eilungset na alenjoi,",
+      "Aniseh in eikipa sah jing e,",
+      "Tahbeh in eilungset ne"
+    ]
+  ],
+  "source": "Houbungla, hymn 382 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungsetna (Alt) Lungset mana nakipe,",
+    "To bang a nang napeh,",
+    "(B & T) Lungset man’a kibang a,",
+    "Kisan jeng in-(Alt) Lungset",
+    "Man’a nakipe bang in,",
+    "(B&T) Lungset na nang jong napei.",
+    "Bulhingset(Alt) Lungsetna",
+    "Bulhingset nakepe,",
+    "Nang na kipe,",
+    "(B&T).Bulhingset kilungset na hi.",
+    "Lungset nahi(Alt)Pakai Pathen in napeh ahi,",
+    "(B&T) Pakai Pathen in napeh, Pakai Pathen in,",
+    "Nang na peh bang in,",
+    "Pathen peh(Alt) Pakai Pathen in",
+    "Lungset man’a namohpeh, bang in,",
+    "Mangthah lou hella",
+    "Mangthei lou lungsetna."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

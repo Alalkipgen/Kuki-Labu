@@ -1,0 +1,44 @@
+{
+  "id": "t0481",
+  "work": {
+    "title": "PHAT TIN IN KEI NEI KITHOPIN"
+  },
+  "language": "thadou",
+  "title": "PHAT TIN IN KEI NEI KITHOPIN",
+  "firstLine": "Phat tin’in kei nei kithopin, Leiset nisa em laihin,",
+  "verses": [
+    [
+      "Phat tin’in kei nei kithopin, Leiset nisa em laihin,",
+      "Neipui-jin nei hil’in Pakai hinna lam,",
+      "Eilungsetnau kidang tah chu,",
+      "Lamdih pen’in hillu-vin,",
+      "Kipana chu eiho a hita lou ham?"
+    ],
+    [
+      "Hiche leiset thim jing noi-ja,",
+      "Lungmong mon vah le jong leng,",
+      "Ka olmo na ding aumpoi aw Pakai,",
+      "Nangma vah chun eisal em in, Chonset jousen eivop teng.",
+      "Khovah chate eiso sah in Aw Pakai."
+    ],
+    [
+      "Jing niso teng neihin veovin,",
+      "Lungjin jousen eivop teng,",
+      "Pakai tailou adang umlou eihuh ding,",
+      "Itih tah le kadalha dem.thimpi jing in eivop hi,",
+      "Jing niso teng Huhhingpan eihoidam diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 481 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Aw Pakai lensah in,",
+    "Kipa na hinkho damsung noplai hin,",
+    "Lungjin jousen eivop teng,",
+    "Pakai-jin eipui len,",
+    "Leiset gimna abonchan eipai lhah peh."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. m",
+  "status": "active"
+}

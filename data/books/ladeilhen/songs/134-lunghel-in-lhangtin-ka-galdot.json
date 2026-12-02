@@ -1,0 +1,49 @@
+{
+  "id": "t0651",
+  "work": {
+    "title": "LUNGHEL IN LHANGTIN KA GALDOT"
+  },
+  "language": "thadou",
+  "title": "LUNGHEL IN LHANGTIN KA GALDOT",
+  "firstLine": "Lunghel’in lhang tin kagal dot le,",
+  "verses": [
+    [
+      "Lunghel’in lhang tin kagal dot le,",
+      "Lhummei akaiyin lungdonna gam a hin;"
+    ],
+    [
+      "Ka- ngah lei goldei te mel mukal,",
+      "Einem jinge kimu to ding luigal’a."
+    ],
+    [
+      "Van Khopi tollai kagal dot le,",
+      "Lathah ngei le baja, khongpi athong e."
+    ],
+    [
+      "Ngai chim pongkate van lathah ngei,",
+      "A choinau la ngeiyin kalung aleng’e."
+    ],
+    [
+      "Leisetna genthei a- ngah na bei,",
+      "O iti lunghel lungdon pul kadou dem?"
+    ],
+    [
+      "Ka- leltai Pakai set gentheina,",
+      "O nei lhamon ’in na- kam dam O ngei chun."
+    ],
+    [
+      "Leiset kum lhun ding ka- ngah lel’e,",
+      "Kum lhuna Pakai Christa lem khom ding chu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 134 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O toni kalhum joupoi leisetna hin,",
+    "O itih lunghelna gam ka dalhah -a;",
+    "Goldeite to nomtah- in kaleng dem?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.115",
+  "status": "active"
+}

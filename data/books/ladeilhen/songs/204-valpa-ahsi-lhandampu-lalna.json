@@ -1,0 +1,46 @@
+{
+  "id": "t0721",
+  "work": {
+    "title": "VALPA AHSI LHANDAMPU LALNA"
+  },
+  "language": "thadou",
+  "title": "VALPA AHSI LHANDAMPU LALNA",
+  "firstLine": "Valpa ahsi Lhandampu lalna gam’a chun,",
+  "verses": [
+    [
+      "Valpa ahsi Lhandampu lalna gam’a chun,",
+      "Lei lungdon lungjin genthei jouse;",
+      "Hinlai meipi hi jingta ponte,",
+      "Kap in kikhen kitta lou ding."
+    ],
+    [
+      "Galdot tem’un loupina mun’a lhungte chu,",
+      "Lem la gin ngei loupi chu jom’un;",
+      "Leiya alenpiten hoh jongleu,",
+      "Ngaiyin hung kile kitlou ding."
+    ],
+    [
+      "Jing lhavingpun van Jerusalem thah nom’a,",
+      "O alengun chu gamnom’a chun;",
+      "Kalunglen loi, amel em’u chu,",
+      "Kalung sunga hin acheng jing."
+    ],
+    [
+      "Lungdon gal’a Pakai chenna chung van gil’a,",
+      "Ni le lha le ahsi vah ngailou;",
+      "Jan thim lungdonna aum tapoi,",
+      "Kelngounou chu avah jinge."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 204 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lily pah le loupi navah emsel,",
+    "Kelngoinou le alhatsate lenna;",
+    "Van lamthom le vantil thengte,",
+    "Mu kangai ngeiye."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.86",
+  "status": "active"
+}

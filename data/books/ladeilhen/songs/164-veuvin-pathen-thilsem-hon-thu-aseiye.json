@@ -1,0 +1,40 @@
+{
+  "id": "t0681",
+  "work": {
+    "title": "VEUVIN PATHEN THILSEM HON THU ASEIYE."
+  },
+  "language": "thadou",
+  "title": "VEUVIN PATHEN THILSEM HON THU ASEIYE.",
+  "firstLine": "Veuvin Pathen thilsem hon thu aseiye,",
+  "verses": [
+    [
+      "Veuvin Pathen thilsem hon thu aseiye,",
+      "Asempau hung ding ngah-un kap’in apeng’ui;",
+      "Lei kisemthah ding ngahlel’a kap’a peng ahi,",
+      "Athahsem sohkei ding ahi."
+    ],
+    [
+      "Veuvin Pathen thilsem hon thu aseiye,",
+      "Pathen chate hung kilah ding agaldot’ui;",
+      "Pathenin hi leiset athahsem niteng chule,",
+      "Sopi mun nanei ding hinam ?"
+    ],
+    [
+      "Veuvin thilbul chengse kilong sohhel ding,",
+      "Van jong lekhajol banga leng mang sohhel ding;",
+      "Pathenin leiset athahsem nikho teng chule,",
+      "Na dinmun akicheh nadem?"
+    ]
+  ],
+  "source": "Ladeilhen, hymn 164 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vo mihem chate,",
+    "Thim lah-a a kon hung thoudoh loiyuvin;",
+    "Vo thim’a umte, vah-a hungun,",
+    "Ven thilsem hon thu aseiye."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.241",
+  "status": "active"
+}

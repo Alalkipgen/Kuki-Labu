@@ -1,0 +1,40 @@
+{
+  "id": "t0150",
+  "work": {
+    "title": "LANGEI TAH KHAT KASA NOM E"
+  },
+  "language": "thadou",
+  "title": "LANGEI TAH KHAT KASA NOM E",
+  "firstLine": "La ngeitah khat kasa nome,",
+  "verses": [
+    [
+      "La ngeitah khat kasa nome,",
+      "Lhatdam kachan’a pat;",
+      "Lhandampu vahchoi la sange,",
+      "Lhatdam kachan’a pat."
+    ],
+    [
+      "In nom hoitah khat kaneiye,",
+      "Lhatdam kachan’a pat;",
+      "Tonsot’in cheng jing inge kei,",
+      "Lhatdam kachan’a pat."
+    ],
+    [
+      "Lhandampu vahchoi la sange",
+      "Lhandam kachan’a pat;",
+      "Tonsot in sa jing inge ken,",
+      "Lhatdam kachanna pat."
+    ]
+  ],
+  "source": "Houbungla, hymn 150 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhatdam kachan’a pat (2)",
+    "Amin vahchoi jing tange;",
+    "Lhatdam kachan’a pat,",
+    "Amin loupi vahchoi jing tange."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. s",
+  "status": "active"
+}

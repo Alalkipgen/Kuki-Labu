@@ -1,0 +1,40 @@
+{
+  "id": "t0517",
+  "work": {
+    "title": "LAPI"
+  },
+  "language": "thadou",
+  "title": "LAPI",
+  "firstLine": "Pathen lungset khoto channa jalin,",
+  "verses": [
+    [
+      "Pathen lungset khoto channa jalin,",
+      "Manipur a um ami semsa te;",
+      "Ahuhhing na achan theina dingun,",
+      "William Pettigrew ahin sol thupha phong din,"
+    ],
+    [
+      "Phat chesa sunga Munpi kimang ho,",
+      "Motbung Office Phaicham themjil na mun;",
+      "KBC Fellowship amasa pen,",
+      "Keithelmanbi khomun a ana kimange"
+    ],
+    [
+      "Pathen in amite apuijing in,",
+      "Lungdon gentheina jouse kipanan;",
+      "Aphatthei bohnan eihoi dam selun,",
+      "Avahchoila bolna tolsung kithong jing."
+    ]
+  ],
+  "source": "Houbungla, hymn 517 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christian tahsan chate kiloi khomna,",
+    "KBA le NEKBAM a kigop khomna;",
+    "1950 leh 8 kum in Tujang Waichong,",
+    "Khomun ah KBC ahung kiphut dohtai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A, sₗ",
+  "status": "active"
+}

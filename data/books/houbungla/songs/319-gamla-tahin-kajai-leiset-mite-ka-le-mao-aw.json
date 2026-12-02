@@ -1,0 +1,49 @@
+{
+  "id": "t0319",
+  "work": {
+    "title": "GAMLA TAHIN KAJAI LEISET MITE KA LE MAO AW"
+  },
+  "language": "thadou",
+  "title": "GAMLA TAHIN KAJAI LEISET MITE KA LE MAO AW",
+  "firstLine": "Gamla tah-in kajai leiset mite ka le mao O,",
+  "verses": [
+    [
+      "Gamla tah-in kajai leiset mite ka le mao O,",
+      "Leiset mite chonset lungjinin alosoh tai;",
+      "Lei lungdon le gimna jouse ka nusesa noiya,",
+      "Ken ngai kit talou ding chung khopia."
+    ],
+    [
+      "La tah a leiset’a khun tijat lungjin adim’e,",
+      "Niseh-in mihemte thisan luiyin alonge,",
+      "Kei vang kahoiye Pathen inpi sunga nomtah-in,",
+      "Iman eiphalou ding chung khopia."
+    ],
+    [
+      "Leiset’a ka le mao o huipi bangin nung jongle,",
+      "Kahoiye Pakai jal’in hiche khopi sunga;",
+      "Hiche chunggam’a hin iman eisuse phalou ding;",
+      "Tonsot’a hoi kahi chung khopia."
+    ],
+    [
+      "Tuvangin ken kahethei tai Pathen thugil tah chu,",
+      "A o kajah-in Kahei thugil kidang tah chu;",
+      "Kamit’in kamui lhagao huhhingna thu chentah-in",
+      "Nom tah-in cheng tange chung khopia."
+    ]
+  ],
+  "source": "Houbungla, hymn 319 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Cheng kahi chung khonom’a,",
+    "Chung meivom kailouna a;",
+    "Tonsot’a kanglou twikhuh,",
+    "Don ding ken kaneiye;",
+    "Kemlou chung Mana kivah kahi,",
+    "Kel le chah umlou na a,",
+    "Keima kacheng-e chung khopia."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. d",
+  "status": "active"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "t0220",
+  "work": {
+    "title": "CHRISTA CHENNA VAN INNOM A"
+  },
+  "language": "thadou",
+  "title": "CHRISTA CHENNA VAN INNOM A",
+  "firstLine": "Christa chenna van innom'a,",
+  "verses": [
+    [
+      "Christa chenna van innom'a,",
+      "Cholngah na nom aum'e,",
+      "Ana che masa tai Jesu,",
+      "Kalung ngai bulhit sohdin."
+    ],
+    [
+      "Ka chenna ding mun asem'e",
+      "Chulmo a tonsot umding,",
+      "Chom talou ding kachen kumkho,",
+      "Chuche nopna gamtheng a."
+    ],
+    [
+      "Thi le nat thohlel lutlou,",
+      "Lungdon lengvai gim beita,",
+      "Van khopi kulsing lailung a,",
+      "Lallukhuh hoi ka khuh ding."
+    ],
+    [
+      "Chu gam'a thina umta lou,",
+      "Chonset na beihel sohta,",
+      "Lhatsa ten kipa la sauvin,",
+      "Nopna jeng chu vahchoi un."
+    ],
+    [
+      "Loupina chang ding ten sauvin,",
+      "Na che pum un la sauvin,",
+      "Zion kotpi hong len un tin,",
+      "Nalut jel jeng diu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 220 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jordan luipi gal gamnom'a",
+    "Eden hon nom emlai-ja,",
+    "Hinthing pahhoi chullou na,",
+    "Cholngah na nom um,",
+    "Cholding'a olna nom um,",
+    "Genthei dinga nopna um,",
+    "Cholngah na aum."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. m",
+  "status": "active"
+}

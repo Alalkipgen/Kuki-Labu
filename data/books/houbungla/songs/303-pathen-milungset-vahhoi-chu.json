@@ -1,0 +1,40 @@
+{
+  "id": "t0303",
+  "work": {
+    "title": "PATHEN MILUNGSET VAHHOI CHU"
+  },
+  "language": "thadou",
+  "title": "PATHEN MILUNGSET VAHHOI CHU",
+  "firstLine": "Pathen mi lungset vah hoi chu,",
+  "verses": [
+    [
+      "Pathen mi lungset vah hoi chu,",
+      "Ahung kikho emsel’in;",
+      "Avah chun eisalvah jingui,",
+      "I sochatna dinguvin."
+    ],
+    [
+      "Leiya chonset thimpi ajing,",
+      "Twikhanglen kinong bangin;",
+      "Panpi ngai sangja aume,",
+      "Vah kengin gahuh doh-in."
+    ],
+    [
+      "Na thaomei devah-in lang chen,",
+      "Lhagao mangthai ding atam;",
+      "Sochatna Thupha hom jalin,",
+      "Muthima mangthah theiho."
+    ]
+  ],
+  "source": "Houbungla, hymn 303 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na thomei devah jinguvin,",
+    "Vahsah-in twipi gal jong;",
+    "Chonsetna thi ding atam’e,",
+    "Nang chen ga huhhing loiyin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭.sₗ",
+  "status": "active"
+}

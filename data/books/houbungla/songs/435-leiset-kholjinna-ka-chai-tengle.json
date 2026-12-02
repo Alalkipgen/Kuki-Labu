@@ -1,0 +1,46 @@
+{
+  "id": "t0435",
+  "work": {
+    "title": "LEISET KHOLJINNA KA CHAI TENGLE"
+  },
+  "language": "thadou",
+  "title": "LEISET KHOLJINNA KA CHAI TENGLE",
+  "firstLine": "Leiset kholjinna ka chai tengle,",
+  "verses": [
+    [
+      "Leiset kholjinna ka chai tengle,",
+      "Leiset Innom ka dalhah teng;",
+      "Ka Kongkai mun ding hoilai hintem,",
+      "Leiset kholjinna ka chai tengle."
+    ],
+    [
+      "Leiset haona kon olna umlou,",
+      "Pakai haona ho hollouvin;",
+      "Lei thillu jouse nei kirn jongleng, N",
+      "Hichun Vangam nom eilhut lou ding."
+    ],
+    [
+      "Van haona kalungin kagel jin,",
+      "Phat sottah ken kana hollin;",
+      "Kei chonphat na in kamu joupoi,",
+      "Pakai haona iti gil hitam."
+    ],
+    [
+      "Vannoi leiset nikhat hung mang ding,",
+      "Chunile Pakai haona chu;",
+      "Ninglhing setna aman eipe ding,",
+      "Leiset haona ken ngai talou ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 435 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vannoi leiset hi abei tengleh,",
+    "Sopi nang hoija na um dem;",
+    "Tohga kipaman san ni tengleh,",
+    "Kipaman gotsa um hinan tem?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A. sₗ",
+  "status": "active"
+}

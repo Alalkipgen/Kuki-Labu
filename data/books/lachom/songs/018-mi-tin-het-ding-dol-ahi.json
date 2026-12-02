@@ -1,0 +1,32 @@
+{
+  "id": "t0754",
+  "work": {
+    "title": "Mi tin het ding dol ahi"
+  },
+  "language": "thadou",
+  "title": "Mi tin het ding dol ahi",
+  "firstLine": "Ama phaicham lily ahi,",
+  "verses": [
+    [
+      "Ama phaicham lily ahi,",
+      "Ama vah jing jeng valpa,",
+      "Sangsom lah-a hoipen Ama,",
+      "Mi tin hetding dol ahi."
+    ],
+    [
+      "Cross’a chonse te din athi,",
+      "Athisanin buh bang so,",
+      "Lungset hing jing, hung ding Pakai,",
+      "Nahet ding Ama ahi."
+    ]
+  ],
+  "source": "Lachom, hymn 18 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mi tin het ding dol ahi (2)",
+    "Mi tin het ding dol ahi, Jesu koi ham."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Lathah No. 297",
+  "status": "active"
+}

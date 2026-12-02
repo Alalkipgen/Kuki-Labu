@@ -1,0 +1,55 @@
+{
+  "id": "t0158",
+  "work": {
+    "title": "HINKHO DEILAI ACHOM E"
+  },
+  "language": "thadou",
+  "title": "HINKHO DEILAI ACHOM E",
+  "firstLine": "Hinkho deilai achom’e,",
+  "verses": [
+    [
+      "Hinkho deilai achom’e,",
+      "Thingna pullai abange;",
+      "Changphal kansa abange ki gingun,",
+      "Hin nikho akem jinge,",
+      "Vangset ni hung lhung inte;",
+      "Thina hunglhung loiyinte ki gingun."
+    ],
+    [
+      "Pahcha hoilai pul loiyin,",
+      "Khangdong hoilai cheloiyin,",
+      "Nang umsot ding nahipoi ki gingun;",
+      "Pathen lhan nakou laiyin;",
+      "Umhih un ngaisah louvin,",
+      "Manna lam’a chunnate ki gingun."
+    ],
+    [
+      "Phat akem tul tul jinge,",
+      "Thi vaihom ahung naiye;",
+      "Jesu khut’a kikhum’un mangang un;",
+      "Vangsetna ahung lhun’a,",
+      "Na lhagao man masangin,",
+      "Aloupina chu simun kigingun."
+    ],
+    [
+      "Hilna thu chu ngai phauvin,",
+      "Pakai chu tuhdet leu chun,",
+      "Van mi jouse kipah ding, kigingun;",
+      "Chonset muthim dalhauvin,",
+      "Jesu chu tahsan’un lang,",
+      "Van lam jonin tun cheuvin kiging un."
+    ]
+  ],
+  "source": "Houbungla, hymn 158 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Phat hom’in ki gingun,",
+    "Jesun nakou kou laiyu hin ki gingun;",
+    "Setna a umsot leu chun,",
+    "Hinna kot hon hom louvin;",
+    "Nalut phat kikhel’in te ki gingun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. d",
+  "status": "active"
+}

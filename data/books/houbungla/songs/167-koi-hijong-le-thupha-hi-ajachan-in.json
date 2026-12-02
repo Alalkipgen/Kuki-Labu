@@ -1,0 +1,40 @@
+{
+  "id": "t0167",
+  "work": {
+    "title": "KOI HIJONG LE THUPHA HI AJACHAN IN"
+  },
+  "language": "thadou",
+  "title": "KOI HIJONG LE THUPHA HI AJACHAN IN",
+  "firstLine": "Koi hijongle Thupha hi aja chan nan,",
+  "verses": [
+    [
+      "Koi hijongle Thupha hi aja chan nan,",
+      "Kipana thu hi leiset gam kimvel’a;",
+      "Phongun homjal’un mi umna mun jousea,",
+      "“Ahung nom chan hungu hen.”"
+    ],
+    [
+      "Ahung nom chan chu hung geisang lou jenun,",
+      "Kot kihon lutthei pet cha hin lut loiyun;",
+      "Jesu chu hinna lampi dihtah ahi,",
+      "“Ahung nom chan hungu hen.”"
+    ],
+    [
+      "Ahung nom chan chu thutepsa aume,",
+      "Ahung nom chan chu umjing jeng ding ahi;",
+      "Koi hile anom chan hing jing ding ahi,",
+      "“Ahung nom chan hungu hen”."
+    ]
+  ],
+  "source": "Houbungla, hymn 167 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Koi hijeng jongle ahung nom chan chu,",
+    "Thinglhang le phaicham dam’a gasam leuvin;",
+    "Pan vahmang ho inlam’a akouna hi,",
+    "“Ahung nom chan hungu hen.”"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

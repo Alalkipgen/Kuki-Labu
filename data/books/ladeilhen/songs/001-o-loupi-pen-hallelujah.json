@@ -1,0 +1,43 @@
+{
+  "id": "t0518",
+  "work": {
+    "title": "O! LOUPI PEN HALLELUJAH."
+  },
+  "language": "thadou",
+  "title": "O! LOUPI PEN HALLELUJAH.",
+  "firstLine": "O! Loupi pen Halleluiyah,",
+  "verses": [
+    [
+      "O! Loupi pen Halleluiyah,",
+      "Ka vahchoiye Immanuel,",
+      "Vahchoi na le Lalna jouse,",
+      "Tonsot’in Nang a ahi-e."
+    ],
+    [
+      "Vannoi mihem nam jousen jong,",
+      "Vantilte toh lungkhat in long,",
+      "Neilhatnau Na thisan jallin,",
+      "Salem thah tol’a kaleng khom."
+    ],
+    [
+      "O! iti giltam na lungthim,",
+      "Iti santam nalungset na,",
+      "Lhatheng leiya leng O ngeite,",
+      "Le van paovin seiphong joulou."
+    ],
+    [
+      "O! neihil’in gil’a sanje,",
+      "Gankong le sapsetna thing chu,",
+      "Van’a Lallukhuh toh kijom,",
+      "Lei Eden le Salem thah jong."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 1 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Halleluiyah, Halleluiyah, Amen. (2)"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 70",
+  "status": "active"
+}

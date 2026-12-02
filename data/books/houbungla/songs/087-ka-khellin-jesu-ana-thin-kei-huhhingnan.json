@@ -1,0 +1,40 @@
+{
+  "id": "t0087",
+  "work": {
+    "title": "KA KHELLIN JESU ANA THIN KEI HUHHINGNAN"
+  },
+  "language": "thadou",
+  "title": "KA KHELLIN JESU ANA THIN KEI HUHHINGNAN",
+  "firstLine": "Ka khel in Jesu ana thin kei huhhing nan,",
+  "verses": [
+    [
+      "Ka khel in Jesu ana thin kei huhhing nan,",
+      "Hing hoi hilou keima hin theinan;",
+      "Cross phung jotna lampi khoh chu ajon lhungtai,",
+      "Ka hinlai chonset ngaidam soh nan."
+    ],
+    [
+      "Nem heo chan ngailutnan eikho ngai sot theiyin,",
+      "Ka lungsung boh asutheng soh in;",
+      "Themmo ei chansahna ka hepoi ka onge,",
+      "Ka chonset Cross a khenbeh jouta."
+    ],
+    [
+      "Eihuhhingpa dalhan chemang kitta ponge,",
+      "Niseh kipah in juile tange;",
+      "Ka kam le ka lungin la sajing tange,",
+      "Ka chonset jouse pomang sohtai."
+    ]
+  ],
+  "source": "Houbungla, hymn 87 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka chonset Cross chunga akikhenbeh sohtai,",
+    "Ijat ahin apoh mang nom e;",
+    "Lungdon seithei louhel thoh in Calvarya,",
+    "Ka chonsetna apomang joutai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. m",
+  "status": "active"
+}

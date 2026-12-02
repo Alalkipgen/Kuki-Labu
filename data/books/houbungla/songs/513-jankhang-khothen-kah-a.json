@@ -1,0 +1,46 @@
+{
+  "id": "t0513",
+  "work": {
+    "title": "JANKHANG KHOTHEN KAH A"
+  },
+  "language": "thadou",
+  "title": "JANKHANG KHOTHEN KAH A",
+  "firstLine": "Jankang khothen kah-a",
+  "verses": [
+    [
+      "Jankang khothen kah-a",
+      "Mong in a- ih mu vin",
+      "Keingoi chingho husa jah chun",
+      "Bethlehem lhang chung a"
+    ],
+    [
+      "Ngailut twipi kinong",
+      "Vaokam kinong let ta",
+      "Alet in set leija bollin",
+      "Van min lan asaove"
+    ],
+    [
+      "Alen lhaovin eikou",
+      "Kalung ajing taije",
+      "Tonsot chamleng loupi lem in",
+      "Van min lan asao ve"
+    ],
+    [
+      "Nangho van mi teho",
+      "Setlei thim lah ahin",
+      "Leija cham na lenghen ti-a",
+      "Nasah kit lou diu ham?"
+    ]
+  ],
+  "source": "Houbungla, hymn 513 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "(Chung nung penna) loupi pen hen",
+    "Leichung a cham thu leng hen atiuve",
+    "(Chung nung penna) Loupi pen hen",
+    "Chamna leng hen tin asaove"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D, sₗ",
+  "status": "active"
+}

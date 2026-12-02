@@ -1,0 +1,62 @@
+{
+  "id": "t0678",
+  "work": {
+    "title": "O KACHENNAU HI LEISET HI."
+  },
+  "language": "thadou",
+  "title": "O KACHENNAU HI LEISET HI.",
+  "firstLine": "O ka chennau hi leiset hi,",
+  "verses": [
+    [
+      "O ka chennau hi leiset hi,",
+      "Gamthip lunghelna mun ahi;",
+      "Chu gam’a chun ga leng tange,",
+      "Kelngoinou Jesu henga chun;",
+      "Ka chenna ding o-ka gam chu,",
+      "Ka ngaiye lungdeite lenna;",
+      "Galdot leu hen lhatdam chate,",
+      "Lenna gam nom chu."
+    ],
+    [
+      "Ka Lhandampu nathohna chu,",
+      "Lungset jal’in mu thei hileng;",
+      "Ka ijakai Nangma nahi,",
+      "Ka lhagao dinga jong nahi;",
+      "Langkachah tollaiya leng din,",
+      "Genthei tintang kei din Nathoh;",
+      "O nami lungsetna jal’in,",
+      "Kei mi genthei din."
+    ],
+    [
+      "O Pakai Jesu muthei leng;",
+      "Goldeite tol laiya lenna;",
+      "Calvary lungsetna jal’in,",
+      "Chitin namtinte len khomna;",
+      "Kei jong na gentheina jal’in,",
+      "Gamthip golai dalha tange;",
+      "O ka Pakai nei hung puiyin,",
+      "Lungsetna gam’a."
+    ],
+    [
+      "Leiset loupina le nopna,",
+      "Ahoina jouse mang kit ding;",
+      "Lhandampu kom’a kalen ding,",
+      "Aloupi vah emsel’a chun;",
+      "Lei nopna hi ngaikit lou ding,",
+      "Angailutna hong sunga chun;",
+      "Tonsot kipa la sa tange,",
+      "Kelngoinou ang’a."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 161 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungtup gam nom chenna ding chu,",
+    "Leiya hin genthei tajong leng;",
+    "Lhandampu chun gentheite din,",
+    "Hinna twikhuh chu ahong tai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.224",
+  "status": "active"
+}

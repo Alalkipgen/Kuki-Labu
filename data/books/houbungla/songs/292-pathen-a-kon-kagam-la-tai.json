@@ -1,0 +1,46 @@
+{
+  "id": "t0292",
+  "work": {
+    "title": "PATHEN A KON KAGAM LA TAI"
+  },
+  "language": "thadou",
+  "title": "PATHEN A KON KAGAM LA TAI",
+  "firstLine": "Pathen’a kon ka gamla tai,",
+  "verses": [
+    [
+      "Pathen’a kon ka gamla tai,",
+      "Tun kahung kit tai;",
+      "Chonset lama kache sot tai,",
+      "Pakai kahunge."
+    ],
+    [
+      "Kum lutah ka sumang sohtai,",
+      "Tun kahung kit tai;",
+      "Lung kisih-in, ka hung kit tai,",
+      "Pakai kahunge."
+    ],
+    [
+      "Chonset vah len ka genthei tai,",
+      "Tun ka hung kit tai;",
+      "Na lungset thu tahsan tange,",
+      "Pakai kahunge."
+    ],
+    [
+      "Kalha le kalung ana tai,",
+      "Tun kahung kit tai;",
+      "Kipa le tha neipe kit’in,",
+      "Pakai kahunge."
+    ]
+  ],
+  "source": "Houbungla, hymn 292 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kahunge, kahunge,",
+    "Potdoh kit lou din;",
+    "Lungset’in nanga hinge,",
+    "Pakai kahunge."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭.sₗ",
+  "status": "active"
+}

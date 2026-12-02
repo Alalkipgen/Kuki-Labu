@@ -1,0 +1,47 @@
+{
+  "id": "t0625",
+  "work": {
+    "title": "LUNGDONNA MEIPILAIYA"
+  },
+  "language": "thadou",
+  "title": "LUNGDONNA MEIPILAIYA",
+  "firstLine": "Lungdonna meipi laiya,",
+  "verses": [
+    [
+      "Lungdonna meipi laiya,",
+      "Keima kalenge;",
+      "Kipana ni em chullin,",
+      "Kho avah theilou."
+    ],
+    [
+      "Adam lhan thimpi sunga,",
+      "O nang vah jingin;",
+      "Lhatna thisan lu jalin,",
+      "Nang kahin sam'e."
+    ],
+    [
+      "Lei hi hamna in aloi,",
+      "Chitin namtin din;",
+      "O Eden ni em chulin,",
+      "Ngaina bang theilou."
+    ],
+    [
+      "Olle lhagao lei thah a,",
+      "Kipana lhun teng;",
+      "Thim le vannoi leiset pah,",
+      "Hi inem se diu."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 108 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O vanghomna ni kangai ngeiye,",
+    "Kachunga vahjing in;",
+    "Thimna gal lennin ei khang vele,",
+    "O hung vah in natonsot gam;",
+    "Nopna kholmun’a neihung puiyin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 15",
+  "status": "active"
+}

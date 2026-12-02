@@ -1,0 +1,50 @@
+{
+  "id": "t0555",
+  "work": {
+    "title": "CHUNG VANGAM A KA IN"
+  },
+  "language": "thadou",
+  "title": "CHUNG VANGAM A KA IN",
+  "firstLine": "Chung van gam’a ka in gotsa um,",
+  "verses": [
+    [
+      "Chung van gam’a ka in gotsa um,",
+      "Ana ngaito din Pakai cheta,",
+      "Lhatdam na gam nom’a chun,",
+      "Lhatdam sa lungset te toh,",
+      "Loikhom’a vahchoi la sa jing ding in."
+    ],
+    [
+      "Kei ding in Lhandampu hung thita,",
+      "Ka Lhagao huhdoh na ding jeh in,",
+      "Set dimna leiset a hin,",
+      "Keija kon’a peldoh ding,",
+      "Van gam nom hoitah a cheng jing ding in."
+    ],
+    [
+      "Phat tampi che jing ding O! Pakai,",
+      "Keima neivop jing e ti kahei,",
+      "Mang lou hellin Pakai jin,",
+      "Ichen khom nadiu lim a,",
+      "Vetnom vetda umlou cham na lengta."
+    ],
+    [
+      "Chung gam nom Sana khopia chun,",
+      "Lhilon hesoh genthei umta lou,",
+      "Kipana la sa jing ding,",
+      "Cholle nan beisoh ta ding,",
+      "Nunnom jing ding chung gam innom’a chun."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 38 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kum asot um ngailou,",
+    "Kipana gam’a chun,",
+    "Gim genthei umta lou,",
+    "Chu mun’a chun khat vei ichen ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.258.",
+  "status": "active"
+}

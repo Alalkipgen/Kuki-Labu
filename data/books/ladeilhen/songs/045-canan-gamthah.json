@@ -1,0 +1,50 @@
+{
+  "id": "t0562",
+  "work": {
+    "title": "CANAN GAMTHAH"
+  },
+  "language": "thadou",
+  "title": "CANAN GAMTHAH",
+  "firstLine": "Canan gamthah hin jon ding in,",
+  "verses": [
+    [
+      "Canan gamthah hin jon ding in,",
+      "Gamthip a jin kahi,",
+      "Ka vahlen ka lamvai tai tun,",
+      "Mei le meikong hung vah in,",
+      "Ka ang a Nang hung vah in lang."
+    ],
+    [
+      "Dangchah na gam songpi sung a,",
+      "Hinna twitheng puthen,",
+      "Canan gam jon lhasam don din,",
+      "Leiset na kaum lai hin,",
+      "Aigupta gam sumil ding in."
+    ],
+    [
+      "Kama asangja aluttai,",
+      "Canan gam nom’a chun,",
+      "Aigupta ngaikit tapong e,",
+      "Thina gam kadalhah teng,",
+      "Hinna khopi lam jon tange."
+    ],
+    [
+      "Van’a valpa vanlai jol’a,",
+      "Lhandampu a vahchoi,",
+      "Leija genthei sumil jouvin,",
+      "Kipa lathah sa ding in,",
+      "Chua lhah ding chu kanom’e."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 45 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Ka Lhandampu neilam dot in,",
+    "Canan gam chan ding ka dip dap,",
+    "Lungdon na meijing noija,",
+    "Kap le lung dong in kamaove."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No..33.",
+  "status": "active"
+}

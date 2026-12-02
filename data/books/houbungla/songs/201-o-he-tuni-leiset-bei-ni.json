@@ -1,0 +1,46 @@
+{
+  "id": "t0201",
+  "work": {
+    "title": "O HE TUNI LEISET BEI NI"
+  },
+  "language": "thadou",
+  "title": "O HE TUNI LEISET BEI NI",
+  "firstLine": "O he ! tuni leiset beini,",
+  "verses": [
+    [
+      "O he ! tuni leiset beini,",
+      "Abange ikikhen hi;",
+      "Pathenin phattheina chamkim,",
+      "Pen lang damsel’in chetan."
+    ],
+    [
+      "Tunin nangma heng lam jonin,",
+      "Ahunge na kelngoi nou;",
+      "Pathenin kichin jingin lang,",
+      "Avan gam’a puilut’ in."
+    ],
+    [
+      "Pathen thahatnan damsel chan,",
+      "Che tan lungset ngai chullou;",
+      "Pakai Jesu Christan lhonpin,",
+      "Van gam nom laija leng ding."
+    ],
+    [
+      "Pakai chenna van gam noma,",
+      "Kimu to ding kinemin;",
+      "I-kimuto kahsen Pathen,",
+      "Jeng a lung ngai'uhite."
+    ]
+  ],
+  "source": "Houbungla, hymn 201 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ikikhen ahitai tunin,",
+    "Nache na damsel chan chen;",
+    "Pathenin kivoppi jing tan,",
+    "Lei chibai chaina sangin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

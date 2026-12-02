@@ -1,0 +1,46 @@
+{
+  "id": "t0406",
+  "work": {
+    "title": "PAKAI NANG KEIMA LENG NAHI"
+  },
+  "language": "thadou",
+  "title": "PAKAI NANG KEIMA LENG NAHI",
+  "firstLine": "Pakai nang keima leng nahi,",
+  "verses": [
+    [
+      "Pakai nang keima leng nahi,",
+      "Namin loupi jing hen;",
+      "Ling lukhuh kahai louna din,",
+      "Calvary’a neipuiyin."
+    ],
+    [
+      "Na lhankhuh chu nei musah-in,",
+      "Kap’a na-opnau mun;",
+      "Na lup pet’a vantil thengten,",
+      "Na na nga nau mun chu."
+    ],
+    [
+      "Mary bangin lunggim pumin,",
+      "Na henga kahunge;",
+      "Lhan gohkeo chu neimu sah-in,",
+      "Calvary’a neipuyin."
+    ],
+    [
+      "Pakai nang dinga niseh-a,",
+      "Cross put kanom nadem ?",
+      "Ka dinga nathoh gimna khon,",
+      "Don ding kanom nadem ?"
+    ]
+  ],
+  "source": "Houbungla, hymn 406 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gethsemani hailou nadin,",
+    "Na thoh gim ka hailou nadin;",
+    "Nei lungset ka hailouna din,",
+    "Calvary’a neipuiyin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E. m",
+  "status": "active"
+}

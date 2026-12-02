@@ -1,0 +1,40 @@
+{
+  "id": "t0265",
+  "work": {
+    "title": "MITHENG TE CHENA LAMLUI IJOT UI"
+  },
+  "language": "thadou",
+  "title": "MITHENG TE CHENA LAMLUI IJOT UI",
+  "firstLine": "Mithengte chenna lamlui ijot’ui,",
+  "verses": [
+    [
+      "Mithengte chenna lamlui ijot’ui,",
+      "I lengpauvin lam akaiye;",
+      "Van gam in nom jon’a che ihiuve,",
+      "Sun ahsin eisalvah jingui."
+    ],
+    [
+      "Mitheng sangja achei Zion jonin,",
+      "Akitol’ui lhatsa janel;",
+      "Eiho jong in jon Leng thupeh a che,",
+      "I thaomei devah jingute."
+    ],
+    [
+      "Kinem tah le kilungsetto cheh-in,",
+      "Tahsanin lamlui hou hite;",
+      "I lengpau imua ikihpoulim teng,",
+      "Iti kipa aum tadem."
+    ]
+  ],
+  "source": "Houbungla, hymn 265 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Van in jon’a che ihiuve,",
+    "Kipana Lallukhuh chang dingin;",
+    "Lem louvin chu gam ilhun tengle,",
+    "Iti kipa tautem !"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m",
+  "status": "active"
+}

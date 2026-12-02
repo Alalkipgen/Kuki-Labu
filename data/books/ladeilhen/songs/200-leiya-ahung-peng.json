@@ -1,0 +1,40 @@
+{
+  "id": "t0717",
+  "work": {
+    "title": "LEIYA AHUNG PENG"
+  },
+  "language": "thadou",
+  "title": "LEIYA AHUNG PENG",
+  "firstLine": "Leiya ahung peng van Lal pen chu,",
+  "verses": [
+    [
+      "Leiya ahung peng van Lal pen chu,",
+      "Vantil’in achoi-an ui kipa la loupin;",
+      "Chungnung pen’a loupi pen hen,",
+      "Lei mite din chamna leng hen atiuvin."
+    ],
+    [
+      "Chamna lengpa thengpen apeng tai,",
+      "David chilhah ahsi em hi tonsot’a ding;",
+      "Tonsot’a leng chang jing tading,",
+      "Amin loupi tonsot’a vahchoi ding."
+    ],
+    [
+      "O vantil thengten sakit tem’un,",
+      "Bethlehem dai gam mun’a ka um lai hin;",
+      "Agin ngei le aw-thong ho chun,",
+      "Kalung sunga kumkhon cheng hen tiuvin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 200 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Van’a Vantil la saho chun,",
+    "Bethlehem dai athong soh-e;",
+    "Akipanau la Onem chun,",
+    "Immanuel Leng Chungnung pen hen atiuvin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.72",
+  "status": "active"
+}

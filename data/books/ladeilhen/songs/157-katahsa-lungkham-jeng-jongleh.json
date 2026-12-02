@@ -1,0 +1,40 @@
+{
+  "id": "t0674",
+  "work": {
+    "title": "KATAHSA LUNGKHAM JENG JONGLEH"
+  },
+  "language": "thadou",
+  "title": "KATAHSA LUNGKHAM JENG JONGLEH",
+  "firstLine": "Ka tahsa lungkham jeng jongle,",
+  "verses": [
+    [
+      "Ka tahsa lungkham jeng jongle,",
+      "Van lam’a vingin ka leng jin;",
+      "Tun lhasam’in ham jeng jong leng,",
+      "Nungteng lhajal’in leng tange."
+    ],
+    [
+      "Setna thi in thim jinga hin,",
+      "Tonsot vah lam chu kahol’in;",
+      "Kei genthei cha sagoh keo hi,",
+      "Kipana in nei suthengin."
+    ],
+    [
+      "Khopi hoi langkachah gam nom,",
+      "Lhung taleng luigal khopi chu;",
+      "Nunlui gam hin galdot inge,",
+      "Ka kana ngai kit louhel ding."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 157 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hinlai ni akemman O Pakai,",
+    "Hin nopna him him kanei poi;",
+    "Tonsot Zion kho hungvah loi hen,",
+    "Gimna jouse kipan kile tahen."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.205",
+  "status": "active"
+}

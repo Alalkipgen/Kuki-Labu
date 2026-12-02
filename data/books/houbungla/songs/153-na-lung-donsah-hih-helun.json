@@ -1,0 +1,46 @@
+{
+  "id": "t0153",
+  "work": {
+    "title": "NA LUNG DONSAH HIH HELUN"
+  },
+  "language": "thadou",
+  "title": "NA LUNG DONSAH HIH HELUN",
+  "firstLine": "Nalung donsah hih helun,",
+  "verses": [
+    [
+      "Nalung donsah hih helun,",
+      "Pakaiya lung ngaiyun;",
+      "Ama jenga kinem in,",
+      "Christa a thi jouse chu,",
+      "Van'a ahung pui ding."
+    ],
+    [
+      "Nalung donsah hih hel’un,",
+      "Christa bou tahsan in;",
+      "Jan’a lungdon na cheng hi,",
+      "Jinga nomsah na dinga;",
+      "Aman nang hung pui ding."
+    ],
+    [
+      "Pakai hung nading nikho,",
+      "Ngah jingin anai tai;",
+      "Van’a akal ni banga,",
+      "Amitheng ten hin tom ding,",
+      "Hung kilah loi tading."
+    ]
+  ],
+  "source": "Houbungla, hymn 153 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hijeh chun nangho,",
+    "Khat le khat hicheng thu hin;",
+    "Kilungmon to cheh un,",
+    "Hiche jeh chun nang ho,",
+    "Hijeh chun nang ho;",
+    "Kilungmon to cheh uvin, (2)",
+    "Hicheng chun."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

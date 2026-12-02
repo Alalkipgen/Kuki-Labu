@@ -1,0 +1,46 @@
+{
+  "id": "t0222",
+  "work": {
+    "title": "LUNGDON NI UM IN TIN"
+  },
+  "language": "thadou",
+  "title": "LUNGDON NI UM IN TIN",
+  "firstLine": "Lung don ni um’in tin,",
+  "verses": [
+    [
+      "Lung don ni um’in tin,",
+      "Lungkham ni tamin te;",
+      "Lamto tange eisang ho khu,",
+      "Van mite lenna gama"
+    ],
+    [
+      "Pakai katha ahi,",
+      "Eipui le ahsi toh;",
+      "Bit keiya kei eipui lhug ding,",
+      "Van mite lenna gama."
+    ],
+    [
+      "La tah chungnung gam’ah,",
+      "A ume keima in;",
+      "Kasan ding lallukhuh koisa,",
+      "Van mite lenna gama."
+    ],
+    [
+      "Leiset gim pai lhang ting,",
+      "Hesoh lungdon lengvai;",
+      "Kaltou tange van gam jonin,",
+      "Van mite lenna gama."
+    ]
+  ],
+  "source": "Houbungla, hymn 222 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathen le van mi chenna,",
+    "Latah chung gam nom’a;",
+    "Van mun nom laiya leng tange,",
+    "Van mite lenna gam’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

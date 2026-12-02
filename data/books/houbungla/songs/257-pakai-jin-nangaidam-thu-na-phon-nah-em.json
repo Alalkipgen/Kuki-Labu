@@ -1,0 +1,41 @@
+{
+  "id": "t0257",
+  "work": {
+    "title": "PAKAI JIN NANGAIDAM THU NA PHON NAH EM"
+  },
+  "language": "thadou",
+  "title": "PAKAI JIN NANGAIDAM THU NA PHON NAH EM",
+  "firstLine": "Pakaiyin na ngaidam thu naphon nah em ?",
+  "verses": [
+    [
+      "Pakaiyin na ngaidam thu naphon nah em ?",
+      "Seikit’in ngaiyu hite avel vel’in;",
+      "Pakai thina Cross chu iti najot em ?",
+      "Seikit’in ngaiyu hite avel vel’in;",
+      "Nang nache nah em Ama vah a chu ?",
+      "Ngaidam nachan tam na mona kon;",
+      "Seikit’in ngaiyu hite avel vel’in."
+    ],
+    [
+      "Na galsat najona thusim ngeitah chu,",
+      "Seikit’in ngaiyu hite avel vel’in;",
+      "Galsat kipan ho dingin phachom inte,",
+      "Chonset gal len sat ihiuve tu hin,",
+      "Christa toh gam kilo loita ding;",
+      "Christa dinga lhagao huhhingna thu chu,",
+      "Seikit’in ngaiyu hite avel vel’in."
+    ]
+  ],
+  "source": "Houbungla, hymn 257 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Seikit’in ngaiyu hite thu,",
+    "Seikit’in seikit temin;",
+    "Thusim ngei chu seikit temin,",
+    "Na dinga loupina hi ding,",
+    "Seikit’in ngaiyu hite avel vel’in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. m.",
+  "status": "active"
+}

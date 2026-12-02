@@ -1,0 +1,38 @@
+{
+  "id": "t0160",
+  "work": {
+    "title": "BIBLE A THU UM HI THUPHA CHUNGNUNG PEN"
+  },
+  "language": "thadou",
+  "title": "BIBLE A THU UM HI THUPHA CHUNGNUNG PEN",
+  "firstLine": "Bible’a thu umhi Thupha chungnung pen,",
+  "verses": [
+    [
+      "Bible’a thu umhi Thupha chungnung pen,",
+      "Athu jouse hinna le sochatna;",
+      "Mi thisa jong thoukit ding tin aseiye,",
+      "Lhagao mangsa hindoh kitna ahi."
+    ],
+    [
+      "Ngai phauvin Bible gou kemlou chungnung thu,",
+      "Lhagao hinna le sochatna ahi;",
+      "Aman jat jong leiset min sim theilou ding,",
+      "Hol’in lhagao phattheina kidang hi."
+    ],
+    [
+      "Mi lamvaite dinga Bible meivah pha,",
+      "Khangthah dan neilou dinga jong phatna;",
+      "Mi chonse dinga hinna le lung olna,",
+      "Teh le khang dinga hibou Thupha pen."
+    ]
+  ],
+  "source": "Houbungla, hymn 160 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Bible thu ngaiyun, Bible thun nungun,",
+    "Mangun Bible Thupha hinna kidang."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭, d",
+  "status": "active"
+}

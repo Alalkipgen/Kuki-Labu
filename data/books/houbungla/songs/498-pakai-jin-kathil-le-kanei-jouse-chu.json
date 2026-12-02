@@ -1,0 +1,56 @@
+{
+  "id": "t0498",
+  "work": {
+    "title": "PAKAI JIN KATHIL LE KANEI JOUSE CHU"
+  },
+  "language": "thadou",
+  "title": "PAKAI JIN KATHIL LE KANEI JOUSE CHU",
+  "firstLine": "Pakai jin kathil le kanei jouse chu,",
+  "verses": [
+    [
+      "Pakai jin kathil le kanei jouse chu,",
+      "Nangma hon nasel’un nagu’ve ati.",
+      "Nathil nei jouse laha som’a khat chu,",
+      "Neipehle neithei na vang chu kapeh ding."
+    ],
+    [
+      "Pakai-jin kathil chu guhih un ati,",
+      "Pakai-jin kathil ati jouse vang chu,",
+      "Natohga sung’a kon’a som’a khat chu,",
+      "Pakai-jin keima thil jeng ahi ati."
+    ],
+    [
+      "Nalousoh sung a kon in som’a khat chu,",
+      "Selmang louhel’in som’a khat chu koi-jin,",
+      "Hiche bang a napeh le phatthei na chu,",
+      "Tantih neilou-va namu jing ding ahi."
+    ],
+    [
+      "Pathen thil aselle agu jouse chu,",
+      "Nikhat kah le jankhat kaha mangthah ding,",
+      "Pathen thil som’a khat chu napeh vang le,",
+      "Hauthei na damthei na kapeh ding nahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 498 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Na nei jouse chu itlou hel’in,",
+    "Hopsom’a hop khat chu",
+    "Neihin pe jing jeng un,",
+    "Phatthei na tanglouva kapeh ding ,",
+    "Van gam kot kahon ding",
+    "Phathei na na chung a,",
+    "Hung Ihung ding ahi,",
+    "An neh lhingsel’a kapeh ding nahi ti,",
+    "Chung a leng ju le va jong",
+    "Kaneh sah lou ding ahi,",
+    "Pakai jin ati,",
+    "Nei pehding ham",
+    "Neipeh lou ding ham ti-in,",
+    "Pakai jin ati."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D, s",
+  "status": "active"
+}

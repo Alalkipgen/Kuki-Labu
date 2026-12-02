@@ -1,0 +1,44 @@
+{
+  "id": "t0427",
+  "work": {
+    "title": "TWINAH KHAT UM"
+  },
+  "language": "thadou",
+  "title": "TWINAH KHAT UM",
+  "firstLine": "Twi nah khat um (thisan along) 2",
+  "verses": [
+    [
+      "Twi nah khat um (thisan along) 2",
+      "Calvary’a kon doh chu;",
+      "Thisan luipi (chonse penin) 2",
+      "Thenna anei na chu."
+    ],
+    [
+      "Chonse khetbeh (thi ding kon chun) 2",
+      "Thenna lui chu amun;",
+      "Ama bang (chonse jong leng) 2",
+      "Buhbang eisosah thei."
+    ],
+    [
+      "Pakai ngaitah (nathisan lu) 2",
+      "Tamtah-in hepha lou;",
+      "Huhhing ho chun (hi chu amun) 2",
+      "Pohgih a kon ong ta."
+    ],
+    [
+      "Tahsanna in (lui chu kamui) 2",
+      "Ka gam geiya hung long;",
+      "Ka thupi pen (eingailutna) 2",
+      "Ka thi ni geiya ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 427 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O Calvary lui hoitah, (3 vei)",
+    "Kei dinga nahung lon."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. sₗ",
+  "status": "active"
+}

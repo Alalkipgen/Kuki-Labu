@@ -1,0 +1,46 @@
+{
+  "id": "t0465",
+  "work": {
+    "title": "KA KHOLJIN NA HI KACHAITENG"
+  },
+  "language": "thadou",
+  "title": "KA KHOLJIN NA HI KACHAITENG",
+  "firstLine": "Ka kholjin na hi kachai teng,",
+  "verses": [
+    [
+      "Ka kholjin na hi kachai teng,",
+      "Ka genthei kaka na bang ta ding,",
+      "Ulsa long a tohgim na ho heta lou ding,",
+      "Ka genthei na jouse kile ding."
+    ],
+    [
+      "Van innom lam kajot lai hin,",
+      "Lhepna meipi hi ajing jing e,",
+      "Hijong le Pakai ban thahatna song ing-ting,",
+      "Chu khopi nom chu kalhun tei ding."
+    ],
+    [
+      "Anachesa Sopi ngaicheng,",
+      "Chu khopi gamnom’a aleng-ui,",
+      "Ka le mao na leiset ahin ngai tapouve,",
+      "jong chu mun lhunkal ka ngah lei."
+    ],
+    [
+      "Deikip lelna leiset ahin,",
+      "Mihem lunggel jong akikhel jing,",
+      "Salem thah innom tilou Leiset in hoina,",
+      "Loupi na jouse hung soh ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 465 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka genthei kaka na kile ding,",
+    "Ka-Pakai kom ka lhun teng leh (tengle)",
+    "Chen na innom tamtah aum,",
+    "Khut’a sahlou Ka-Pakai chen’a."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.Lah is A,",
+  "status": "active"
+}

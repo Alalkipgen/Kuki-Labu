@@ -1,0 +1,46 @@
+{
+  "id": "t0204",
+  "work": {
+    "title": "LUNGLHA HIH UN ITOH JONG LE CHUN"
+  },
+  "language": "thadou",
+  "title": "LUNGLHA HIH UN ITOH JONG LE CHUN",
+  "firstLine": "Lunglha hih-in itoh jong le chun,",
+  "verses": [
+    [
+      "Lunglha hih-in itoh jong le chun,",
+      "Pathenin ching jing in;",
+      "Alungset lhaving noiya um in,",
+      "Pathenin ching jingin."
+    ],
+    [
+      "Nava le lungdonna jouse ah,",
+      "Pathenin ching jingin;",
+      "Nache le na kichatna a jong,",
+      "Pathenin ching jingin."
+    ],
+    [
+      "Na ngaichat jouse nape jinge,",
+      "Pathenin ching jingin,",
+      "Nathum chan itlou vin aphal jing,",
+      "Pathenin ching jingin."
+    ],
+    [
+      "Na lhemlha ding itobang jongle,",
+      "Pathenin ching jingin;",
+      "Thachol kingaiyin Pakai om’ah,",
+      "Pathenin ching jingin."
+    ]
+  ],
+  "source": "Houbungla, hymn 204 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Pathenin naching phan,",
+    "Nache na chan a niseh-in;",
+    "Aman naching jingin,",
+    "Pathenin ching jingin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D♭ m",
+  "status": "active"
+}

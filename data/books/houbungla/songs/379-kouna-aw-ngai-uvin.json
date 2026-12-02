@@ -1,0 +1,50 @@
+{
+  "id": "t0379",
+  "work": {
+    "title": "KOUNA AW NGAI UVIN"
+  },
+  "language": "thadou",
+  "title": "KOUNA AW NGAI UVIN",
+  "firstLine": "Kouna Aw ngai uvin,",
+  "verses": [
+    [
+      "Kouna Aw ngai uvin,",
+      "Tua che ding koiham ?",
+      "Koiham kasei ngailou,",
+      "Ken kasei lou ham ?",
+      "Koiham eipanpi ding,",
+      "Galsatna mun’a ?",
+      "Dihtah le dettah a,",
+      "Pathena ding ding ?"
+    ],
+    [
+      "Pathenin “Choldo’uvin,",
+      "Phat alhin kah sen;",
+      "Satan galsat dingin,",
+      "Kiging jinguvin !",
+      "Thoh hatna ilhagao,",
+      "I huhhing dingu;",
+      "Pathen galsatna lung,",
+      "Le tha pannu te !"
+    ],
+    [
+      "Sumkon gin chu ngaiyun,",
+      "Sauvin kijot’un;",
+      "I lamkai len pau le,",
+      "I leng loupiu chu !",
+      "Lungkhat le thakhat in,",
+      "Gamla le naiya,",
+      "Kijot’un galsatna,",
+      "Kouna mun’a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 379 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Jesun aloi ponlap noiya achinge;",
+    "Eihon ibon’un, leiset jouvu hite."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C. d",
+  "status": "active"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "t0411",
+  "work": {
+    "title": "KA PAKAI MUTHEI HIH JONG LENG"
+  },
+  "language": "thadou",
+  "title": "KA PAKAI MUTHEI HIH JONG LENG",
+  "firstLine": "Ka Pakai mu thei hih jong leng,",
+  "verses": [
+    [
+      "Ka Pakai mu thei hih jong leng,",
+      "Nidan tinin thu eihil nai;",
+      "Adeilam thil kabol pet’in,",
+      "Pakai lhaiyin A-O ka hei"
+    ],
+    [
+      "A ngailut nahsahmo jong leng,",
+      "Imacha ale thei umlou;",
+      "Vannoi chonset apomang tai,",
+      "Tahsan le chun na sochat ding."
+    ],
+    [
+      "Dih le kichen tah a hil thei,",
+      "Imauva olna gamnom chu;",
+      "Ngailut le lungmon thu eihil,",
+      "Chunga innom vahhoi eihil."
+    ]
+  ],
+  "source": "Houbungla, hymn 411 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "A-O kahei huhhingpu O,",
+    "Ka lunga kipana eipei;",
+    "Itih chan’a thu eihil jing,",
+    "Pakai lhaiyin A-O kahei."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. d",
+  "status": "active"
+}

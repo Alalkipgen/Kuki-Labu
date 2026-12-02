@@ -1,0 +1,40 @@
+{
+  "id": "t0262",
+  "work": {
+    "title": "VEUVIN PATHEN THILSEM HON THU ASEI JE"
+  },
+  "language": "thadou",
+  "title": "VEUVIN PATHEN THILSEM HON THU ASEI JE",
+  "firstLine": "Veovin Pathen thilsem hon thu aseije,",
+  "verses": [
+    [
+      "Veovin Pathen thilsem hon thu aseije,",
+      "Asempau hung ding ngah in kap in apeng-ui,",
+      "Lei kisemthah ding ngah lel'a kap'a peng ahi.",
+      "Athah sem soh kei diu ahi."
+    ],
+    [
+      "Veovin Pathen thilsem hon thu aseije,",
+      "Pathen Chate hung kilah ding agal dot ui,",
+      "Pathen in hi leiset athah sem niteng chu leh,",
+      "Sopi, mun nanei ding hinam?"
+    ],
+    [
+      "Veovin, thil bul chengse, kilong soh helding,",
+      "Van jong lekha jol banga lengmang soh helding,",
+      "Pathen in leiset athah sem nikho teng chule,",
+      "Na dinmun akicheh nadem?"
+    ]
+  ],
+  "source": "Houbungla, hymn 262 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Vo! Mihem chate thim lah'a kon,",
+    "Hung thoudoh loi uvin,",
+    "Vo! thumlah a kon vah'a hung un,",
+    "Ven thilsem hon thu asei je."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.",
+  "status": "active"
+}

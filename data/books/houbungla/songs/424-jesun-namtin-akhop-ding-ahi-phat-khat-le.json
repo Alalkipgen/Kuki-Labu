@@ -1,0 +1,47 @@
+{
+  "id": "t0424",
+  "work": {
+    "title": "JESUN NAMTIN AKHOP DING AHI PHAT KHAT LE"
+  },
+  "language": "thadou",
+  "title": "JESUN NAMTIN AKHOP DING AHI PHAT KHAT LE",
+  "firstLine": "Jesun namtin akhop ding ahi phat khat le,",
+  "verses": [
+    [
+      "Jesun namtin akhop ding ahi phat khat le,",
+      "Mise le pha khen nia akhen ding ahi,",
+      "Loikhat chu Jesun nang naphai atiphat le,",
+      "Nang na-um na dem, hiche miho laha chun."
+    ],
+    [
+      "Ka phat alhin teng kei jong kache ding van’a,",
+      "Leichung damsung tohman kasan tei ding ahi,",
+      "Loikhat in chonphat na Lallukhuh akhuh teng,",
+      "Nang naum na dem, hiche miho laha chun. .j"
+    ],
+    [
+      "Hung lhung ding ahi Pakai nikho phat khat le,",
+      "Hiche thutep chu koiman apel thei lou ding,",
+      "Loikhat in thina meikong ajot teng uleh,",
+      "Nang na-um khadem hiche miho laha chun."
+    ],
+    [
+      "Mo neilou Pathen Chapa athi laitah in,",
+      "Chonse kei khel'a Pathen vaihom toh ahi,",
+      "Huhhing hisa Mitheng te akhop teng chuleh,",
+      "Kei um ding kahi, Aw chu miho lah a chun."
+    ]
+  ],
+  "source": "Houbungla, hymn 424 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Mitheng ten kipa la asah teng,",
+    "Mitlhi long a kap tam ding u,",
+    "Huhhing a miten hinna twi adon phat le,",
+    "Twi-dua dangchah a thum tamtah",
+    "Umding ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is D. s",
+  "status": "active"
+}

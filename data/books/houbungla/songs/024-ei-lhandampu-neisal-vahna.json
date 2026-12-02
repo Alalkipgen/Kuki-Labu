@@ -1,0 +1,46 @@
+{
+  "id": "t0024",
+  "work": {
+    "title": "EI LHANDAMPU NEISAL VAHNA"
+  },
+  "language": "thadou",
+  "title": "EI LHANDAMPU NEISAL VAHNA",
+  "firstLine": "Ei Lhandampu neisal vahna,",
+  "verses": [
+    [
+      "Ei Lhandampu neisal vahna,",
+      "Na Lhagao le na lungsetna;",
+      "Akidange ! nei lungsetna,",
+      "Kei ding ahiye aboncha."
+    ],
+    [
+      "Na mite huhhingna dingin,",
+      "Na thoh in na long na toh-e;",
+      "Genthei na thoh, Getsemani ah,",
+      "Kei ding ahiye aboncha."
+    ],
+    [
+      "Nalu thengtah lingin sunta,",
+      "Eihuhhingna thisan along;",
+      "Calvary Cross kidang tah chu,",
+      "Kei ding ahiye aboncha."
+    ],
+    [
+      "Cham le lungset nahao ngeiye,",
+      "Na vangam dim, gou le thillu;",
+      "Man beiya lungset tonsotna",
+      "Kei ding ahiye aboncha."
+    ]
+  ],
+  "source": "Houbungla, hymn 24 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Eilhandampu, hithei nangem ?",
+    "Long lhen theng gan kihinglha bang !",
+    "A-itih a, tonsot geiya,",
+    "Nangma dingin hithei nangem."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.d",
+  "status": "active"
+}

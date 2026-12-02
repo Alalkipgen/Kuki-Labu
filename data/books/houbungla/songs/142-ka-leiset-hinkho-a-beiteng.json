@@ -1,0 +1,46 @@
+{
+  "id": "t0142",
+  "work": {
+    "title": "KA LEISET HINKHO A BEITENG"
+  },
+  "language": "thadou",
+  "title": "KA LEISET HINKHO A BEITENG",
+  "firstLine": "Ka leiset hinkho abei teng,",
+  "verses": [
+    [
+      "Ka leiset hinkho abei teng,",
+      "Ken bang ding tulai ka lasah;",
+      "Pathen inpi sung lim noiya,",
+      "Kalut teng kei kipah jing ding."
+    ],
+    [
+      "Nikhat ka leiset in chimding,",
+      "Asot apal kasei thei poi;",
+      "Ahin ka dingin van chunga,",
+      "Mun a ume ti ken kahei."
+    ],
+    [
+      "Nikhat chung toni jong mang ding,",
+      "Leiset pahhoi jouse mang ding;",
+      "Pakaiyin, “Nabol aphai” tia,",
+      "Eikou teng lut’a ol ta ding."
+    ],
+    [
+      "Pakaiyin kot ahon tengle,",
+      "Ka lhagao lutjel theina ding,",
+      "Ka thaomei devah jinging ting,",
+      "Ki gingin ken ngah jing inge."
+    ]
+  ],
+  "source": "Houbungla, hymn 142 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kimaitoa muding Amai ken,",
+    "Lungset’a eilhat thu sei ding;",
+    "Kimaitoa mu ding Amai ken,",
+    "Lungset’a eilhat thu seiding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F♭. m",
+  "status": "active"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "t0631",
+  "work": {
+    "title": "LHANDAMPU THISAN ALONGE"
+  },
+  "language": "thadou",
+  "title": "LHANDAMPU THISAN ALONGE",
+  "firstLine": "Lhandampu thisan alonge,",
+  "verses": [
+    [
+      "Lhandampu thisan alonge,",
+      "Kachonset thenna din;",
+      "Alu theng chu akaikun in,",
+      "Kalha Huhhingna din."
+    ],
+    [
+      "Kachonset kasuhkhel vangin,",
+      "Cross chunga apengin;",
+      "Lungsetna le khoto na in,",
+      "Eipei tonsot hinna."
+    ],
+    [
+      "Nisan amel asel peh in,",
+      "Avah so ngam louvin;",
+      "Lhandampun kachonset jehin,",
+      "Thingpela athi chun."
+    ],
+    [
+      "Ken jong kalu kakun sah ding,",
+      "Pakai Cross anga chun;",
+      "Athoh natje chu geling ting,",
+      "Amel kamu phatle."
+    ],
+    [
+      "Kalungdon mitlhi long jongle,",
+      "Keidin athoh na joi;",
+      "Kapum in lut’ in kipenge,",
+      "Hibou chu kathem khon."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 114 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kelngoi Nou nunnema Pa chu,",
+    "Calvarya athitai;",
+    "Kelngoi Nou thasa thoudoh kit’a chu,",
+    "Ei Lhandampu ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 36",
+  "status": "active"
+}

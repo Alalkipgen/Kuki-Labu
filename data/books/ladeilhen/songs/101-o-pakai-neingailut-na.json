@@ -1,0 +1,47 @@
+{
+  "id": "t0618",
+  "work": {
+    "title": "O PAKAI NEINGAILUT NA"
+  },
+  "language": "thadou",
+  "title": "O PAKAI NEINGAILUT NA",
+  "firstLine": "O Pakai neingailut na,",
+  "verses": [
+    [
+      "O Pakai neingailut na,",
+      "Twipi bangin ahung long ,",
+      "Eina chupjinge michonse lamvai kei,",
+      "Pakai chu ei huhhingpu,",
+      "Kakipana seijou lou,",
+      "Chonset na thidin hinna eihung pei."
+    ],
+    [
+      "Leiset na ka dam sung hin,",
+      "Umdan je ka he thempoi,",
+      "Nitin’a kalson dan ding kahethem poi,",
+      "Ka ngailut ka Lal nunnem,",
+      "Na khut in neituh jingin,",
+      "Ka lamthom tin’a Nang hung ding jing in."
+    ],
+    [
+      "O Pakai ka damsung hi,",
+      "Hi kolla alep teng le,",
+      "Mi hangsan Martyr bangin mollep kanom,",
+      "Hansan na le hatna din,",
+      "Lhagao vin neivon in lang,",
+      "Neiching jingin thichan a gin umdin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 101 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O eingailua Ka Pakai,",
+    "Kapum in ka hung kipei,",
+    "Kei mi chonse neiman nom pou le,",
+    "Katahsa ka hinna le ,",
+    "Ka hatna kalung thim toh,",
+    "Thichan geija dingdet din ka hung kipei."
+  ],
+  "chorusAfterEachVerse": true,
+  "status": "active"
+}

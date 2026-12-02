@@ -1,0 +1,40 @@
+{
+  "id": "t0431",
+  "work": {
+    "title": "LUNGSET NA KHANG BEIVAH DING AHITAI"
+  },
+  "language": "thadou",
+  "title": "LUNGSET NA KHANG BEIVAH DING AHITAI",
+  "firstLine": "Lungset na khang beivah ding ahitai,",
+  "verses": [
+    [
+      "Lungset na khang beivah ding ahitai,",
+      "Leiset hinkho nitin’in akem jing,",
+      "Phat le nikhon nangma ngah pon’a te,",
+      "Lungset na khang beiding kon ahitai"
+    ],
+    [
+      "Pakai nikho koiham ahe them ding,",
+      "Chom lou-va mitphet kah a hung jeng thei,",
+      "Koiham Pakai nikho ahethem ding,",
+      "Phat le nikhon nangma ngah pon nate."
+    ],
+    [
+      "Lungset na khang na phat hoilai sung in,",
+      "Na Christian hinkho chu kisem phat in,",
+      "Na dinna mun Pakai hong sung hinam?",
+      "Lungset na khang beiding kon ahitai."
+    ]
+  ],
+  "source": "Houbungla, hymn 431 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kigei tem’un Sopi kigel tem’un,",
+    "Lungset na khang hi hung bei jeng taleh,",
+    "Mitheng kilhen nikho hung lhung taleh,",
+    "Nathun nang them nachan na ding em?"
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A",
+  "status": "active"
+}

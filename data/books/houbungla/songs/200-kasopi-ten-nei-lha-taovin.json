@@ -1,0 +1,46 @@
+{
+  "id": "t0200",
+  "work": {
+    "title": "KASOPI TEN NEI LHA TAOVIN"
+  },
+  "language": "thadou",
+  "title": "KASOPI TEN NEI LHA TAOVIN",
+  "firstLine": "Ka sopiten neilha tauvin,",
+  "verses": [
+    [
+      "Ka sopiten neilha tauvin,",
+      "Van gam jonin che tange;",
+      "Vannoi leiset’a um laiya,",
+      "Ka nga jing van in nom chu."
+    ],
+    [
+      "Van gam kal masa Jesu chun,",
+      "Ka umna ding mun asem'e;",
+      "Tun eikouve chua cheng din,",
+      "Kipah tah-in che tange."
+    ],
+    [
+      "Chonset dim vannoija hin,",
+      "Gim hesoh kachai tai tun;",
+      "Ka Pathen in sem’a cheng ting,",
+      "Nop kem louva cheng tange."
+    ],
+    [
+      "Lunghel lou jenun sopite,",
+      "Leiya kimu hih jongleu;",
+      "Ni khat van in nom’a thon moa,",
+      "Ikimu to kit tei diu."
+    ]
+  ],
+  "source": "Houbungla, hymn 200 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka van in nom ka van in nom,",
+    "Tonsot’a hinna nop kem kit louna;",
+    "Neisol tauvin lunglhai sel’in",
+    "Nei lha tauvin sopiten."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭ m",
+  "status": "active"
+}

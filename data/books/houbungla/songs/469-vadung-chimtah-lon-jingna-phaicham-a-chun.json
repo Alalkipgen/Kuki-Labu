@@ -1,0 +1,40 @@
+{
+  "id": "t0469",
+  "work": {
+    "title": "VADUNG CHIMTAH LON JINGNA PHAICHAM A CHUN"
+  },
+  "language": "thadou",
+  "title": "VADUNG CHIMTAH LON JINGNA PHAICHAM A CHUN",
+  "firstLine": "Vadung chimtah Ion jingna phaicham’a chun,",
+  "verses": [
+    [
+      "Vadung chimtah Ion jingna phaicham’a chun,",
+      "Lhandampu Jesun eipuinai kei che ding,",
+      "Aban jal’in twikhanglen a hijong le,",
+      "Cheng e kipah in amangsa holdoh din."
+    ],
+    [
+      "Pohgih pum hihen genthei pet hijong le,",
+      "Kelngoi gam mang sate ho chu holdoh in,",
+      "Hesohna hihen kipana hijong le,",
+      "Pakai toh kilhon khom tange chung gam’a."
+    ],
+    [
+      "Lhandampun eipui hoichan gam hijong le,",
+      "Kipana le genthei na a thoh hat ding,",
+      "Aman lung mon’a lampi dih chu ahei,",
+      "Nisa bang a vah innom hoitah gam chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 469 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lhandampun eipui nai,",
+    "Jui jing e kipah in,",
+    "Mi lungset Pakai puina,",
+    "Kipah a jui ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭. m",
+  "status": "active"
+}

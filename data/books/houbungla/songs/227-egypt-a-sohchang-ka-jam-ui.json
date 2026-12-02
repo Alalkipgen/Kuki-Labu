@@ -1,0 +1,46 @@
+{
+  "id": "t0227",
+  "work": {
+    "title": "EGYPT A SOHCHANG KA JAM UI"
+  },
+  "language": "thadou",
+  "title": "EGYPT A SOHCHANG KA JAM UI",
+  "firstLine": "Egypt’a sohchang ka jamui,",
+  "verses": [
+    [
+      "Egypt’a sohchang ka jamui,",
+      "Ka Pakaiyu thun ka nungung;",
+      "Lhagao le Athun eipuiyun,",
+      "Canaan gam nom jon kahiuve."
+    ],
+    [
+      "Gamthip go lai jot kahiuve,",
+      "Pakaiyin eipuidih jing diu;",
+      "Ei umpiu het nan sun le mei,",
+      "Jan le meikongin eipuiyui."
+    ],
+    [
+      "Songpi kivo chun eihoiyun,",
+      "Ngaichat tah hin twi eipeuve;",
+      "Van’a kon Manna eipeuve,",
+      "Lhagao gilkel eivah vauve."
+    ],
+    [
+      "Luipi gal ka kai tengu leh,",
+      "Akom’a um mithengte chun;",
+      "Nomtah a eina lamto diu,",
+      "Pakai chenna Canaan gama."
+    ]
+  ],
+  "source": "Houbungla, hymn 227 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gamtheng jon kholjin kahiuve,",
+    "Canaan gam nom jon kahiuve;",
+    "Pathen puile jing kahiuve,",
+    "Lamkim geina lai kahiuve."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

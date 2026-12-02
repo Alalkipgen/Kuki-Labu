@@ -1,0 +1,46 @@
+{
+  "id": "t0563",
+  "work": {
+    "title": "JAN LUNGJIN UM ZION"
+  },
+  "language": "thadou",
+  "title": "JAN LUNGJIN UM ZION",
+  "firstLine": "Jan lungjin um Zion indan sung a,",
+  "verses": [
+    [
+      "Jan lungjin um Zion indan sung a,",
+      "Pakai jin Athisan ahom’e,",
+      "Hiti chun lungdon meipi ajinge,",
+      "Ka Pakai lungset um akap’e."
+    ],
+    [
+      "Jerusalem kulpi kul pam lam’a,",
+      "Themgao thidan ahipoi tiuvin,",
+      "O hinve tem tan Calvary lhang chu,",
+      "Mipi lah'a Ka Pakai kamui."
+    ],
+    [
+      "Vetan Calvary lhang alhut maidiu,",
+      "Ahitai i-kalo diu hitam?",
+      "O Ka Pakai nahung kit lou ding ham,",
+      "Namun ding chu Calvary hitam?"
+    ],
+    [
+      "Hin sumil pong e Ka Pakai Jesu,",
+      "Calvary lam hinve jing nange,",
+      "Ka dinga nathoh na kalung sung a,",
+      "Ka laicha geijin he jing nange."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 46 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "O nangho Jerusalem mite,",
+    "Alungset na chan chu he jingun,",
+    "Nanat nau jouse adamsah jeh chun,",
+    "Alung donna chu hailou jen un."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No. 46.",
+  "status": "active"
+}

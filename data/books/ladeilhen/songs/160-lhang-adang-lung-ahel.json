@@ -1,0 +1,46 @@
+{
+  "id": "t0677",
+  "work": {
+    "title": "LHANG ADANG, LUNG AHEL"
+  },
+  "language": "thadou",
+  "title": "LHANG ADANG, LUNG AHEL",
+  "firstLine": "Lhang adang, lung ahel tangeiye,",
+  "verses": [
+    [
+      "Lhang adang, lung ahel tangeiye,",
+      "Khennan golte mol alep tai;",
+      "Ichan cheh-a lung lhaisel’in,",
+      "Pakaiyin hihen tin eitem."
+    ],
+    [
+      "Lung khat cheh in ileng nan jong,",
+      "I-kikhennau phat alhing tai;",
+      "Na khankho le nathil bol ho,",
+      "Lhangai tah in kei hon kamui."
+    ],
+    [
+      "Tahsan lung khat in lengleu hen,",
+      "Leng gam loupi gamthah chang din;",
+      "Zion pah i-kijep nadiu,",
+      "Tonsot khopi gam i-lo diu."
+    ],
+    [
+      "Phat chun eituhdau cheh hen lang,",
+      "Leng khopi tol gal monna chu;",
+      "Calvary lungsetna jal’in,",
+      "Lhandampu la'n vahchoi taute."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 160 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Damsel chan o sopite ho,",
+    "Abangkhat vang molkal tante;",
+    "I-kimu kit phat tengule,",
+    "O goldeite kim taponte."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.223",
+  "status": "active"
+}

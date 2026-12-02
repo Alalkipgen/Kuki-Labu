@@ -1,0 +1,44 @@
+{
+  "id": "t0161",
+  "work": {
+    "title": "O NGEI TAH IN SAKIT TEM IN"
+  },
+  "language": "thadou",
+  "title": "O NGEI TAH IN SAKIT TEM IN",
+  "firstLine": "O ngeitah in sakit tem’in,",
+  "verses": [
+    [
+      "O ngeitah in sakit tem’in,",
+      "Hinna le nopna thu;",
+      "Hi thu chu kei eihil beuvin,",
+      "Hinna le nopna thu;",
+      "Hiche Pathen thu hin,",
+      "Phatna thu eihil’e."
+    ],
+    [
+      "Jesun mijouse ahom’e,",
+      "Hinna le nopna thu;",
+      "Ngai-jin nalung hongun sangun,",
+      "Hinna le nopna thu;",
+      "Man beiyin ahome,",
+      "Vanna lut theina din."
+    ],
+    [
+      "Hibang hinna thupha kidang,",
+      "Hinna le nopna thu;",
+      "Ka jah man kei kalung monge,",
+      "Hinna le nopna thu;",
+      "Jesu bou mi huhhing,",
+      "Lungmon konna ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 161 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Thu ngei chungnung thu kidang tah,",
+    "Hinna le nopna thu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G, m",
+  "status": "active"
+}

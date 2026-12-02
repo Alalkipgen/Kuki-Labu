@@ -1,0 +1,40 @@
+{
+  "id": "t0235",
+  "work": {
+    "title": "KA THOHGIM LEISET THUNOH KACHAI TENG"
+  },
+  "language": "thadou",
+  "title": "KA THOHGIM LEISET THUNOH KACHAI TENG",
+  "firstLine": "Ka thohgim leiset thunoh kachai teng,",
+  "verses": [
+    [
+      "Ka thohgim leiset thunoh kachai teng,",
+      "Bit keiya kei vangam nom lhungta ding;",
+      "Ka ngaitah ka-Pakai koma cheng ding,",
+      "Tonsot khang geiya loupina hi ding."
+    ],
+    [
+      "Eiholna kemlou lungset kamu teng,",
+      "Van mun nom loupi kachan ding keima;",
+      "Amai vejinga mu jing ding keima,",
+      "Tonsot khang geiya loupina hiding."
+    ],
+    [
+      "Che masa golngai cheng kamusoh ding,",
+      "Kipa le thanopna twilong bang ding;",
+      "Pakai yin nuiheova eilamto ding,",
+      "Tonsot mun geiya jong."
+    ]
+  ],
+  "source": "Houbungla, hymn 235 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hichu ka loupina hi ding,",
+    "Loupina ding, loupina ding;",
+    "Alungset vanga Amai kamu teng,",
+    "Hichu ka dinga loupina hi ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is B♭. sₗ",
+  "status": "active"
+}

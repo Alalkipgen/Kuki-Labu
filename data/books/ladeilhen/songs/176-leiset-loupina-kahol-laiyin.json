@@ -1,0 +1,41 @@
+{
+  "id": "t0693",
+  "work": {
+    "title": "LEISET LOUPINA KAHOL LAIYIN."
+  },
+  "language": "thadou",
+  "title": "LEISET LOUPINA KAHOL LAIYIN.",
+  "firstLine": "Leiset loupina kahol laiyin,",
+  "verses": [
+    [
+      "Leiset loupina kahol laiyin,",
+      "Kalung sunga kon thu hinsei chu;",
+      "Lamvai nang hung kile tan eiti."
+    ],
+    [
+      "Gentheiyin lamvai jeng tajong leng,",
+      "Nang ngailutna kon ol ka hitai;",
+      "Leiset lung ngaina ken mil tange."
+    ],
+    [
+      "O! Lhandampu tun kahin kouve,",
+      "Ka hinna abonchan Nang kapei;",
+      "Nei mangchan Pakai nakin na din."
+    ],
+    [
+      "Tun vang leiset thil nuse tang ting,",
+      "Ka Pakai nahinna thu jeng bou;",
+      "Jailan sachoi le tange kumkhon."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 176 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Ka Pakai tailou ken monpi neilou,",
+    "Kalamvaina a kon eihun tem!",
+    "Pakai Nang tailou monna umlou."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.312",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0613",
+  "work": {
+    "title": "KAHIN JON’E SALEM KHO CHU"
+  },
+  "language": "thadou",
+  "title": "KAHIN JON’E SALEM KHO CHU",
+  "firstLine": "Kahin jon’e Salem kho chu,",
+  "verses": [
+    [
+      "Kahin jon’e Salem kho chu,",
+      "Lungdon umlouna gam nom chu,",
+      "Kinem in kahin jon jing e,",
+      "Pakai kei ding a mun ong nam?"
+    ],
+    [
+      "Tonsot hinna thing lim noija,",
+      "Van Mitheng te chu aleng ui,",
+      "Set genthei jin eijui jinge,",
+      "Neisumil lou jen in Pakai."
+    ],
+    [
+      "Hinna Pakai ka hin bel’e,",
+      "Kama lungdon meipi ajing,",
+      "Van le leiset kah a hin O,",
+      "Nang lou vin hung lhung jou pong e."
+    ],
+    [
+      "Kama thina Jordan len in,",
+      "Nang gal hinna gamvah nahi,",
+      "Van gam kahung lhun jou na din,",
+      "O Van Lhagao neipui hoijin."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 96 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lungdon puldou vin kavah lei,",
+    "Kava veina leiset ahin,",
+    "Van gam kaina Nang bou nahije,",
+    "Van Lal Pakai nei dalha lou jen in."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.39",
+  "status": "active"
+}

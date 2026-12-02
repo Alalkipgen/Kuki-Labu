@@ -1,0 +1,46 @@
+{
+  "id": "t0390",
+  "work": {
+    "title": "LUNG DONNA SET KINGAI DAM TA"
+  },
+  "language": "thadou",
+  "title": "LUNG DONNA SET KINGAI DAM TA",
+  "firstLine": "Lungdonna set kingaidam ta,",
+  "verses": [
+    [
+      "Lungdonna set kingaidam ta,",
+      "Lungdong kit da tan;",
+      "Imutna kon hung thoudoh-in,",
+      "Na lungkot hongin."
+    ],
+    [
+      "Lhandampun nakaihoi jing nai,",
+      "Lungdong kit datan;",
+      "Tun lungset’in nangma nakou,",
+      "Nalung kot hongin."
+    ],
+    [
+      "Gospel’in nangma nakou jing,",
+      "Lungdong kit datan;",
+      "Lhatdamna chamkim mu dingin,",
+      "Nalung kot hongin."
+    ],
+    [
+      "Kipanan tantih nei talou.",
+      "Lungdong kit datan;",
+      "Cham lenna a din nakou jing,",
+      "Nalung kot hongin."
+    ]
+  ],
+  "source": "Houbungla, hymn 390 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Hinna thaomei avah lai hin,",
+    "Pathen lung alhaipet cha hin;",
+    "Kiheiyin Alungsetna a,",
+    "Ki-nemin umin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭ m",
+  "status": "active"
+}

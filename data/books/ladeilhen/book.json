@@ -1,0 +1,884 @@
+{
+  "book": "ladeilhen",
+  "title": "Ladeilhen",
+  "edition": "Printed edition not yet recorded; converted from owner-provided JSON (2026-12-02)",
+  "rightsStatus": "unsettled",
+  "entries": [
+    {
+      "number": 1,
+      "songId": "t0518"
+    },
+    {
+      "number": 2,
+      "songId": "t0519"
+    },
+    {
+      "number": 3,
+      "songId": "t0520"
+    },
+    {
+      "number": 4,
+      "songId": "t0521"
+    },
+    {
+      "number": 5,
+      "songId": "t0522"
+    },
+    {
+      "number": 6,
+      "songId": "t0523"
+    },
+    {
+      "number": 7,
+      "songId": "t0524"
+    },
+    {
+      "number": 8,
+      "songId": "t0525"
+    },
+    {
+      "number": 9,
+      "songId": "t0526"
+    },
+    {
+      "number": 10,
+      "songId": "t0527"
+    },
+    {
+      "number": 11,
+      "songId": "t0528"
+    },
+    {
+      "number": 12,
+      "songId": "t0529"
+    },
+    {
+      "number": 13,
+      "songId": "t0530"
+    },
+    {
+      "number": 14,
+      "songId": "t0531"
+    },
+    {
+      "number": 15,
+      "songId": "t0532"
+    },
+    {
+      "number": 16,
+      "songId": "t0533"
+    },
+    {
+      "number": 17,
+      "songId": "t0534"
+    },
+    {
+      "number": 18,
+      "songId": "t0535"
+    },
+    {
+      "number": 19,
+      "songId": "t0536"
+    },
+    {
+      "number": 20,
+      "songId": "t0537"
+    },
+    {
+      "number": 21,
+      "songId": "t0538"
+    },
+    {
+      "number": 22,
+      "songId": "t0539"
+    },
+    {
+      "number": 23,
+      "songId": "t0540"
+    },
+    {
+      "number": 24,
+      "songId": "t0541"
+    },
+    {
+      "number": 25,
+      "songId": "t0542"
+    },
+    {
+      "number": 26,
+      "songId": "t0543"
+    },
+    {
+      "number": 27,
+      "songId": "t0544"
+    },
+    {
+      "number": 28,
+      "songId": "t0545"
+    },
+    {
+      "number": 29,
+      "songId": "t0546"
+    },
+    {
+      "number": 30,
+      "songId": "t0547"
+    },
+    {
+      "number": 31,
+      "songId": "t0548"
+    },
+    {
+      "number": 32,
+      "songId": "t0549"
+    },
+    {
+      "number": 33,
+      "songId": "t0550"
+    },
+    {
+      "number": 34,
+      "songId": "t0551"
+    },
+    {
+      "number": 35,
+      "songId": "t0552"
+    },
+    {
+      "number": 36,
+      "songId": "t0553"
+    },
+    {
+      "number": 37,
+      "songId": "t0554"
+    },
+    {
+      "number": 38,
+      "songId": "t0555"
+    },
+    {
+      "number": 39,
+      "songId": "t0556"
+    },
+    {
+      "number": 40,
+      "songId": "t0557"
+    },
+    {
+      "number": 41,
+      "songId": "t0558"
+    },
+    {
+      "number": 42,
+      "songId": "t0559"
+    },
+    {
+      "number": 43,
+      "songId": "t0560"
+    },
+    {
+      "number": 44,
+      "songId": "t0561"
+    },
+    {
+      "number": 45,
+      "songId": "t0562"
+    },
+    {
+      "number": 46,
+      "songId": "t0563"
+    },
+    {
+      "number": 47,
+      "songId": "t0564"
+    },
+    {
+      "number": 48,
+      "songId": "t0565"
+    },
+    {
+      "number": 49,
+      "songId": "t0566"
+    },
+    {
+      "number": 50,
+      "songId": "t0567"
+    },
+    {
+      "number": 51,
+      "songId": "t0568"
+    },
+    {
+      "number": 52,
+      "songId": "t0569"
+    },
+    {
+      "number": 53,
+      "songId": "t0570"
+    },
+    {
+      "number": 54,
+      "songId": "t0571"
+    },
+    {
+      "number": 55,
+      "songId": "t0572"
+    },
+    {
+      "number": 56,
+      "songId": "t0573"
+    },
+    {
+      "number": 57,
+      "songId": "t0574"
+    },
+    {
+      "number": 58,
+      "songId": "t0575"
+    },
+    {
+      "number": 59,
+      "songId": "t0576"
+    },
+    {
+      "number": 60,
+      "songId": "t0577"
+    },
+    {
+      "number": 61,
+      "songId": "t0578"
+    },
+    {
+      "number": 62,
+      "songId": "t0579"
+    },
+    {
+      "number": 63,
+      "songId": "t0580"
+    },
+    {
+      "number": 64,
+      "songId": "t0581"
+    },
+    {
+      "number": 65,
+      "songId": "t0582"
+    },
+    {
+      "number": 66,
+      "songId": "t0583"
+    },
+    {
+      "number": 67,
+      "songId": "t0584"
+    },
+    {
+      "number": 68,
+      "songId": "t0585"
+    },
+    {
+      "number": 69,
+      "songId": "t0586"
+    },
+    {
+      "number": 70,
+      "songId": "t0587"
+    },
+    {
+      "number": 71,
+      "songId": "t0588"
+    },
+    {
+      "number": 72,
+      "songId": "t0589"
+    },
+    {
+      "number": 73,
+      "songId": "t0590"
+    },
+    {
+      "number": 74,
+      "songId": "t0591"
+    },
+    {
+      "number": 75,
+      "songId": "t0592"
+    },
+    {
+      "number": 76,
+      "songId": "t0593"
+    },
+    {
+      "number": 77,
+      "songId": "t0594"
+    },
+    {
+      "number": 78,
+      "songId": "t0595"
+    },
+    {
+      "number": 79,
+      "songId": "t0596"
+    },
+    {
+      "number": 80,
+      "songId": "t0597"
+    },
+    {
+      "number": 81,
+      "songId": "t0598"
+    },
+    {
+      "number": 82,
+      "songId": "t0599"
+    },
+    {
+      "number": 83,
+      "songId": "t0600"
+    },
+    {
+      "number": 84,
+      "songId": "t0601"
+    },
+    {
+      "number": 85,
+      "songId": "t0602"
+    },
+    {
+      "number": 86,
+      "songId": "t0603"
+    },
+    {
+      "number": 87,
+      "songId": "t0604"
+    },
+    {
+      "number": 88,
+      "songId": "t0605"
+    },
+    {
+      "number": 89,
+      "songId": "t0606"
+    },
+    {
+      "number": 90,
+      "songId": "t0607"
+    },
+    {
+      "number": 91,
+      "songId": "t0608"
+    },
+    {
+      "number": 92,
+      "songId": "t0609"
+    },
+    {
+      "number": 93,
+      "songId": "t0610"
+    },
+    {
+      "number": 94,
+      "songId": "t0611"
+    },
+    {
+      "number": 95,
+      "songId": "t0612"
+    },
+    {
+      "number": 96,
+      "songId": "t0613"
+    },
+    {
+      "number": 97,
+      "songId": "t0614"
+    },
+    {
+      "number": 98,
+      "songId": "t0615"
+    },
+    {
+      "number": 99,
+      "songId": "t0616"
+    },
+    {
+      "number": 100,
+      "songId": "t0617"
+    },
+    {
+      "number": 101,
+      "songId": "t0618"
+    },
+    {
+      "number": 102,
+      "songId": "t0619"
+    },
+    {
+      "number": 103,
+      "songId": "t0620"
+    },
+    {
+      "number": 104,
+      "songId": "t0621"
+    },
+    {
+      "number": 105,
+      "songId": "t0622"
+    },
+    {
+      "number": 106,
+      "songId": "t0623"
+    },
+    {
+      "number": 107,
+      "songId": "t0624"
+    },
+    {
+      "number": 108,
+      "songId": "t0625"
+    },
+    {
+      "number": 109,
+      "songId": "t0626"
+    },
+    {
+      "number": 110,
+      "songId": "t0627"
+    },
+    {
+      "number": 111,
+      "songId": "t0628"
+    },
+    {
+      "number": 112,
+      "songId": "t0629"
+    },
+    {
+      "number": 113,
+      "songId": "t0630"
+    },
+    {
+      "number": 114,
+      "songId": "t0631"
+    },
+    {
+      "number": 115,
+      "songId": "t0632"
+    },
+    {
+      "number": 116,
+      "songId": "t0633"
+    },
+    {
+      "number": 117,
+      "songId": "t0634"
+    },
+    {
+      "number": 118,
+      "songId": "t0635"
+    },
+    {
+      "number": 119,
+      "songId": "t0636"
+    },
+    {
+      "number": 120,
+      "songId": "t0637"
+    },
+    {
+      "number": 121,
+      "songId": "t0638"
+    },
+    {
+      "number": 122,
+      "songId": "t0639"
+    },
+    {
+      "number": 123,
+      "songId": "t0640"
+    },
+    {
+      "number": 124,
+      "songId": "t0641"
+    },
+    {
+      "number": 125,
+      "songId": "t0642"
+    },
+    {
+      "number": 126,
+      "songId": "t0643"
+    },
+    {
+      "number": 127,
+      "songId": "t0644"
+    },
+    {
+      "number": 128,
+      "songId": "t0645"
+    },
+    {
+      "number": 129,
+      "songId": "t0646"
+    },
+    {
+      "number": 130,
+      "songId": "t0647"
+    },
+    {
+      "number": 131,
+      "songId": "t0648"
+    },
+    {
+      "number": 132,
+      "songId": "t0649"
+    },
+    {
+      "number": 133,
+      "songId": "t0650"
+    },
+    {
+      "number": 134,
+      "songId": "t0651"
+    },
+    {
+      "number": 135,
+      "songId": "t0652"
+    },
+    {
+      "number": 136,
+      "songId": "t0653"
+    },
+    {
+      "number": 137,
+      "songId": "t0654"
+    },
+    {
+      "number": 138,
+      "songId": "t0655"
+    },
+    {
+      "number": 139,
+      "songId": "t0656"
+    },
+    {
+      "number": 140,
+      "songId": "t0657"
+    },
+    {
+      "number": 141,
+      "songId": "t0658"
+    },
+    {
+      "number": 142,
+      "songId": "t0659"
+    },
+    {
+      "number": 143,
+      "songId": "t0660"
+    },
+    {
+      "number": 144,
+      "songId": "t0661"
+    },
+    {
+      "number": 145,
+      "songId": "t0662"
+    },
+    {
+      "number": 146,
+      "songId": "t0663"
+    },
+    {
+      "number": 147,
+      "songId": "t0664"
+    },
+    {
+      "number": 148,
+      "songId": "t0665"
+    },
+    {
+      "number": 149,
+      "songId": "t0666"
+    },
+    {
+      "number": 150,
+      "songId": "t0667"
+    },
+    {
+      "number": 151,
+      "songId": "t0668"
+    },
+    {
+      "number": 152,
+      "songId": "t0669"
+    },
+    {
+      "number": 153,
+      "songId": "t0670"
+    },
+    {
+      "number": 154,
+      "songId": "t0671"
+    },
+    {
+      "number": 155,
+      "songId": "t0672"
+    },
+    {
+      "number": 156,
+      "songId": "t0673"
+    },
+    {
+      "number": 157,
+      "songId": "t0674"
+    },
+    {
+      "number": 158,
+      "songId": "t0675"
+    },
+    {
+      "number": 159,
+      "songId": "t0676"
+    },
+    {
+      "number": 160,
+      "songId": "t0677"
+    },
+    {
+      "number": 161,
+      "songId": "t0678"
+    },
+    {
+      "number": 162,
+      "songId": "t0679"
+    },
+    {
+      "number": 163,
+      "songId": "t0680"
+    },
+    {
+      "number": 164,
+      "songId": "t0681"
+    },
+    {
+      "number": 165,
+      "songId": "t0682"
+    },
+    {
+      "number": 166,
+      "songId": "t0683"
+    },
+    {
+      "number": 167,
+      "songId": "t0684"
+    },
+    {
+      "number": 168,
+      "songId": "t0685"
+    },
+    {
+      "number": 169,
+      "songId": "t0686"
+    },
+    {
+      "number": 170,
+      "songId": "t0687"
+    },
+    {
+      "number": 171,
+      "songId": "t0688"
+    },
+    {
+      "number": 172,
+      "songId": "t0689"
+    },
+    {
+      "number": 173,
+      "songId": "t0690"
+    },
+    {
+      "number": 174,
+      "songId": "t0691"
+    },
+    {
+      "number": 175,
+      "songId": "t0692"
+    },
+    {
+      "number": 176,
+      "songId": "t0693"
+    },
+    {
+      "number": 177,
+      "songId": "t0694"
+    },
+    {
+      "number": 178,
+      "songId": "t0695"
+    },
+    {
+      "number": 179,
+      "songId": "t0696"
+    },
+    {
+      "number": 180,
+      "songId": "t0697"
+    },
+    {
+      "number": 181,
+      "songId": "t0698"
+    },
+    {
+      "number": 182,
+      "songId": "t0699"
+    },
+    {
+      "number": 183,
+      "songId": "t0700"
+    },
+    {
+      "number": 184,
+      "songId": "t0701"
+    },
+    {
+      "number": 185,
+      "songId": "t0702"
+    },
+    {
+      "number": 186,
+      "songId": "t0703"
+    },
+    {
+      "number": 187,
+      "songId": "t0704"
+    },
+    {
+      "number": 188,
+      "songId": "t0705"
+    },
+    {
+      "number": 189,
+      "songId": "t0706"
+    },
+    {
+      "number": 190,
+      "songId": "t0707"
+    },
+    {
+      "number": 191,
+      "songId": "t0708"
+    },
+    {
+      "number": 192,
+      "songId": "t0709"
+    },
+    {
+      "number": 193,
+      "songId": "t0710"
+    },
+    {
+      "number": 194,
+      "songId": "t0711"
+    },
+    {
+      "number": 195,
+      "songId": "t0712"
+    },
+    {
+      "number": 196,
+      "songId": "t0713"
+    },
+    {
+      "number": 197,
+      "songId": "t0714"
+    },
+    {
+      "number": 198,
+      "songId": "t0715"
+    },
+    {
+      "number": 199,
+      "songId": "t0716"
+    },
+    {
+      "number": 200,
+      "songId": "t0717"
+    },
+    {
+      "number": 201,
+      "songId": "t0718"
+    },
+    {
+      "number": 202,
+      "songId": "t0719"
+    },
+    {
+      "number": 203,
+      "songId": "t0720"
+    },
+    {
+      "number": 204,
+      "songId": "t0721"
+    },
+    {
+      "number": 205,
+      "songId": "t0722"
+    },
+    {
+      "number": 206,
+      "songId": "t0723"
+    },
+    {
+      "number": 207,
+      "songId": "t0724"
+    },
+    {
+      "number": 208,
+      "songId": "t0725"
+    },
+    {
+      "number": 209,
+      "songId": "t0726"
+    },
+    {
+      "number": 210,
+      "songId": "t0727"
+    },
+    {
+      "number": 211,
+      "songId": "t0728"
+    },
+    {
+      "number": 212,
+      "songId": "t0729"
+    },
+    {
+      "number": 213,
+      "songId": "t0730"
+    },
+    {
+      "number": 214,
+      "songId": "t0731"
+    },
+    {
+      "number": 215,
+      "songId": "t0732"
+    },
+    {
+      "number": 216,
+      "songId": "t0733"
+    },
+    {
+      "number": 217,
+      "songId": "t0734"
+    },
+    {
+      "number": 218,
+      "songId": "t0735"
+    },
+    {
+      "number": 219,
+      "songId": "t0736"
+    }
+  ]
+}

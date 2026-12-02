@@ -1,0 +1,45 @@
+{
+  "id": "t0274",
+  "work": {
+    "title": "KA NGAI NOM'E CHRISTA THUSIM"
+  },
+  "language": "thadou",
+  "title": "KA NGAI NOM'E CHRISTA THUSIM",
+  "firstLine": "Ka ngai nom’e Christa thusim,",
+  "verses": [
+    [
+      "Ka ngai nom’e Christa thusim,",
+      "Mihem alungset na thusim,",
+      "Ami huhhing thusim kidang,",
+      "Lungset jal’in keidin athi."
+    ],
+    [
+      "Ka ngai nom’e Christa thusim,",
+      "Athen le aloupina chu,",
+      "Pathen lhagao vin eihil in,",
+      "Ka lung sung a hin cheng jing hen."
+    ],
+    [
+      "Ka ngai nom’e Christa thusim,",
+      "Pakai toh kilhon khom kahi,",
+      "Amun tin’a a aw kajai.",
+      "Tahsan det ding in eidei-je."
+    ],
+    [
+      "Ka ngai nom’e Christa thusim.",
+      "Ahao na le aloupina,",
+      "Aleng gam loupi khang tou ding,",
+      "Chamna Lengpa chu hung kit ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 274 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Christa thusim kidang, (2)",
+    "Ami huhhing thusim kidang,",
+    "Lungset jal’in keidin athi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is A♭. sₗ",
+  "status": "active"
+}

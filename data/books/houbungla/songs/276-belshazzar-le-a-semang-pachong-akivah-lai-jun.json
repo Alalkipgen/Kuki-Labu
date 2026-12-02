@@ -1,0 +1,46 @@
+{
+  "id": "t0276",
+  "work": {
+    "title": "BELSHAZZAR LE A SEMANG PACHONG AKIVAH LAI JUN"
+  },
+  "language": "thadou",
+  "title": "BELSHAZZAR LE A SEMANG PACHONG AKIVAH LAI JUN",
+  "firstLine": "Belshazar le asemang pachong akivah laiyun,",
+  "verses": [
+    [
+      "Belshazar le asemang pachong akivah laiyun,",
+      "Houin theng sana khon ho chu amangun ju adon’ui;",
+      "Ajan chun leng insunga mu kidangtah amuvin,",
+      "Inpi tijat in alotai, hichu Pathen khut ahi."
+    ],
+    [
+      "Sohchang Daniel mihang chu leng anga agadingin,",
+      "Lengpa khansetna lentah chu asosal’in aphoh tai;",
+      "Akisun chu asimin leng le mipi ngui jouta,",
+      "“Tua pat in lenggam abeitai; tin Daniel in ale tai”"
+    ],
+    [
+      "Pathen thaneina le hanna chu Daniel apei,",
+      "Tichun lung olmo louhel’in achenna Juda gam le;",
+      "Asohchanna gama jong milen le mineo anga,",
+      "A-Pathen khutsut asim thei banga, kisun chu ahi."
+    ],
+    [
+      "Hiche khut chun asun cheh eiho chonna jouse jong,",
+      "Milen le mineo mochanna phat hunglhung tei ding ahi;",
+      "Hijeh chun nang michonse lungheiyin Jesu anga,",
+      "Themmo nachan louna dingin pellin banga kisun chu."
+    ]
+  ],
+  "source": "Houbungla, hymn 276 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Bang sun chu Pathen khut ahi, (2 vei)",
+    "Akisun chu koiman helou;",
+    "Mijouse lungdong jouta,",
+    "Bang hinsun chu Pathen khut ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F.m.",
+  "status": "active"
+}

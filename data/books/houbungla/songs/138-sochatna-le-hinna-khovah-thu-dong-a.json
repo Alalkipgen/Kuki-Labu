@@ -1,0 +1,46 @@
+{
+  "id": "t0138",
+  "work": {
+    "title": "SOCHATNA LE HINNA KHOVAH THU DONG A"
+  },
+  "language": "thadou",
+  "title": "SOCHATNA LE HINNA KHOVAH THU DONG A",
+  "firstLine": "Sochatna le hinna khovah thu donga,",
+  "verses": [
+    [
+      "Sochatna le hinna khovah thu donga,",
+      "Vaipo khat jan’a Jesu henga ahung chun;",
+      "Jesun thudih tah in ana donbut’in,",
+      "“Pengthah kit’un” ati."
+    ],
+    [
+      "Jesun khuh a kon eihung lhatdoh nau hi,",
+      "Athu ngaitouvin mihem chapa chanu ten;",
+      "Hiche Thupha hi moh hisah hih hel’un,",
+      "Napen thah diu ahi."
+    ],
+    [
+      "Nangho vangam nom’a lutnom ho chengsen,",
+      "Eihuhhingnau Thupha hi kipa lan sauvin;",
+      "Tonsot mangmo hinkemlou nanei nomle,",
+      "Napen thah diu ahi."
+    ],
+    [
+      "Na lunga vangam nom chu namu nom le,",
+      "Kotpi hoi phunga chun nang na ngah jinguve;",
+      "Chuche gamnom hoi a chu nalut nom le,",
+      "Napen thah diu ahi."
+    ]
+  ],
+  "source": "Houbungla, hymn 138 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Napen thah diu ahi,",
+    "Napen thah diu ahi;",
+    "Kichen tah a kaseipeh nahi\" ati;",
+    "Napen thah diu ahi."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is E♭, d",
+  "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "t0244",
+  "work": {
+    "title": "JORDAN LUI KAM A KA DING E"
+  },
+  "language": "thadou",
+  "title": "JORDAN LUI KAM A KA DING E",
+  "firstLine": "Jordan luikama ka dinge,",
+  "verses": [
+    [
+      "Jordan luikama ka dinge,",
+      "Lhunkal ngahlel kahi;",
+      "Ka galdot’e Canaan gamnom,",
+      "Ka tonsot gam ding chu."
+    ],
+    [
+      "Chu gam nom hoitah chunga chun,",
+      "A ume vah kemlou;",
+      "Pathen le Chapan vai homin,",
+      "Jan muthim um talou."
+    ],
+    [
+      "I-tih le keijong ka lhungin,",
+      "Nun nom in kaleng dem;",
+      "I-tih le Pa mel chu kamun,",
+      "Alim’a ka ol dem."
+    ],
+    [
+      "Ka dim’e lung kipan leijah,",
+      "Kei cheng sot talou ding;",
+      "Jordan twipi soh jeng jong le,",
+      "Bit keiya kei kai ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 244 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Olle chu gam noma icholngah diu,",
+    "Luigal gam nom emhoi tah a chun;",
+    "Kelngoi nou le Mose la ngei chu sauhite,",
+    "Jesu koma ichen jing diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. d",
+  "status": "active"
+}

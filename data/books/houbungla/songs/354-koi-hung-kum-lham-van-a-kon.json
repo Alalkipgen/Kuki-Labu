@@ -1,0 +1,46 @@
+{
+  "id": "t0354",
+  "work": {
+    "title": "KOI HUNG KUM LHAM VAN A KON?"
+  },
+  "language": "thadou",
+  "title": "KOI HUNG KUM LHAM VAN A KON?",
+  "firstLine": "Koi hung kum lham van a kon ?",
+  "verses": [
+    [
+      "Koi hung kum lham van a kon ?",
+      "Eihuhhingpau Jesu;",
+      "Naosen’a hung peng koi ham?",
+      "Jesu eihuhhingpau."
+    ],
+    [
+      "Thingpel’a kithat koi ham?",
+      "Jesu eihuhhing pau;",
+      "Nang le kei ding’a hinna,",
+      "Jesu eihuhhingpau."
+    ],
+    [
+      "“Ngaidam nang’e” tia koi ham?",
+      "Jesu eihuhhingpau;",
+      "“Tahsanun hing’un” ati,",
+      "Jesu eihuhhingpau."
+    ],
+    [
+      "Tua chunga leng chang koi ham?",
+      "Jesu eihuhhingpau;",
+      "Athu ingai diu koi ham?",
+      "Jesu eihuhhingpau."
+    ]
+  ],
+  "source": "Houbungla, hymn 354 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Lim tah-in vahchoi cheh-un,",
+    "Sochatna ahin polhai;",
+    "Ama sang’a pha umlou,",
+    "Jesu eihuhhing pau."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is G. m",
+  "status": "active"
+}

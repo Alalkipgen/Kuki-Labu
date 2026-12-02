@@ -1,0 +1,84 @@
+{
+  "book": "lachom",
+  "title": "Lachom",
+  "edition": "Printed edition not yet recorded; converted from owner-provided JSON (2026-12-02)",
+  "rightsStatus": "unsettled",
+  "entries": [
+    {
+      "number": 1,
+      "songId": "t0737"
+    },
+    {
+      "number": 2,
+      "songId": "t0738"
+    },
+    {
+      "number": 3,
+      "songId": "t0739"
+    },
+    {
+      "number": 4,
+      "songId": "t0740"
+    },
+    {
+      "number": 5,
+      "songId": "t0741"
+    },
+    {
+      "number": 6,
+      "songId": "t0742"
+    },
+    {
+      "number": 7,
+      "songId": "t0743"
+    },
+    {
+      "number": 8,
+      "songId": "t0744"
+    },
+    {
+      "number": 9,
+      "songId": "t0745"
+    },
+    {
+      "number": 10,
+      "songId": "t0746"
+    },
+    {
+      "number": 11,
+      "songId": "t0747"
+    },
+    {
+      "number": 12,
+      "songId": "t0748"
+    },
+    {
+      "number": 13,
+      "songId": "t0749"
+    },
+    {
+      "number": 14,
+      "songId": "t0750"
+    },
+    {
+      "number": 15,
+      "songId": "t0751"
+    },
+    {
+      "number": 16,
+      "songId": "t0752"
+    },
+    {
+      "number": 17,
+      "songId": "t0753"
+    },
+    {
+      "number": 18,
+      "songId": "t0754"
+    },
+    {
+      "number": 19,
+      "songId": "t0755"
+    }
+  ]
+}

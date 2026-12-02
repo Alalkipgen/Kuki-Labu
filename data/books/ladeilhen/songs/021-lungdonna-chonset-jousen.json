@@ -1,0 +1,39 @@
+{
+  "id": "t0538",
+  "work": {
+    "title": "LUNGDONNA CHONSET JOUSEN"
+  },
+  "language": "thadou",
+  "title": "LUNGDONNA CHONSET JOUSEN",
+  "firstLine": "Lungdonna chonset jousen eibom’e,",
+  "verses": [
+    [
+      "Lungdonna chonset jousen eibom’e,",
+      "Thina lam’a puidin,",
+      "Tahsan in thina kanung ngat e,",
+      "Eilhandam pun eihin kou."
+    ],
+    [
+      "Kelngoinou lenna lhang chu kalhun teng,",
+      "Kipan eilam ton tin,",
+      "Thina Jordan lui kagal kaiteng,",
+      "Van golvahna lha ta ding."
+    ],
+    [
+      "Kipana tah lunggel’a kanei hi,",
+      "Jesun eipeh ahi,",
+      "Leiset kipana sang a lenjo,",
+      "Van kipana kanei tai."
+    ]
+  ],
+  "source": "Ladeilhen, hymn 21 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Kakipah tangeije tuvang in,",
+    "Lhandampu chonnem tah le milungset chun,",
+    "Ka Lhagao ahuhhing kittai."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "L.T. No.111",
+  "status": "active"
+}

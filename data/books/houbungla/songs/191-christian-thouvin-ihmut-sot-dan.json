@@ -1,0 +1,46 @@
+{
+  "id": "t0191",
+  "work": {
+    "title": "CHRISTIAN THOUVIN IHMUT SOT DAN"
+  },
+  "language": "thadou",
+  "title": "CHRISTIAN THOUVIN IHMUT SOT DAN",
+  "firstLine": "Christian thouvin imut sot dan,",
+  "verses": [
+    [
+      "Christian thouvin imut sot dan,",
+      "Lhagao mang ding don louvin;",
+      "Pakaiyin thu eipeh laiya,",
+      "I mohtou mai mai diu ham ?"
+    ],
+    [
+      "Huhhingpu ingailut nah em,",
+      "Athupeh init nah um ?",
+      "Inei jouseu iphalnah um ?",
+      "Athua inun lou diu ham ?"
+    ],
+    [
+      "Ama chu itahsan nah um ?",
+      "Ahil’a ichon nah um ?",
+      "Eiho Ama a ihiuve;",
+      "Na-natoh in phong cheh un."
+    ],
+    [
+      "Lallukhuh san itup uleh,",
+      "Cross nitin in puhite;",
+      "Gunchu tah-in na tongu te,",
+      "Phat achom ni anai tai."
+    ]
+  ],
+  "source": "Houbungla, hymn 191 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chen lang tongin tun panin,",
+    "Amangsa holdoh kit din;",
+    "Chonse muthim’a konin,",
+    "Golvahna a hin puiyin."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C, m",
+  "status": "active"
+}

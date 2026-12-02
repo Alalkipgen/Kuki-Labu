@@ -1,0 +1,44 @@
+{
+  "id": "t0316",
+  "work": {
+    "title": "GAL AKISAT GALSAT NA SUMKON AGINGE"
+  },
+  "language": "thadou",
+  "title": "GAL AKISAT GALSAT NA SUMKON AGINGE",
+  "firstLine": "Gal akisat galsatna sumkon aginge,",
+  "verses": [
+    [
+      "Gal akisat galsatna sumkon aginge,",
+      "Galvon vonun tin akisam soh tai;",
+      "Pakai sepai asang ajan akitol tai,",
+      "Christa galjo ding chu akilange."
+    ],
+    [
+      "Gal akisat, hungun sepai thudih panun,",
+      "Jehovah lamkaina kijou tei ding;",
+      "Pathen galvon lunghem louvin kivon cheh-un,",
+      "Athahatna jo ding hetsa ahi."
+    ],
+    [
+      "I-gal lamkai Pakai ahi kijou tei ding,",
+      "Galjo ding chu kichenin akilang;",
+      "Amin loupi agam tinin jabol cheh ding,",
+      "Kho hungvah a champi ni hung soh ding."
+    ]
+  ],
+  "source": "Houbungla, hymn 316 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Gal akisat’e, Christian sepai,",
+    "Kimaiton akisat’uve;",
+    "Galvon gin umtah akivon nuvin,",
+    "Se le pha kisat ni ahi;",
+    "Gal akisat’e lungkham hih-un,",
+    "Aloupina tuhdet jingin,",
+    "Pathen eilama panga ahile,",
+    "Akhon nia jo la isah diu."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C.s",
+  "status": "active"
+}

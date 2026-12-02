@@ -1,0 +1,46 @@
+{
+  "id": "t0302",
+  "work": {
+    "title": "CHU LUIGAL'A CHUN EIKOU VUI"
+  },
+  "language": "thadou",
+  "title": "CHU LUIGAL'A CHUN EIKOU VUI",
+  "firstLine": "Chu luigal’a chun eikouvui,",
+  "verses": [
+    [
+      "Chu luigal’a chun eikouvui,",
+      "Ka ngai chimlou goldei ten;",
+      "Amaho ken muloi tading,",
+      "Kikhen kit um talou ding."
+    ],
+    [
+      "Chu luigal’a chun eikouvui,",
+      "Eikounau O nem kajai;",
+      "Jing niso huilhi nem nung jing,",
+      "Kalung sunga aginge."
+    ],
+    [
+      "Chu luigal’a chun eikouvui,",
+      "Lungdon le jan um talou;",
+      "Jesu toh aleng khom’uve,",
+      "Avon’u pon bang vamleh."
+    ],
+    [
+      "Chu luigal’a Chun eikouvui,",
+      "Mitlha louvin eidot’ui;",
+      "“Chu luigal jon’in kahung tai”",
+      "Tin kalungin adonbut."
+    ]
+  ],
+  "source": "Houbungla, hymn 302 (owner-provided JSON, 2026-12-02)",
+  "proofread": 0,
+  "chorus": [
+    "Chu luigal gam nom hoi Eden,",
+    "In loupi em hoiya chun;",
+    "Vantil ten kei eipuitou ding,",
+    "Jesun eina lamto ding."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is F. s",
+  "status": "active"
+}
