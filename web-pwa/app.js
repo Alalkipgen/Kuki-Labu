@@ -63,7 +63,15 @@ function buildIndex(pack) {
         normLines: bodyLines.map(l => normalizeText(l, variants)),
         rawLines: bodyLines,
       };
-      entry.normBody = entry.normLines.join('\n');
+      // The body is normalized as ONE string over the joined lines,
+      // exactly as the app builds it (Normalize over the whole
+      // PackImporter.searchBodyText, writer names included): joining
+      // per-line results with '\n' would keep a phrase that spans a
+      // line break from ever matching, which the app does match.
+      const bodyText = writerNames.length
+        ? [...bodyLines, writerNames.join(' ')].join('\n')
+        : bodyLines.join('\n');
+      entry.normBody = normalizeText(bodyText, variants);
       entries.push(entry);
       byKey.set(entry.key, entry);
     }
