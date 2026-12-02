@@ -513,9 +513,11 @@ function openReader(key, opts) {
       v.appendChild(p);
     });
     body.appendChild(v);
-    if (song.chorus && song.chorusAfterEachVerse) body.appendChild(chorusBlock());
+    // Chorus placement mirrors the Android reader: after every verse
+    // when chorusAfterEachVerse, otherwise once after the first verse
+    // (the usual hymnal layout) — not after all verses.
+    if (song.chorus && (song.chorusAfterEachVerse || vi === 0)) body.appendChild(chorusBlock());
   });
-  if (song.chorus && !song.chorusAfterEachVerse) body.appendChild(chorusBlock());
   if (song.solfa) body.appendChild(el('p', 'meta', 'Solfa: ' + song.solfa));
   // In setlist play mode prev/next follow the setlist's play order
   // (over the entries still in the data); otherwise book order.

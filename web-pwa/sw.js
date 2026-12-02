@@ -15,12 +15,22 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './hymns-pack.json',
 ];
+// The pack is cached separately, best-effort: cache.addAll is atomic,
+// so one failed pack fetch must not fail the whole install and leave
+// the user with no offline shell at all (the fetch handler below can
+// still fill the pack in later, and stale-while-revalidate keeps it
+// fresh once cached).
+const DATA = ['./hymns-pack.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then(async cache => {
+        await cache.addAll(SHELL);
+        await cache.addAll(DATA).catch(() => {});
+      })
+      .then(() => self.skipWaiting())
   );
 });
 
