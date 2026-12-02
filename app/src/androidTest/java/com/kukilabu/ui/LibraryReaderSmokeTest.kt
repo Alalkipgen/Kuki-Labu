@@ -15,8 +15,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Compose UI smoke test (docs/HARNESS.md §1): with the bundled demo
- * pack imported on launch, the Library shows the sample book, hymn 1
+ * The Compose UI smoke test (docs/HARNESS.md §1): with the bundled
+ * pack imported on launch, the Library shows the first book, hymn 1
  * opens in the reader with its title and first verse line, favouriting
  * it there makes it appear under the Favourites tab. No sleeps — every
  * step waits on semantics.
@@ -60,9 +60,9 @@ class LibraryReaderSmokeTest {
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
-        const val BOOK_TITLE = "Sample Book (Demo)"
-        const val HYMN_TITLE = "Morning Praise (Sample)"
-        const val FIRST_VERSE_LINE = "Wake the morning with a song,"
+        const val BOOK_TITLE = "Houbungla"
+        const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val FIRST_VERSE_LINE = "Leiset chunga cheng mijousen"
         const val FAV_ADD = "Add to favourites"
         const val FAV_REMOVE = "Remove from favourites"
     }
