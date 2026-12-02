@@ -32,6 +32,7 @@
         <button type="button" id="sort-number" class="seg active">Number</button>
         <button type="button" id="sort-az" class="seg">A–Z</button>
       </div>
+      <button type="button" id="setlists-open" class="btn">Setlists</button>
       <button type="button" id="jump-open" class="btn">Go to number</button>
     </div>
     <ul id="hymn-list" class="list"></ul>
@@ -65,6 +66,31 @@
     <button type="button" id="history-clear" class="btn danger" hidden>Clear history</button>
   </section>
 
+  <!-- Setlists -->
+  <section id="view-setlists" class="view" hidden>
+    <div class="row-between">
+      <button type="button" id="setlists-back" class="btn small">← Library</button>
+      <button type="button" id="setlist-new" class="btn primary">New setlist</button>
+    </div>
+    <ul id="setlist-list" class="list"></ul>
+    <p id="setlists-empty" class="empty">No setlists yet. Make one for a
+    service, then add hymns to it from the reader.</p>
+  </section>
+
+  <!-- One setlist -->
+  <section id="view-setlist" class="view" hidden>
+    <button type="button" id="setlist-back" class="btn small">← Setlists</button>
+    <h2 id="setlist-name"></h2>
+    <div class="row">
+      <button type="button" id="setlist-play" class="btn primary">▶ Play</button>
+      <button type="button" id="setlist-rename" class="btn">Rename</button>
+      <button type="button" id="setlist-delete" class="btn danger">Delete</button>
+    </div>
+    <ul id="setlist-entries" class="list"></ul>
+    <p id="setlist-entries-empty" class="empty" hidden>No hymns in this
+    setlist yet. Open a hymn and tap “Add to setlist”.</p>
+  </section>
+
   <!-- Settings / About -->
   <section id="view-settings" class="view" hidden>
     <h2>Settings</h2>
@@ -94,9 +120,13 @@
 
   <!-- Reader -->
   <section id="view-reader" class="view" hidden>
-    <button type="button" id="reader-back" class="btn small">← Back</button>
+    <div class="row">
+      <button type="button" id="reader-back" class="btn small">← Back</button>
+      <button type="button" id="reader-add-setlist" class="btn small">Add to setlist</button>
+    </div>
     <h2 id="reader-heading"></h2>
     <p id="reader-meta" class="meta"></p>
+    <p id="reader-setlist-name" class="meta" hidden></p>
     <div id="reader-body" class="reader-body"></div>
     <div class="reader-bar">
       <button type="button" id="reader-prev" class="btn">← Prev</button>
@@ -114,6 +144,40 @@
   <button type="button" data-nav="favourites" class="tab">Favourites</button>
   <button type="button" data-nav="settings" class="tab">Settings</button>
 </nav>
+
+<dialog id="setlist-name-dialog">
+  <form method="dialog" id="setlist-name-form">
+    <label class="field"><span id="setlist-name-title">Setlist name</span>
+      <input id="setlist-name-input" type="text" autocomplete="off"
+             placeholder="e.g. Sunday morning">
+    </label>
+    <p id="setlist-name-error" class="error" hidden>Give the setlist a name.</p>
+    <div class="row">
+      <button type="button" id="setlist-name-cancel" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="setlist-delete-dialog">
+  <form method="dialog" id="setlist-delete-form">
+    <p>Delete <strong id="setlist-delete-name"></strong>? The hymns stay
+    in the book — only the list is removed.</p>
+    <div class="row">
+      <button type="button" id="setlist-delete-cancel" class="btn">Cancel</button>
+      <button type="submit" class="btn danger">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="setlist-picker-dialog">
+  <p class="field">Add to setlist</p>
+  <div id="setlist-picker-list" class="picker-list"></div>
+  <div class="row">
+    <button type="button" id="setlist-picker-cancel" class="btn">Cancel</button>
+    <button type="button" id="setlist-picker-new" class="btn primary">New setlist…</button>
+  </div>
+</dialog>
 
 <dialog id="jump-dialog">
   <form method="dialog" id="jump-form">
