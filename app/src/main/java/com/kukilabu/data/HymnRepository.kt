@@ -39,10 +39,20 @@ class HymnRepository(
 ) {
     @Volatile private var normalization: Map<String, String> = emptyMap()
 
+    // The did-you-mean vocabulary, built lazily and cached (see
+    // didYouMean): rebuilding it scanned every hymn in the corpus.
+    // The cache is keyed by the normalization map instance it was
+    // built with and dropped whenever an import lands, so it can
+    // never outlive the corpus or the map it came from.
+    @Volatile private var vocabulary: Set<String>? = null
+    @Volatile private var vocabularyFor: Map<String, String>? = null
+
     suspend fun importIfNewer(pack: HymnPack, alreadyImportedVersion: Int): Boolean {
         normalization = pack.normalization
         if (pack.dataVersion <= alreadyImportedVersion && hymnDb.hymns().hymnCount() > 0) return false
         importer.import(pack)
+        vocabulary = null
+        vocabularyFor = null
         return true
     }
 
@@ -117,17 +127,32 @@ class HymnRepository(
     /**
      * A corrected query to offer when a search finds nothing, or null.
      * The vocabulary is the normalized words of every title, first
-     * line and writer in the corpus; built per call, which is fine on
-     * the zero-result path at v1.0 corpus sizes.
+     * line and writer in the corpus. It used to be rebuilt from the
+     * whole corpus on every zero-result query (each keystroke of a
+     * failing search paid a full scan); it is now built once and
+     * cached until an import replaces the corpus.
      */
     suspend fun didYouMean(rawQuery: String): String? {
-        val vocabulary = mutableSetOf<String>()
-        for (row in hymnDb.hymns().allHymns()) {
-            vocabulary += Normalize.tokens(row.title, normalization)
-            vocabulary += Normalize.tokens(row.firstLine, normalization)
-            row.writer?.let { vocabulary += Normalize.tokens(it, normalization) }
+        val cached = vocabulary
+        val vocab = if (cached != null && vocabularyFor === normalization) {
+            cached
+        } else {
+            buildVocabulary().also {
+                vocabulary = it
+                vocabularyFor = normalization
+            }
         }
-        return DidYouMean.suggest(rawQuery, vocabulary, normalization)
+        return DidYouMean.suggest(rawQuery, vocab, normalization)
+    }
+
+    private suspend fun buildVocabulary(): Set<String> {
+        val words = mutableSetOf<String>()
+        for (row in hymnDb.hymns().allHymns()) {
+            words += Normalize.tokens(row.title, normalization)
+            words += Normalize.tokens(row.firstLine, normalization)
+            row.writer?.let { words += Normalize.tokens(it, normalization) }
+        }
+        return words
     }
 
     // ---- user data (keyed by entry: book + number) ----
