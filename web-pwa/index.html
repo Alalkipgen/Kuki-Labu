@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuki-Labu — Kuki (Thadou) Hymn Book</title>
+<meta name="description" content="A free, offline-first Kuki (Thadou) hymn book. The web version for iPhone and desktop; the same hymn data as the Android app.">
+<meta name="theme-color" content="#315C2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-title">Kuki-Labu</div>
+  <div class="appbar-sub" id="appbar-sub">Hymn book</div>
+</header>
+
+<main id="main">
+  <!-- Library -->
+  <section id="view-library" class="view">
+    <div id="install-card" class="card" hidden>
+      <p><strong>Add Kuki-Labu to your Home Screen</strong> so it works
+      offline like an app: tap the <em>Share</em> button in Safari, then
+      <em>Add to Home Screen</em>.</p>
+      <button type="button" id="install-dismiss" class="btn small">Got it</button>
+    </div>
+    <div id="book-chips" class="chips" role="tablist" aria-label="Books"></div>
+    <div class="row-between">
+      <div class="segmented" role="group" aria-label="Sort">
+        <button type="button" id="sort-number" class="seg active">Number</button>
+        <button type="button" id="sort-az" class="seg">A–Z</button>
+      </div>
+      <button type="button" id="jump-open" class="btn">Go to number</button>
+    </div>
+    <ul id="hymn-list" class="list"></ul>
+    <p id="library-empty" class="empty" hidden>No hymns in this book yet.</p>
+  </section>
+
+  <!-- Search -->
+  <section id="view-search" class="view" hidden>
+    <label class="searchbox">
+      <span class="visually-hidden">Search hymns</span>
+      <input id="search-input" type="search" autocomplete="off"
+             placeholder="Number, title, or any lyric line">
+    </label>
+    <ul id="search-results" class="list"></ul>
+    <p id="search-hint" class="empty">Type a hymn number (e.g. <em>2</em>),
+    a title word, or a line you remember.</p>
+    <p id="search-empty" class="empty" hidden>No hymn matches that yet.</p>
+  </section>
+
+  <!-- Favourites + History -->
+  <section id="view-favourites" class="view" hidden>
+    <div class="segmented" role="group" aria-label="Favourites or history">
+      <button type="button" id="fav-seg-fav" class="seg active">Favourites</button>
+      <button type="button" id="fav-seg-history" class="seg">History</button>
+    </div>
+    <ul id="fav-list" class="list"></ul>
+    <p id="fav-empty" class="empty">No favourites yet. Open a hymn and tap
+    the star to keep it here.</p>
+    <ul id="history-list" class="list" hidden></ul>
+    <p id="history-empty" class="empty" hidden>No hymns opened yet.</p>
+    <button type="button" id="history-clear" class="btn danger" hidden>Clear history</button>
+  </section>
+
+  <!-- Settings / About -->
+  <section id="view-settings" class="view" hidden>
+    <h2>Settings</h2>
+    <label class="field">Theme
+      <select id="setting-theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="sepia">Sepia</option>
+      </select>
+    </label>
+    <label class="field">Reader text size
+      <span class="row">
+        <button type="button" id="setting-size-minus" class="btn small" aria-label="Smaller text">A−</button>
+        <span id="setting-size-value"></span>
+        <button type="button" id="setting-size-plus" class="btn small" aria-label="Larger text">A+</button>
+      </span>
+    </label>
+    <p id="setting-preview" class="preview">Wake the morning with a song</p>
+
+    <h2>About</h2>
+    <p>Kuki-Labu web version (for iPhone and desktop). It carries the same
+    hymn data as the Android app and works fully offline once loaded.</p>
+    <p>Data version: <span id="about-data-version">—</span></p>
+    <div id="about-books"></div>
+  </section>
+
+  <!-- Reader -->
+  <section id="view-reader" class="view" hidden>
+    <button type="button" id="reader-back" class="btn small">← Back</button>
+    <h2 id="reader-heading"></h2>
+    <p id="reader-meta" class="meta"></p>
+    <div id="reader-body" class="reader-body"></div>
+    <div class="reader-bar">
+      <button type="button" id="reader-prev" class="btn">← Prev</button>
+      <button type="button" id="reader-size-minus" class="btn small" aria-label="Smaller text">A−</button>
+      <button type="button" id="reader-fav" class="btn star" aria-label="Favourite">☆</button>
+      <button type="button" id="reader-size-plus" class="btn small" aria-label="Larger text">A+</button>
+      <button type="button" id="reader-next" class="btn">Next →</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button type="button" data-nav="library" class="tab active">Library</button>
+  <button type="button" data-nav="search" class="tab">Search</button>
+  <button type="button" data-nav="favourites" class="tab">Favourites</button>
+  <button type="button" data-nav="settings" class="tab">Settings</button>
+</nav>
+
+<dialog id="jump-dialog">
+  <form method="dialog" id="jump-form">
+    <label class="field">Hymn number
+      <input id="jump-input" type="text" inputmode="numeric" autocomplete="off"
+             placeholder="e.g. 145">
+    </label>
+    <p id="jump-error" class="error" hidden>That number is not in this book.</p>
+    <div class="row">
+      <button type="button" id="jump-cancel" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Open</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

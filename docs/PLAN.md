@@ -509,7 +509,7 @@ still don't.
 
 ## 10. Web version (PWA) and the optional Play path
 
-**PWA (Phase 7):** static site in `web/`, zero-build vanilla JS
+**PWA (Phase 7):** static site in `web-pwa/`, zero-build vanilla JS
 (Rongmei pattern): `manifest.json` + service worker caches the app
 shell **and** the packed hymn JSON (a few MB — iOS quotas are a share
 of disk, §3). `navigator.storage.persist()` requested on first run.
@@ -613,7 +613,15 @@ the same commit as the work).
       rights allow)
 
 ### Phase 7 — Web
-- [ ] `web-pwa` (§10) on GitHub Pages; golden-search parity in CI
+- [ ] `web-pwa` (§10) — LANDED 2026-12-02 in `web-pwa/`: zero-build
+      vanilla JS (library, search, reader, favourites + history,
+      settings/About), service worker + manifest, the pack copied in
+      by `web-pwa/sync-data.sh`, deployed by the Pages workflow. The
+      web search passes all 12 golden-search TSV rows in a local Node
+      run of the shipped code. Remaining: golden-search parity in CI
+      (no CI job exercises the web search yet); setlists on web; the
+      owner sets repo Settings → Pages → Source = "GitHub Actions"
+      once, or the deploy has nowhere to publish
 
 ### Phase 8 — Room 3.0 migration (D-22, after v1.0)
 - [ ] Migrate to Room 3.0.3: artifacts → androidx.room3, DAOs all
