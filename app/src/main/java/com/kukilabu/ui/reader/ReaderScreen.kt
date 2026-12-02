@@ -49,6 +49,8 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -255,13 +257,24 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
             }
         }
         }
+        // The A-/A+ glyphs alone say nothing to a screen reader; the
+        // buttons carry spoken labels via semantics (hoisted here —
+        // the semantics lambda is not a composable context).
+        val smallerLabel = stringResource(R.string.reader_text_smaller)
+        val largerLabel = stringResource(R.string.reader_text_larger)
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { goTo(-1) }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text(stringResource(R.string.reader_prev))
             }
             Row {
-                TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } }) { Text("A−") }
-                TextButton(onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } }) { Text("A+") }
+                TextButton(
+                    onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
+                    modifier = Modifier.semantics { contentDescription = smallerLabel },
+                ) { Text("A−") }
+                TextButton(
+                    onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
+                    modifier = Modifier.semantics { contentDescription = largerLabel },
+                ) { Text("A+") }
             }
             TextButton(onClick = { goTo(1) }) {
                 Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)

@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
@@ -120,8 +121,14 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
                 }
             }
             items(shown, key = { "${it.bookId}/${it.number}" }) { hymn ->
+                // One merged semantics node per row (number + title +
+                // first line + the click), so a screen reader announces
+                // the hymn once instead of three separate stops.
                 Row(
-                    Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth()
+                        .semantics(mergeDescendants = true) {}
+                        .clickable { onOpenHymn(hymn.bookId, hymn.number) }
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Text(
                         hymn.number.toString(),
