@@ -48,6 +48,15 @@ def main() -> int:
         book = load_json(book_dir / "book.json")
         if book is None:
             continue
+        # The manifest and book.json must agree about the book's
+        # identity and rights; a silent disagreement would pack one
+        # book while reporting another.
+        if book.get("book") != book_id:
+            errors.append(f"book {book_id}: book.json 'book' is {book.get('book')!r}, manifest says {book_id!r}")
+        if book_meta.get("rightsStatus") is not None and book_meta.get("rightsStatus") != book.get("rightsStatus"):
+            errors.append(
+                f"book {book_id}: rightsStatus mismatch - manifest {book_meta.get('rightsStatus')!r} "
+                f"vs book.json {book.get('rightsStatus')!r}")
         rights = book.get("rightsStatus", "unsettled")
         if release and rights not in SETTLED:
             # The release rule is exclusion, not failure: an unsettled book
@@ -56,7 +65,16 @@ def main() -> int:
             print(f"validate_data: release mode - excluding unsettled book {book_id} (rightsStatus={rights})")
             continue
         entries = book.get("entries", [])
-        numbers = [e.get("number") for e in entries]
+        # Guard the entry shape before the gap math: a missing or
+        # non-integer number used to crash max() with a TypeError
+        # instead of reporting a data error.
+        numbers = []
+        for e in entries:
+            n = e.get("number")
+            if not isinstance(n, int) or isinstance(n, bool):
+                errors.append(f"book {book_id}: entry {e.get('songId')!r} has a missing or non-integer number {n!r}")
+            else:
+                numbers.append(n)
         if len(numbers) != len(set(numbers)):
             errors.append(f"book {book_id}: duplicate hymn numbers")
         gaps = sorted(set(range(1, max(numbers) + 1)) - set(numbers)) if numbers else []
@@ -73,6 +91,7 @@ def main() -> int:
         # song files
         files = sorted((book_dir / "songs").glob("*.json"))
         file_ids = set()
+        file_id_first_seen: dict[str, str] = {}
         for f in files:
             song = load_json(f)
             if song is None:
@@ -83,6 +102,13 @@ def main() -> int:
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
             sid = song.get("id")
+            # Two files in one book carrying the same id used to
+            # collapse silently in the file_ids set; ids are stable
+            # forever, so a duplicate inside a book is a data error.
+            if sid in file_id_first_seen:
+                errors.append(f"{rel}: duplicate song id {sid} (first seen in {file_id_first_seen[sid]})")
+            else:
+                file_id_first_seen[sid] = str(rel)
             file_ids.add(sid)
             if sid not in referenced:
                 errors.append(f"{rel}: song {sid} is not referenced by book.json entries")
