@@ -28,6 +28,15 @@ jobs:
           name: room-schemas
           path: app/schemas
           if-no-files-found: ignore
+      # An installable app must come out of CI, not just a green check:
+      # the debug APK is sideload-installable as-is.
+      - name: Debug APK (installable)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuki-labu-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
   ui-tests:
     runs-on: ubuntu-latest
     strategy:
