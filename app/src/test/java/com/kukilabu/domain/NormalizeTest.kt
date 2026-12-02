@@ -16,6 +16,14 @@ class NormalizeTest {
         assertEquals("ka'hin", Normalize.text("Ka'hin", emptyMap()))
     }
 
+    @Test fun foldsTypographicApostrophes() {
+        // Corpus titles use ’ (U+2019); queries typed with a straight
+        // apostrophe must land on the same normalized form.
+        assertEquals("semkit'uvin", Normalize.text("Semkit’uvin", emptyMap()))
+        assertEquals("semkit'uvin", Normalize.text("Semkit'uvin", emptyMap()))
+        assertEquals("gam'a", Normalize.text("Gam‘a", emptyMap()))
+    }
+
     @Test fun appliesVariantsLongestFirst() {
         val variants = mapOf("aw" to "o", "awn" to "on")
         assertEquals("on", Normalize.text("Awn", variants))
