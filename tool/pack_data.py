@@ -39,28 +39,33 @@ def main() -> int:
             "rightsStatus": book.get("rightsStatus", "unsettled"),
             "entries": book["entries"],
         })
+        # Index this book's song files once, by id: the previous
+        # per-entry glob+parse scan was O(entries x files) JSON parses
+        # and grew quadratically with the corpus.
+        songs_by_id = {}
+        for f in (book_dir / "songs").glob("*.json"):
+            song_doc = json.loads(f.read_text(encoding="utf-8"))
+            songs_by_id.setdefault(song_doc["id"], song_doc)
         for entry in book["entries"]:
             sid = entry["songId"]
             if sid in seen:
                 continue
             seen.add(sid)
-            for f in (book_dir / "songs").glob("*.json"):
-                song = json.loads(f.read_text(encoding="utf-8"))
-                if song["id"] == sid:
-                    # writer/composer stay whole objects ({name, alsoKnownAs});
-                    # the app reads the name for display and folds the
-                    # also-known-as variants into the search index.
-                    work = dict(song["work"])
-                    songs.append({
-                        "id": song["id"], "work": work, "language": song["language"],
-                        "title": song["title"], "firstLine": song["firstLine"],
-                        "verses": song["verses"], "chorus": song.get("chorus"),
-                        "chorusAfterEachVerse": song.get("chorusAfterEachVerse", False),
-                        "solfa": song.get("solfa"), "source": song["source"],
-                        "proofread": song.get("proofread", 0),
-                        "rights": song.get("rights"), "status": song.get("status", "active"),
-                    })
-                    break
+            song = songs_by_id.get(sid)
+            if song is not None:
+                # writer/composer stay whole objects ({name, alsoKnownAs});
+                # the app reads the name for display and folds the
+                # also-known-as variants into the search index.
+                work = dict(song["work"])
+                songs.append({
+                    "id": song["id"], "work": work, "language": song["language"],
+                    "title": song["title"], "firstLine": song["firstLine"],
+                    "verses": song["verses"], "chorus": song.get("chorus"),
+                    "chorusAfterEachVerse": song.get("chorusAfterEachVerse", False),
+                    "solfa": song.get("solfa"), "source": song["source"],
+                    "proofread": song.get("proofread", 0),
+                    "rights": song.get("rights"), "status": song.get("status", "active"),
+                })
     pack = {"dataVersion": manifest["dataVersion"], "normalization": normalization,
             "books": books, "songs": songs}
     OUT.parent.mkdir(parents=True, exist_ok=True)
