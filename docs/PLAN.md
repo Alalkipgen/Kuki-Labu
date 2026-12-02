@@ -568,6 +568,12 @@ the same commit as the work).
 - [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
 - [x] `db-import`: transactional importer + About data version +
       import-failure surfacing
+- [x] `cold-start`: the settings read, pack parse and import run off
+      the main thread behind a loading state (they were nested
+      runBlocking calls in onCreate — a §6.5 cold-start / ANR risk
+      once the corpus reached 755 hymns); the hymn UI still appears
+      only after the import, and a failed pack still lands on the
+      About screen instead of crashing
 - [ ] Completion: reader swipe / tap-edge paging — LANDED
       2026-12-02. Remaining: long-press verse share; reader clipping
       UI test (max text + 200% font scale); 600-item scroll test once
