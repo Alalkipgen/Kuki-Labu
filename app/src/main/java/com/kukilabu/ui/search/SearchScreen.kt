@@ -69,7 +69,10 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
             } ?: books.firstOrNull()
             val entry = book?.let { container.repository.hymnByNumber(it.id, jump.number) }
             if (entry != null) {
-                hits.removeAll { it.summary.id == entry.text.id }
+                // Dedupe on the entry (bookId + number), never the bare
+                // text id: the same text can be an entry in several
+                // books, and those other hits are legitimate results.
+                hits.removeAll { it.summary.bookId == entry.bookId && it.summary.number == entry.number }
                 hits.add(
                     0,
                     SearchHit(
@@ -106,7 +109,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             Text(stringResource(R.string.search_start_hint), Modifier.padding(top = 24.dp))
         }
         LazyColumn(Modifier.fillMaxSize()) {
-            items(results, key = { it.summary.id + it.tier }) { hit ->
+            items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
                 Column(
                     Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }.padding(vertical = 12.dp),
                 ) {
