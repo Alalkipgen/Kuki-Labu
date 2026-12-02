@@ -24,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,7 +60,14 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
         }
         LazyColumn(Modifier.fillMaxSize()) {
             items(summaries, key = { "${it.bookId}/${it.number}" }) { hymn ->
-                Row(Modifier.fillMaxWidth().clickable { onOpenHymn(hymn.bookId, hymn.number) }.padding(vertical = 12.dp)) {
+                // Merged semantics: one announcement per row, as on
+                // the Library rows.
+                Row(
+                    Modifier.fillMaxWidth()
+                        .semantics(mergeDescendants = true) {}
+                        .clickable { onOpenHymn(hymn.bookId, hymn.number) }
+                        .padding(vertical = 12.dp),
+                ) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))
                     Column {
                         Text(hymn.title, style = MaterialTheme.typography.titleMedium)
