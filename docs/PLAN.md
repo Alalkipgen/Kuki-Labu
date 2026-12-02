@@ -639,6 +639,10 @@ the same commit as the work).
       test from the committed v1/v2 schemas; full CI green
 
 ### Pre-v1.0 hardening (scheduled, not a phase)
+- [x] Release guard: the release workflow packs in release mode and
+      fails if the pack contains zero songs, so a tag cut before any
+      book's rights are settled cannot ship an empty hymn book
+      (tool/check_release_pack.py)
 - [ ] Enable R8 (D-15) + verify the release APK on the device pass
 - [ ] Keystore test restore verified (Phase 0 owner item)
 
