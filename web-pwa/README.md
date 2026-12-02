@@ -13,9 +13,12 @@ this directory as-is.
   matched line highlighted), reader (verses + labelled chorus,
   prev/next stepping over numbering gaps, the six DESIGN.md text
   sizes), favourites + history (localStorage, entry-keyed by
-  book + number), settings (Light / Dark / Sepia tokens from
-  docs/DESIGN.md) and an About section with the data version and
-  per-book rights.
+  book + number), setlists (under Library, like the Android app:
+  create / rename / delete, add the open hymn from the reader,
+  reorder with up/down buttons, and Play steps the reader through
+  the list in order — localStorage, same entry keys), settings
+  (Light / Dark / Sepia tokens from docs/DESIGN.md) and an About
+  section with the data version and per-book rights.
 - `hymns-pack.json` — a committed copy of the app's pack
   (`app/src/main/assets/hymns-pack.json`); refresh it with
   `sh web-pwa/sync-data.sh` whenever the pack changes.
@@ -28,8 +31,6 @@ this directory as-is.
 
 ## Not in this version
 
-- Setlists (the Android app has them; the web version skips them for
-  now — favourites and history cover the personal-data basics).
 - Golden-search parity in CI: the search mirrors the Android ranking
   and passes the golden-search TSV queries when run locally, but no CI
   job exercises the web search yet (docs/PLAN.md Phase 7 stays honest

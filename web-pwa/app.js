@@ -112,9 +112,69 @@ function searchEntries(index, rawQuery) {
   return { jumpEntry, hits: hits.filter(h => !jumpEntry || h.entry.key !== jumpEntry.key) };
 }
 
+/* ---------- Setlists (mirrors the Android setlist rules) ---------- */
+
+// A setlist is { id, name, keys: ["bookId/number", ...] } in play
+// order. Pure functions over the whole collection, in the style of
+// the favourites helpers below: they return a new array and never
+// mutate. Adding a hymn already in the list is a no-op
+// (HymnRepository.addToSetlist), removal closes the gap, and
+// neighbours are the adjacent keys in play order (setlistNeighbours).
+function createSetlist(lists, id, name) {
+  return [...lists, { id, name: String(name || '').trim(), keys: [] }];
+}
+function renameSetlist(lists, id, name) {
+  return lists.map(l => l.id === id ? { ...l, name: String(name || '').trim() } : l);
+}
+function deleteSetlist(lists, id) {
+  return lists.filter(l => l.id !== id);
+}
+function addToSetlist(lists, id, key) {
+  return lists.map(l => {
+    if (l.id !== id || l.keys.includes(key)) return l;
+    return { ...l, keys: [...l.keys, key] };
+  });
+}
+function removeFromSetlist(lists, id, key) {
+  return lists.map(l => l.id === id ? { ...l, keys: l.keys.filter(k => k !== key) } : l);
+}
+function moveInSetlist(lists, id, key, delta) {
+  return lists.map(l => {
+    if (l.id !== id) return l;
+    const i = l.keys.indexOf(key);
+    const j = i + delta;
+    if (i < 0 || j < 0 || j >= l.keys.length) return l;
+    const keys = [...l.keys];
+    const tmp = keys[i]; keys[i] = keys[j]; keys[j] = tmp;
+    return { ...l, keys };
+  });
+}
+function setlistNeighbours(keys, key) {
+  const i = keys.indexOf(key);
+  if (i < 0) return { prev: null, next: null };
+  return {
+    prev: i > 0 ? keys[i - 1] : null,
+    next: i < keys.length - 1 ? keys[i + 1] : null,
+  };
+}
+// The entries of one setlist that exist in the current pack, in play
+// order; a key whose hymn is gone from the data is skipped, not fatal.
+function visibleSetlistEntries(index, list) {
+  if (!list) return [];
+  const out = [];
+  for (const k of list.keys) {
+    const e = index.byKey.get(k);
+    if (e) out.push(e);
+  }
+  return out;
+}
+
 /* ---------- Persistent state (localStorage) ---------- */
 
-const LS = { fav: 'kukilabu.favourites.v1', hist: 'kukilabu.history.v1', set: 'kukilabu.settings.v1' };
+const LS = {
+  fav: 'kukilabu.favourites.v1', hist: 'kukilabu.history.v1',
+  set: 'kukilabu.settings.v1', lists: 'kukilabu.setlists.v1',
+};
 function lsGet(name, fallback) {
   try { const v = localStorage.getItem(name); return v ? JSON.parse(v) : fallback; }
   catch (e) { return fallback; }
@@ -126,8 +186,14 @@ const READER_SIZES = [16, 19, 22, 26, 30, 34]; // docs/DESIGN.md reader scale
 const settings = Object.assign({ theme: 'system', sizeIdx: 2 }, lsGet(LS.set, {}));
 let favourites = lsGet(LS.fav, []);   // ["bookId/number", ...]
 let history = lsGet(LS.hist, []);     // same keys, most recent first
+let setlists = lsGet(LS.lists, []);   // [{id, name, keys: [...]}]
 
 function saveSettings() { lsSet(LS.set, settings); }
+function saveSetlists() { lsSet(LS.lists, setlists); }
+function newSetlistId() {
+  return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function findSetlist(id) { return setlists.find(l => l.id === id) || null; }
 function isFav(key) { return favourites.includes(key); }
 function toggleFav(key) {
   favourites = isFav(key) ? favourites.filter(k => k !== key) : [...favourites, key];
@@ -145,6 +211,9 @@ let currentBookId = null;
 let sortMode = 'number';
 let favSegment = 'favourites';
 let readerKey = null;
+let currentSetlistId = null;
+let readerSetlistId = null;   // setlist the reader is playing through, if any
+let readerBackView = 'library';
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) {
@@ -178,14 +247,15 @@ function stepSize(delta) {
 
 /* ---------- Navigation ---------- */
 
-const VIEWS = ['library', 'search', 'favourites', 'settings', 'reader'];
+const VIEWS = ['library', 'search', 'favourites', 'settings', 'reader', 'setlists', 'setlist'];
 function show(view) {
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
   document.querySelectorAll('.tab').forEach(t =>
     t.classList.toggle('active', t.dataset.nav === view));
   $('appbar-sub').textContent =
     { library: 'Library', search: 'Search', favourites: 'Favourites',
-      settings: 'Settings', reader: 'Reader' }[view];
+      settings: 'Settings', reader: 'Reader',
+      setlists: 'Setlists', setlist: 'Setlist' }[view];
   window.scrollTo(0, 0);
 }
 
@@ -308,6 +378,94 @@ function renderFavourites() {
   }
 }
 
+/* ---------- Setlists ---------- */
+
+// Setlists live under Library (docs/DESIGN.md §2): a list of named
+// lists, then one list's entries in play order.
+function renderSetlists() {
+  const ul = $('setlist-list');
+  ul.innerHTML = '';
+  for (const list of setlists) {
+    const li = el('li');
+    const btn = el('button', 'hymn-row');
+    btn.type = 'button';
+    const main = el('span', 'hymn-main');
+    main.appendChild(el('span', 'hymn-title', list.name));
+    const count = visibleSetlistEntries(INDEX, list).length;
+    main.appendChild(el('span', 'hymn-first',
+      count + (count === 1 ? ' hymn' : ' hymns')));
+    btn.appendChild(main);
+    btn.addEventListener('click', () => {
+      currentSetlistId = list.id;
+      renderSetlistDetail();
+      show('setlist');
+    });
+    li.appendChild(btn);
+    ul.appendChild(li);
+  }
+  $('setlists-empty').hidden = setlists.length > 0;
+}
+
+function setlistEntryRow(list, entry, pos, total) {
+  const li = el('li', 'setlist-row');
+  const btn = el('button', 'hymn-row');
+  btn.type = 'button';
+  btn.appendChild(el('span', 'hymn-num', String(entry.number)));
+  const main = el('span', 'hymn-main');
+  main.appendChild(el('span', 'hymn-title', entry.bookTitle + ' · ' + entry.title));
+  main.appendChild(el('span', 'hymn-first', entry.firstLine));
+  btn.appendChild(main);
+  btn.addEventListener('click', () =>
+    openReader(entry.key, { setlistId: list.id, backView: 'setlist' }));
+  li.appendChild(btn);
+  const tools = el('span', 'row-tools');
+  const tool = (label, aria, fn, disabled) => {
+    const b = el('button', 'btn small tool-btn', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', aria);
+    b.disabled = !!disabled;
+    b.addEventListener('click', fn);
+    tools.appendChild(b);
+  };
+  tool('↑', 'Move up', () => {
+    setlists = moveInSetlist(setlists, list.id, entry.key, -1);
+    saveSetlists(); renderSetlistDetail();
+  }, pos === 0);
+  tool('↓', 'Move down', () => {
+    setlists = moveInSetlist(setlists, list.id, entry.key, 1);
+    saveSetlists(); renderSetlistDetail();
+  }, pos === total - 1);
+  tool('✕', 'Remove from setlist', () => {
+    setlists = removeFromSetlist(setlists, list.id, entry.key);
+    saveSetlists(); renderSetlistDetail();
+  });
+  li.appendChild(tools);
+  return li;
+}
+
+function renderSetlistDetail() {
+  const list = findSetlist(currentSetlistId);
+  if (!list) { renderSetlists(); show('setlists'); return; }
+  $('setlist-name').textContent = list.name;
+  const entries = visibleSetlistEntries(INDEX, list);
+  const ul = $('setlist-entries');
+  ul.innerHTML = '';
+  entries.forEach((e, i) => ul.appendChild(setlistEntryRow(list, e, i, entries.length)));
+  $('setlist-entries-empty').hidden = entries.length > 0;
+  $('setlist-play').disabled = entries.length === 0;
+}
+
+// One name dialog serves create, rename and create-and-add; the
+// caller supplies what a valid name does.
+let nameDialogSave = null;
+function openNameDialog(title, initial, onSave) {
+  nameDialogSave = onSave;
+  $('setlist-name-title').textContent = title;
+  $('setlist-name-input').value = initial || '';
+  $('setlist-name-error').hidden = true;
+  $('setlist-name-dialog').showModal();
+}
+
 /* ---------- Reader ---------- */
 
 function neighbours(entry) {
@@ -316,10 +474,13 @@ function neighbours(entry) {
   return { prev: i > 0 ? sibs[i - 1] : null, next: i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : null };
 }
 
-function openReader(key) {
+function openReader(key, opts) {
+  opts = opts || {};
   const entry = INDEX.byKey.get(key);
   if (!entry) return;
   readerKey = key;
+  readerSetlistId = opts.setlistId || null;
+  readerBackView = opts.backView || 'library';
   recordHistory(key);
   const song = entry.song;
   $('reader-heading').textContent = entry.number + '. ' + entry.title;
@@ -353,11 +514,28 @@ function openReader(key) {
   });
   if (song.chorus && !song.chorusAfterEachVerse) body.appendChild(chorusBlock());
   if (song.solfa) body.appendChild(el('p', 'meta', 'Solfa: ' + song.solfa));
-  const { prev, next } = neighbours(entry);
+  // In setlist play mode prev/next follow the setlist's play order
+  // (over the entries still in the data); otherwise book order.
+  let prev = null, next = null;
+  const playLabel = $('reader-setlist-name');
+  if (readerSetlistId) {
+    const list = findSetlist(readerSetlistId);
+    const keys = visibleSetlistEntries(INDEX, list).map(e => e.key);
+    const nb = setlistNeighbours(keys, key);
+    prev = nb.prev ? INDEX.byKey.get(nb.prev) : null;
+    next = nb.next ? INDEX.byKey.get(nb.next) : null;
+    playLabel.textContent = list
+      ? list.name + ' · ' + (keys.indexOf(key) + 1) + ' of ' + keys.length : '';
+    playLabel.hidden = !list;
+  } else {
+    ({ prev, next } = neighbours(entry));
+    playLabel.hidden = true;
+  }
   $('reader-prev').disabled = !prev;
   $('reader-next').disabled = !next;
-  $('reader-prev').onclick = prev ? () => openReader(prev.key) : null;
-  $('reader-next').onclick = next ? () => openReader(next.key) : null;
+  const stepOpts = { setlistId: readerSetlistId, backView: readerBackView };
+  $('reader-prev').onclick = prev ? () => openReader(prev.key, stepOpts) : null;
+  $('reader-next').onclick = next ? () => openReader(next.key, stepOpts) : null;
   const fav = $('reader-fav');
   fav.textContent = isFav(key) ? '★' : '☆';
   fav.classList.toggle('on', isFav(key));
@@ -401,7 +579,11 @@ function wireEvents() {
   $('history-clear').addEventListener('click', () => {
     history = []; lsSet(LS.hist, history); renderFavourites();
   });
-  $('reader-back').addEventListener('click', () => show('library'));
+  $('reader-back').addEventListener('click', () => {
+    if (readerBackView === 'setlist') { renderSetlistDetail(); show('setlist'); }
+    else if (readerBackView === 'setlists') { renderSetlists(); show('setlists'); }
+    else show('library');
+  });
   $('reader-fav').addEventListener('click', () => {
     if (!readerKey) return;
     toggleFav(readerKey);
@@ -430,6 +612,86 @@ function wireEvents() {
     if (!entry) { $('jump-error').hidden = false; return; }
     dialog.close(); openReader(entry.key);
   });
+
+  // Setlists: list + detail navigation.
+  $('setlists-open').addEventListener('click', () => { renderSetlists(); show('setlists'); });
+  $('setlists-back').addEventListener('click', () => show('library'));
+  $('setlist-back').addEventListener('click', () => { renderSetlists(); show('setlists'); });
+  $('setlist-new').addEventListener('click', () =>
+    openNameDialog('New setlist', '', name => {
+      setlists = createSetlist(setlists, newSetlistId(), name);
+      saveSetlists(); renderSetlists();
+    }));
+  $('setlist-play').addEventListener('click', () => {
+    const first = visibleSetlistEntries(INDEX, findSetlist(currentSetlistId))[0];
+    if (first) openReader(first.key, { setlistId: currentSetlistId, backView: 'setlist' });
+  });
+  $('setlist-rename').addEventListener('click', () => {
+    const list = findSetlist(currentSetlistId);
+    if (!list) return;
+    openNameDialog('Rename setlist', list.name, name => {
+      setlists = renameSetlist(setlists, list.id, name);
+      saveSetlists(); renderSetlistDetail();
+    });
+  });
+  $('setlist-delete').addEventListener('click', () => {
+    const list = findSetlist(currentSetlistId);
+    if (!list) return;
+    $('setlist-delete-name').textContent = list.name;
+    $('setlist-delete-dialog').showModal();
+  });
+  $('setlist-delete-cancel').addEventListener('click', () =>
+    $('setlist-delete-dialog').close());
+  $('setlist-delete-form').addEventListener('submit', e => {
+    e.preventDefault();
+    setlists = deleteSetlist(setlists, currentSetlistId);
+    currentSetlistId = null;
+    saveSetlists();
+    $('setlist-delete-dialog').close();
+    renderSetlists(); show('setlists');
+  });
+
+  // The shared name dialog (create / rename / create-and-add).
+  $('setlist-name-cancel').addEventListener('click', () =>
+    $('setlist-name-dialog').close());
+  $('setlist-name-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('setlist-name-input').value.trim();
+    if (!name) { $('setlist-name-error').hidden = false; return; }
+    $('setlist-name-dialog').close();
+    if (nameDialogSave) nameDialogSave(name);
+  });
+
+  // Reader -> setlist picker: tap a list to add the open hymn, or make
+  // a new list with the hymn already in it.
+  $('reader-add-setlist').addEventListener('click', () => {
+    const wrap = $('setlist-picker-list');
+    wrap.innerHTML = '';
+    if (!setlists.length) {
+      wrap.appendChild(el('p', 'empty', 'No setlists yet — create one below.'));
+    }
+    for (const list of setlists) {
+      const b = el('button', 'btn',
+        list.name + (list.keys.includes(readerKey) ? ' ✓' : ''));
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        setlists = addToSetlist(setlists, list.id, readerKey);
+        saveSetlists();
+        $('setlist-picker-dialog').close();
+      });
+      wrap.appendChild(b);
+    }
+    $('setlist-picker-dialog').showModal();
+  });
+  $('setlist-picker-cancel').addEventListener('click', () =>
+    $('setlist-picker-dialog').close());
+  $('setlist-picker-new').addEventListener('click', () =>
+    openNameDialog('New setlist', '', name => {
+      const id = newSetlistId();
+      setlists = addToSetlist(createSetlist(setlists, id, name), id, readerKey);
+      saveSetlists();
+      $('setlist-picker-dialog').close();
+    }));
 
   // iOS has no install prompt (docs/PLAN.md §10): teach Share -> Add to
   // Home Screen, once, until dismissed.
@@ -476,5 +738,9 @@ if (typeof document !== 'undefined') {
 }
 // Pure-logic export for the Node smoke test (test-data/golden-search.tsv).
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine };
+  module.exports = {
+    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine,
+    createSetlist, renameSetlist, deleteSetlist, addToSetlist,
+    removeFromSetlist, moveInSetlist, setlistNeighbours, visibleSetlistEntries,
+  };
 }

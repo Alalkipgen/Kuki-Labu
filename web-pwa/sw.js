@@ -4,7 +4,7 @@
    Bump CACHE when the shell files change. */
 'use strict';
 
-const CACHE = 'kuki-labu-v1';
+const CACHE = 'kuki-labu-v2';
 const SHELL = [
   './',
   './index.html',

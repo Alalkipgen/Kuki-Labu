@@ -615,14 +615,17 @@ the same commit as the work).
 ### Phase 7 — Web
 - [ ] `web-pwa` (§10) — LANDED 2026-12-02 in `web-pwa/`: zero-build
       vanilla JS (library, search, reader, favourites + history,
-      settings/About), service worker + manifest, the pack copied in
-      by `web-pwa/sync-data.sh`, deployed by the Pages workflow. The
-      web search passes all 12 golden-search TSV rows in a local Node
-      run of the shipped code. Remaining: golden-search parity in CI
-      (no CI job exercises the web search yet); setlists on web; the
-      owner sets repo Settings → Pages → Source = "GitHub Actions"
-      once, or the deploy has nowhere to publish — self-enabling was
-      tried (configure-pages `enablement: true`, 2fc3afb) and GitHub
+      setlists, settings/About), service worker + manifest, the pack
+      copied in by `web-pwa/sync-data.sh`, deployed by the Pages
+      workflow. The web search passes all 12 golden-search TSV rows
+      in a local Node run of the shipped code. Setlists landed on web
+      2026-12-02 (create / rename / delete, add from the reader,
+      up/down reorder, ordered play-through; localStorage,
+      entry-keyed like the app). Remaining: golden-search parity in
+      CI (no CI job exercises the web search yet); the owner sets
+      repo Settings → Pages → Source = "GitHub Actions" once, or the
+      deploy has nowhere to publish — self-enabling was tried
+      (configure-pages `enablement: true`, 2fc3afb) and GitHub
       rejected it ("Resource not accessible by integration": the
       workflow token cannot create a Pages site), so this step is
       owner-only
