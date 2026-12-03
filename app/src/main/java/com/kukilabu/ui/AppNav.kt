@@ -58,10 +58,10 @@ fun AppNav(
     onDeepLinkConsumed: () -> Unit = {},
 ) {
     val nav = rememberNavController()
-    // Launcher-shortcut deep links arriving while the app runs
-    // (MainActivity is singleTop, so they come through onNewIntent).
-    // Cold starts are handled by the NavHost itself from the
-    // activity intent; either way the route is consumed once.
+    // Launcher-shortcut deep links: MainActivity hands them over
+    // as state — from onNewIntent while the app runs (singleTop),
+    // or from the cold-start intent, which it clears so the
+    // NavHost cannot route it twice. Consumed once, here.
     androidx.compose.runtime.LaunchedEffect(deepLinkIntent) {
         val link = deepLinkIntent ?: return@LaunchedEffect
         if (nav.handleDeepLink(link)) onDeepLinkConsumed()
