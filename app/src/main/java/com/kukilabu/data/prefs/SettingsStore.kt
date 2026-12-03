@@ -19,6 +19,8 @@ data class UserSettings(
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
     val importedDataVersion: Int = 0,
+    /** Recent search queries, most recent first (domain/RecentSearches). */
+    val recentSearches: List<String> = emptyList(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -29,6 +31,10 @@ class SettingsStore(private val context: Context) {
         val textStep = intPreferencesKey("reader_text_step")
         val keepOn = booleanPreferencesKey("keep_screen_on")
         val dataVersion = intPreferencesKey("imported_data_version")
+        // One query per line: queries come from a single-line field and
+        // RecentSearches.record collapses whitespace, so a stored query
+        // never contains the separator.
+        val recentSearches = stringPreferencesKey("recent_searches")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -37,6 +43,11 @@ class SettingsStore(private val context: Context) {
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             keepScreenOn = p[Keys.keepOn] ?: true,
             importedDataVersion = p[Keys.dataVersion] ?: 0,
+            recentSearches = p[Keys.recentSearches]
+                ?.split('\n')
+                ?.filter { it.isNotBlank() }
+                ?.take(com.kukilabu.domain.RecentSearches.MAX)
+                ?: emptyList(),
         )
     }
 
@@ -51,4 +62,21 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setImportedDataVersion(v: Int) =
         context.dataStore.edit { it[Keys.dataVersion] = v }
+
+    suspend fun recordRecentSearch(query: String) =
+        context.dataStore.edit { p ->
+            val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
+            p[Keys.recentSearches] =
+                com.kukilabu.domain.RecentSearches.record(current, query).joinToString("\n")
+        }
+
+    suspend fun removeRecentSearch(query: String) =
+        context.dataStore.edit { p ->
+            val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
+            p[Keys.recentSearches] =
+                com.kukilabu.domain.RecentSearches.remove(current, query).joinToString("\n")
+        }
+
+    suspend fun clearRecentSearches() =
+        context.dataStore.edit { it.remove(Keys.recentSearches) }
 }
