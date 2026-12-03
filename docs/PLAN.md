@@ -652,6 +652,12 @@ the same commit as the work).
       fails if the pack contains zero songs, so a tag cut before any
       book's rights are settled cannot ship an empty hymn book
       (tool/check_release_pack.py)
+- [x] Backup rules: `dataExtractionRules` (plus legacy
+      `fullBackupContent` for API < 31) include user.db and the
+      settings DataStore and exclude hymns.db — favourites, history
+      and setlists survive a phone change; the corpus re-imports from
+      the bundled pack instead of riding along in a backup. LANDED
+      2026-12-03
 - [ ] Enable R8 (D-15) + verify the release APK on the device pass
 - [ ] Keystore test restore verified (Phase 0 owner item)
 - [x] Accessibility pass (audit 2026-12-02): reader text-size
