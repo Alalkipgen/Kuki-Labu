@@ -76,19 +76,30 @@ class GoldenSearchTest {
     private fun search(corpus: List<FixtureEntry>, pack: HymnPack, rawQuery: String): List<String> {
         val q = Normalize.text(rawQuery, pack.normalization)
         if (q.length < 3) return emptyList() // trigram needs >= 3 chars
-        val candidates = corpus
-            .filter { it.normalizedBody.contains(q) }
-            .map { e ->
-                Candidate(
-                    summary = e.summary,
-                    normalizedTitle = e.normalizedTitle,
-                    normalizedFirstLine = e.normalizedFirstLine,
-                    normalizedWriter = e.normalizedWriter,
-                    matchedLine = SearchRank.matchedLine(e.normalizedBody, q),
-                    ftsScore = 0.0,
+        fun candidatesOf(entries: List<FixtureEntry>) = entries.map { e ->
+            Candidate(
+                summary = e.summary,
+                normalizedTitle = e.normalizedTitle,
+                normalizedFirstLine = e.normalizedFirstLine,
+                normalizedWriter = e.normalizedWriter,
+                matchedLine = SearchRank.matchedLine(e.normalizedBody, q),
+                ftsScore = 0.0,
+            )
+        }
+        var hits = SearchRank.rank(
+            candidatesOf(corpus.filter { it.normalizedBody.contains(q) }), q,
+        )
+        if (hits.isEmpty()) {
+            // The repository's phrase loosening, mirrored: every
+            // loosening token somewhere in the text.
+            val tokens = SearchRank.looseningTokens(q)
+            if (tokens.size >= 2) {
+                hits = SearchRank.rank(
+                    candidatesOf(corpus.filter { e -> tokens.all { e.normalizedBody.contains(it) } }), q,
                 )
             }
-        return SearchRank.rank(candidates, q)
+        }
+        return hits
             .take(3)
             .map { "${it.summary.bookId}/${it.summary.number}" }
     }

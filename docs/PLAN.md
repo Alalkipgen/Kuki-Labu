@@ -582,9 +582,13 @@ the same commit as the work).
 ### Phase 3 — Search
 - [x] `search-ui` · `search-rank` (tiers in `domain/`)
 - [ ] Completion: real-line snippets with highlighting — LANDED
-      2026-12-02; did-you-mean suggestions — LANDED 2026-12-02.
-      Remaining: phrase-match loosening judged by the golden set;
-      BM25/tiebreak decision (§6.4)
+      2026-12-02; did-you-mean suggestions — LANDED 2026-12-02;
+      phrase-match loosening — LANDED 2026-12-03 (when the exact
+      phrase occurs nowhere, hymns containing every query word
+      match instead — the web search's behaviour; it runs only on
+      an empty phrase result, so the golden set's exact-top-3 rows
+      are untouched, and a loosening-only row now guards it).
+      Remaining: BM25/tiebreak decision (§6.4)
 - [ ] `golden-search`: executable harness — LANDED 2026-12-02 (JVM
       test loads `test-data/golden-search.tsv`, query → expected
       top-3 entry keys, runs the real ranking path against a fixture
