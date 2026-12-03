@@ -663,6 +663,11 @@ the same commit as the work).
       and setlists survive a phone change; the corpus re-imports from
       the bundled pack instead of riding along in a backup. LANDED
       2026-12-03
+- [x] Arming tests: the reader rendered at the largest text step
+      under a 200% font scale, and the Library scrolled through
+      all 517 Houbungla entries — both instrumented, so the two
+      known stress cases are covered before they are reported.
+      LANDED 2026-12-03
 - [ ] Enable R8 (D-15) + verify the release APK on the device pass
 - [ ] Keystore test restore verified (Phase 0 owner item)
 - [x] Accessibility pass (audit 2026-12-02): reader text-size
