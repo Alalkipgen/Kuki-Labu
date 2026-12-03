@@ -45,4 +45,27 @@ class ShareTextTest {
     @Test fun noVersesYieldsJustTheHeading() {
         assertEquals("3. River Song (Sample)", ShareText.hymn(entry(emptyList())))
     }
+
+    @Test fun sectionCarriesHeadingBookLabelAndVerbatimLines() {
+        val text = ShareText.section(
+            entry(listOf(listOf("Like a river running free,"))),
+            bookTitle = "Sample Book",
+            label = "Verse 2",
+            lines = listOf("Second verse must appear,", "Word for word,"),
+        )
+        assertEquals(
+            "3. River Song (Sample) — Sample Book\n\nVerse 2\n\nSecond verse must appear,\nWord for word,",
+            text,
+        )
+    }
+
+    @Test fun sectionWithoutBookOrLabelIsHeadingAndLines() {
+        val text = ShareText.section(
+            entry(listOf(listOf("Like a river running free,"))),
+            bookTitle = null,
+            label = null,
+            lines = listOf("Flow on, flow on, evermore,"),
+        )
+        assertEquals("3. River Song (Sample)\n\nFlow on, flow on, evermore,", text)
+    }
 }

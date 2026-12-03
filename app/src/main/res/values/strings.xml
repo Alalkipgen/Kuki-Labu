@@ -78,6 +78,8 @@
     <string name="reader_fav_remove">Remove from favourites</string>
     <string name="reader_loading">Loading…</string>
     <string name="reader_chorus">Chorus</string>
+    <string name="reader_verse">Verse %1$d</string>
+    <string name="reader_share_section">Share this section</string>
     <string name="reader_prev">Prev</string>
     <string name="reader_next">Next</string>
     <string name="reader_source">Source: %1$s</string>
