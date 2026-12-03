@@ -63,6 +63,10 @@ class HymnRepository(
     fun hymnsInBook(bookId: String): Flow<List<HymnSummary>> =
         hymnDb.hymns().hymnsInBook(bookId).map { list -> list.map { it.toSummary() } }
 
+    /** Every entry key in the corpus (the hymn-of-the-day pool). */
+    suspend fun allEntryKeys(): List<EntryKey> =
+        hymnDb.hymns().entryKeys().map { EntryKey(it.bookId, it.number) }
+
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntry? =
         hymnDb.hymns().hymnByNumber(bookId, number)?.toEntry()
 

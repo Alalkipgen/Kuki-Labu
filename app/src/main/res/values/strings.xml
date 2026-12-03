@@ -18,6 +18,8 @@
     <string name="jump_cancel">Cancel</string>
     <string name="jump_no_hymn">No hymn %1$d in this book</string>
     <string name="library_empty">No hymns in this book yet.</string>
+    <string name="library_hymn_of_day">Hymn of the day</string>
+    <string name="library_recently_viewed">Recently viewed</string>
 
     <!-- Search -->
     <string name="search_hint">Number, title, or any lyric line</string>
