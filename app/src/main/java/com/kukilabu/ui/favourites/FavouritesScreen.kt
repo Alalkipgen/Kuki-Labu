@@ -20,7 +20,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,20 +28,60 @@ import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+/**
+ * Favourites + History state (docs/PLAN.md, favourites/history):
+ * like every other screen, the state lives in a ViewModel, not in
+ * the composable — the key lists and the resolved summaries
+ * survive rotation and process recreation.
+ */
+class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
+
+    val favouriteKeys: StateFlow<List<EntryKey>> = container.repository.favouriteKeys()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val historyKeys: StateFlow<List<EntryKey>> = container.repository.historyKeys()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val _summaries = MutableStateFlow<List<HymnSummary>>(emptyList())
+    val summaries: StateFlow<List<HymnSummary>> = _summaries
+
+    suspend fun loadSummaries(keys: List<EntryKey>) {
+        _summaries.value = container.repository.summariesForKeys(keys)
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch { container.repository.clearHistory() }
+    }
+}
 
 @Composable
 fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
+    val vm: FavouritesViewModel = viewModel(factory = object : ViewModelProvider.Factory {
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            @Suppress("UNCHECKED_CAST")
+            return FavouritesViewModel(container) as T
+        }
+    })
     var segment by remember { mutableStateOf(0) } // 0 favourites, 1 history
-    val favKeys by container.repository.favouriteKeys().collectAsState(initial = emptyList())
-    val histKeys by container.repository.historyKeys().collectAsState(initial = emptyList())
-    var summaries by remember { mutableStateOf<List<HymnSummary>>(emptyList()) }
-    val scope = rememberCoroutineScope()
+    val favKeys by vm.favouriteKeys.collectAsState()
+    val histKeys by vm.historyKeys.collectAsState()
+    val summaries by vm.summaries.collectAsState()
 
     val keys = if (segment == 0) favKeys else histKeys
-    LaunchedEffect(keys) { summaries = container.repository.summariesForKeys(keys) }
+    LaunchedEffect(keys) { vm.loadSummaries(keys) }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -50,7 +89,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
             SegmentedButton(selected = segment == 1, onClick = { segment = 1 }, shape = SegmentedButtonDefaults.itemShape(1, 2)) { Text(stringResource(R.string.history_title)) }
         }
         if (segment == 1) {
-            TextButton(onClick = { scope.launch { container.repository.clearHistory() } }) { Text(stringResource(R.string.history_clear)) }
+            TextButton(onClick = { vm.clearHistory() }) { Text(stringResource(R.string.history_clear)) }
         }
         if (summaries.isEmpty()) {
             Text(

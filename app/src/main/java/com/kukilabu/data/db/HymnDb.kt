@@ -139,6 +139,10 @@ interface HymnDao {
     @Query("SELECT * FROM hymns WHERE bookId = :bookId AND number = :number")
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntity?
 
+    /** Batch lookup by "bookId:number" keys (one query for a whole list). */
+    @Query("SELECT * FROM hymns WHERE (bookId || ':' || number) IN (:keys)")
+    suspend fun hymnsByKeys(keys: List<String>): List<HymnEntity>
+
     // RawQuery: hymns_fts is created outside Room's schema (HymnFtsSchema),
     // so Room cannot validate a @Query against it at compile time.
     @RawQuery(observedEntities = [HymnEntity::class])

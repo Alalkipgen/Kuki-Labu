@@ -603,6 +603,12 @@ the same commit as the work).
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
+- [x] `favourites` state lives in a ViewModel like the other
+      screens, and list summaries load in one batched query; the
+      web status filter matches Android (only `active` entries are
+      listed); the OCR import tool fails loudly on an empty read
+      and refuses to overwrite drafts without `--force`.
+      LANDED 2026-12-03
 - [ ] Completion: About per-book rights/credits — LANDED
       2026-12-02; first real instrumented tests — LANDED 2026-12-02
       (UserDb migration 2→3, on-device FTS golden queries, and a
