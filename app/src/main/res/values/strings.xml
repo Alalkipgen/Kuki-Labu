@@ -31,6 +31,8 @@
     <string name="history_clear">Clear history</string>
     <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
     <string name="history_empty">Nothing viewed yet.</string>
+    <string name="entry_withdrawn">Withdrawn from the book</string>
+    <string name="entry_remove">Remove entry</string>
 
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
