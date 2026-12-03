@@ -619,7 +619,12 @@ the same commit as the work).
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and
-      rights allow)
+      rights allow). The sol-fa *display* half of `tunes` LANDED
+      early, 2026-12-03: the reader shows the hymn's sol-fa line
+      under the title (exactly as stored; 711 of 755 hymns carry
+      one), sized with the reader text scale, behind a settings
+      toggle that defaults to on — Android and web alike. Tune
+      audio stays v1.2
 
 ### Phase 7 — Web
 - [ ] `web-pwa` (§10) — LANDED 2026-12-02 in `web-pwa/`: zero-build
