@@ -1,5 +1,6 @@
 package com.kukilabu.ui
 
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -29,10 +30,10 @@ class LibraryScrollTest {
     fun libraryScrollsToTheLastOf517Entries() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE), TIMEOUT_MS)
-        // The hymn list is the last scrollable on the screen (after
-        // the book-chips row).
-        val scrollables = composeRule.onAllNodes(hasScrollAction())
-        scrollables[scrollables.fetchSemanticsNodes().size - 1].performScrollToIndex(LAST_INDEX)
+        // The hymn list is the scrollable that contains the hymns
+        // (the other one is the book-chips row).
+        composeRule.onNode(hasScrollAction() and hasAnyDescendant(hasText(FIRST_TITLE)))
+            .performScrollToIndex(LAST_INDEX)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText(LAST_TITLE).fetchSemanticsNodes().isNotEmpty()
         }
