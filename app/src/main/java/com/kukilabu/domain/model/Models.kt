@@ -57,6 +57,15 @@ data class Setlist(
     val entryCount: Int = 0,
 )
 
+/** The outcome of importing a shared setlist (domain/SetlistShare). */
+data class SetlistImport(
+    val setlistId: Long,
+    val name: String,
+    val added: Int,
+    /** Keys the corpus does not know — reported to the user, never silently dropped. */
+    val unknown: List<EntryKey>,
+)
+
 data class HymnSummary(
     val id: String,
     val bookId: String,

@@ -67,6 +67,15 @@
     <string name="setlist_delete_confirm">Delete “%1$s”? The list goes away; the hymns stay.</string>
     <string name="setlist_entries_empty">No hymns yet. Open a hymn and tap the playlist icon to add it here.</string>
     <string name="setlist_remove_entry">Remove from setlist</string>
+    <string name="setlist_share">Share</string>
+    <string name="setlist_move_up">Move up</string>
+    <string name="setlist_move_down">Move down</string>
+    <string name="setlists_import">Import</string>
+    <string name="setlist_import_title">Import a setlist</string>
+    <string name="setlist_import_hint">Paste the shared setlist here</string>
+    <string name="setlist_import_failed">That text is not a shared setlist.</string>
+    <string name="setlist_import_result">Imported “%1$s”: %2$d hymns added, %3$d not in the book data.</string>
+    <string name="setlist_import_ok">OK</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
     <string name="reader_share">Share hymn</string>
     <string name="reader_share_via">Share…</string>

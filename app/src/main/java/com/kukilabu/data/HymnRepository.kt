@@ -216,6 +216,45 @@ class HymnRepository(
         }
     }
 
+    /** Move an entry one step in the play order (delta -1 = up, +1 = down). */
+    suspend fun moveInSetlist(setlistId: Long, key: EntryKey, delta: Int) {
+        val dao = userDb.user()
+        val entries = dao.setlistEntriesList(setlistId)
+        val i = entries.indexOfFirst { it.bookId == key.bookId && it.number == key.number }
+        val j = i + delta
+        if (i < 0 || j < 0 || j >= entries.size) return
+        val a = entries[i]
+        val b = entries[j]
+        dao.addSetlistEntry(a.copy(position = b.position))
+        dao.addSetlistEntry(b.copy(position = a.position))
+    }
+
+    /** The setlist as shared JSON (domain/SetlistShare), or null if it is gone. */
+    suspend fun exportSetlist(setlistId: Long): String? {
+        val dao = userDb.user()
+        val setlist = dao.setlistsWithCounts().first().firstOrNull { it.id == setlistId } ?: return null
+        val keys = dao.setlistEntriesList(setlistId).map { EntryKey(it.bookId, it.number) }
+        return com.kukilabu.domain.SetlistShare.encode(setlist.name, keys)
+    }
+
+    /**
+     * Import a shared setlist: entries are validated against the
+     * corpus, unknown keys are reported in the result (never silently
+     * dropped), and the known ones land in a new setlist in order.
+     * Null when the text is not a shared setlist at all.
+     */
+    suspend fun importSetlist(text: String): com.kukilabu.domain.model.SetlistImport? {
+        val (name, keys) = com.kukilabu.domain.SetlistShare.decode(text) ?: return null
+        val known = mutableListOf<EntryKey>()
+        val unknown = mutableListOf<EntryKey>()
+        for (key in keys) {
+            if (hymnDb.hymns().hymnByNumber(key.bookId, key.number) != null) known += key else unknown += key
+        }
+        val id = createSetlist(name)
+        known.forEach { addToSetlist(id, it) }
+        return com.kukilabu.domain.model.SetlistImport(id, name, known.size, unknown)
+    }
+
     /** The entries either side of [key] in the setlist's play order. */
     suspend fun setlistNeighbours(setlistId: Long, key: EntryKey): Pair<EntryKey?, EntryKey?> {
         val entries = userDb.user().setlistEntriesList(setlistId)

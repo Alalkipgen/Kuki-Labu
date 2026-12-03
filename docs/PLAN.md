@@ -614,8 +614,12 @@ the same commit as the work).
       image-card form remains a later decision
 - [ ] `setlists` — core LANDED early, 2026-12-02 (create / rename /
       delete, add / remove entries, play-through in the reader via
-      setlist prev/next; user.db v3 with Migration 2→3). Remaining
-      from §5.2: reorder, per-item notes, share/import as JSON
+      setlist prev/next; user.db v3 with Migration 2→3). Reorder
+      (up/down in the detail screen) and share/import as JSON —
+      LANDED 2026-12-03 (export via the share sheet, import by
+      pasting; entries validated against the corpus and unknown
+      ones reported, text form in `domain/SetlistShare`).
+      Remaining from §5.2: per-item notes
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and
