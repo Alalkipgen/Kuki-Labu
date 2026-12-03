@@ -198,7 +198,8 @@ function lsSet(name, value) {
   try { localStorage.setItem(name, JSON.stringify(value)); } catch (e) { /* private mode */ }
 }
 const READER_SIZES = [16, 19, 22, 26, 30, 34]; // docs/DESIGN.md reader scale
-const settings = Object.assign({ theme: 'system', sizeIdx: 2 }, lsGet(LS.set, {}));
+const READER_LINE_HEIGHTS = [1.3, 1.5, 1.8]; // docs/DESIGN.md reader scale
+const settings = Object.assign({ theme: 'system', sizeIdx: 2, spacingIdx: 1 }, lsGet(LS.set, {}));
 let favourites = lsGet(LS.fav, []);   // ["bookId/number", ...]
 let history = lsGet(LS.hist, []);     // same keys, most recent first
 let setlists = lsGet(LS.lists, []);   // [{id, name, keys: [...]}]
@@ -265,10 +266,22 @@ function applySize() {
   document.documentElement.style.setProperty('--reader-size', px + 'px');
   $('setting-size-value').textContent = px + ' pt';
   $('setting-preview').style.fontSize = px + 'px';
+  applySpacing();
 }
 function stepSize(delta) {
   settings.sizeIdx = Math.min(READER_SIZES.length - 1, Math.max(0, settings.sizeIdx + delta));
   saveSettings(); applySize();
+}
+function applySpacing() {
+  const lh = READER_LINE_HEIGHTS[settings.spacingIdx] || 1.5;
+  document.documentElement.style.setProperty('--reader-lh', lh);
+  const label = $('setting-spacing-value');
+  if (label) label.textContent = String(lh);
+  $('setting-preview').style.lineHeight = lh;
+}
+function stepSpacing(delta) {
+  settings.spacingIdx = Math.min(READER_LINE_HEIGHTS.length - 1, Math.max(0, settings.spacingIdx + delta));
+  saveSettings(); applySpacing();
 }
 
 /* ---------- Navigation ---------- */
@@ -647,6 +660,8 @@ function wireEvents() {
   $('reader-size-plus').addEventListener('click', () => stepSize(1));
   $('setting-size-minus').addEventListener('click', () => stepSize(-1));
   $('setting-size-plus').addEventListener('click', () => stepSize(1));
+  $('setting-spacing-minus').addEventListener('click', () => stepSpacing(-1));
+  $('setting-spacing-plus').addEventListener('click', () => stepSpacing(1));
   $('setting-theme').addEventListener('change', e => {
     settings.theme = e.target.value; saveSettings(); applyTheme();
   });

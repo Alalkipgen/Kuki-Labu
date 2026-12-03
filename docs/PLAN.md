@@ -566,6 +566,9 @@ the same commit as the work).
 
 ### Phase 2 — Core reading (MVP shell)
 - [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
+- [x] `reader` line-spacing steps (1.3 / 1.5 / 1.8, default 1.5)
+      beside the text-size control in Settings, applied live in
+      the reader; web mirrors it. LANDED 2026-12-03
 - [x] `db-import`: transactional importer + About data version +
       import-failure surfacing
 - [x] `cold-start`: the settings read, pack parse and import run off

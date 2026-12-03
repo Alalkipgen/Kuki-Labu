@@ -148,6 +148,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
         return
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
+    val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
 
     // One navigation path for the buttons, tap-edge zones and swipe —
@@ -241,12 +242,12 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
             }
             itemsIndexed(e.text.verses) { index, stanza ->
                 Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
                 val chorus = e.text.chorus
                 if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                     Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.reader_chorus), fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
-                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
                 }
                 Spacer(Modifier.height(16.dp))
             }

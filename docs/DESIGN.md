@@ -70,8 +70,9 @@ the two TTF files without code changes; `Theme.kt` references
 weights, not a brand.
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
-user-selectable, live preview in Settings), line height 1.5, verse
-spacing 0.75 em. UI text follows the Material 3 type scale. The app
+user-selectable, live preview in Settings), line height selectable
+in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
+control in Settings), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
 respects system font scale up to 200% without clipping — verified by
 the reader UI test in docs/HARNESS.md (a Phase 2 task; not yet
 armed).

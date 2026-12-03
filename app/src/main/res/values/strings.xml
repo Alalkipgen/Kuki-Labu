@@ -39,6 +39,7 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_sepia">Sepia</string>
     <string name="settings_text_size">Reader text size: %1$dsp</string>
+    <string name="settings_line_spacing">Line spacing: %1$s</string>
     <string name="settings_sample_line">Sample line at this size</string>
     <string name="settings_keep_screen_on">Keep screen on while reading</string>
     <string name="settings_about">About</string>
