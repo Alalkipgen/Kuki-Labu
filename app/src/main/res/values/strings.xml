@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kuki-Labu</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search hymns</string>
+    <string name="shortcut_favourites">Favourites</string>
+    <string name="shortcut_favourites_long">Open favourites</string>
 
     <!-- Tabs -->
     <string name="tab_library">Library</string>
