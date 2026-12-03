@@ -7,6 +7,27 @@ package com.kukilabu.domain
  */
 object Normalize {
 
+    // Compiled once: text() runs over every song at import and over
+    // candidate rows on every search, and constructing the Regex per
+    // call was pure overhead. Output is unchanged.
+    private val WHITESPACE = Regex("\\s+")
+
+    // The length-sorted variant entries of the map most recently
+    // seen, so the sort also happens once instead of per call. In
+    // practice there is one map per launch (the pack's). The key is
+    // the map's identity on purpose: an equal-but-new map instance
+    // costs one re-sort, never a stale result.
+    @Volatile private var sortedFor: Map<String, String>? = null
+    @Volatile private var sortedEntries: List<Map.Entry<String, String>> = emptyList()
+
+    private fun sortedVariants(variants: Map<String, String>): List<Map.Entry<String, String>> {
+        if (variants === sortedFor) return sortedEntries
+        val sorted = variants.entries.sortedByDescending { it.key.length }
+        sortedFor = variants
+        sortedEntries = sorted
+        return sorted
+    }
+
     fun text(raw: String, variants: Map<String, String>): String {
         // Fold typographic apostrophes to the ASCII one before the
         // character filter: hymn titles in the corpus use ’ (U+2019)
@@ -17,12 +38,12 @@ object Normalize {
             .replace('‘', '\'')
             .replace('ʼ', '\'')
         // Longest keys first so multi-letter variants win over shorter ones.
-        for ((from, to) in variants.entries.sortedByDescending { it.key.length }) {
+        for ((from, to) in sortedVariants(variants)) {
             s = s.replace(from, to)
         }
         s = s.map { ch -> if (ch.isLetterOrDigit() || ch == '\'' || ch.isWhitespace()) ch else ' ' }
             .joinToString("")
-        return s.replace(Regex("\\s+"), " ").trim()
+        return s.replace(WHITESPACE, " ").trim()
     }
 
     fun tokens(raw: String, variants: Map<String, String>): List<String> =

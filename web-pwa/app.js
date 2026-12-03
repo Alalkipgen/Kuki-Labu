@@ -39,8 +39,11 @@ function buildIndex(pack) {
   const songs = new Map((pack.songs || []).map(s => [s.id, s]));
   const entries = [];
   const byKey = new Map();
+  const byBook = new Map();
   for (const book of pack.books || []) {
     const list = [...(book.entries || [])].sort((a, b) => a.number - b.number);
+    const bookEntries = [];
+    byBook.set(book.id, bookEntries);
     for (const e of list) {
       const song = songs.get(e.songId);
       if (!song || song.status === 'withdrawn') continue;
@@ -73,10 +76,11 @@ function buildIndex(pack) {
         : bodyLines.join('\n');
       entry.normBody = normalizeText(bodyText, variants);
       entries.push(entry);
+      bookEntries.push(entry);
       byKey.set(entry.key, entry);
     }
   }
-  return { pack, variants, entries, byKey, books: pack.books || [] };
+  return { pack, variants, entries, byKey, byBook, books: pack.books || [] };
 }
 
 // domain/SearchRank.kt: the first body line containing a query token.
@@ -291,6 +295,9 @@ function show(view) {
 
 /* ---------- Library ---------- */
 
+// Rows rendered before the "Show all" button (see renderLibrary).
+const LIBRARY_PAGE = 150;
+
 function hymnRow(entry, opts) {
   opts = opts || {};
   const li = el('li');
@@ -346,11 +353,25 @@ function renderLibrary() {
   }
   $('sort-number').classList.toggle('active', sortMode === 'number');
   $('sort-az').classList.toggle('active', sortMode === 'az');
-  let list = INDEX.entries.filter(e => e.bookId === currentBookId);
+  let list = INDEX.byBook.get(currentBookId) || [];
   if (sortMode === 'az') list = [...list].sort((a, b) => a.title.localeCompare(b.title));
   const ul = $('hymn-list');
   ul.innerHTML = '';
-  for (const e of list) ul.appendChild(hymnRow(e));
+  // Cap the first render — Houbungla alone is 517 rows, and building
+  // them all up front is the library's slowest moment on a phone.
+  // The rest are one tap away; search covers the whole book anyway.
+  for (const e of list.slice(0, LIBRARY_PAGE)) ul.appendChild(hymnRow(e));
+  if (list.length > LIBRARY_PAGE) {
+    const li = el('li');
+    const more = el('button', 'btn', 'Show all ' + list.length + ' hymns');
+    more.type = 'button';
+    more.addEventListener('click', () => {
+      li.remove();
+      for (const e of list.slice(LIBRARY_PAGE)) ul.appendChild(hymnRow(e));
+    });
+    li.appendChild(more);
+    ul.appendChild(li);
+  }
   $('library-empty').hidden = list.length > 0;
 }
 
@@ -502,7 +523,7 @@ function openNameDialog(title, initial, onSave) {
 /* ---------- Reader ---------- */
 
 function neighbours(entry) {
-  const sibs = INDEX.entries.filter(e => e.bookId === entry.bookId);
+  const sibs = INDEX.byBook.get(entry.bookId) || [];
   const i = sibs.findIndex(e => e.key === entry.key);
   return { prev: i > 0 ? sibs[i - 1] : null, next: i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : null };
 }
@@ -583,7 +604,7 @@ function renderAbout() {
   wrap.innerHTML = '';
   for (const book of INDEX.books) {
     const p = el('p');
-    const count = INDEX.entries.filter(e => e.bookId === book.id).length;
+    const count = (INDEX.byBook.get(book.id) || []).length;
     p.appendChild(el('strong', null, book.title));
     p.appendChild(document.createTextNode(
       ' — ' + count + ' hymns · Rights: ' + book.rightsStatus +
