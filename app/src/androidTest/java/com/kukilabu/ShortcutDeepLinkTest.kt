@@ -25,7 +25,7 @@ class ShortcutDeepLinkTest {
 
     @Test
     fun searchShortcutOpensTheSearchTab() {
-        rule.waitUntilExactlyOneExists(hasText("Search title, first line or text"), 15_000)
+        rule.waitUntilExactlyOneExists(hasText("Number, title, or any lyric line"), 15_000)
     }
 }
 
@@ -41,6 +41,6 @@ class ShortcutFavouritesDeepLinkTest {
 
     @Test
     fun favouritesShortcutOpensTheFavouritesTab() {
-        rule.waitUntilExactlyOneExists(hasText("No favourites yet."), 15_000)
+        rule.waitUntilExactlyOneExists(hasText("No favourites yet. Tap the heart on any hymn."), 15_000)
     }
 }
