@@ -64,7 +64,20 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             valueRange = 0f..5f,
             steps = 4,
         )
-        Text(stringResource(R.string.settings_sample_line), fontSize = ReaderTextSizes[settings.readerTextStep].sp)
+        Text(
+            stringResource(R.string.settings_sample_line),
+            fontSize = ReaderTextSizes[settings.readerTextStep].sp,
+            lineHeight = (ReaderTextSizes[settings.readerTextStep] *
+                com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp,
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.settings_line_spacing, com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep].toString()), style = MaterialTheme.typography.titleMedium)
+        Slider(
+            value = settings.readerLineHeightStep.toFloat(),
+            onValueChange = { scope.launch { container.settingsStore.setLineHeightStep(it.roundToInt()) } },
+            valueRange = 0f..2f,
+            steps = 1,
+        )
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.settings_keep_screen_on), Modifier.weight(1f))
