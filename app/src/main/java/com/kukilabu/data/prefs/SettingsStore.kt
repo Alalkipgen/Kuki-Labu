@@ -19,6 +19,8 @@ data class UserSettings(
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
     val importedDataVersion: Int = 0,
+    /** Show the hymn's sol-fa line in the reader (the `tunes` display half). */
+    val showSolfa: Boolean = true,
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -29,6 +31,7 @@ class SettingsStore(private val context: Context) {
         val textStep = intPreferencesKey("reader_text_step")
         val keepOn = booleanPreferencesKey("keep_screen_on")
         val dataVersion = intPreferencesKey("imported_data_version")
+        val showSolfa = booleanPreferencesKey("show_solfa")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -37,6 +40,7 @@ class SettingsStore(private val context: Context) {
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             keepScreenOn = p[Keys.keepOn] ?: true,
             importedDataVersion = p[Keys.dataVersion] ?: 0,
+            showSolfa = p[Keys.showSolfa] ?: true,
         )
     }
 
@@ -51,4 +55,7 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setImportedDataVersion(v: Int) =
         context.dataStore.edit { it[Keys.dataVersion] = v }
+
+    suspend fun setShowSolfa(on: Boolean) =
+        context.dataStore.edit { it[Keys.showSolfa] = on }
 }

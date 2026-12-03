@@ -41,6 +41,7 @@
     <string name="settings_text_size">Reader text size: %1$dsp</string>
     <string name="settings_sample_line">Sample line at this size</string>
     <string name="settings_keep_screen_on">Keep screen on while reading</string>
+    <string name="settings_show_solfa">Show the sol-fa line in the reader</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
@@ -82,6 +83,7 @@
     <string name="reader_next">Next</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
+    <string name="reader_solfa">Sol-fa: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
 </resources>
