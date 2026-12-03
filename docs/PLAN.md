@@ -595,6 +595,12 @@ the same commit as the work).
       attested in the corpus itself: `awgin`/`ogin`, `awnem`/`onem`).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
+- [x] `golden-search` on the web too: CI runs the PWA's own search
+      code against the same 42 rows with the same ≥ 90% bar
+      (`tool/web_search_test.mjs`, web-search job) — 42/42 at
+      landing, after the gate exposed and fixed a tie-break drift
+      (web now breaks tier ties by the pack's book order, like the
+      app). LANDED 2026-12-03
 - [x] `recent-searches`: before typing, the search screen lists the
       last 10 successful queries (a query is recorded when a result
       is opened for it, never for half-typed prefixes) — tap to
