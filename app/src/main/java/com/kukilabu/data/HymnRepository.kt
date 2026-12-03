@@ -89,26 +89,25 @@ class HymnRepository(
         // database (Room 2.8.5 — see HymnFtsSchema).
         HymnFtsSchema.ensure(hymnDb)
         // Trigram FTS matches substrings when the query is quoted as a phrase.
-        val match = "\"" + q.replace("\"", " ") + "\""
-        val rows = hymnDb.hymns().search(
-            SimpleSQLiteQuery(
-                "SELECT h.* FROM hymns h " +
-                    "JOIN hymns_fts f ON h.rowid = f.rowid " +
-                    "WHERE hymns_fts MATCH ? ORDER BY rank LIMIT 60",
-                arrayOf<Any>(match),
-            )
-        )
-        val candidates = rows.map { row ->
-            Candidate(
-                summary = row.toSummary(),
-                normalizedTitle = Normalize.text(row.title, normalization),
-                normalizedFirstLine = Normalize.text(row.firstLine, normalization),
-                normalizedWriter = Normalize.text(row.writer ?: "", normalization),
-                matchedLine = SearchRank.matchedLine(row.normalizedBody, q),
-                ftsScore = 0.0,
-            )
+        var rows = ftsMatch("\"" + q.replace("\"", " ") + "\"")
+        var hits = rankRows(rows, q)
+        if (hits.isEmpty()) {
+            // Phrase loosening (docs/PLAN.md §3): when the exact
+            // phrase occurs nowhere, fall back to hymns containing
+            // every query word somewhere in the text — the web
+            // search's long-standing behaviour. It runs only when
+            // the phrase result is empty, so phrase hits are never
+            // reordered or extended (the golden set's exact-top-3
+            // gate relies on that).
+            val tokens = SearchRank.looseningTokens(q)
+            if (tokens.size >= 2) {
+                val loosened = ftsMatch(tokens.joinToString(" ") { "\"$it\"" })
+                if (loosened.isNotEmpty()) {
+                    rows = loosened
+                    hits = rankRows(loosened, q)
+                }
+            }
         }
-        val hits = SearchRank.rank(candidates, q)
         // Replace the normalized matched line with the real lyric line
         // (original case) plus highlight ranges, decoded from the
         // stored pack JSON — the snippet the search UI shows.
@@ -123,6 +122,33 @@ class HymnRepository(
             hit.copy(matchedLine = snippet.line, matchedSpans = snippet.spans)
         }
     }
+
+    /** One FTS MATCH against the trigram index, best rank first. */
+    private suspend fun ftsMatch(match: String): List<HymnEntity> =
+        hymnDb.hymns().search(
+            SimpleSQLiteQuery(
+                "SELECT h.* FROM hymns h " +
+                    "JOIN hymns_fts f ON h.rowid = f.rowid " +
+                    "WHERE hymns_fts MATCH ? ORDER BY rank LIMIT 60",
+                arrayOf<Any>(match),
+            )
+        )
+
+    /** Rank FTS rows into hits with the pure domain ranking. */
+    private fun rankRows(rows: List<HymnEntity>, q: String): List<SearchHit> =
+        SearchRank.rank(
+            rows.map { row ->
+                Candidate(
+                    summary = row.toSummary(),
+                    normalizedTitle = Normalize.text(row.title, normalization),
+                    normalizedFirstLine = Normalize.text(row.firstLine, normalization),
+                    normalizedWriter = Normalize.text(row.writer ?: "", normalization),
+                    matchedLine = SearchRank.matchedLine(row.normalizedBody, q),
+                    ftsScore = 0.0,
+                )
+            },
+            q,
+        )
 
     /**
      * A corrected query to offer when a search finds nothing, or null.
