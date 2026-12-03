@@ -49,6 +49,15 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Cold-start deep link: take it over explicitly (AppNav
+        // routes it once the startup import finishes and the nav
+        // graph exists) and clear it from the activity intent, so
+        // the NavHost's own intent handling cannot route it a
+        // second time.
+        if (intent?.data != null) {
+            deepLinkIntent = intent
+            setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))
+        }
         val container = (application as KukiLabuApp).container
 
         setContent {
