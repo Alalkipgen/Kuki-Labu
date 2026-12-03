@@ -1,0 +1,48 @@
+package com.kukilabu.ui
+
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.kukilabu.MainActivity
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Arming test (docs/PLAN.md, library): the Library must scroll a
+ * full-size book — Houbungla's 517 entries — to the very end
+ * without jank traps or a crash, on the low-end device class the
+ * performance budget names. Reaching the last row is the proof;
+ * the frame-level budget itself is the release checklist's
+ * manual pass.
+ */
+@RunWith(AndroidJUnit4::class)
+class LibraryScrollTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun libraryScrollsToTheLastOf517Entries() {
+        composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE), TIMEOUT_MS)
+        // The hymn list is the last scrollable on the screen (after
+        // the book-chips row).
+        val scrollables = composeRule.onAllNodes(hasScrollAction())
+        scrollables[scrollables.fetchSemanticsNodes().size - 1].performScrollToIndex(LAST_INDEX)
+        composeRule.waitUntil(TIMEOUT_MS) {
+            composeRule.onAllNodesWithText(LAST_TITLE).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private companion object {
+        const val TIMEOUT_MS = 15_000L
+        const val BOOK_TITLE = "Houbungla"
+        const val FIRST_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val LAST_INDEX = 516 // Houbungla has 517 entries
+        const val LAST_TITLE = "LAPI" // Houbungla 517
+    }
+}
