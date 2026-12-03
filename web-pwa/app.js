@@ -206,6 +206,17 @@ function newSetlistId() {
 }
 function findSetlist(id) { return setlists.find(l => l.id === id) || null; }
 function isFav(key) { return favourites.includes(key); }
+// The reader's star button: glyph, pressed state and spoken label
+// all follow the open hymn's favourite state (a static "Favourite"
+// label told screen-reader users nothing about the current state).
+function syncFavButton() {
+  const fav = $('reader-fav');
+  const on = !!readerKey && isFav(readerKey);
+  fav.textContent = on ? '★' : '☆';
+  fav.classList.toggle('on', on);
+  fav.setAttribute('aria-pressed', on ? 'true' : 'false');
+  fav.setAttribute('aria-label', on ? 'Remove from favourites' : 'Add to favourites');
+}
 function toggleFav(key) {
   favourites = isFav(key) ? favourites.filter(k => k !== key) : [...favourites, key];
   lsSet(LS.fav, favourites);
@@ -261,13 +272,21 @@ function stepSize(delta) {
 const VIEWS = ['library', 'search', 'favourites', 'settings', 'reader', 'setlists', 'setlist'];
 function show(view) {
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
-  document.querySelectorAll('.tab').forEach(t =>
-    t.classList.toggle('active', t.dataset.nav === view));
+  document.querySelectorAll('.tab').forEach(t => {
+    const active = t.dataset.nav === view;
+    t.classList.toggle('active', active);
+    if (active) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  });
   $('appbar-sub').textContent =
     { library: 'Library', search: 'Search', favourites: 'Favourites',
       settings: 'Settings', reader: 'Reader',
       setlists: 'Setlists', setlist: 'Setlist' }[view];
   window.scrollTo(0, 0);
+  // Land keyboard / screen-reader users on the view they just opened
+  // instead of leaving focus on a control inside a now-hidden view.
+  const section = $('view-' + view);
+  if (section) section.focus({ preventScroll: true });
 }
 
 /* ---------- Library ---------- */
@@ -319,6 +338,9 @@ function renderLibrary() {
   for (const book of INDEX.books) {
     const c = el('button', 'chip' + (book.id === currentBookId ? ' active' : ''), book.title);
     c.type = 'button';
+    // Toggle buttons, not tabs: the container is a group and the
+    // pressed state carries the selection (there is no tablist).
+    c.setAttribute('aria-pressed', book.id === currentBookId ? 'true' : 'false');
     c.addEventListener('click', () => { currentBookId = book.id; renderLibrary(); });
     chips.appendChild(c);
   }
@@ -549,9 +571,7 @@ function openReader(key, opts) {
   const stepOpts = { setlistId: readerSetlistId, backView: readerBackView };
   $('reader-prev').onclick = prev ? () => openReader(prev.key, stepOpts) : null;
   $('reader-next').onclick = next ? () => openReader(next.key, stepOpts) : null;
-  const fav = $('reader-fav');
-  fav.textContent = isFav(key) ? '★' : '☆';
-  fav.classList.toggle('on', isFav(key));
+  syncFavButton();
   show('reader');
 }
 
@@ -600,8 +620,7 @@ function wireEvents() {
   $('reader-fav').addEventListener('click', () => {
     if (!readerKey) return;
     toggleFav(readerKey);
-    $('reader-fav').textContent = isFav(readerKey) ? '★' : '☆';
-    $('reader-fav').classList.toggle('on', isFav(readerKey));
+    syncFavButton();
   });
   $('reader-size-minus').addEventListener('click', () => stepSize(-1));
   $('reader-size-plus').addEventListener('click', () => stepSize(1));

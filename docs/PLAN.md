@@ -654,6 +654,14 @@ the same commit as the work).
       (tool/check_release_pack.py)
 - [ ] Enable R8 (D-15) + verify the release APK on the device pass
 - [ ] Keystore test restore verified (Phase 0 owner item)
+- [x] Accessibility pass (audit 2026-12-02): reader text-size
+      buttons carry spoken labels; hymn rows on Library / Search /
+      Favourites are one merged semantics node each; on the web the
+      book chips are toggle buttons (no orphaned tablist role), the
+      reader's favourite star has a state-dependent label, tabs carry
+      `aria-current`, and view changes move focus to the new view.
+      Remaining: the manual device pass with TalkBack before a
+      release tag (HARNESS.md §1)
 
 ## 12. Risks and open questions
 

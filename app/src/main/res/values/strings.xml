@@ -82,4 +82,6 @@
     <string name="reader_next">Next</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
+    <string name="reader_text_smaller">Smaller text</string>
+    <string name="reader_text_larger">Larger text</string>
 </resources>
