@@ -46,7 +46,7 @@ function buildIndex(pack) {
     byBook.set(book.id, bookEntries);
     for (const e of list) {
       const song = songs.get(e.songId);
-      if (!song || song.status === 'withdrawn') continue;
+      if (!song || song.status !== 'active') continue;
       const bodyLines = [song.title || '', song.firstLine || ''];
       for (const verse of song.verses || []) bodyLines.push(...verse);
       if (song.chorus) bodyLines.push(...song.chorus);

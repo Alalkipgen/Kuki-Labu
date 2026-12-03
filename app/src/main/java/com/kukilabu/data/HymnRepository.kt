@@ -176,8 +176,14 @@ class HymnRepository(
 
     suspend fun clearHistory() = userDb.user().clearHistory()
 
-    suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> =
-        keys.mapNotNull { hymnDb.hymns().hymnByNumber(it.bookId, it.number)?.toSummary() }
+    /** Summaries for [keys] in the order given (missing keys skipped), in one batched query. */
+    suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> {
+        if (keys.isEmpty()) return emptyList()
+        val byKey = hymnDb.hymns()
+            .hymnsByKeys(keys.map { "${it.bookId}:${it.number}" })
+            .associate { EntryKey(it.bookId, it.number) to it.toSummary() }
+        return keys.mapNotNull { byKey[it] }
+    }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 
