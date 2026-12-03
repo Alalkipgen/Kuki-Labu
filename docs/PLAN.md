@@ -575,7 +575,10 @@ the same commit as the work).
       only after the import, and a failed pack still lands on the
       About screen instead of crashing
 - [ ] Completion: reader swipe / tap-edge paging — LANDED
-      2026-12-02. Remaining: long-press verse share; reader clipping
+      2026-12-02; long-press verse share — LANDED 2026-12-03
+      (long-press a verse or chorus, or its TalkBack custom action,
+      to share/copy just that section; text form in
+      `domain/ShareText.section`). Remaining: reader clipping
       UI test (max text + 200% font scale); 600-item scroll test once
       the spike corpus exists
 

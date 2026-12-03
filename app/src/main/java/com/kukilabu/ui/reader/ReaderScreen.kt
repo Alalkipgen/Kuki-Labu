@@ -4,8 +4,11 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.Intent
 import android.view.WindowManager
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +52,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.kukilabu.app.R
@@ -67,9 +71,39 @@ import com.kukilabu.domain.model.Setlist
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * Long-press that does not steal taps: tap-edge paging lives on an
+ * ancestor gesture detector, so a press that ends as a tap must pass
+ * through untouched. Only a press still down at the long-press
+ * timeout is claimed — and its release is swallowed, so the ancestor
+ * never sees that tap either.
+ */
+private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
+    pointerInput(onLongPress) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false)
+            val released = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                waitForUpOrCancellation()
+            }
+            if (released == null) {
+                onLongPress()
+                // Claim the rest of this gesture: consume every change
+                // until the pointer goes up.
+                var event = awaitPointerEvent()
+                while (event.changes.any { it.pressed }) {
+                    event.changes.forEach { it.consume() }
+                    event = awaitPointerEvent()
+                }
+                event.changes.forEach { it.consume() }
+            }
+        }
+    }
 
 class ReaderViewModel(
     private val container: AppContainer,
@@ -79,6 +113,8 @@ class ReaderViewModel(
 ) : ViewModel() {
     private val key = EntryKey(bookId, number)
     val entry = MutableStateFlow<HymnEntry?>(null)
+    /** The book's display title, for section shares (a lone verse needs its context). */
+    val bookTitle = MutableStateFlow<String?>(null)
     val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
@@ -87,6 +123,8 @@ class ReaderViewModel(
     init {
         viewModelScope.launch {
             entry.value = container.repository.hymnByNumber(bookId, number)
+            bookTitle.value = container.repository.books().first()
+                .firstOrNull { it.id == bookId }?.title
             container.repository.recordView(key)
         }
     }
@@ -128,8 +166,10 @@ class ReaderViewModel(
 fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, setlistId: Long = -1L, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
     val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") { ReaderViewModel(container, bookId, number, setlistId) }
     val entry by vm.entry.collectAsState()
+    val bookTitle by vm.bookTitle.collectAsState()
     val fav by vm.isFavourite.collectAsState()
     val allSetlists by vm.setlists.collectAsState()
+    var sectionShare by remember { mutableStateOf<String?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
     var shareMenuOpen by remember { mutableStateOf(false) }
@@ -149,6 +189,8 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    // Hoisted: the semantics lambdas below are not a composable context.
+    val shareSectionLabel = stringResource(R.string.reader_share_section)
 
     // One navigation path for the buttons, tap-edge zones and swipe —
     // all step to the adjacent existing hymn (see neighbours()).
@@ -240,13 +282,51 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 Spacer(Modifier.height(16.dp))
             }
             itemsIndexed(e.text.verses) { index, stanza ->
-                Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                val verseLabel = stringResource(R.string.reader_verse, index + 1)
+                val chorusLabel = stringResource(R.string.reader_chorus)
+                // Long-press a verse (or use its TalkBack custom
+                // action) to share just that section — the label is
+                // hoisted because the semantics lambda is not a
+                // composable context.
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .sectionLongPress {
+                            sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                        }
+                        .semantics {
+                            customActions = listOf(
+                                CustomAccessibilityAction(shareSectionLabel) {
+                                    sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                                    true
+                                },
+                            )
+                        },
+                ) {
+                    Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                }
                 val chorus = e.text.chorus
                 if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                     Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.reader_chorus), fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
-                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .sectionLongPress {
+                                sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                            }
+                            .semantics {
+                                customActions = listOf(
+                                    CustomAccessibilityAction(shareSectionLabel) {
+                                        sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                                        true
+                                    },
+                                )
+                            },
+                    ) {
+                        Text(chorusLabel, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
+                        chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                    }
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -280,6 +360,32 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
+    }
+
+    sectionShare?.let { text ->
+        AlertDialog(
+            onDismissRequest = { sectionShare = null },
+            title = { Text(stringResource(R.string.reader_share_section)) },
+            text = { Text(text) },
+            confirmButton = {
+                TextButton(onClick = {
+                    sectionShare = null
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                    context.startActivity(Intent.createChooser(intent, null))
+                }) { Text(stringResource(R.string.reader_share_via)) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    sectionShare = null
+                    scope.launch {
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("verse", text)))
+                    }
+                }) { Text(stringResource(R.string.reader_copy)) }
+            },
+        )
     }
 
     if (setlistPickerOpen) {
