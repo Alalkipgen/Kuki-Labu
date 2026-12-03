@@ -20,6 +20,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import com.kukilabu.app.R
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -110,8 +111,13 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
         }
         LazyColumn(Modifier.fillMaxSize()) {
             items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
+                // Merged semantics: one announcement per hit (title +
+                // snippet + the click), as on the Library rows.
                 Column(
-                    Modifier.fillMaxWidth().clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }.padding(vertical = 12.dp),
+                    Modifier.fillMaxWidth()
+                        .semantics(mergeDescendants = true) {}
+                        .clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }
+                        .padding(vertical = 12.dp),
                 ) {
                     Text(
                         "${hit.summary.number}. ${hit.summary.title}",
