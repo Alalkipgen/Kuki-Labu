@@ -21,6 +21,23 @@ function normalizeText(raw, variants) {
   return s.replace(/\s+/g, ' ').trim();
 }
 
+// domain/DailyHymn.kt: the hymn of the day — a pure function of the
+// day number and the entry list, identical to the app's pick.
+function hymnOfDay(entries, epochDay) {
+  if (!entries.length) return null;
+  const sorted = [...entries].sort((a, b) =>
+    a.bookId === b.bookId ? a.number - b.number : (a.bookId < b.bookId ? -1 : 1));
+  const size = sorted.length;
+  const idx = ((epochDay * 264) % size + size) % size;
+  return sorted[idx];
+}
+
+// The local day number (days since the epoch, local time).
+function localEpochDay() {
+  const now = new Date();
+  return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+}
+
 // domain/NumberJump.kt: "145", "HB 145", "Houbungla 145".
 const JUMP_PATTERN = /^\s*(?:([A-Za-z]{1,12})\s+)?(\d{1,4})\s*$/;
 function parseNumberJump(raw) {
@@ -340,6 +357,16 @@ function highlighted(text, rawQuery) {
 }
 
 function renderLibrary() {
+  const daily = hymnOfDay(INDEX.entries, localEpochDay());
+  const card = $('daily-card');
+  if (daily) {
+    $('daily-title').textContent = daily.number + '. ' + daily.title;
+    $('daily-first').textContent = daily.bookTitle + ' · ' + daily.firstLine;
+    card.hidden = false;
+    card.onclick = () => openReader(daily.key);
+  } else {
+    card.hidden = true;
+  }
   const chips = $('book-chips');
   chips.innerHTML = '';
   for (const book of INDEX.books) {
@@ -792,7 +819,7 @@ if (typeof document !== 'undefined') {
 // Pure-logic export for the Node smoke test (test-data/golden-search.tsv).
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine,
+    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine, hymnOfDay,
     createSetlist, renameSetlist, deleteSetlist, addToSetlist,
     removeFromSetlist, moveInSetlist, setlistNeighbours, visibleSetlistEntries,
   };

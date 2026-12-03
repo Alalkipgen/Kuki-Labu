@@ -566,6 +566,11 @@ the same commit as the work).
 
 ### Phase 2 — Core reading (MVP shell)
 - [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
+- [x] `library` home surfacing: a hymn of the day (deterministic
+      date-seeded pick over the active entries, same for every user
+      that day; rules in `domain/DailyHymn`, web computes the
+      identical pick) and a recently-viewed row from history at the
+      top of the Library. LANDED 2026-12-03
 - [x] `db-import`: transactional importer + About data version +
       import-failure surfacing
 - [x] `cold-start`: the settings read, pack parse and import run off
