@@ -13,6 +13,7 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
 import com.kukilabu.domain.DidYouMean
+import com.kukilabu.domain.EntryRows
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
@@ -20,6 +21,7 @@ import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.domain.model.EntryRow
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
@@ -176,8 +178,26 @@ class HymnRepository(
 
     suspend fun clearHistory() = userDb.user().clearHistory()
 
+    suspend fun removeFromHistory(key: EntryKey) =
+        userDb.user().removeHistoryEntry(key.bookId, key.number)
+
     suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> =
         keys.mapNotNull { hymnDb.hymns().hymnByNumber(it.bookId, it.number)?.toSummary() }
+
+    /**
+     * Every key resolved to a row, in the caller's order: a key whose
+     * hymn is no longer in the corpus (withdrawn hymns are left out at
+     * import) keeps its row with a null summary, so favourites and
+     * history can show it greyed with a remove action instead of the
+     * entry silently vanishing.
+     */
+    suspend fun entryRows(keys: List<EntryKey>): List<EntryRow> {
+        val byKey = mutableMapOf<EntryKey, HymnSummary>()
+        for (key in keys) {
+            hymnDb.hymns().hymnByNumber(key.bookId, key.number)?.let { byKey[key] = it.toSummary() }
+        }
+        return EntryRows.resolve(keys, byKey)
+    }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 

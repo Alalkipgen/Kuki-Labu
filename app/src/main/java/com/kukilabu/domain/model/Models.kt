@@ -65,6 +65,17 @@ data class HymnSummary(
     val firstLine: String,
 )
 
+/**
+ * One user-data row (a favourite or a history entry) resolved against
+ * the corpus. [summary] is null when the hymn is no longer in the
+ * book data — a withdrawn hymn is left out at import — so the row can
+ * be shown greyed with a remove action instead of silently vanishing.
+ */
+data class EntryRow(
+    val key: EntryKey,
+    val summary: HymnSummary?,
+)
+
 /** One ranked search result; tier 0 is best. See domain/SearchRank.kt. */
 data class SearchHit(
     val summary: HymnSummary,
