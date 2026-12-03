@@ -40,7 +40,9 @@ function buildIndex(pack) {
   const entries = [];
   const byKey = new Map();
   const byBook = new Map();
+  let bookOrder = 0;
   for (const book of pack.books || []) {
+    bookOrder += 1;
     const list = [...(book.entries || [])].sort((a, b) => a.number - b.number);
     const bookEntries = [];
     byBook.set(book.id, bookEntries);
@@ -57,7 +59,7 @@ function buildIndex(pack) {
         for (const aka of person.alsoKnownAs || []) writerNames.push(aka);
       }
       const entry = {
-        bookId: book.id, bookTitle: book.title, number: e.number, song,
+        bookId: book.id, bookTitle: book.title, bookOrder, number: e.number, song,
         title: song.title || '', firstLine: song.firstLine || '',
         key: book.id + '/' + e.number,
         normTitle: normalizeText(song.title, variants),
@@ -122,8 +124,10 @@ function searchEntries(index, rawQuery) {
     else if (e.normWriter.includes(q) && !line) tier = 4;
     return { entry: e, tier, snippet: line };
   });
+  // Ties break by the pack's book order, then number — the app's
+  // order (books table order), not alphabetical bookId.
   hits.sort((a, b) => a.tier - b.tier ||
-    a.entry.bookId.localeCompare(b.entry.bookId) || a.entry.number - b.entry.number);
+    a.entry.bookOrder - b.entry.bookOrder || a.entry.number - b.entry.number);
   return { jumpEntry, hits: hits.filter(h => !jumpEntry || h.entry.key !== jumpEntry.key) };
 }
 

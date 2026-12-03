@@ -41,6 +41,17 @@ jobs:
           name: kuki-labu-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+  web-search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # The golden set, run against the PWA's own search code with
+      # the same >= 90% exact-top-3 bar as the Android gate.
+      - name: Web golden search (test-data/golden-search.tsv)
+        run: node tool/web_search_test.mjs
   ui-tests:
     runs-on: ubuntu-latest
     strategy:
