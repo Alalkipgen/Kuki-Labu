@@ -32,6 +32,21 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+
+    /**
+     * A kukilabu:// deep-link intent (launcher shortcuts) that
+     * arrived while the app was running; AppNav routes it once and
+     * clears it. Cold-start links ride the activity intent, which
+     * the NavHost handles itself.
+     */
+    private var deepLinkIntent by mutableStateOf<android.content.Intent?>(null)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.data != null) deepLinkIntent = intent
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val container = (application as KukiLabuApp).container
@@ -70,7 +85,12 @@ class MainActivity : ComponentActivity() {
 
             KukiLabuTheme(choice = settings.theme, systemDark = isSystemInDarkTheme()) {
                 if (ready) {
-                    AppNav(container = container, settings = settings)
+                    AppNav(
+                        container = container,
+                        settings = settings,
+                        deepLinkIntent = deepLinkIntent,
+                        onDeepLinkConsumed = { deepLinkIntent = null },
+                    )
                 } else {
                     StartupLoading()
                 }
