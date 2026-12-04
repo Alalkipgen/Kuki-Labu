@@ -18,7 +18,13 @@ data class UserSettings(
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
+    /** Index into the reader line-height steps, 0..2 (see docs/DESIGN.md, reader scale). */
+    val readerLineHeightStep: Int = 1,
     val importedDataVersion: Int = 0,
+    /** Show the hymn's sol-fa line in the reader (the `tunes` display half). */
+    val showSolfa: Boolean = true,
+    /** Recent search queries, most recent first (domain/RecentSearches). */
+    val recentSearches: List<String> = emptyList(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -28,7 +34,13 @@ class SettingsStore(private val context: Context) {
         val theme = stringPreferencesKey("theme")
         val textStep = intPreferencesKey("reader_text_step")
         val keepOn = booleanPreferencesKey("keep_screen_on")
+        val lineHeightStep = intPreferencesKey("reader_line_height_step")
         val dataVersion = intPreferencesKey("imported_data_version")
+        val showSolfa = booleanPreferencesKey("show_solfa")
+        // One query per line: queries come from a single-line field and
+        // RecentSearches.record collapses whitespace, so a stored query
+        // never contains the separator.
+        val recentSearches = stringPreferencesKey("recent_searches")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -36,7 +48,14 @@ class SettingsStore(private val context: Context) {
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             keepScreenOn = p[Keys.keepOn] ?: true,
+            readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),
             importedDataVersion = p[Keys.dataVersion] ?: 0,
+            showSolfa = p[Keys.showSolfa] ?: true,
+            recentSearches = p[Keys.recentSearches]
+                ?.split('\n')
+                ?.filter { it.isNotBlank() }
+                ?.take(com.kukilabu.domain.RecentSearches.MAX)
+                ?: emptyList(),
         )
     }
 
@@ -49,6 +68,28 @@ class SettingsStore(private val context: Context) {
     suspend fun setKeepScreenOn(on: Boolean) =
         context.dataStore.edit { it[Keys.keepOn] = on }
 
+    suspend fun setLineHeightStep(step: Int) =
+        context.dataStore.edit { it[Keys.lineHeightStep] = step.coerceIn(0, 2) }
+
     suspend fun setImportedDataVersion(v: Int) =
         context.dataStore.edit { it[Keys.dataVersion] = v }
+
+    suspend fun setShowSolfa(on: Boolean) =
+        context.dataStore.edit { it[Keys.showSolfa] = on }
+    suspend fun recordRecentSearch(query: String) =
+        context.dataStore.edit { p ->
+            val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
+            p[Keys.recentSearches] =
+                com.kukilabu.domain.RecentSearches.record(current, query).joinToString("\n")
+        }
+
+    suspend fun removeRecentSearch(query: String) =
+        context.dataStore.edit { p ->
+            val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
+            p[Keys.recentSearches] =
+                com.kukilabu.domain.RecentSearches.remove(current, query).joinToString("\n")
+        }
+
+    suspend fun clearRecentSearches() =
+        context.dataStore.edit { it.remove(Keys.recentSearches) }
 }
