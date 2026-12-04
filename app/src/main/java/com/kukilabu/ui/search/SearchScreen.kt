@@ -2,15 +2,21 @@ package com.kukilabu.ui.search
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -36,14 +42,40 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class SearchViewModel(private val container: AppContainer) : ViewModel() {
     val query = MutableStateFlow("")
 
+    /** Recent successful queries, most recent first (shown before typing). */
+    val recents: StateFlow<List<String>> = container.settingsStore.settings
+        .map { it.recentSearches }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     /** A "did you mean" correction, offered only when a search finds nothing. */
     val suggestion = MutableStateFlow<String?>(null)
+
+    /**
+     * Record the current query as a recent search. Called when the
+     * user opens a result — the moment a search counts as successful —
+     * so half-typed prefixes never land in the list.
+     */
+    fun recordCurrentQuery() {
+        val q = query.value
+        if (q.isBlank()) return
+        viewModelScope.launch { container.settingsStore.recordRecentSearch(q) }
+    }
+
+    fun removeRecent(recent: String) {
+        viewModelScope.launch { container.settingsStore.removeRecentSearch(recent) }
+    }
+
+    fun clearRecents() {
+        viewModelScope.launch { container.settingsStore.clearRecentSearches() }
+    }
 
     @OptIn(FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     val results: StateFlow<List<SearchHit>> = query
@@ -97,6 +129,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val query by vm.query.collectAsState()
     val results by vm.results.collectAsState()
     val suggestion by vm.suggestion.collectAsState()
+    val recents by vm.recents.collectAsState()
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(
@@ -106,8 +139,41 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
-        if (query.isBlank()) {
+        if (query.isBlank() && recents.isEmpty()) {
             Text(stringResource(R.string.search_start_hint), Modifier.padding(top = 24.dp))
+        }
+        if (query.isBlank() && recents.isNotEmpty()) {
+            Row(
+                Modifier.fillMaxWidth().padding(top = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.search_recent_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { vm.clearRecents() }) {
+                    Text(stringResource(R.string.search_recent_clear))
+                }
+            }
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(recents, key = { it }) { recent ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable { vm.query.value = recent }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(recent, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+                        IconButton(onClick = { vm.removeRecent(recent) }) {
+                            Icon(
+                                Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.search_recent_remove, recent),
+                            )
+                        }
+                    }
+                }
+            }
         }
         LazyColumn(Modifier.fillMaxSize()) {
             items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
@@ -116,7 +182,10 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                 Column(
                     Modifier.fillMaxWidth()
                         .semantics(mergeDescendants = true) {}
-                        .clickable { onOpenHymn(hit.summary.bookId, hit.summary.number) }
+                        .clickable {
+                            vm.recordCurrentQuery()
+                            onOpenHymn(hit.summary.bookId, hit.summary.number)
+                        }
                         .padding(vertical = 12.dp),
                 ) {
                     Text(
