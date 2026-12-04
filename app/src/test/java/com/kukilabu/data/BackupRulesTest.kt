@@ -44,7 +44,7 @@ class BackupRulesTest {
     }
 
     @Test
-    fun rulesKeepUserDataAndExcludeTheCorpus() {
+    fun rulesKeepUserDataAndLeaveOutTheCorpus() {
         val root = repoRoot()
         for (name in listOf("data_extraction_rules.xml", "backup_rules.xml")) {
             val xml = resXml(root, name)
@@ -54,8 +54,8 @@ class BackupRulesTest {
                 xml.contains("path=\"datastore/settings.preferences_pb\""),
             )
             assertTrue(
-                "$name must exclude hymns.db",
-                xml.contains("<exclude domain=\"database\" path=\"hymns.db\" />"),
+                "$name must leave out hymns.db (no rule may name it: an exclude of a path no include covers is a lint error)",
+                !xml.contains("path=\"hymns.db\""),
             )
         }
     }

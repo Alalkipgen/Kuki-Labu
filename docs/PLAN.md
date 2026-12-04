@@ -595,6 +595,11 @@ the same commit as the work).
       attested in the corpus itself: `awgin`/`ogin`, `awnem`/`onem`).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
+- [x] `recent-searches`: before typing, the search screen lists the
+      last 10 successful queries (a query is recorded when a result
+      is opened for it, never for half-typed prefixes) — tap to
+      re-run, per-item remove, clear all; stored in the settings
+      DataStore, rules in `domain/RecentSearches`. LANDED 2026-12-03
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
@@ -602,8 +607,12 @@ the same commit as the work).
       2026-12-02; first real instrumented tests — LANDED 2026-12-02
       (UserDb migration 2→3, on-device FTS golden queries, and a
       Library→Reader→Favourites smoke test covering favourite
-      persistence; docs/HARNESS.md §1). Remaining: withdrawn-hymn
-      display in favourites/history; "report a lyric error" link
+      persistence; docs/HARNESS.md §1); withdrawn-hymn
+      display in favourites/history — LANDED 2026-12-03 (a favourite
+      or history entry whose hymn left the book data shows greyed
+      with its book and number and a remove action, instead of
+      vanishing; resolution rules in `domain/EntryRows`).
+      Remaining: "report a lyric error" link
 
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
