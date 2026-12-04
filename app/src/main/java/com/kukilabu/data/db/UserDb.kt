@@ -96,6 +96,9 @@ interface UserDao {
     )
     suspend fun pruneHistory()
 
+    @Query("DELETE FROM history WHERE bookId = :bookId AND number = :number")
+    suspend fun removeHistoryEntry(bookId: String, number: Int)
+
     @Query("DELETE FROM history")
     suspend fun clearHistory()
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts (docs/PLAN.md, favourites phase): long-press
+     the launcher icon for Search and Favourites. The intents carry
+     kukilabu:// deep links that MainActivity routes to the tab. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="search"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_search"
+        android:shortcutLongLabel="@string/shortcut_search_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="kukilabu://search"
+            android:targetPackage="com.kukilabu.app"
+            android:targetClass="com.kukilabu.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="favourites"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_favourites"
+        android:shortcutLongLabel="@string/shortcut_favourites_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="kukilabu://favourites"
+            android:targetPackage="com.kukilabu.app"
+            android:targetClass="com.kukilabu.MainActivity" />
+    </shortcut>
+</shortcuts>

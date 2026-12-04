@@ -30,4 +30,16 @@ class SearchRankTest {
             hits.map { it.tier },
         )
     }
+
+    @Test fun looseningTokensKeepsWordsOfThreeOrMoreChars() {
+        assertEquals(
+            listOf("leiset", "vahchoijun"),
+            SearchRank.looseningTokens("leiset vahchoijun"),
+        )
+        // Short words cannot substring-match in the trigram index.
+        assertEquals(listOf("pakai"), SearchRank.looseningTokens("a pakai aw"))
+        // Duplicates collapse: requiring a word twice is the same test.
+        assertEquals(listOf("amen"), SearchRank.looseningTokens("amen amen"))
+        assertEquals(emptyList<String>(), SearchRank.looseningTokens("a aw"))
+    }
 }

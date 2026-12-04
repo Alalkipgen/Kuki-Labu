@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.ui.favourites.FavouritesScreen
@@ -50,8 +51,21 @@ object Routes {
 private data class Tab(val route: String, @StringRes val label: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 
 @Composable
-fun AppNav(container: AppContainer, settings: UserSettings) {
+fun AppNav(
+    container: AppContainer,
+    settings: UserSettings,
+    deepLinkIntent: android.content.Intent? = null,
+    onDeepLinkConsumed: () -> Unit = {},
+) {
     val nav = rememberNavController()
+    // Launcher-shortcut deep links: MainActivity hands them over
+    // as state — from onNewIntent while the app runs (singleTop),
+    // or from the cold-start intent, which it clears so the
+    // NavHost cannot route it twice. Consumed once, here.
+    androidx.compose.runtime.LaunchedEffect(deepLinkIntent) {
+        val link = deepLinkIntent ?: return@LaunchedEffect
+        if (nav.handleDeepLink(link)) onDeepLinkConsumed()
+    }
     val tabs = listOf(
         Tab(Routes.LIBRARY, R.string.tab_library, Icons.Filled.LibraryMusic),
         Tab(Routes.SEARCH, R.string.tab_search, Icons.Filled.Search),
@@ -111,10 +125,16 @@ fun AppNav(container: AppContainer, settings: UserSettings) {
                     onPlayEntry = { b, n -> nav.navigate(Routes.reader(b, n, setlistId)) },
                 )
             }
-            composable(Routes.SEARCH) {
+            composable(
+                Routes.SEARCH,
+                deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
+            ) {
                 SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
-            composable(Routes.FAVOURITES) {
+            composable(
+                Routes.FAVOURITES,
+                deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
+            ) {
                 FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
             }
             composable(Routes.SETTINGS) {
