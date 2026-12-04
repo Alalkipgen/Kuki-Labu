@@ -3,24 +3,24 @@ package com.kukilabu
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.AndroidComposeTestRule
-import androidx.test.ext.junit.rules.ActivityScenarioRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
 
 /**
  * Launcher shortcuts (res/xml/shortcuts.xml): the kukilabu:// deep
  * links land on the linked tab. The app's startup import runs
  * first, so the assertions wait like the other UI tests do.
  */
+@RunWith(AndroidJUnit4::class)
 class ShortcutDeepLinkTest {
 
     @get:Rule
-    val rule = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>(
-        ActivityScenarioRule(
-            Intent(Intent.ACTION_VIEW, Uri.parse("kukilabu://search"))
-                .setClassName("com.kukilabu.app", "com.kukilabu.MainActivity"),
-        ),
+    val rule = createAndroidComposeRule<MainActivity>(
+        Intent(Intent.ACTION_VIEW, Uri.parse("kukilabu://search"))
+            .setClassName("com.kukilabu.app", "com.kukilabu.MainActivity"),
     )
 
     @Test
@@ -29,14 +29,13 @@ class ShortcutDeepLinkTest {
     }
 }
 
+@RunWith(AndroidJUnit4::class)
 class ShortcutFavouritesDeepLinkTest {
 
     @get:Rule
-    val rule = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>(
-        ActivityScenarioRule(
-            Intent(Intent.ACTION_VIEW, Uri.parse("kukilabu://favourites"))
-                .setClassName("com.kukilabu.app", "com.kukilabu.MainActivity"),
-        ),
+    val rule = createAndroidComposeRule<MainActivity>(
+        Intent(Intent.ACTION_VIEW, Uri.parse("kukilabu://favourites"))
+            .setClassName("com.kukilabu.app", "com.kukilabu.MainActivity"),
     )
 
     @Test
