@@ -57,12 +57,32 @@ data class Setlist(
     val entryCount: Int = 0,
 )
 
+/** The outcome of importing a shared setlist (domain/SetlistShare). */
+data class SetlistImport(
+    val setlistId: Long,
+    val name: String,
+    val added: Int,
+    /** Keys the corpus does not know — reported to the user, never silently dropped. */
+    val unknown: List<EntryKey>,
+)
+
 data class HymnSummary(
     val id: String,
     val bookId: String,
     val number: Int,
     val title: String,
     val firstLine: String,
+)
+
+/**
+ * One user-data row (a favourite or a history entry) resolved against
+ * the corpus. [summary] is null when the hymn is no longer in the
+ * book data — a withdrawn hymn is left out at import — so the row can
+ * be shown greyed with a remove action instead of silently vanishing.
+ */
+data class EntryRow(
+    val key: EntryKey,
+    val summary: HymnSummary?,
 )
 
 /** One ranked search result; tier 0 is best. See domain/SearchRank.kt. */
