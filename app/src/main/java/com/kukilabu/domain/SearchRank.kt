@@ -46,6 +46,16 @@ object SearchRank {
             .firstOrNull { line -> queryTokens.any { t -> t.length >= 3 && line.contains(t) } }
     }
 
+    /**
+     * The words the phrase-loosening fallback requires (docs/PLAN.md
+     * §3): when an exact-phrase search finds nothing, a hymn still
+     * counts if every one of these words appears somewhere in its
+     * text. Only words of ≥ 3 chars qualify — the trigram minimum,
+     * the same rule the web search's fallback uses.
+     */
+    fun looseningTokens(normalizedQuery: String): List<String> =
+        normalizedQuery.split(' ').filter { it.length >= 3 }.distinct()
+
     fun rank(candidates: List<Candidate>, normalizedQuery: String): List<SearchHit> =
         candidates
             .map { c -> SearchHit(c.summary, tierOf(c, normalizedQuery), c.matchedLine) to c.ftsScore }

@@ -148,6 +148,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
         return
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
+    val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
 
     // One navigation path for the buttons, tap-edge zones and swipe —
@@ -237,16 +238,29 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                 val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // The sol-fa line (the printed books' reference line),
+                // shown exactly as stored when the hymn carries one —
+                // display only; the data is never altered here.
+                val solfa = e.text.solfa
+                if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                    val solfaSize = (textSize.value * 0.85f).sp
+                    Text(
+                        stringResource(R.string.reader_solfa, solfa),
+                        fontSize = solfaSize,
+                        lineHeight = (solfaSize.value * 1.5f).sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(16.dp))
             }
             itemsIndexed(e.text.verses) { index, stanza ->
                 Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
                 val chorus = e.text.chorus
                 if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                     Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.reader_chorus), fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
-                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = (textSize.value * 1.5).sp) }
+                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
                 }
                 Spacer(Modifier.height(16.dp))
             }
