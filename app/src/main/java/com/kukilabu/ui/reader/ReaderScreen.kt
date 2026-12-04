@@ -237,6 +237,19 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                 val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // The sol-fa line (the printed books' reference line),
+                // shown exactly as stored when the hymn carries one —
+                // display only; the data is never altered here.
+                val solfa = e.text.solfa
+                if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                    val solfaSize = (textSize.value * 0.85f).sp
+                    Text(
+                        stringResource(R.string.reader_solfa, solfa),
+                        fontSize = solfaSize,
+                        lineHeight = (solfaSize.value * 1.5f).sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(16.dp))
             }
             itemsIndexed(e.text.verses) { index, stanza ->

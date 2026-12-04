@@ -73,6 +73,13 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
                 onCheckedChange = { scope.launch { container.settingsStore.setKeepScreenOn(it) } },
             )
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.settings_show_solfa), Modifier.weight(1f))
+            Switch(
+                checked = settings.showSolfa,
+                onCheckedChange = { scope.launch { container.settingsStore.setShowSolfa(it) } },
+            )
+        }
         Spacer(Modifier.height(24.dp))
         Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
         val context = LocalContext.current
