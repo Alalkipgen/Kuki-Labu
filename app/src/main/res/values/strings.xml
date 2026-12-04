@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kuki-Labu</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search hymns</string>
+    <string name="shortcut_favourites">Favourites</string>
+    <string name="shortcut_favourites_long">Open favourites</string>
 
     <!-- Tabs -->
     <string name="tab_library">Library</string>
@@ -18,6 +22,8 @@
     <string name="jump_cancel">Cancel</string>
     <string name="jump_no_hymn">No hymn %1$d in this book</string>
     <string name="library_empty">No hymns in this book yet.</string>
+    <string name="library_hymn_of_day">Hymn of the day</string>
+    <string name="library_recently_viewed">Recently viewed</string>
 
     <!-- Search -->
     <string name="search_hint">Number, title, or any lyric line</string>
@@ -34,6 +40,8 @@
     <string name="history_clear">Clear history</string>
     <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
     <string name="history_empty">Nothing viewed yet.</string>
+    <string name="entry_withdrawn">Withdrawn from the book</string>
+    <string name="entry_remove">Remove entry</string>
 
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
@@ -42,8 +50,10 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_sepia">Sepia</string>
     <string name="settings_text_size">Reader text size: %1$dsp</string>
+    <string name="settings_line_spacing">Line spacing: %1$s</string>
     <string name="settings_sample_line">Sample line at this size</string>
     <string name="settings_keep_screen_on">Keep screen on while reading</string>
+    <string name="settings_show_solfa">Show the sol-fa line in the reader</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
@@ -70,6 +80,15 @@
     <string name="setlist_delete_confirm">Delete “%1$s”? The list goes away; the hymns stay.</string>
     <string name="setlist_entries_empty">No hymns yet. Open a hymn and tap the playlist icon to add it here.</string>
     <string name="setlist_remove_entry">Remove from setlist</string>
+    <string name="setlist_share">Share</string>
+    <string name="setlist_move_up">Move up</string>
+    <string name="setlist_move_down">Move down</string>
+    <string name="setlists_import">Import</string>
+    <string name="setlist_import_title">Import a setlist</string>
+    <string name="setlist_import_hint">Paste the shared setlist here</string>
+    <string name="setlist_import_failed">That text is not a shared setlist.</string>
+    <string name="setlist_import_result">Imported “%1$s”: %2$d hymns added, %3$d not in the book data.</string>
+    <string name="setlist_import_ok">OK</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
     <string name="reader_share">Share hymn</string>
     <string name="reader_share_via">Share…</string>
@@ -85,6 +104,7 @@
     <string name="reader_next">Next</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
+    <string name="reader_solfa">Sol-fa: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
 </resources>
