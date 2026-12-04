@@ -47,7 +47,6 @@ import kotlinx.coroutines.launch
 fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (Long) -> Unit) {
     val setlists by container.repository.setlists().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     var creating by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
     var importing by remember { mutableStateOf(false) }
@@ -110,6 +109,10 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
     }
 
     if (importing) {
+        // Hoisted as resources, not read off the context in the click
+        // handler: stringResource follows the current configuration.
+        val importFailedMessage = stringResource(R.string.setlist_import_failed)
+        val importResultFormat = stringResource(R.string.setlist_import_result)
         AlertDialog(
             onDismissRequest = { importing = false },
             title = { Text(stringResource(R.string.setlist_import_title)) },
@@ -131,10 +134,9 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
                         scope.launch {
                             val result = container.repository.importSetlist(pasted)
                             importMessage = if (result == null) {
-                                context.getString(R.string.setlist_import_failed)
+                                importFailedMessage
                             } else {
-                                context.getString(
-                                    R.string.setlist_import_result,
+                                importResultFormat.format(
                                     result.name,
                                     result.added,
                                     result.unknown.size,
