@@ -6,7 +6,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -16,6 +19,8 @@ import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,6 +33,13 @@ import org.junit.runner.RunWith
  * app exists for (elder singers, system font turned all the way
  * up); a crash or a clipped-away title here is a release blocker,
  * and only a test that renders it can catch it.
+ *
+ * The wait is two-staged so a failure says where it stuck: the
+ * data load is probed directly first, then the test waits for
+ * the reader's loading text to leave the screen (the hymn
+ * arrived), and only then for the title itself (the hymn
+ * composed at the extreme scale). On a timeout the semantics
+ * tree goes to the log under the ReaderArmingTest tag.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderArmingTest {
@@ -47,6 +59,11 @@ class ReaderArmingTest {
                 container.settingsStore.setImportedDataVersion(pack.dataVersion)
             }
         }
+        // Probe the data load on its own: the reader can only show
+        // what the repository returns for this key.
+        val loaded = runBlocking { container.repository.hymnByNumber("houbungla", 1) }
+        assertNotNull("the repository returned no hymn for houbungla 1", loaded)
+        assertEquals(HYMN_TITLE, loaded!!.text.title)
         val extreme = UserSettings(readerTextStep = 5, keepScreenOn = false)
         composeRule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -58,13 +75,24 @@ class ReaderArmingTest {
                 }
             }
         }
-        composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
+        try {
+            // Stage one: the loading text leaves — the hymn arrived.
+            composeRule.waitUntil(TIMEOUT_MS) {
+                composeRule.onAllNodesWithText(LOADING_TEXT).fetchSemanticsNodes().isEmpty()
+            }
+            // Stage two: the hymn composed at the extreme scale.
+            composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
+        } catch (t: Throwable) {
+            composeRule.onRoot().printToLog("ReaderArmingTest")
+            throw t
+        }
         composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
         composeRule.onNodeWithText(FIRST_LINE).assertIsDisplayed()
     }
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        const val LOADING_TEXT = "Loading…"
         const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
         const val FIRST_LINE = "Leiset chunga cheng mijousen"
     }
