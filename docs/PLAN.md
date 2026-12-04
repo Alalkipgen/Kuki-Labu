@@ -566,6 +566,14 @@ the same commit as the work).
 
 ### Phase 2 — Core reading (MVP shell)
 - [x] `library-ui` · `number-jump` · `reader-ui` (core ACs)
+- [x] `reader` line-spacing steps (1.3 / 1.5 / 1.8, default 1.5)
+      beside the text-size control in Settings, applied live in
+      the reader; web mirrors it. LANDED 2026-12-03
+- [x] `library` home surfacing: a hymn of the day (deterministic
+      date-seeded pick over the active entries, same for every user
+      that day; rules in `domain/DailyHymn`, web computes the
+      identical pick) and a recently-viewed row from history at the
+      top of the Library. LANDED 2026-12-03
 - [x] `db-import`: transactional importer + About data version +
       import-failure surfacing
 - [x] `cold-start`: the settings read, pack parse and import run off
@@ -599,6 +607,12 @@ the same commit as the work).
       attested in the corpus itself: `awgin`/`ogin`, `awnem`/`onem`).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
+- [x] `golden-search` on the web too: CI runs the PWA's own search
+      code against the same 42 rows with the same ≥ 90% bar
+      (`tool/web_search_test.mjs`, web-search job) — 42/42 at
+      landing, after the gate exposed and fixed a tie-break drift
+      (web now breaks tier ties by the pack's book order, like the
+      app). LANDED 2026-12-03
 - [x] `recent-searches`: before typing, the search screen lists the
       last 10 successful queries (a query is recorded when a result
       is opened for it, never for half-typed prefixes) — tap to
@@ -607,12 +621,22 @@ the same commit as the work).
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
+- [x] `favourites` state lives in a ViewModel like the other
+      screens, and list summaries load in one batched query; the
+      web status filter matches Android (only `active` entries are
+      listed); the OCR import tool fails loudly on an empty read
+      and refuses to overwrite drafts without `--force`.
+      LANDED 2026-12-03
 - [ ] Completion: About per-book rights/credits — LANDED
       2026-12-02; first real instrumented tests — LANDED 2026-12-02
       (UserDb migration 2→3, on-device FTS golden queries, and a
       Library→Reader→Favourites smoke test covering favourite
-      persistence; docs/HARNESS.md §1). Remaining: withdrawn-hymn
-      display in favourites/history; "report a lyric error" link
+      persistence; docs/HARNESS.md §1); withdrawn-hymn
+      display in favourites/history — LANDED 2026-12-03 (a favourite
+      or history entry whose hymn left the book data shows greyed
+      with its book and number and a remove action, instead of
+      vanishing; resolution rules in `domain/EntryRows`).
+      Remaining: "report a lyric error" link
 
 **MVP gate (§5.1) → v1.0.0 GitHub Release.**
 
@@ -623,12 +647,21 @@ the same commit as the work).
       image-card form remains a later decision
 - [ ] `setlists` — core LANDED early, 2026-12-02 (create / rename /
       delete, add / remove entries, play-through in the reader via
-      setlist prev/next; user.db v3 with Migration 2→3). Remaining
-      from §5.2: reorder, per-item notes, share/import as JSON
+      setlist prev/next; user.db v3 with Migration 2→3). Reorder
+      (up/down in the detail screen) and share/import as JSON —
+      LANDED 2026-12-03 (export via the share sheet, import by
+      pasting; entries validated against the corpus and unknown
+      ones reported, text form in `domain/SetlistShare`).
+      Remaining from §5.2: per-item notes
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and
-      rights allow)
+      rights allow). The sol-fa *display* half of `tunes` LANDED
+      early, 2026-12-03: the reader shows the hymn's sol-fa line
+      under the title (exactly as stored; 711 of 755 hymns carry
+      one), sized with the reader text scale, behind a settings
+      toggle that defaults to on — Android and web alike. Tune
+      audio stays v1.2
 
 ### Phase 7 — Web
 - [ ] `web-pwa` (§10) — LANDED 2026-12-02 in `web-pwa/`: zero-build

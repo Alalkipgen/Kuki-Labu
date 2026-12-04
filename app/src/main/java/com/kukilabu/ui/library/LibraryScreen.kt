@@ -70,6 +70,31 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
 
     suspend fun jump(bookId: String, number: Int): HymnEntry? =
         container.repository.hymnByNumber(bookId, number)
+
+    /** The hymn of the day (domain/DailyHymn), resolved to its summary. */
+    val hymnOfDay = MutableStateFlow<HymnSummary?>(null)
+
+    /** The most recent history entries, for the resume row. */
+    val recent = MutableStateFlow<List<HymnSummary>>(emptyList())
+
+    init {
+        viewModelScope.launch {
+            val keys = container.repository.allEntryKeys()
+            val cal = java.util.Calendar.getInstance()
+            val epochDay = (cal.timeInMillis +
+                cal.get(java.util.Calendar.ZONE_OFFSET) +
+                cal.get(java.util.Calendar.DST_OFFSET)) / 86_400_000L
+            val pick = com.kukilabu.domain.DailyHymn.pick(epochDay, keys)
+            hymnOfDay.value = pick?.let {
+                container.repository.summariesForKeys(listOf(it)).firstOrNull()
+            }
+        }
+        viewModelScope.launch {
+            container.repository.historyKeys().collect { keys ->
+                recent.value = container.repository.summariesForKeys(keys.take(10))
+            }
+        }
+    }
 }
 
 @Composable
@@ -88,8 +113,45 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
     LaunchedEffect(selected) {
         if (selected != null && selectedBook == null) vm.selectBook(selected)
     }
+    val daily by vm.hymnOfDay.collectAsState()
+    val recent by vm.recent.collectAsState()
 
     Column(Modifier.fillMaxSize()) {
+        daily?.let { hymn ->
+            Column(
+                Modifier.fillMaxWidth()
+                    .clickable { onOpenHymn(hymn.bookId, hymn.number) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    stringResource(R.string.library_hymn_of_day),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text("${hymn.number}. ${hymn.title}", style = MaterialTheme.typography.titleMedium)
+                Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (recent.isNotEmpty()) {
+            Text(
+                stringResource(R.string.library_recently_viewed),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            LazyRow(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(recent, key = { "${it.bookId}/${it.number}" }) { hymn ->
+                    FilterChip(
+                        selected = false,
+                        onClick = { onOpenHymn(hymn.bookId, hymn.number) },
+                        label = { Text("${hymn.number}. ${hymn.title}") },
+                    )
+                }
+            }
+        }
         LazyRow(
             Modifier.fillMaxWidth().padding(8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

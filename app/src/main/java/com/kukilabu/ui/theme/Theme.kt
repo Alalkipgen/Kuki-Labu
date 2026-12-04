@@ -95,3 +95,6 @@ fun KukiLabuTheme(choice: ThemeChoice, systemDark: Boolean, content: @Composable
 
 /** Reader text sizes in sp, index = settings step 0..5 (see docs/DESIGN.md). */
 val ReaderTextSizes = listOf(16f, 19f, 22f, 26f, 30f, 34f)
+
+/** Reader line-height multipliers, index = settings step 0..2 (see docs/DESIGN.md). */
+val ReaderLineHeights = listOf(1.3f, 1.5f, 1.8f)
