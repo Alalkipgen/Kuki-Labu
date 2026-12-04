@@ -198,7 +198,7 @@ function lsSet(name, value) {
   try { localStorage.setItem(name, JSON.stringify(value)); } catch (e) { /* private mode */ }
 }
 const READER_SIZES = [16, 19, 22, 26, 30, 34]; // docs/DESIGN.md reader scale
-const settings = Object.assign({ theme: 'system', sizeIdx: 2 }, lsGet(LS.set, {}));
+const settings = Object.assign({ theme: 'system', sizeIdx: 2, solfa: true }, lsGet(LS.set, {}));
 let favourites = lsGet(LS.fav, []);   // ["bookId/number", ...]
 let history = lsGet(LS.hist, []);     // same keys, most recent first
 let setlists = lsGet(LS.lists, []);   // [{id, name, keys: [...]}]
@@ -547,6 +547,15 @@ function openReader(key, opts) {
     if (song.work.composer && song.work.composer.name) meta.push('Music: ' + song.work.composer.name);
   }
   $('reader-meta').textContent = meta.join(' · ');
+  // The sol-fa line sits under the title, as in the app (the `tunes`
+  // display half): shown exactly as stored, behind the same setting.
+  const solfaEl = $('reader-solfa');
+  if (song.solfa && settings.solfa !== false) {
+    solfaEl.textContent = 'Solfa: ' + song.solfa;
+    solfaEl.hidden = false;
+  } else {
+    solfaEl.hidden = true;
+  }
   const body = $('reader-body');
   body.innerHTML = '';
   const chorusBlock = () => {
@@ -569,7 +578,6 @@ function openReader(key, opts) {
     // (the usual hymnal layout) — not after all verses.
     if (song.chorus && (song.chorusAfterEachVerse || vi === 0)) body.appendChild(chorusBlock());
   });
-  if (song.solfa) body.appendChild(el('p', 'meta', 'Solfa: ' + song.solfa));
   // In setlist play mode prev/next follow the setlist's play order
   // (over the entries still in the data); otherwise book order.
   let prev = null, next = null;
@@ -649,6 +657,9 @@ function wireEvents() {
   $('setting-size-plus').addEventListener('click', () => stepSize(1));
   $('setting-theme').addEventListener('change', e => {
     settings.theme = e.target.value; saveSettings(); applyTheme();
+  });
+  $('setting-solfa').addEventListener('change', e => {
+    settings.solfa = e.target.checked; saveSettings();
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
@@ -772,6 +783,7 @@ async function boot() {
   }
   currentBookId = INDEX.books.length ? INDEX.books[0].id : null;
   $('setting-theme').value = settings.theme;
+  $('setting-solfa').checked = settings.solfa !== false;
   wireEvents();
   applySize();
   renderLibrary();
