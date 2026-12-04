@@ -1,5 +1,6 @@
 package com.kukilabu.ui.setlists
 
+import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,9 +9,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +32,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +49,9 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
     val scope = rememberCoroutineScope()
     var creating by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
+    var importing by remember { mutableStateOf(false) }
+    var importText by remember { mutableStateOf("") }
+    var importMessage by remember { mutableStateOf<String?>(null) }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -51,6 +59,7 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back))
             }
             Text(stringResource(R.string.setlists_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            TextButton(onClick = { importing = true }) { Text(stringResource(R.string.setlists_import)) }
             TextButton(onClick = { creating = true }) { Text(stringResource(R.string.setlists_new)) }
         }
         if (setlists.isEmpty()) {
@@ -98,6 +107,59 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
             dismissButton = { TextButton(onClick = { creating = false }) { Text(stringResource(R.string.jump_cancel)) } },
         )
     }
+
+    if (importing) {
+        // Hoisted as resources, not read off the context in the click
+        // handler: stringResource follows the current configuration.
+        val importFailedMessage = stringResource(R.string.setlist_import_failed)
+        val importResultFormat = stringResource(R.string.setlist_import_result)
+        AlertDialog(
+            onDismissRequest = { importing = false },
+            title = { Text(stringResource(R.string.setlist_import_title)) },
+            text = {
+                OutlinedTextField(
+                    value = importText,
+                    onValueChange = { importText = it },
+                    label = { Text(stringResource(R.string.setlist_import_hint)) },
+                    minLines = 4,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = importText.isNotBlank(),
+                    onClick = {
+                        val pasted = importText
+                        importing = false
+                        importText = ""
+                        scope.launch {
+                            val result = container.repository.importSetlist(pasted)
+                            importMessage = if (result == null) {
+                                importFailedMessage
+                            } else {
+                                importResultFormat.format(
+                                    result.name,
+                                    result.added,
+                                    result.unknown.size,
+                                )
+                            }
+                        }
+                    },
+                ) { Text(stringResource(R.string.setlists_import)) }
+            },
+            dismissButton = { TextButton(onClick = { importing = false }) { Text(stringResource(R.string.jump_cancel)) } },
+        )
+    }
+
+    importMessage?.let { message ->
+        AlertDialog(
+            onDismissRequest = { importMessage = null },
+            title = { Text(stringResource(R.string.setlist_import_title)) },
+            text = { Text(message) },
+            confirmButton = {
+                TextButton(onClick = { importMessage = null }) { Text(stringResource(R.string.setlist_import_ok)) }
+            },
+        )
+    }
 }
 
 @Composable
@@ -109,6 +171,7 @@ fun SetlistDetailScreen(
 ) {
     val setlists by container.repository.setlists().collectAsState(initial = emptyList())
     val setlist = setlists.firstOrNull { it.id == setlistId }
+    val context = LocalContext.current
     val keys by container.repository.setlistEntries(setlistId).collectAsState(initial = emptyList())
     var summaries by remember { mutableStateOf<List<HymnSummary>>(emptyList()) }
     val scope = rememberCoroutineScope()
@@ -133,13 +196,26 @@ fun SetlistDetailScreen(
             TextButton(onClick = { nameText = setlist?.name ?: ""; renaming = true }) {
                 Text(stringResource(R.string.setlist_rename))
             }
+            TextButton(
+                enabled = summaries.isNotEmpty(),
+                onClick = {
+                    scope.launch {
+                        val text = container.repository.exportSetlist(setlistId) ?: return@launch
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, text)
+                        }
+                        context.startActivity(Intent.createChooser(intent, null))
+                    }
+                },
+            ) { Text(stringResource(R.string.setlist_share)) }
             TextButton(onClick = { confirmingDelete = true }) { Text(stringResource(R.string.setlist_delete)) }
         }
         if (summaries.isEmpty()) {
             Text(stringResource(R.string.setlist_entries_empty), Modifier.padding(top = 24.dp))
         }
         LazyColumn(Modifier.fillMaxSize()) {
-            items(summaries, key = { "${it.bookId}/${it.number}" }) { hymn ->
+            itemsIndexed(summaries, key = { _, h -> "${h.bookId}/${h.number}" }) { index, hymn ->
                 Row(
                     Modifier.fillMaxWidth().clickable { onPlayEntry(hymn.bookId, hymn.number) }.padding(vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -148,6 +224,22 @@ fun SetlistDetailScreen(
                     Column(Modifier.weight(1f)) {
                         Text(hymn.title, style = MaterialTheme.typography.titleMedium)
                         Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(
+                        enabled = index > 0,
+                        onClick = {
+                            scope.launch { container.repository.moveInSetlist(setlistId, EntryKey(hymn.bookId, hymn.number), -1) }
+                        },
+                    ) {
+                        Icon(Icons.Filled.KeyboardArrowUp, contentDescription = stringResource(R.string.setlist_move_up))
+                    }
+                    IconButton(
+                        enabled = index < summaries.lastIndex,
+                        onClick = {
+                            scope.launch { container.repository.moveInSetlist(setlistId, EntryKey(hymn.bookId, hymn.number), 1) }
+                        },
+                    ) {
+                        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.setlist_move_down))
                     }
                     IconButton(onClick = {
                         scope.launch { container.repository.removeFromSetlist(setlistId, EntryKey(hymn.bookId, hymn.number)) }
