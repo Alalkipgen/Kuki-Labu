@@ -24,6 +24,9 @@
     <string name="search_start_hint">Type a number, a title, or any lyric line to search.</string>
     <string name="search_no_matches">No matches. Check the spelling, or try a shorter phrase.</string>
     <string name="search_did_you_mean">Did you mean “%1$s”?</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_recent_clear">Clear all</string>
+    <string name="search_recent_remove">Remove %1$s from recent searches</string>
 
     <!-- Favourites and history -->
     <string name="favourites_title">Favourites</string>
@@ -31,6 +34,8 @@
     <string name="history_clear">Clear history</string>
     <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
     <string name="history_empty">Nothing viewed yet.</string>
+    <string name="entry_withdrawn">Withdrawn from the book</string>
+    <string name="entry_remove">Remove entry</string>
 
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
@@ -41,6 +46,7 @@
     <string name="settings_text_size">Reader text size: %1$dsp</string>
     <string name="settings_sample_line">Sample line at this size</string>
     <string name="settings_keep_screen_on">Keep screen on while reading</string>
+    <string name="settings_show_solfa">Show the sol-fa line in the reader</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
@@ -91,6 +97,7 @@
     <string name="reader_next">Next</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
+    <string name="reader_solfa">Sol-fa: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
 </resources>
