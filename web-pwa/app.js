@@ -21,6 +21,23 @@ function normalizeText(raw, variants) {
   return s.replace(/\s+/g, ' ').trim();
 }
 
+// domain/DailyHymn.kt: the hymn of the day — a pure function of the
+// day number and the entry list, identical to the app's pick.
+function hymnOfDay(entries, epochDay) {
+  if (!entries.length) return null;
+  const sorted = [...entries].sort((a, b) =>
+    a.bookId === b.bookId ? a.number - b.number : (a.bookId < b.bookId ? -1 : 1));
+  const size = sorted.length;
+  const idx = ((epochDay * 264) % size + size) % size;
+  return sorted[idx];
+}
+
+// The local day number (days since the epoch, local time).
+function localEpochDay() {
+  const now = new Date();
+  return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+}
+
 // domain/NumberJump.kt: "145", "HB 145", "Houbungla 145".
 const JUMP_PATTERN = /^\s*(?:([A-Za-z]{1,12})\s+)?(\d{1,4})\s*$/;
 function parseNumberJump(raw) {
@@ -48,7 +65,7 @@ function buildIndex(pack) {
     byBook.set(book.id, bookEntries);
     for (const e of list) {
       const song = songs.get(e.songId);
-      if (!song || song.status === 'withdrawn') continue;
+      if (!song || song.status !== 'active') continue;
       const bodyLines = [song.title || '', song.firstLine || ''];
       for (const verse of song.verses || []) bodyLines.push(...verse);
       if (song.chorus) bodyLines.push(...song.chorus);
@@ -202,7 +219,8 @@ function lsSet(name, value) {
   try { localStorage.setItem(name, JSON.stringify(value)); } catch (e) { /* private mode */ }
 }
 const READER_SIZES = [16, 19, 22, 26, 30, 34]; // docs/DESIGN.md reader scale
-const settings = Object.assign({ theme: 'system', sizeIdx: 2 }, lsGet(LS.set, {}));
+const READER_LINE_HEIGHTS = [1.3, 1.5, 1.8]; // docs/DESIGN.md reader scale
+const settings = Object.assign({ theme: 'system', sizeIdx: 2, spacingIdx: 1, solfa: true }, lsGet(LS.set, {}));
 let favourites = lsGet(LS.fav, []);   // ["bookId/number", ...]
 let history = lsGet(LS.hist, []);     // same keys, most recent first
 let setlists = lsGet(LS.lists, []);   // [{id, name, keys: [...]}]
@@ -269,10 +287,22 @@ function applySize() {
   document.documentElement.style.setProperty('--reader-size', px + 'px');
   $('setting-size-value').textContent = px + ' pt';
   $('setting-preview').style.fontSize = px + 'px';
+  applySpacing();
 }
 function stepSize(delta) {
   settings.sizeIdx = Math.min(READER_SIZES.length - 1, Math.max(0, settings.sizeIdx + delta));
   saveSettings(); applySize();
+}
+function applySpacing() {
+  const lh = READER_LINE_HEIGHTS[settings.spacingIdx] || 1.5;
+  document.documentElement.style.setProperty('--reader-lh', lh);
+  const label = $('setting-spacing-value');
+  if (label) label.textContent = String(lh);
+  $('setting-preview').style.lineHeight = lh;
+}
+function stepSpacing(delta) {
+  settings.spacingIdx = Math.min(READER_LINE_HEIGHTS.length - 1, Math.max(0, settings.spacingIdx + delta));
+  saveSettings(); applySpacing();
 }
 
 /* ---------- Navigation ---------- */
@@ -344,6 +374,16 @@ function highlighted(text, rawQuery) {
 }
 
 function renderLibrary() {
+  const daily = hymnOfDay(INDEX.entries, localEpochDay());
+  const card = $('daily-card');
+  if (daily) {
+    $('daily-title').textContent = daily.number + '. ' + daily.title;
+    $('daily-first').textContent = daily.bookTitle + ' · ' + daily.firstLine;
+    card.hidden = false;
+    card.onclick = () => openReader(daily.key);
+  } else {
+    card.hidden = true;
+  }
   const chips = $('book-chips');
   chips.innerHTML = '';
   for (const book of INDEX.books) {
@@ -551,6 +591,15 @@ function openReader(key, opts) {
     if (song.work.composer && song.work.composer.name) meta.push('Music: ' + song.work.composer.name);
   }
   $('reader-meta').textContent = meta.join(' · ');
+  // The sol-fa line sits under the title, as in the app (the `tunes`
+  // display half): shown exactly as stored, behind the same setting.
+  const solfaEl = $('reader-solfa');
+  if (song.solfa && settings.solfa !== false) {
+    solfaEl.textContent = 'Solfa: ' + song.solfa;
+    solfaEl.hidden = false;
+  } else {
+    solfaEl.hidden = true;
+  }
   const body = $('reader-body');
   body.innerHTML = '';
   const chorusBlock = () => {
@@ -573,7 +622,6 @@ function openReader(key, opts) {
     // (the usual hymnal layout) — not after all verses.
     if (song.chorus && (song.chorusAfterEachVerse || vi === 0)) body.appendChild(chorusBlock());
   });
-  if (song.solfa) body.appendChild(el('p', 'meta', 'Solfa: ' + song.solfa));
   // In setlist play mode prev/next follow the setlist's play order
   // (over the entries still in the data); otherwise book order.
   let prev = null, next = null;
@@ -651,8 +699,13 @@ function wireEvents() {
   $('reader-size-plus').addEventListener('click', () => stepSize(1));
   $('setting-size-minus').addEventListener('click', () => stepSize(-1));
   $('setting-size-plus').addEventListener('click', () => stepSize(1));
+  $('setting-spacing-minus').addEventListener('click', () => stepSpacing(-1));
+  $('setting-spacing-plus').addEventListener('click', () => stepSpacing(1));
   $('setting-theme').addEventListener('change', e => {
     settings.theme = e.target.value; saveSettings(); applyTheme();
+  });
+  $('setting-solfa').addEventListener('change', e => {
+    settings.solfa = e.target.checked; saveSettings();
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
@@ -776,6 +829,7 @@ async function boot() {
   }
   currentBookId = INDEX.books.length ? INDEX.books[0].id : null;
   $('setting-theme').value = settings.theme;
+  $('setting-solfa').checked = settings.solfa !== false;
   wireEvents();
   applySize();
   renderLibrary();
@@ -796,7 +850,7 @@ if (typeof document !== 'undefined') {
 // Pure-logic export for the Node smoke test (test-data/golden-search.tsv).
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine,
+    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine, hymnOfDay,
     createSetlist, renameSetlist, deleteSetlist, addToSetlist,
     removeFromSetlist, moveInSetlist, setlistNeighbours, visibleSetlistEntries,
   };

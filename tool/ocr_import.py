@@ -50,12 +50,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", required=True)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="with --apply, overwrite draft files that already exist")
     args = ap.parse_args()
 
     hymns = split_hymns(sys.stdin.read())
     if not hymns:
         print("ocr_import: found 0 hymns - empty input, or no hymn-number lines matched")
-        return 0
+        return 1
     numbers = [h["number"] for h in hymns]
     gaps = sorted(set(range(min(numbers), max(numbers) + 1)) - set(numbers)) if numbers else []
     print(f"ocr_import: found {len(hymns)} hymns, numbers {min(numbers)}..{max(numbers)}")
@@ -68,6 +70,17 @@ def main() -> int:
         print("ocr_import: dry run — pass --apply to write draft song files")
         return 0
     out_dir = ROOT / "data" / "books" / args.book / "songs"
+    targets = {}
+    for h in hymns:
+        slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
+        targets[h["number"]] = out_dir / f"{h['number']:03d}-{slug}.json"
+    existing = [p for p in targets.values() if p.exists()]
+    if existing and not args.force:
+        print("ocr_import: refusing to overwrite existing draft files "
+              "(pass --force to replace them):")
+        for p in existing:
+            print(f"ocr_import:   {p.relative_to(ROOT)}")
+        return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     for h in hymns:
         slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
@@ -84,7 +97,7 @@ def main() -> int:
             "proofread": 0,
             "status": "active",
         }
-        path = out_dir / f"{h['number']:03d}-{slug}.json"
+        path = targets[h["number"]]
         path.write_text(json.dumps(song, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"ocr_import: wrote {path.relative_to(ROOT)}")
     print("ocr_import: draft IDs (draft-...) are placeholders - the editor assigns the")
