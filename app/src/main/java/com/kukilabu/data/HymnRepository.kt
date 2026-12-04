@@ -13,6 +13,7 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
 import com.kukilabu.domain.DidYouMean
+import com.kukilabu.domain.EntryRows
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
@@ -20,6 +21,7 @@ import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.domain.model.EntryRow
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
@@ -62,6 +64,10 @@ class HymnRepository(
 
     fun hymnsInBook(bookId: String): Flow<List<HymnSummary>> =
         hymnDb.hymns().hymnsInBook(bookId).map { list -> list.map { it.toSummary() } }
+
+    /** Every entry key in the corpus (the hymn-of-the-day pool). */
+    suspend fun allEntryKeys(): List<EntryKey> =
+        hymnDb.hymns().entryKeys().map { EntryKey(it.bookId, it.number) }
 
     suspend fun hymnByNumber(bookId: String, number: Int): HymnEntry? =
         hymnDb.hymns().hymnByNumber(bookId, number)?.toEntry()
@@ -176,8 +182,26 @@ class HymnRepository(
 
     suspend fun clearHistory() = userDb.user().clearHistory()
 
+    suspend fun removeFromHistory(key: EntryKey) =
+        userDb.user().removeHistoryEntry(key.bookId, key.number)
+
     suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> =
         keys.mapNotNull { hymnDb.hymns().hymnByNumber(it.bookId, it.number)?.toSummary() }
+
+    /**
+     * Every key resolved to a row, in the caller's order: a key whose
+     * hymn is no longer in the corpus (withdrawn hymns are left out at
+     * import) keeps its row with a null summary, so favourites and
+     * history can show it greyed with a remove action instead of the
+     * entry silently vanishing.
+     */
+    suspend fun entryRows(keys: List<EntryKey>): List<EntryRow> {
+        val byKey = mutableMapOf<EntryKey, HymnSummary>()
+        for (key in keys) {
+            hymnDb.hymns().hymnByNumber(key.bookId, key.number)?.let { byKey[key] = it.toSummary() }
+        }
+        return EntryRows.resolve(keys, byKey)
+    }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 
@@ -214,6 +238,45 @@ class HymnRepository(
         remaining.forEachIndexed { i, e ->
             if (e.position != resequenced[i]) dao.addSetlistEntry(e.copy(position = resequenced[i]))
         }
+    }
+
+    /** Move an entry one step in the play order (delta -1 = up, +1 = down). */
+    suspend fun moveInSetlist(setlistId: Long, key: EntryKey, delta: Int) {
+        val dao = userDb.user()
+        val entries = dao.setlistEntriesList(setlistId)
+        val i = entries.indexOfFirst { it.bookId == key.bookId && it.number == key.number }
+        val j = i + delta
+        if (i < 0 || j < 0 || j >= entries.size) return
+        val a = entries[i]
+        val b = entries[j]
+        dao.addSetlistEntry(a.copy(position = b.position))
+        dao.addSetlistEntry(b.copy(position = a.position))
+    }
+
+    /** The setlist as shared JSON (domain/SetlistShare), or null if it is gone. */
+    suspend fun exportSetlist(setlistId: Long): String? {
+        val dao = userDb.user()
+        val setlist = dao.setlistsWithCounts().first().firstOrNull { it.id == setlistId } ?: return null
+        val keys = dao.setlistEntriesList(setlistId).map { EntryKey(it.bookId, it.number) }
+        return com.kukilabu.domain.SetlistShare.encode(setlist.name, keys)
+    }
+
+    /**
+     * Import a shared setlist: entries are validated against the
+     * corpus, unknown keys are reported in the result (never silently
+     * dropped), and the known ones land in a new setlist in order.
+     * Null when the text is not a shared setlist at all.
+     */
+    suspend fun importSetlist(text: String): com.kukilabu.domain.model.SetlistImport? {
+        val (name, keys) = com.kukilabu.domain.SetlistShare.decode(text) ?: return null
+        val known = mutableListOf<EntryKey>()
+        val unknown = mutableListOf<EntryKey>()
+        for (key in keys) {
+            if (hymnDb.hymns().hymnByNumber(key.bookId, key.number) != null) known += key else unknown += key
+        }
+        val id = createSetlist(name)
+        known.forEach { addToSetlist(id, it) }
+        return com.kukilabu.domain.model.SetlistImport(id, name, known.size, unknown)
     }
 
     /** The entries either side of [key] in the setlist's play order. */
