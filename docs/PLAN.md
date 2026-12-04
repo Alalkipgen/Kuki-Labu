@@ -595,6 +595,11 @@ the same commit as the work).
       attested in the corpus itself: `awgin`/`ogin`, `awnem`/`onem`).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
+- [x] `recent-searches`: before typing, the search screen lists the
+      last 10 successful queries (a query is recorded when a result
+      is opened for it, never for half-typed prefixes) — tap to
+      re-run, per-item remove, clear all; stored in the settings
+      DataStore, rules in `domain/RecentSearches`. LANDED 2026-12-03
 
 ### Phase 4 — Personal
 - [x] `favourites` (book + number order) · `history` · `settings`
