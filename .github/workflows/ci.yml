@@ -19,9 +19,10 @@ jobs:
         run: |
           python3 tool/pack_data.py
           git diff --exit-code app/src/main/assets/hymns-pack.json
-      - name: PWA pack freshness (web copy matches the app pack)
+      - name: PWA pack freshness and publication policy
         run: |
-          sh web-pwa/sync-data.sh
+          python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
+          python3 tool/check_public_pack.py web-pwa/hymns-pack.json --allow-empty
           git diff --exit-code web-pwa/hymns-pack.json
       - name: Lint, unit tests, debug build
         run: gradle lint test assembleDebug

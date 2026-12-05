@@ -1,11 +1,11 @@
 #!/bin/sh
-# Copy the Android app's packed hymn data next to the PWA so GitHub
-# Pages serves both from web-pwa/. Run after the pack changes (the
-# pack itself is produced by tool/pack_data.py and kept fresh by CI):
+# Generate the public/release-scoped hymn data next to the PWA so
+# GitHub Pages never serves unsettled books. Run after data changes:
 #   sh web-pwa/sync-data.sh
-# The copied file is committed on purpose — Pages serves the repo
-# directory as-is, with no build step.
+# The generated file is committed on purpose — Pages serves the repo
+# directory as-is, with no build step. Android development packs may
+# contain unsettled books; the public pack must not.
 set -eu
 cd "$(dirname "$0")/.."
-cp app/src/main/assets/hymns-pack.json web-pwa/hymns-pack.json
-echo "web-pwa/hymns-pack.json synced from app/src/main/assets/hymns-pack.json"
+python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
+python3 tool/check_public_pack.py web-pwa/hymns-pack.json
