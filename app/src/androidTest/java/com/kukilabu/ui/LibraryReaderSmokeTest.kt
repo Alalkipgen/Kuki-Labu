@@ -88,7 +88,9 @@ class LibraryReaderSmokeTest {
         // The fixture is seeded through the repository; this test focuses on
         // the run reader semantics rather than repeating add-dialog coverage.
         check(setlistId > 0)
+        composeRule.waitUntilExactlyOneExists(hasText(SECOND_HYMN_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Play").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText("Setlist item 1 of 2"), TIMEOUT_MS)
         composeRule.onNodeWithText("Next: $SECOND_HYMN_TITLE").assertIsDisplayed()
         composeRule.onNodeWithText("Advance").performClick()
