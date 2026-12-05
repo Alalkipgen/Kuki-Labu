@@ -582,6 +582,9 @@ the same commit as the work).
       once the corpus reached 755 hymns); the hymn UI still appears
       only after the import, and a failed pack still lands on the
       About screen instead of crashing
+- [x] `lifecycle-ui`: every Android Compose StateFlow collection uses
+      `collectAsStateWithLifecycle`, so inactive screens stop collecting
+      while preserving the existing ViewModel state. LANDED 2026-12-05
 - [ ] Completion: reader swipe / tap-edge paging — LANDED
       2026-12-02; long-press verse share — LANDED 2026-12-03
       (long-press a verse or chorus, or its TalkBack custom action,

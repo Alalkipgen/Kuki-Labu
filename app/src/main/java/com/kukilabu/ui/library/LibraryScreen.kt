@@ -19,7 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,21 +100,21 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
 @Composable
 fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, onOpenSetlists: () -> Unit) {
     val vm: LibraryViewModel = viewModel { LibraryViewModel(container) }
-    val books by vm.books.collectAsState()
-    val hymns by vm.hymns.collectAsState()
-    val sort by vm.sort.collectAsState()
+    val books by vm.books.collectAsStateWithLifecycle()
+    val hymns by vm.hymns.collectAsStateWithLifecycle()
+    val sort by vm.sort.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var jumpOpen by remember { mutableStateOf(false) }
     var jumpText by remember { mutableStateOf("") }
     var jumpError by remember { mutableStateOf<String?>(null) }
 
-    val selectedBook by vm.selectedBook.collectAsState()
+    val selectedBook by vm.selectedBook.collectAsStateWithLifecycle()
     val selected = selectedBook ?: books.firstOrNull()?.id
     LaunchedEffect(selected) {
         if (selected != null && selectedBook == null) vm.selectBook(selected)
     }
-    val daily by vm.hymnOfDay.collectAsState()
-    val recent by vm.recent.collectAsState()
+    val daily by vm.hymnOfDay.collectAsStateWithLifecycle()
+    val recent by vm.recent.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
         daily?.let { hymn ->

@@ -70,6 +70,7 @@ assets/hymns-pack.json
        writer/composer names and aliases, normalized)
   → hymns.db (content)          user.db (favourites, history)
   → HymnRepository flows/queries → ViewModels (StateFlow) → screens
+    (collected with lifecycle-aware Compose adapters)
 ```
 
 Settings (theme, text step, keep-screen-on, imported data version)

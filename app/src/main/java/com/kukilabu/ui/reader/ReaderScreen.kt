@@ -23,9 +23,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -40,7 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -166,10 +166,10 @@ class ReaderViewModel(
 @Composable
 fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, setlistId: Long = -1L, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
     val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") { ReaderViewModel(container, bookId, number, setlistId) }
-    val entry by vm.entry.collectAsState()
-    val bookTitle by vm.bookTitle.collectAsState()
-    val fav by vm.isFavourite.collectAsState()
-    val allSetlists by vm.setlists.collectAsState()
+    val entry by vm.entry.collectAsStateWithLifecycle()
+    val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
+    val fav by vm.isFavourite.collectAsStateWithLifecycle()
+    val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     var sectionShare by remember { mutableStateOf<String?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
@@ -232,7 +232,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                     }
                 }
                 IconButton(onClick = { setlistPickerOpen = true }) {
-                    Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
+                    Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
                 }
                 IconButton(onClick = { vm.toggleFavourite() }) {
                     Icon(
