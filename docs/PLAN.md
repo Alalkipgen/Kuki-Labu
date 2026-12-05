@@ -731,6 +731,8 @@ the same commit as the work).
       book chips are toggle buttons (no orphaned tablist role), the
       reader's favourite star has a state-dependent label, tabs carry
       `aria-current`, and view changes move focus to the new view.
+      Instrumented Compose tests now use the non-deprecated v2 Android
+      test rule (2026-12-06).
       Remaining: the manual device pass with TalkBack before a
       release tag (HARNESS.md §1)
 
