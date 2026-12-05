@@ -55,6 +55,8 @@ jobs:
         run: |
           python3 tool/pack_data.py --output /tmp/kuki-labu-search-pack.json
           node tool/web_search_test.mjs /tmp/kuki-labu-search-pack.json
+      - name: PWA staged update contract
+        run: node tool/pwa_update_test.mjs
   ui-tests:
     runs-on: ubuntu-latest
     strategy:

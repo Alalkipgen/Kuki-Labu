@@ -56,6 +56,11 @@ must never be described as covering a layer that has no tests in it.
   release does not ship and the failures are triaged into ranking
   fixes or normalization data — never into quietly editing the
   expected results.
+- PWA update contract: `tool/pwa_update_test.mjs` verifies that the
+  service worker does not call `skipWaiting()` unconditionally, accepts
+  only an explicit activation message, and exposes a user-controlled
+  accessible reload path. This is a static contract gate; a real-browser
+  lifecycle test remains a later PWA harness task.
 - The on-device half landed 2026-12-02: `FtsSearchInstrumentedTest`
   (in the instrumented suite, §1) imports the committed pack through
   the real PackImporter into a real HymnDb and runs every golden

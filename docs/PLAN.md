@@ -684,10 +684,14 @@ the same commit as the work).
       in a local Node run of the shipped code against a generated
       development pack. The committed `web-pwa/hymns-pack.json` is a
       separate rights-safe release artifact and may remain empty until
-      a book is settled. Setlists landed on web
+      a book is settled. The service worker now stages updates and shows
+      an accessible consented reload notice instead of taking over the
+      active page unconditionally; its static contract runs in CI via
+      `tool/pwa_update_test.mjs`. Setlists landed on web
       2026-12-02 (create / rename / delete, add from the reader,
       up/down reorder, ordered play-through; localStorage,
-      entry-keyed like the app). Remaining: the owner sets
+      entry-keyed like the app). Remaining: durable IndexedDB user-state
+      migration and the owner sets
       repo Settings → Pages → Source = "GitHub Actions" once, or the
       deploy has nowhere to publish — self-enabling was tried
       (configure-pages `enablement: true`, 2fc3afb) and GitHub
