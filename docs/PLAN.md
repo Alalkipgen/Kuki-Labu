@@ -614,11 +614,11 @@ the same commit as the work).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
 - [x] `golden-search` on the web too: CI runs the PWA's own search
-      code against the same 42 rows with the same ≥ 90% bar
-      (`tool/web_search_test.mjs`, web-search job) — 42/42 at
-      landing, after the gate exposed and fixed a tie-break drift
-      (web now breaks tier ties by the pack's book order, like the
-      app). LANDED 2026-12-03
+      code against the same 43 rows with the same ≥ 90% bar
+      (`tool/web_search_test.mjs`, web-search job) — 43/43 against a
+      generated development pack, after the gate exposed and fixed a
+      tie-break drift (web now breaks tier ties by the pack's book
+      order, like the app). LANDED 2026-12-03
 - [x] `recent-searches`: before typing, the search screen lists the
       last 10 successful queries (a query is recorded when a result
       is opened for it, never for half-typed prefixes) — tap to
@@ -678,12 +678,14 @@ the same commit as the work).
       vanilla JS (library, search, reader, favourites + history,
       setlists, settings/About), service worker + manifest, the pack
       copied in by `web-pwa/sync-data.sh`, deployed by the Pages
-      workflow. The web search passes all 12 golden-search TSV rows
-      in a local Node run of the shipped code. Setlists landed on web
+      workflow. The web search passes all 43 golden-search TSV rows
+      in a local Node run of the shipped code against a generated
+      development pack. The committed `web-pwa/hymns-pack.json` is a
+      separate rights-safe release artifact and may remain empty until
+      a book is settled. Setlists landed on web
       2026-12-02 (create / rename / delete, add from the reader,
       up/down reorder, ordered play-through; localStorage,
-      entry-keyed like the app). Remaining: golden-search parity in
-      CI (no CI job exercises the web search yet); the owner sets
+      entry-keyed like the app). Remaining: the owner sets
       repo Settings → Pages → Source = "GitHub Actions" once, or the
       deploy has nowhere to publish — self-enabling was tried
       (configure-pages `enablement: true`, 2fc3afb) and GitHub
