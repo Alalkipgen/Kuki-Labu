@@ -8,9 +8,11 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
+import com.kukilabu.domain.model.EntryKey
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -71,32 +73,21 @@ class LibraryReaderSmokeTest {
         val setlistName = "Run mode ${System.currentTimeMillis()}"
 
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        val container = (composeRule.activity.application as KukiLabuApp).container
+        val setlistId = runBlocking {
+            val id = container.repository.createSetlist(setlistName)
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, 1))
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, 2))
+            id
+        }
         composeRule.onNodeWithText("Setlists").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Setlists"), TIMEOUT_MS)
-        composeRule.onNodeWithText("New setlist").performClick()
-        composeRule.onNodeWithText("Name").performTextInput(setlistName)
-        composeRule.onNodeWithText("Create").performClick()
         composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
         composeRule.onNodeWithText(setlistName).performClick()
 
-        // Return to the library and add two ordered hymns to the new list.
-        composeRule.onNodeWithContentDescription("Back").performClick()
-        composeRule.onNodeWithContentDescription("Back").performClick()
-        composeRule.onNodeWithText(HYMN_TITLE).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
-        composeRule.onNodeWithContentDescription("Add to setlist").performClick()
-        composeRule.onNodeWithText(setlistName).performClick()
-        composeRule.onNodeWithContentDescription("Back").performClick()
-        composeRule.onNodeWithText(SECOND_HYMN_TITLE).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("2. $SECOND_HYMN_TITLE"), TIMEOUT_MS)
-        composeRule.onNodeWithContentDescription("Add to setlist").performClick()
-        composeRule.onNodeWithText(setlistName).performClick()
-        composeRule.onNodeWithContentDescription("Back").performClick()
-
-        // Open the list and start its reader context.
-        composeRule.onNodeWithText("Setlists").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
-        composeRule.onNodeWithText(setlistName).performClick()
+        // The fixture is seeded through the repository; this test focuses on
+        // the run reader semantics rather than repeating add-dialog coverage.
+        check(setlistId > 0)
         composeRule.onNodeWithText("Play").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Setlist item 1 of 2"), TIMEOUT_MS)
         composeRule.onNodeWithText("Next: $SECOND_HYMN_TITLE").assertIsDisplayed()
@@ -108,6 +99,7 @@ class LibraryReaderSmokeTest {
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
         const val SECOND_HYMN_TITLE = "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
