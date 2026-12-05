@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
 import org.junit.Rule
@@ -65,10 +66,51 @@ class LibraryReaderSmokeTest {
         composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
     }
 
+    @Test
+    fun setlistRun_exposesCurrentNextAdvanceAndTerminalState() {
+        val setlistName = "Run mode ${System.currentTimeMillis()}"
+
+        composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        composeRule.onNodeWithText("Setlists").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Setlists"), TIMEOUT_MS)
+        composeRule.onNodeWithText("New setlist").performClick()
+        composeRule.onNodeWithText("Name").performTextInput(setlistName)
+        composeRule.onNodeWithText("Create").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
+        composeRule.onNodeWithText(setlistName).performClick()
+
+        // Return to the library and add two ordered hymns to the new list.
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithText(HYMN_TITLE).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
+        composeRule.onNodeWithContentDescription("Add to setlist").performClick()
+        composeRule.onNodeWithText(setlistName).performClick()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithText(SECOND_HYMN_TITLE).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("2. $SECOND_HYMN_TITLE"), TIMEOUT_MS)
+        composeRule.onNodeWithContentDescription("Add to setlist").performClick()
+        composeRule.onNodeWithText(setlistName).performClick()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        // Open the list and start its reader context.
+        composeRule.onNodeWithText("Setlists").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
+        composeRule.onNodeWithText(setlistName).performClick()
+        composeRule.onNodeWithText("Play").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 1 of 2"), TIMEOUT_MS)
+        composeRule.onNodeWithText("Next: $SECOND_HYMN_TITLE").assertIsDisplayed()
+        composeRule.onNodeWithText("Advance").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 2 of 2"), TIMEOUT_MS)
+        composeRule.onNodeWithText("End of setlist").assertIsDisplayed()
+        composeRule.onNodeWithText("Complete").assertIsDisplayed()
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val SECOND_HYMN_TITLE = "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
         const val FIRST_VERSE_LINE = "Leiset chunga cheng mijousen"
         const val FAV_ADD = "Add to favourites"
         const val FAV_REMOVE = "Remove from favourites"

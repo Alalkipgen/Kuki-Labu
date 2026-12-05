@@ -667,7 +667,11 @@ the same commit as the work).
       The reader now shows the current `Setlist item N of M` position
       whenever it is opened from a setlist, so run mode has explicit
       progress context (LANDED 2026-12-06). Remaining from §5.2:
-      per-item notes and a dedicated current/next advance surface.
+      per-item notes remain. A dedicated Android current/next advance
+      surface is LANDED (2026-12-06): the pure `SetlistRun` state model
+      resolves previous/current/next without falling back to book order;
+      the reader shows the next hymn preview, an explicit Advance action,
+      and a terminal Complete state.
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and
