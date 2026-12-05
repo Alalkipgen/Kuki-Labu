@@ -13,7 +13,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
-| Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `gradle test`, 42 queries against the real corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Limits: the SQLite FTS step is emulated — see §2 |
+| Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `gradle test`, 43 queries against the real development corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Limits: the SQLite FTS step is emulated — see §2 |
 | Instrumented (Compose UI + on-device data) | Compose UI smoke (Library → Reader → Favourites, incl. favourite persistence); golden queries through the real on-device FTS path (see §2) | `app/src/androidTest` on API 24 + 36 emulators | **Armed** (2026-12-02) — three tests run in the CI `ui-tests` jobs. Still uncovered from the original list: reader clipping at max text + 200% font scale, the 600-item scroll test (waits on the spike corpus), and the number-jump flow |
 | Room migration | Migrate from every shipped schema version | `app/schemas/` + migration test | **Armed for UserDb** (2026-12-02) — `UserDbMigrationTest` builds v2 from the committed schema (MigrationTestHelper + BundledSQLiteDriver, D-25), seeds a favourite and a history row, runs MIGRATION_2_3, and asserts the rows survive, the setlist tables exist and are empty, and the migrated schema validates against the committed v3 bundle. HymnDb is still v1 — nothing to migrate yet. Schemas are committed (HymnDb v1, UserDb v2 and v3, from the green runs' `room-schemas` artifacts, 2026-12-02); CI still uploads them as the `room-schemas` artifact after each green build |
 | Manual device pass | §5 checklist on a real old phone | Before every release tag | **Not yet run** — no release has been cut |
@@ -27,7 +27,7 @@ must never be described as covering a layer that has no tests in it.
   expected top-3 entry keys (bookId/number) in order; an empty
   expectation means the query must return nothing. Converted from the
   legacy top-1 text-ID format when the harness landed (2026-12-02).
-- Current size: **42 queries** against the real corpus (the three
+- Current size: **43 queries** against the real development corpus (the three
   books that landed with the corpus import) — the ≥ 40 target is met,
   including Aw/O spelling variants: the corpus itself attests both
   spellings (`awgin` in 7 hymns / `ogin` in 5, `awnem` in 3 / `onem`
@@ -35,9 +35,11 @@ must never be described as covering a layer that has no tests in it.
   (`awgin` → `ogin`, `awnem` → `onem`) and six golden rows query one
   spelling against hymns printed with the other. The set still grows
   with every `normalization.json` change (same PR) and every book
-  that lands. The web search passes all 42 rows in a local Node run
-  of the shipped PWA code (top-3 as a set; within-tier order differs
-  by design, §2 of the Phase 7 notes).
+  that lands. The web search passes all 43 rows in a local Node run
+  of the shipped PWA code against a generated development pack (top-3
+  as a set; within-tier order differs by design, §2 of the Phase 7 notes).
+  The committed `web-pwa/hymns-pack.json` is a separate public/release-scoped
+  artifact and may be empty until a book is rights-settled.
 - The harness is a JVM test (`GoldenSearchTest` in `app/src/test`):
   it builds a fixture corpus from the committed pack exactly as
   PackImporter builds it (shared `PackImporter.searchBodyText`), runs
