@@ -379,4 +379,14 @@ This roadmap uses the supplied research results as follows:
 - **07-content-rights:** TASL attribution, license/source verification, metadata-versus-object rights, PROV-style provenance, takedown and release governance.
 - **08-android-quality:** layered architecture, repository boundaries, lifecycle-safe StateFlow, Room local cache, Compose accessibility tests, Macrobenchmark, memory and release-build quality.
 
-No external source beyond the supplied citations is used in this brief.
+## Targeted evidence refresh — 2026-12-06
+
+A follow-up check of official guidance reinforces the next implementation order. Android Compose recommends reserving at least 48dp for interactive controls and notes that Material components provide this behavior only when they are actually interactive; custom icon actions should therefore be tested for layout size and semantics rather than relying on visual appearance alone. See [Android Compose accessibility API defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults).
+
+For the PWA, the update guidance says not to block initial rendering on update checks, to keep stale-while-revalidate for resources where immediate freshness is not essential, and to tell users when a new worker is waiting so reload can happen at a safe time. It also warns that unconditional `skipWaiting()` can make an old page mix with a new worker. See [web.dev PWA updates](https://web.dev/learn/pwa/update).
+
+WCAG 2.2 AA defines a 24 by 24 CSS-pixel minimum target-size criterion with spacing and equivalent-control exceptions, while larger targets remain better for dexterity and mobile use. Kuki-Labu should keep Android's 48dp interactive target direction and audit PWA controls against at least the 24px minimum, with 44px as the stronger goal for important actions. See [W3C Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+
+These findings prioritize three follow-up slices: explicit Compose target-size/semantics tests, a consented PWA staged-update notice instead of unconditional live takeover, and a setlist run mode with large current/next/advance controls that also works through keyboard and screen-reader actions.
+
+The original evidence boundary remains unchanged for the prior sections; this addendum records only the three official sources above.

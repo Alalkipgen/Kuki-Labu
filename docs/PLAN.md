@@ -540,9 +540,11 @@ the same commit as the work).
       search path was built directly; this spike now exists to arm
       the §6.5 budgets. Run it, or retire the budgets with a
       DECISIONS entry.)
-- [ ] Spike `import-spike`: corruption test (truncated pack leaves
-      old data working — the failure path is built; the test is not)
-      and a final call on the staging swap (§6.3)
+- [x] Spike `import-spike`: malformed/truncated pack input leaves old
+      data working — covered by the on-device `PackImportSafetyTest`
+      against the real Room + BundledSQLiteDriver path. The transactional
+      importer remains the chosen design; a staging swap is not needed
+      unless a future measured corpus proves otherwise. LANDED 2026-12-06
 - [ ] Design tokens v1 + icon (done in code) — splash screen remains
 - [ ] Owner: keystore backups exist in two places + test restore,
       recorded here with a date when done
