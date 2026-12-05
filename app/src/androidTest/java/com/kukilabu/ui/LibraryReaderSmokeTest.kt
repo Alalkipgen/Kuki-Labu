@@ -40,6 +40,13 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
         composeRule.onNodeWithText(FIRST_VERSE_LINE).assertIsDisplayed()
 
+        // Primary reader actions must remain discoverable through TalkBack
+        // semantics, not only through their icons or gesture alternatives.
+        composeRule.onNodeWithContentDescription("Back").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(FAV_ADD).assertIsDisplayed()
+
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is
         // in and drive it to favourited either way.
