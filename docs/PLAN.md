@@ -664,7 +664,10 @@ the same commit as the work).
       LANDED 2026-12-03 (export via the share sheet, import by
       pasting; entries validated against the corpus and unknown
       ones reported, text form in `domain/SetlistShare`).
-      Remaining from §5.2: per-item notes
+      The reader now shows the current `Setlist item N of M` position
+      whenever it is opened from a setlist, so run mode has explicit
+      progress context (LANDED 2026-12-06). Remaining from §5.2:
+      per-item notes and a dedicated current/next advance surface.
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and

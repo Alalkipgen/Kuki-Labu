@@ -120,6 +120,12 @@ class ReaderViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val setlistEntries: StateFlow<List<EntryKey>> = if (setlistId > 0) {
+        container.repository.setlistEntries(setlistId)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    } else {
+        MutableStateFlow(emptyList())
+    }
 
     init {
         viewModelScope.launch {
@@ -170,6 +176,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
+    val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
     var sectionShare by remember { mutableStateOf<String?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
@@ -191,6 +198,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
     val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    val setlistPosition = setlistEntries.indexOf(EntryKey(bookId, number))
     // Hoisted: the semantics lambdas below are not a composable context.
     val shareSectionLabel = stringResource(R.string.reader_share_section)
 
@@ -281,6 +289,13 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                 val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (setlistPosition >= 0) {
+                    Text(
+                        stringResource(R.string.reader_setlist_position, setlistPosition + 1, setlistEntries.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 // The sol-fa line (the printed books' reference line),
                 // shown exactly as stored when the hymn carries one —
                 // display only; the data is never altered here.
