@@ -732,7 +732,8 @@ the same commit as the work).
       reader's favourite star has a state-dependent label, tabs carry
       `aria-current`, and view changes move focus to the new view.
       Instrumented Compose tests now use the non-deprecated v2 Android
-      test rule (2026-12-06).
+      test rule (2026-12-06), and the reader smoke asserts spoken Back,
+      Share, Add-to-setlist, and favourite actions.
       Remaining: the manual device pass with TalkBack before a
       release tag (HARNESS.md §1)
 
