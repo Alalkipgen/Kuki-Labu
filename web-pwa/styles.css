@@ -27,6 +27,11 @@ body {
 }
 .appbar-title { font-size: 1.35rem; font-weight: 700; }
 .appbar-sub { font-size: 0.9rem; opacity: 0.75; }
+.update-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.6rem 1rem; background: var(--primary); color: var(--paper);
+}
+.update-banner .btn { border-color: var(--paper); background: var(--paper); color: var(--primary); }
 
 main { max-width: 44rem; margin: 0 auto; padding: 0.75rem 1rem 1rem; }
 .view h2 { font-size: 1.15rem; margin: 1rem 0 0.5rem; }

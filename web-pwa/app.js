@@ -817,6 +817,33 @@ function wireEvents() {
   });
 }
 
+// Keep service-worker updates staged. The current document remains on its
+// known-good shell until the user explicitly reloads, which avoids mixing an
+// old page with a newly activated worker during a service or setlist edit.
+function watchServiceWorker(registration) {
+  const banner = $('update-banner');
+  const reload = $('update-reload');
+  if (!banner || !reload) return;
+  let reloadWhenControlled = false;
+  const showUpdate = () => { banner.hidden = false; };
+
+  if (registration.waiting && navigator.serviceWorker.controller) showUpdate();
+  registration.addEventListener('updatefound', () => {
+    const worker = registration.installing;
+    if (!worker) return;
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdate();
+    });
+  });
+  reload.addEventListener('click', () => {
+    reloadWhenControlled = true;
+    if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadWhenControlled) window.location.reload();
+  });
+}
+
 async function boot() {
   applyTheme();
   try {
@@ -840,7 +867,7 @@ async function boot() {
     navigator.storage.persist().catch(() => {});
   }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(watchServiceWorker).catch(() => {});
   }
 }
 
