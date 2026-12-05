@@ -66,7 +66,7 @@ class GoldenSearchTest {
                     normalizedBody = Normalize.text(PackImporter.searchBodyText(song), pack.normalization),
                     normalizedTitle = Normalize.text(song.title, pack.normalization),
                     normalizedFirstLine = Normalize.text(song.firstLine, pack.normalization),
-                    normalizedWriter = Normalize.text(song.work.writer?.name ?: "", pack.normalization),
+                    normalizedWriter = Normalize.text(PackImporter.searchPeopleText(song), pack.normalization),
                 )
             }
         }

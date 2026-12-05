@@ -52,7 +52,9 @@ jobs:
       # The golden set, run against the PWA's own search code with
       # the same >= 90% exact-top-3 bar as the Android gate.
       - name: Web golden search (test-data/golden-search.tsv)
-        run: node tool/web_search_test.mjs
+        run: |
+          python3 tool/pack_data.py --output /tmp/kuki-labu-search-pack.json
+          node tool/web_search_test.mjs /tmp/kuki-labu-search-pack.json
   ui-tests:
     runs-on: ubuntu-latest
     strategy:

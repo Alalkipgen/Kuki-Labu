@@ -69,11 +69,11 @@ function buildIndex(pack) {
       const bodyLines = [song.title || '', song.firstLine || ''];
       for (const verse of song.verses || []) bodyLines.push(...verse);
       if (song.chorus) bodyLines.push(...song.chorus);
-      const writerNames = [];
+      const peopleNames = [];
       for (const person of [song.work && song.work.writer, song.work && song.work.composer]) {
         if (!person) continue;
-        if (person.name) writerNames.push(person.name);
-        for (const aka of person.alsoKnownAs || []) writerNames.push(aka);
+        if (person.name) peopleNames.push(person.name);
+        for (const aka of person.alsoKnownAs || []) peopleNames.push(aka);
       }
       const entry = {
         bookId: book.id, bookTitle: book.title, bookOrder, number: e.number, song,
@@ -81,17 +81,17 @@ function buildIndex(pack) {
         key: book.id + '/' + e.number,
         normTitle: normalizeText(song.title, variants),
         normFirstLine: normalizeText(song.firstLine, variants),
-        normWriter: normalizeText(writerNames.join(' '), variants),
+        normWriter: normalizeText(peopleNames.join(' '), variants),
         normLines: bodyLines.map(l => normalizeText(l, variants)),
         rawLines: bodyLines,
       };
       // The body is normalized as ONE string over the joined lines,
       // exactly as the app builds it (Normalize over the whole
-      // PackImporter.searchBodyText, writer names included): joining
+      // PackImporter.searchBodyText, writer/composer names included): joining
       // per-line results with '\n' would keep a phrase that spans a
       // line break from ever matching, which the app does match.
-      const bodyText = writerNames.length
-        ? [...bodyLines, writerNames.join(' ')].join('\n')
+      const bodyText = peopleNames.length
+        ? [...bodyLines, peopleNames.join(' ')].join('\n')
         : bodyLines.join('\n');
       entry.normBody = normalizeText(bodyText, variants);
       entries.push(entry);
@@ -112,7 +112,7 @@ function matchedLine(entry, normQuery) {
   return null;
 }
 
-// Tiers (SearchRank): title 1 > first line 2 > lyric line 3 > writer 4.
+// Tiers (SearchRank): title 1 > first line 2 > lyric line 3 > people 4.
 // Candidate selection is a client-side substring index (docs/PLAN.md
 // §10); like the app's trigram floor, queries under 3 normalized
 // characters return nothing (number-jump covers the short case).
