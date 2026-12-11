@@ -14,7 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val settings by container.settingsStore.settings
-                .collectAsState(initial = UserSettings())
+                .collectAsStateWithLifecycle(initialValue = UserSettings())
             var ready by remember { mutableStateOf(false) }
 
             // First-launch / updated-data import before the hymn UI is

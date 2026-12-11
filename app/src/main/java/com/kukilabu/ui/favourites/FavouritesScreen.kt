@@ -20,7 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -95,10 +95,10 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
         }
     })
     var segment by remember { mutableStateOf(0) } // 0 favourites, 1 history
-    val favKeys by vm.favouriteKeys.collectAsState()
-    val histKeys by vm.historyKeys.collectAsState()
-    val books by vm.books.collectAsState()
-    val rows by vm.rows.collectAsState()
+    val favKeys by vm.favouriteKeys.collectAsStateWithLifecycle()
+    val histKeys by vm.historyKeys.collectAsStateWithLifecycle()
+    val books by vm.books.collectAsStateWithLifecycle()
+    val rows by vm.rows.collectAsStateWithLifecycle()
 
     val keys = if (segment == 0) favKeys else histKeys
     LaunchedEffect(keys) { vm.loadRows(keys) }

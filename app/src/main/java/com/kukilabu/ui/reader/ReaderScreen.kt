@@ -23,11 +23,13 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -40,13 +42,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -68,7 +71,9 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
+import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.domain.SetlistRun
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -120,6 +125,12 @@ class ReaderViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val setlistEntries: StateFlow<List<EntryKey>> = if (setlistId > 0) {
+        container.repository.setlistEntries(setlistId)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    } else {
+        MutableStateFlow(emptyList())
+    }
 
     init {
         viewModelScope.launch {
@@ -166,10 +177,12 @@ class ReaderViewModel(
 @Composable
 fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, setlistId: Long = -1L, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
     val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") { ReaderViewModel(container, bookId, number, setlistId) }
-    val entry by vm.entry.collectAsState()
-    val bookTitle by vm.bookTitle.collectAsState()
-    val fav by vm.isFavourite.collectAsState()
-    val allSetlists by vm.setlists.collectAsState()
+    val entry by vm.entry.collectAsStateWithLifecycle()
+    val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
+    val fav by vm.isFavourite.collectAsStateWithLifecycle()
+    val allSetlists by vm.setlists.collectAsStateWithLifecycle()
+    val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
+    var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
     var sectionShare by remember { mutableStateOf<String?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
@@ -191,6 +204,10 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
     val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    val runState = SetlistRun.state(setlistEntries, EntryKey(bookId, number))
+    LaunchedEffect(runState.next) {
+        nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
+    }
     // Hoisted: the semantics lambdas below are not a composable context.
     val shareSectionLabel = stringResource(R.string.reader_share_section)
 
@@ -232,7 +249,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                     }
                 }
                 IconButton(onClick = { setlistPickerOpen = true }) {
-                    Icon(Icons.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
+                    Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
                 }
                 IconButton(onClick = { vm.toggleFavourite() }) {
                     Icon(
@@ -275,7 +292,35 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 }
             },
         ) {
-        LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+        Column(Modifier.fillMaxSize()) {
+        if (runState.current != null) {
+            Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.reader_setlist_position, runState.position + 1, runState.total),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(
+                            nextSummary?.let { stringResource(R.string.reader_next_item, it.title) }
+                                ?: stringResource(R.string.reader_setlist_complete),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    Button(
+                        onClick = { goTo(1) },
+                        enabled = runState.hasNext,
+                    ) {
+                        Text(stringResource(if (runState.hasNext) R.string.reader_advance else R.string.reader_advance_done))
+                    }
+                }
+            }
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp)) {
             item {
                 Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
@@ -350,6 +395,7 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 Text(stringResource(R.string.reader_source, e.text.source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(24.dp))
             }
+        }
         }
         }
         // The A-/A+ glyphs alone say nothing to a screen reader; the

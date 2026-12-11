@@ -22,7 +22,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -126,10 +126,10 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
 @Composable
 fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
-    val query by vm.query.collectAsState()
-    val results by vm.results.collectAsState()
-    val suggestion by vm.suggestion.collectAsState()
-    val recents by vm.recents.collectAsState()
+    val query by vm.query.collectAsStateWithLifecycle()
+    val results by vm.results.collectAsStateWithLifecycle()
+    val suggestion by vm.suggestion.collectAsStateWithLifecycle()
+    val recents by vm.recents.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(

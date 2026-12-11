@@ -540,9 +540,11 @@ the same commit as the work).
       search path was built directly; this spike now exists to arm
       the §6.5 budgets. Run it, or retire the budgets with a
       DECISIONS entry.)
-- [ ] Spike `import-spike`: corruption test (truncated pack leaves
-      old data working — the failure path is built; the test is not)
-      and a final call on the staging swap (§6.3)
+- [x] Spike `import-spike`: malformed/truncated pack input leaves old
+      data working — covered by the on-device `PackImportSafetyTest`
+      against the real Room + BundledSQLiteDriver path. The transactional
+      importer remains the chosen design; a staging swap is not needed
+      unless a future measured corpus proves otherwise. LANDED 2026-12-06
 - [ ] Design tokens v1 + icon (done in code) — splash screen remains
 - [ ] Owner: keystore backups exist in two places + test restore,
       recorded here with a date when done
@@ -582,6 +584,9 @@ the same commit as the work).
       once the corpus reached 755 hymns); the hymn UI still appears
       only after the import, and a failed pack still lands on the
       About screen instead of crashing
+- [x] `lifecycle-ui`: every Android Compose StateFlow collection uses
+      `collectAsStateWithLifecycle`, so inactive screens stop collecting
+      while preserving the existing ViewModel state. LANDED 2026-12-05
 - [ ] Completion: reader swipe / tap-edge paging — LANDED
       2026-12-02; long-press verse share — LANDED 2026-12-03
       (long-press a verse or chorus, or its TalkBack custom action,
@@ -611,11 +616,11 @@ the same commit as the work).
       Remaining: the set keeps growing with the corpus and
       `normalization.json`
 - [x] `golden-search` on the web too: CI runs the PWA's own search
-      code against the same 42 rows with the same ≥ 90% bar
-      (`tool/web_search_test.mjs`, web-search job) — 42/42 at
-      landing, after the gate exposed and fixed a tie-break drift
-      (web now breaks tier ties by the pack's book order, like the
-      app). LANDED 2026-12-03
+      code against the same 43 rows with the same ≥ 90% bar
+      (`tool/web_search_test.mjs`, web-search job) — 43/43 against a
+      generated development pack, after the gate exposed and fixed a
+      tie-break drift (web now breaks tier ties by the pack's book
+      order, like the app). LANDED 2026-12-03
 - [x] `recent-searches`: before typing, the search screen lists the
       last 10 successful queries (a query is recorded when a result
       is opened for it, never for half-typed prefixes) — tap to
@@ -659,7 +664,14 @@ the same commit as the work).
       LANDED 2026-12-03 (export via the share sheet, import by
       pasting; entries validated against the corpus and unknown
       ones reported, text form in `domain/SetlistShare`).
-      Remaining from §5.2: per-item notes
+      The reader now shows the current `Setlist item N of M` position
+      whenever it is opened from a setlist, so run mode has explicit
+      progress context (LANDED 2026-12-06). Remaining from §5.2:
+      per-item notes remain. A dedicated Android current/next advance
+      surface is LANDED (2026-12-06): the pure `SetlistRun` state model
+      resolves previous/current/next without falling back to book order;
+      the reader shows the next hymn preview, an explicit Advance action,
+      and a terminal Complete state.
 
 ### Phase 6 — Presentation and packs (v1.2)
 - [ ] `presentation-mode` · `data-packs` · `tunes` (as demand and
@@ -675,12 +687,18 @@ the same commit as the work).
       vanilla JS (library, search, reader, favourites + history,
       setlists, settings/About), service worker + manifest, the pack
       copied in by `web-pwa/sync-data.sh`, deployed by the Pages
-      workflow. The web search passes all 12 golden-search TSV rows
-      in a local Node run of the shipped code. Setlists landed on web
+      workflow. The web search passes all 43 golden-search TSV rows
+      in a local Node run of the shipped code against a generated
+      development pack. The committed `web-pwa/hymns-pack.json` is a
+      separate rights-safe release artifact and may remain empty until
+      a book is settled. The service worker now stages updates and shows
+      an accessible consented reload notice instead of taking over the
+      active page unconditionally; its static contract runs in CI via
+      `tool/pwa_update_test.mjs`. Setlists landed on web
       2026-12-02 (create / rename / delete, add from the reader,
       up/down reorder, ordered play-through; localStorage,
-      entry-keyed like the app). Remaining: golden-search parity in
-      CI (no CI job exercises the web search yet); the owner sets
+      entry-keyed like the app). Remaining: durable IndexedDB user-state
+      migration and the owner sets
       repo Settings → Pages → Source = "GitHub Actions" once, or the
       deploy has nowhere to publish — self-enabling was tried
       (configure-pages `enablement: true`, 2fc3afb) and GitHub
@@ -720,6 +738,9 @@ the same commit as the work).
       book chips are toggle buttons (no orphaned tablist role), the
       reader's favourite star has a state-dependent label, tabs carry
       `aria-current`, and view changes move focus to the new view.
+      Instrumented Compose tests now use the non-deprecated v2 Android
+      test rule (2026-12-06), and the reader smoke asserts spoken Back,
+      Share, Add-to-setlist, and favourite actions.
       Remaining: the manual device pass with TalkBack before a
       release tag (HARNESS.md §1)
 

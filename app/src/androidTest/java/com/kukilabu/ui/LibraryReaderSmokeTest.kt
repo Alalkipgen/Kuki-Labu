@@ -3,13 +3,16 @@ package com.kukilabu.ui
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
+import com.kukilabu.domain.model.EntryKey
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,6 +43,13 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
         composeRule.onNodeWithText(FIRST_VERSE_LINE).assertIsDisplayed()
 
+        // Primary reader actions must remain discoverable through TalkBack
+        // semantics, not only through their icons or gesture alternatives.
+        composeRule.onNodeWithContentDescription("Back").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(FAV_ADD).assertIsDisplayed()
+
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is
         // in and drive it to favourited either way.
@@ -58,10 +68,43 @@ class LibraryReaderSmokeTest {
         composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
     }
 
+    @Test
+    fun setlistRun_exposesCurrentNextAdvanceAndTerminalState() {
+        val setlistName = "Run mode ${System.currentTimeMillis()}"
+
+        composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        val container = (composeRule.activity.application as KukiLabuApp).container
+        val setlistId = runBlocking {
+            val id = container.repository.createSetlist(setlistName)
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, 1))
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, 2))
+            id
+        }
+        composeRule.onNodeWithText("Setlists").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Setlists"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
+        composeRule.onNodeWithText(setlistName).performClick()
+
+        // The fixture is seeded through the repository; this test focuses on
+        // the run reader semantics rather than repeating add-dialog coverage.
+        check(setlistId > 0)
+        composeRule.waitUntilExactlyOneExists(hasText(SECOND_HYMN_TITLE), TIMEOUT_MS)
+        composeRule.onNodeWithText("Play").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 1 of 2"), TIMEOUT_MS)
+        composeRule.onNodeWithText("Next: $SECOND_HYMN_TITLE").assertIsDisplayed()
+        composeRule.onNodeWithText("Advance").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 2 of 2"), TIMEOUT_MS)
+        composeRule.onNodeWithText("End of setlist").assertIsDisplayed()
+        composeRule.onNodeWithText("Complete").assertIsDisplayed()
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val SECOND_HYMN_TITLE = "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
         const val FIRST_VERSE_LINE = "Leiset chunga cheng mijousen"
         const val FAV_ADD = "Add to favourites"
         const val FAV_REMOVE = "Remove from favourites"

@@ -40,7 +40,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                     number = entry.number,
                     title = song.title,
                     firstLine = song.firstLine,
-                    writer = song.work.writer?.name,
+                    writer = searchPeopleText(song).ifBlank { null },
                     normalizedBody = Normalize.text(bodyText, pack.normalization),
                     bodyJson = json.encodeToString(song),
                 )
@@ -67,7 +67,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
     companion object {
         /**
          * The text indexed for search, before normalization: title, first
-         * line, every lyric line, then the writer's name and aliases.
+         * line, every lyric line, then writer/composer names and aliases.
          * Shared with the golden-search harness so its fixture corpus is
          * built exactly as the importer builds it (docs/HARNESS.md).
          */
@@ -76,10 +76,13 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
             append(song.firstLine).append('\n')
             song.verses.forEach { stanza -> stanza.forEach { append(it).append('\n') } }
             song.chorus?.forEach { append(it).append('\n') }
-            song.work.writer?.let { w ->
-                append(w.name)
-                w.alsoKnownAs.forEach { aka -> append(' ').append(aka) }
-            }
+            append(searchPeopleText(song))
         }
+
+        /** Writer/composer metadata used for the SearchRank metadata tier. */
+        fun searchPeopleText(song: PackSong): String =
+            listOfNotNull(song.work.writer, song.work.composer)
+                .flatMap { person -> listOf(person.name) + person.alsoKnownAs }
+                .joinToString(" ")
     }
 }

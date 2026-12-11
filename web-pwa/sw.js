@@ -30,8 +30,14 @@ self.addEventListener('install', event => {
         await cache.addAll(SHELL);
         await cache.addAll(DATA).catch(() => {});
       })
-      .then(() => self.skipWaiting())
   );
+});
+
+// Updates wait until the current page is ready to reload. The page shows an
+// accessible notice and sends this message only after the user chooses it;
+// this avoids mixing an old document with a new worker mid-service.
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {

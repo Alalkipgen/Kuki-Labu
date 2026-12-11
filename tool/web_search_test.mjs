@@ -3,15 +3,16 @@
 // logic under Node) against the same golden set the Android
 // GoldenSearchTest gates on, with the same bar — the actual top-3
 // must equal the expected top-3 for at least 90% of rows — so web
-// ranking cannot drift from the app's silently. Run by CI's
-// web-search job; locally: node tool/web_search_test.mjs
+// web ranking cannot drift from the app's silently. Run by CI's
+// web-search job; locally: node tool/web_search_test.mjs PACK.json
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { buildIndex, searchEntries } = require('../web-pwa/app.js');
 
-const pack = JSON.parse(readFileSync(new URL('../web-pwa/hymns-pack.json', import.meta.url), 'utf8'));
+const packPath = process.argv[2] || new URL('../app/src/main/assets/hymns-pack.json', import.meta.url);
+const pack = JSON.parse(readFileSync(packPath, 'utf8'));
 const index = buildIndex(pack);
 
 const lines = readFileSync(new URL('../test-data/golden-search.tsv', import.meta.url), 'utf8').split('\n');

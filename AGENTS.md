@@ -41,7 +41,8 @@ feature names.
 - UI never touches Room directly; HymnRepository is the only door.
 - Navigation and user data key on the entry (bookId + number), never
   the bare text ID — the same text can appear in several books.
-- Collect StateFlows in composition (collectAsState); never read
+- Collect StateFlows in composition with lifecycle awareness
+  (collectAsStateWithLifecycle); never read
   `.value` during composition, and side effects belong in
   LaunchedEffect (CI run #8's lint error).
 - All UI strings live in res/values/strings.xml — no hardcoded UI

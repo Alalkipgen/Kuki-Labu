@@ -104,6 +104,11 @@
     <string name="reader_share_section">Share this section</string>
     <string name="reader_prev">Prev</string>
     <string name="reader_next">Next</string>
+    <string name="reader_setlist_position">Setlist item %1$d of %2$d</string>
+    <string name="reader_next_item">Next: %1$s</string>
+    <string name="reader_setlist_complete">End of setlist</string>
+    <string name="reader_advance">Advance</string>
+    <string name="reader_advance_done">Complete</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
     <string name="reader_solfa">Sol-fa: %1$s</string>

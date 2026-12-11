@@ -14,7 +14,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -35,7 +35,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     val scope = rememberCoroutineScope()
-    val books by container.repository.books().collectAsState(initial = emptyList())
+    val books by container.repository.books().collectAsStateWithLifecycle(initialValue = emptyList())
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
         ThemeChoice.entries.forEach { choice ->
