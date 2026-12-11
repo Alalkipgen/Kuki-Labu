@@ -44,11 +44,25 @@
     <string name="entry_remove">Remove entry</string>
 
     <!-- Settings -->
-    <string name="settings_theme">Theme</string>
+    <string name="settings_theme">Theme (Default)</string>
+    <string name="settings_youth_themes">Youth Theme Studio</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_sepia">Sepia</string>
+    <string name="theme_midnight_indigo">Midnight Indigo</string>
+    <string name="theme_forest_sage">Forest Sage</string>
+    <string name="theme_warm_sunset">Warm Sunset</string>
+    <string name="theme_lofi_lavender">Lo-fi Lavender</string>
+    <string name="theme_dynamic">Material You</string>
+    <string name="settings_font">Font style</string>
+    <string name="font_sans">Noto Sans</string>
+    <string name="font_serif">Classic Serif</string>
+    <string name="font_system">System Clean</string>
+    <string name="settings_autoscroll_duration">Default auto-scroll time: %1$s</string>
+    <string name="settings_autoscroll_delay">Auto-scroll start delay</string>
+    <string name="settings_delay_seconds">%1$ds</string>
+    <string name="settings_delay_none">Off</string>
     <string name="settings_text_size">Reader text size: %1$dsp</string>
     <string name="settings_line_spacing">Line spacing: %1$s</string>
     <string name="settings_sample_line">Sample line at this size</string>
@@ -114,4 +128,12 @@
     <string name="reader_solfa">Sol-fa: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
+    <string name="reader_autoscroll_toggle">Auto-scroll controls</string>
+    <string name="reader_autoscroll_play">Start auto-scroll</string>
+    <string name="reader_autoscroll_pause">Pause auto-scroll</string>
+    <string name="reader_autoscroll_slower">Longer duration</string>
+    <string name="reader_autoscroll_faster">Shorter duration</string>
+    <string name="reader_autoscroll_countdown">Starting in %1$ds</string>
+    <string name="reader_focus_enter">Focus mode</string>
+    <string name="reader_focus_exit">Exit focus mode</string>
 </resources>
