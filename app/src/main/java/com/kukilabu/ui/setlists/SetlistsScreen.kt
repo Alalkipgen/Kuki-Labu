@@ -221,10 +221,7 @@ fun SetlistDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(hymn.title, style = MaterialTheme.typography.titleMedium)
-                        Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    Text(hymn.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     IconButton(
                         enabled = index > 0,
                         onClick = {
