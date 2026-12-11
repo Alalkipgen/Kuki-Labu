@@ -221,17 +221,16 @@ class HymnRepository(
     }
 
     /**
-     * Every key resolved to a row, in the caller's order: a key whose
-     * hymn is no longer in the corpus (withdrawn hymns are left out at
-     * import) keeps its row with a null summary, so favourites and
-     * history can show it greyed with a remove action instead of the
-     * entry silently vanishing.
+     * Every key resolved to a row, in the caller's order, in one batched query:
+     * a key whose hymn is no longer in the corpus (withdrawn hymns are left out
+     * at import) keeps its row with a null summary, so favourites and history
+     * can show it greyed with a remove action instead of silently vanishing.
      */
     suspend fun entryRows(keys: List<EntryKey>): List<EntryRow> {
-        val byKey = mutableMapOf<EntryKey, HymnSummary>()
-        for (key in keys) {
-            hymnDb.hymns().hymnByNumber(key.bookId, key.number)?.let { byKey[key] = it.toSummary() }
-        }
+        if (keys.isEmpty()) return emptyList()
+        val byKey = hymnDb.hymns()
+            .hymnsByKeys(keys.map { "${it.bookId}:${it.number}" })
+            .associate { EntryKey(it.bookId, it.number) to it.toSummary() }
         return EntryRows.resolve(keys, byKey)
     }
 
