@@ -44,7 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kukilabu.app.BuildConfig
+import androidx.compose.ui.platform.LocalContext
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
@@ -65,6 +65,8 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     val scope = rememberCoroutineScope()
     val books by container.repository.books().collectAsState(initial = emptyList())
     val style = LocalAppStyle.current
+    val context = LocalContext.current
+    val versionName = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "0.1.0"
 
     Column(
         modifier = Modifier
@@ -75,7 +77,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // Section 1: 10-Style UI Studio (Visual Preview Grid)
-        SettingsSectionCard(title = "UI Style Studio (10 Designs)") {
+        SettingsSectionCard(title = "UI Style Studio (12 Designs)") {
             val styles = UiStyle.entries
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 styles.chunked(2).forEach { pair ->
@@ -234,7 +236,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
         // Section 4: About & Credits
         SettingsSectionCard(title = stringResource(R.string.settings_about)) {
             Text(
-                text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, settings.importedDataVersion),
+                text = stringResource(R.string.settings_version, versionName, settings.importedDataVersion),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
             )
