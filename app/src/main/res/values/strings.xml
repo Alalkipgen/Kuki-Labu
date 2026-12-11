@@ -34,8 +34,15 @@
     <string name="search_recent_clear">Clear all</string>
     <string name="search_recent_remove">Remove %1$s from recent searches</string>
 
-    <!-- Favourites and history -->
+    <!-- Favourites, Collections and History -->
     <string name="favourites_title">Favourites</string>
+    <string name="collections_title">Collections</string>
+    <string name="collections_new">New collection</string>
+    <string name="collections_name_hint">e.g. Youth Night, Acoustic</string>
+    <string name="collections_empty">No collections yet. Group hymns by mood or event.</string>
+    <string name="collections_items_empty">No hymns in this collection yet.</string>
+    <string name="collections_delete">Delete collection</string>
+    <string name="collections_back">All collections</string>
     <string name="history_title">History</string>
     <string name="history_clear">Clear history</string>
     <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
@@ -106,6 +113,13 @@
     <string name="reader_add_to_setlist">Add to setlist</string>
     <string name="reader_share">Share hymn</string>
     <string name="reader_share_via">Share…</string>
+    <string name="reader_share_image_card">Share Image Card</string>
+    <string name="card_aspect_story">9:16 Story</string>
+    <string name="card_aspect_square">1:1 Post</string>
+    <string name="card_style_midnight">Midnight</string>
+    <string name="card_style_forest">Forest</string>
+    <string name="card_style_sunset">Sunset</string>
+    <string name="card_style_paper">Paper</string>
     <string name="reader_copy">Copy to clipboard</string>
 
     <!-- Reader -->
