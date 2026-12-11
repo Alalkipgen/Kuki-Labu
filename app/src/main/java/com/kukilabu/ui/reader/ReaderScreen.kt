@@ -469,7 +469,7 @@ fun ReaderScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp),
                 ) {
                     item {
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(6.dp))
                         Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                         val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
@@ -488,7 +488,7 @@ fun ReaderScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Spacer(Modifier.height(18.dp))
+                        Spacer(Modifier.height(8.dp))
                     }
                     itemsIndexed(e.text.verses) { index, stanza ->
                         val verseLabel = stringResource(R.string.reader_verse, index + 1)
@@ -643,7 +643,7 @@ fun ReaderScreen(
         if (!focusMode) {
             val smallerLabel = stringResource(R.string.reader_text_smaller)
             val largerLabel = stringResource(R.string.reader_text_larger)
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 4.dp)) {
                 Surface(
                     shape = RoundedCornerShape(26.dp),
                     color = style.navBg,
