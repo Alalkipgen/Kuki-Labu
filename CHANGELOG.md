@@ -6,6 +6,53 @@ the hymn corpus has its own `dataVersion` in `data/manifest.json`.
 The release workflow takes its notes from the top section of this
 file, so keep the newest release first.
 
+## [0.2.0] - 2026-12-12
+
+Dual-Audience Youth & Worship upgrade + Production Hardening on top of
+the 755-hymn offline-first Android app.
+
+### Added
+- **Custom-Time Auto-Scroll (`domain/AutoScrollMath` + Reader):**
+  Set custom total song duration (`−10s / +10s`) with per-song memory,
+  intro countdown delay (`0s / 5s / 10s / 15s`, tap to skip), speed
+  multiplier presets (`0.75x–1.5x`), frame-synced smooth scrolling, and
+  instant pause on manual drag.
+- **Distraction-Free Focus Mode:** Double-tap lyrics or tap the top-bar
+  fullscreen button to hide Reader chrome while singing.
+- **Youth Theme Studio & Typography Engine:** Keeps default elder-ready
+  WCAG AAA themes (`Light`, `AMOLED Dark`, `Sepia`) untouched while
+  adding opt-in Youth palettes (`Midnight Indigo`, `Forest Sage`,
+  `Warm Sunset`, `Lo-fi Lavender`, `Material You`) with preview swatches
+  and a Font Picker (`Noto Sans`, `Classic Serif`, `System Clean`).
+- **Offline Lyric Image Card Share (`ui/share/LyricCardRenderer`):**
+  Long-press any verse or chorus to export a `9:16` Story or `1:1` Post
+  PNG card in 4 curated styles via `FileProvider` (zero internet
+  permission).
+- **Custom Collections & Mood Tags (`domain/CollectionsCodec`):**
+  3-segment `Favourites | Collections | History` tab plus quick
+  collection tagging from the Reader.
+- **Setlist Run Mode & Production Hardening:** Merged
+  `work/production-hardening` (current/next setlist advance in Reader,
+  lifecycle-aware flow collection, safe PWA service worker updates,
+  Compose v2 test migration).
+- **Reusable UI Components & Optional Worship Schema:** Extracted
+  `ui/components/HymnComponents.kt` and added optional `key`,
+  `defaultTempoBpm`, `chords`, `audioUrl`, and `youtubeUrl` validation
+  in `tool/validate_data.py`.
+
+### Changed
+- Enabled R8 minification & resource shrinking (`isMinifyEnabled = true`,
+  `isShrinkResources = true`) with explicit keep rules in
+  `app/proguard-rules.pro` for release builds.
+- Updated `docs/PLAN.md`, `README.md`, and `docs/DECISIONS.md` (`D-26`)
+  to reflect the 755-hymn baseline and dual-audience roadmap.
+- Cleaned up 21 merged legacy branches; `main` is now the single active
+  branch.
+
+### Data
+- **755 hymns** across 3 books (`Houbungla` 517, `Ladeilhen` 219,
+  `Lachom` 19), validated cleanly with 0 errors and 0 warnings.
+
 ## [0.1.0] - 2026-12-02
 
 Development skeleton — not a public release. No hymn corpus yet:
