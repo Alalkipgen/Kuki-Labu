@@ -158,7 +158,11 @@ fun AppNav(
                     number,
                     setlistId = setlistId,
                     onBack = { nav.popBackStack() },
-                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) },
+                    onOpenHymn = { b, n ->
+                        nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
+                            popUpTo(Routes.READER) { inclusive = true }
+                        }
+                    },
                 )
             }
         }

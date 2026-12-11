@@ -6,7 +6,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ShareTextTest {
-    private fun entry(verses: List<List<String>>) = HymnEntry(
+    private fun entry(
+        verses: List<List<String>>,
+        chorus: List<String>? = listOf("Flow on, flow on, evermore,"),
+        chorusAfterEachVerse: Boolean = false,
+    ) = HymnEntry(
         bookId = "sample",
         number = 3,
         text = HymnText(
@@ -18,8 +22,8 @@ class ShareTextTest {
             title = "River Song (Sample)",
             firstLine = "Like a river running free",
             verses = verses,
-            chorus = listOf("Flow on, flow on, evermore,"),
-            chorusAfterEachVerse = false,
+            chorus = chorus,
+            chorusAfterEachVerse = chorusAfterEachVerse,
             solfa = null,
             source = "test",
             proofread = 2,
@@ -44,6 +48,44 @@ class ShareTextTest {
 
     @Test fun noVersesYieldsJustTheHeading() {
         assertEquals("3. River Song (Sample)", ShareText.hymn(entry(emptyList())))
+    }
+
+    @Test fun fullHymnIncludesAllVersesAndChorusOnce() {
+        val text = ShareText.fullHymn(
+            entry(
+                verses = listOf(
+                    listOf("Like a river running free,", "Flowing to the endless sea,"),
+                    listOf("Second verse appears too,"),
+                ),
+                chorus = listOf("Flow on, flow on, evermore,"),
+                chorusAfterEachVerse = false,
+            ),
+            chorusLabel = "Chorus",
+        )
+        assertEquals(
+            "3. River Song (Sample)\n\n" +
+                "1\nLike a river running free,\nFlowing to the endless sea,\n\n" +
+                "Chorus\nFlow on, flow on, evermore,\n\n" +
+                "2\nSecond verse appears too,",
+            text,
+        )
+    }
+
+    @Test fun fullHymnRepeatsChorusWhenChorusAfterEachVerse() {
+        val text = ShareText.fullHymn(
+            entry(
+                verses = listOf(listOf("Verse one"), listOf("Verse two")),
+                chorus = listOf("Refrain"),
+                chorusAfterEachVerse = true,
+            ),
+            chorusLabel = "Chorus",
+        )
+        assertEquals(
+            "3. River Song (Sample)\n\n" +
+                "1\nVerse one\n\nChorus\nRefrain\n\n" +
+                "2\nVerse two\n\nChorus\nRefrain",
+            text,
+        )
     }
 
     @Test fun sectionCarriesHeadingBookLabelAndVerbatimLines() {
