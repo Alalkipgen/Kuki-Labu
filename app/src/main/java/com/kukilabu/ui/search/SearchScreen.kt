@@ -1,37 +1,48 @@
 package com.kukilabu.ui.search
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import com.kukilabu.app.R
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.NumberJump
 import com.kukilabu.domain.model.SearchHit
@@ -131,16 +142,31 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val suggestion by vm.suggestion.collectAsStateWithLifecycle()
     val recents by vm.recents.collectAsStateWithLifecycle()
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    val style = LocalAppStyle.current
+    Column(Modifier.fillMaxSize().background(style.canvasBg).padding(horizontal = 14.dp, vertical = 12.dp)) {
         OutlinedTextField(
             value = query,
             onValueChange = { vm.query.value = it },
             label = { Text(stringResource(R.string.search_hint)) },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { vm.query.value = "" }) {
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_recent_clear))
+                    }
+                }
+            },
+            shape = RoundedCornerShape(16.dp),
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         if (query.isBlank() && recents.isEmpty()) {
-            Text(stringResource(R.string.search_start_hint), Modifier.padding(top = 24.dp))
+            Text(
+                stringResource(R.string.search_start_hint),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 24.dp),
+            )
         }
         if (query.isBlank() && recents.isNotEmpty()) {
             Row(
@@ -172,15 +198,16 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                             )
                         }
                     }
+                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                 }
             }
         }
         if (results.isNotEmpty()) {
-            LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
                 items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
                     // Merged semantics: one announcement per hit (title +
                     // snippet + the click), as on the Library rows.
-                    Column(
+                    Row(
                         Modifier.fillMaxWidth()
                             .semantics(mergeDescendants = true) {}
                             .clickable {
@@ -188,14 +215,34 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                                 onOpenHymn(hit.summary.bookId, hit.summary.number)
                             }
                             .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            "${hit.summary.number}. ${hit.summary.title}",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        val line = hit.matchedLine ?: hit.summary.firstLine
-                        HighlightedLine(line, hit.matchedSpans)
+                        Box(
+                            Modifier
+                                .widthIn(min = 44.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(style.badgeBg)
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                hit.summary.number.toString(),
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = style.badgeText,
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                hit.summary.title,
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            val line = hit.matchedLine ?: hit.summary.firstLine
+                            HighlightedLine(line, hit.matchedSpans)
+                        }
                     }
+                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                 }
             }
         } else if (query.isNotBlank()) {
@@ -205,7 +252,12 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                     Text(stringResource(R.string.search_did_you_mean, s))
                 }
             }
-            Text(stringResource(R.string.search_no_matches), Modifier.padding(top = 16.dp))
+            Text(
+                stringResource(R.string.search_no_matches),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 16.dp),
+            )
         }
     }
 }
