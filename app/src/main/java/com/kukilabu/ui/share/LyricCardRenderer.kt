@@ -70,27 +70,38 @@ object LyricCardRenderer {
             strokeCap = Paint.Cap.ROUND
         }
         val topY = if (aspect == LyricCardAspect.STORY) 300f else 130f
+        val footerY = h - if (aspect == LyricCardAspect.STORY) 220f else 120f
         canvas.drawLine(padX, topY, padX + 120f, topY, barPaint)
 
-        // Lyric body (auto-sized to fit cleanly)
-        val bodySize = when {
+        // Lyric body: auto-size downward so long stanzas fit above the footer
+        val bodyTopLimit = topY + 60f
+        val bodyBottomLimit = footerY - 56f
+        val maxBodyHeight = (bodyBottomLimit - bodyTopLimit).coerceAtLeast(120f)
+        var bodySize = when {
             lyricLines.length > 260 -> 42f
             lyricLines.length > 160 -> 50f
             else -> 58f
         }
         val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = style.textColor
-            textSize = bodySize
             typeface = Typeface.create(Typeface.SERIF, Typeface.NORMAL)
         }
-        val bodyLayout = StaticLayout.Builder
-            .obtain(lyricLines, 0, lyricLines.length, bodyPaint, contentWidth)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-            .setLineSpacing(16f, 1.15f)
-            .build()
+        var bodyLayout: StaticLayout
+        while (true) {
+            bodyPaint.textSize = bodySize
+            bodyLayout = StaticLayout.Builder
+                .obtain(lyricLines, 0, lyricLines.length, bodyPaint, contentWidth)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setLineSpacing(14f, 1.15f)
+                .build()
+            if (bodyLayout.height <= maxBodyHeight || bodySize <= 24f) break
+            bodySize -= 4f
+        }
 
-        val bodyTop = ((h - bodyLayout.height) / 2f).coerceAtLeast(topY + 60f)
+        val centeredTop = bodyTopLimit + (maxBodyHeight - bodyLayout.height) / 2f
+        val bodyTop = centeredTop.coerceAtLeast(bodyTopLimit)
         canvas.save()
+        canvas.clipRect(0f, bodyTopLimit, w.toFloat(), bodyBottomLimit)
         canvas.translate(padX, bodyTop)
         bodyLayout.draw(canvas)
         canvas.restore()
@@ -106,21 +117,21 @@ object LyricCardRenderer {
             textSize = 30f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
-        val footerY = h - if (aspect == LyricCardAspect.STORY) 220f else 120f
         canvas.drawText(hymnTitle.take(42), padX, footerY, titlePaint)
         canvas.drawText(footerMeta.take(48), padX, footerY + 46f, metaPaint)
 
         return bitmap
     }
 
-    fun shareCard(
+    /** Renders the card PNG to app cache (safe to call on Dispatchers.IO). */
+    fun renderToCacheFile(
         context: Context,
         lyricLines: String,
         hymnTitle: String,
         footerMeta: String,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
-    ) {
+    ): File {
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         val file = File(dir, "kuki_labu_card.png")
         val bitmap = renderBitmap(lyricLines, hymnTitle, footerMeta, style, aspect)
@@ -131,6 +142,11 @@ object LyricCardRenderer {
         } finally {
             bitmap.recycle()
         }
+        return file
+    }
+
+    /** Opens the Android share sheet for a previously rendered card file (call on Main). */
+    fun launchShareIntent(context: Context, file: File) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
@@ -138,5 +154,17 @@ object LyricCardRenderer {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, null))
+    }
+
+    fun shareCard(
+        context: Context,
+        lyricLines: String,
+        hymnTitle: String,
+        footerMeta: String,
+        style: LyricCardStyle,
+        aspect: LyricCardAspect,
+    ) {
+        val file = renderToCacheFile(context, lyricLines, hymnTitle, footerMeta, style, aspect)
+        launchShareIntent(context, file)
     }
 }

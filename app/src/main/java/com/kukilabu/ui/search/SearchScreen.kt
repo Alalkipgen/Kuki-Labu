@@ -156,7 +156,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                     Text(stringResource(R.string.search_recent_clear))
                 }
             }
-            LazyColumn(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
                 items(recents, key = { it }) { recent ->
                     Row(
                         Modifier.fillMaxWidth()
@@ -175,29 +175,30 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                 }
             }
         }
-        LazyColumn(Modifier.fillMaxSize()) {
-            items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
-                // Merged semantics: one announcement per hit (title +
-                // snippet + the click), as on the Library rows.
-                Column(
-                    Modifier.fillMaxWidth()
-                        .semantics(mergeDescendants = true) {}
-                        .clickable {
-                            vm.recordCurrentQuery()
-                            onOpenHymn(hit.summary.bookId, hit.summary.number)
-                        }
-                        .padding(vertical = 12.dp),
-                ) {
-                    Text(
-                        "${hit.summary.number}. ${hit.summary.title}",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    val line = hit.matchedLine ?: hit.summary.firstLine
-                    HighlightedLine(line, hit.matchedSpans)
+        if (results.isNotEmpty()) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+                items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
+                    // Merged semantics: one announcement per hit (title +
+                    // snippet + the click), as on the Library rows.
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .semantics(mergeDescendants = true) {}
+                            .clickable {
+                                vm.recordCurrentQuery()
+                                onOpenHymn(hit.summary.bookId, hit.summary.number)
+                            }
+                            .padding(vertical = 12.dp),
+                    ) {
+                        Text(
+                            "${hit.summary.number}. ${hit.summary.title}",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        val line = hit.matchedLine ?: hit.summary.firstLine
+                        HighlightedLine(line, hit.matchedSpans)
+                    }
                 }
             }
-        }
-        if (query.isNotBlank() && results.isEmpty()) {
+        } else if (query.isNotBlank()) {
             val s = suggestion
             if (s != null) {
                 TextButton(onClick = { vm.query.value = s }, Modifier.padding(top = 8.dp)) {
