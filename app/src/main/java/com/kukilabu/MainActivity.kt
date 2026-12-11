@@ -33,12 +33,6 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
-    /**
-     * A kukilabu:// deep-link intent (launcher shortcuts) that
-     * arrived while the app was running; AppNav routes it once and
-     * clears it. Cold-start links ride the activity intent, which
-     * the NavHost handles itself.
-     */
     private var deepLinkIntent by mutableStateOf<android.content.Intent?>(null)
 
     override fun onNewIntent(intent: android.content.Intent) {
@@ -49,11 +43,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Cold-start deep link: take it over explicitly (AppNav
-        // routes it once the startup import finishes and the nav
-        // graph exists) and clear it from the activity intent, so
-        // the NavHost's own intent handling cannot route it a
-        // second time.
         if (intent?.data != null) {
             deepLinkIntent = intent
             setIntent(android.content.Intent(android.content.Intent.ACTION_MAIN))
@@ -65,18 +54,6 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = UserSettings())
             var ready by remember { mutableStateOf(false) }
 
-            // First-launch / updated-data import before the hymn UI is
-            // usable (see docs/PLAN.md, data import). This used to run
-            // in nested runBlocking calls in onCreate: reading the
-            // settings, parsing the ~950 KB bundled pack and importing
-            // it all happened on the main thread, so the first frame
-            // waited for the whole import — against the §6.5 cold-start
-            // budget, and an ANR risk on 1–3 GB devices. The work now
-            // runs on IO behind a loading state; the hymn UI appears
-            // only once the import has finished, exactly as before.
-            // A pack that fails must not brick the app: keep whatever
-            // data is already imported and surface the failure on the
-            // About screen instead of crashing (unchanged behaviour).
             LaunchedEffect(Unit) {
                 withContext(Dispatchers.IO) {
                     val current = container.settingsStore.settings.first()
@@ -92,7 +69,11 @@ class MainActivity : ComponentActivity() {
                 ready = true
             }
 
-            KukiLabuTheme(choice = settings.theme, systemDark = isSystemInDarkTheme()) {
+            KukiLabuTheme(
+                choice = settings.theme,
+                systemDark = isSystemInDarkTheme(),
+                fontPreset = settings.fontPreset,
+            ) {
                 if (ready) {
                     AppNav(
                         container = container,
