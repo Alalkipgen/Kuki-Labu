@@ -131,3 +131,15 @@ docs/PLAN.md §2.
   passing on an empty suite. The dependency is androidTest-only
   (MigrationTestHelper, driven by BundledSQLiteDriver against the
   committed schemas); the Phase 8 Room 3.0 tests reuse it.
+
+- **D-26 (2026-12-12)** Dual-Audience Final Plan, CI architecture
+  guardrails, and R8 release minification. `docs/PLAN.md` is updated to
+  reflect the real 755-hymn baseline and a dual-audience design: default
+  elder-friendly WCAG AAA themes remain untouched, while opt-in Youth
+  Theme Studio, Custom-Time Auto-Scroll (`user.db` v4), Focus Mode,
+  Lyric Image Card sharing, and Collections are added on top of the
+  existing single-module layered architecture. CI now enforces
+  architecture grep checks (`domain/` has no `android.*` imports; `ui/`
+  has no Room/DAO imports), and `release` builds enable R8
+  (`isMinifyEnabled = true`, `isShrinkResources = true`) with explicit
+  keep rules in `app/proguard-rules.pro`.

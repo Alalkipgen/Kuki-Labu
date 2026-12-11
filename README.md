@@ -1,17 +1,20 @@
 # Kuki-Labu
 
-A free, offline-first Kuki (Thadou) hymn book for Android.
+A free, offline-first Kuki (Thadou) hymn book for Android (plus a lightweight companion Web PWA).
 
 - Browse by book and number, jump straight to a hymn by its number,
   search any lyric line — all fully offline, made for old phones.
-- Big, readable text; Light, Dark and Sepia themes; favourites and
-  history. No ads, no accounts, no tracking, no network permission.
+- Big, readable text; Default elder-friendly themes (Light, AMOLED Dark, Sepia)
+  with planned opt-in Youth Theme Studio and Custom-Time Auto-Scroll;
+  favourites, history, and setlists with run mode. No ads, no accounts,
+  no tracking, no network permission.
 
-**Status:** in development. The app skeleton (library, reader,
-search, favourites, settings) is built and CI-verified; the hymn
-corpus is the long pole — see Phase 1B in
-[docs/PLAN.md](docs/PLAN.md). The app currently ships with 3 demo
-hymns only.
+**Status:** active development. The Android app (library, reader, search,
+favourites, history, setlists + run mode, settings) and companion Web PWA
+are built and CI-verified. The repository currently includes **755 hymns**
+across three books (`Houbungla` 517, `Ladeilhen` 219, `Lachom` 19) while
+rights clearance and Dual-Audience Youth/Worship upgrades progress — see
+[docs/PLAN.md](docs/PLAN.md).
 
 ## Download
 Releases are published on this repo's
@@ -43,7 +46,7 @@ contributions with a rights grant, or verified public-domain
 sources — never extracted from another app.
 
 ## Docs
-- [docs/PLAN.md](docs/PLAN.md) — the plan (v3), phases, gates
+- [docs/PLAN.md](docs/PLAN.md) — final dual-audience architecture, design & phased roadmap
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the app fits together
 - [docs/DESIGN.md](docs/DESIGN.md) — design system, tokens, measured contrast
 - [docs/HARNESS.md](docs/HARNESS.md) — tests, CI, gates and their status

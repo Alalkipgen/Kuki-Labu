@@ -48,8 +48,12 @@ android {
 
     buildTypes {
         release {
-            // R8 stays off until the pre-v1.0 hardening task (see docs/DECISIONS.md).
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             signingConfig = signingConfigs.getByName("release")
         }
     }
