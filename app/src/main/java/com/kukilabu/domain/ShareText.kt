@@ -5,8 +5,8 @@ import com.kukilabu.domain.model.HymnEntry
 /**
  * The plain-text form of a hymn for sharing and copying
  * (docs/PLAN.md, Phase 5): number, title, first verse. Pure so the
- * exact text is unit-tested; the image-card form in §5.2 remains a
- * later decision.
+ * exact text is unit-tested; [fullHymn] formats the complete lyrics
+ * (all verses + chorus) for Copy actions.
  */
 object ShareText {
 
@@ -16,6 +16,42 @@ object ShareText {
         if (firstVerse.isNotEmpty()) {
             append("\n\n")
             firstVerse.forEachIndexed { i, line ->
+                if (i > 0) append('\n')
+                append(line)
+            }
+        }
+    }
+
+    /**
+     * Full hymn lyrics: number + title followed by every verse and chorus
+     * in reading order (chorus after verse 1, or after each verse when
+     * `chorusAfterEachVerse` is true).
+     */
+    fun fullHymn(entry: HymnEntry, chorusLabel: String? = null): String = buildString {
+        append(entry.number).append(". ").append(entry.text.title)
+        val verses = entry.text.verses
+        val chorus = entry.text.chorus?.takeIf { it.isNotEmpty() }
+        verses.forEachIndexed { index, stanza ->
+            if (stanza.isNotEmpty()) {
+                append("\n\n").append(index + 1).append('\n')
+                stanza.forEachIndexed { i, line ->
+                    if (i > 0) append('\n')
+                    append(line)
+                }
+            }
+            if (chorus != null && (entry.text.chorusAfterEachVerse || index == 0)) {
+                append("\n\n")
+                if (!chorusLabel.isNullOrBlank()) append(chorusLabel).append('\n')
+                chorus.forEachIndexed { i, line ->
+                    if (i > 0) append('\n')
+                    append(line)
+                }
+            }
+        }
+        if (verses.isEmpty() && chorus != null) {
+            append("\n\n")
+            if (!chorusLabel.isNullOrBlank()) append(chorusLabel).append('\n')
+            chorus.forEachIndexed { i, line ->
                 if (i > 0) append('\n')
                 append(line)
             }

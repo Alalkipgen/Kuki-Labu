@@ -92,6 +92,7 @@ import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -101,6 +102,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 private data class SectionSharePayload(
@@ -291,7 +293,9 @@ fun ReaderScreen(
     }
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
     val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
+    val chorusLabelText = stringResource(R.string.reader_chorus)
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
     val runState = SetlistRun.state(setlistEntries, currentKey)
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
@@ -360,7 +364,7 @@ fun ReaderScreen(
                                 onClick = {
                                     shareMenuOpen = false
                                     scope.launch {
-                                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
+                                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
                                     }
                                 },
                             )
@@ -461,7 +465,7 @@ fun ReaderScreen(
                     }
                     itemsIndexed(e.text.verses) { index, stanza ->
                         val verseLabel = stringResource(R.string.reader_verse, index + 1)
-                        val chorusLabel = stringResource(R.string.reader_chorus)
+                        val chorusLabel = chorusLabelText
                         Column(
                             Modifier
                                 .fillMaxWidth()
@@ -656,14 +660,21 @@ fun ReaderScreen(
                             sectionShare = null
                             val footer = listOfNotNull(bookTitle, "#${e.number}", payload.sectionLabel, "Kuki-Labu")
                                 .joinToString(" · ")
-                            LyricCardRenderer.shareCard(
-                                context = context,
-                                lyricLines = payload.lyricLines,
-                                hymnTitle = e.text.title,
-                                footerMeta = footer,
-                                style = cardStyle,
-                                aspect = cardAspect,
-                            )
+                            val chosenStyle = cardStyle
+                            val chosenAspect = cardAspect
+                            scope.launch {
+                                val file = withContext(Dispatchers.IO) {
+                                    LyricCardRenderer.renderToCacheFile(
+                                        context = context,
+                                        lyricLines = payload.lyricLines,
+                                        hymnTitle = e.text.title,
+                                        footerMeta = footer,
+                                        style = chosenStyle,
+                                        aspect = chosenAspect,
+                                    )
+                                }
+                                LyricCardRenderer.launchShareIntent(context, file)
+                            }
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text(stringResource(R.string.reader_share_image_card)) }
@@ -683,7 +694,7 @@ fun ReaderScreen(
                 TextButton(onClick = {
                     sectionShare = null
                     scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
                     }
                 }) { Text(stringResource(R.string.reader_copy)) }
             },
