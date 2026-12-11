@@ -67,9 +67,10 @@ assets/hymns-pack.json
   → PackImporter.import(): one Room transaction —
       clear hymns+books, insert books, insert hymns
       (normalizedBody computed here: title + first line + all lines +
-       writer name and alsoKnownAs variants, normalized)
+       writer/composer names and aliases, normalized)
   → hymns.db (content)          user.db (favourites, history)
   → HymnRepository flows/queries → ViewModels (StateFlow) → screens
+    (collected with lifecycle-aware Compose adapters)
 ```
 
 Settings (theme, text step, keep-screen-on, imported data version)
@@ -124,7 +125,7 @@ schemas as an artifact (committing them is a standing task).
    Queries under 3 normalized characters return nothing (trigram
    floor) — number-jump covers that case.
 4. **Rank** (`domain/SearchRank`, pure Kotlin): tiers — number,
-   title, first line, lyric line, writer — stable within a tier.
+   title, first line, lyric line, writer/composer metadata — stable within a tier.
    Known spec debt (Phase 3, plan §6.4): no BM25 hand-off
    (`ftsScore` is a placeholder 0.0), no line-start-distance
    tiebreak, phrase matching is strict about word order.

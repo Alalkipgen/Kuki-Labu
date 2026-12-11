@@ -12,12 +12,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = ROOT / "app" / "src" / "main" / "assets" / "hymns-pack.json"
+DEFAULT_OUT = ROOT / "app" / "src" / "main" / "assets" / "hymns-pack.json"
 SETTLED = {"permission", "public-domain"}
 
 
 def main() -> int:
     release = "--release" in sys.argv
+    output = DEFAULT_OUT
+    if "--output" in sys.argv:
+        try:
+            output = Path(sys.argv[sys.argv.index("--output") + 1])
+        except (IndexError, ValueError):
+            print("pack_data: --output requires a path", file=sys.stderr)
+            return 2
+        if not output.is_absolute():
+            output = ROOT / output
     check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py")] +
                            (["--release"] if release else []), capture_output=True, text=True)
     print(check.stdout, end="")
@@ -68,9 +77,13 @@ def main() -> int:
                 })
     pack = {"dataVersion": manifest["dataVersion"], "normalization": normalization,
             "books": books, "songs": songs}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"pack_data: wrote {OUT.relative_to(ROOT)} with {len(books)} books, {len(songs)} songs")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        display = output.relative_to(ROOT)
+    except ValueError:
+        display = output
+    print(f"pack_data: wrote {display} with {len(books)} books, {len(songs)} songs")
     return 0
 
 

@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - "web-pwa/**"
+      - "data/**"
+      - "tool/pack_data.py"
+      - "tool/check_public_pack.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,6 +31,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Generate public hymn pack
+        run: |
+          python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
+          python3 tool/check_public_pack.py web-pwa/hymns-pack.json
       # enablement: the workflow enables Pages for the repo itself, so
       # no owner has to flip Settings -> Pages -> Source by hand.
       - uses: actions/configure-pages@v5

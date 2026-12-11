@@ -24,7 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +45,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (Long) -> Unit) {
-    val setlists by container.repository.setlists().collectAsState(initial = emptyList())
+    val setlists by container.repository.setlists().collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()
     var creating by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
@@ -169,10 +169,10 @@ fun SetlistDetailScreen(
     onBack: () -> Unit,
     onPlayEntry: (String, Int) -> Unit,
 ) {
-    val setlists by container.repository.setlists().collectAsState(initial = emptyList())
+    val setlists by container.repository.setlists().collectAsStateWithLifecycle(initialValue = emptyList())
     val setlist = setlists.firstOrNull { it.id == setlistId }
     val context = LocalContext.current
-    val keys by container.repository.setlistEntries(setlistId).collectAsState(initial = emptyList())
+    val keys by container.repository.setlistEntries(setlistId).collectAsStateWithLifecycle(initialValue = emptyList())
     var summaries by remember { mutableStateOf<List<HymnSummary>>(emptyList()) }
     val scope = rememberCoroutineScope()
     var renaming by remember { mutableStateOf(false) }
