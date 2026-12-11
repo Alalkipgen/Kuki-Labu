@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
 import androidx.compose.ui.Modifier
@@ -129,7 +130,6 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text("${hymn.number}. ${hymn.title}", style = MaterialTheme.typography.titleMedium)
-                Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (recent.isNotEmpty()) {
@@ -183,14 +183,14 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
                 }
             }
             items(shown, key = { "${it.bookId}/${it.number}" }) { hymn ->
-                // One merged semantics node per row (number + title +
-                // first line + the click), so a screen reader announces
-                // the hymn once instead of three separate stops.
+                // One merged semantics node per row (number + title + the click),
+                // so a screen reader announces the hymn once instead of separate stops.
                 Row(
                     Modifier.fillMaxWidth()
                         .semantics(mergeDescendants = true) {}
                         .clickable { onOpenHymn(hymn.bookId, hymn.number) }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         hymn.number.toString(),
@@ -198,10 +198,7 @@ fun LibraryScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit, on
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(end = 16.dp),
                     )
-                    Column {
-                        Text(hymn.title, style = MaterialTheme.typography.titleMedium)
-                        Text(hymn.firstLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    Text(hymn.title, style = MaterialTheme.typography.titleMedium)
                 }
             }
         }
