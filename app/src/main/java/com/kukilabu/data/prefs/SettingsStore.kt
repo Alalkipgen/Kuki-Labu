@@ -42,16 +42,32 @@ enum class ThemeChoice {
     DYNAMIC,
 }
 
-enum class FontPreset {
-    SANS,
-    SERIF,
-    SYSTEM_SANS,
+enum class FontPreset(val label: String, val subtitle: String) {
+    INTER("Inter", "Clean UI default"),
+    PLUS_JAKARTA_SANS("Plus Jakarta Sans", "Modern geometric"),
+    DM_SANS("DM Sans", "Crisp & minimal"),
+    ROBOTO("Roboto", "Android classic"),
+    POPPINS("Poppins", "Friendly rounded"),
+    LORA("Lora", "Warm lyric serif"),
+    MERRIWEATHER("Merriweather", "Classic hymnbook"),
+    PLAYFAIR_DISPLAY("Playfair Display", "Editorial serif"),
+    LEXEND("Lexend", "Easy fast reading"),
+    JETBRAINS_MONO("JetBrains Mono", "Crisp monospace");
+
+    companion object {
+        fun fromStored(raw: String?): FontPreset = when (raw) {
+            null, "SANS" -> INTER
+            "SERIF" -> LORA
+            "SYSTEM_SANS" -> ROBOTO
+            else -> runCatching { valueOf(raw) }.getOrDefault(INTER)
+        }
+    }
 }
 
 data class UserSettings(
     val uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
-    val fontPreset: FontPreset = FontPreset.SANS,
+    val fontPreset: FontPreset = FontPreset.INTER,
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
@@ -95,7 +111,7 @@ class SettingsStore(private val context: Context) {
         UserSettings(
             uiStyle = runCatching { UiStyle.valueOf(p[Keys.uiStyle] ?: "LIQUID_GLASS") }.getOrDefault(UiStyle.LIQUID_GLASS),
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
-            fontPreset = runCatching { FontPreset.valueOf(p[Keys.fontPreset] ?: "SANS") }.getOrDefault(FontPreset.SANS),
+            fontPreset = FontPreset.fromStored(p[Keys.fontPreset]),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             keepScreenOn = p[Keys.keepOn] ?: true,
             readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),

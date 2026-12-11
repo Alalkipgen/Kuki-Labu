@@ -39,12 +39,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.LocalContext
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
@@ -55,6 +55,7 @@ import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
+import com.kukilabu.ui.theme.fontFamilyFor
 import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -76,7 +77,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Section 1: 10-Style UI Studio (Visual Preview Grid)
+        // Section 1: 12-Style UI Studio (Visual Preview Grid)
         SettingsSectionCard(title = "UI Style Studio (12 Designs)") {
             val styles = UiStyle.entries
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -104,33 +105,34 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
                     }
                 }
             }
+        }
 
-            Spacer(Modifier.height(14.dp))
-            Text(
-                text = stringResource(R.string.settings_font),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(6.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                listOf(
-                    FontPreset.SANS to R.string.font_sans,
-                    FontPreset.SERIF to R.string.font_serif,
-                    FontPreset.SYSTEM_SANS to R.string.font_system,
-                ).forEach { (preset, label) ->
-                    FilterChip(
-                        selected = settings.fontPreset == preset,
-                        onClick = { scope.launch { container.settingsStore.setFontPreset(preset) } },
-                        label = { Text(stringResource(label), maxLines = 1, softWrap = false) },
-                    )
+        // Section 2: Font Studio (10 Live-Preview Google Fonts)
+        SettingsSectionCard(title = "Font Studio (10 Fonts)") {
+            val fonts = FontPreset.entries
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                fonts.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        pair.forEach { preset ->
+                            FontPreviewCard(
+                                preset = preset,
+                                selected = settings.fontPreset == preset,
+                                onClick = {
+                                    scope.launch { container.settingsStore.setFontPreset(preset) }
+                                },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
                 }
             }
         }
 
-        // Section 2: Reading Experience
+        // Section 3: Reading Experience
         SettingsSectionCard(title = "Reading") {
             val sizeSp = ReaderTextSizes[settings.readerTextStep]
             val lineHeight = ReaderLineHeights[settings.readerLineHeightStep]
@@ -190,7 +192,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             )
         }
 
-        // Section 3: Auto-Scroll
+        // Section 4: Auto-Scroll
         SettingsSectionCard(title = "Auto-scroll") {
             Text(
                 text = stringResource(
@@ -233,7 +235,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
             }
         }
 
-        // Section 4: About & Credits
+        // Section 5: About & Credits
         SettingsSectionCard(title = stringResource(R.string.settings_about)) {
             Text(
                 text = stringResource(R.string.settings_version, versionName, settings.importedDataVersion),
@@ -297,6 +299,79 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
                 text = stringResource(R.string.settings_font_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FontPreviewCard(
+    preset: FontPreset,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val style = LocalAppStyle.current
+    val family = fontFamilyFor(preset)
+    val shape = RoundedCornerShape(14.dp)
+    Surface(
+        modifier = modifier
+            .clip(shape)
+            .clickable(onClick = onClick),
+        shape = shape,
+        color = if (selected) style.chorusBg else style.canvasBg,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "Aa",
+                    fontFamily = family,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                )
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .background(style.pillActiveBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = style.pillActiveText,
+                            modifier = Modifier.size(12.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = preset.label,
+                fontFamily = family,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = preset.subtitle,
+                fontFamily = family,
+                fontSize = 10.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
