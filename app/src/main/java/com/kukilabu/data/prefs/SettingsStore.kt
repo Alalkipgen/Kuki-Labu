@@ -9,6 +9,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.CollectionsCodec
+import com.kukilabu.domain.SongCollection
+import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -49,6 +52,8 @@ data class UserSettings(
     val autoScrollDelaySec: Int = 5,
     /** Per-song saved auto-scroll durations keyed by `bookId:number`. */
     val perSongAutoScrollSec: Map<String, Int> = emptyMap(),
+    /** User-created collections / mood tags. */
+    val collections: List<SongCollection> = emptyList(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -62,13 +67,11 @@ class SettingsStore(private val context: Context) {
         val lineHeightStep = intPreferencesKey("reader_line_height_step")
         val dataVersion = intPreferencesKey("imported_data_version")
         val showSolfa = booleanPreferencesKey("show_solfa")
-        // One query per line: queries come from a single-line field and
-        // RecentSearches.record collapses whitespace, so a stored query
-        // never contains the separator.
         val recentSearches = stringPreferencesKey("recent_searches")
         val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
         val perSongAutoScroll = stringPreferencesKey("per_song_auto_scroll")
+        val collections = stringPreferencesKey("collections")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -90,6 +93,7 @@ class SettingsStore(private val context: Context) {
             ),
             autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 5),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
+            collections = CollectionsCodec.parse(p[Keys.collections]),
         )
     }
 
@@ -124,9 +128,28 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { p ->
             val current = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]).toMutableMap()
             val key = AutoScrollMath.songKey(bookId, number)
-            current.remove(key) // refresh recency order
+            current.remove(key)
             current[key] = AutoScrollMath.clampDurationSec(seconds)
             p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(current)
+        }
+
+    suspend fun createCollection(name: String) =
+        context.dataStore.edit { p ->
+            val current = CollectionsCodec.parse(p[Keys.collections])
+            val nextId = "c${System.currentTimeMillis()}"
+            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.create(current, name, nextId))
+        }
+
+    suspend fun deleteCollection(id: String) =
+        context.dataStore.edit { p ->
+            val current = CollectionsCodec.parse(p[Keys.collections])
+            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.delete(current, id))
+        }
+
+    suspend fun toggleCollectionEntry(collectionId: String, key: EntryKey) =
+        context.dataStore.edit { p ->
+            val current = CollectionsCodec.parse(p[Keys.collections])
+            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.toggleEntry(current, collectionId, key))
         }
 
     suspend fun recordRecentSearch(query: String) =
