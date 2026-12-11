@@ -1,0 +1,67 @@
+package com.kukilabu.domain
+
+/**
+ * Pure-Kotlin calculations for Reader Custom-Time Auto-Scroll.
+ * Zero Android dependencies so JVM unit tests verify all edge cases.
+ */
+object AutoScrollMath {
+    const val MIN_DURATION_SEC = 30
+    const val MAX_DURATION_SEC = 600
+    const val DEFAULT_DURATION_SEC = 150 // 2:30
+    const val DURATION_STEP_SEC = 10
+    const val MAX_SAVED_SONGS = 200
+    val DELAY_OPTIONS_SEC = listOf(0, 5, 10, 15)
+    val SPEED_PRESETS = listOf(0.75f, 1.0f, 1.25f, 1.5f)
+
+    fun clampDurationSec(seconds: Int): Int = seconds.coerceIn(MIN_DURATION_SEC, MAX_DURATION_SEC)
+
+    fun clampDelaySec(seconds: Int): Int = seconds.coerceIn(0, 30)
+
+    /**
+     * Returns scroll speed in pixels per second given estimated total
+     * scrollable pixels, target duration in seconds, and speed multiplier.
+     */
+    fun pixelsPerSecond(
+        totalScrollablePx: Float,
+        durationSec: Int,
+        speedMultiplier: Float = 1.0f,
+    ): Float {
+        if (totalScrollablePx <= 0f) return 0f
+        val safeDuration = clampDurationSec(durationSec).toFloat()
+        val safeMultiplier = speedMultiplier.coerceIn(0.5f, 2.5f)
+        return (totalScrollablePx / safeDuration) * safeMultiplier
+    }
+
+    /** Formats seconds as M:SS (e.g. 150 -> "2:30", 65 -> "1:05"). */
+    fun formatDuration(seconds: Int): String {
+        val safe = seconds.coerceAtLeast(0)
+        val mins = safe / 60
+        val secs = safe % 60
+        return "$mins:${secs.toString().padStart(2, '0')}"
+    }
+
+    fun songKey(bookId: String, number: Int): String = "$bookId:$number"
+
+    /** Parses newline-delimited `bookId:number=seconds` entries. */
+    fun parsePerSongDurations(raw: String?): Map<String, Int> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        val out = LinkedHashMap<String, Int>()
+        raw.lineSequence().forEach { line ->
+            val idx = line.lastIndexOf('=')
+            if (idx > 0 && idx < line.length - 1) {
+                val key = line.substring(0, idx).trim()
+                val sec = line.substring(idx + 1).trim().toIntOrNull()
+                if (key.isNotEmpty() && sec != null) {
+                    out[key] = clampDurationSec(sec)
+                }
+            }
+        }
+        return out
+    }
+
+    /** Serializes per-song durations, keeping the most recent [MAX_SAVED_SONGS] entries. */
+    fun serializePerSongDurations(map: Map<String, Int>): String {
+        val entries = map.entries.toList().takeLast(MAX_SAVED_SONGS)
+        return entries.joinToString("\n") { (k, v) -> "$k=${clampDurationSec(v)}" }
+    }
+}

@@ -8,13 +8,31 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.kukilabu.domain.AutoScrollMath
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-enum class ThemeChoice { SYSTEM, LIGHT, DARK, SEPIA }
+enum class ThemeChoice {
+    SYSTEM,
+    LIGHT,
+    DARK,
+    SEPIA,
+    MIDNIGHT_INDIGO,
+    FOREST_SAGE,
+    WARM_SUNSET,
+    LOFI_LAVENDER,
+    DYNAMIC,
+}
+
+enum class FontPreset {
+    SANS,
+    SERIF,
+    SYSTEM_SANS,
+}
 
 data class UserSettings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    val fontPreset: FontPreset = FontPreset.SANS,
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
     val readerTextStep: Int = 2,
     val keepScreenOn: Boolean = true,
@@ -25,6 +43,12 @@ data class UserSettings(
     val showSolfa: Boolean = true,
     /** Recent search queries, most recent first (domain/RecentSearches). */
     val recentSearches: List<String> = emptyList(),
+    /** Default total duration (seconds) for Reader custom-time auto-scroll. */
+    val autoScrollDurationSec: Int = AutoScrollMath.DEFAULT_DURATION_SEC,
+    /** Intro countdown delay (seconds) before auto-scroll starts moving. */
+    val autoScrollDelaySec: Int = 5,
+    /** Per-song saved auto-scroll durations keyed by `bookId:number`. */
+    val perSongAutoScrollSec: Map<String, Int> = emptyMap(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -32,6 +56,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 class SettingsStore(private val context: Context) {
     private object Keys {
         val theme = stringPreferencesKey("theme")
+        val fontPreset = stringPreferencesKey("font_preset")
         val textStep = intPreferencesKey("reader_text_step")
         val keepOn = booleanPreferencesKey("keep_screen_on")
         val lineHeightStep = intPreferencesKey("reader_line_height_step")
@@ -41,11 +66,15 @@ class SettingsStore(private val context: Context) {
         // RecentSearches.record collapses whitespace, so a stored query
         // never contains the separator.
         val recentSearches = stringPreferencesKey("recent_searches")
+        val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
+        val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
+        val perSongAutoScroll = stringPreferencesKey("per_song_auto_scroll")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
         UserSettings(
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
+            fontPreset = runCatching { FontPreset.valueOf(p[Keys.fontPreset] ?: "SANS") }.getOrDefault(FontPreset.SANS),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             keepScreenOn = p[Keys.keepOn] ?: true,
             readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),
@@ -56,11 +85,19 @@ class SettingsStore(private val context: Context) {
                 ?.filter { it.isNotBlank() }
                 ?.take(com.kukilabu.domain.RecentSearches.MAX)
                 ?: emptyList(),
+            autoScrollDurationSec = AutoScrollMath.clampDurationSec(
+                p[Keys.autoScrollDurationSec] ?: AutoScrollMath.DEFAULT_DURATION_SEC,
+            ),
+            autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 5),
+            perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
         )
     }
 
     suspend fun setTheme(theme: ThemeChoice) =
         context.dataStore.edit { it[Keys.theme] = theme.name }
+
+    suspend fun setFontPreset(preset: FontPreset) =
+        context.dataStore.edit { it[Keys.fontPreset] = preset.name }
 
     suspend fun setTextStep(step: Int) =
         context.dataStore.edit { it[Keys.textStep] = step.coerceIn(0, 5) }
@@ -76,6 +113,22 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setShowSolfa(on: Boolean) =
         context.dataStore.edit { it[Keys.showSolfa] = on }
+
+    suspend fun setAutoScrollDurationSec(seconds: Int) =
+        context.dataStore.edit { it[Keys.autoScrollDurationSec] = AutoScrollMath.clampDurationSec(seconds) }
+
+    suspend fun setAutoScrollDelaySec(seconds: Int) =
+        context.dataStore.edit { it[Keys.autoScrollDelaySec] = AutoScrollMath.clampDelaySec(seconds) }
+
+    suspend fun setSongAutoScrollSec(bookId: String, number: Int, seconds: Int) =
+        context.dataStore.edit { p ->
+            val current = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]).toMutableMap()
+            val key = AutoScrollMath.songKey(bookId, number)
+            current.remove(key) // refresh recency order
+            current[key] = AutoScrollMath.clampDurationSec(seconds)
+            p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(current)
+        }
+
     suspend fun recordRecentSearch(query: String) =
         context.dataStore.edit { p ->
             val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
