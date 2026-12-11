@@ -9,7 +9,6 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -113,11 +112,21 @@ private data class SectionSharePayload(
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
     pointerInput(onLongPress) {
         awaitEachGesture {
-            awaitFirstDown(requireUnconsumed = false)
-            val released = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                waitForUpOrCancellation()
+            val down = awaitFirstDown(requireUnconsumed = false)
+            val touchSlop = viewConfiguration.touchSlop
+            val cancelledOrReleased = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                while (true) {
+                    val event = awaitPointerEvent()
+                    val change = event.changes.firstOrNull { it.id == down.id }
+                    if (change == null || !change.pressed || change.isConsumed) {
+                        return@withTimeoutOrNull true
+                    }
+                    if ((change.position - down.position).getDistance() > touchSlop) {
+                        return@withTimeoutOrNull true
+                    }
+                }
             }
-            if (released == null) {
+            if (cancelledOrReleased == null) {
                 onLongPress()
                 var event = awaitPointerEvent()
                 while (event.changes.any { it.pressed }) {
@@ -674,7 +683,7 @@ fun ReaderScreen(
                 TextButton(onClick = {
                     sectionShare = null
                     scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("verse", payload.fullShareText)))
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
                     }
                 }) { Text(stringResource(R.string.reader_copy)) }
             },
