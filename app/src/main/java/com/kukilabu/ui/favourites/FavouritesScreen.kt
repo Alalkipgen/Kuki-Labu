@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -45,6 +47,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.background
+import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
@@ -121,23 +125,51 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
     }
     LaunchedEffect(keys) { vm.loadRows(keys) }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    val style = LocalAppStyle.current
+    Column(Modifier.fillMaxSize().background(style.canvasBg).padding(horizontal = 14.dp, vertical = 12.dp)) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             SegmentedButton(
                 selected = segment == 0,
                 onClick = { segment = 0; activeCollectionId = null },
                 shape = SegmentedButtonDefaults.itemShape(0, 3),
-            ) { Text(stringResource(R.string.favourites_title)) }
+                icon = {},
+            ) {
+                Text(
+                    stringResource(R.string.favourites_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             SegmentedButton(
                 selected = segment == 1,
                 onClick = { segment = 1 },
                 shape = SegmentedButtonDefaults.itemShape(1, 3),
-            ) { Text(stringResource(R.string.collections_title)) }
+                icon = {},
+            ) {
+                Text(
+                    stringResource(R.string.collections_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             SegmentedButton(
                 selected = segment == 2,
                 onClick = { segment = 2; activeCollectionId = null },
                 shape = SegmentedButtonDefaults.itemShape(2, 3),
-            ) { Text(stringResource(R.string.history_title)) }
+                icon = {},
+            ) {
+                Text(
+                    stringResource(R.string.history_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
 
         if (segment == 1 && activeCollection == null) {
@@ -151,7 +183,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
             if (settings.collections.isEmpty()) {
                 AppEmptyState(stringResource(R.string.collections_empty))
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
                     items(settings.collections, key = { it.id }) { col ->
                         Row(
                             Modifier
@@ -172,6 +204,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                                 Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.collections_delete))
                             }
                         }
+                        HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                     }
                 }
             }
@@ -187,8 +220,10 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                     Text(activeCollection.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 }
             }
-            if (segment == 2) {
-                TextButton(onClick = { vm.clearHistory() }) { Text(stringResource(R.string.history_clear)) }
+            if (segment == 2 && rows.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClick = { vm.clearHistory() }) { Text(stringResource(R.string.history_clear)) }
+                }
             }
             if (rows.isEmpty()) {
                 AppEmptyState(
@@ -198,42 +233,43 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                         else -> stringResource(R.string.history_empty)
                     }
                 )
-            }
-            LazyColumn(Modifier.fillMaxSize()) {
-                items(rows, key = { "${it.key.bookId}/${it.key.number}" }) { row ->
-                    val hymn = row.summary
-                    if (hymn != null) {
-                        HymnListRow(
-                            hymn = hymn,
-                            onClick = { onOpenHymn(hymn.bookId, hymn.number) },
-                        )
-                    } else {
-                        val bookTitle = books.firstOrNull { it.id == row.key.bookId }?.title ?: row.key.bookId
-                        Row(
-                            Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                row.key.number.toString(),
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(end = 14.dp),
+            } else {
+                LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    items(rows, key = { "${it.key.bookId}/${it.key.number}" }) { row ->
+                        val hymn = row.summary
+                        if (hymn != null) {
+                            HymnListRow(
+                                hymn = hymn,
+                                onClick = { onOpenHymn(hymn.bookId, hymn.number) },
                             )
-                            Column(Modifier.weight(1f)) {
-                                Text(bookTitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(stringResource(R.string.entry_withdrawn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            IconButton(onClick = {
-                                when (segment) {
-                                    0 -> vm.removeFavourite(row.key)
-                                    1 -> activeCollection?.let { col ->
-                                        scope.launch { container.settingsStore.toggleCollectionEntry(col.id, row.key) }
-                                    }
-                                    else -> vm.removeHistoryEntry(row.key)
+                        } else {
+                            val bookTitle = books.firstOrNull { it.id == row.key.bookId }?.title ?: row.key.bookId
+                            Row(
+                                Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    row.key.number.toString(),
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(end = 14.dp),
+                                )
+                                Column(Modifier.weight(1f)) {
+                                    Text(bookTitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(stringResource(R.string.entry_withdrawn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                            }) {
-                                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.entry_remove))
+                                IconButton(onClick = {
+                                    when (segment) {
+                                        0 -> vm.removeFavourite(row.key)
+                                        1 -> activeCollection?.let { col ->
+                                            scope.launch { container.settingsStore.toggleCollectionEntry(col.id, row.key) }
+                                        }
+                                        else -> vm.removeHistoryEntry(row.key)
+                                    }
+                                }) {
+                                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.entry_remove))
+                                }
                             }
                         }
                     }
