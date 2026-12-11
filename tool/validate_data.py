@@ -3,9 +3,9 @@
 
 Checks: manifest shape, per-book entry integrity (unique numbers, every
 entry resolves to a song file, no orphan songs, no duplicate song IDs),
-song schema (required fields, non-empty verses), and — with --release —
-the release scope: unsettled books are excluded (not errors), and every
-song in a settled book must be at proofread 2.
+song schema (required fields, non-empty verses, optional worship metadata),
+and — with --release — the release scope: unsettled books are excluded
+(not errors), and every song in a settled book must be at proofread 2.
 
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
@@ -48,9 +48,6 @@ def main() -> int:
         book = load_json(book_dir / "book.json")
         if book is None:
             continue
-        # The manifest and book.json must agree about the book's
-        # identity and rights; a silent disagreement would pack one
-        # book while reporting another.
         if book.get("book") != book_id:
             errors.append(f"book {book_id}: book.json 'book' is {book.get('book')!r}, manifest says {book_id!r}")
         if book_meta.get("rightsStatus") is not None and book_meta.get("rightsStatus") != book.get("rightsStatus"):
@@ -59,15 +56,9 @@ def main() -> int:
                 f"vs book.json {book.get('rightsStatus')!r}")
         rights = book.get("rightsStatus", "unsettled")
         if release and rights not in SETTLED:
-            # The release rule is exclusion, not failure: an unsettled book
-            # may live in the repo; it is left out of release packs, and its
-            # songs are not release-checked.
             print(f"validate_data: release mode - excluding unsettled book {book_id} (rightsStatus={rights})")
             continue
         entries = book.get("entries", [])
-        # Guard the entry shape before the gap math: a missing or
-        # non-integer number used to crash max() with a TypeError
-        # instead of reporting a data error.
         numbers = []
         for e in entries:
             n = e.get("number")
@@ -85,10 +76,7 @@ def main() -> int:
             total_entries += 1
             sid = entry.get("songId")
             referenced.add(sid)
-            if sid in seen_ids:
-                pass  # same text in several books is allowed (Work/Text/Entry)
             seen_ids.setdefault(sid, book_id)
-        # song files
         files = sorted((book_dir / "songs").glob("*.json"))
         file_ids = set()
         file_id_first_seen: dict[str, str] = {}
@@ -102,9 +90,6 @@ def main() -> int:
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
             sid = song.get("id")
-            # Two files in one book carrying the same id used to
-            # collapse silently in the file_ids set; ids are stable
-            # forever, so a duplicate inside a book is a data error.
             if sid in file_id_first_seen:
                 errors.append(f"{rel}: duplicate song id {sid} (first seen in {file_id_first_seen[sid]})")
             else:
@@ -124,6 +109,22 @@ def main() -> int:
                 errors.append(f"{rel}: proofread={song.get('proofread')} but releases require 2")
             if not str(song.get("firstLine", "")).strip():
                 errors.append(f"{rel}: firstLine is empty")
+            # Optional worship metadata fields (Phase 4 future-proof schema)
+            if "key" in song and song["key"] is not None:
+                if not isinstance(song["key"], str) or not song["key"].strip():
+                    errors.append(f"{rel}: optional 'key' must be a non-empty string")
+            if "defaultTempoBpm" in song and song["defaultTempoBpm"] is not None:
+                bpm = song["defaultTempoBpm"]
+                if not isinstance(bpm, int) or isinstance(bpm, bool) or not (30 <= bpm <= 240):
+                    errors.append(f"{rel}: optional 'defaultTempoBpm' must be an integer between 30 and 240")
+            if "chords" in song and song["chords"] is not None:
+                if not isinstance(song["chords"], list):
+                    errors.append(f"{rel}: optional 'chords' must be a list")
+            for url_field in ("audioUrl", "youtubeUrl"):
+                if url_field in song and song[url_field] is not None:
+                    val = song[url_field]
+                    if not isinstance(val, str) or not val.startswith("https://"):
+                        errors.append(f"{rel}: optional '{url_field}' must be an https:// URL")
             work = song.get("work") or {}
             for role in ("writer", "composer"):
                 person = work.get(role)

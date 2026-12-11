@@ -14,6 +14,8 @@ import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -88,6 +90,9 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.ui.share.LyricCardAspect
+import com.kukilabu.ui.share.LyricCardRenderer
+import com.kukilabu.ui.share.LyricCardStyle
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -98,6 +103,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+
+private data class SectionSharePayload(
+    val fullShareText: String,
+    val lyricLines: String,
+    val sectionLabel: String,
+)
 
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
     pointerInput(onLongPress) {
@@ -175,6 +186,7 @@ class ReaderViewModel(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReaderScreen(
     container: AppContainer,
@@ -194,13 +206,15 @@ fun ReaderScreen(
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
     var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
-    var sectionShare by remember { mutableStateOf<String?>(null) }
+    var sectionShare by remember { mutableStateOf<SectionSharePayload?>(null) }
+    var cardStyle by remember { mutableStateOf(LyricCardStyle.MIDNIGHT) }
+    var cardAspect by remember { mutableStateOf(LyricCardAspect.STORY) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
     var shareMenuOpen by remember { mutableStateOf(false) }
 
-    // Custom-Time Auto-Scroll & Focus Mode state
     val listState = rememberLazyListState()
+    val currentKey = EntryKey(bookId, number)
     val songKey = AutoScrollMath.songKey(bookId, number)
     val savedDuration = settings.perSongAutoScrollSec[songKey] ?: settings.autoScrollDurationSec
     var durationSec by remember(songKey, savedDuration) { mutableIntStateOf(savedDuration) }
@@ -222,7 +236,6 @@ fun ReaderScreen(
         onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     }
 
-    // Pause auto-scroll immediately when the user manually drags the lyrics.
     LaunchedEffect(listState) {
         listState.interactionSource.interactions.collect { interaction ->
             if (interaction is DragInteraction.Start && autoScrollRunning) {
@@ -232,7 +245,6 @@ fun ReaderScreen(
         }
     }
 
-    // Frame-synced smooth custom-duration auto-scroll loop.
     LaunchedEffect(autoScrollRunning, durationSec, speedMultiplier) {
         if (!autoScrollRunning) return@LaunchedEffect
         while (countdownSec > 0 && isActive) {
@@ -271,7 +283,7 @@ fun ReaderScreen(
     val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
     val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
-    val runState = SetlistRun.state(setlistEntries, EntryKey(bookId, number))
+    val runState = SetlistRun.state(setlistEntries, currentKey)
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
     }
@@ -285,7 +297,6 @@ fun ReaderScreen(
 
     val toggleAutoScrollPlay: () -> Unit = {
         if (autoScrollRunning && countdownSec > 0) {
-            // Tapping during countdown skips delay and starts immediately.
             countdownSec = 0
         } else if (autoScrollRunning) {
             autoScrollRunning = false
@@ -446,12 +457,20 @@ fun ReaderScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .sectionLongPress {
-                                    sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                                    sectionShare = SectionSharePayload(
+                                        fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza),
+                                        lyricLines = stanza.joinToString("\n"),
+                                        sectionLabel = verseLabel,
+                                    )
                                 }
                                 .semantics {
                                     customActions = listOf(
                                         CustomAccessibilityAction(shareSectionLabel) {
-                                            sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                                            sectionShare = SectionSharePayload(
+                                                fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza),
+                                                lyricLines = stanza.joinToString("\n"),
+                                                sectionLabel = verseLabel,
+                                            )
                                             true
                                         },
                                     )
@@ -467,12 +486,20 @@ fun ReaderScreen(
                                 Modifier
                                     .fillMaxWidth()
                                     .sectionLongPress {
-                                        sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                                        sectionShare = SectionSharePayload(
+                                            fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
+                                            lyricLines = chorus.joinToString("\n"),
+                                            sectionLabel = chorusLabel,
+                                        )
                                     }
                                     .semantics {
                                         customActions = listOf(
                                             CustomAccessibilityAction(shareSectionLabel) {
-                                                sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                                                sectionShare = SectionSharePayload(
+                                                    fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
+                                                    lyricLines = chorus.joinToString("\n"),
+                                                    sectionLabel = chorusLabel,
+                                                )
                                                 true
                                             },
                                         )
@@ -574,17 +601,71 @@ fun ReaderScreen(
         }
     }
 
-    sectionShare?.let { text ->
+    sectionShare?.let { payload ->
         AlertDialog(
             onDismissRequest = { sectionShare = null },
             title = { Text(stringResource(R.string.reader_share_section)) },
-            text = { Text(text) },
+            text = {
+                Column {
+                    Text(payload.fullShareText)
+                    Spacer(Modifier.height(12.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        LyricCardStyle.entries.forEach { st ->
+                            FilterChip(
+                                selected = cardStyle == st,
+                                onClick = { cardStyle = st },
+                                label = {
+                                    Text(
+                                        stringResource(
+                                            when (st) {
+                                                LyricCardStyle.MIDNIGHT -> R.string.card_style_midnight
+                                                LyricCardStyle.FOREST -> R.string.card_style_forest
+                                                LyricCardStyle.SUNSET -> R.string.card_style_sunset
+                                                LyricCardStyle.PAPER -> R.string.card_style_paper
+                                            }
+                                        )
+                                    )
+                                },
+                            )
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(
+                            selected = cardAspect == LyricCardAspect.STORY,
+                            onClick = { cardAspect = LyricCardAspect.STORY },
+                            label = { Text(stringResource(R.string.card_aspect_story)) },
+                        )
+                        FilterChip(
+                            selected = cardAspect == LyricCardAspect.SQUARE,
+                            onClick = { cardAspect = LyricCardAspect.SQUARE },
+                            label = { Text(stringResource(R.string.card_aspect_square)) },
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            sectionShare = null
+                            val footer = listOfNotNull(bookTitle, "#${e.number}", payload.sectionLabel, "Kuki-Labu")
+                                .joinToString(" · ")
+                            LyricCardRenderer.shareCard(
+                                context = context,
+                                lyricLines = payload.lyricLines,
+                                hymnTitle = e.text.title,
+                                footerMeta = footer,
+                                style = cardStyle,
+                                aspect = cardAspect,
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.reader_share_image_card)) }
+                }
+            },
             confirmButton = {
                 TextButton(onClick = {
                     sectionShare = null
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, text)
+                        putExtra(Intent.EXTRA_TEXT, payload.fullShareText)
                     }
                     context.startActivity(Intent.createChooser(intent, null))
                 }) { Text(stringResource(R.string.reader_share_via)) }
@@ -593,7 +674,7 @@ fun ReaderScreen(
                 TextButton(onClick = {
                     sectionShare = null
                     scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("verse", text)))
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("verse", payload.fullShareText)))
                     }
                 }) { Text(stringResource(R.string.reader_copy)) }
             },
@@ -611,6 +692,20 @@ fun ReaderScreen(
                             Text(setlist.name)
                         }
                     }
+                    if (settings.collections.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                        Text(stringResource(R.string.collections_title), style = MaterialTheme.typography.labelLarge)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            settings.collections.forEach { col ->
+                                FilterChip(
+                                    selected = currentKey in col.entries,
+                                    onClick = { scope.launch { container.settingsStore.toggleCollectionEntry(col.id, currentKey) } },
+                                    label = { Text(col.name) },
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = newSetlistName,
                         onValueChange = { newSetlistName = it },
