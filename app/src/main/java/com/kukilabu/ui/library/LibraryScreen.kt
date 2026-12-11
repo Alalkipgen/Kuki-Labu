@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.DailyHymn
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
@@ -69,7 +70,7 @@ import com.kukilabu.ui.components.HymnListRow
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.theme.LocalAppStyle
 import kotlinx.coroutines.flow.flowOf
-import java.time.LocalDate
+import java.util.Calendar
 
 @Composable
 fun LibraryScreen(
@@ -85,6 +86,23 @@ fun LibraryScreen(
         else container.repository.summariesForKeys(historyKeys.take(6))
     }
 
+    var dailyHymn by remember { mutableStateOf<HymnSummary?>(null) }
+    LaunchedEffect(books.size) {
+        if (books.isNotEmpty() && dailyHymn == null) {
+            val keys = container.repository.allEntryKeys()
+            val cal = Calendar.getInstance()
+            val epochDay = (
+                cal.timeInMillis +
+                    cal.get(Calendar.ZONE_OFFSET) +
+                    cal.get(Calendar.DST_OFFSET)
+                ) / 86_400_000L
+            val pick = DailyHymn.pick(epochDay, keys)
+            dailyHymn = pick?.let {
+                container.repository.summariesForKeys(listOf(it)).firstOrNull()
+            }
+        }
+    }
+
     var selectedBook by rememberSaveable { mutableStateOf<String?>(null) }
     var sortAlpha by rememberSaveable { mutableStateOf(false) }
     var showJump by remember { mutableStateOf(false) }
@@ -98,14 +116,6 @@ fun LibraryScreen(
     val sorted = remember(hymns, sortAlpha) {
         if (sortAlpha) hymns.sortedBy { it.title.lowercase() }
         else hymns.sortedBy { it.number }
-    }
-
-    val dailyHymn = remember(hymns) {
-        if (hymns.isEmpty()) null
-        else {
-            val idx = ((LocalDate.now().toEpochDay() % hymns.size).toInt() + hymns.size) % hymns.size
-            hymns[idx]
-        }
     }
 
     val style = LocalAppStyle.current
@@ -202,11 +212,12 @@ fun LibraryScreen(
                 contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(7.dp),
             ) {
-                if (dailyHymn != null) {
+                val daily = dailyHymn
+                if (daily != null) {
                     item(key = "daily_hymn") {
                         DailyHymnHeroCard(
-                            hymn = dailyHymn,
-                            onClick = { onOpenHymn(dailyHymn.bookId, dailyHymn.number) },
+                            hymn = daily,
+                            onClick = { onOpenHymn(daily.bookId, daily.number) },
                         )
                     }
                 }
