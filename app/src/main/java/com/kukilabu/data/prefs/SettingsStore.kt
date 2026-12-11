@@ -26,6 +26,8 @@ enum class UiStyle(val label: String, val subtitle: String) {
     NEO_BRUTAL("Neo-Brutal Pop", "Bold borders + pop"),
     NORDIC_ZEN("Nordic Zen", "Warm sand + terracotta"),
     AMOLED_MINT("AMOLED Cyber-Mint", "Pure black + mint"),
+    MINIMAL_MONO("Minimalist Monochrome", "Crisp white + obsidian"),
+    SPOTIFY_TEAL("Spotify Pro Teal", "Graphite + ocean teal"),
 }
 
 enum class ThemeChoice {

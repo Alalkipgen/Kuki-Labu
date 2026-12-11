@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
-import com.kukilabu.domain.HymnOfTheDay
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
@@ -104,8 +103,8 @@ fun LibraryScreen(
     val dailyHymn = remember(hymns) {
         if (hymns.isEmpty()) null
         else {
-            val pick = HymnOfTheDay.pickIndex(hymns.size, LocalDate.now().toEpochDay())
-            if (pick in hymns.indices) hymns[pick] else null
+            val idx = ((LocalDate.now().toEpochDay() % hymns.size).toInt() + hymns.size) % hymns.size
+            hymns[idx]
         }
     }
 
