@@ -1,0 +1,51 @@
+package com.kukilabu.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class AutoScrollMathTest {
+    @Test
+    fun formatsMinutesAndSeconds() {
+        assertEquals("0:30", AutoScrollMath.formatDuration(30))
+        assertEquals("1:05", AutoScrollMath.formatDuration(65))
+        assertEquals("2:30", AutoScrollMath.formatDuration(150))
+        assertEquals("10:00", AutoScrollMath.formatDuration(600))
+    }
+
+    @Test
+    fun clampsDurationBounds() {
+        assertEquals(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.clampDurationSec(5))
+        assertEquals(AutoScrollMath.MAX_DURATION_SEC, AutoScrollMath.clampDurationSec(9999))
+        assertEquals(180, AutoScrollMath.clampDurationSec(180))
+    }
+
+    @Test
+    fun computesPixelsPerSecondWithMultiplier() {
+        val base = AutoScrollMath.pixelsPerSecond(1500f, 150, 1.0f)
+        assertEquals(10f, base, 0.001f)
+
+        val faster = AutoScrollMath.pixelsPerSecond(1500f, 150, 1.5f)
+        assertEquals(15f, faster, 0.001f)
+
+        assertEquals(0f, AutoScrollMath.pixelsPerSecond(0f, 150, 1.0f), 0.001f)
+    }
+
+    @Test
+    fun roundTripsPerSongDurations() {
+        val input = linkedMapOf(
+            AutoScrollMath.songKey("houbungla", 1) to 120,
+            AutoScrollMath.songKey("ladeilhen", 42) to 210,
+        )
+        val encoded = AutoScrollMath.serializePerSongDurations(input)
+        val decoded = AutoScrollMath.parsePerSongDurations(encoded)
+        assertEquals(input, decoded)
+    }
+
+    @Test
+    fun ignoresMalformedPerSongLines() {
+        val decoded = AutoScrollMath.parsePerSongDurations("badline\nhoubungla:5=90\n=100\nhoubungla:6=abc")
+        assertEquals(1, decoded.size)
+        assertTrue(decoded["houbungla:5"] == 90)
+    }
+}

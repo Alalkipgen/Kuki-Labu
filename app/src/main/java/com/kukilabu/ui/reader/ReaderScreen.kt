@@ -8,7 +8,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,36 +22,46 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -59,37 +71,34 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
-import com.kukilabu.domain.SetlistRun
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/**
- * Long-press that does not steal taps: tap-edge paging lives on an
- * ancestor gesture detector, so a press that ends as a tap must pass
- * through untouched. Only a press still down at the long-press
- * timeout is claimed — and its release is swallowed, so the ancestor
- * never sees that tap either.
- */
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
     pointerInput(onLongPress) {
         awaitEachGesture {
@@ -99,8 +108,6 @@ private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
             }
             if (released == null) {
                 onLongPress()
-                // Claim the rest of this gesture: consume every change
-                // until the pointer goes up.
                 var event = awaitPointerEvent()
                 while (event.changes.any { it.pressed }) {
                     event.changes.forEach { it.consume() }
@@ -119,7 +126,6 @@ class ReaderViewModel(
 ) : ViewModel() {
     private val key = EntryKey(bookId, number)
     val entry = MutableStateFlow<HymnEntry?>(null)
-    /** The book's display title, for section shares (a lone verse needs its context). */
     val bookTitle = MutableStateFlow<String?>(null)
     val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
@@ -158,11 +164,6 @@ class ReaderViewModel(
         }
     }
 
-    /**
-     * The adjacent entry for prev/next: in setlist mode, the neighbours
-     * in the setlist's play order; otherwise the adjacent existing
-     * entry in this book, stepping over numbering gaps.
-     */
     suspend fun neighbour(delta: Int): EntryKey? {
         if (setlistId > 0) {
             val (prev, next) = container.repository.setlistNeighbours(setlistId, key)
@@ -175,8 +176,18 @@ class ReaderViewModel(
 }
 
 @Composable
-fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String, number: Int, setlistId: Long = -1L, onBack: () -> Unit, onOpenHymn: (String, Int) -> Unit) {
-    val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") { ReaderViewModel(container, bookId, number, setlistId) }
+fun ReaderScreen(
+    container: AppContainer,
+    settings: UserSettings,
+    bookId: String,
+    number: Int,
+    setlistId: Long = -1L,
+    onBack: () -> Unit,
+    onOpenHymn: (String, Int) -> Unit,
+) {
+    val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") {
+        ReaderViewModel(container, bookId, number, setlistId)
+    }
     val entry by vm.entry.collectAsStateWithLifecycle()
     val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
@@ -187,14 +198,70 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
     var shareMenuOpen by remember { mutableStateOf(false) }
+
+    // Custom-Time Auto-Scroll & Focus Mode state
+    val listState = rememberLazyListState()
+    val songKey = AutoScrollMath.songKey(bookId, number)
+    val savedDuration = settings.perSongAutoScrollSec[songKey] ?: settings.autoScrollDurationSec
+    var durationSec by remember(songKey, savedDuration) { mutableIntStateOf(savedDuration) }
+    var autoScrollOpen by remember(songKey) { mutableStateOf(false) }
+    var autoScrollRunning by remember(songKey) { mutableStateOf(false) }
+    var countdownSec by remember(songKey) { mutableIntStateOf(0) }
+    var speedMultiplier by remember(songKey) { mutableFloatStateOf(1.0f) }
+    var focusMode by remember { mutableStateOf(false) }
+
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
 
-    DisposableEffect(settings.keepScreenOn) {
+    DisposableEffect(settings.keepScreenOn, autoScrollRunning) {
         val window = (context as? Activity)?.window
-        if (settings.keepScreenOn) window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (settings.keepScreenOn || autoScrollRunning) {
+            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
         onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+    }
+
+    // Pause auto-scroll immediately when the user manually drags the lyrics.
+    LaunchedEffect(listState) {
+        listState.interactionSource.interactions.collect { interaction ->
+            if (interaction is DragInteraction.Start && autoScrollRunning) {
+                autoScrollRunning = false
+                countdownSec = 0
+            }
+        }
+    }
+
+    // Frame-synced smooth custom-duration auto-scroll loop.
+    LaunchedEffect(autoScrollRunning, durationSec, speedMultiplier) {
+        if (!autoScrollRunning) return@LaunchedEffect
+        while (countdownSec > 0 && isActive) {
+            delay(1_000L)
+            countdownSec -= 1
+        }
+        var lastFrameNanos = withFrameNanos { it }
+        while (isActive && autoScrollRunning) {
+            val nowNanos = withFrameNanos { it }
+            val dtSec = ((nowNanos - lastFrameNanos) / 1_000_000_000f).coerceIn(0f, 0.1f)
+            lastFrameNanos = nowNanos
+            if (!listState.canScrollForward) {
+                autoScrollRunning = false
+                break
+            }
+            val layout = listState.layoutInfo
+            val visible = layout.visibleItemsInfo
+            val avgItemHeight = if (visible.isNotEmpty()) {
+                visible.sumOf { it.size }.toFloat() / visible.size
+            } else {
+                200f
+            }
+            val estimatedTotal = (avgItemHeight * layout.totalItemsCount - layout.viewportSize.height)
+                .coerceAtLeast(1200f)
+            val pxPerSec = AutoScrollMath.pixelsPerSecond(estimatedTotal, durationSec, speedMultiplier)
+            if (pxPerSec > 0f && dtSec > 0f) {
+                listState.scrollBy(pxPerSec * dtSec)
+            }
+        }
     }
 
     val e = entry ?: run {
@@ -208,73 +275,104 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
     }
-    // Hoisted: the semantics lambdas below are not a composable context.
     val shareSectionLabel = stringResource(R.string.reader_share_section)
 
-    // One navigation path for the buttons, tap-edge zones and swipe —
-    // all step to the adjacent existing hymn (see neighbours()).
     val goTo: (Int) -> Unit = { delta ->
+        autoScrollRunning = false
+        countdownSec = 0
         scope.launch { vm.neighbour(delta)?.let { onOpenHymn(it.bookId, it.number) } }
     }
 
+    val toggleAutoScrollPlay: () -> Unit = {
+        if (autoScrollRunning && countdownSec > 0) {
+            // Tapping during countdown skips delay and starts immediately.
+            countdownSec = 0
+        } else if (autoScrollRunning) {
+            autoScrollRunning = false
+        } else {
+            countdownSec = settings.autoScrollDelaySec
+            autoScrollRunning = true
+        }
+    }
+
+    val adjustDuration: (Int) -> Unit = { deltaSec ->
+        val updated = AutoScrollMath.clampDurationSec(durationSec + deltaSec)
+        durationSec = updated
+        scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, updated) }
+    }
+
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back)) }
-            Row {
-                Box {
-                    IconButton(onClick = { shareMenuOpen = true }) {
-                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.reader_share))
-                    }
-                    DropdownMenu(expanded = shareMenuOpen, onDismissRequest = { shareMenuOpen = false }) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.reader_share_via)) },
-                            onClick = {
-                                shareMenuOpen = false
-                                val intent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, shareText)
-                                }
-                                context.startActivity(Intent.createChooser(intent, null))
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.reader_copy)) },
-                            onClick = {
-                                shareMenuOpen = false
-                                scope.launch {
-                                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
-                                }
-                            },
+        if (!focusMode) {
+            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back))
+                }
+                Row {
+                    IconButton(onClick = { autoScrollOpen = !autoScrollOpen }) {
+                        Icon(
+                            Icons.Filled.Timer,
+                            contentDescription = stringResource(R.string.reader_autoscroll_toggle),
+                            tint = if (autoScrollRunning || autoScrollOpen) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
                         )
                     }
-                }
-                IconButton(onClick = { setlistPickerOpen = true }) {
-                    Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
-                }
-                IconButton(onClick = { vm.toggleFavourite() }) {
-                    Icon(
-                        if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                        contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
-                    )
+                    IconButton(onClick = { focusMode = true }) {
+                        Icon(Icons.Filled.Fullscreen, contentDescription = stringResource(R.string.reader_focus_enter))
+                    }
+                    Box {
+                        IconButton(onClick = { shareMenuOpen = true }) {
+                            Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.reader_share))
+                        }
+                        DropdownMenu(expanded = shareMenuOpen, onDismissRequest = { shareMenuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.reader_share_via)) },
+                                onClick = {
+                                    shareMenuOpen = false
+                                    val intent = Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_TEXT, shareText)
+                                    }
+                                    context.startActivity(Intent.createChooser(intent, null))
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.reader_copy)) },
+                                onClick = {
+                                    shareMenuOpen = false
+                                    scope.launch {
+                                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", shareText)))
+                                    }
+                                },
+                            )
+                        }
+                    }
+                    IconButton(onClick = { setlistPickerOpen = true }) {
+                        Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
+                    }
+                    IconButton(onClick = { vm.toggleFavourite() }) {
+                        Icon(
+                            if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
+                        )
+                    }
                 }
             }
         }
         Box(
             Modifier.weight(1f).pointerInput(bookId, number) {
-                // Tap-edge paging and horizontal swipe, per docs/DESIGN.md
-                // §5: gestures always have the visible buttons below as
-                // their alternative. Left edge / swipe right = previous
-                // hymn; right edge / swipe left = next hymn.
                 val edgeFraction = 0.2f
                 val swipeThreshold = 96.dp.toPx()
                 coroutineScope {
                     launch {
-                        detectTapGestures(onTap = { offset ->
-                            when {
-                                offset.x < size.width * edgeFraction -> goTo(-1)
-                                offset.x > size.width * (1 - edgeFraction) -> goTo(1)
-                            }
-                        })
+                        detectTapGestures(
+                            onDoubleTap = { focusMode = !focusMode },
+                            onTap = { offset ->
+                                when {
+                                    offset.x < size.width * edgeFraction -> goTo(-1)
+                                    offset.x > size.width * (1 - edgeFraction) -> goTo(1)
+                                }
+                            },
+                        )
                     }
                     launch {
                         var totalDrag = 0f
@@ -292,133 +390,186 @@ fun ReaderScreen(container: AppContainer, settings: UserSettings, bookId: String
                 }
             },
         ) {
-        Column(Modifier.fillMaxSize()) {
-        if (runState.current != null) {
-            Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
-                Row(
-                    Modifier.fillMaxWidth().padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.reader_setlist_position, runState.position + 1, runState.total),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            nextSummary?.let { stringResource(R.string.reader_next_item, it.title) }
-                                ?: stringResource(R.string.reader_setlist_complete),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                    Button(
-                        onClick = { goTo(1) },
-                        enabled = runState.hasNext,
-                    ) {
-                        Text(stringResource(if (runState.hasNext) R.string.reader_advance else R.string.reader_advance_done))
-                    }
-                }
-            }
-        }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp)) {
-            item {
-                Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
-                val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
-                if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                // The sol-fa line (the printed books' reference line),
-                // shown exactly as stored when the hymn carries one —
-                // display only; the data is never altered here.
-                val solfa = e.text.solfa
-                if (settings.showSolfa && !solfa.isNullOrBlank()) {
-                    val solfaSize = (textSize.value * 0.85f).sp
-                    Text(
-                        stringResource(R.string.reader_solfa, solfa),
-                        fontSize = solfaSize,
-                        lineHeight = (solfaSize.value * 1.5f).sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-            }
-            itemsIndexed(e.text.verses) { index, stanza ->
-                val verseLabel = stringResource(R.string.reader_verse, index + 1)
-                val chorusLabel = stringResource(R.string.reader_chorus)
-                // Long-press a verse (or use its TalkBack custom
-                // action) to share just that section — the label is
-                // hoisted because the semantics lambda is not a
-                // composable context.
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .sectionLongPress {
-                            sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
-                        }
-                        .semantics {
-                            customActions = listOf(
-                                CustomAccessibilityAction(shareSectionLabel) {
-                                    sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
-                                    true
-                                },
-                            )
-                        },
-                ) {
-                    Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                    stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
-                }
-                val chorus = e.text.chorus
-                if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
-                    Spacer(Modifier.height(8.dp))
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .sectionLongPress {
-                                sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
-                            }
-                            .semantics {
-                                customActions = listOf(
-                                    CustomAccessibilityAction(shareSectionLabel) {
-                                        sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
-                                        true
-                                    },
+            Column(Modifier.fillMaxSize()) {
+                if (!focusMode && runState.current != null) {
+                    Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    stringResource(R.string.reader_setlist_position, runState.position + 1, runState.total),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
                                 )
-                            },
-                    ) {
-                        Text(chorusLabel, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
-                        chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
+                                Text(
+                                    nextSummary?.let { stringResource(R.string.reader_next_item, it.title) }
+                                        ?: stringResource(R.string.reader_setlist_complete),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                            Button(
+                                onClick = { goTo(1) },
+                                enabled = runState.hasNext,
+                            ) {
+                                Text(stringResource(if (runState.hasNext) R.string.reader_advance else R.string.reader_advance_done))
+                            }
+                        }
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp),
+                ) {
+                    item {
+                        Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
+                        val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
+                        if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val solfa = e.text.solfa
+                        if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                            val solfaSize = (textSize.value * 0.85f).sp
+                            Text(
+                                stringResource(R.string.reader_solfa, solfa),
+                                fontSize = solfaSize,
+                                lineHeight = (solfaSize.value * 1.5f).sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.height(16.dp))
+                    }
+                    itemsIndexed(e.text.verses) { index, stanza ->
+                        val verseLabel = stringResource(R.string.reader_verse, index + 1)
+                        val chorusLabel = stringResource(R.string.reader_chorus)
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .sectionLongPress {
+                                    sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                                }
+                                .semantics {
+                                    customActions = listOf(
+                                        CustomAccessibilityAction(shareSectionLabel) {
+                                            sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza)
+                                            true
+                                        },
+                                    )
+                                },
+                        ) {
+                            Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
+                        }
+                        val chorus = e.text.chorus
+                        if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
+                            Spacer(Modifier.height(8.dp))
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .sectionLongPress {
+                                        sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                                    }
+                                    .semantics {
+                                        customActions = listOf(
+                                            CustomAccessibilityAction(shareSectionLabel) {
+                                                sectionShare = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus)
+                                                true
+                                            },
+                                        )
+                                    },
+                            ) {
+                                Text(chorusLabel, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.primary)
+                                chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
+                            }
+                        }
+                        Spacer(Modifier.height(16.dp))
+                    }
+                    item {
+                        HorizontalDivider()
+                        Text(stringResource(R.string.reader_source, e.text.source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(24.dp))
+                    }
+                }
             }
-            item {
-                HorizontalDivider()
-                Text(stringResource(R.string.reader_source, e.text.source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(24.dp))
+            if (focusMode) {
+                IconButton(
+                    onClick = { focusMode = false },
+                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+                ) {
+                    Icon(Icons.Filled.FullscreenExit, contentDescription = stringResource(R.string.reader_focus_exit))
+                }
             }
         }
-        }
-        }
-        // The A-/A+ glyphs alone say nothing to a screen reader; the
-        // buttons carry spoken labels via semantics (hoisted here —
-        // the semantics lambda is not a composable context).
-        val smallerLabel = stringResource(R.string.reader_text_smaller)
-        val largerLabel = stringResource(R.string.reader_text_larger)
-        Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { goTo(-1) }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text(stringResource(R.string.reader_prev))
+        if (autoScrollOpen) {
+            Surface(
+                tonalElevation = 3.dp,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Button(onClick = toggleAutoScrollPlay) {
+                            Icon(
+                                if (autoScrollRunning && countdownSec == 0) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                contentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
+                            )
+                            Text(
+                                if (autoScrollRunning && countdownSec > 0) stringResource(R.string.reader_autoscroll_countdown, countdownSec)
+                                else AutoScrollMath.formatDuration(durationSec),
+                                modifier = Modifier.padding(start = 6.dp),
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
+                            val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
+                            TextButton(
+                                onClick = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
+                                modifier = Modifier.semantics { contentDescription = fasterLabel },
+                            ) { Text("−10s") }
+                            TextButton(
+                                onClick = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
+                                modifier = Modifier.semantics { contentDescription = slowerLabel },
+                            ) { Text("+10s") }
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        AutoScrollMath.SPEED_PRESETS.forEach { preset ->
+                            FilterChip(
+                                selected = speedMultiplier == preset,
+                                onClick = { speedMultiplier = preset },
+                                label = { Text("${preset}x") },
+                            )
+                        }
+                    }
+                }
             }
-            Row {
-                TextButton(
-                    onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
-                    modifier = Modifier.semantics { contentDescription = smallerLabel },
-                ) { Text("A−") }
-                TextButton(
-                    onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
-                    modifier = Modifier.semantics { contentDescription = largerLabel },
-                ) { Text("A+") }
-            }
-            TextButton(onClick = { goTo(1) }) {
-                Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+        }
+        if (!focusMode) {
+            val smallerLabel = stringResource(R.string.reader_text_smaller)
+            val largerLabel = stringResource(R.string.reader_text_larger)
+            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                TextButton(onClick = { goTo(-1) }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null); Text(stringResource(R.string.reader_prev))
+                }
+                Row {
+                    TextButton(
+                        onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
+                        modifier = Modifier.semantics { contentDescription = smallerLabel },
+                    ) { Text("A−") }
+                    TextButton(
+                        onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
+                        modifier = Modifier.semantics { contentDescription = largerLabel },
+                    ) { Text("A+") }
+                }
+                TextButton(onClick = { goTo(1) }) {
+                    Text(stringResource(R.string.reader_next)); Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                }
             }
         }
     }
