@@ -17,15 +17,67 @@ import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 
-private val NotoSansFontFamily = FontFamily(
-    Font(R.font.noto_sans_regular, FontWeight.Normal),
-    Font(R.font.noto_sans_bold, FontWeight.Bold),
+private val InterFontFamily = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_bold, FontWeight.Bold),
 )
 
-private fun fontFamilyFor(preset: FontPreset): FontFamily = when (preset) {
-    FontPreset.SANS -> NotoSansFontFamily
-    FontPreset.SERIF -> FontFamily.Serif
-    FontPreset.SYSTEM_SANS -> FontFamily.SansSerif
+private val PlusJakartaSansFontFamily = FontFamily(
+    Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
+)
+
+private val DmSansFontFamily = FontFamily(
+    Font(R.font.dm_sans_regular, FontWeight.Normal),
+    Font(R.font.dm_sans_bold, FontWeight.Bold),
+)
+
+private val RobotoFontFamily = FontFamily(
+    Font(R.font.roboto_regular, FontWeight.Normal),
+    Font(R.font.roboto_bold, FontWeight.Bold),
+)
+
+private val PoppinsFontFamily = FontFamily(
+    Font(R.font.poppins_regular, FontWeight.Normal),
+    Font(R.font.poppins_bold, FontWeight.Bold),
+)
+
+private val LoraFontFamily = FontFamily(
+    Font(R.font.lora_regular, FontWeight.Normal),
+    Font(R.font.lora_bold, FontWeight.Bold),
+)
+
+private val MerriweatherFontFamily = FontFamily(
+    Font(R.font.merriweather_regular, FontWeight.Normal),
+    Font(R.font.merriweather_bold, FontWeight.Bold),
+)
+
+private val PlayfairDisplayFontFamily = FontFamily(
+    Font(R.font.playfair_display_regular, FontWeight.Normal),
+    Font(R.font.playfair_display_bold, FontWeight.Bold),
+)
+
+private val LexendFontFamily = FontFamily(
+    Font(R.font.lexend_regular, FontWeight.Normal),
+    Font(R.font.lexend_bold, FontWeight.Bold),
+)
+
+private val JetBrainsMonoFontFamily = FontFamily(
+    Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
+    Font(R.font.jetbrains_mono_bold, FontWeight.Bold),
+)
+
+internal fun fontFamilyFor(preset: FontPreset): FontFamily = when (preset) {
+    FontPreset.INTER -> InterFontFamily
+    FontPreset.PLUS_JAKARTA_SANS -> PlusJakartaSansFontFamily
+    FontPreset.DM_SANS -> DmSansFontFamily
+    FontPreset.ROBOTO -> RobotoFontFamily
+    FontPreset.POPPINS -> PoppinsFontFamily
+    FontPreset.LORA -> LoraFontFamily
+    FontPreset.MERRIWEATHER -> MerriweatherFontFamily
+    FontPreset.PLAYFAIR_DISPLAY -> PlayfairDisplayFontFamily
+    FontPreset.LEXEND -> LexendFontFamily
+    FontPreset.JETBRAINS_MONO -> JetBrainsMonoFontFamily
 }
 
 private fun typographyFor(family: FontFamily): Typography = Typography().let { base ->
@@ -72,7 +124,7 @@ fun KukiLabuTheme(
     uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     choice: ThemeChoice = ThemeChoice.SYSTEM,
     systemDark: Boolean = false,
-    fontPreset: FontPreset = FontPreset.SANS,
+    fontPreset: FontPreset = FontPreset.INTER,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
