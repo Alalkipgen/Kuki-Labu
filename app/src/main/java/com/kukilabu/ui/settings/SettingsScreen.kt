@@ -1,8 +1,9 @@
 package com.kukilabu.ui.settings
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,245 +16,449 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kukilabu.app.BuildConfig
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
+import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
-import com.kukilabu.ui.theme.themePreviewColors
+import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
-
-private val DefaultThemes = listOf(
-    ThemeChoice.SYSTEM,
-    ThemeChoice.LIGHT,
-    ThemeChoice.DARK,
-    ThemeChoice.SEPIA,
-)
-
-private val YouthThemes = listOf(
-    ThemeChoice.MIDNIGHT_INDIGO,
-    ThemeChoice.FOREST_SAGE,
-    ThemeChoice.WARM_SUNSET,
-    ThemeChoice.LOFI_LAVENDER,
-    ThemeChoice.DYNAMIC,
-)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     val scope = rememberCoroutineScope()
-    val systemDark = isSystemInDarkTheme()
-    val books by container.repository.books().collectAsStateWithLifecycle(initialValue = emptyList())
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
-        DefaultThemes.forEach { choice ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                RadioButton(
-                    selected = settings.theme == choice,
-                    onClick = { scope.launch { container.settingsStore.setTheme(choice) } },
-                )
-                Text(themeLabel(choice))
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.settings_youth_themes), style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            YouthThemes.forEach { choice ->
-                val (bg, accent) = themePreviewColors(choice, systemDark)
-                FilterChip(
-                    selected = settings.theme == choice,
-                    onClick = { scope.launch { container.settingsStore.setTheme(choice) } },
-                    leadingIcon = {
-                        Box(
-                            Modifier
-                                .size(16.dp)
-                                .clip(CircleShape)
-                                .background(bg)
-                                .border(2.dp, accent, CircleShape),
-                        )
-                    },
-                    label = { Text(themeLabel(choice)) },
-                )
-            }
-        }
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.settings_font), style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FontPreset.entries.forEach { preset ->
-                FilterChip(
-                    selected = settings.fontPreset == preset,
-                    onClick = { scope.launch { container.settingsStore.setFontPreset(preset) } },
-                    label = {
-                        Text(
-                            stringResource(
-                                when (preset) {
-                                    FontPreset.SANS -> R.string.font_sans
-                                    FontPreset.SERIF -> R.string.font_serif
-                                    FontPreset.SYSTEM_SANS -> R.string.font_system
-                                }
+    val books by container.repository.books().collectAsState(initial = emptyList())
+    val style = LocalAppStyle.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(style.canvasBg)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // Section 1: 10-Style UI Studio (Visual Preview Grid)
+        SettingsSectionCard(title = "UI Style Studio (10 Designs)") {
+            val styles = UiStyle.entries
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                styles.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        pair.forEach { preset ->
+                            UiStylePreviewCard(
+                                preset = preset,
+                                selected = settings.uiStyle == preset && settings.theme != ThemeChoice.DYNAMIC,
+                                onClick = {
+                                    scope.launch {
+                                        container.settingsStore.setUiStyle(preset)
+                                        if (settings.theme == ThemeChoice.DYNAMIC) {
+                                            container.settingsStore.setTheme(ThemeChoice.SYSTEM)
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
                             )
-                        )
-                    },
-                )
-            }
-        }
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.settings_text_size, ReaderTextSizes[settings.readerTextStep].toInt()), style = MaterialTheme.typography.titleMedium)
-        Slider(
-            value = settings.readerTextStep.toFloat(),
-            onValueChange = { scope.launch { container.settingsStore.setTextStep(it.roundToInt()) } },
-            valueRange = 0f..5f,
-            steps = 4,
-        )
-        Text(
-            stringResource(R.string.settings_sample_line),
-            fontSize = ReaderTextSizes[settings.readerTextStep].sp,
-            lineHeight = (ReaderTextSizes[settings.readerTextStep] *
-                com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp,
-        )
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.settings_line_spacing, com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep].toString()), style = MaterialTheme.typography.titleMedium)
-        Slider(
-            value = settings.readerLineHeightStep.toFloat(),
-            onValueChange = { scope.launch { container.settingsStore.setLineHeightStep(it.roundToInt()) } },
-            valueRange = 0f..2f,
-            steps = 1,
-        )
-        Spacer(Modifier.height(16.dp))
-        Text(
-            stringResource(R.string.settings_autoscroll_duration, AutoScrollMath.formatDuration(settings.autoScrollDurationSec)),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        Slider(
-            value = settings.autoScrollDurationSec.coerceIn(60, 360).toFloat(),
-            onValueChange = { raw ->
-                val snapped = (raw / 10f).roundToInt() * 10
-                scope.launch { container.settingsStore.setAutoScrollDurationSec(snapped) }
-            },
-            valueRange = 60f..360f,
-            steps = 29,
-        )
-        Text(stringResource(R.string.settings_autoscroll_delay), style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(4.dp))
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            AutoScrollMath.DELAY_OPTIONS_SEC.forEach { sec ->
-                FilterChip(
-                    selected = settings.autoScrollDelaySec == sec,
-                    onClick = { scope.launch { container.settingsStore.setAutoScrollDelaySec(sec) } },
-                    label = {
-                        Text(
-                            if (sec == 0) stringResource(R.string.settings_delay_none)
-                            else stringResource(R.string.settings_delay_seconds, sec),
-                        )
-                    },
-                )
-            }
-        }
-        Spacer(Modifier.height(16.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_keep_screen_on), Modifier.weight(1f))
-            Switch(
-                checked = settings.keepScreenOn,
-                onCheckedChange = { scope.launch { container.settingsStore.setKeepScreenOn(it) } },
-            )
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_show_solfa), Modifier.weight(1f))
-            Switch(
-                checked = settings.showSolfa,
-                onCheckedChange = { scope.launch { container.settingsStore.setShowSolfa(it) } },
-            )
-        }
-        Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
-        val context = LocalContext.current
-        val versionName = remember {
-            runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
-                .getOrNull() ?: "?"
-        }
-        Text(stringResource(R.string.settings_version, versionName, settings.importedDataVersion))
-        container.importError?.let {
-            Text(stringResource(R.string.settings_import_failed, it), color = MaterialTheme.colorScheme.error)
-        }
-        Text(stringResource(R.string.settings_rights_note))
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.settings_credits), style = MaterialTheme.typography.titleMedium)
-        books.forEach { book ->
-            Spacer(Modifier.height(8.dp))
-            Text(book.title, style = MaterialTheme.typography.bodyLarge)
-            val rightsLabel = stringResource(
-                when (book.rightsStatus) {
-                    "public-domain" -> R.string.rights_public_domain
-                    "permission" -> R.string.rights_permission
-                    else -> R.string.rights_other
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
                 }
-            )
+            }
+
+            Spacer(Modifier.height(14.dp))
             Text(
-                stringResource(R.string.credits_rights, rightsLabel),
-                style = MaterialTheme.typography.bodyMedium,
+                text = stringResource(R.string.settings_font),
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            book.edition?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(6.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                listOf(
+                    FontPreset.SANS to R.string.font_sans,
+                    FontPreset.SERIF to R.string.font_serif,
+                    FontPreset.SYSTEM_SANS to R.string.font_system,
+                ).forEach { (preset, label) ->
+                    FilterChip(
+                        selected = settings.fontPreset == preset,
+                        onClick = { scope.launch { container.settingsStore.setFontPreset(preset) } },
+                        label = { Text(stringResource(label), maxLines = 1, softWrap = false) },
+                    )
+                }
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Text(
-            stringResource(R.string.settings_font_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+
+        // Section 2: Reading Experience
+        SettingsSectionCard(title = "Reading") {
+            val sizeSp = ReaderTextSizes[settings.readerTextStep]
+            val lineHeight = ReaderLineHeights[settings.readerLineHeightStep]
+
+            Text(
+                text = stringResource(R.string.settings_text_size, sizeSp.toInt()),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Slider(
+                value = settings.readerTextStep.toFloat(),
+                onValueChange = { v -> scope.launch { container.settingsStore.setTextStep(v.roundToInt()) } },
+                valueRange = 0f..(ReaderTextSizes.lastIndex.toFloat()),
+                steps = ReaderTextSizes.size - 2,
+            )
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = style.chorusBg,
+                border = BorderStroke(1.dp, style.chorusBorder),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_sample_line),
+                    fontSize = sizeSp.sp,
+                    lineHeight = (sizeSp * lineHeight).sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                )
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = stringResource(R.string.settings_line_spacing, lineHeight.toString()),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Slider(
+                value = settings.readerLineHeightStep.toFloat(),
+                onValueChange = { v -> scope.launch { container.settingsStore.setLineHeightStep(v.roundToInt()) } },
+                valueRange = 0f..(ReaderLineHeights.lastIndex.toFloat()),
+                steps = ReaderLineHeights.size - 2,
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 8.dp),
+                thickness = 0.5.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            SettingsSwitchRow(
+                label = stringResource(R.string.settings_keep_screen_on),
+                checked = settings.keepScreenOn,
+                onCheckedChange = { on -> scope.launch { container.settingsStore.setKeepScreenOn(on) } },
+            )
+            Spacer(Modifier.height(6.dp))
+            SettingsSwitchRow(
+                label = stringResource(R.string.settings_show_solfa),
+                checked = settings.showSolfa,
+                onCheckedChange = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
+            )
+        }
+
+        // Section 3: Auto-Scroll
+        SettingsSectionCard(title = "Auto-scroll") {
+            Text(
+                text = stringResource(
+                    R.string.settings_autoscroll_duration,
+                    AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                ),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Slider(
+                value = settings.autoScrollDurationSec.toFloat(),
+                onValueChange = { v ->
+                    val snapped = ((v / 10f).roundToInt() * 10)
+                        .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
+                    scope.launch { container.settingsStore.setAutoScrollDurationSec(snapped) }
+                },
+                valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.settings_autoscroll_delay),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(6.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(0, 5, 10, 15).forEach { sec ->
+                    FilterChip(
+                        selected = settings.autoScrollDelaySec == sec,
+                        onClick = { scope.launch { container.settingsStore.setAutoScrollDelaySec(sec) } },
+                        label = {
+                            Text(
+                                if (sec == 0) stringResource(R.string.settings_delay_none)
+                                else stringResource(R.string.settings_delay_seconds, sec),
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        },
+                    )
+                }
+            }
+        }
+
+        // Section 4: About & Credits
+        SettingsSectionCard(title = stringResource(R.string.settings_about)) {
+            Text(
+                text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, settings.importedDataVersion),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+            )
+            container.importError?.let { err ->
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.settings_import_failed, err),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.settings_rights_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (books.isNotEmpty()) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 10.dp),
+                    thickness = 0.5.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+                Text(
+                    text = stringResource(R.string.settings_credits),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                books.forEachIndexed { idx, b ->
+                    val rightsLabel = when (b.rightsStatus) {
+                        "public_domain" -> stringResource(R.string.rights_public_domain)
+                        "permission" -> stringResource(R.string.rights_permission)
+                        else -> stringResource(R.string.rights_other)
+                    }
+                    Text(b.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        stringResource(R.string.credits_rights, rightsLabel),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (!b.edition.isNullOrBlank()) {
+                        Text(
+                            b.edition,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (idx < books.lastIndex) Spacer(Modifier.height(8.dp))
+                }
+            }
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 10.dp),
+                thickness = 0.5.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            Text(
+                text = stringResource(R.string.settings_font_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
 @Composable
-private fun themeLabel(choice: ThemeChoice): String = stringResource(
-    when (choice) {
-        ThemeChoice.SYSTEM -> R.string.theme_system
-        ThemeChoice.LIGHT -> R.string.theme_light
-        ThemeChoice.DARK -> R.string.theme_dark
-        ThemeChoice.SEPIA -> R.string.theme_sepia
-        ThemeChoice.MIDNIGHT_INDIGO -> R.string.theme_midnight_indigo
-        ThemeChoice.FOREST_SAGE -> R.string.theme_forest_sage
-        ThemeChoice.WARM_SUNSET -> R.string.theme_warm_sunset
-        ThemeChoice.LOFI_LAVENDER -> R.string.theme_lofi_lavender
-        ThemeChoice.DYNAMIC -> R.string.theme_dynamic
+private fun UiStylePreviewCard(
+    preset: UiStyle,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val preview = styleSpecFor(preset)
+    val shape = RoundedCornerShape(14.dp)
+    Surface(
+        modifier = modifier
+            .clip(shape)
+            .clickable(onClick = onClick),
+        shape = shape,
+        color = preview.canvasBg,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else preview.cardBorder,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(9.dp)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(18.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Brush.horizontalGradient(listOf(preview.heroStart, preview.heroEnd)))
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(34.dp)
+                        .height(4.dp)
+                        .clip(CircleShape)
+                        .background(preview.heroTitle.copy(alpha = 0.85f)),
+                )
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(preview.heroArrowBg),
+                )
+            }
+            Spacer(Modifier.height(5.dp))
+            repeat(2) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(12.dp)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(preview.cardBg)
+                        .border(0.5.dp, preview.cardBorder, RoundedCornerShape(4.dp))
+                        .padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(preview.badgeBg),
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(42.dp)
+                            .height(3.dp)
+                            .clip(CircleShape)
+                            .background(preview.colors.onSurface.copy(alpha = 0.45f)),
+                    )
+                }
+                Spacer(Modifier.height(3.dp))
+            }
+            Spacer(Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = preset.label,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = preview.colors.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = preset.subtitle,
+                        fontSize = 10.sp,
+                        color = preview.colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .background(preview.pillActiveBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = preview.pillActiveText,
+                            modifier = Modifier.size(12.dp),
+                        )
+                    }
+                }
+            }
+        }
     }
-)
+}
+
+@Composable
+private fun SettingsSectionCard(
+    title: String,
+    content: @Composable () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    Surface(
+        shape = RoundedCornerShape(style.cardRadius),
+        color = style.cardBg,
+        border = BorderStroke(style.cardBorderWidth, style.cardBorder),
+        shadowElevation = style.cardElevation,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(Modifier.height(10.dp))
+            content()
+        }
+    }
+}
+
+@Composable
+private fun SettingsSwitchRow(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+        )
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}

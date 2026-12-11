@@ -15,6 +15,19 @@ import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
+enum class UiStyle(val label: String, val subtitle: String) {
+    LIQUID_GLASS("Liquid Glass", "Ice-blue frosted glass"),
+    M3_EXPRESSIVE("Material 3 Expressive", "Android 16 ocean teal"),
+    LINEAR_DARK("Linear Dark", "Obsidian + indigo"),
+    NOTHING_SWISS("Nothing Swiss", "Mono + signal red"),
+    BENTO_VIBRANT("Bento Vibrant", "Coral-violet gradient"),
+    SPATIAL_GLASS("Spatial Dark Glass", "Cosmic navy + cyan"),
+    SOFT_CLAY("Soft Tactile", "Cloud pillowy 3D"),
+    NEO_BRUTAL("Neo-Brutal Pop", "Bold borders + pop"),
+    NORDIC_ZEN("Nordic Zen", "Warm sand + terracotta"),
+    AMOLED_MINT("AMOLED Cyber-Mint", "Pure black + mint"),
+}
+
 enum class ThemeChoice {
     SYSTEM,
     LIGHT,
@@ -34,6 +47,7 @@ enum class FontPreset {
 }
 
 data class UserSettings(
+    val uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val fontPreset: FontPreset = FontPreset.SANS,
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
@@ -60,6 +74,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 
 class SettingsStore(private val context: Context) {
     private object Keys {
+        val uiStyle = stringPreferencesKey("ui_style")
         val theme = stringPreferencesKey("theme")
         val fontPreset = stringPreferencesKey("font_preset")
         val textStep = intPreferencesKey("reader_text_step")
@@ -76,6 +91,7 @@ class SettingsStore(private val context: Context) {
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
         UserSettings(
+            uiStyle = runCatching { UiStyle.valueOf(p[Keys.uiStyle] ?: "LIQUID_GLASS") }.getOrDefault(UiStyle.LIQUID_GLASS),
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
             fontPreset = runCatching { FontPreset.valueOf(p[Keys.fontPreset] ?: "SANS") }.getOrDefault(FontPreset.SANS),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
@@ -96,6 +112,9 @@ class SettingsStore(private val context: Context) {
             collections = CollectionsCodec.parse(p[Keys.collections]),
         )
     }
+
+    suspend fun setUiStyle(style: UiStyle) =
+        context.dataStore.edit { it[Keys.uiStyle] = style.name }
 
     suspend fun setTheme(theme: ThemeChoice) =
         context.dataStore.edit { it[Keys.theme] = theme.name }
