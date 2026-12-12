@@ -5,7 +5,6 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.data.db.HymnDb
-import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackBook
@@ -62,7 +61,6 @@ class FtsSearchInstrumentedTest {
         val json = Json { ignoreUnknownKeys = true }
         val hymnDb = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
             .setDriver(BundledSQLiteDriver())
-            .addCallback(HymnFtsSchema.callback)
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)
@@ -103,7 +101,6 @@ class FtsSearchInstrumentedTest {
         val json = Json { ignoreUnknownKeys = true }
         val hymnDb = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
             .setDriver(BundledSQLiteDriver())
-            .addCallback(HymnFtsSchema.callback)
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)

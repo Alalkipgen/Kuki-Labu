@@ -11,9 +11,10 @@ import androidx.room.RawQuery
 import androidx.room.RoomDatabase
 import androidx.room.execSQL
 import androidx.room.useWriterConnection
-import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
+import java.util.Collections
+import java.util.WeakHashMap
 
 /** Content table. rowid exists so the FTS content table can link to it. */
 @Entity(tableName = "hymns")
@@ -82,34 +83,34 @@ object HymnFtsSchema {
         """.trimIndent(),
     )
 
-    /** Idempotent: safe to run on every open, not just on create. */
-    val callback = object : RoomDatabase.Callback() {
-        override fun onCreate(db: SupportSQLiteDatabase) = applyTo(db)
-        override fun onOpen(db: SupportSQLiteDatabase) = applyTo(db)
-
-        private fun applyTo(db: SupportSQLiteDatabase) {
-            statements.forEach { db.execSQL(it) }
-        }
-    }
+    /**
+     * Databases whose schema [ensure] has already created. Weak keys: an
+     * instance that is closed and dropped (tests open many) leaves the set.
+     */
+    private val ensured: MutableSet<HymnDb> =
+        Collections.synchronizedSet(Collections.newSetFromMap(WeakHashMap()))
 
     /**
-     * Driver-era creation of the same schema, and the one that actually
-     * runs: Room 2.8.5 does not invoke the Support [callback] on a
+     * Creates the FTS table and its sync triggers. This is the only path:
+     * Room 2.8.5 does not invoke a Support `RoomDatabase.Callback` on a
      * database built with a SQLiteDriver — the on-device FTS test proved
-     * it (run 46758318285: `no such table: hymns_fts` even though the
-     * callback was registered). The callback stays registered for any
-     * Support-path open, but [ensure] is the guarantee: call it before
-     * the first write (import) and before the first MATCH (search), so
-     * the triggers exist when rows land and a search on a fresh database
-     * returns empty instead of throwing. Same statements, same
-     * idempotence — `CREATE … IF NOT EXISTS` on the writer connection.
+     * it (run 46758318285: `no such table: hymns_fts` even though a
+     * callback was registered), so the old callback was removed (D-32).
+     * Call it before the first write (import) and before the first MATCH
+     * (search), so the triggers exist when rows land and a search on a
+     * fresh database returns empty instead of throwing. `CREATE … IF NOT
+     * EXISTS` keeps it idempotent; the [ensured] guard makes every call
+     * after the first per database instance free, so a search no longer
+     * takes the writer connection just to re-run the DDL.
      * Note the API: a `Transactor` is a `PooledConnection` — it has no
      * `prepare`, only `usePrepared` and the `execSQL` extension.
      */
     suspend fun ensure(db: HymnDb) {
+        if (db in ensured) return
         db.useWriterConnection { connection ->
             statements.forEach { connection.execSQL(it) }
         }
+        ensured += db
     }
 }
 

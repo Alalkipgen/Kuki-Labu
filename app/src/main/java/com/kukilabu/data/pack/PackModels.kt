@@ -15,6 +15,20 @@ data class HymnPack(
     val songs: List<PackSong> = emptyList(),
 )
 
+/**
+ * The pack's sidecar, assets/hymns-pack.meta.json (D-32): written by
+ * tool/pack_data.py from the same values as the pack, so the launch-time
+ * "already imported?" check can skip parsing the full pack.
+ */
+@Serializable
+data class HymnPackMeta(
+    val dataVersion: Int,
+    val contentHash: String,
+    val packMode: String? = null,
+    val normalization: Map<String, String> = emptyMap(),
+    val songCount: Int,
+)
+
 @Serializable
 data class PackBook(
     val id: String,
