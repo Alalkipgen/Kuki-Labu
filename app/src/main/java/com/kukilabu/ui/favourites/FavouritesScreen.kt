@@ -3,6 +3,8 @@ package com.kukilabu.ui.favourites
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -127,6 +129,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
     })
     var segment by remember { mutableIntStateOf(0) } // 0 favourites, 1 collections, 2 history
     var activeCollectionId by remember { mutableStateOf<String?>(null) }
+    var selectedBookFilter by remember { mutableStateOf<String?>(null) }
     var newCollectionDialog by remember { mutableStateOf(false) }
     var newCollectionName by remember { mutableStateOf("") }
 
@@ -338,6 +341,48 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                     }
                 }
             }
+            if (segment == 0 && rows.isNotEmpty() && books.size > 1) {
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val filterOptions = listOf<Pair<String?, String>>(null to "All") + books.map { it.id to it.title }
+                    filterOptions.forEach { (id, label) ->
+                        val picked = selectedBookFilter == id
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(if (picked) style.pillActiveBg else style.pillInactiveBg)
+                                .border(
+                                    width = 1.dp,
+                                    color = if (picked) style.pillActiveBg else style.cardBorder,
+                                    shape = RoundedCornerShape(50),
+                                )
+                                .clickable { selectedBookFilter = id }
+                                .padding(horizontal = 12.dp, vertical = 5.dp),
+                        ) {
+                            Text(
+                                text = label,
+                                fontSize = 11.5.sp,
+                                fontWeight = if (picked) FontWeight.Bold else FontWeight.Medium,
+                                color = if (picked) style.pillActiveText else style.pillInactiveText,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
+            }
+            val displayedRows = remember(rows, segment, selectedBookFilter) {
+                if (segment == 0 && selectedBookFilter != null) {
+                    rows.filter { it.key.bookId == selectedBookFilter }
+                } else {
+                    rows
+                }
+            }
             if (rows.isEmpty()) {
                 AppEmptyState(
                     when (segment) {
@@ -351,18 +396,19 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .padding(top = 10.dp),
+                        .padding(top = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(
-                        if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else 7.dp,
+                        if (segment == 0 || style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else 5.dp,
                     ),
                 ) {
-                    items(rows, key = { "${it.key.bookId}/${it.key.number}" }) { row ->
+                    items(displayedRows, key = { "${it.key.bookId}/${it.key.number}" }) { row ->
                         val hymn = row.summary
                         val bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId
                         if (hymn != null) {
                             HymnListRow(
                                 hymn = hymn,
                                 bookTag = bookTitle,
+                                compactClean = segment == 0,
                                 trailingContent = when (segment) {
                                     0 -> {
                                         {

@@ -64,24 +64,25 @@ fun HymnListRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     bookTag: String? = null,
+    compactClean: Boolean = false,
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val density = LocalUiVariants.current.listDensity
     val rowVerticalPad = when (density) {
-        ListDensityVariant.COMPACT -> 6.dp
-        ListDensityVariant.BALANCED -> 10.dp
-        ListDensityVariant.COZY -> 15.dp
+        ListDensityVariant.COMPACT -> 4.5.dp
+        ListDensityVariant.BALANCED -> 7.dp
+        ListDensityVariant.COZY -> 11.dp
     }
     val flatVerticalPad = when (density) {
-        ListDensityVariant.COMPACT -> 8.dp
-        ListDensityVariant.BALANCED -> 12.dp
-        ListDensityVariant.COZY -> 16.dp
+        ListDensityVariant.COMPACT -> 6.dp
+        ListDensityVariant.BALANCED -> 8.5.dp
+        ListDensityVariant.COZY -> 12.dp
     }
 
-    // Nordic Zen: Cardless serene editorial book row with refined hairline divider
-    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+    // Nordic Zen or ultra-clean compact Favourites row: cardless serene editorial row with hairline divider
+    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || compactClean) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
@@ -94,28 +95,53 @@ fun HymnListRow(
                     .padding(horizontal = 6.dp, vertical = flatVerticalPad),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = hymn.number.toString().padStart(2, '0'),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = style.badgeText,
-                    modifier = Modifier.width(34.dp),
-                )
+                if (compactClean) {
+                    Box(
+                        modifier = Modifier
+                            .width(42.dp)
+                            .height(26.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "#${hymn.number}",
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = style.badgeText,
+                            maxLines = 1,
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
+                } else {
+                    Text(
+                        text = hymn.number.toString().padStart(2, '0'),
+                        fontSize = 14.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = style.badgeText,
+                        modifier = Modifier.width(32.dp),
+                    )
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = hymn.title,
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontSize = 15.sp,
-                            lineHeight = 20.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontSize = 14.5.sp,
+                            lineHeight = 18.5.sp,
+                            fontWeight = if (compactClean) FontWeight.SemiBold else FontWeight.Medium,
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (!bookTag.isNullOrBlank()) {
-                        Spacer(Modifier.height(3.dp))
-                        StyledBookTagChip(bookTag)
+                        Text(
+                            text = bookTag,
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
                 Spacer(Modifier.width(8.dp))
@@ -245,7 +271,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
             Box(
                 modifier = Modifier
                     .width(38.dp)
-                    .height(34.dp)
+                    .height(30.dp)
                     .clip(shape)
                     .background(bg),
                 contentAlignment = Alignment.Center,
@@ -266,7 +292,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
             Box(
                 modifier = Modifier
                     .width(38.dp)
-                    .height(34.dp)
+                    .height(30.dp)
                     .clip(shape)
                     .background(bg)
                     .border(2.dp, Color(0xFF111111), shape),
@@ -350,7 +376,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
             Box(
                 modifier = Modifier
                     .width(38.dp)
-                    .height(34.dp)
+                    .height(30.dp)
                     .clip(shape)
                     .background(style.badgeBg)
                     .let { m -> if (style.badgeBorder != null) m.border(1.dp, style.badgeBorder, shape) else m },
@@ -472,8 +498,8 @@ fun <T> StyledSegmentedTrack(
                     borderColor = style.pillInactiveBorder,
                     cornerRadiusForClay = 24.dp,
                 )
-                .padding(3.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                .padding(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             options.forEach { option ->
@@ -484,7 +510,7 @@ fun <T> StyledSegmentedTrack(
                         .clip(itemShape)
                         .background(if (isSelected) style.pillActiveBg else Color.Transparent)
                         .clickable { onSelect(option) }
-                        .padding(horizontal = 4.dp, vertical = 7.dp),
+                        .padding(horizontal = 4.dp, vertical = 5.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Row(

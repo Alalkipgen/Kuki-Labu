@@ -86,7 +86,7 @@ enum class DockStyleOverride(val label: String) {
 
 @Serializable
 enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
-    CARDED("Classic Carded", "Framed header & chorus"),
+    CARDED("Editorial Clean", "Frameless header & line"),
     BOOK_PAGE("Hymnbook Page", "Printed book hairlines"),
     CENTERED("Worship Centered", "Centered projection"),
     SPOTIFY_FULL("Spotify Full-Bleed", "Bold lyrics on wash"),
@@ -96,6 +96,46 @@ enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
     EDITORIAL_DROP("Editorial Drop-Cap", "Large verse numerals"),
     STAGE_PRO("Stage Choir Pro", "High-contrast live"),
     MANUSCRIPT("Manuscript Paper", "Warm ruled notebook"),
+}
+
+@Serializable
+enum class LyricsTitleStyle(val label: String) {
+    EDITORIAL_CLEAN("Editorial Clean"),
+    GRADIENT_BANNER("Gradient Banner"),
+    ACCENT_LEFT_BAR("Accent Left-Bar"),
+    CENTERED_CLASSIC("Centered Classic"),
+}
+
+@Serializable
+enum class LyricsNumberStyle(val label: String) {
+    GLASS_PILL("Glass Pill"),
+    SOLID_ACCENT("Solid Accent"),
+    SWISS_MONO("Swiss Stamp"),
+    MINIMAL_SLASH("Minimal Slash"),
+}
+
+@Serializable
+enum class LyricsSolfaStyle(val label: String) {
+    RIGHT_WHISPER("Right Whisper"),
+    DARK_MICRO_CHIP("Dark Micro-Chip"),
+    CENTERED_QUOTE("Centered Quote"),
+    LEFT_MONO_BAR("Left Mono Bar"),
+}
+
+@Serializable
+enum class LyricsPlayerDockStyle(val label: String) {
+    FLOATING_GLASS("Floating Glass"),
+    SPLIT_THREE_POD("Split 3-Pod"),
+    NEO_BRUTAL("Neo-Brutal"),
+    FRAMELESS_MINIMAL("Frameless"),
+}
+
+@Serializable
+enum class PlayButtonStyle(val label: String) {
+    SPOTIFY_CIRCLE("Spotify Circle"),
+    APPLE_GLASS_ORB("Apple Glass Orb"),
+    SQUIRCLE_STUDIO("Squircle Studio"),
+    NEON_VINYL("Neon Vinyl"),
 }
 
 @Serializable
@@ -111,6 +151,11 @@ data class UiVariantOverrides(
     val listDensity: ListDensityVariant = ListDensityVariant.BALANCED,
     val dockStyle: DockStyleOverride? = null,
     val readerLayout: ReaderLayoutVariant = ReaderLayoutVariant.CARDED,
+    val lyricsTitleStyle: LyricsTitleStyle = LyricsTitleStyle.EDITORIAL_CLEAN,
+    val lyricsNumberStyle: LyricsNumberStyle = LyricsNumberStyle.GLASS_PILL,
+    val lyricsSolfaStyle: LyricsSolfaStyle = LyricsSolfaStyle.RIGHT_WHISPER,
+    val lyricsPlayerDockStyle: LyricsPlayerDockStyle = LyricsPlayerDockStyle.FLOATING_GLASS,
+    val playButtonStyle: PlayButtonStyle = PlayButtonStyle.SPOTIFY_CIRCLE,
     val showHymnOfDay: Boolean = true,
     val showRecentlyViewed: Boolean = true,
 ) {

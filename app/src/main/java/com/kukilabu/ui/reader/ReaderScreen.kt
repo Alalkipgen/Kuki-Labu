@@ -27,7 +27,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -87,6 +93,8 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -101,6 +109,11 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.LyricsNumberStyle
+import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.LyricsSolfaStyle
+import com.kukilabu.domain.LyricsTitleStyle
+import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.model.EntryKey
@@ -225,7 +238,7 @@ class ReaderViewModel(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun ReaderScreen(
     container: AppContainer,
@@ -380,7 +393,8 @@ fun ReaderScreen(
 
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
-    val readerLayout = LocalUiVariants.current.readerLayout
+    val variants = LocalUiVariants.current
+    val readerLayout = variants.readerLayout
 
     // Per-layout visual tokens across all 10 Lyrics Page UI Designs
     val isCenteredReader = readerLayout == ReaderLayoutVariant.CENTERED || readerLayout == ReaderLayoutVariant.STAGE_PRO
@@ -454,18 +468,34 @@ fun ReaderScreen(
 
     Column(Modifier.fillMaxSize().then(readerCanvasModifier)) {
         if (!focusMode) {
+            val smallerLabel = stringResource(R.string.reader_text_smaller)
+            val largerLabel = stringResource(R.string.reader_text_larger)
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                StyledCircleIconButton(
-                    icon = icons.arrowBack,
-                    contentDescription = stringResource(R.string.reader_back),
-                    onClick = onBack,
-                )
+                Row(
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    StyledCircleIconButton(
+                        icon = icons.arrowBack,
+                        contentDescription = stringResource(R.string.reader_back),
+                        onClick = onBack,
+                    )
+                    TopBarNumberBadge(
+                        number = e.number,
+                        bookTitle = bookTitle,
+                        numberStyle = variants.lyricsNumberStyle,
+                        accentColor = lyricAccentColor,
+                        textColor = lyricTextColor,
+                        metaColor = lyricMetaColor,
+                    )
+                }
                 Box {
                     if (style.brutalShadow != null) {
                         Box(
@@ -489,39 +519,63 @@ fun ReaderScreen(
                             .padding(horizontal = 4.dp, vertical = 1.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        IconButton(
-                            onClick = { autoScrollOpen = !autoScrollOpen },
-                            modifier = Modifier.size(38.dp),
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    val next = (effectiveSizeSp.roundToInt() - 2).coerceIn(10, 40)
+                                    scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                                }
+                                .semantics { contentDescription = smallerLabel },
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Icon(
-                                icons.timer,
-                                contentDescription = stringResource(R.string.reader_autoscroll_toggle),
-                                tint = if (autoScrollRunning || autoScrollOpen) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp),
+                            Text(
+                                text = "A−",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    val next = (effectiveSizeSp.roundToInt() + 2).coerceIn(10, 40)
+                                    scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                                }
+                                .semantics { contentDescription = largerLabel },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "A+",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                         }
                         IconButton(
-                            onClick = { focusMode = true },
-                            modifier = Modifier.size(38.dp),
+                            onClick = { setlistPickerOpen = true },
+                            modifier = Modifier.size(36.dp),
                         ) {
                             Icon(
-                                icons.fullscreen,
-                                contentDescription = stringResource(R.string.reader_focus_enter),
+                                icons.playlistAdd,
+                                contentDescription = stringResource(R.string.reader_add_to_setlist),
                                 tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp),
+                                modifier = Modifier.size(19.dp),
                             )
                         }
                         Box {
                             IconButton(
                                 onClick = { shareMenuOpen = true },
-                                modifier = Modifier.size(38.dp),
+                                modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
                                     icons.share,
                                     contentDescription = stringResource(R.string.reader_share),
                                     tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(20.dp),
+                                    modifier = Modifier.size(19.dp),
                                 )
                             }
                             DropdownMenu(
@@ -558,28 +612,6 @@ fun ReaderScreen(
                                     },
                                 )
                             }
-                        }
-                        IconButton(
-                            onClick = { setlistPickerOpen = true },
-                            modifier = Modifier.size(38.dp),
-                        ) {
-                            Icon(
-                                icons.playlistAdd,
-                                contentDescription = stringResource(R.string.reader_add_to_setlist),
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                        IconButton(
-                            onClick = { vm.toggleFavourite() },
-                            modifier = Modifier.size(38.dp),
-                        ) {
-                            Icon(
-                                if (fav) icons.favourites else icons.favouriteBorder,
-                                contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
-                                tint = if (fav) style.heartColor else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp),
-                            )
                         }
                     }
                 }
@@ -665,119 +697,150 @@ fun ReaderScreen(
                     state = listState,
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
                 ) {
-                    // Header (compact on default CARDED so 200% fontScale ReaderArmingTest stays green)
+                    // Editorial Minimalist Header (modular Title Style + compact Sol-fa Style)
                     item {
                         Spacer(Modifier.height(4.dp))
-                        val headerFill = when (readerLayout) {
-                            ReaderLayoutVariant.SPOTIFY_FULL -> Color.White.copy(alpha = 0.10f)
-                            ReaderLayoutVariant.STAGE_PRO -> Color(0xFF111827)
-                            ReaderLayoutVariant.APPLE_GLOW -> style.cardBg.copy(alpha = 0.85f)
-                            else -> style.cardBg
-                        }
-                        Box(modifier = Modifier.fillMaxWidth()) {
-                            if (style.brutalShadow != null && !isFlatHeader && readerLayout == ReaderLayoutVariant.CARDED) {
-                                Box(
-                                    modifier = Modifier
-                                        .matchParentSize()
-                                        .offset(x = 3.5.dp, y = 3.5.dp)
-                                        .clip(headerCardShape)
-                                        .background(style.brutalShadow),
-                                )
-                            }
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .then(
-                                        if (isFlatHeader) {
-                                            Modifier.padding(vertical = 4.dp)
-                                        } else {
-                                            Modifier
-                                                .applyGlassOrStyleSurface(
-                                                    style = style,
-                                                    shape = headerCardShape,
-                                                    fillColor = headerFill,
-                                                    borderWidth = style.cardBorderWidth,
-                                                    borderColor = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
-                                                        lyricAccentColor.copy(alpha = 0.35f)
-                                                    } else {
-                                                        style.cardBorder
-                                                    },
-                                                )
-                                                .padding(horizontal = 14.dp, vertical = 10.dp)
-                                        },
-                                    ),
-                                horizontalAlignment = if (isCenteredReader) Alignment.CenterHorizontally else Alignment.Start,
-                            ) {
-                                Text(
-                                    text = "${e.number}. ${e.text.title}",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL || readerLayout == ReaderLayoutVariant.SPOTIFY_FULL) FontWeight.Black else FontWeight.Bold,
-                                    color = lyricTextColor,
-                                    textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
-                                    modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
-                                )
-                                val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
-                                val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
-                                if (meta.isNotEmpty()) {
-                                    Spacer(Modifier.height(4.dp))
+                        val semanticTitle = "${e.number}. ${e.text.title}"
+                        val titleStyle = variants.lyricsTitleStyle
+                        val solfaStyle = variants.lyricsSolfaStyle
+                        val effectiveCenteredTitle = isCenteredReader || titleStyle == LyricsTitleStyle.CENTERED_CLASSIC
+
+                        when (titleStyle) {
+                            LyricsTitleStyle.EDITORIAL_CLEAN -> {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                    horizontalAlignment = if (effectiveCenteredTitle) Alignment.CenterHorizontally else Alignment.Start,
+                                ) {
                                     Text(
-                                        text = meta,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = lyricMetaColor,
+                                        text = e.text.title,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL || readerLayout == ReaderLayoutVariant.SPOTIFY_FULL) FontWeight.Black else FontWeight.Bold,
+                                        color = lyricTextColor,
+                                        textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .semantics { text = AnnotatedString(semanticTitle) },
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    HorizontalDivider(
+                                        thickness = 0.75.dp,
+                                        color = lyricMetaColor.copy(alpha = 0.28f),
                                     )
                                 }
-                                val solfa = e.text.solfa
-                                if (settings.showSolfa && !solfa.isNullOrBlank()) {
-                                    Spacer(Modifier.height(6.dp))
-                                    val solfaSize = (textSize.value * 0.72f).coerceIn(12f, 20f).sp
-                                    Row(
+                            }
+                            LyricsTitleStyle.GRADIENT_BANNER -> {
+                                val bannerShape = styleCardShape(style, 14.dp)
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(bannerShape)
+                                        .background(
+                                            Brush.linearGradient(
+                                                listOf(
+                                                    lyricAccentColor.copy(alpha = if (style.isDark) 0.24f else 0.14f),
+                                                    lyricAccentColor.copy(alpha = if (style.isDark) 0.10f else 0.04f),
+                                                ),
+                                            ),
+                                        )
+                                        .border(1.dp, lyricAccentColor.copy(alpha = 0.28f), bannerShape)
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                ) {
+                                    Text(
+                                        text = e.text.title,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = lyricTextColor,
+                                        textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
                                         modifier = Modifier
-                                            .clip(solfaPillShape)
-                                            .background(
-                                                if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
-                                                    lyricAccentColor.copy(alpha = 0.18f)
-                                                } else {
-                                                    style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg
-                                                },
-                                            )
-                                            .border(
-                                                width = 1.dp,
-                                                color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
-                                                    lyricAccentColor.copy(alpha = 0.45f)
-                                                } else {
-                                                    style.badgeBorder ?: style.chorusBorder
-                                                },
-                                                shape = solfaPillShape,
-                                            )
-                                            .padding(horizontal = 10.dp, vertical = 4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Icon(
-                                            imageVector = icons.musicNote,
-                                            contentDescription = null,
-                                            tint = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
-                                            modifier = Modifier.size(14.dp),
-                                        )
-                                        Spacer(Modifier.width(5.dp))
-                                        Text(
-                                            text = stringResource(R.string.reader_solfa, solfa),
-                                            fontSize = solfaSize,
-                                            lineHeight = (solfaSize.value * 1.35f).sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
-                                        )
-                                    }
+                                            .fillMaxWidth()
+                                            .semantics { text = AnnotatedString(semanticTitle) },
+                                    )
+                                }
+                            }
+                            LyricsTitleStyle.ACCENT_LEFT_BAR -> {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(IntrinsicSize.Min)
+                                        .padding(vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .width(3.5.dp)
+                                            .fillMaxHeight()
+                                            .clip(CircleShape)
+                                            .background(lyricAccentColor),
+                                    )
+                                    Spacer(Modifier.width(10.dp))
+                                    Text(
+                                        text = e.text.title,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = lyricTextColor,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .semantics { text = AnnotatedString(semanticTitle) },
+                                    )
+                                }
+                            }
+                            LyricsTitleStyle.CENTERED_CLASSIC -> {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Text(
+                                        text = e.text.title,
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        fontFamily = FontFamily.Serif,
+                                        fontWeight = FontWeight.Bold,
+                                        color = lyricTextColor,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .semantics { text = AnnotatedString(semanticTitle) },
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    Box(
+                                        modifier = Modifier
+                                            .width(44.dp)
+                                            .height(2.dp)
+                                            .clip(CircleShape)
+                                            .background(lyricAccentColor.copy(alpha = 0.65f)),
+                                    )
                                 }
                             }
                         }
-                        if (isFlatHeader) {
+
+                        val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
+                        val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
+                        if (meta.isNotEmpty()) {
                             Spacer(Modifier.height(4.dp))
-                            HorizontalDivider(
-                                thickness = 0.75.dp,
-                                color = if (readerLayout == ReaderLayoutVariant.MANUSCRIPT) lyricAccentColor.copy(alpha = 0.3f) else style.cardBorder,
+                            Text(
+                                text = meta,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = lyricMetaColor,
+                                textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                         }
-                        Spacer(Modifier.height(8.dp))
+
+                        val solfa = e.text.solfa
+                        if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                            Spacer(Modifier.height(5.dp))
+                            val solfaText = stringResource(R.string.reader_solfa, solfa)
+                            val solfaSize = (textSize.value * 0.62f).coerceIn(11f, 15f).sp
+                            LyricsSolfaBar(
+                                solfaText = solfaText,
+                                solfaSize = solfaSize,
+                                solfaStyle = solfaStyle,
+                                noteIcon = icons.musicNote,
+                                accentColor = lyricAccentColor,
+                                metaColor = lyricMetaColor,
+                                isDark = style.isDark,
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
                     }
 
                     // Verses & Chorus rendered across all 10 ReaderLayoutVariant designs
@@ -828,6 +891,32 @@ fun ReaderScreen(
                                         fontWeight = FontWeight.Black,
                                         color = lyricAccentColor,
                                         modifier = Modifier.width(34.dp),
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        stanza.forEach { line ->
+                                            Text(
+                                                text = line,
+                                                fontSize = textSize,
+                                                lineHeight = lineHeight,
+                                                color = lyricTextColor,
+                                                fontWeight = lyricFontWeight,
+                                            )
+                                        }
+                                    }
+                                }
+                            } else if (readerLayout == ReaderLayoutVariant.CARDED) {
+                                // Editorial Clean default: subtle margin verse numeral beside stanza lines
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Text(
+                                        text = "${index + 1}",
+                                        fontSize = 13.sp,
+                                        lineHeight = lineHeight,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = lyricAccentColor.copy(alpha = 0.85f),
+                                        modifier = Modifier.width(22.dp),
                                     )
                                     Column(modifier = Modifier.weight(1f)) {
                                         stanza.forEach { line ->
@@ -900,6 +989,58 @@ fun ReaderScreen(
                         val chorus = e.text.chorus
                         if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                             Spacer(Modifier.height(12.dp))
+                            if (readerLayout == ReaderLayoutVariant.CARDED) {
+                                // Editorial Clean default: sleek vertical accent line + whisper tint (no heavy box)
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 10.dp)
+                                        .height(IntrinsicSize.Min)
+                                        .clip(RoundedCornerShape(topEnd = 10.dp, bottomEnd = 10.dp))
+                                        .background(lyricAccentColor.copy(alpha = if (style.isDark) 0.08f else 0.045f))
+                                        .sectionLongPress { launchShareForSection(chorusLabel) }
+                                        .semantics {
+                                            customActions = listOf(
+                                                CustomAccessibilityAction(shareSectionLabel) {
+                                                    launchShareForSection(chorusLabel)
+                                                    true
+                                                },
+                                            )
+                                        },
+                                ) {
+                                    Box(
+                                        Modifier
+                                            .width(3.dp)
+                                            .fillMaxHeight()
+                                            .background(lyricAccentColor.copy(alpha = 0.85f)),
+                                    )
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(start = 12.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                                    ) {
+                                        Text(
+                                            text = chorusLabel.uppercase(),
+                                            fontSize = 10.5.sp,
+                                            letterSpacing = 1.1.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            fontStyle = FontStyle.Italic,
+                                            color = lyricAccentColor,
+                                        )
+                                        Spacer(Modifier.height(4.dp))
+                                        chorus.forEach { line ->
+                                            Text(
+                                                text = line,
+                                                fontSize = textSize,
+                                                lineHeight = lineHeight,
+                                                color = lyricTextColor,
+                                                fontWeight = lyricFontWeight,
+                                            )
+                                        }
+                                    }
+                                }
+                            } else {
+
                             val chorusFill = when (readerLayout) {
                                 ReaderLayoutVariant.SPOTIFY_FULL -> Color.White.copy(alpha = 0.12f)
                                 ReaderLayoutVariant.STAGE_PRO -> Color(0xFF111827)
@@ -995,6 +1136,7 @@ fun ReaderScreen(
                                     }
                                 }
                             }
+                            }
                         }
                         Spacer(Modifier.height(16.dp))
                     }
@@ -1087,61 +1229,28 @@ fun ReaderScreen(
         }
 
         if (!focusMode) {
-            val smallerLabel = stringResource(R.string.reader_text_smaller)
-            val largerLabel = stringResource(R.string.reader_text_larger)
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 6.dp)) {
-                if (style.brutalShadow != null) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .offset(x = 3.5.dp, y = 3.5.dp)
-                            .clip(actionPillShape)
-                            .background(style.brutalShadow),
-                    )
-                }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = actionPillShape,
-                            fillColor = style.navBg,
-                            borderWidth = style.cardBorderWidth,
-                            borderColor = style.navBorder,
-                            cornerRadiusForClay = 24.dp,
-                        )
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(onClick = { goTo(-1) }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                        Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.reader_prev), fontWeight = FontWeight.SemiBold)
-                    }
-                    Row {
-                        TextButton(
-                            onClick = {
-                                val next = (effectiveSizeSp.roundToInt() - 2).coerceIn(10, 40)
-                                scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
-                            },
-                            modifier = Modifier.semantics { contentDescription = smallerLabel },
-                        ) { Text("A−", fontWeight = FontWeight.Bold) }
-                        TextButton(
-                            onClick = {
-                                val next = (effectiveSizeSp.roundToInt() + 2).coerceIn(10, 40)
-                                scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
-                            },
-                            modifier = Modifier.semantics { contentDescription = largerLabel },
-                        ) { Text("A+", fontWeight = FontWeight.Bold) }
-                    }
-                    TextButton(onClick = { goTo(1) }) {
-                        Text(stringResource(R.string.reader_next), fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.width(4.dp))
-                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
-                    }
-                }
-            }
+            LyricsMusicPlayerDock(
+                dockStyle = variants.lyricsPlayerDockStyle,
+                playButtonStyle = variants.playButtonStyle,
+                isFavourite = fav,
+                autoScrollRunning = autoScrollRunning,
+                countdownSec = countdownSec,
+                speedMultiplier = speedMultiplier,
+                autoScrollOpen = autoScrollOpen,
+                favIcon = if (fav) icons.favourites else icons.favouriteBorder,
+                favContentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
+                prevContentDescription = stringResource(R.string.reader_prev),
+                playContentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
+                nextContentDescription = stringResource(R.string.reader_next),
+                focusIcon = icons.fullscreen,
+                focusContentDescription = stringResource(R.string.reader_focus_enter),
+                onToggleFavourite = { vm.toggleFavourite() },
+                onPrev = { goTo(-1) },
+                onTogglePlay = toggleAutoScrollPlay,
+                onToggleSpeedTray = { autoScrollOpen = !autoScrollOpen },
+                onNext = { goTo(1) },
+                onEnterFocus = { focusMode = true },
+            )
         }
     }
 
@@ -1468,6 +1577,633 @@ fun ReaderScreen(
                         text = stringResource(R.string.setlists_create),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.5.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun TopBarNumberBadge(
+    number: Int,
+    bookTitle: String?,
+    numberStyle: LyricsNumberStyle,
+    accentColor: Color,
+    textColor: Color,
+    metaColor: Color,
+) {
+    val style = LocalAppStyle.current
+    val paddedNum = number.toString().padStart(2, '0')
+    val cleanBook = bookTitle?.takeIf { it.isNotBlank() }
+
+    when (numberStyle) {
+        LyricsNumberStyle.GLASS_PILL -> {
+            val pillShape = RoundedCornerShape(50)
+            Row(
+                modifier = Modifier
+                    .clip(pillShape)
+                    .background(style.navBg)
+                    .border(1.dp, style.navBorder, pillShape)
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "#$number",
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accentColor,
+                    maxLines = 1,
+                )
+                if (cleanBook != null) {
+                    Text(
+                        text = " · $cleanBook",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = metaColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        LyricsNumberStyle.SOLID_ACCENT -> {
+            val pillShape = RoundedCornerShape(50)
+            Row(
+                modifier = Modifier
+                    .clip(pillShape)
+                    .background(style.pillActiveBg)
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "#$number",
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = style.pillActiveText,
+                    maxLines = 1,
+                )
+                if (cleanBook != null) {
+                    Text(
+                        text = " · $cleanBook",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = style.pillActiveText.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        LyricsNumberStyle.SWISS_MONO -> {
+            val stampShape = RoundedCornerShape(4.dp)
+            Row(
+                modifier = Modifier
+                    .clip(stampShape)
+                    .background(style.cardBg)
+                    .border(1.25.dp, accentColor.copy(alpha = 0.7f), stampShape)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "[ $paddedNum ]",
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Black,
+                    color = accentColor,
+                    maxLines = 1,
+                )
+                if (cleanBook != null) {
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = cleanBook.uppercase(),
+                        fontSize = 10.sp,
+                        letterSpacing = 0.6.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = textColor.copy(alpha = 0.8f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        LyricsNumberStyle.MINIMAL_SLASH -> {
+            Row(
+                modifier = Modifier.padding(horizontal = 2.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = paddedNum,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Black,
+                    color = accentColor,
+                    maxLines = 1,
+                )
+                if (cleanBook != null) {
+                    Text(
+                        text = " / $cleanBook",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = metaColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LyricsSolfaBar(
+    solfaText: String,
+    solfaSize: androidx.compose.ui.unit.TextUnit,
+    solfaStyle: LyricsSolfaStyle,
+    noteIcon: androidx.compose.ui.graphics.vector.ImageVector,
+    accentColor: Color,
+    metaColor: Color,
+    isDark: Boolean,
+) {
+    when (solfaStyle) {
+        LyricsSolfaStyle.RIGHT_WHISPER -> {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = noteIcon,
+                    contentDescription = null,
+                    tint = accentColor.copy(alpha = 0.8f),
+                    modifier = Modifier.size(12.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = solfaText,
+                    fontSize = solfaSize,
+                    lineHeight = (solfaSize.value * 1.25f).sp,
+                    fontStyle = FontStyle.Italic,
+                    fontWeight = FontWeight.Medium,
+                    color = metaColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        LyricsSolfaStyle.DARK_MICRO_CHIP -> {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(if (isDark) Color(0xFF1E293B) else Color(0xFF0F172A))
+                        .padding(horizontal = 9.dp, vertical = 2.5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = noteIcon,
+                        contentDescription = null,
+                        tint = Color(0xFF93C5FD),
+                        modifier = Modifier.size(11.dp),
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        text = solfaText,
+                        fontSize = solfaSize,
+                        lineHeight = (solfaSize.value * 1.2f).sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFF8FAFC),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        LyricsSolfaStyle.CENTERED_QUOTE -> {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.width(18.dp).height(1.dp).background(accentColor.copy(alpha = 0.35f)))
+                Spacer(Modifier.width(6.dp))
+                Icon(
+                    imageVector = noteIcon,
+                    contentDescription = null,
+                    tint = accentColor.copy(alpha = 0.8f),
+                    modifier = Modifier.size(11.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = solfaText,
+                    fontSize = solfaSize,
+                    lineHeight = (solfaSize.value * 1.25f).sp,
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic,
+                    color = metaColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.width(6.dp))
+                Box(Modifier.width(18.dp).height(1.dp).background(accentColor.copy(alpha = 0.35f)))
+            }
+        }
+        LyricsSolfaStyle.LEFT_MONO_BAR -> {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .height(14.dp)
+                        .clip(CircleShape)
+                        .background(accentColor),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = solfaText,
+                    fontSize = solfaSize,
+                    lineHeight = (solfaSize.value * 1.25f).sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Medium,
+                    color = metaColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun LyricsMusicPlayerDock(
+    dockStyle: LyricsPlayerDockStyle,
+    playButtonStyle: PlayButtonStyle,
+    isFavourite: Boolean,
+    autoScrollRunning: Boolean,
+    countdownSec: Int,
+    speedMultiplier: Float,
+    autoScrollOpen: Boolean,
+    favIcon: androidx.compose.ui.graphics.vector.ImageVector,
+    favContentDescription: String,
+    prevContentDescription: String,
+    playContentDescription: String,
+    nextContentDescription: String,
+    focusIcon: androidx.compose.ui.graphics.vector.ImageVector,
+    focusContentDescription: String,
+    onToggleFavourite: () -> Unit,
+    onPrev: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onToggleSpeedTray: () -> Unit,
+    onNext: () -> Unit,
+    onEnterFocus: () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val iconTint = MaterialTheme.colorScheme.onSurface
+    val favTint = if (isFavourite) style.heartColor else iconTint
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (autoScrollRunning && !autoScrollOpen) {
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                modifier = Modifier
+                    .padding(bottom = 4.dp)
+                    .clip(RoundedCornerShape(50))
+                    .clickable(onClick = onToggleSpeedTray),
+            ) {
+                Text(
+                    text = if (countdownSec > 0) "Starting in ${countdownSec}s · Speed" else "Auto-scroll ${speedMultiplier}x · Adjust",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                )
+            }
+        }
+
+        when (dockStyle) {
+            LyricsPlayerDockStyle.FLOATING_GLASS -> {
+                val pillShape = RoundedCornerShape(50)
+                Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = pillShape,
+                                fillColor = style.navBg,
+                                borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
+                                borderColor = style.navBorder,
+                                cornerRadiusForClay = 28.dp,
+                            )
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
+                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
+                        }
+                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        AutoScrollPlayButton(
+                            playButtonStyle = playButtonStyle,
+                            isPlaying = autoScrollRunning && countdownSec == 0,
+                            contentDescription = playContentDescription,
+                            onClick = onTogglePlay,
+                            onLongClick = onToggleSpeedTray,
+                        )
+                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
+                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+            LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(46.dp)
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = CircleShape,
+                                fillColor = style.navBg,
+                                borderWidth = 1.dp,
+                                borderColor = style.navBorder,
+                                cornerRadiusForClay = 23.dp,
+                            )
+                            .clickable(onClick = onToggleFavourite),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
+                    }
+                    Row(
+                        modifier = Modifier
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = RoundedCornerShape(50),
+                                fillColor = style.navBg,
+                                borderWidth = 1.dp,
+                                borderColor = style.navBorder,
+                                cornerRadiusForClay = 26.dp,
+                            )
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = onPrev, modifier = Modifier.size(38.dp)) {
+                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(24.dp))
+                        }
+                        AutoScrollPlayButton(
+                            playButtonStyle = playButtonStyle,
+                            isPlaying = autoScrollRunning && countdownSec == 0,
+                            contentDescription = playContentDescription,
+                            onClick = onTogglePlay,
+                            onLongClick = onToggleSpeedTray,
+                        )
+                        IconButton(onClick = onNext, modifier = Modifier.size(38.dp)) {
+                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(24.dp))
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(46.dp)
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = CircleShape,
+                                fillColor = style.navBg,
+                                borderWidth = 1.dp,
+                                borderColor = style.navBorder,
+                                cornerRadiusForClay = 23.dp,
+                            )
+                            .clickable(onClick = onEnterFocus),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
+            LyricsPlayerDockStyle.NEO_BRUTAL -> {
+                val brutalShape = RoundedCornerShape(8.dp)
+                val inkColor = if (style.isDark) Color(0xFFF8FAFC) else Color(0xFF0F172A)
+                Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(brutalShape)
+                            .background(inkColor),
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(brutalShape)
+                            .background(style.cardBg)
+                            .border(2.dp, inkColor, brutalShape)
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
+                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
+                        }
+                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        AutoScrollPlayButton(
+                            playButtonStyle = playButtonStyle,
+                            isPlaying = autoScrollRunning && countdownSec == 0,
+                            contentDescription = playContentDescription,
+                            onClick = onTogglePlay,
+                            onLongClick = onToggleSpeedTray,
+                        )
+                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
+                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+            LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {
+                Column(Modifier.fillMaxWidth()) {
+                    HorizontalDivider(
+                        thickness = 0.75.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
+                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
+                        }
+                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        AutoScrollPlayButton(
+                            playButtonStyle = playButtonStyle,
+                            isPlaying = autoScrollRunning && countdownSec == 0,
+                            contentDescription = playContentDescription,
+                            onClick = onTogglePlay,
+                            onLongClick = onToggleSpeedTray,
+                        )
+                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
+                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
+                        }
+                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
+                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AutoScrollPlayButton(
+    playButtonStyle: PlayButtonStyle,
+    isPlaying: Boolean,
+    contentDescription: String,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    val playIcon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
+
+    when (playButtonStyle) {
+        PlayButtonStyle.SPOTIFY_CIRCLE -> {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(style.pillActiveBg)
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = playIcon,
+                    contentDescription = contentDescription,
+                    tint = style.pillActiveText,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+        }
+        PlayButtonStyle.APPLE_GLASS_ORB -> {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                primary.copy(alpha = 0.24f),
+                                primary.copy(alpha = 0.10f),
+                            ),
+                        ),
+                    )
+                    .border(
+                        width = 1.5.dp,
+                        brush = Brush.verticalGradient(
+                            listOf(
+                                Color.White.copy(alpha = if (style.isDark) 0.55f else 0.95f),
+                                primary.copy(alpha = 0.45f),
+                            ),
+                        ),
+                        shape = CircleShape,
+                    )
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = playIcon,
+                    contentDescription = contentDescription,
+                    tint = primary,
+                    modifier = Modifier.size(25.dp),
+                )
+            }
+        }
+        PlayButtonStyle.SQUIRCLE_STUDIO -> {
+            val squircle = RoundedCornerShape(13.dp)
+            val fill = if (style.isDark) Color(0xFF1E293B) else Color(0xFF0F172A)
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(squircle)
+                    .background(fill)
+                    .border(1.5.dp, primary.copy(alpha = 0.75f), squircle)
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = playIcon,
+                    contentDescription = contentDescription,
+                    tint = Color.White,
+                    modifier = Modifier.size(25.dp),
+                )
+            }
+        }
+        PlayButtonStyle.NEON_VINYL -> {
+            Box(
+                modifier = Modifier
+                    .size(46.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF090D16))
+                    .border(
+                        width = 2.dp,
+                        brush = Brush.sweepGradient(
+                            listOf(
+                                primary,
+                                Color(0xFF38BDF8),
+                                Color(0xFFA855F7),
+                                primary,
+                            ),
+                        ),
+                        shape = CircleShape,
+                    )
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .border(0.75.dp, Color.White.copy(alpha = 0.18f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = playIcon,
+                        contentDescription = contentDescription,
+                        tint = Color(0xFF38BDF8),
+                        modifier = Modifier.size(23.dp),
                     )
                 }
             }
