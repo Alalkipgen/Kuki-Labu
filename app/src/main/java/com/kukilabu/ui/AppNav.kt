@@ -63,7 +63,9 @@ import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.search.SearchScreen
 import com.kukilabu.ui.setlists.SetlistDetailScreen
 import com.kukilabu.ui.setlists.SetlistsScreen
+import com.kukilabu.ui.settings.FontStudioScreen
 import com.kukilabu.ui.settings.SettingsScreen
+import com.kukilabu.ui.settings.UiStyleStudioScreen
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.DockKind
@@ -80,6 +82,8 @@ object Routes {
     const val SEARCH = "search"
     const val FAVOURITES = "favourites"
     const val SETTINGS = "settings"
+    const val UI_STYLE_STUDIO = "settings/ui-style-studio"
+    const val FONT_STUDIO = "settings/font-studio"
     const val SETLISTS = "setlists"
     const val SETLIST = "setlist/{setlistId}"
     fun setlist(setlistId: Long) = "setlist/$setlistId"
@@ -188,7 +192,26 @@ fun AppNav(
                         FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
                     }
                     composable(Routes.SETTINGS) {
-                        SettingsScreen(container, settings)
+                        SettingsScreen(
+                            container = container,
+                            settings = settings,
+                            onOpenStyleStudio = { nav.navigate(Routes.UI_STYLE_STUDIO) },
+                            onOpenFontStudio = { nav.navigate(Routes.FONT_STUDIO) },
+                        )
+                    }
+                    composable(Routes.UI_STYLE_STUDIO) {
+                        UiStyleStudioScreen(
+                            container = container,
+                            settings = settings,
+                            onBack = { nav.popBackStack() },
+                        )
+                    }
+                    composable(Routes.FONT_STUDIO) {
+                        FontStudioScreen(
+                            container = container,
+                            settings = settings,
+                            onBack = { nav.popBackStack() },
+                        )
                     }
                     composable(
                         Routes.READER,
