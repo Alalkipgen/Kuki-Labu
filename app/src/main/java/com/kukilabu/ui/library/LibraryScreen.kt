@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.DailyHymn
+import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
@@ -85,7 +86,9 @@ import com.kukilabu.ui.components.HymnListRow
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
@@ -155,6 +158,8 @@ fun LibraryScreen(
     }
 
     val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+    val variants = LocalUiVariants.current
 
     Column(
         modifier = Modifier
@@ -203,7 +208,7 @@ fun LibraryScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 Box {
                     StyledCircleIconButton(
-                        icon = Icons.Filled.SwapVert,
+                        icon = icons.sort,
                         contentDescription = if (sortAlpha) {
                             stringResource(R.string.library_sort_number)
                         } else {
@@ -302,13 +307,13 @@ fun LibraryScreen(
                     }
                 }
                 StyledCircleIconButton(
-                    icon = Icons.Filled.Tag,
+                    icon = icons.jumpTag,
                     contentDescription = stringResource(R.string.library_go_to_number),
                     onClick = { showJump = true },
                 )
                 val setlistsLabel = stringResource(R.string.library_setlists)
                 StyledCircleIconButton(
-                    icon = Icons.AutoMirrored.Filled.QueueMusic,
+                    icon = icons.setlists,
                     contentDescription = setlistsLabel,
                     onClick = onOpenSetlists,
                     modifier = Modifier.semantics { text = AnnotatedString(setlistsLabel) },
@@ -325,11 +330,15 @@ fun LibraryScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(
-                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else 7.dp,
+                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else when (variants.listDensity) {
+                        ListDensityVariant.COMPACT -> 4.dp
+                        ListDensityVariant.BALANCED -> 7.dp
+                        ListDensityVariant.COZY -> 11.dp
+                    },
                 ),
             ) {
                 val daily = dailyHymn
-                if (daily != null) {
+                if (variants.showHymnOfDay && daily != null) {
                     item(key = "daily_hymn") {
                         DailyHymnHeroCard(
                             hymn = daily,
@@ -338,7 +347,7 @@ fun LibraryScreen(
                     }
                 }
 
-                if (recent.isNotEmpty()) {
+                if (variants.showRecentlyViewed && recent.isNotEmpty()) {
                     item(key = "recent_strip") {
                         RecentlyViewedStrip(
                             recent = recent,
@@ -392,7 +401,7 @@ private fun RecentlyViewedStrip(
             modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
         ) {
             Icon(
-                imageVector = Icons.Filled.History,
+                imageVector = LocalAppIcons.current.history,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
                 modifier = Modifier.size(13.dp),
@@ -575,7 +584,7 @@ private fun DailyHymnHeroCard(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            imageVector = LocalAppIcons.current.arrowForward,
                             contentDescription = null,
                             tint = style.heroArrowTint,
                             modifier = Modifier.size(18.dp),

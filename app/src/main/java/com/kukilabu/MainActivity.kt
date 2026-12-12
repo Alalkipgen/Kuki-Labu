@@ -85,6 +85,7 @@ class MainActivity : ComponentActivity() {
                 choice = settings.theme,
                 systemDark = systemDark,
                 fontPreset = settings.fontPreset,
+                variantOverrides = settings.variantOverrides,
             ) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),

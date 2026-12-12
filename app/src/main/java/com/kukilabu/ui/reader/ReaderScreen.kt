@@ -89,6 +89,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -99,6 +100,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
@@ -110,7 +112,9 @@ import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
 import com.kukilabu.ui.theme.DockKind
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
@@ -348,6 +352,10 @@ fun ReaderScreen(
     }
 
     val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+    val readerLayout = LocalUiVariants.current.readerLayout
+    val isCenteredReader = readerLayout == ReaderLayoutVariant.CENTERED
+    val isFlatHeader = style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || readerLayout == ReaderLayoutVariant.BOOK_PAGE
     val actionPillShape: Shape = when (style.dockKind) {
         DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
         DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
@@ -382,7 +390,7 @@ fun ReaderScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 StyledCircleIconButton(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = icons.arrowBack,
                     contentDescription = stringResource(R.string.reader_back),
                     onClick = onBack,
                 )
@@ -414,7 +422,7 @@ fun ReaderScreen(
                             modifier = Modifier.size(38.dp),
                         ) {
                             Icon(
-                                Icons.Filled.Timer,
+                                icons.timer,
                                 contentDescription = stringResource(R.string.reader_autoscroll_toggle),
                                 tint = if (autoScrollRunning || autoScrollOpen) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.onSurface,
@@ -426,7 +434,7 @@ fun ReaderScreen(
                             modifier = Modifier.size(38.dp),
                         ) {
                             Icon(
-                                Icons.Filled.Fullscreen,
+                                icons.fullscreen,
                                 contentDescription = stringResource(R.string.reader_focus_enter),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp),
@@ -438,7 +446,7 @@ fun ReaderScreen(
                                 modifier = Modifier.size(38.dp),
                             ) {
                                 Icon(
-                                    Icons.Filled.Share,
+                                    icons.share,
                                     contentDescription = stringResource(R.string.reader_share),
                                     tint = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp),
@@ -476,7 +484,7 @@ fun ReaderScreen(
                             modifier = Modifier.size(38.dp),
                         ) {
                             Icon(
-                                Icons.AutoMirrored.Filled.PlaylistAdd,
+                                icons.playlistAdd,
                                 contentDescription = stringResource(R.string.reader_add_to_setlist),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp),
@@ -487,7 +495,7 @@ fun ReaderScreen(
                             modifier = Modifier.size(38.dp),
                         ) {
                             Icon(
-                                if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                                if (fav) icons.favourites else icons.favouriteBorder,
                                 contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
                                 tint = if (fav) style.heartColor else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp),
@@ -594,7 +602,7 @@ fun ReaderScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .then(
-                                        if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                                        if (isFlatHeader) {
                                             Modifier.padding(vertical = 4.dp)
                                         } else {
                                             Modifier
@@ -608,12 +616,15 @@ fun ReaderScreen(
                                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                                         },
                                     ),
+                                horizontalAlignment = if (isCenteredReader) Alignment.CenterHorizontally else Alignment.Start,
                             ) {
                                 Text(
                                     text = "${e.number}. ${e.text.title}",
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
+                                    modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
                                 )
                                 val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                                 val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
@@ -642,7 +653,7 @@ fun ReaderScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.MusicNote,
+                                            imageVector = icons.musicNote,
                                             contentDescription = null,
                                             tint = style.badgeText,
                                             modifier = Modifier.size(14.dp),
@@ -659,7 +670,7 @@ fun ReaderScreen(
                                 }
                             }
                         }
-                        if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                        if (isFlatHeader) {
                             Spacer(Modifier.height(4.dp))
                             HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
                         }
@@ -693,6 +704,7 @@ fun ReaderScreen(
                                         },
                                     )
                                 },
+                            horizontalAlignment = if (isCenteredReader) Alignment.CenterHorizontally else Alignment.Start,
                         ) {
                             // Crisp Verse Number Badge
                             Box(
@@ -721,6 +733,8 @@ fun ReaderScreen(
                                     fontSize = textSize,
                                     lineHeight = lineHeight,
                                     color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
+                                    modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
                                 )
                             }
                         }
@@ -775,7 +789,12 @@ fun ReaderScreen(
                                             .fillMaxHeight()
                                             .background(Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd))),
                                     )
-                                    Column(Modifier.padding(horizontal = 14.dp, vertical = 11.dp)) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 14.dp, vertical = 11.dp),
+                                        horizontalAlignment = if (isCenteredReader) Alignment.CenterHorizontally else Alignment.Start,
+                                    ) {
                                         Box(
                                             modifier = Modifier
                                                 .clip(solfaPillShape)
@@ -798,6 +817,8 @@ fun ReaderScreen(
                                                 fontSize = textSize,
                                                 lineHeight = lineHeight,
                                                 color = MaterialTheme.colorScheme.onSurface,
+                                                textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
+                                                modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
                                             )
                                         }
                                     }
