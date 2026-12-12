@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,4 +65,8 @@ class ShortcutFavouritesDeepLinkTest {
 /** The intent a launcher shortcut fires for [uri]. */
 private fun shortcutIntent(uri: String): Intent =
     Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-        .setClassName("com.kukilabu.app", "com.kukilabu.MainActivity")
+        // The package differs per build type (debug has the .dev suffix).
+        .setClassName(
+            InstrumentationRegistry.getInstrumentation().targetContext.packageName,
+            "com.kukilabu.MainActivity",
+        )

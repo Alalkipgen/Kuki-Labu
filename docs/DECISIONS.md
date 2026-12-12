@@ -101,6 +101,8 @@ docs/PLAN.md §2.
   unsettled books and their exclusive songs. Releases are cut by the
   release workflow, which always passes the property; a local release
   build without it packs everything and must not be distributed.
+  *Superseded in part by D-27: the property is gone and every release
+  variant is settled-only.*
 - **D-22 (2026-12-02)** Room 3.0 migration is its own gated phase
   (Plan v3, Phase 8), not a drive-by upgrade. Room 3.0 is stable
   (3.0.3), but the migration renames artifacts to androidx.room3, makes
@@ -143,3 +145,20 @@ docs/PLAN.md §2.
   has no Room/DAO imports), and `release` builds enable R8
   (`isMinifyEnabled = true`, `isShrinkResources = true`) with explicit
   keep rules in `app/proguard-rules.pro`.
+- **D-27 (2026-12-12)** Containment of unsettled content. The public
+  Pages site and 170 public CI artifacts (debug and test-release APKs)
+  carried all three unsettled books. Response: (1) the hymn pack is
+  generated per variant under `app/build/generated/hymnpack/<variant>/`
+  and is no longer committed; every release variant packs with
+  `--release` automatically, so even a plain local `assembleRelease`
+  is settled-only; (2) debug builds use the application ID suffix
+  `.dev`, so a full-corpus dev build can never update, or be updated
+  by, a production install; (3) public CI uploads no APKs, and the
+  remaining artifacts keep 7 days; full-corpus test builds are built
+  locally as the `.dev` app and stay on the owner's devices; (4) the
+  release workflow checks the pack inside the built APK
+  (`tool/check_release_pack.py`), and CI proves the release rule on a
+  mixed fixture (`tool/test_release_rule.py`); (5) Pages deploys an
+  empty pack only on an explicit owner dispatch (`holding=true`); push
+  deploys stay strict. Whether the repository itself should keep the
+  texts public (and its history) is an open owner decision.

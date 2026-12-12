@@ -11,9 +11,12 @@ feature names.
    another app, in any form, under any filename.
 2. A book whose rightsStatus is not "permission" or "public-domain" is
    never bundled in a release build. The release rule is exclusion:
-   unsettled books may live in the repo; release builds pack with
-   `-PreleasePack` and leave them out (docs/DECISIONS.md). Do not
-   bypass it, and do not make unsettled books a build error either.
+   unsettled books may live in the repo; every release variant packs
+   with `--release` automatically and leaves them out (docs/DECISIONS.md
+   D-21, D-27). Do not bypass it, and do not make unsettled books a
+   build error either. The pack is generated per variant under
+   `app/build/`; never commit a pack that contains unsettled books, and
+   never upload an APK built from one from this public repository.
 3. Hymn IDs are stable forever: never reused, never renumbered. A
    withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
    carry placeholder `draft-…` IDs; the editor assigns the permanent

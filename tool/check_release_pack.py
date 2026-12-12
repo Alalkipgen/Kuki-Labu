@@ -1,44 +1,73 @@
 #!/usr/bin/env python3
-"""Fail if a packed hymn pack contains zero songs.
+"""Check a release hymn pack, or the pack inside a built APK/AAB.
 
-Release builds pack with --release, which excludes books whose rights
-are not settled (the release rule, see docs/DECISIONS.md). Unsettled
-books living in the repo are fine and must never be an error by
-themselves — but a release whose pack ends up empty would ship an
-empty hymn book, and nothing else in the pipeline notices. The release
-workflow runs this guard on the release pack before building, so a
-tag cut before any book's rights are settled fails loudly instead.
+Release variants pack with --release, which excludes books whose rights are
+not settled (the release rule, docs/DECISIONS.md D-21/D-27). This guard is
+defence in depth on what actually ships:
 
-Usage: python3 tool/check_release_pack.py [pack.json]
-Default path: app/src/main/assets/hymns-pack.json
-Exit 0 = pack has at least one song; exit 1 = empty or unreadable.
+- every book in the pack must be settled ("permission" or "public-domain");
+- the pack must contain at least one song, unless --allow-empty is given
+  (CI uses that to check the release variant before any book is settled).
+
+The input may be a pack JSON file, or an .apk/.aab: the pack is then read
+from assets/hymns-pack.json (APK) or base/assets/hymns-pack.json (AAB).
+
+Usage: python3 tool/check_release_pack.py [PACK.json|APP.apk|APP.aab] [--allow-empty]
+Default path: app/build/generated/hymnpack/release/hymns-pack.json
+Exit 0 = pass; exit 1 = fail or unreadable; exit 2 = usage error.
 """
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = ROOT / "app" / "src" / "main" / "assets" / "hymns-pack.json"
+DEFAULT = ROOT / "app" / "build" / "generated" / "hymnpack" / "release" / "hymns-pack.json"
+SETTLED = {"permission", "public-domain"}
+ARCHIVE_ENTRIES = ("assets/hymns-pack.json", "base/assets/hymns-pack.json")
 
 
-def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
+def read_pack(path: Path) -> dict:
+    if path.suffix.lower() in (".apk", ".aab"):
+        with zipfile.ZipFile(path) as archive:
+            names = set(archive.namelist())
+            for entry in ARCHIVE_ENTRIES:
+                if entry in names:
+                    return json.loads(archive.read(entry).decode("utf-8"))
+        raise ValueError(f"no hymns-pack.json inside {path.name}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv if a != "--allow-empty"]
+    allow_empty = len(args) != len(argv)
+    if len(args) > 1 or any(a.startswith("--") for a in args):
+        print(__doc__.strip().splitlines()[-4], file=sys.stderr)
+        return 2
+    path = Path(args[0]) if args else DEFAULT
     try:
-        pack = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as e:
+        pack = read_pack(path)
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
         print(f"check_release_pack: cannot read pack {path}: {e}", file=sys.stderr)
         return 1
     books = pack.get("books") or []
     songs = pack.get("songs") or []
     print(f"check_release_pack: {path} has {len(books)} books, {len(songs)} songs")
-    if not songs:
+    failed = False
+    unsettled = [f"{b.get('id', '?')} ({b.get('rightsStatus')!r})"
+                 for b in books if b.get("rightsStatus") not in SETTLED]
+    if unsettled:
+        print("check_release_pack: FAIL — books whose rights are not settled are in "
+              f"the pack: {', '.join(unsettled)}", file=sys.stderr)
+        failed = True
+    if not songs and not allow_empty:
         print("check_release_pack: FAIL — the pack contains zero songs; "
               "a release built from it would be an empty hymn book. "
               "Settle at least one book's rights before tagging a release "
               "(see docs/DECISIONS.md).", file=sys.stderr)
-        return 1
-    return 0
+        failed = True
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))
