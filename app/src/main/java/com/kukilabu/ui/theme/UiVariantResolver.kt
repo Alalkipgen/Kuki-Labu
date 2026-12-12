@@ -45,6 +45,14 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
                 cardBorderWidth = 2.25.dp,
                 brutalShadow = if (spec.isDark) spec.colors.primary.copy(alpha = 0.75f) else Color(0xFF111111),
             )
+            CardStyleOverride.GRADIENT_GLOW -> spec.copy(
+                surfaceKind = SurfaceKind.LINEAR_SHEEN,
+                cardBg = if (spec.isDark) spec.colors.primary.copy(alpha = 0.16f) else spec.colors.primary.copy(alpha = 0.08f),
+                cardBorder = spec.colors.primary.copy(alpha = if (spec.isDark) 0.55f else 0.35f),
+                cardBorderWidth = 1.35.dp,
+                brutalShadow = null,
+                cardRadius = 20.dp,
+            )
             CardStyleOverride.EDITORIAL_FLAT -> spec.copy(
                 surfaceKind = SurfaceKind.EDITORIAL_FLAT,
                 cardBg = spec.canvasBg,
@@ -107,7 +115,7 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
             pillActiveText = onAccent,
             heroArrowBg = effectiveAccent,
             heroArrowTint = onAccent,
-            heroSubtitle = if (spec.isDark) effectiveAccent else effectiveAccent,
+            heroSubtitle = effectiveAccent,
             badgeBg = if (spec.badgeBg == Color.Transparent) Color.Transparent else softContainer,
             badgeText = effectiveAccent,
             badgeBorder = if (spec.badgeBorder != null) softBorder else null,
@@ -165,7 +173,7 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
             DockStyleOverride.GLASS_PILL -> spec.copy(dockKind = DockKind.GLASS_PILL)
             DockStyleOverride.STANDARD_PILL -> spec.copy(dockKind = DockKind.STANDARD_PILL)
             DockStyleOverride.FLAT_EDITORIAL -> spec.copy(dockKind = DockKind.FLAT_EDITORIAL)
-            DockStyleOverride.ICON_ONLY -> spec // Handled by DockTabRow via LocalUiVariants
+            DockStyleOverride.ICON_ONLY -> spec
         }
     }
 
