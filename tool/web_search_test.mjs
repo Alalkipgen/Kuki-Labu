@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { buildIndex, searchEntries } = require('../web-pwa/app.js');
 
-const packPath = process.argv[2] || new URL('../app/src/main/assets/hymns-pack.json', import.meta.url);
+const packPath = process.argv[2] || new URL('../app/build/generated/hymnpack/debug/hymns-pack.json', import.meta.url);
 const pack = JSON.parse(readFileSync(packPath, 'utf8'));
 const index = buildIndex(pack);
 

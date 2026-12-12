@@ -11,7 +11,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 |-------|------|-------|---------------------|
 | Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist DAO behaviour itself is covered only via domain rules, not against a real database |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
-| Pack freshness | Committed `hymns-pack.json` matches `data/` | CI step (regenerate + `git diff --exit-code`) | **Armed** (2026-12-02) |
+| Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed |
 | Lint | Android lint, errors fail the build | CI `gradle lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `gradle test`, 43 queries against the real development corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Limits: the SQLite FTS step is emulated — see §2 |
 | Instrumented (Compose UI + on-device data) | Compose UI smoke (Library → Reader → Favourites, incl. favourite persistence); golden queries through the real on-device FTS path (see §2); malformed-pack last-known-good safety; reader action semantics | `app/src/androidTest` on API 24 + 36 emulators | **Armed** (2026-12-02) — four tests run in the CI `ui-tests` jobs. Compose StateFlows now use lifecycle-aware collection (2026-12-05), `PackImportSafetyTest` verifies malformed input is rejected before it can replace the current content (2026-12-06), instrumented tests use the non-deprecated Compose v2 Android rule (2026-12-06), and the reader smoke asserts spoken Back, Share, Add-to-setlist, favourite, and setlist run actions. Still uncovered from the original list: reader clipping at max text + 200% font scale, the 600-item scroll test (waits on the spike corpus), and the number-jump flow |
@@ -83,23 +83,26 @@ non-empty verses; writer/composer person-object shape (D-20);
 be at proofread 2. Exit 0 = clean; warnings never fail.
 
 `tool/pack_data.py` always validates first and refuses to pack a
-broken corpus. Release packs (`--release`, via `-PreleasePack` in
-Gradle) exclude unsettled books and songs only they reference.
+broken corpus. Release packs (`--release`, used automatically by
+every release variant since D-27) exclude unsettled books and songs
+only they reference.
 
 ## 4. CI pipeline (as it actually runs)
 
 **ci.yml** (push to main + PRs):
 1. `validate_data.py`
-2. Pack freshness: regenerate + diff
-3. `gradle lint test assembleDebug`
-4. Upload `app/schemas/` as the `room-schemas` artifact
+2. Release rule on a mixed fixture (`tool/test_release_rule.py`)
+3. `gradle lint test assembleDebug packReleaseHymns`, then
+   `check_release_pack.py --allow-empty` on the release variant pack
+4. Upload `app/schemas/` as the `room-schemas` artifact (7 days). No
+   APK is uploaded (D-27)
 5. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
    `gradle connectedDebugAndroidTest` — runs the instrumented suite
    in §1 (armed 2026-12-02; before that the suite was empty and
    these jobs passed vacuously)
 
 **release.yml** (tag `v*`): validate → `gradle test` → decode keystore
-→ `gradle assembleRelease -PreleasePack` → release notes extracted
+→ `gradle assembleRelease` → shipped-pack check on the APK → release notes extracted
 from CHANGELOG.md → SHA-256 → draft GitHub Release. The owner
 publishes the draft after the device pass (§5).
 

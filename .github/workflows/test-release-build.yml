@@ -1,4 +1,8 @@
 name: Test Release Build
+# Disabled in the repository settings (2026-12-12). Since D-27 a release
+# build always packs settled books only, so this can no longer produce a
+# full-corpus APK; full-corpus test builds are built locally as the .dev
+# debug app and never uploaded from this public repository.
 on:
   workflow_dispatch:
 jobs:
@@ -15,7 +19,7 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.jks"
-      - name: Build signed release APK (all hymns)
+      - name: Build signed release APK (settled books only)
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -27,3 +31,4 @@ jobs:
         with:
           name: kuki-labu-test-release-apk
           path: app/build/outputs/apk/release/*.apk
+          retention-days: 7

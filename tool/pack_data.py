@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Pack data/ into app/src/main/assets/hymns-pack.json (docs/PLAN.md §4.2).
+"""Pack data/ into a hymns-pack.json (docs/PLAN.md §4.2).
+
+The app build calls this per variant (Gradle tasks pack<Variant>Hymns write
+under app/build/generated/hymnpack/); run by hand it writes build/hymns-pack.json
+unless --output is given. Nothing is written into src/ (docs/DECISIONS.md D-27).
 
 Runs validate_data.py first and refuses to pack a broken corpus.
 With --release, books whose rights are not settled are excluded
@@ -12,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-DEFAULT_OUT = ROOT / "app" / "src" / "main" / "assets" / "hymns-pack.json"
+DEFAULT_OUT = ROOT / "build" / "hymns-pack.json"
 SETTLED = {"permission", "public-domain"}
 
 

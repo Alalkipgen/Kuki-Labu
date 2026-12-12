@@ -22,8 +22,8 @@ jobs:
         # rights are settled yet, and without this step the tag would
         # silently ship a hymn book with zero hymns.
         run: |
-          python3 tool/pack_data.py --release
-          python3 tool/check_release_pack.py app/src/main/assets/hymns-pack.json
+          python3 tool/pack_data.py --release --output "$RUNNER_TEMP/release-pack.json"
+          python3 tool/check_release_pack.py "$RUNNER_TEMP/release-pack.json"
       - name: Unit tests
         run: gradle test
       - name: Decode keystore
@@ -36,7 +36,14 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease -PreleasePack
+        run: gradle assembleRelease
+      # Defence in depth: check the pack inside the APK that will ship,
+      # not just the pack we generated before the build (D-27).
+      - name: Check the shipped pack
+        run: |
+          for apk in app/build/outputs/apk/release/*.apk; do
+            python3 tool/check_release_pack.py "$apk"
+          done
       - name: Release notes from CHANGELOG
         run: |
           python3 - <<'PY'
