@@ -292,4 +292,13 @@ docs/PLAN.md §2.
   Back button instead of "Loading…" for ever; a failed read shows its
   reason, also with Back. History is recorded only for hymns that
   opened. Proven by `ReaderNotFoundTest`.
+- **D-36 (2026-12-12)** Sliders save once, on release. `StyledSlider`
+  gained `onValueChangeFinished` (tap up, drag end or cancel); the
+  settings sliders (text size, line spacing, auto-scroll duration) and
+  the reader's per-song duration keep the dragged value in local state
+  and write the preferences once, instead of one DataStore write — and
+  one full settings re-emission to every screen — per drag frame. The
+  value pill follows the finger; the reader picks the new size up on
+  release. Splitting settings into smaller flows and blur defaults wait
+  for measurements on low-end devices.
 

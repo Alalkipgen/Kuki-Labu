@@ -43,6 +43,12 @@ fun StyledSlider(
     modifier: Modifier = Modifier,
     steps: Int = 0,
     sliderStyle: SliderStyleVariant = LocalUiVariants.current.sliderStyle,
+    /**
+     * Called once when a tap or drag ends. Callers that persist a setting
+     * keep the dragged value in local state and save it here, so a drag
+     * writes the preferences file once instead of on every frame.
+     */
+    onValueChangeFinished: (() -> Unit)? = null,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
@@ -52,6 +58,7 @@ fun StyledSlider(
     val thumbSurface = if (style.isDark) Color(0xFF0F172A) else Color.White
 
     val currentOnValueChange by rememberUpdatedState(onValueChange)
+    val currentOnFinished by rememberUpdatedState(onValueChangeFinished)
     val currentRange by rememberUpdatedState(valueRange)
     val currentSteps by rememberUpdatedState(steps)
     var widthPx by remember { mutableFloatStateOf(1f) }
@@ -83,10 +90,14 @@ fun StyledSlider(
             .pointerInput(Unit) {
                 detectTapGestures { offset ->
                     currentOnValueChange(mapOffsetToValue(offset.x))
+                    currentOnFinished?.invoke()
                 }
             }
             .pointerInput(Unit) {
-                detectHorizontalDragGestures { change, _ ->
+                detectHorizontalDragGestures(
+                    onDragEnd = { currentOnFinished?.invoke() },
+                    onDragCancel = { currentOnFinished?.invoke() },
+                ) { change, _ ->
                     change.consume()
                     currentOnValueChange(mapOffsetToValue(change.position.x))
                 }
