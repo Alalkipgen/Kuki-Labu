@@ -49,9 +49,10 @@ class ReaderArmingTest {
     fun readerAtMaxTextAndFontScaleStillShowsTheHymn() {
         val app = ApplicationProvider.getApplicationContext<KukiLabuApp>()
         val container = app.container
-        // Same first-launch import MainActivity performs.
         runBlocking {
-            container.importBundledPackIfChanged()
+            // The same once-per-process import MainActivity starts (D-32).
+            val startup = container.awaitStartupImport()
+            org.junit.Assert.assertNull("startup import failed", startup.importError)
         }
         // Probe the data load on its own: the reader can only show
         // what the repository returns for this key.

@@ -24,6 +24,7 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
+import kotlin.coroutines.cancellation.CancellationException
 
 sealed interface UpdateCheckResult {
     data object UpToDate : UpdateCheckResult
@@ -76,6 +77,8 @@ class AppUpdater(
                 UpdateCheckResult.Offline
             } catch (e: SecurityException) {
                 UpdateCheckResult.Error(e.message ?: "Blocked untrusted host.")
+            } catch (e: CancellationException) {
+                throw e // a closed dialog cancels the check; never report it as an error
             } catch (e: Exception) {
                 UpdateCheckResult.Error(e.message ?: "Update check failed.")
             }
@@ -98,6 +101,8 @@ class AppUpdater(
                 ?: return@withContext UpdateDownloadResult.MissingChecksum
         } catch (_: IOException) {
             return@withContext UpdateDownloadResult.Offline
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             return@withContext UpdateDownloadResult.Failed(e.message ?: "Checksum fetch failed.")
         }
@@ -161,6 +166,8 @@ class AppUpdater(
             }
         } catch (_: IOException) {
             UpdateDownloadResult.Offline
+        } catch (e: CancellationException) {
+            throw e // cancelled download: the finally block still discards the partial APK
         } catch (e: Exception) {
             UpdateDownloadResult.Failed(e.message ?: "Download failed.")
         } finally {

@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,12 +30,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.di.StartupState
 import com.kukilabu.ui.AppNav
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.isDarkStyle
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private var pendingDeepLink by mutableStateOf<Intent?>(null)
@@ -45,6 +43,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as KukiLabuApp).container
+        // Once per process, in the app scope (D-32): a rotation mid-import
+        // neither cancels it nor starts it again.
+        container.startStartupImport()
         pendingDeepLink = intent?.takeIf { it.data != null }?.also {
             setIntent(Intent(Intent.ACTION_MAIN))
         }
@@ -53,7 +54,7 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = UserSettings())
             val systemDark = isSystemInDarkTheme()
             val darkTheme = isDarkStyle(settings.uiStyle, settings.theme, systemDark)
-            var ready by remember { mutableStateOf(false) }
+            val startup by container.startup.collectAsStateWithLifecycle()
 
             LaunchedEffect(darkTheme) {
                 val barStyle = if (darkTheme) {
@@ -62,17 +63,6 @@ class MainActivity : ComponentActivity() {
                     SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 }
                 enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
-            }
-
-            LaunchedEffect(Unit) {
-                withContext(Dispatchers.IO) {
-                    try {
-                        container.importBundledPackIfChanged()
-                    } catch (e: Exception) {
-                        container.importError = e.message ?: e.javaClass.simpleName
-                    }
-                }
-                ready = true
             }
 
             KukiLabuTheme(
@@ -86,7 +76,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = LocalAppStyle.current.canvasBg,
                 ) {
-                    if (ready) {
+                    if (startup is StartupState.Ready) {
                         AppNav(
                             container = container,
                             settings = settings,
