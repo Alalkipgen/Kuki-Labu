@@ -163,8 +163,7 @@ class HymnRepository(
         if (hits.isEmpty()) {
             // Phrase loosening (docs/PLAN.md §3): when the exact
             // phrase occurs nowhere, fall back to hymns containing
-            // every query word somewhere in the text — the web
-            // search's long-standing behaviour. It runs only when
+            // every query word somewhere in the text. It runs only when
             // the phrase result is empty, so phrase hits are never
             // reordered or extended (the golden set's exact-top-3
             // gate relies on that).

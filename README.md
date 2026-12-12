@@ -1,6 +1,6 @@
 # Kuki-Labu
 
-A free, offline-first Kuki (Thadou) hymn book for Android (plus a lightweight companion Web PWA).
+A free, offline-first Kuki (Thadou) hymn book for Android.
 
 - Browse by book and number, jump straight to a hymn by its number,
   search any lyric line — all fully offline, made for old phones.
@@ -12,8 +12,9 @@ A free, offline-first Kuki (Thadou) hymn book for Android (plus a lightweight co
   setlists never need a connection.
 
 **Status:** active development. The Android app (library, reader, search,
-favourites, history, setlists + run mode, settings) and companion Web PWA
-are built and CI-verified. The repository currently includes **755 hymns**
+favourites, history, setlists + run mode, settings) is built and
+CI-verified. The companion web version (PWA) was discontinued on
+2026-12-12 (docs/DECISIONS.md, D-37). The repository currently includes **755 hymns**
 across three books (`Houbungla` 517, `Ladeilhen` 219, `Lachom` 19) while
 rights clearance and Dual-Audience Youth/Worship upgrades progress — see
 [docs/PLAN.md](docs/PLAN.md).

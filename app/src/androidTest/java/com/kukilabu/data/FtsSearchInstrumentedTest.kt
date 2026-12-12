@@ -212,7 +212,7 @@ class FtsSearchInstrumentedTest {
         // Book B has no such phrase, but every word: the fallback runs inside B.
         assertEquals(listOf("book-b"), repository.search("pathen lungset", "book-b").map { it.summary.bookId })
         // Book C: "kapathen" ends one line and "lungset" starts the next; the
-        // phrase still matches across the break, like the PWA.
+        // phrase still matches across the break.
         assertEquals(listOf("book-c"), repository.search("kapathen lungset").map { it.summary.bookId })
         // A filter with neither the phrase nor every word returns nothing.
         assertTrue(repository.search("kapathen lungset", "book-a").isEmpty())

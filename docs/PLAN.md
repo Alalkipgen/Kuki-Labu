@@ -36,7 +36,7 @@
 | Storage & Search | Room `2.8.5`, `sqlite-bundled-android 2.7.1` (FTS5 trigram), DataStore `1.3.0` | `hymns.db` (v1) + `user.db` (v3) | 
 | Serialization & Tools | `kotlinx-serialization-json 1.13.0`, Python 3 (`tool/`) | `packData` Gradle task runs `pack_data.py` | 
 | Release Minification | `isMinifyEnabled = false` (`app/build.gradle.kts`) | **Action:** Enable R8 + ProGuard rules before v1.0 | 
-| Companion Web | `web-pwa/` (Zero-build Vanilla HTML/CSS/JS) | Shares `hymns-pack.json`; keep lightweight for iOS/Desktop | 
+| Companion Web | ~~`web-pwa/`~~ — discontinued and removed 2026-12-12 (D-37) | Android is the only front end | 
 
 ### 1.3 Features Already Built (Do Not Rebuild)
 
@@ -308,6 +308,8 @@ Settings တွင် Live Preview ပါဝင်သော **Theme Studio** ထ
 | **v2.0 (Optional Sync)** | **Supabase or Firebase (Opt-in Login)** | Free tier / Medium | Only if needed later for cross-device Favourites/Setlists sync or live worship team setlist sharing | 
 
 ### 6.2 Web PWA (`web-pwa/`) Strategy
+
+> **Discontinued 2026-12-12 (owner decision, D-37).** `web-pwa/`, the Pages workflow and the web checks were removed; GitHub Pages is unpublished. The notes below are kept as history only.
 
 * Android app တွင် Youth Themes, Auto-Scroll, Lyric Card များ ထည့်နေစဉ် Vanilla JS PWA ကို 1-to-1 feature parity လိုက်ထိန်းရန် **မလိုအပ်ပါ**။
 

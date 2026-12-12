@@ -1,5 +1,7 @@
 # Kuki-Labu Reference-Research Implementation Roadmap
 
+> **Note (2026-12-12):** the PWA was discontinued (docs/DECISIONS.md, D-37). PWA recommendations below are kept as research history only.
+
 **Date:** 2026-12-05  
 **Scope:** Offline-first Kotlin Compose Android app and vanilla PWA  
 **Evidence boundary:** This brief synthesizes only the eight supplied research results and their cited sources. Product observations are treated as patterns to consider; recommendations are implementation guidance for Kuki-Labu, not claims that the cited products require them.
