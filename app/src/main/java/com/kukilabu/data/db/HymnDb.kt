@@ -95,7 +95,7 @@ object HymnFtsSchema {
      * Room 2.8.5 does not invoke a Support `RoomDatabase.Callback` on a
      * database built with a SQLiteDriver — the on-device FTS test proved
      * it (run 46758318285: `no such table: hymns_fts` even though a
-     * callback was registered), so the old callback was removed (D-32).
+     * callback was registered), so the old callback was removed (see docs/DECISIONS.md).
      * Call it before the first write (import) and before the first MATCH
      * (search), so the triggers exist when rows land and a search on a
      * fresh database returns empty instead of throwing. `CREATE … IF NOT

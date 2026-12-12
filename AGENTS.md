@@ -12,8 +12,8 @@ feature names.
 2. A book whose rightsStatus is not "permission" or "public-domain" is
    never bundled in a release build. The release rule is exclusion:
    unsettled books may live in the repo; every release variant packs
-   with `--release` automatically and leaves them out (docs/DECISIONS.md
-   D-21, D-27). Do not bypass it, and do not make unsettled books a
+   with `--release` automatically and leaves them out (see docs/DECISIONS.md).
+   Do not bypass it, and do not make unsettled books a
    build error either. The pack is generated per variant under
    `app/build/`; never commit a pack that contains unsettled books, and
    never upload an APK built from one from this public repository.
@@ -51,8 +51,10 @@ feature names.
 - All UI strings live in res/values/strings.xml — no hardcoded UI
   text in composables.
 - No new third-party dependency without a DECISIONS.md entry.
-- No network code in v1.0 (update-check and data-packs are later,
-  separately reviewed features).
+- Network code lives only in the user-started GitHub Releases update
+  check (`data/update/AppUpdater`). No other network code, nothing in
+  the background, and no content download (data-packs is a later,
+  separately reviewed feature) without a DECISIONS.md entry.
 - Feature names in code, comments and docs — no work-label IDs
   (docs/GLOSSARY.md). Decision numbers appear only in DECISIONS.md
   and PLAN.md's decision table — never in code or build-file

@@ -66,7 +66,7 @@ data class SetlistImport(
     val unknown: List<EntryKey>,
 )
 
-/** What importing shared setlist text produced (D-31). */
+/** What importing shared setlist text produced (see docs/DECISIONS.md). */
 sealed interface SetlistImportResult {
     data class Imported(val import: SetlistImport) : SetlistImportResult
     /** The text is not a shared setlist. */

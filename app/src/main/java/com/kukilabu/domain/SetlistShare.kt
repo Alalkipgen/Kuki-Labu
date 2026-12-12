@@ -31,7 +31,7 @@ object SetlistShare {
             SharedSetlist(name, keys.map { SharedEntry(it.bookId, it.number) }),
         )
 
-    /** Shared text longer than this is rejected before parsing (D-31). */
+    /** Shared text longer than this is rejected before parsing (see docs/DECISIONS.md). */
     const val MAX_TEXT_CHARS = 64 * 1024
 
     /** A shared setlist with more distinct entries than this is rejected. */

@@ -291,7 +291,7 @@ object GitHubReleaseParser {
 
 /**
  * The identity check on a downloaded update, before the system installer
- * opens (D-34). Checksums prove the file is the one the release lists;
+ * opens (see docs/DECISIONS.md). Checksums prove the file is the one the release lists;
  * this proves the file is an update of *this* app: the same package name
  * (a different package would install as a separate app), a higher
  * versionCode, and a signer shared with the installed app. Signers are

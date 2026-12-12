@@ -15,7 +15,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Validate hymn data
         run: python3 tool/validate_data.py
-      # The app pack is generated per variant under app/build/ (D-27), so
+      # The app pack is generated per variant under app/build/ (see docs/DECISIONS.md), so
       # there is no committed copy to keep fresh. Instead, prove the release
       # rule on a mixed fixture: settled kept, unsettled excluded.
       - name: Release rule (mixed settled/unsettled fixture)

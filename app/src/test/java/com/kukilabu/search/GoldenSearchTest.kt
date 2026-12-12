@@ -78,7 +78,7 @@ class GoldenSearchTest {
     /**
      * Mirrors HymnRepository.search, with FTS selection as containment: the
      * optional book filter applies before the phrase search and before its
-     * loosened fallback, and nothing is capped before ranking (D-30).
+     * loosened fallback, and nothing is capped before ranking (see docs/DECISIONS.md).
      */
     private fun searchHits(
         corpus: List<FixtureEntry>,
@@ -169,7 +169,7 @@ class GoldenSearchTest {
     }
 
     /**
-     * D-30: broad queries are not capped before ranking, and a book filter
+     * Search correctness: broad queries are not capped before ranking, and a book filter
      * returns every match in that book (the old screen filtered the first
      * 60 FTS rows after the query, so "jesu" in Ladeilhen lost most hits).
      */
@@ -208,7 +208,7 @@ class GoldenSearchTest {
         }
     }
 
-    /** D-30: the title tier stays on top however many lyric hits follow. */
+    /** Search correctness: the title tier stays on top however many lyric hits follow. */
     @Test
     fun titleTierHitsSurviveBroadQueries() {
         val root = repoRoot()

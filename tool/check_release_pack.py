@@ -2,13 +2,13 @@
 """Check a release hymn pack, or the pack inside a built APK/AAB.
 
 Release variants pack with --release, which excludes books whose rights are
-not settled (the release rule, docs/DECISIONS.md D-21/D-27). This guard is
+not settled (the release rule, docs/DECISIONS.md). This guard is
 defence in depth on what actually ships:
 
 - every book in the pack must be settled ("permission" or "public-domain");
 - the pack must contain at least one song, unless --allow-empty is given
   (CI uses that to check the release variant before any book is settled);
-- when the sidecar hymns-pack.meta.json is present (D-32), it must describe
+- when the sidecar hymns-pack.meta.json is present, it must describe
   exactly this pack (contentHash, dataVersion, packMode, normalization,
   songCount): the app trusts it to skip re-parsing the pack at launch.
 

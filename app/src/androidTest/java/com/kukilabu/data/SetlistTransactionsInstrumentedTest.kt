@@ -29,7 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * D-31: multi-statement setlist writes are atomic. A fault is injected
+ * Setlist integrity: multi-statement setlist writes are atomic. A fault is injected
  * part-way through each write with a TEMP trigger that aborts one specific
  * statement; the setlist must then be exactly as it was before the call.
  */

@@ -26,7 +26,7 @@ fun signingValue(propKey: String, envKey: String): String? =
 // -PappVersionName=X.Y.Z (from tag vX.Y.Z) and the code is derived as
 // X*10000 + Y*100 + Z, the same shape the in-app updater parses. Local
 // builds without the property are 0.0.0 (code 1; debug shows 0.0.0-dev),
-// so they can never pass for a published release (docs/DECISIONS.md D-29).
+// so they can never pass for a published release (see docs/DECISIONS.md).
 val appVersionName: String = providers.gradleProperty("appVersionName").orNull ?: "0.0.0"
 val appVersionCode: Int = run {
     val m = Regex("""(0|[1-9]\d{0,2})\.(0|[1-9]\d?)\.(0|[1-9]\d?)""").matchEntire(appVersionName)
@@ -64,7 +64,7 @@ android {
     buildTypes {
         // Dev builds carry every book in data/, including unsettled ones, so
         // they get their own application ID: a dev build can never update a
-        // production install, or be updated by one (docs/DECISIONS.md D-27).
+        // production install, or be updated by one (see docs/DECISIONS.md).
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
@@ -149,7 +149,7 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
 }
 
-// Hymn pack: one generated asset per variant (docs/DECISIONS.md D-27).
+// Hymn pack: one generated asset per variant (see docs/DECISIONS.md).
 // Release variants always pack with --release, which excludes books whose
 // rights are not settled; no Gradle property is needed, and a plain local
 // release build is settled-only too. Debug variants pack every book for
@@ -169,7 +169,7 @@ abstract class PackHymnsTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
-    /** The pre-D-27 pack location; a stale copy there would shadow the generated pack. */
+    /** The old committed pack location; a stale copy there would shadow the generated pack. */
     @get:Internal
     abstract val legacyAsset: RegularFileProperty
 
@@ -194,7 +194,7 @@ abstract class PackHymnsTask : DefaultTask() {
                     if (releaseMode.get()) add("--release")
                     add("--output")
                     add(File(outDir, "hymns-pack.json").absolutePath)
-                    // The launch-time "already imported?" check reads this (D-32).
+                    // The launch-time "already imported?" check reads this (see docs/DECISIONS.md).
                     add("--meta")
                     add(File(outDir, "hymns-pack.meta.json").absolutePath)
                 },

@@ -30,7 +30,7 @@ class DailyHymnTest {
         assertEquals(entries.toSet(), picks)
     }
 
-    /** D-33: a full cycle covers every entry for any corpus size, not only 755. */
+    /** Hymn-of-the-day coverage: a full cycle covers every entry for any corpus size, not only 755. */
     @Test
     fun aFullCycleVisitsEveryEntryForOtherSizesToo() {
         for (size in listOf(1, 2, 264, 528, 754, 756, 760, 800, 1000)) {

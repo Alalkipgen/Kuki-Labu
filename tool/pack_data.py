@@ -3,7 +3,7 @@
 
 The app build calls this per variant (Gradle tasks pack<Variant>Hymns write
 under app/build/generated/hymnpack/); run by hand it writes build/hymns-pack.json
-unless --output is given. Nothing is written into src/ (docs/DECISIONS.md D-27).
+unless --output is given. Nothing is written into src/ (see docs/DECISIONS.md).
 
 Runs validate_data.py first and refuses to pack a broken corpus.
 With --release, books whose rights are not settled are excluded
@@ -91,7 +91,7 @@ def main() -> int:
                 })
     # contentHash fingerprints exactly what the app imports, so an install
     # re-imports whenever the content changes, even if dataVersion does not
-    # (docs/DECISIONS.md D-28). packMode records which rule built the pack.
+    # (see docs/DECISIONS.md). packMode records which rule built the pack.
     content = {"normalization": normalization, "books": books, "songs": songs}
     canonical = json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     pack = {"dataVersion": manifest["dataVersion"],
@@ -101,7 +101,7 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
     if meta_out is not None:
-        # The sidecar (D-32): everything the app needs to decide "already
+        # The sidecar (see docs/DECISIONS.md): everything the app needs to decide "already
         # imported" without parsing the full pack at every launch. It is
         # written from the same values as the pack, in the same run.
         meta = {key: pack[key] for key in ("dataVersion", "packMode", "contentHash", "normalization")}
