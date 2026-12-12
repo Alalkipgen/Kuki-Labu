@@ -33,15 +33,10 @@ jobs:
           name: room-schemas
           path: app/schemas
           if-no-files-found: ignore
-      # An installable app must come out of CI, not just a green check:
-      # the debug APK is sideload-installable as-is.
-      - name: Debug APK (installable)
-        if: success()
-        uses: actions/upload-artifact@v5
-        with:
-          name: kuki-labu-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          retention-days: 7
+      # No APK is uploaded: this is a public repository, and the debug
+      # APK carries every book in data/, including books whose rights are
+      # not settled. Build full-corpus test APKs locally instead.
   web-search:
     runs-on: ubuntu-latest
     steps:
@@ -93,3 +88,4 @@ jobs:
             app/build/outputs/androidTest-results
             app/build/reports/androidTests
           if-no-files-found: ignore
+          retention-days: 7
