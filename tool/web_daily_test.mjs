@@ -1,4 +1,4 @@
-// Hymn of the day parity (D-33): the PWA's hymnOfDay must pick what the
+// Hymn of the day parity (see docs/DECISIONS.md): the PWA's hymnOfDay must pick what the
 // Android app's DailyHymn picks (same fixture: test-data/daily-hymn.tsv),
 // and a full cycle must visit every entry for any corpus size.
 // Usage: node tool/web_daily_test.mjs   (exit 0 = pass)

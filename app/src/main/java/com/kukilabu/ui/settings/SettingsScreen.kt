@@ -102,7 +102,7 @@ fun SettingsScreen(
     val icons = LocalAppIcons.current
     val context = LocalContext.current
     val versionName = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "unknown"
-    // Never invent a version: a build without one shows "unknown" (D-29).
+    // Never invent a version: a build without one shows "unknown" (see docs/DECISIONS.md).
     val versionLabel = ReleaseVersion.displayLabel(versionName)
 
     var showCustomSizeDialog by remember { mutableStateOf(false) }

@@ -51,8 +51,10 @@ hymn keeps its ID with `"status": "withdrawn"`.
 ## Proofreading
 Pass 1: entry (typing or OCR draft corrected against the page).
 Pass 2: a separate check against the printed book, ideally a second
-person; set "proofread": 2. Release builds include only books at
-100% pass 2. Expect OCR to help, not to finish the job: apostrophes
+person; set "proofread": 2. Release builds need every song of every
+settled book at pass 2: `tool/validate_data.py --release` fails the
+build otherwise (a settled book is never silently dropped; unsettled
+books are left out of releases by the rights rule below). Expect OCR to help, not to finish the job: apostrophes
 are load-bearing in Thadou and are the most common OCR error, and
 solfa lines do not OCR reliably — type them or leave solfa out.
 

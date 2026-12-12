@@ -110,7 +110,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.settingsStore.clearRecentSearches() }
     }
 
-    /** The selected book chip, or null for all books; applied in SQL (D-30). */
+    /** The selected book chip, or null for all books; applied in SQL (see docs/DECISIONS.md). */
     val bookFilter = MutableStateFlow<String?>(null)
 
     fun setBookFilter(bookId: String?) {

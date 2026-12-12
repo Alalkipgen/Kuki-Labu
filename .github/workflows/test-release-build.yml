@@ -1,5 +1,5 @@
 name: Test Release Build
-# Disabled in the repository settings (2026-12-12). Since D-27 a release
+# Disabled in the repository settings (2026-12-12). Since the per-variant release pack (docs/DECISIONS.md) a release
 # build always packs settled books only, so this can no longer produce a
 # full-corpus APK; full-corpus test builds are built locally as the .dev
 # debug app and never uploaded from this public repository.

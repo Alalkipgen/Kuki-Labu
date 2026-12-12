@@ -83,7 +83,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
          * line breaks become spaces and a phrase still matches across them
          * (users remember "hihen Pakai", not where the line breaks). The
          * people text stays last; SearchRank.lyricText strips it, so a
-         * writer-only hit ranks in the writer tier (D-30). Shared with the
+         * writer-only hit ranks in the writer tier (see docs/DECISIONS.md). Shared with the
          * golden-search harness. Changing it changes the derived index:
          * bump HymnRepository.INDEX_FORMAT.
          */

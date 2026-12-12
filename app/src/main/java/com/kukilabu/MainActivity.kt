@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as KukiLabuApp).container
-        // Once per process, in the app scope (D-32): a rotation mid-import
+        // Once per process, in the app scope (see docs/DECISIONS.md): a rotation mid-import
         // neither cancels it nor starts it again.
         container.startStartupImport()
         pendingDeepLink = intent?.takeIf { it.data != null }?.also {

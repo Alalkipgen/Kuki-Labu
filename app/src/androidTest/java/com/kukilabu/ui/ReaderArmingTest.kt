@@ -50,7 +50,7 @@ class ReaderArmingTest {
         val app = ApplicationProvider.getApplicationContext<KukiLabuApp>()
         val container = app.container
         runBlocking {
-            // The same once-per-process import MainActivity starts (D-32).
+            // The same once-per-process import MainActivity starts (see docs/DECISIONS.md).
             val startup = container.awaitStartupImport()
             org.junit.Assert.assertNull("startup import failed", startup.importError)
         }

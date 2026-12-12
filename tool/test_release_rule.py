@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release-rule fixture test (docs/DECISIONS.md D-21/D-27).
+"""Release-rule fixture test (see docs/DECISIONS.md).
 
 Builds a throwaway repo layout with two real books from data/: the
 smallest one is marked settled (public-domain, every song proofread=2)
@@ -11,7 +11,7 @@ and another stays unsettled. Then checks that:
 4. check_release_pack.py reads the pack inside an APK-shaped zip, and
    fails a doctored APK that carries an unsettled book;
 5. each pack records packMode and a deterministic contentHash that
-   differs between the release and dev packs (D-28 re-import key).
+   differs between the release and dev packs (the re-import key).
 
 Runs offline with the standard library only; exit 0 = pass.
 """
@@ -104,7 +104,7 @@ def main() -> int:
                 failures.append("check_release_pack rejected a compliant APK")
             if run(check, str(bad_apk)).returncode == 0:
                 failures.append("check_release_pack accepted a doctored APK with an unsettled book")
-            # D-28: the re-import key.
+            # The re-import key.
             if rp.get("packMode") != "release" or dp.get("packMode") != "dev":
                 failures.append(f"packMode = {rp.get('packMode')}/{dp.get('packMode')}, want release/dev")
             for name, p in (("release", rp), ("dev", dp)):
@@ -113,7 +113,7 @@ def main() -> int:
                     failures.append(f"{name} pack contentHash is not a sha256 hex digest: {h!r}")
             if rp.get("contentHash") == dp.get("contentHash"):
                 failures.append("release and dev packs share a contentHash")
-            # D-32: the meta sidecar matches its pack, and a stale one is caught.
+            # The meta sidecar matches its pack, and a stale one is caught.
             meta_dir = root / "with-meta"
             meta_dir.mkdir()
             mpack, mmeta = meta_dir / "hymns-pack.json", meta_dir / "hymns-pack.meta.json"

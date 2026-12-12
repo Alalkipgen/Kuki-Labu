@@ -116,7 +116,7 @@ class FtsSearchInstrumentedTest {
     }
 
     /**
-     * D-30 gate: for every golden query and every book filter (and none),
+     * Search correctness gate: for every golden query and every book filter (and none),
      * the device's SQL-filtered, uncapped FTS result equals a reference
      * computed directly from the pack — phrase containment within the
      * book, else every loosening word within the book.
@@ -165,7 +165,7 @@ class FtsSearchInstrumentedTest {
     }
 
     /**
-     * D-30 behaviours on a synthetic corpus: the loosened fallback runs
+     * Search correctness behaviours on a synthetic corpus: the loosened fallback runs
      * inside the selected book; a phrase still matches across a line
      * break; a writer-only hit ranks in the writer tier with no lyric
      * snippet; more than 60 hits all come back, with the title hit first.

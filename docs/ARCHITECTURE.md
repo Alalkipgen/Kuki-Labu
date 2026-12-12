@@ -156,10 +156,16 @@ as part of that feature's work.
 
 ## 7. What is deliberately not here
 
-- No network: the manifest declares no permissions and the app ships
-  no network stack in v1.0. `update-check` (v1.1) and `data-packs`
-  (v1.2) each land as separately reviewed features with their own
-  decisions.
+- No background network and no network for content. The manifest
+  declares `INTERNET` and `REQUEST_INSTALL_PACKAGES` for one feature
+  only: the user-started GitHub Releases update check in Settings
+  (`data/update/AppUpdater`; D-29, D-34 — HTTPS host allowlist, strict
+  asset URLs, SHA-256 from `SHA256SUMS.txt`, package / versionCode /
+  signer check, then the system installer; never a silent install).
+  Hymn data comes only from the bundled pack. A Google Play build
+  would need a flavor without the updater and without the install
+  permission (owner decision D2). `data-packs` remains a later,
+  separately reviewed feature.
 - No DI framework, no image loader, no analytics: the dependency list
   is in plan §6.6, and additions need a DECISIONS entry.
 - No multi-module split and no shared KMP module for the PWA: the web

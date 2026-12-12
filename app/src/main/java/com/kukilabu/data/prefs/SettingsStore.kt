@@ -97,7 +97,7 @@ data class UserSettings(
     /** Index into the reader line-height steps, 0..2 (see docs/DESIGN.md, reader scale). */
     val readerLineHeightStep: Int = 1,
     val importedDataVersion: Int = 0,
-    /** HymnRepository.importKey of the last committed import (D-28); null before the first. */
+    /** HymnRepository.importKey of the last committed import (see docs/DECISIONS.md); null before the first. */
     val importedPackKey: String? = null,
     /** Show the hymn's sol-fa line in the reader (the `tunes` display half). */
     val showSolfa: Boolean = true,

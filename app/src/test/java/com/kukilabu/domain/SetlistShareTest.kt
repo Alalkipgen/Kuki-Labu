@@ -35,7 +35,7 @@ class SetlistShareTest {
         assertEquals("X" to listOf(EntryKey("houbungla", 5)), decoded)
     }
 
-    // D-31 bounds (converted from review finding F5).
+    // Setlist input bounds (converted from review finding F5).
 
     @Test
     fun hugePasteIsRejectedBeforeParsing() {
