@@ -35,6 +35,21 @@ class SnippetTest {
         assertNull(Snippet.find(lines, "zanzibar", emptyMap()))
     }
 
+    /** Review F4: corpus lines use ’ while users type '; the word must still be highlighted. */
+    @Test fun typographicApostropheIsHighlighted() {
+        val r = Snippet.find(listOf("Ka’n lungset nangma"), "ka'n lungset", emptyMap())
+        assertEquals("Ka’n lungset nangma", r?.line)
+        assertEquals(listOf(0..11), r?.spans)
+        val token = Snippet.find(listOf("Ka’n lungset nangma"), "ka'n", emptyMap())
+        assertEquals(listOf(0..3), token?.spans)
+    }
+
+    @Test fun highlightFoldKeepsOffsets() {
+        val raw = "Ka’N ‘Lungset’ Pa"
+        assertEquals(raw.length, Snippet.foldForHighlight(raw).length)
+        assertEquals("ka'n 'lungset' pa", Snippet.foldForHighlight(raw))
+    }
+
     @Test fun shortQueryReturnsNull() {
         assertNull(Snippet.find(lines, "si", emptyMap()))
     }

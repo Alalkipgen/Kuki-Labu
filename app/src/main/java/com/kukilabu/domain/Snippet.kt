@@ -38,10 +38,17 @@ object Snippet {
     private fun tokenSpans(line: String, tokens: List<String>): List<IntRange> =
         tokens.flatMap { occurrences(line, it) }.distinct().sortedBy { it.first }
 
-    /** All case-insensitive occurrences of needle in the raw line. */
+    /**
+     * All occurrences of needle in the raw line, ignoring case and the
+     * apostrophe style. The haystack is folded one char for one char —
+     * lowercase plus ’ ‘ ʼ → ' as in [Normalize.text] — so the indices
+     * found are indices into the raw line: corpus lines use ’ while the
+     * normalized query has ', and an apostrophe word was matched but
+     * never highlighted (review F4).
+     */
     private fun occurrences(line: String, needle: String): List<IntRange> {
         if (needle.isEmpty()) return emptyList()
-        val hay = line.lowercase()
+        val hay = foldForHighlight(line)
         val spans = mutableListOf<IntRange>()
         var from = 0
         while (true) {
@@ -51,5 +58,17 @@ object Snippet {
             from = i + needle.length
         }
         return spans
+    }
+
+    /** Length-preserving fold: same length as [line], so offsets carry over. */
+    internal fun foldForHighlight(line: String): String = buildString(line.length) {
+        for (ch in line) {
+            append(
+                when (ch) {
+                    '’', '‘', 'ʼ' -> '\''
+                    else -> ch.lowercaseChar()
+                },
+            )
+        }
     }
 }
