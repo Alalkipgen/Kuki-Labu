@@ -66,6 +66,15 @@ data class SetlistImport(
     val unknown: List<EntryKey>,
 )
 
+/** What importing shared setlist text produced (D-31). */
+sealed interface SetlistImportResult {
+    data class Imported(val import: SetlistImport) : SetlistImportResult
+    /** The text is not a shared setlist. */
+    data object NotASetlist : SetlistImportResult
+    /** Over the size bounds in domain/SetlistShare; rejected before any write. */
+    data object TooLarge : SetlistImportResult
+}
+
 data class HymnSummary(
     val id: String,
     val bookId: String,
