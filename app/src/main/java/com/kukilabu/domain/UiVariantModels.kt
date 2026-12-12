@@ -12,7 +12,14 @@ enum class CardStyleOverride(val label: String) {
     GRADIENT_GLOW("Gradient Glow"),
     EDITORIAL_FLAT("Editorial Book"),
     CYBER_CUT("Cyber Cut"),
-    STANDARD("Clean Card"),
+    STANDARD("Shadow Float"),
+}
+
+@Serializable
+enum class CardBorderWeight(val label: String, val widthDp: Float) {
+    NONE("Borderless", 0f),
+    HAIRLINE("Hairline", 0.75f),
+    BOLD("Bold Frame", 2.25f),
 }
 
 @Serializable
@@ -46,10 +53,12 @@ enum class AccentColorVariant(val label: String, val hexArgb: Long) {
 
 @Serializable
 enum class IconPackVariant(val label: String, val subtitle: String) {
-    ROUNDED("Rounded", "Soft & friendly"),
-    OUTLINED("Outlined", "Light & airy"),
-    FILLED("Filled", "Bold & clear"),
-    SHARP("Sharp", "Crisp technical"),
+    ROUNDED("Music Studio", "Classic music notes"),
+    OUTLINED("Minimal Line", "Open book + thin line"),
+    FILLED("Bold Compass", "Solid book + ribbon"),
+    SHARP("Tech Grid", "Angular star + panel"),
+    WORSHIP_CLASSIC("Sacred Hymn", "Hymnbook + sparkles"),
+    PLAYFUL_POP("Vinyl Pop", "Disc + artist palette"),
 }
 
 @Serializable
@@ -92,6 +101,7 @@ enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
 @Serializable
 data class UiVariantOverrides(
     val cardStyle: CardStyleOverride? = null,
+    val cardBorderWeight: CardBorderWeight? = null,
     val sliderStyle: SliderStyleVariant = SliderStyleVariant.SLIM_MINIMAL,
     val cornerRadius: CornerRadiusVariant? = null,
     val glassBlurDp: Int? = null,

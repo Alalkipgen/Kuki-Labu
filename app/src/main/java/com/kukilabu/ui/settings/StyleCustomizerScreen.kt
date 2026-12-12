@@ -53,6 +53,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.BadgeStyleOverride
+import com.kukilabu.domain.CardBorderWeight
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
@@ -459,6 +460,14 @@ private fun SurfaceTabContent(
                                                     .clip(miniShape)
                                                     .background(sampleSpec.brutalShadow),
                                             )
+                                        } else if (option == CardStyleOverride.STANDARD) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .matchParentSize()
+                                                    .offset(y = 3.dp)
+                                                    .clip(miniShape)
+                                                    .background(Color.Black.copy(alpha = if (style.isDark) 0.42f else 0.14f)),
+                                            )
                                         }
                                         val borderMod = if (option == CardStyleOverride.GRADIENT_GLOW) {
                                             Modifier.border(
@@ -607,6 +616,78 @@ private fun SurfaceTabContent(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
+    CustomizerCard(title = "Card Border Weight") {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            CardBorderWeight.entries.forEach { weight ->
+                val selected = overrides.cardBorderWeight == weight
+                val outerShape = styleCardShape(style, 14.dp)
+                val demoShape = RoundedCornerShape(10.dp)
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(outerShape)
+                        .clickable {
+                            onUpdate { cur ->
+                                cur.copy(cardBorderWeight = if (cur.cardBorderWeight == weight) null else weight)
+                            }
+                        },
+                    shape = outerShape,
+                    color = if (selected) style.chorusBg else style.cardBg,
+                    border = BorderStroke(
+                        width = if (selected) 2.dp else 1.dp,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(30.dp)
+                                .clip(demoShape)
+                                .background(
+                                    if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                                    else style.canvasBg,
+                                )
+                                .then(
+                                    if (weight.widthDp > 0f) {
+                                        Modifier.border(
+                                            width = weight.widthDp.dp,
+                                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                            shape = demoShape,
+                                        )
+                                    } else Modifier,
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = if (weight == CardBorderWeight.NONE) "0dp" else "${weight.widthDp}dp",
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = weight.label,
+                            fontSize = 11.sp,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -1006,8 +1087,13 @@ private fun IconsTabContent(
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(style.canvasBg.copy(alpha = 0.72f))
+                                    .padding(horizontal = 8.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 listOf(
                                     previewIcons.library,
@@ -1019,7 +1105,7 @@ private fun IconsTabContent(
                                         imageVector = ic,
                                         contentDescription = null,
                                         tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(18.dp),
+                                        modifier = Modifier.size(21.dp),
                                     )
                                 }
                             }

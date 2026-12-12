@@ -24,6 +24,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -1160,6 +1164,7 @@ fun ReaderScreen(
                             footerMeta = footer,
                             style = chosenStyle,
                             aspect = chosenAspect,
+                            hymnNumber = e.number,
                         )
                     }
                     LyricCardRenderer.launchShareIntent(context, file)
@@ -1197,35 +1202,216 @@ fun ReaderScreen(
     }
 
     if (setlistPickerOpen) {
+        val btnShape = when (style.surfaceKind) {
+            SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+            SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
+            SurfaceKind.CYBER_CUT -> androidx.compose.foundation.shape.CutCornerShape(8.dp)
+            else -> RoundedCornerShape(50)
+        }
         StyledDialogSurface(onDismissRequest = { setlistPickerOpen = false }) {
-            Text(
-                text = stringResource(R.string.reader_add_to_setlist),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(8.dp))
-            allSetlists.forEach { setlist ->
-                TextButton(
-                    onClick = { vm.addToSetlist(setlist.id); setlistPickerOpen = false },
-                    modifier = Modifier.fillMaxWidth(),
+            // Rich Header: Accent Icon Tile + Title + Current Hymn Subtitle + Close
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(styleCardShape(style, 12.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                        .border(
+                            1.dp,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                            styleCardShape(style, 12.dp),
+                        ),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(setlist.name, modifier = Modifier.fillMaxWidth())
+                    Icon(
+                        imageVector = icons.playlistAdd,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.reader_add_to_setlist),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "#${e.number} · ${e.text.title}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                IconButton(
+                    onClick = { setlistPickerOpen = false },
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Icon(
+                        imageVector = icons.close,
+                        contentDescription = stringResource(R.string.jump_cancel),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
                 }
             }
+
+            Spacer(Modifier.height(14.dp))
+
+            // Existing Setlists List (styled interactive cards)
+            if (allSetlists.isNotEmpty()) {
+                Text(
+                    text = "YOUR SETLISTS",
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.9.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 196.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    allSetlists.forEach { setlist ->
+                        val rowShape = styleCardShape(style, 13.dp)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(rowShape)
+                                .background(style.cardBg)
+                                .border(1.dp, style.cardBorder, rowShape)
+                                .clickable {
+                                    vm.addToSetlist(setlist.id)
+                                    setlistPickerOpen = false
+                                }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(30.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = icons.musicNote,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = setlist.name,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                            ) {
+                                Text(
+                                    text = "+ Add",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+            } else {
+                Surface(
+                    shape = styleCardShape(style, 13.dp),
+                    color = style.pillInactiveBg,
+                    border = BorderStroke(1.dp, style.cardBorder),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = "No setlists yet — create your first worship setlist below.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+            }
+
+            // Optional Collections Chips
             if (settings.collections.isNotEmpty()) {
-                HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                Text(stringResource(R.string.collections_title), style = MaterialTheme.typography.labelLarge)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                HorizontalDivider(
+                    thickness = 0.75.dp,
+                    color = style.cardBorder,
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.collections_title).uppercase(),
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.9.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     settings.collections.forEach { col ->
+                        val isIn = currentKey in col.entries
                         FilterChip(
-                            selected = currentKey in col.entries,
+                            selected = isIn,
                             onClick = { scope.launch { container.settingsStore.toggleCollectionEntry(col.id, currentKey) } },
-                            label = { Text(col.name) },
+                            label = {
+                                Text(
+                                    text = col.name,
+                                    fontWeight = if (isIn) FontWeight.Bold else FontWeight.Medium,
+                                )
+                            },
+                            leadingIcon = if (isIn) {
+                                {
+                                    Icon(
+                                        imageVector = icons.check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(15.dp),
+                                    )
+                                }
+                            } else null,
                         )
                     }
                 }
+                Spacer(Modifier.height(10.dp))
             }
-            Spacer(Modifier.height(8.dp))
+
+            // Create New Setlist Section
+            HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "CREATE NEW SETLIST",
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.9.sp,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+            )
             OutlinedTextField(
                 value = newSetlistName,
                 onValueChange = { newSetlistName = it },
@@ -1234,12 +1420,30 @@ fun ReaderScreen(
                 shape = styleCardShape(style, 14.dp),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                TextButton(onClick = { setlistPickerOpen = false }) { Text(stringResource(R.string.jump_cancel)) }
+                Surface(
+                    shape = btnShape,
+                    color = style.pillInactiveBg,
+                    border = BorderStroke(1.dp, style.cardBorder),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp)
+                        .clip(btnShape)
+                        .clickable { setlistPickerOpen = false },
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = stringResource(R.string.jump_cancel),
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.5.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
                 Button(
                     enabled = newSetlistName.isNotBlank(),
                     onClick = {
@@ -1247,11 +1451,21 @@ fun ReaderScreen(
                         newSetlistName = ""
                         setlistPickerOpen = false
                     },
+                    shape = btnShape,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = style.pillActiveBg,
                         contentColor = style.pillActiveText,
                     ),
-                ) { Text(stringResource(R.string.setlists_create)) }
+                    modifier = Modifier
+                        .weight(1.4f)
+                        .height(44.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.setlists_create),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.5.sp,
+                    )
+                }
             }
         }
     }

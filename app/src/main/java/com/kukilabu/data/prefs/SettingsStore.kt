@@ -31,6 +31,14 @@ enum class UiStyle(val label: String, val subtitle: String) {
     AMOLED_MINT("AMOLED Cyber-Mint", "Pure black + mint"),
     MINIMAL_MONO("Minimalist Monochrome", "Crisp white + obsidian"),
     SPOTIFY_TEAL("Spotify Pro Teal", "Graphite + ocean teal"),
+    IOS_AURA_PASTEL("iOS Aura Pastel", "Lavender-peach soft pills"),
+    SAKURA_BLUSH("Sakura Blush Glass", "Cherry-blossom rose glass"),
+    FOREST_BOTANICAL("Forest Botanical", "Deep pine + cream gold"),
+    ROYAL_GOLD_VELVET("Royal Gold Velvet", "Plum velvet + champagne gold"),
+    SUNSET_EMBER("Sunset Ember Dark", "Espresso + amber aurora"),
+    KINDLE_EINK("Kindle E-Ink Paper", "Matte sepia book paper"),
+    CYBERPUNK_SYNTH("Cyberpunk Synthwave", "Ultraviolet + neon rim"),
+    RETRO_Y2K("Retro Arcade Y2K", "Chrome bevel + cobalt lime"),
 }
 
 enum class ThemeChoice {
@@ -55,7 +63,17 @@ enum class FontPreset(val label: String, val subtitle: String) {
     MERRIWEATHER("Merriweather", "Classic hymnbook"),
     PLAYFAIR_DISPLAY("Playfair Display", "Editorial serif"),
     LEXEND("Lexend", "Easy fast reading"),
-    JETBRAINS_MONO("JetBrains Mono", "Crisp monospace");
+    JETBRAINS_MONO("JetBrains Mono", "Crisp monospace"),
+    MANROPE("Manrope", "Modern geometric sans"),
+    SPACE_GROTESK("Space Grotesk", "Tech-modern sans"),
+    OUTFIT("Outfit", "Sleek clean geometric"),
+    NUNITO("Nunito", "Warm rounded friendly"),
+    MONTSERRAT("Montserrat", "Bold classic display"),
+    OPEN_SANS("Open Sans", "Ultra-readable neutral"),
+    SOURCE_SERIF_4("Source Serif 4", "Crisp book serif"),
+    LIBRE_BASKERVILLE("Libre Baskerville", "Timeless hymnbook"),
+    FRAUNCES("Fraunces", "Soft expressive serif"),
+    IBM_PLEX_SANS("IBM Plex Sans", "Precision editorial");
 
     companion object {
         fun fromStored(raw: String?): FontPreset = when (raw) {
