@@ -266,4 +266,23 @@ docs/PLAN.md §2.
   fixture, `test-data/daily-hymn.tsv`. Search highlights fold ’ ‘ ʼ to '
   one char for one char, so a query typed with ' highlights a line
   written with ’ (it already matched, but showed no highlight).
+- **D-34 (2026-12-12)** Updater URLs are parsed, not prefix-matched. A
+  release asset URL must be exactly
+  `https://github.com/Alalkipgen/Kuki-Labu/releases/download/<tag>/<asset>`
+  with plain segments (letters, digits, `. _ + -`; never `.`/`..`), so
+  dot segments, percent-encoding, queries, fragments and extra segments
+  are rejected, and the segments must name the release's own tag and
+  the asset's own name. Every connection (including redirect hops)
+  rejects credentials in the URL and non-443 ports, on top of the
+  HTTPS + host allowlist. A non-200 answer now says why: 403 with
+  `X-RateLimit-Remaining: 0` or 429 is shown as GitHub's rate limit with
+  the wait from `Retry-After` / `X-RateLimit-Reset` when present, and a
+  missing checksum file (404) stays "missing checksum". After the
+  SHA-256 matches and before the installer opens, the APK itself is
+  checked (`UpdateArchiveCheck`): same package name, a higher
+  versionCode, and a signing certificate shared with the installed app
+  (`GET_SIGNING_CERTIFICATES` on API 28+, best effort below — the
+  system installer still refuses a different key); otherwise the file is
+  deleted with the reason shown. Separate debug and release update
+  channels (flavors) wait for owner decision D2.
 
