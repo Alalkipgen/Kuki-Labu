@@ -73,6 +73,8 @@ data class UserSettings(
     val fontPreset: FontPreset = FontPreset.INTER,
     /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
     val readerTextStep: Int = 2,
+    /** Optional exact reader text size in sp (10..40) overriding [readerTextStep]. */
+    val customTextSizeSp: Int? = null,
     val keepScreenOn: Boolean = true,
     /** Index into the reader line-height steps, 0..2 (see docs/DESIGN.md, reader scale). */
     val readerLineHeightStep: Int = 1,
@@ -93,7 +95,17 @@ data class UserSettings(
     val variantOverrides: UiVariantOverrides = UiVariantOverrides(),
     /** Saved custom themes combining a base [UiStyle] with [UiVariantOverrides]. */
     val savedCustomThemes: List<SavedCustomTheme> = emptyList(),
-)
+) {
+    /** Effective reader text size in sp: uses [customTextSizeSp] (10..40) if set, else step table. */
+    fun effectiveReaderTextSizeSp(stepSizes: List<Float>): Float =
+        customTextSizeSp?.coerceIn(MIN_TEXT_SIZE_SP, MAX_TEXT_SIZE_SP)?.toFloat()
+            ?: stepSizes[readerTextStep.coerceIn(0, stepSizes.lastIndex)]
+
+    companion object {
+        const val MIN_TEXT_SIZE_SP = 10
+        const val MAX_TEXT_SIZE_SP = 40
+    }
+}
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
@@ -103,6 +115,7 @@ class SettingsStore(private val context: Context) {
         val theme = stringPreferencesKey("theme")
         val fontPreset = stringPreferencesKey("font_preset")
         val textStep = intPreferencesKey("reader_text_step")
+        val customTextSizeSp = intPreferencesKey("reader_custom_text_size_sp")
         val keepOn = booleanPreferencesKey("keep_screen_on")
         val lineHeightStep = intPreferencesKey("reader_line_height_step")
         val dataVersion = intPreferencesKey("imported_data_version")
@@ -122,6 +135,7 @@ class SettingsStore(private val context: Context) {
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
             fontPreset = FontPreset.fromStored(p[Keys.fontPreset]),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
+            customTextSizeSp = p[Keys.customTextSizeSp]?.coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP),
             keepScreenOn = p[Keys.keepOn] ?: true,
             readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),
             importedDataVersion = p[Keys.dataVersion] ?: 0,
@@ -150,6 +164,15 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit {
             it[Keys.uiStyle] = style.name
             it.remove(Keys.variantOverrides)
+        }
+
+    suspend fun setVariantOverrides(overrides: UiVariantOverrides) =
+        context.dataStore.edit { p ->
+            if (!overrides.hasCustomizations()) {
+                p.remove(Keys.variantOverrides)
+            } else {
+                p[Keys.variantOverrides] = VariantCodec.serializeOverrides(overrides)
+            }
         }
 
     suspend fun updateVariantOverrides(transform: (UiVariantOverrides) -> UiVariantOverrides) =
@@ -193,7 +216,19 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { it[Keys.fontPreset] = preset.name }
 
     suspend fun setTextStep(step: Int) =
-        context.dataStore.edit { it[Keys.textStep] = step.coerceIn(0, 5) }
+        context.dataStore.edit {
+            it[Keys.textStep] = step.coerceIn(0, 5)
+            it.remove(Keys.customTextSizeSp)
+        }
+
+    suspend fun setCustomTextSizeSp(sp: Int?) =
+        context.dataStore.edit {
+            if (sp == null) {
+                it.remove(Keys.customTextSizeSp)
+            } else {
+                it[Keys.customTextSizeSp] = sp.coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP)
+            }
+        }
 
     suspend fun setKeepScreenOn(on: Boolean) =
         context.dataStore.edit { it[Keys.keepOn] = on }

@@ -38,16 +38,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -108,9 +101,10 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledDialogSurface
-import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardRenderer
-import com.kukilabu.ui.share.LyricCardStyle
+import com.kukilabu.ui.share.MAX_SPOTIFY_SHARE_LINES
+import com.kukilabu.ui.share.SelectableLyricLine
+import com.kukilabu.ui.share.SpotifyLyricShareDialog
 import com.kukilabu.ui.theme.DockKind
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -130,11 +124,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.roundToInt
 
-private data class SectionSharePayload(
-    val fullShareText: String,
-    val lyricLines: String,
-    val sectionLabel: String,
+private data class ShareStudioLaunch(
+    val initialSelectedIds: List<Int>,
+    val startAtPreview: Boolean = false,
 )
 
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
@@ -243,9 +237,7 @@ fun ReaderScreen(
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
     var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
-    var sectionShare by remember { mutableStateOf<SectionSharePayload?>(null) }
-    var cardStyle by remember { mutableStateOf(LyricCardStyle.MIDNIGHT) }
-    var cardAspect by remember { mutableStateOf(LyricCardAspect.STORY) }
+    var shareStudioLaunch by remember { mutableStateOf<ShareStudioLaunch?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
     var shareMenuOpen by remember { mutableStateOf(false) }
@@ -317,8 +309,9 @@ fun ReaderScreen(
         Column(Modifier.fillMaxSize().padding(24.dp)) { Text(stringResource(R.string.reader_loading)) }
         return
     }
-    val textSize = com.kukilabu.ui.theme.ReaderTextSizes[settings.readerTextStep].sp
-    val lineHeight = (textSize.value * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
+    val effectiveSizeSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes)
+    val textSize = effectiveSizeSp.sp
+    val lineHeight = (effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
@@ -327,6 +320,32 @@ fun ReaderScreen(
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
     }
     val shareSectionLabel = stringResource(R.string.reader_share_section)
+
+    // Flatten all hymn lines for Spotify-style 1–5 line selector
+    val allSelectableLines = remember(e, chorusLabelText) {
+        val out = mutableListOf<SelectableLyricLine>()
+        var nextId = 0
+        e.text.verses.forEachIndexed { idx, stanza ->
+            val vLabel = "Verse ${idx + 1}"
+            stanza.forEach { line ->
+                out.add(SelectableLyricLine(nextId++, vLabel, line))
+            }
+            if (idx == 0 && e.text.chorus != null) {
+                e.text.chorus.forEach { line ->
+                    out.add(SelectableLyricLine(nextId++, chorusLabelText, line))
+                }
+            }
+        }
+        out
+    }
+
+    fun launchShareForSection(sectionLabel: String) {
+        val ids = allSelectableLines
+            .filter { it.sectionLabel == sectionLabel }
+            .take(MAX_SPOTIFY_SHARE_LINES)
+            .map { it.id }
+        shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = ids, startAtPreview = false)
+    }
 
     val goTo: (Int) -> Unit = { delta ->
         autoScrollRunning = false
@@ -354,8 +373,55 @@ fun ReaderScreen(
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val readerLayout = LocalUiVariants.current.readerLayout
-    val isCenteredReader = readerLayout == ReaderLayoutVariant.CENTERED
-    val isFlatHeader = style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || readerLayout == ReaderLayoutVariant.BOOK_PAGE
+
+    // Per-layout visual tokens across all 10 Lyrics Page UI Designs
+    val isCenteredReader = readerLayout == ReaderLayoutVariant.CENTERED || readerLayout == ReaderLayoutVariant.STAGE_PRO
+    val isFlatHeader = style.surfaceKind == SurfaceKind.EDITORIAL_FLAT ||
+        readerLayout == ReaderLayoutVariant.BOOK_PAGE ||
+        readerLayout == ReaderLayoutVariant.MINIMAL_ZEN ||
+        readerLayout == ReaderLayoutVariant.MANUSCRIPT
+    val isSplitCards = readerLayout == ReaderLayoutVariant.SPLIT_CARDS || readerLayout == ReaderLayoutVariant.APPLE_GLOW
+    val isDropCap = readerLayout == ReaderLayoutVariant.EDITORIAL_DROP
+
+    val readerCanvasModifier = when (readerLayout) {
+        ReaderLayoutVariant.SPOTIFY_FULL -> Modifier.background(
+            Brush.verticalGradient(listOf(Color(0xFF1E3A8A), Color(0xFF172554), Color(0xFF0F172A))),
+        )
+        ReaderLayoutVariant.STAGE_PRO -> Modifier.background(Color(0xFF070B12))
+        ReaderLayoutVariant.MANUSCRIPT -> Modifier.background(Color(0xFFFAF3E3))
+        ReaderLayoutVariant.APPLE_GLOW -> Modifier.background(
+            Brush.verticalGradient(
+                listOf(
+                    MaterialTheme.colorScheme.primary.copy(alpha = if (style.isDark) 0.22f else 0.14f),
+                    Color.Transparent,
+                    Color(0xFFA855F7).copy(alpha = if (style.isDark) 0.18f else 0.10f),
+                ),
+            ),
+        )
+        else -> Modifier.background(Color.Transparent)
+    }
+
+    val lyricTextColor = when (readerLayout) {
+        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> Color(0xFFF8FAFC)
+        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF2B2118)
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+    val lyricAccentColor = when (readerLayout) {
+        ReaderLayoutVariant.SPOTIFY_FULL -> Color(0xFF93C5FD)
+        ReaderLayoutVariant.STAGE_PRO -> Color(0xFFFDE047)
+        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF9A3412)
+        else -> MaterialTheme.colorScheme.primary
+    }
+    val lyricMetaColor = when (readerLayout) {
+        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> Color(0xCCCBD5E1)
+        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF6B5A47)
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val lyricFontWeight = when (readerLayout) {
+        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> FontWeight.Bold
+        else -> FontWeight.Normal
+    }
+
     val actionPillShape: Shape = when (style.dockKind) {
         DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
         DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
@@ -378,10 +444,8 @@ fun ReaderScreen(
         else -> CircleShape
     }
 
-    // Transparent root so AmbientStyleBackdrop flows smoothly behind the Lyrics Page across all 12 styles
-    Column(Modifier.fillMaxSize().background(Color.Transparent)) {
+    Column(Modifier.fillMaxSize().then(readerCanvasModifier)) {
         if (!focusMode) {
-            // Floating Styled Top Bar
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -457,6 +521,14 @@ fun ReaderScreen(
                                 onDismissRequest = { shareMenuOpen = false },
                                 shape = styleCardShape(style, 14.dp),
                             ) {
+                                DropdownMenuItem(
+                                    text = { Text("Share Lyric Card") },
+                                    onClick = {
+                                        shareMenuOpen = false
+                                        val defaultIds = allSelectableLines.take(2).map { it.id }
+                                        shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = defaultIds)
+                                    },
+                                )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.reader_share_via)) },
                                     onClick = {
@@ -585,11 +657,17 @@ fun ReaderScreen(
                     state = listState,
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
                 ) {
-                    // Upgraded Framed Hymn Header Card (compact padding so 200% fontScale arming test stays green)
+                    // Header (compact on default CARDED so 200% fontScale ReaderArmingTest stays green)
                     item {
                         Spacer(Modifier.height(4.dp))
+                        val headerFill = when (readerLayout) {
+                            ReaderLayoutVariant.SPOTIFY_FULL -> Color.White.copy(alpha = 0.10f)
+                            ReaderLayoutVariant.STAGE_PRO -> Color(0xFF111827)
+                            ReaderLayoutVariant.APPLE_GLOW -> style.cardBg.copy(alpha = 0.85f)
+                            else -> style.cardBg
+                        }
                         Box(modifier = Modifier.fillMaxWidth()) {
-                            if (style.brutalShadow != null) {
+                            if (style.brutalShadow != null && !isFlatHeader && readerLayout == ReaderLayoutVariant.CARDED) {
                                 Box(
                                     modifier = Modifier
                                         .matchParentSize()
@@ -609,9 +687,13 @@ fun ReaderScreen(
                                                 .applyGlassOrStyleSurface(
                                                     style = style,
                                                     shape = headerCardShape,
-                                                    fillColor = style.cardBg,
+                                                    fillColor = headerFill,
                                                     borderWidth = style.cardBorderWidth,
-                                                    borderColor = style.cardBorder,
+                                                    borderColor = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
+                                                        lyricAccentColor.copy(alpha = 0.35f)
+                                                    } else {
+                                                        style.cardBorder
+                                                    },
                                                 )
                                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                                         },
@@ -621,8 +703,8 @@ fun ReaderScreen(
                                 Text(
                                     text = "${e.number}. ${e.text.title}",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL || readerLayout == ReaderLayoutVariant.SPOTIFY_FULL) FontWeight.Black else FontWeight.Bold,
+                                    color = lyricTextColor,
                                     textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
                                     modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
                                 )
@@ -633,7 +715,7 @@ fun ReaderScreen(
                                     Text(
                                         text = meta,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = lyricMetaColor,
                                     )
                                 }
                                 val solfa = e.text.solfa
@@ -643,10 +725,20 @@ fun ReaderScreen(
                                     Row(
                                         modifier = Modifier
                                             .clip(solfaPillShape)
-                                            .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg)
+                                            .background(
+                                                if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
+                                                    lyricAccentColor.copy(alpha = 0.18f)
+                                                } else {
+                                                    style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg
+                                                },
+                                            )
                                             .border(
                                                 width = 1.dp,
-                                                color = style.badgeBorder ?: style.chorusBorder,
+                                                color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
+                                                    lyricAccentColor.copy(alpha = 0.45f)
+                                                } else {
+                                                    style.badgeBorder ?: style.chorusBorder
+                                                },
                                                 shape = solfaPillShape,
                                             )
                                             .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -655,7 +747,7 @@ fun ReaderScreen(
                                         Icon(
                                             imageVector = icons.musicNote,
                                             contentDescription = null,
-                                            tint = style.badgeText,
+                                            tint = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
                                             modifier = Modifier.size(14.dp),
                                         )
                                         Spacer(Modifier.width(5.dp))
@@ -664,7 +756,7 @@ fun ReaderScreen(
                                             fontSize = solfaSize,
                                             lineHeight = (solfaSize.value * 1.35f).sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = style.badgeText,
+                                            color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
                                         )
                                     }
                                 }
@@ -672,78 +764,142 @@ fun ReaderScreen(
                         }
                         if (isFlatHeader) {
                             Spacer(Modifier.height(4.dp))
-                            HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
+                            HorizontalDivider(
+                                thickness = 0.75.dp,
+                                color = if (readerLayout == ReaderLayoutVariant.MANUSCRIPT) lyricAccentColor.copy(alpha = 0.3f) else style.cardBorder,
+                            )
                         }
                         Spacer(Modifier.height(8.dp))
                     }
 
-                    // Upgraded Verse Blocks + Elevated Chorus Cards
+                    // Verses & Chorus rendered across all 10 ReaderLayoutVariant designs
                     itemsIndexed(e.text.verses) { index, stanza ->
-                        val verseLabel = stringResource(R.string.reader_verse, index + 1)
+                        val verseSectionKey = "Verse ${index + 1}"
                         val chorusLabel = chorusLabelText
-                        Column(
+
+                        val verseWrapperMod = if (isSplitCards) {
+                            Modifier
+                                .fillMaxWidth()
+                                .applyGlassOrStyleSurface(
+                                    style = style,
+                                    shape = headerCardShape,
+                                    fillColor = style.cardBg,
+                                    borderWidth = style.cardBorderWidth,
+                                    borderColor = style.cardBorder,
+                                )
+                                .padding(horizontal = 14.dp, vertical = 11.dp)
+                        } else {
                             Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 4.dp)
-                                .sectionLongPress {
-                                    sectionShare = SectionSharePayload(
-                                        fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza),
-                                        lyricLines = stanza.joinToString("\n"),
-                                        sectionLabel = verseLabel,
-                                    )
-                                }
+                        }
+
+                        Column(
+                            verseWrapperMod
+                                .sectionLongPress { launchShareForSection(verseSectionKey) }
                                 .semantics {
                                     customActions = listOf(
                                         CustomAccessibilityAction(shareSectionLabel) {
-                                            sectionShare = SectionSharePayload(
-                                                fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza),
-                                                lyricLines = stanza.joinToString("\n"),
-                                                sectionLabel = verseLabel,
-                                            )
+                                            launchShareForSection(verseSectionKey)
                                             true
                                         },
                                     )
                                 },
                             horizontalAlignment = if (isCenteredReader) Alignment.CenterHorizontally else Alignment.Start,
                         ) {
-                            // Crisp Verse Number Badge
-                            Box(
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .clip(verseBadgeShape)
-                                    .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg)
-                                    .then(
-                                        if (style.badgeBorder != null) Modifier.border(1.dp, style.badgeBorder, verseBadgeShape)
-                                        else Modifier,
-                                    ),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = "${index + 1}",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                                    color = style.badgeText,
-                                )
+                            if (isDropCap) {
+                                // Editorial Drop-Cap layout: large numeral on left beside stanza lines
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Text(
+                                        text = "${index + 1}",
+                                        fontSize = 30.sp,
+                                        lineHeight = 32.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = lyricAccentColor,
+                                        modifier = Modifier.width(34.dp),
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        stanza.forEach { line ->
+                                            Text(
+                                                text = line,
+                                                fontSize = textSize,
+                                                lineHeight = lineHeight,
+                                                color = lyricTextColor,
+                                                fontWeight = lyricFontWeight,
+                                            )
+                                        }
+                                    }
+                                }
+                            } else {
+                                // Verse Number Badge (omitted in Minimal Zen for ultra-clean feel, shown in others)
+                                if (readerLayout != ReaderLayoutVariant.MINIMAL_ZEN) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(24.dp)
+                                            .clip(verseBadgeShape)
+                                            .background(
+                                                if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
+                                                    lyricAccentColor.copy(alpha = 0.20f)
+                                                } else {
+                                                    style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg
+                                                },
+                                            )
+                                            .then(
+                                                if (style.badgeBorder != null) Modifier.border(1.dp, style.badgeBorder, verseBadgeShape)
+                                                else Modifier,
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            text = "${index + 1}",
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+                                            color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
+                                        )
+                                    }
+                                    Spacer(Modifier.height(4.dp))
+                                } else {
+                                    Text(
+                                        text = "${index + 1}.",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = lyricMetaColor,
+                                    )
+                                    Spacer(Modifier.height(2.dp))
+                                }
+                                stanza.forEach { line ->
+                                    Text(
+                                        text = line,
+                                        fontSize = textSize,
+                                        lineHeight = lineHeight,
+                                        color = lyricTextColor,
+                                        fontWeight = lyricFontWeight,
+                                        textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
+                                        modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
+                                    )
+                                }
                             }
-                            Spacer(Modifier.height(4.dp))
-                            stanza.forEach { line ->
-                                Text(
-                                    text = line,
-                                    fontSize = textSize,
-                                    lineHeight = lineHeight,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
-                                    modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
-                                )
+                            if (readerLayout == ReaderLayoutVariant.MANUSCRIPT) {
+                                Spacer(Modifier.height(8.dp))
+                                HorizontalDivider(thickness = 0.6.dp, color = lyricAccentColor.copy(alpha = 0.22f))
                             }
                         }
 
                         val chorus = e.text.chorus
                         if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                             Spacer(Modifier.height(12.dp))
+                            val chorusFill = when (readerLayout) {
+                                ReaderLayoutVariant.SPOTIFY_FULL -> Color.White.copy(alpha = 0.12f)
+                                ReaderLayoutVariant.STAGE_PRO -> Color(0xFF111827)
+                                ReaderLayoutVariant.MANUSCRIPT -> Color(0xFFF3E7CE)
+                                else -> style.chorusBg
+                            }
                             Box(modifier = Modifier.fillMaxWidth()) {
-                                if (style.brutalShadow != null) {
+                                if (style.brutalShadow != null && readerLayout == ReaderLayoutVariant.CARDED) {
                                     Box(
                                         modifier = Modifier
                                             .matchParentSize()
@@ -759,25 +915,19 @@ fun ReaderScreen(
                                         .applyGlassOrStyleSurface(
                                             style = style,
                                             shape = chorusShape,
-                                            fillColor = style.chorusBg,
+                                            fillColor = chorusFill,
                                             borderWidth = style.cardBorderWidth,
-                                            borderColor = style.chorusBorder,
+                                            borderColor = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO || readerLayout == ReaderLayoutVariant.MANUSCRIPT) {
+                                                lyricAccentColor.copy(alpha = 0.40f)
+                                            } else {
+                                                style.chorusBorder
+                                            },
                                         )
-                                        .sectionLongPress {
-                                            sectionShare = SectionSharePayload(
-                                                fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
-                                                lyricLines = chorus.joinToString("\n"),
-                                                sectionLabel = chorusLabel,
-                                            )
-                                        }
+                                        .sectionLongPress { launchShareForSection(chorusLabel) }
                                         .semantics {
                                             customActions = listOf(
                                                 CustomAccessibilityAction(shareSectionLabel) {
-                                                    sectionShare = SectionSharePayload(
-                                                        fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
-                                                        lyricLines = chorus.joinToString("\n"),
-                                                        sectionLabel = chorusLabel,
-                                                    )
+                                                    launchShareForSection(chorusLabel)
                                                     true
                                                 },
                                             )
@@ -787,7 +937,13 @@ fun ReaderScreen(
                                         Modifier
                                             .width(4.5.dp)
                                             .fillMaxHeight()
-                                            .background(Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd))),
+                                            .background(
+                                                if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO || readerLayout == ReaderLayoutVariant.MANUSCRIPT) {
+                                                    Brush.verticalGradient(listOf(lyricAccentColor, lyricAccentColor.copy(alpha = 0.6f)))
+                                                } else {
+                                                    Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd))
+                                                },
+                                            ),
                                     )
                                     Column(
                                         modifier = Modifier
@@ -798,7 +954,13 @@ fun ReaderScreen(
                                         Box(
                                             modifier = Modifier
                                                 .clip(solfaPillShape)
-                                                .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.cardBg)
+                                                .background(
+                                                    if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
+                                                        lyricAccentColor.copy(alpha = 0.2f)
+                                                    } else {
+                                                        style.badgeBg.takeIf { it != Color.Transparent } ?: style.cardBg
+                                                    },
+                                                )
                                                 .padding(horizontal = 8.dp, vertical = 2.dp),
                                         ) {
                                             Text(
@@ -807,7 +969,7 @@ fun ReaderScreen(
                                                 letterSpacing = 0.8.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 fontStyle = FontStyle.Italic,
-                                                color = style.badgeText,
+                                                color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
                                             )
                                         }
                                         Spacer(Modifier.height(5.dp))
@@ -816,7 +978,8 @@ fun ReaderScreen(
                                                 text = line,
                                                 fontSize = textSize,
                                                 lineHeight = lineHeight,
-                                                color = MaterialTheme.colorScheme.onSurface,
+                                                color = lyricTextColor,
+                                                fontWeight = lyricFontWeight,
                                                 textAlign = if (isCenteredReader) TextAlign.Center else TextAlign.Start,
                                                 modifier = if (isCenteredReader) Modifier.fillMaxWidth() else Modifier,
                                             )
@@ -829,12 +992,12 @@ fun ReaderScreen(
                     }
 
                     item {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        HorizontalDivider(color = lyricMetaColor.copy(alpha = 0.25f))
                         Spacer(Modifier.height(8.dp))
                         Text(
                             stringResource(R.string.reader_source, e.text.source),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = lyricMetaColor,
                         )
                         Spacer(Modifier.height(24.dp))
                     }
@@ -950,11 +1113,17 @@ fun ReaderScreen(
                     }
                     Row {
                         TextButton(
-                            onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
+                            onClick = {
+                                val next = (effectiveSizeSp.roundToInt() - 2).coerceIn(10, 40)
+                                scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                            },
                             modifier = Modifier.semantics { contentDescription = smallerLabel },
                         ) { Text("A−", fontWeight = FontWeight.Bold) }
                         TextButton(
-                            onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
+                            onClick = {
+                                val next = (effectiveSizeSp.roundToInt() + 2).coerceIn(10, 40)
+                                scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                            },
                             modifier = Modifier.semantics { contentDescription = largerLabel },
                         ) { Text("A+", fontWeight = FontWeight.Bold) }
                     }
@@ -968,97 +1137,63 @@ fun ReaderScreen(
         }
     }
 
-    sectionShare?.let { payload ->
-        StyledDialogSurface(onDismissRequest = { sectionShare = null }) {
-            Text(
-                text = stringResource(R.string.reader_share_section),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(payload.fullShareText, style = MaterialTheme.typography.bodyMedium)
-            Spacer(Modifier.height(12.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                LyricCardStyle.entries.forEach { st ->
-                    FilterChip(
-                        selected = cardStyle == st,
-                        onClick = { cardStyle = st },
-                        label = {
-                            Text(
-                                stringResource(
-                                    when (st) {
-                                        LyricCardStyle.MIDNIGHT -> R.string.card_style_midnight
-                                        LyricCardStyle.FOREST -> R.string.card_style_forest
-                                        LyricCardStyle.SUNSET -> R.string.card_style_sunset
-                                        LyricCardStyle.PAPER -> R.string.card_style_paper
-                                    },
-                                ),
-                            )
-                        },
-                    )
+    // Spotify-Style 1–5 Line Lyrics Share Studio
+    shareStudioLaunch?.let { launch ->
+        SpotifyLyricShareDialog(
+            hymnTitle = e.text.title,
+            hymnNumber = e.number,
+            bookTitle = bookTitle,
+            allLines = allSelectableLines,
+            initialSelectedIds = launch.initialSelectedIds,
+            startAtPreview = launch.startAtPreview,
+            onDismiss = { shareStudioLaunch = null },
+            onShareImage = { selectedLinesText, sectionMeta, chosenStyle, chosenAspect ->
+                shareStudioLaunch = null
+                val footer = listOfNotNull(bookTitle, "#${e.number}", sectionMeta.takeIf { it.isNotBlank() }, "Kuki Labu")
+                    .joinToString(" · ")
+                scope.launch {
+                    val file = withContext(Dispatchers.IO) {
+                        LyricCardRenderer.renderToCacheFile(
+                            context = context,
+                            lyricLines = selectedLinesText,
+                            hymnTitle = e.text.title,
+                            footerMeta = footer,
+                            style = chosenStyle,
+                            aspect = chosenAspect,
+                        )
+                    }
+                    LyricCardRenderer.launchShareIntent(context, file)
                 }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = cardAspect == LyricCardAspect.STORY,
-                    onClick = { cardAspect = LyricCardAspect.STORY },
-                    label = { Text(stringResource(R.string.card_aspect_story)) },
-                )
-                FilterChip(
-                    selected = cardAspect == LyricCardAspect.SQUARE,
-                    onClick = { cardAspect = LyricCardAspect.SQUARE },
-                    label = { Text(stringResource(R.string.card_aspect_square)) },
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            Button(
-                onClick = {
-                    sectionShare = null
-                    val footer = listOfNotNull(bookTitle, "#${e.number}", payload.sectionLabel, "Kuki-Labu")
-                        .joinToString(" · ")
-                    val chosenStyle = cardStyle
-                    val chosenAspect = cardAspect
-                    scope.launch {
-                        val file = withContext(Dispatchers.IO) {
-                            LyricCardRenderer.renderToCacheFile(
-                                context = context,
-                                lyricLines = payload.lyricLines,
-                                hymnTitle = e.text.title,
-                                footerMeta = footer,
-                                style = chosenStyle,
-                                aspect = chosenAspect,
-                            )
-                        }
-                        LyricCardRenderer.launchShareIntent(context, file)
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = style.pillActiveBg,
-                    contentColor = style.pillActiveText,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.reader_share_image_card)) }
-            Spacer(Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                TextButton(onClick = {
-                    sectionShare = null
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
-                    }
-                }) { Text(stringResource(R.string.reader_copy)) }
-                TextButton(onClick = {
-                    sectionShare = null
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, payload.fullShareText)
-                    }
-                    context.startActivity(Intent.createChooser(intent, null))
-                }) { Text(stringResource(R.string.reader_share_via), fontWeight = FontWeight.Bold) }
-            }
-        }
+            },
+            onCopyText = { selectedLinesText ->
+                shareStudioLaunch = null
+                val formatted = buildString {
+                    append("${e.number}. ${e.text.title}")
+                    bookTitle?.let { append(" — $it") }
+                    append("\n\n")
+                    append(selectedLinesText)
+                    append("\n\n— Kuki Labu")
+                }
+                scope.launch {
+                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", formatted)))
+                }
+            },
+            onShareText = { selectedLinesText ->
+                shareStudioLaunch = null
+                val formatted = buildString {
+                    append("${e.number}. ${e.text.title}")
+                    bookTitle?.let { append(" — $it") }
+                    append("\n\n")
+                    append(selectedLinesText)
+                    append("\n\n— Kuki Labu")
+                }
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, formatted)
+                }
+                context.startActivity(Intent.createChooser(intent, null))
+            },
+        )
     }
 
     if (setlistPickerOpen) {

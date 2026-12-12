@@ -6,12 +6,22 @@ import kotlinx.serialization.json.Json
 
 @Serializable
 enum class CardStyleOverride(val label: String) {
-    GLASS("Glass Blur"),
+    GLASS("Liquid Glass"),
     CLAY("3D Clay"),
     BRUTAL("Neo-Brutal"),
-    EDITORIAL_FLAT("Flat Book"),
-    STANDARD("Clean Card"),
+    GRADIENT_GLOW("Gradient Glow"),
+    EDITORIAL_FLAT("Editorial Book"),
     CYBER_CUT("Cyber Cut"),
+    STANDARD("Clean Card"),
+}
+
+@Serializable
+enum class SliderStyleVariant(val label: String, val subtitle: String) {
+    SLIM_MINIMAL("Slim Minimal", "Sleek 4dp line + dot"),
+    CAPSULE_FILL("Capsule Fill", "iOS pill-fill bar"),
+    STEPPED_TICKS("Stepped Ticks", "Precision ruler scale"),
+    NEON_GLOW("Neon Glow", "Luminous gradient bar"),
+    CHUNKY_RETRO("Chunky Retro", "Bold framed segments"),
 }
 
 @Serializable
@@ -67,14 +77,22 @@ enum class DockStyleOverride(val label: String) {
 
 @Serializable
 enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
-    CARDED("Carded", "Framed header & chorus"),
-    BOOK_PAGE("Book Page", "Classic hymnbook lines"),
-    CENTERED("Centered", "Worship projection"),
+    CARDED("Classic Carded", "Framed header & chorus"),
+    BOOK_PAGE("Hymnbook Page", "Printed book hairlines"),
+    CENTERED("Worship Centered", "Centered projection"),
+    SPOTIFY_FULL("Spotify Full-Bleed", "Bold lyrics on wash"),
+    APPLE_GLOW("Apple Music Glow", "Luminous frosted aura"),
+    SPLIT_CARDS("Split Stanza Cards", "Each verse in a card"),
+    MINIMAL_ZEN("Minimal Zen", "Distraction-free clean"),
+    EDITORIAL_DROP("Editorial Drop-Cap", "Large verse numerals"),
+    STAGE_PRO("Stage Choir Pro", "High-contrast live"),
+    MANUSCRIPT("Manuscript Paper", "Warm ruled notebook"),
 }
 
 @Serializable
 data class UiVariantOverrides(
     val cardStyle: CardStyleOverride? = null,
+    val sliderStyle: SliderStyleVariant = SliderStyleVariant.SLIM_MINIMAL,
     val cornerRadius: CornerRadiusVariant? = null,
     val glassBlurDp: Int? = null,
     val accentColor: AccentColorVariant? = null,
