@@ -1,5 +1,7 @@
 package com.kukilabu.data
 
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
@@ -18,6 +20,7 @@ import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
 import com.kukilabu.domain.SetlistOrder
+import com.kukilabu.domain.SetlistShare
 import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
@@ -27,6 +30,8 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
 import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.domain.model.SetlistImport
+import com.kukilabu.domain.model.SetlistImportResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -81,6 +86,9 @@ class HymnRepository(
 
         /** Search hits whose snippet is decoded from the stored pack JSON. */
         const val SNIPPET_LIMIT = 150
+
+        /** Keys per batched IN (...) lookup, under SQLite's 999-parameter limit. */
+        const val LOOKUP_BATCH = 900
 
         /** The stored import key: content fingerprint (or dataVersion for old packs) + index format. */
         fun importKey(pack: HymnPack): String =
@@ -262,8 +270,7 @@ class HymnRepository(
     /** Summaries for [keys] in the order given (missing keys skipped), in one batched query. */
     suspend fun summariesForKeys(keys: List<EntryKey>): List<HymnSummary> {
         if (keys.isEmpty()) return emptyList()
-        val byKey = hymnDb.hymns()
-            .hymnsByKeys(keys.map { "${it.bookId}:${it.number}" })
+        val byKey = hymnsByKeysBatched(keys)
             .associate { EntryKey(it.bookId, it.number) to it.toSummary() }
         return keys.mapNotNull { byKey[it] }
     }
@@ -276,11 +283,27 @@ class HymnRepository(
      */
     suspend fun entryRows(keys: List<EntryKey>): List<EntryRow> {
         if (keys.isEmpty()) return emptyList()
-        val byKey = hymnDb.hymns()
-            .hymnsByKeys(keys.map { "${it.bookId}:${it.number}" })
+        val byKey = hymnsByKeysBatched(keys)
             .associate { EntryKey(it.bookId, it.number) to it.toSummary() }
         return EntryRows.resolve(keys, byKey)
     }
+
+    /**
+     * hymnsByKeys in chunks of [LOOKUP_BATCH] keys, under SQLite's
+     * classic 999-parameter limit whatever the list length (D-31).
+     */
+    private suspend fun hymnsByKeysBatched(keys: List<EntryKey>): List<HymnEntity> =
+        keys.distinct().chunked(LOOKUP_BATCH).flatMap { chunk ->
+            hymnDb.hymns().hymnsByKeys(chunk.map { "${it.bookId}:${it.number}" })
+        }
+
+    /**
+     * Runs a multi-statement user-data change as one immediate transaction
+     * (D-31): a failure part-way leaves the setlist exactly as it was.
+     * DAO calls inside the block run on the transaction's connection.
+     */
+    private suspend fun <R> userTransaction(block: suspend () -> R): R =
+        userDb.useWriterConnection { transactor -> transactor.immediateTransaction { block() } }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 
@@ -291,24 +314,28 @@ class HymnRepository(
         userDb.user().setlistEntries(setlistId).map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
 
     suspend fun createSetlist(name: String): Long =
-        userDb.user().createSetlist(SetlistEntity(name = name, createdAt = System.currentTimeMillis()))
+        userDb.user().createSetlist(
+            SetlistEntity(name = SetlistShare.boundedName(name), createdAt = System.currentTimeMillis()),
+        )
 
     suspend fun renameSetlist(setlistId: Long, name: String) =
-        userDb.user().renameSetlist(setlistId, name)
+        userDb.user().renameSetlist(setlistId, SetlistShare.boundedName(name))
 
-    suspend fun deleteSetlist(setlistId: Long) {
+    suspend fun deleteSetlist(setlistId: Long) = userTransaction {
         userDb.user().clearSetlistEntries(setlistId)
         userDb.user().deleteSetlist(setlistId)
     }
 
-    suspend fun addToSetlist(setlistId: Long, key: EntryKey) {
+    suspend fun addToSetlist(setlistId: Long, key: EntryKey) = userTransaction {
         val dao = userDb.user()
-        if (dao.setlistEntriesList(setlistId).any { it.bookId == key.bookId && it.number == key.number }) return
+        if (dao.setlistEntriesList(setlistId).any { it.bookId == key.bookId && it.number == key.number }) {
+            return@userTransaction
+        }
         val position = SetlistOrder.nextPosition(dao.positionsInSetlist(setlistId))
         dao.addSetlistEntry(SetlistEntryEntity(setlistId, key.bookId, key.number, position))
     }
 
-    suspend fun removeFromSetlist(setlistId: Long, key: EntryKey) {
+    suspend fun removeFromSetlist(setlistId: Long, key: EntryKey) = userTransaction {
         val dao = userDb.user()
         dao.removeSetlistEntry(setlistId, key.bookId, key.number)
         // Close the position gap so play order stays 0..n-1.
@@ -320,12 +347,12 @@ class HymnRepository(
     }
 
     /** Move an entry one step in the play order (delta -1 = up, +1 = down). */
-    suspend fun moveInSetlist(setlistId: Long, key: EntryKey, delta: Int) {
+    suspend fun moveInSetlist(setlistId: Long, key: EntryKey, delta: Int) = userTransaction {
         val dao = userDb.user()
         val entries = dao.setlistEntriesList(setlistId)
         val i = entries.indexOfFirst { it.bookId == key.bookId && it.number == key.number }
         val j = i + delta
-        if (i < 0 || j < 0 || j >= entries.size) return
+        if (i < 0 || j < 0 || j >= entries.size) return@userTransaction
         val a = entries[i]
         val b = entries[j]
         dao.addSetlistEntry(a.copy(position = b.position))
@@ -341,21 +368,29 @@ class HymnRepository(
     }
 
     /**
-     * Import a shared setlist: entries are validated against the
-     * corpus, unknown keys are reported in the result (never silently
-     * dropped), and the known ones land in a new setlist in order.
-     * Null when the text is not a shared setlist at all.
+     * Import a shared setlist: the text is bounded before parsing
+     * (domain/SetlistShare), entries are validated against the corpus in
+     * batched lookups, unknown keys are reported in the result (never
+     * silently dropped), and the setlist plus its known entries are
+     * written in one transaction, in order (D-31).
      */
-    suspend fun importSetlist(text: String): com.kukilabu.domain.model.SetlistImport? {
-        val (name, keys) = com.kukilabu.domain.SetlistShare.decode(text) ?: return null
-        val known = mutableListOf<EntryKey>()
-        val unknown = mutableListOf<EntryKey>()
-        for (key in keys) {
-            if (hymnDb.hymns().hymnByNumber(key.bookId, key.number) != null) known += key else unknown += key
+    suspend fun importSetlist(text: String): SetlistImportResult {
+        val decoded = when (val d = SetlistShare.parse(text)) {
+            is SetlistShare.Decoded.Ok -> d
+            SetlistShare.Decoded.NotASetlist -> return SetlistImportResult.NotASetlist
+            SetlistShare.Decoded.TooLarge -> return SetlistImportResult.TooLarge
         }
-        val id = createSetlist(name)
-        known.forEach { addToSetlist(id, it) }
-        return com.kukilabu.domain.model.SetlistImport(id, name, known.size, unknown)
+        val existing = hymnsByKeysBatched(decoded.keys).map { EntryKey(it.bookId, it.number) }.toSet()
+        val (known, unknown) = decoded.keys.partition { it in existing }
+        val id = userTransaction {
+            val dao = userDb.user()
+            val newId = dao.createSetlist(SetlistEntity(name = decoded.name, createdAt = System.currentTimeMillis()))
+            known.forEachIndexed { position, key ->
+                dao.addSetlistEntry(SetlistEntryEntity(newId, key.bookId, key.number, position))
+            }
+            newId
+        }
+        return SetlistImportResult.Imported(SetlistImport(id, decoded.name, known.size, unknown))
     }
 
     /** The entries either side of [key] in the setlist's play order. */

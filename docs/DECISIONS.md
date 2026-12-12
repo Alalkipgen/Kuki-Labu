@@ -223,3 +223,21 @@ docs/PLAN.md §2.
   plus a synthetic corpus for fallback-in-book, cross-line phrase,
   writer tier and > 60 hits).
 
+- **D-31 (2026-12-12)** Setlist writes are atomic and shared setlists
+  are bounded. Delete (entries + row), remove (delete + resequence),
+  move (two position writes), add (read + write) and import (setlist +
+  entries) each run in one immediate transaction on the user database,
+  so a failure part-way leaves the setlist exactly as it was. Import
+  looks entries up in batches of at most 900 keys (also used by the
+  favourites/history resolvers) instead of one query per entry, keeps
+  the shared order and still reports unknown keys. Shared text over
+  64 KB is rejected before parsing, more than 500 distinct entries is
+  rejected with its own message, and names are trimmed and cut to 100
+  characters (`SetlistShare.MAX_*`; these bounds are the proposal for
+  owner decision D7 and are easy to change). A foreign key with
+  `ON DELETE CASCADE` is deferred: it needs a versioned UserDb migration
+  (v3 → v4) with orphan cleanup, never a destructive one. Proven by
+  `SetlistShareTest` (bounds; a 50,000-entry paste is rejected in
+  milliseconds) and `SetlistTransactionsInstrumentedTest` (a TEMP
+  trigger aborts one statement part-way through each write).
+

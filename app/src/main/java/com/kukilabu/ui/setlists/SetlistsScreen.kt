@@ -39,8 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.SetlistShare
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
+import com.kukilabu.domain.model.SetlistImportResult
 import kotlinx.coroutines.launch
 
 @Composable
@@ -112,6 +114,10 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
         // Hoisted as resources, not read off the context in the click
         // handler: stringResource follows the current configuration.
         val importFailedMessage = stringResource(R.string.setlist_import_failed)
+        val importTooLargeMessage = stringResource(
+            R.string.setlist_import_too_large,
+            SetlistShare.MAX_ENTRIES,
+        )
         val importResultFormat = stringResource(R.string.setlist_import_result)
         AlertDialog(
             onDismissRequest = { importing = false },
@@ -132,14 +138,13 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
                         importing = false
                         importText = ""
                         scope.launch {
-                            val result = container.repository.importSetlist(pasted)
-                            importMessage = if (result == null) {
-                                importFailedMessage
-                            } else {
-                                importResultFormat.format(
-                                    result.name,
-                                    result.added,
-                                    result.unknown.size,
+                            importMessage = when (val result = container.repository.importSetlist(pasted)) {
+                                SetlistImportResult.NotASetlist -> importFailedMessage
+                                SetlistImportResult.TooLarge -> importTooLargeMessage
+                                is SetlistImportResult.Imported -> importResultFormat.format(
+                                    result.import.name,
+                                    result.import.added,
+                                    result.import.unknown.size,
                                 )
                             }
                         }
