@@ -285,4 +285,11 @@ docs/PLAN.md §2.
   system installer still refuses a different key); otherwise the file is
   deleted with the reason shown. Separate debug and release update
   channels (flavors) wait for owner decision D2.
+- **D-35 (2026-12-12)** The reader ends every open in a state. A key the
+  installed pack does not carry (an old shared link, a setlist entry from
+  a book this edition leaves out — likely once release packs carry only
+  settled books) shows "not in this version of the hymn book" with a
+  Back button instead of "Loading…" for ever; a failed read shows its
+  reason, also with Back. History is recorded only for hymns that
+  opened. Proven by `ReaderNotFoundTest`.
 

@@ -144,6 +144,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -184,6 +185,16 @@ private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
         }
     }
 
+/** Where opening a hymn stands; the reader shows the hymn only when [Loaded]. */
+sealed interface ReaderLoad {
+    data object Loading : ReaderLoad
+    data object Loaded : ReaderLoad
+
+    /** The key is not in the installed pack (an old link, or a book this edition does not carry). */
+    data object NotFound : ReaderLoad
+    data class Failed(val message: String) : ReaderLoad
+}
+
 class ReaderViewModel(
     private val container: AppContainer,
     private val bookId: String,
@@ -204,12 +215,35 @@ class ReaderViewModel(
         MutableStateFlow(emptyList())
     }
 
+    val load = MutableStateFlow<ReaderLoad>(ReaderLoad.Loading)
+
     init {
         viewModelScope.launch {
-            entry.value = container.repository.hymnByNumber(bookId, number)
-            bookTitle.value = container.repository.books().first()
-                .firstOrNull { it.id == bookId }?.title
-            container.repository.recordView(key)
+            // A missing hymn or a failed read used to leave "Loading…" on
+            // screen for ever; now each ends in its own state with a way back.
+            val found = try {
+                container.repository.hymnByNumber(bookId, number)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                load.value = ReaderLoad.Failed(e.message ?: e.javaClass.simpleName)
+                return@launch
+            }
+            if (found == null) {
+                load.value = ReaderLoad.NotFound
+                return@launch
+            }
+            entry.value = found
+            load.value = ReaderLoad.Loaded
+            try {
+                bookTitle.value = container.repository.books().first()
+                    .firstOrNull { it.id == bookId }?.title
+                container.repository.recordView(key)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The book title and history are extras: the hymn is already on screen.
+            }
         }
     }
 
@@ -256,6 +290,7 @@ fun ReaderScreen(
         ReaderViewModel(container, bookId, number, setlistId)
     }
     val entry by vm.entry.collectAsStateWithLifecycle()
+    val load by vm.load.collectAsStateWithLifecycle()
     val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
@@ -331,7 +366,7 @@ fun ReaderScreen(
     }
 
     val e = entry ?: run {
-        Column(Modifier.fillMaxSize().padding(24.dp)) { Text(stringResource(R.string.reader_loading)) }
+        ReaderUnavailable(load, bookId, number, onBack)
         return
     }
     val effectiveSizeSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes)
@@ -2282,6 +2317,27 @@ private fun AutoScrollPlayButton(
                     )
                 }
             }
+        }
+    }
+}
+
+/** Loading, not-found and failed states, each with a way back except plain loading. */
+@Composable
+private fun ReaderUnavailable(load: ReaderLoad, bookId: String, number: Int, onBack: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+    ) {
+        val message = when (load) {
+            is ReaderLoad.Failed -> stringResource(R.string.reader_load_failed, load.message)
+            ReaderLoad.NotFound -> stringResource(R.string.reader_not_found, bookId, number)
+            else -> stringResource(R.string.reader_loading)
+        }
+        Text(message, color = MaterialTheme.colorScheme.onBackground)
+        if (load is ReaderLoad.NotFound || load is ReaderLoad.Failed) {
+            Spacer(Modifier.height(16.dp))
+            Button(onClick = onBack) { Text(stringResource(R.string.reader_back)) }
         }
     }
 }
