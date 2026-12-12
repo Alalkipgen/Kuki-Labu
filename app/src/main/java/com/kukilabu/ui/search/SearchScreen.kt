@@ -1,40 +1,55 @@
 package com.kukilabu.ui.search
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,11 +57,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.NumberJump
+import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.SearchHit
+import com.kukilabu.ui.components.HymnNumberBadge
+import com.kukilabu.ui.components.StyledBookTagChip
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -62,6 +83,9 @@ import kotlinx.coroutines.launch
 class SearchViewModel(private val container: AppContainer) : ViewModel() {
     val query = MutableStateFlow("")
 
+    val books: StateFlow<List<BookInfo>> = container.repository.books()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     /** Recent successful queries, most recent first (shown before typing). */
     val recents: StateFlow<List<String>> = container.settingsStore.settings
         .map { it.recentSearches }
@@ -70,11 +94,6 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
     /** A "did you mean" correction, offered only when a search finds nothing. */
     val suggestion = MutableStateFlow<String?>(null)
 
-    /**
-     * Record the current query as a recent search. Called when the
-     * user opens a result — the moment a search counts as successful —
-     * so half-typed prefixes never land in the list.
-     */
     fun recordCurrentQuery() {
         val q = query.value
         if (q.isBlank()) return
@@ -102,7 +121,6 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
             return emptyList()
         }
         val hits = container.repository.search(q).toMutableList()
-        // Number-jump: "145" or "HB 145" puts that hymn first (tier 0).
         val jump = NumberJump.parse(q)
         if (jump != null) {
             val books = container.repository.books().first()
@@ -114,9 +132,6 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
             } ?: books.firstOrNull()
             val entry = book?.let { container.repository.hymnByNumber(it.id, jump.number) }
             if (entry != null) {
-                // Dedupe on the entry (bookId + number), never the bare
-                // text id: the same text can be an entry in several
-                // books, and those other hits are legitimate results.
                 hits.removeAll { it.summary.bookId == entry.bookId && it.summary.number == entry.number }
                 hits.add(
                     0,
@@ -135,6 +150,20 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
     }
 }
 
+private fun orderedSearchBooks(books: List<BookInfo>): List<BookInfo> {
+    fun rank(b: BookInfo): Int {
+        val key = b.id.lowercase()
+        val title = b.title.lowercase()
+        return when {
+            key.startsWith("houbung") || title.startsWith("houbung") -> 0
+            key.startsWith("ladeilhen") || title.startsWith("ladeilhen") -> 1
+            key.startsWith("lachom") || title.startsWith("lachom") -> 2
+            else -> 3
+        }
+    }
+    return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
+}
+
 @Composable
 fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
@@ -142,108 +171,308 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val results by vm.results.collectAsStateWithLifecycle()
     val suggestion by vm.suggestion.collectAsStateWithLifecycle()
     val recents by vm.recents.collectAsStateWithLifecycle()
+    val rawBooks by vm.books.collectAsStateWithLifecycle()
+    val books = remember(rawBooks) { orderedSearchBooks(rawBooks) }
+    val bookTitles = remember(books) { books.associate { it.id to it.title } }
+    var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val filteredResults = remember(results, selectedBookFilter) {
+        if (selectedBookFilter == null) results
+        else results.filter { it.summary.bookId == selectedBookFilter }
+    }
 
     val style = LocalAppStyle.current
-    Column(Modifier.fillMaxSize().background(Color.Transparent).padding(horizontal = 14.dp, vertical = 12.dp)) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { vm.query.value = it },
-            label = { Text(stringResource(R.string.search_hint)) },
-            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-            trailingIcon = {
+    val searchBarShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
+        else -> RoundedCornerShape(50)
+    }
+    val chipShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+        else -> RoundedCornerShape(50)
+    }
+    val cardShape = styleCardShape(style)
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Transparent)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        // Upgraded single-line frosted/themed Search Bar
+        Box(modifier = Modifier.fillMaxWidth()) {
+            if (style.brutalShadow != null) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .offset(x = 3.5.dp, y = 3.5.dp)
+                        .clip(searchBarShape)
+                        .background(style.brutalShadow),
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .applyGlassOrStyleSurface(
+                        style = style,
+                        shape = searchBarShape,
+                        fillColor = style.cardBg,
+                        borderWidth = style.cardBorderWidth,
+                        borderColor = style.cardBorder,
+                        cornerRadiusForClay = 24.dp,
+                    )
+                    .padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (query.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.search_hint),
+                            fontSize = 14.5.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    BasicTextField(
+                        value = query,
+                        onValueChange = { vm.query.value = it },
+                        singleLine = true,
+                        textStyle = TextStyle(
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { vm.query.value = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_recent_clear))
+                    IconButton(
+                        onClick = { vm.query.value = "" },
+                        modifier = Modifier.size(32.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Close,
+                            contentDescription = stringResource(R.string.search_recent_clear),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
                 }
-            },
-            shape = RoundedCornerShape(16.dp),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
+            }
+        }
+
+        // Book Filter Pills: All | Houbungla | Ladeilhen | Lachom
+        if (books.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SearchBookChip(
+                    label = "All",
+                    selected = selectedBookFilter == null,
+                    shape = chipShape,
+                    onClick = { selectedBookFilter = null },
+                )
+                books.forEach { b ->
+                    SearchBookChip(
+                        label = b.title,
+                        selected = selectedBookFilter == b.id,
+                        shape = chipShape,
+                        onClick = { selectedBookFilter = b.id },
+                    )
+                }
+            }
+        }
+
         if (query.isBlank() && recents.isEmpty()) {
             Text(
                 stringResource(R.string.search_start_hint),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 24.dp),
+                modifier = Modifier.padding(top = 24.dp, start = 4.dp),
             )
         }
+
         if (query.isBlank() && recents.isNotEmpty()) {
-            Row(
-                Modifier.fillMaxWidth().padding(top = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.search_recent_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = { vm.clearRecents() }) {
-                    Text(stringResource(R.string.search_recent_clear))
+            Spacer(Modifier.height(14.dp))
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(cardShape)
+                            .background(style.brutalShadow),
+                    )
                 }
-            }
-            LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-                items(recents, key = { it }) { recent ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = cardShape,
+                            fillColor = style.cardBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.cardBorder,
+                        )
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                ) {
                     Row(
-                        Modifier.fillMaxWidth()
-                            .clickable { vm.query.value = recent }
-                            .padding(vertical = 4.dp),
+                        Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(recent, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-                        IconButton(onClick = { vm.removeRecent(recent) }) {
-                            Icon(
-                                Icons.Filled.Close,
-                                contentDescription = stringResource(R.string.search_recent_remove, recent),
+                        Text(
+                            text = stringResource(R.string.search_recent_title).uppercase(),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.8.sp,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = { vm.clearRecents() }) {
+                            Text(
+                                text = stringResource(R.string.search_recent_clear),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
                             )
                         }
                     }
-                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                    recents.forEachIndexed { idx, recent ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { vm.query.value = recent }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.History,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = recent,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f).padding(vertical = 6.dp),
+                            )
+                            IconButton(
+                                onClick = { vm.removeRecent(recent) },
+                                modifier = Modifier.size(34.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Close,
+                                    contentDescription = stringResource(R.string.search_recent_remove, recent),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(17.dp),
+                                )
+                            }
+                        }
+                        if (idx < recents.lastIndex) {
+                            HorizontalDivider(
+                                thickness = 0.5.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                            )
+                        }
+                    }
                 }
             }
         }
-        if (results.isNotEmpty()) {
-            LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
-                items(results, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
-                    // Merged semantics: one announcement per hit (title +
-                    // snippet + the click), as on the Library rows.
-                    Row(
-                        Modifier.fillMaxWidth()
-                            .semantics(mergeDescendants = true) {}
-                            .clickable {
-                                vm.recordCurrentQuery()
-                                onOpenHymn(hit.summary.bookId, hit.summary.number)
-                            }
-                            .padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            Modifier
-                                .widthIn(min = 44.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(style.badgeBg)
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                hit.summary.number.toString(),
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = style.badgeText,
+
+        if (filteredResults.isNotEmpty()) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(top = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(
+                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else 7.dp,
+                ),
+            ) {
+                items(filteredResults, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
+                    val bookTitle = bookTitles[hit.summary.bookId] ?: hit.summary.bookId
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        if (style.brutalShadow != null) {
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                                    .offset(x = 3.5.dp, y = 3.5.dp)
+                                    .clip(cardShape)
+                                    .background(style.brutalShadow),
                             )
                         }
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                hit.summary.title,
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            val line = hit.matchedLine ?: hit.summary.firstLine
-                            HighlightedLine(line, hit.matchedSpans)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .semantics(mergeDescendants = true) {}
+                                .then(
+                                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                                        Modifier
+                                    } else {
+                                        Modifier.applyGlassOrStyleSurface(
+                                            style = style,
+                                            shape = cardShape,
+                                            fillColor = style.cardBg,
+                                            borderWidth = style.cardBorderWidth,
+                                            borderColor = style.cardBorder,
+                                        )
+                                    },
+                                )
+                                .clickable {
+                                    vm.recordCurrentQuery()
+                                    onOpenHymn(hit.summary.bookId, hit.summary.number)
+                                }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HymnNumberBadge(style = style, number = hit.summary.number)
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = hit.summary.title,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    StyledBookTagChip(bookTitle)
+                                }
+                                Spacer(Modifier.height(2.dp))
+                                val line = hit.matchedLine ?: hit.summary.firstLine
+                                HighlightedLine(line, hit.matchedSpans)
+                            }
                         }
                     }
-                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                        HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
+                    }
                 }
             }
         } else if (query.isNotBlank()) {
@@ -257,19 +486,59 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
                 stringResource(R.string.search_no_matches),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 16.dp),
+                modifier = Modifier.padding(top = 16.dp, start = 4.dp),
             )
         }
+    }
+}
+
+@Composable
+private fun SearchBookChip(
+    label: String,
+    selected: Boolean,
+    shape: androidx.compose.ui.graphics.Shape,
+    onClick: () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .then(
+                if (selected) {
+                    Modifier.background(style.pillActiveBg)
+                } else {
+                    Modifier
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = shape,
+                            fillColor = style.pillInactiveBg,
+                            borderWidth = 1.dp,
+                            borderColor = style.pillInactiveBorder,
+                            cornerRadiusForClay = 16.dp,
+                        )
+                },
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 13.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) style.pillActiveText else style.pillInactiveText,
+            maxLines = 1,
+        )
     }
 }
 
 /** A snippet line with the matched ranges bolded in the primary colour. */
 @Composable
 private fun HighlightedLine(line: String, spans: List<IntRange>) {
-    val style = MaterialTheme.typography.bodyMedium
+    val style = MaterialTheme.typography.bodySmall
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     if (spans.isEmpty()) {
-        Text(line, style = style, color = color)
+        Text(line, style = style, color = color, maxLines = 2, overflow = TextOverflow.Ellipsis)
         return
     }
     val highlight = SpanStyle(
@@ -287,5 +556,5 @@ private fun HighlightedLine(line: String, spans: List<IntRange>) {
         }
         if (pos < line.length) append(line.substring(pos))
     }
-    Text(annotated, style = style, color = color)
+    Text(annotated, style = style, color = color, maxLines = 2, overflow = TextOverflow.Ellipsis)
 }
