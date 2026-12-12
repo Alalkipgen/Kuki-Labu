@@ -1,6 +1,7 @@
 package com.kukilabu.domain
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -115,6 +116,82 @@ class AppUpdateModelsTest {
 
         // Already on 0.2.0 -> no update
         assertNull(GitHubReleaseParser.findCandidate(json, "0.2.0"))
+    }
+
+    /** Review F6: the download URL is parsed, not prefix-matched. */
+    @Test
+    fun downloadUrl_acceptsOnlyTagSlashAssetUnderTheRepo() {
+        val p = GitHubReleaseParser.DOWNLOAD_PREFIX
+        assertTrue(GitHubReleaseParser.isAllowedDownloadUrl(p + "v0.2.0/kuki-labu-0.2.0.apk"))
+        assertTrue(GitHubReleaseParser.isAllowedDownloadUrl(p + "v0.2.0/SHA256SUMS.txt", "v0.2.0", "SHA256SUMS.txt"))
+        val rejected = listOf(
+            p + "../../../attacker/repo/releases/download/v9.9.9/evil.apk",
+            p + "v0.2.0/../../../../attacker/evil.apk",
+            p + "./v0.2.0/app.apk",
+            p + "v0.2.0/./app.apk",
+            p + "v0.2.0/..",
+            p + "%2e%2e/%2e%2e/attacker/app.apk",
+            p + "v0.2.0%2fapp.apk",
+            p + "v0.2.0/app.apk?x=1",
+            p + "v0.2.0/app.apk#frag",
+            p + "v0.2.0/app .apk",
+            p + "v0.2.0\\app.apk",
+            p + "v0.2.0/extra/app.apk",
+            p + "v0.2.0/",
+            p + "/app.apk",
+            "https://github.com/Alalkipgen/Kuki-Labu-evil/releases/download/v0.2.0/app.apk",
+            "https://github.com.evil.example/Alalkipgen/Kuki-Labu/releases/download/v0.2.0/app.apk",
+            "http://github.com/Alalkipgen/Kuki-Labu/releases/download/v0.2.0/app.apk",
+            "https://user@github.com/Alalkipgen/Kuki-Labu/releases/download/v0.2.0/app.apk",
+            "",
+            null,
+        )
+        for (url in rejected) assertFalse("accepted: $url", GitHubReleaseParser.isAllowedDownloadUrl(url))
+        // Bound to the release entry it came from.
+        assertFalse(GitHubReleaseParser.isAllowedDownloadUrl(p + "v0.1.0/app.apk", expectedTag = "v0.2.0"))
+        assertFalse(GitHubReleaseParser.isAllowedDownloadUrl(p + "v0.2.0/other.apk", expectedAsset = "app.apk"))
+    }
+
+    @Test
+    fun releaseWhoseAssetUrlPointsAtAnotherTag_isNotOffered() {
+        val json = """
+            [{"tag_name": "v0.3.0", "draft": false, "prerelease": false,
+              "assets": [{"name": "app-release.apk", "state": "uploaded", "size": 10,
+                "browser_download_url": "https://github.com/Alalkipgen/Kuki-Labu/releases/download/v0.1.0/app-release.apk"}]}]
+        """.trimIndent()
+        assertNull(GitHubReleaseParser.findCandidate(json, "0.2.0"))
+    }
+
+    @Test
+    fun httpFailureMessage_explainsRateLimits() {
+        val now = 1_000_000L
+        val limited = GitHubReleaseParser.httpFailureMessage(403, null, "0", (now + 600).toString(), now)
+        assertTrue(limited, limited.contains("limiting") && limited.contains("10 min"))
+        val retry = GitHubReleaseParser.httpFailureMessage(429, "90", null, null, now)
+        assertTrue(retry, retry.contains("2 min"))
+        val unknownWait = GitHubReleaseParser.httpFailureMessage(429, null, null, null, now)
+        assertTrue(unknownWait, unknownWait.contains("limiting") && unknownWait.contains("later"))
+        val forbidden = GitHubReleaseParser.httpFailureMessage(403, null, "42", null, now)
+        assertTrue(forbidden, forbidden.contains("403") && !forbidden.contains("limiting"))
+        assertTrue(GitHubReleaseParser.httpFailureMessage(500, null, null, null, now).contains("500"))
+    }
+
+    @Test
+    fun archiveCheck_acceptsOnlyANewerBuildOfThisAppFromTheSameSigner() {
+        val key = setOf("AA11")
+        fun check(pkg: String? = "com.kukilabu.app", code: Long = 300, signers: Set<String> = key, installed: Set<String> = key) =
+            UpdateArchiveCheck.problem("com.kukilabu.app", 200, installed, pkg, code, signers)
+        assertNull(check())
+        assertNotNull("different package", check(pkg = "com.attacker.app"))
+        assertNotNull("unreadable package", check(pkg = null))
+        assertNotNull("same versionCode", check(code = 200))
+        assertNotNull("downgrade", check(code = 100))
+        assertNotNull("different signer", check(signers = setOf("BB22")))
+        // Rotation history: one shared certificate is enough.
+        assertNull(check(signers = setOf("OLD0", "AA11")))
+        // Signer unreadable on old Android: skipped (the system installer still enforces it).
+        assertNull(check(signers = emptySet()))
+        assertNull(check(installed = emptySet()))
     }
 
     @Test
