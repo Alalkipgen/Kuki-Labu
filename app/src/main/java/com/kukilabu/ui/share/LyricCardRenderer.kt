@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RadialGradient
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.Layout
@@ -25,29 +26,53 @@ enum class LyricCardStyle(
     val accentColor: Int,
     val glowColor: Int,
 ) {
+    SPOTIFY_OCEAN(
+        label = "Ocean",
+        startColor = 0xFF1B5682.toInt(),
+        endColor = 0xFF0C2D48.toInt(),
+        textColor = 0xFFFFFFFF.toInt(),
+        accentColor = 0xFF7DD3FC.toInt(),
+        glowColor = 0x4438BDF8.toInt(),
+    ),
     MIDNIGHT(
         label = "Midnight",
-        startColor = 0xFF0F172A.toInt(),
-        endColor = 0xFF312E81.toInt(),
+        startColor = 0xFF1E1B4B.toInt(),
+        endColor = 0xFF0F172A.toInt(),
         textColor = 0xFFF8FAFC.toInt(),
-        accentColor = 0xFF818CF8.toInt(),
+        accentColor = 0xFFA5B4FC.toInt(),
         glowColor = 0x446366F1.toInt(),
     ),
     FOREST(
         label = "Emerald",
-        startColor = 0xFF064E3B.toInt(),
-        endColor = 0xFF0F1F1A.toInt(),
+        startColor = 0xFF065F46.toInt(),
+        endColor = 0xFF0B221B.toInt(),
         textColor = 0xFFECFDF5.toInt(),
         accentColor = 0xFF34D399.toInt(),
         glowColor = 0x4410B981.toInt(),
     ),
     SUNSET(
         label = "Sunset",
-        startColor = 0xFF7C2D12.toInt(),
+        startColor = 0xFF9A3412.toInt(),
         endColor = 0xFFEA580C.toInt(),
         textColor = 0xFFFFF7ED.toInt(),
         accentColor = 0xFFFDE68A.toInt(),
         glowColor = 0x44FB923C.toInt(),
+    ),
+    SAKURA_ROSE(
+        label = "Rose",
+        startColor = 0xFF9D174D.toInt(),
+        endColor = 0xFF4C0519.toInt(),
+        textColor = 0xFFFFF1F2.toInt(),
+        accentColor = 0xFFFBCFE8.toInt(),
+        glowColor = 0x44F472B6.toInt(),
+    ),
+    ROYAL_GOLD(
+        label = "Velvet",
+        startColor = 0xFF3B1D5A.toInt(),
+        endColor = 0xFF160B24.toInt(),
+        textColor = 0xFFFEFCE8.toInt(),
+        accentColor = 0xFFFACC15.toInt(),
+        glowColor = 0x44EAB308.toInt(),
     ),
     PAPER(
         label = "Parchment",
@@ -57,17 +82,9 @@ enum class LyricCardStyle(
         accentColor = 0xFF9A3412.toInt(),
         glowColor = 0x33D97706.toInt(),
     ),
-    FROSTED_GLASS(
-        label = "Glass",
-        startColor = 0xFFDBEAFE.toInt(),
-        endColor = 0xFFE0E7FF.toInt(),
-        textColor = 0xFF0F172A.toInt(),
-        accentColor = 0xFF2563EB.toInt(),
-        glowColor = 0x5538BDF8.toInt(),
-    ),
     OBSIDIAN_NEON(
         label = "Neon",
-        startColor = 0xFF05080F.toInt(),
+        startColor = 0xFF090D16.toInt(),
         endColor = 0xFF111827.toInt(),
         textColor = 0xFFF8FAFC.toInt(),
         accentColor = 0xFF22D3EE.toInt(),
@@ -76,13 +93,13 @@ enum class LyricCardStyle(
 }
 
 enum class LyricCardAspect(val width: Int, val height: Int, val shortLabel: String) {
-    STORY(1080, 1920, "9:16 Story"),
-    SQUARE(1080, 1080, "1:1 Post"),
-    PORTRAIT(1080, 1350, "4:5 Portrait"),
+    STORY(1080, 1920, "9:16"),
+    SQUARE(1080, 1080, "1:1"),
+    PORTRAIT(1080, 1350, "4:5"),
 }
 
 /**
- * 100% offline Lyric Image Card renderer (9:16 Story / 1:1 Post / 4:5 Portrait).
+ * 100% offline Spotify-style Lyric Image Card renderer (9:16 / 1:1 / 4:5).
  * Renders crisp PNGs directly to app cache and opens the Android share sheet
  * via FileProvider — zero network permissions required.
  */
@@ -93,6 +110,7 @@ object LyricCardRenderer {
         footerMeta: String,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        hymnNumber: Int? = null,
     ): Bitmap {
         val w = aspect.width
         val h = aspect.height
@@ -108,51 +126,85 @@ object LyricCardRenderer {
         }
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), bgPaint)
 
-        // Ambient radial glow orb for Spotify-grade depth
+        // Subtle ambient radial glow orb
         val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
-                w * 0.82f, h * 0.18f, w * 0.65f,
+                w * 0.84f, h * 0.16f, w * 0.65f,
                 style.glowColor, Color.TRANSPARENT, Shader.TileMode.CLAMP,
             )
         }
-        canvas.drawCircle(w * 0.82f, h * 0.18f, w * 0.65f, glowPaint)
+        canvas.drawCircle(w * 0.84f, h * 0.16f, w * 0.65f, glowPaint)
 
-        val padX = 96f
+        val padX = 88f
         val contentWidth = (w - padX * 2).toInt()
-        val topY = when (aspect) {
-            LyricCardAspect.STORY -> 280f
-            LyricCardAspect.PORTRAIT -> 180f
-            LyricCardAspect.SQUARE -> 125f
+        val headerY = when (aspect) {
+            LyricCardAspect.STORY -> 220f
+            LyricCardAspect.PORTRAIT -> 130f
+            LyricCardAspect.SQUARE -> 96f
         }
-        val footerY = h - when (aspect) {
-            LyricCardAspect.STORY -> 230f
-            LyricCardAspect.PORTRAIT -> 165f
-            LyricCardAspect.SQUARE -> 120f
+        val brandY = h - when (aspect) {
+            LyricCardAspect.STORY -> 170f
+            LyricCardAspect.PORTRAIT -> 110f
+            LyricCardAspect.SQUARE -> 88f
         }
 
-        // Subtle accent bar + opening quote mark
-        val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.accentColor
-            strokeWidth = 8f
-            strokeCap = Paint.Cap.ROUND
+        // Top Spotify-style header: mini rounded-square hymn badge + Title + Subtitle
+        val badgeSize = 104f
+        val badgeRect = RectF(padX, headerY, padX + badgeSize, headerY + badgeSize)
+        val badgeBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(
+                48,
+                Color.red(style.accentColor),
+                Color.green(style.accentColor),
+                Color.blue(style.accentColor),
+            )
         }
-        canvas.drawLine(padX, topY, padX + 120f, topY, barPaint)
-
-        val quotePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(120, Color.red(style.accentColor), Color.green(style.accentColor), Color.blue(style.accentColor))
-            textSize = 110f
-            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        val badgeBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.style = Paint.Style.STROKE
+            strokeWidth = 3f
+            color = Color.argb(
+                140,
+                Color.red(style.accentColor),
+                Color.green(style.accentColor),
+                Color.blue(style.accentColor),
+            )
         }
-        canvas.drawText("“", padX - 6f, topY + 108f, quotePaint)
+        canvas.drawRoundRect(badgeRect, 22f, 22f, badgeBgPaint)
+        canvas.drawRoundRect(badgeRect, 22f, 22f, badgeBorderPaint)
 
-        // Lyric body: auto-size downward so selected 1–5 lines fit cleanly
-        val bodyTopLimit = topY + 112f
-        val bodyBottomLimit = footerY - 64f
-        val maxBodyHeight = (bodyBottomLimit - bodyTopLimit).coerceAtLeast(120f)
+        val badgeLabel = hymnNumber?.let { "#$it" } ?: "♪"
+        val badgeTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = style.textColor
+            textSize = if (badgeLabel.length > 3) 34f else 40f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            textAlign = Paint.Align.CENTER
+        }
+        val fm = badgeTextPaint.fontMetrics
+        val badgeCenterY = badgeRect.centerY() - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(badgeLabel, badgeRect.centerX(), badgeCenterY, badgeTextPaint)
+
+        val headerTextX = padX + badgeSize + 28f
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = style.textColor
+            textSize = 40f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        }
+        val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(200, Color.red(style.textColor), Color.green(style.textColor), Color.blue(style.textColor))
+            textSize = 30f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+        }
+        canvas.drawText(hymnTitle.take(30), headerTextX, headerY + 46f, titlePaint)
+        canvas.drawText(footerMeta.take(40), headerTextX, headerY + 90f, subPaint)
+
+        // Center Spotify-style BIG bold lyric lines
+        val bodyTopLimit = headerY + badgeSize + 72f
+        val bodyBottomLimit = brandY - 90f
+        val maxBodyHeight = (bodyBottomLimit - bodyTopLimit).coerceAtLeast(140f)
         var bodySize = when {
-            lyricLines.length > 260 -> 44f
-            lyricLines.length > 160 -> 52f
-            else -> 62f
+            lyricLines.length > 260 -> 46f
+            lyricLines.length > 160 -> 56f
+            else -> 68f
         }
         val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = style.textColor
@@ -164,9 +216,9 @@ object LyricCardRenderer {
             bodyLayout = StaticLayout.Builder
                 .obtain(lyricLines, 0, lyricLines.length, bodyPaint, contentWidth)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-                .setLineSpacing(16f, 1.18f)
+                .setLineSpacing(18f, 1.15f)
                 .build()
-            if (bodyLayout.height <= maxBodyHeight || bodySize <= 26f) break
+            if (bodyLayout.height <= maxBodyHeight || bodySize <= 28f) break
             bodySize -= 4f
         }
 
@@ -178,19 +230,36 @@ object LyricCardRenderer {
         bodyLayout.draw(canvas)
         canvas.restore()
 
-        // Title & Kuki Labu attribution footer
-        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.accentColor
-            textSize = 38f
+        // Bottom-left Spotify-style branding badge: circle + music note + "Kuki Labu"
+        val dotRadius = 24f
+        val dotCenterX = padX + dotRadius
+        val dotCenterY = brandY
+        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = style.textColor
+        }
+        canvas.drawCircle(dotCenterX, dotCenterY, dotRadius, dotPaint)
+
+        val notePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = style.endColor
+            textSize = 30f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            textAlign = Paint.Align.CENTER
+        }
+        val nfm = notePaint.fontMetrics
+        canvas.drawText("♪", dotCenterX, dotCenterY - (nfm.ascent + nfm.descent) / 2f, notePaint)
+
+        val brandPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = style.textColor
+            textSize = 36f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
-        val metaPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(200, Color.red(style.textColor), Color.green(style.textColor), Color.blue(style.textColor))
-            textSize = 30f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        }
-        canvas.drawText(hymnTitle.take(42), padX, footerY, titlePaint)
-        canvas.drawText(footerMeta.take(52), padX, footerY + 46f, metaPaint)
+        val bfm = brandPaint.fontMetrics
+        canvas.drawText(
+            "Kuki Labu",
+            padX + dotRadius * 2f + 18f,
+            dotCenterY - (bfm.ascent + bfm.descent) / 2f,
+            brandPaint,
+        )
 
         return bitmap
     }
@@ -203,10 +272,11 @@ object LyricCardRenderer {
         footerMeta: String,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        hymnNumber: Int? = null,
     ): File {
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         val file = File(dir, "kuki_labu_card.png")
-        val bitmap = renderBitmap(lyricLines, hymnTitle, footerMeta, style, aspect)
+        val bitmap = renderBitmap(lyricLines, hymnTitle, footerMeta, style, aspect, hymnNumber)
         try {
             FileOutputStream(file).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
@@ -235,8 +305,9 @@ object LyricCardRenderer {
         footerMeta: String,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        hymnNumber: Int? = null,
     ) {
-        val file = renderToCacheFile(context, lyricLines, hymnTitle, footerMeta, style, aspect)
+        val file = renderToCacheFile(context, lyricLines, hymnTitle, footerMeta, style, aspect, hymnNumber)
         launchShareIntent(context, file)
     }
 }

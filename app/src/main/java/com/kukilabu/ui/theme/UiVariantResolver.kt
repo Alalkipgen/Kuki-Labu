@@ -77,6 +77,14 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
         }
     }
 
+    // 1b. Card border thickness override
+    overrides.cardBorderWeight?.let { bw ->
+        spec = spec.copy(
+            cardBorderWidth = bw.widthDp.dp,
+            cardBorder = if (bw.widthDp == 0f) Color.Transparent else spec.cardBorder,
+        )
+    }
+
     // 2. Corner radius override
     overrides.cornerRadius?.let { corner ->
         val r = corner.radiusDp.dp

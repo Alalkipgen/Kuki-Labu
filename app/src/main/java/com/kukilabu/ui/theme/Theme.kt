@@ -68,6 +68,56 @@ private val JetBrainsMonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono_bold, FontWeight.Bold),
 )
 
+private val ManropeFontFamily = FontFamily(
+    Font(R.font.manrope_regular, FontWeight.Normal),
+    Font(R.font.manrope_bold, FontWeight.Bold),
+)
+
+private val SpaceGroteskFontFamily = FontFamily(
+    Font(R.font.space_grotesk_regular, FontWeight.Normal),
+    Font(R.font.space_grotesk_bold, FontWeight.Bold),
+)
+
+private val OutfitFontFamily = FontFamily(
+    Font(R.font.outfit_regular, FontWeight.Normal),
+    Font(R.font.outfit_bold, FontWeight.Bold),
+)
+
+private val NunitoFontFamily = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_bold, FontWeight.Bold),
+)
+
+private val MontserratFontFamily = FontFamily(
+    Font(R.font.montserrat_regular, FontWeight.Normal),
+    Font(R.font.montserrat_bold, FontWeight.Bold),
+)
+
+private val OpenSansFontFamily = FontFamily(
+    Font(R.font.open_sans_regular, FontWeight.Normal),
+    Font(R.font.open_sans_bold, FontWeight.Bold),
+)
+
+private val SourceSerif4FontFamily = FontFamily(
+    Font(R.font.source_serif_4_regular, FontWeight.Normal),
+    Font(R.font.source_serif_4_bold, FontWeight.Bold),
+)
+
+private val LibreBaskervilleFontFamily = FontFamily(
+    Font(R.font.libre_baskerville_regular, FontWeight.Normal),
+    Font(R.font.libre_baskerville_bold, FontWeight.Bold),
+)
+
+private val FrauncesFontFamily = FontFamily(
+    Font(R.font.fraunces_regular, FontWeight.Normal),
+    Font(R.font.fraunces_bold, FontWeight.Bold),
+)
+
+private val IbmPlexSansFontFamily = FontFamily(
+    Font(R.font.ibm_plex_sans_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_bold, FontWeight.Bold),
+)
+
 internal fun fontFamilyFor(preset: FontPreset): FontFamily = when (preset) {
     FontPreset.INTER -> InterFontFamily
     FontPreset.PLUS_JAKARTA_SANS -> PlusJakartaSansFontFamily
@@ -79,6 +129,16 @@ internal fun fontFamilyFor(preset: FontPreset): FontFamily = when (preset) {
     FontPreset.PLAYFAIR_DISPLAY -> PlayfairDisplayFontFamily
     FontPreset.LEXEND -> LexendFontFamily
     FontPreset.JETBRAINS_MONO -> JetBrainsMonoFontFamily
+    FontPreset.MANROPE -> ManropeFontFamily
+    FontPreset.SPACE_GROTESK -> SpaceGroteskFontFamily
+    FontPreset.OUTFIT -> OutfitFontFamily
+    FontPreset.NUNITO -> NunitoFontFamily
+    FontPreset.MONTSERRAT -> MontserratFontFamily
+    FontPreset.OPEN_SANS -> OpenSansFontFamily
+    FontPreset.SOURCE_SERIF_4 -> SourceSerif4FontFamily
+    FontPreset.LIBRE_BASKERVILLE -> LibreBaskervilleFontFamily
+    FontPreset.FRAUNCES -> FrauncesFontFamily
+    FontPreset.IBM_PLEX_SANS -> IbmPlexSansFontFamily
 }
 
 private fun typographyFor(family: FontFamily): Typography = Typography().let { base ->
