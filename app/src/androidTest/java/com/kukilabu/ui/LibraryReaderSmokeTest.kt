@@ -1,5 +1,6 @@
 package com.kukilabu.ui
 
+import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.domain.model.EntryKey
@@ -52,7 +54,10 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Share hymn"), TIMEOUT_MS)
         composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
-        androidx.test.espresso.Espresso.pressBack()
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        composeRule.waitUntil(TIMEOUT_MS) {
+            composeRule.onAllNodesWithContentDescription("Share hymn").fetchSemanticsNodes().isEmpty()
+        }
 
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is
