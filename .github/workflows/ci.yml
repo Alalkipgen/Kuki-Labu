@@ -26,7 +26,7 @@ jobs:
           python3 tool/check_public_pack.py web-pwa/hymns-pack.json --allow-empty
           git diff --exit-code web-pwa/hymns-pack.json
       - name: Lint, unit tests, debug build, release pack
-        run: gradle lint test assembleDebug packReleaseHymns
+        run: ./gradlew lint test assembleDebug packReleaseHymns
       # What a release build would bundle today: only settled books
       # (none yet, hence --allow-empty; the release workflow is strict).
       - name: Release variant pack is settled-only
@@ -81,7 +81,7 @@ jobs:
           # (CI run #5); google_apis x86_64 exists for both 24 and 36.
           target: google_apis
           arch: x86_64
-          script: gradle connectedDebugAndroidTest
+          script: ./gradlew connectedDebugAndroidTest
       # A red ui-tests job must say which test failed and why: the
       # Gradle log alone only reports "there were failing tests".
       - name: Instrumented test reports

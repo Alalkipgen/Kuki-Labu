@@ -58,6 +58,12 @@ data class ReleaseVersion(
         private val PRERELEASE = Regex("""[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*""")
         private val NUMERIC = Regex("""\d+""")
 
+        /**
+         * "v1.2.3" for a parseable version name, otherwise the raw text (for
+         * example "unknown" when the package manager could not report one).
+         */
+        fun displayLabel(versionName: String): String = parse(versionName)?.label ?: versionName
+
         fun parse(tag: String): ReleaseVersion? {
             val trimmed = tag.trim()
             if (trimmed.length > MAX_TAG_LENGTH) return null
