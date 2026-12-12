@@ -46,9 +46,13 @@ class LibraryReaderSmokeTest {
         // Primary reader actions must remain discoverable through TalkBack
         // semantics, not only through their icons or gesture alternatives.
         composeRule.onNodeWithContentDescription("Back").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(FAV_ADD).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("More options").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("More options").performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Share hymn"), TIMEOUT_MS)
         composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(FAV_ADD).assertIsDisplayed()
+        androidx.test.espresso.Espresso.pressBack()
 
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is

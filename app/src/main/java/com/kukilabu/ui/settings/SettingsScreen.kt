@@ -29,6 +29,9 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -99,6 +102,8 @@ fun SettingsScreen(
     val versionName = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "0.1.0"
 
     var showCustomSizeDialog by remember { mutableStateOf(false) }
+    var showResetConfirmDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
     var customSizeInput by remember { mutableStateOf("") }
 
     Column(
@@ -470,71 +475,311 @@ fun SettingsScreen(
             )
         }
 
-        // Section 4: About & Credits
-        SettingsSectionCard(title = stringResource(R.string.settings_about)) {
-            Text(
-                text = stringResource(R.string.settings_version, versionName, settings.importedDataVersion),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-            )
-            container.importError?.let { err ->
-                Spacer(Modifier.height(4.dp))
+        // Section 4: Reset to Default (compact row with confirmation dialog)
+        run {
+            val rowShape = styleCardShape(style)
+            val resetTint = MaterialTheme.colorScheme.error
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(rowShape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = rowShape,
+                            fillColor = style.cardBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.cardBorder,
+                        )
+                        .clickable { showResetConfirmDialog = true }
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(resetTint.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.RestartAlt,
+                            contentDescription = null,
+                            tint = resetTint,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Reset to Default",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = resetTint,
+                        )
+                        Text(
+                            text = "Restore default theme, font & layout settings",
+                            fontSize = 11.5.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        tint = resetTint.copy(alpha = 0.7f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+
+        // Section 5: Compact About Row (tapping opens About & Credits dialog)
+        run {
+            val rowShape = styleCardShape(style)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(rowShape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = rowShape,
+                            fillColor = style.cardBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.cardBorder,
+                        )
+                        .clickable { showAboutDialog = true }
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        text = stringResource(R.string.settings_about),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = "v$versionName",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+    }
+
+    if (showResetConfirmDialog) {
+        val btnShape = RoundedCornerShape(50)
+        StyledDialogSurface(onDismissRequest = { showResetConfirmDialog = false }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.error.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.RestartAlt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
                 Text(
-                    text = stringResource(R.string.settings_import_failed, err),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    text = "Reset to Default?",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
-                text = stringResource(R.string.settings_rights_note),
-                style = MaterialTheme.typography.bodySmall,
+                text = "This will restore the default theme, font, text size, auto-scroll, and customizer layout settings. Your favourites and setlists will stay safe.",
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            if (books.isNotEmpty()) {
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                TextButton(
+                    onClick = { showResetConfirmDialog = false },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.jump_cancel))
+                }
+                Button(
+                    onClick = {
+                        showResetConfirmDialog = false
+                        scope.launch { container.settingsStore.resetAllToDefaults() }
+                    },
+                    shape = btnShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text("Reset", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+
+    if (showAboutDialog) {
+        val btnShape = RoundedCornerShape(50)
+        StyledDialogSurface(onDismissRequest = { showAboutDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 460.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icons.library,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Kuki Labu",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.height(4.dp))
+                StyledValuePill(stringResource(R.string.settings_version, versionName, settings.importedDataVersion))
+                container.importError?.let { err ->
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.settings_import_failed, err),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.settings_rights_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (books.isNotEmpty()) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(R.string.settings_credits).uppercase(),
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.8.sp,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        books.forEachIndexed { idx, b ->
+                            val rightsLabel = when (b.rightsStatus) {
+                                "public_domain" -> stringResource(R.string.rights_public_domain)
+                                "permission" -> stringResource(R.string.rights_permission)
+                                else -> stringResource(R.string.rights_other)
+                            }
+                            Text(b.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                stringResource(R.string.credits_rights, rightsLabel),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (!b.edition.isNullOrBlank()) {
+                                Text(
+                                    b.edition,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (idx < books.lastIndex) Spacer(Modifier.height(6.dp))
+                        }
+                    }
+                }
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = 10.dp),
                     thickness = 0.5.dp,
                     color = MaterialTheme.colorScheme.outlineVariant,
                 )
                 Text(
-                    text = stringResource(R.string.settings_credits),
-                    style = MaterialTheme.typography.labelLarge,
+                    text = stringResource(R.string.settings_font_note),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(6.dp))
-                books.forEachIndexed { idx, b ->
-                    val rightsLabel = when (b.rightsStatus) {
-                        "public_domain" -> stringResource(R.string.rights_public_domain)
-                        "permission" -> stringResource(R.string.rights_permission)
-                        else -> stringResource(R.string.rights_other)
-                    }
-                    Text(b.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        stringResource(R.string.credits_rights, rightsLabel),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (!b.edition.isNullOrBlank()) {
-                        Text(
-                            b.edition,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (idx < books.lastIndex) Spacer(Modifier.height(8.dp))
-                }
             }
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 10.dp),
-                thickness = 0.5.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            Text(
-                text = stringResource(R.string.settings_font_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Spacer(Modifier.height(14.dp))
+            Button(
+                onClick = { showAboutDialog = false },
+                shape = btnShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = style.pillActiveBg,
+                    contentColor = style.pillActiveText,
+                ),
+                modifier = Modifier.fillMaxWidth().height(42.dp),
+            ) {
+                Text("Close", fontWeight = FontWeight.Bold)
+            }
         }
     }
 

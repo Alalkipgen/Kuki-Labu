@@ -166,23 +166,11 @@ fun LibraryScreen(
             .fillMaxSize()
             .background(Color.Transparent),
     ) {
-        // Row 1: Ultra-slim 3-Book Switcher right at the top: Houbungla | Ladeilhen | Lachom
-        if (books.isNotEmpty()) {
-            val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
-            StyledSegmentedTrack(
-                options = books,
-                selected = currentBook,
-                labelOf = { it.title },
-                onSelect = { selectedBook = it.id },
-                modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 5.dp),
-            )
-        }
-
         // Row 2: Unified Compact Utility Bar (Hymn count on left + Jump #, Sort, Setlists pills on right)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 14.dp, bottom = 5.dp),
+                .padding(start = 16.dp, end = 14.dp, top = 6.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -319,6 +307,19 @@ fun LibraryScreen(
                     modifier = Modifier.semantics { text = AnnotatedString(setlistsLabel) },
                 )
             }
+        }
+
+        // Row 2: Slimmer, narrower 3-Book Switcher below top utility bar
+        if (books.isNotEmpty()) {
+            val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
+            StyledSegmentedTrack(
+                options = books,
+                selected = currentBook,
+                labelOf = { it.title },
+                onSelect = { selectedBook = it.id },
+                compact = true,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 1.dp, bottom = 6.dp),
+            )
         }
 
         if (sorted.isEmpty()) {
