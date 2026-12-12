@@ -16,7 +16,6 @@ import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -52,11 +51,7 @@ class ReaderArmingTest {
         val container = app.container
         // Same first-launch import MainActivity performs.
         runBlocking {
-            val current = container.settingsStore.settings.first()
-            val pack = container.loadBundledPack()
-            if (container.repository.importIfNewer(pack, current.importedDataVersion)) {
-                container.settingsStore.setImportedDataVersion(pack.dataVersion)
-            }
+            container.importBundledPackIfChanged()
         }
         // Probe the data load on its own: the reader can only show
         // what the repository returns for this key.

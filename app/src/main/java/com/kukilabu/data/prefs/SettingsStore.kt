@@ -97,6 +97,8 @@ data class UserSettings(
     /** Index into the reader line-height steps, 0..2 (see docs/DESIGN.md, reader scale). */
     val readerLineHeightStep: Int = 1,
     val importedDataVersion: Int = 0,
+    /** HymnRepository.importKey of the last committed import (D-28); null before the first. */
+    val importedPackKey: String? = null,
     /** Show the hymn's sol-fa line in the reader (the `tunes` display half). */
     val showSolfa: Boolean = true,
     /** Recent search queries, most recent first (domain/RecentSearches). */
@@ -137,6 +139,7 @@ class SettingsStore(private val context: Context) {
         val keepOn = booleanPreferencesKey("keep_screen_on")
         val lineHeightStep = intPreferencesKey("reader_line_height_step")
         val dataVersion = intPreferencesKey("imported_data_version")
+        val packKey = stringPreferencesKey("imported_pack_key")
         val showSolfa = booleanPreferencesKey("show_solfa")
         val recentSearches = stringPreferencesKey("recent_searches")
         val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
@@ -157,6 +160,7 @@ class SettingsStore(private val context: Context) {
             keepScreenOn = p[Keys.keepOn] ?: true,
             readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),
             importedDataVersion = p[Keys.dataVersion] ?: 0,
+            importedPackKey = p[Keys.packKey],
             showSolfa = p[Keys.showSolfa] ?: true,
             recentSearches = p[Keys.recentSearches]
                 ?.split('\n')
@@ -271,8 +275,12 @@ class SettingsStore(private val context: Context) {
     suspend fun setLineHeightStep(step: Int) =
         context.dataStore.edit { it[Keys.lineHeightStep] = step.coerceIn(0, 2) }
 
-    suspend fun setImportedDataVersion(v: Int) =
-        context.dataStore.edit { it[Keys.dataVersion] = v }
+    /** Records a committed import: its key and the pack's dataVersion (shown in Settings). */
+    suspend fun setImportedPack(key: String, dataVersion: Int) =
+        context.dataStore.edit {
+            it[Keys.packKey] = key
+            it[Keys.dataVersion] = dataVersion
+        }
 
     suspend fun setShowSolfa(on: Boolean) =
         context.dataStore.edit { it[Keys.showSolfa] = on }

@@ -324,7 +324,9 @@ fun LibraryScreen(
 
         if (sorted.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-                AppEmptyState(stringResource(R.string.library_empty))
+                AppEmptyState(
+                    stringResource(if (books.isEmpty()) R.string.library_no_books else R.string.library_empty),
+                )
             }
         } else {
             LazyColumn(

@@ -65,7 +65,9 @@ format, two front ends.
 assets/hymns-pack.json
   → MainActivity: loadBundledPack() (failure → container.importError,
     app opens on existing data, About screen shows the failure)
-  → HymnRepository.importIfNewer(pack, storedDataVersion)
+  → AppContainer.importBundledPackIfChanged()
+  → HymnRepository.importIfChanged(pack, storedImportKey)
+    (key = contentHash + INDEX_FORMAT, D-28; skipped when unchanged)
   → PackImporter.import(): one Room transaction —
       clear hymns+books, insert books, insert hymns
       (normalizedBody computed here: title + first line + all lines +
@@ -142,7 +144,8 @@ will hold the whole pipeline to ≥ 90% top-3.
 ## 6. Startup and failure behaviour
 
 `MainActivity.onCreate` reads settings, then imports the bundled pack
-if its `dataVersion` is newer — synchronously, before the first
+if its content key (contentHash + INDEX_FORMAT, D-28) differs from
+the stored one — synchronously, before the first
 frame. The pack is small (a few MB at full corpus) and the import is
 one transaction; the §6.5 budget is < 3 s on the device profile. The
 blocking call is a deliberate skeleton simplification, contained by

@@ -9,7 +9,9 @@ and another stays unsettled. Then checks that:
 2. pack_data.py (dev mode) keeps both books;
 3. check_release_pack.py passes the release pack and fails the dev pack;
 4. check_release_pack.py reads the pack inside an APK-shaped zip, and
-   fails a doctored APK that carries an unsettled book.
+   fails a doctored APK that carries an unsettled book;
+5. each pack records packMode and a deterministic contentHash that
+   differs between the release and dev packs (D-28 re-import key).
 
 Runs offline with the standard library only; exit 0 = pass.
 """
@@ -102,6 +104,19 @@ def main() -> int:
                 failures.append("check_release_pack rejected a compliant APK")
             if run(check, str(bad_apk)).returncode == 0:
                 failures.append("check_release_pack accepted a doctored APK with an unsettled book")
+            # D-28: the re-import key.
+            if rp.get("packMode") != "release" or dp.get("packMode") != "dev":
+                failures.append(f"packMode = {rp.get('packMode')}/{dp.get('packMode')}, want release/dev")
+            for name, p in (("release", rp), ("dev", dp)):
+                h = p.get("contentHash", "")
+                if len(h) != 64 or any(c not in "0123456789abcdef" for c in h):
+                    failures.append(f"{name} pack contentHash is not a sha256 hex digest: {h!r}")
+            if rp.get("contentHash") == dp.get("contentHash"):
+                failures.append("release and dev packs share a contentHash")
+            again = root / "release-again.json"
+            r = run(str(root / "tool" / "pack_data.py"), "--release", "--output", str(again))
+            if r.returncode != 0 or json.loads(again.read_text(encoding="utf-8")).get("contentHash") != rp.get("contentHash"):
+                failures.append("contentHash is not deterministic across two release packs")
     for f in failures:
         print(f"FAIL: {f}", file=sys.stderr)
     print(f"test_release_rule: settled={settled_id} unsettled={unsettled_id} "

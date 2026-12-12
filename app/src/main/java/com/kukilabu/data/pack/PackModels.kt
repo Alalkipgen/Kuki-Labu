@@ -6,6 +6,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class HymnPack(
     val dataVersion: Int,
+    /** SHA-256 of the canonical content (tool/pack_data.py); null in pre-D-28 packs. */
+    val contentHash: String? = null,
+    /** "release" (settled books only) or "dev" (every book); null in pre-D-28 packs. */
+    val packMode: String? = null,
     val normalization: Map<String, String> = emptyMap(),
     val books: List<PackBook> = emptyList(),
     val songs: List<PackSong> = emptyList(),

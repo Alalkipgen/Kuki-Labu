@@ -162,3 +162,22 @@ docs/PLAN.md §2.
   empty pack only on an explicit owner dispatch (`holding=true`); push
   deploys stay strict. Whether the repository itself should keep the
   texts public (and its history) is an open owner decision.
+
+- **D-28 (2026-12-12)** Re-import on content change, not only on a
+  higher dataVersion. Before this, an install skipped the bundled pack
+  when its `dataVersion` was not higher than the imported one, so a
+  settled-only release pack installed over a full-corpus build with the
+  same `dataVersion` left the unsettled rows in the library and search.
+  Now `tool/pack_data.py` writes `packMode` (`release`/`dev`) and
+  `contentHash` (SHA-256 of the canonical normalization + books +
+  songs), and the app stores an import key
+  `<contentHash>:<INDEX_FORMAT>` (`HymnRepository.importKey`; packs
+  without a hash fall back to `v<dataVersion>`). Any change of content
+  or of the derived search index (`INDEX_FORMAT`, bumped whenever
+  `PackImporter` derives rows differently) re-imports in one immediate
+  transaction; user data (favourites, history, setlists) lives in the
+  separate UserDb and is untouched. `dataVersion` stays as a
+  human-facing label in Settings. Proven by
+  `PackReimportInstrumentedTest` and the hash checks in
+  `tool/test_release_rule.py`. An empty library now says that no hymn
+  books are available yet instead of showing a blank list.

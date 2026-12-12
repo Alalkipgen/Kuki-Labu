@@ -12,6 +12,7 @@ import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.prefs.SettingsStore
 import com.kukilabu.data.update.AppUpdater
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 
 /** Manual DI (see docs/DECISIONS.md): one container, constructor injection. */
@@ -44,9 +45,22 @@ class AppContainer(context: Context) {
 
     val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
 
-    /** Reads the bundled pack asset (built by the packData Gradle task). */
+    /** Reads the bundled pack asset (built per variant by the pack<Variant>Hymns Gradle tasks). */
     fun loadBundledPack(): HymnPack {
         val text = appContext.assets.open("hymns-pack.json").bufferedReader().use { it.readText() }
         return json.decodeFromString(HymnPack.serializer(), text)
+    }
+
+    /**
+     * The startup import (D-28): imports the bundled pack when its content or
+     * the index format changed, then records the key. Returns true when an
+     * import ran. Callers handle failures (see MainActivity).
+     */
+    suspend fun importBundledPackIfChanged(): Boolean {
+        val current = settingsStore.settings.first()
+        val pack = loadBundledPack()
+        val key = repository.importIfChanged(pack, current.importedPackKey) ?: return false
+        settingsStore.setImportedPack(key, pack.dataVersion)
+        return true
     }
 }
