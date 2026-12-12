@@ -79,6 +79,9 @@ class HymnRepository(
          */
         const val INDEX_FORMAT = 1
 
+        /** Search hits whose snippet is decoded from the stored pack JSON. */
+        const val SNIPPET_LIMIT = 150
+
         /** The stored import key: content fingerprint (or dataVersion for old packs) + index format. */
         fun importKey(pack: HymnPack): String =
             "${pack.contentHash ?: "v${pack.dataVersion}"}:$INDEX_FORMAT"
@@ -112,7 +115,15 @@ class HymnRepository(
         return prev to next
     }
 
-    suspend fun search(rawQuery: String): List<SearchHit> {
+    /**
+     * Ranked search, optionally within one book (D-30). The book filter is
+     * applied in SQL, so the phrase search and its loosened fallback both
+     * run inside the selected book, and nothing is capped before ranking:
+     * every FTS match is ranked by tier, then by SQLite's rank. Snippets are
+     * decoded only for the first [SNIPPET_LIMIT] hits; later hits show
+     * their first line.
+     */
+    suspend fun search(rawQuery: String, bookId: String? = null): List<SearchHit> {
         val q = Normalize.text(rawQuery, normalization)
         if (q.length < 3) return emptyList() // trigram needs >= 3 chars
         // A search on a fresh database (no import yet) must return empty,
@@ -121,7 +132,7 @@ class HymnRepository(
         // database (Room 2.8.5 — see HymnFtsSchema).
         HymnFtsSchema.ensure(hymnDb)
         // Trigram FTS matches substrings when the query is quoted as a phrase.
-        var rows = ftsMatch("\"" + q.replace("\"", " ") + "\"")
+        var rows = ftsMatch("\"" + q.replace("\"", " ") + "\"", bookId)
         var hits = rankRows(rows, q)
         if (hits.isEmpty()) {
             // Phrase loosening (docs/PLAN.md §3): when the exact
@@ -133,7 +144,7 @@ class HymnRepository(
             // gate relies on that).
             val tokens = SearchRank.looseningTokens(q)
             if (tokens.size >= 2) {
-                val loosened = ftsMatch(tokens.joinToString(" ") { "\"$it\"" })
+                val loosened = ftsMatch(tokens.joinToString(" ") { "\"$it\"" }, bookId)
                 if (loosened.isNotEmpty()) {
                     rows = loosened
                     hits = rankRows(loosened, q)
@@ -144,27 +155,36 @@ class HymnRepository(
         // (original case) plus highlight ranges, decoded from the
         // stored pack JSON — the snippet the search UI shows.
         val rowsByKey = rows.associateBy { EntryKey(it.bookId, it.number) }
-        return hits.map { hit ->
-            val row = rowsByKey[EntryKey(hit.summary.bookId, hit.summary.number)] ?: return@map hit
+        return hits.mapIndexed { index, hit ->
+            if (index >= SNIPPET_LIMIT) return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
+            val row = rowsByKey[EntryKey(hit.summary.bookId, hit.summary.number)]
+                ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
             val song = runCatching { json.decodeFromString<PackSong>(row.bodyJson) }.getOrNull()
-                ?: return@map hit
+                ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
             val lines = listOf(song.title, song.firstLine) +
                 song.verses.flatten() + (song.chorus ?: emptyList())
-            val snippet = Snippet.find(lines, rawQuery, normalization) ?: return@map hit
+            // No real line to show (for example a writer-only hit): show the
+            // first line rather than normalized lyric text.
+            val snippet = Snippet.find(lines, rawQuery, normalization)
+                ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
             hit.copy(matchedLine = snippet.line, matchedSpans = snippet.spans)
         }
     }
 
-    /** One FTS MATCH against the trigram index, best rank first. */
-    private suspend fun ftsMatch(match: String): List<HymnEntity> =
-        hymnDb.hymns().search(
-            SimpleSQLiteQuery(
-                "SELECT h.* FROM hymns h " +
-                    "JOIN hymns_fts f ON h.rowid = f.rowid " +
-                    "WHERE hymns_fts MATCH ? ORDER BY rank LIMIT 60",
-                arrayOf<Any>(match),
-            )
-        )
+    /**
+     * One FTS MATCH against the trigram index, best rank first, optionally
+     * within one book. No LIMIT: the corpus is a few hundred hymns, and a
+     * cap here would cut results before tier ranking (D-30).
+     */
+    private suspend fun ftsMatch(match: String, bookId: String?): List<HymnEntity> {
+        val sql = "SELECT h.* FROM hymns h " +
+            "JOIN hymns_fts f ON h.rowid = f.rowid " +
+            "WHERE hymns_fts MATCH ?" +
+            (if (bookId != null) " AND h.bookId = ?" else "") +
+            " ORDER BY rank"
+        val args: Array<Any> = if (bookId != null) arrayOf(match, bookId) else arrayOf(match)
+        return hymnDb.hymns().search(SimpleSQLiteQuery(sql, args))
+    }
 
     /** Rank FTS rows into hits with the pure domain ranking. */
     private fun rankRows(rows: List<HymnEntity>, q: String): List<SearchHit> =
@@ -175,7 +195,9 @@ class HymnRepository(
                     normalizedTitle = Normalize.text(row.title, normalization),
                     normalizedFirstLine = Normalize.text(row.firstLine, normalization),
                     normalizedWriter = Normalize.text(row.writer ?: "", normalization),
-                    matchedLine = SearchRank.matchedLine(row.normalizedBody, q),
+                    matchedLine = SearchRank.matchedLyrics(
+                        row.normalizedBody, q, Normalize.text(row.writer ?: "", normalization),
+                    ),
                     ftsScore = 0.0,
                 )
             },

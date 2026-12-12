@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +73,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -108,28 +110,43 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.settingsStore.clearRecentSearches() }
     }
 
+    /** The selected book chip, or null for all books; applied in SQL (D-30). */
+    val bookFilter = MutableStateFlow<String?>(null)
+
+    fun setBookFilter(bookId: String?) {
+        bookFilter.value = bookId
+    }
+
     @OptIn(FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val results: StateFlow<List<SearchHit>> = query
-        .debounce(120)
+    val results: StateFlow<List<SearchHit>> = combine(
+        query.debounce(120).distinctUntilChanged(),
+        bookFilter,
+    ) { q, book -> q to book }
         .distinctUntilChanged()
-        .mapLatest { q -> search(q) }
+        .mapLatest { (q, book) -> search(q, book) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    private suspend fun search(q: String): List<SearchHit> {
+    private suspend fun search(q: String, bookFilter: String?): List<SearchHit> {
         if (q.isBlank()) {
             suggestion.value = null
             return emptyList()
         }
-        val hits = container.repository.search(q).toMutableList()
+        val hits = container.repository.search(q, bookFilter).toMutableList()
         val jump = NumberJump.parse(q)
         if (jump != null) {
             val books = container.repository.books().first()
-            val book = books.firstOrNull { b ->
-                jump.bookCode == null ||
+            val book = when {
+                // A typed book code must name a book; an unknown code jumps
+                // nowhere instead of silently opening the first book.
+                jump.bookCode != null -> books.firstOrNull { b ->
                     b.id.equals(jump.bookCode, ignoreCase = true) ||
-                    b.id.startsWith(jump.bookCode, ignoreCase = true) ||
-                    b.title.lowercase().startsWith(jump.bookCode)
-            } ?: books.firstOrNull()
+                        b.id.startsWith(jump.bookCode, ignoreCase = true) ||
+                        b.title.lowercase().startsWith(jump.bookCode)
+                }
+                // A bare number jumps within the selected book.
+                bookFilter != null -> books.firstOrNull { it.id == bookFilter }
+                else -> books.firstOrNull()
+            }?.takeIf { bookFilter == null || it.id == bookFilter }
             val entry = book?.let { container.repository.hymnByNumber(it.id, jump.number) }
             if (entry != null) {
                 hits.removeAll { it.summary.bookId == entry.bookId && it.summary.number == entry.number }
@@ -175,7 +192,10 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val books = remember(rawBooks) { orderedSearchBooks(rawBooks) }
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(selectedBookFilter) { vm.setBookFilter(selectedBookFilter) }
 
+    // The repository already filters by book; this guard only hides
+    // results from the previous filter until the new search lands.
     val filteredResults = remember(results, selectedBookFilter) {
         if (selectedBookFilter == null) results
         else results.filter { it.summary.bookId == selectedBookFilter }

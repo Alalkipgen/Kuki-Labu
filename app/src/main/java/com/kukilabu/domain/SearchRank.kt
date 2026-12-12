@@ -36,14 +36,30 @@ object SearchRank {
     }
 
     /**
-     * The first body line containing a query token — the snippet source
-     * for a hit. Shared by the repository and the golden-search harness
-     * so both compute it identically.
+     * The lyric part of a normalized body (PackImporter.normalizedSearchBody):
+     * title, first line, verses and chorus, without the trailing people
+     * text. [normalizedWriter] is that people text, normalized on its own;
+     * it is empty when the hymn names no writer or composer.
      */
-    fun matchedLine(normalizedBody: String, normalizedQuery: String): String? {
-        val queryTokens = normalizedQuery.split(' ')
-        return normalizedBody.lineSequence()
-            .firstOrNull { line -> queryTokens.any { t -> t.length >= 3 && line.contains(t) } }
+    fun lyricText(normalizedBody: String, normalizedWriter: String): String =
+        if (normalizedWriter.isNotEmpty() && normalizedBody.endsWith(normalizedWriter)) {
+            normalizedBody.dropLast(normalizedWriter.length).trimEnd()
+        } else {
+            normalizedBody
+        }
+
+    /**
+     * The lyric text when a query token occurs in it, else null. Null for a
+     * writer-only hit, so it reaches [TIER_WRITER] (before D-30 the people
+     * text counted as lyrics and that tier was unreachable). Only nullness
+     * feeds ranking; the snippet shown is a real line found by Snippet.
+     * Shared by the repository and the golden-search harness.
+     */
+    fun matchedLyrics(normalizedBody: String, normalizedQuery: String, normalizedWriter: String = ""): String? {
+        val queryTokens = normalizedQuery.split(' ').filter { it.length >= 3 }
+        if (queryTokens.isEmpty()) return null
+        val lyrics = lyricText(normalizedBody, normalizedWriter)
+        return lyrics.takeIf { text -> queryTokens.any { t -> text.contains(t) } }
     }
 
     /**
