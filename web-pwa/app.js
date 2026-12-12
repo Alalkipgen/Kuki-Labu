@@ -22,13 +22,23 @@ function normalizeText(raw, variants) {
 }
 
 // domain/DailyHymn.kt: the hymn of the day — a pure function of the
-// day number and the entry list, identical to the app's pick.
+// day number and the entry list, identical to the app's pick. The step
+// is the first number from 264 up that is coprime with the corpus size,
+// so a full cycle visits every entry (D-33; test-data/daily-hymn.tsv).
+function dailyStep(size) {
+  const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+  let step = 264;
+  while (gcd(step, size) !== 1) step += 1;
+  return step;
+}
+
 function hymnOfDay(entries, epochDay) {
   if (!entries.length) return null;
   const sorted = [...entries].sort((a, b) =>
     a.bookId === b.bookId ? a.number - b.number : (a.bookId < b.bookId ? -1 : 1));
   const size = sorted.length;
-  const idx = ((epochDay * 264) % size + size) % size;
+  const day = ((epochDay % size) + size) % size;
+  const idx = (day * dailyStep(size)) % size;
   return sorted[idx];
 }
 
@@ -357,11 +367,13 @@ function hymnRow(entry, opts) {
 }
 
 // Wrap the first case-insensitive occurrence of any query token in <mark>.
+// The apostrophe fold matches normalizeText one char for one char, so a
+// query typed with ' still highlights a line written with ’ (review F4).
 function highlighted(text, rawQuery) {
   const frag = document.createDocumentFragment();
   const q = normalizeText(rawQuery, INDEX ? INDEX.variants : {});
   const tokens = q.split(' ').filter(t => t.length >= 3);
-  const lower = text.toLowerCase();
+  const lower = text.toLowerCase().replace(/[’‘ʼ]/g, "'");
   let at = -1, len = 0;
   for (const t of tokens) {
     const i = lower.indexOf(t);
@@ -884,7 +896,7 @@ if (typeof document !== 'undefined') {
 // Pure-logic export for the Node smoke test (test-data/golden-search.tsv).
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine, hymnOfDay,
+    normalizeText, parseNumberJump, buildIndex, searchEntries, matchedLine, hymnOfDay, dailyStep,
     createSetlist, renameSetlist, deleteSetlist, addToSetlist,
     removeFromSetlist, moveInSetlist, setlistNeighbours, visibleSetlistEntries,
   };
