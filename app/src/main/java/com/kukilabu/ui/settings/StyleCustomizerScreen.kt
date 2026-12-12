@@ -44,7 +44,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,6 +64,11 @@ import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.domain.IconPackVariant
 import com.kukilabu.domain.ListDensityVariant
+import com.kukilabu.domain.LyricsNumberStyle
+import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.LyricsSolfaStyle
+import com.kukilabu.domain.LyricsTitleStyle
+import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.domain.UiVariantOverrides
@@ -1207,8 +1217,434 @@ private fun LyricsTabContent(
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
+    val primary = MaterialTheme.colorScheme.primary
 
-    CustomizerCard(title = "Lyrics Page UI (${ReaderLayoutVariant.entries.size} Designs)") {
+    // 1. Title Style (4 Unmistakably Distinct Designs)
+    CustomizerCard(title = "Title Style") {
+        LyricsTitleStyle.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    val selected = overrides.lyricsTitleStyle == option
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = selected,
+                        onClick = { onUpdate { it.copy(lyricsTitleStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(42.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg)
+                                .padding(horizontal = 7.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            when (option) {
+                                LyricsTitleStyle.EDITORIAL_CLEAN -> {
+                                    Column(Modifier.fillMaxWidth()) {
+                                        Text(
+                                            "LEISET CHUNGA",
+                                            fontSize = 8.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        Spacer(Modifier.height(4.dp))
+                                        HorizontalDivider(thickness = 0.75.dp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f))
+                                    }
+                                }
+                                LyricsTitleStyle.GRADIENT_BANNER -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(Brush.horizontalGradient(listOf(primary.copy(alpha = 0.25f), primary.copy(alpha = 0.08f))))
+                                            .border(0.75.dp, primary.copy(alpha = 0.35f), RoundedCornerShape(6.dp))
+                                            .padding(horizontal = 6.dp, vertical = 5.dp),
+                                    ) {
+                                        Text(
+                                            "LEISET CHUNGA",
+                                            fontSize = 8.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                                LyricsTitleStyle.ACCENT_LEFT_BAR -> {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        Box(Modifier.width(3.dp).height(18.dp).clip(CircleShape).background(primary))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            "LEISET CHUNGA",
+                                            fontSize = 8.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                                LyricsTitleStyle.CENTERED_CLASSIC -> {
+                                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(
+                                            "LEISET CHUNGA",
+                                            fontSize = 8.5.sp,
+                                            fontFamily = FontFamily.Serif,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        Spacer(Modifier.height(3.dp))
+                                        Box(Modifier.width(24.dp).height(1.5.dp).clip(CircleShape).background(primary.copy(alpha = 0.7f)))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 2. Top Bar Number Style (4 Unmistakably Distinct Designs)
+    CustomizerCard(title = "Top Bar Number") {
+        LyricsNumberStyle.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    val selected = overrides.lyricsNumberStyle == option
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = selected,
+                        onClick = { onUpdate { it.copy(lyricsNumberStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            when (option) {
+                                LyricsNumberStyle.GLASS_PILL -> {
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(50))
+                                            .background(style.navBg)
+                                            .border(1.dp, style.navBorder, RoundedCornerShape(50))
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text("#1", fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, color = primary)
+                                        Text(" · Houbungla", fontSize = 8.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                    }
+                                }
+                                LyricsNumberStyle.SOLID_ACCENT -> {
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(50))
+                                            .background(style.pillActiveBg)
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text("#1", fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, color = style.pillActiveText)
+                                        Text(" · Houbungla", fontSize = 8.5.sp, color = style.pillActiveText.copy(alpha = 0.85f), maxLines = 1)
+                                    }
+                                }
+                                LyricsNumberStyle.SWISS_MONO -> {
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(3.dp))
+                                            .background(style.cardBg)
+                                            .border(1.dp, primary.copy(alpha = 0.7f), RoundedCornerShape(3.dp))
+                                            .padding(horizontal = 6.dp, vertical = 2.5.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text("[ 01 ]", fontSize = 9.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, color = primary)
+                                    }
+                                }
+                                LyricsNumberStyle.MINIMAL_SLASH -> {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("01", fontSize = 11.sp, fontWeight = FontWeight.Black, color = primary)
+                                        Text(" / Houbungla", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 3. Sol-fa Style (4 Compact Tiny Designs)
+    CustomizerCard(title = "Sol-fa Style") {
+        LyricsSolfaStyle.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    val selected = overrides.lyricsSolfaStyle == option
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = selected,
+                        onClick = { onUpdate { it.copy(lyricsSolfaStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg)
+                                .padding(horizontal = 7.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            when (option) {
+                                LyricsSolfaStyle.RIGHT_WHISPER -> {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                                        Text("♪ Doh is G", fontSize = 8.5.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                                LyricsSolfaStyle.DARK_MICRO_CHIP -> {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(50))
+                                                .background(Color(0xFF0F172A))
+                                                .padding(horizontal = 7.dp, vertical = 2.dp),
+                                        ) {
+                                            Text("♪ Doh is G", fontSize = 8.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFF8FAFC))
+                                        }
+                                    }
+                                }
+                                LyricsSolfaStyle.CENTERED_QUOTE -> {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                                        Box(Modifier.width(10.dp).height(1.dp).background(primary.copy(alpha = 0.4f)))
+                                        Spacer(Modifier.width(4.dp))
+                                        Text("Doh is G", fontSize = 8.5.sp, fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Spacer(Modifier.width(4.dp))
+                                        Box(Modifier.width(10.dp).height(1.dp).background(primary.copy(alpha = 0.4f)))
+                                    }
+                                }
+                                LyricsSolfaStyle.LEFT_MONO_BAR -> {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        Box(Modifier.width(2.dp).height(12.dp).clip(CircleShape).background(primary))
+                                        Spacer(Modifier.width(5.dp))
+                                        Text("Doh is G", fontSize = 8.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 4. Player Dock Style (4 Unmistakably Distinct Designs)
+    CustomizerCard(title = "Player Dock Style") {
+        LyricsPlayerDockStyle.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    val selected = overrides.lyricsPlayerDockStyle == option
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = selected,
+                        onClick = { onUpdate { it.copy(lyricsPlayerDockStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg)
+                                .padding(horizontal = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            when (option) {
+                                LyricsPlayerDockStyle.FLOATING_GLASS -> {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(22.dp)
+                                            .clip(RoundedCornerShape(50))
+                                            .background(style.navBg)
+                                            .border(1.dp, style.navBorder, RoundedCornerShape(50))
+                                            .padding(horizontal = 8.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Box(Modifier.size(5.dp).clip(CircleShape).background(style.heartColor))
+                                        Box(Modifier.size(12.dp).clip(CircleShape).background(primary))
+                                        Box(Modifier.size(5.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurfaceVariant))
+                                    }
+                                }
+                                LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Box(Modifier.size(18.dp).clip(CircleShape).background(style.navBg).border(1.dp, style.navBorder, CircleShape), contentAlignment = Alignment.Center) {
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(style.heartColor))
+                                        }
+                                        Box(Modifier.width(42.dp).height(20.dp).clip(RoundedCornerShape(50)).background(style.navBg).border(1.dp, style.navBorder, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                                            Box(Modifier.size(11.dp).clip(CircleShape).background(primary))
+                                        }
+                                        Box(Modifier.size(18.dp).clip(CircleShape).background(style.navBg).border(1.dp, style.navBorder, CircleShape), contentAlignment = Alignment.Center) {
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurfaceVariant))
+                                        }
+                                    }
+                                }
+                                LyricsPlayerDockStyle.NEO_BRUTAL -> {
+                                    val ink = if (style.isDark) Color(0xFFF8FAFC) else Color(0xFF0F172A)
+                                    Box(Modifier.fillMaxWidth().height(22.dp)) {
+                                        Box(Modifier.matchParentSize().offset(2.dp, 2.dp).clip(RoundedCornerShape(4.dp)).background(ink))
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .clip(RoundedCornerShape(4.dp))
+                                                .background(style.cardBg)
+                                                .border(1.5.dp, ink, RoundedCornerShape(4.dp))
+                                                .padding(horizontal = 8.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(style.heartColor))
+                                            Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(primary))
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(ink))
+                                        }
+                                    }
+                                }
+                                LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {
+                                    Column(Modifier.fillMaxWidth()) {
+                                        HorizontalDivider(thickness = 0.75.dp, color = MaterialTheme.colorScheme.outlineVariant)
+                                        Spacer(Modifier.height(5.dp))
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(style.heartColor))
+                                            Box(Modifier.size(12.dp).clip(CircleShape).background(primary))
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurfaceVariant))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 5. Auto-Scroll Play Button (4 Unmistakably Distinct Designs)
+    CustomizerCard(title = "Auto-Scroll Play Button") {
+        PlayButtonStyle.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    val selected = overrides.playButtonStyle == option
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = selected,
+                        onClick = { onUpdate { it.copy(playButtonStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(44.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            when (option) {
+                                PlayButtonStyle.SPOTIFY_CIRCLE -> {
+                                    Box(
+                                        modifier = Modifier.size(32.dp).clip(CircleShape).background(style.pillActiveBg),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Rounded.PlayArrow, null, tint = style.pillActiveText, modifier = Modifier.size(20.dp))
+                                    }
+                                }
+                                PlayButtonStyle.APPLE_GLASS_ORB -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(CircleShape)
+                                            .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.25f), primary.copy(alpha = 0.10f))))
+                                            .border(1.25.dp, Color.White.copy(alpha = 0.9f), CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Rounded.PlayArrow, null, tint = primary, modifier = Modifier.size(20.dp))
+                                    }
+                                }
+                                PlayButtonStyle.SQUIRCLE_STUDIO -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(RoundedCornerShape(9.dp))
+                                            .background(Color(0xFF0F172A))
+                                            .border(1.25.dp, primary.copy(alpha = 0.8f), RoundedCornerShape(9.dp)),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Rounded.PlayArrow, null, tint = Color.White, modifier = Modifier.size(20.dp))
+                                    }
+                                }
+                                PlayButtonStyle.NEON_VINYL -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0xFF090D16))
+                                            .border(
+                                                1.75.dp,
+                                                Brush.sweepGradient(listOf(primary, Color(0xFF38BDF8), Color(0xFFA855F7), primary)),
+                                                CircleShape,
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(Icons.Rounded.PlayArrow, null, tint = Color(0xFF38BDF8), modifier = Modifier.size(19.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 6. Full-Page Lyrics Layouts (10 Designs)
+    CustomizerCard(title = "Lyrics Page Layout (${ReaderLayoutVariant.entries.size} Designs)") {
         ReaderLayoutVariant.entries.chunked(2).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1478,6 +1914,54 @@ private fun CustomizerCard(
                 )
                 Spacer(Modifier.height(10.dp))
                 content()
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun LyricsOptionTile(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    preview: @Composable () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+    val shape = styleCardShape(style, 13.dp)
+    Surface(
+        modifier = modifier
+            .clip(shape)
+            .clickable(onClick = onClick),
+        shape = shape,
+        color = if (selected) style.chorusBg else style.cardBg,
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(8.dp)) {
+            preview()
+            Spacer(Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = label,
+                    fontSize = 11.5.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                if (selected) {
+                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(13.dp))
+                }
             }
         }
     }

@@ -166,7 +166,7 @@ fun LibraryScreen(
             .fillMaxSize()
             .background(Color.Transparent),
     ) {
-        // Row 1: Full-width 3-Book Switcher in exact order: Houbungla | Ladeilhen | Lachom
+        // Row 1: Ultra-slim 3-Book Switcher right at the top: Houbungla | Ladeilhen | Lachom
         if (books.isNotEmpty()) {
             val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
             StyledSegmentedTrack(
@@ -174,15 +174,15 @@ fun LibraryScreen(
                 selected = currentBook,
                 labelOf = { it.title },
                 onSelect = { selectedBook = it.id },
-                modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
+                modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 5.dp),
             )
         }
 
-        // Row 2: Compact Utility Strip (Hymn count badge on left + Sort Menu, Jump #, Setlists icons on right)
+        // Row 2: Unified Compact Utility Bar (Hymn count on left + Jump #, Sort, Setlists pills on right)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 14.dp, bottom = 6.dp),
+                .padding(start = 16.dp, end = 14.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -331,9 +331,9 @@ fun LibraryScreen(
                 contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(
                     if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else when (variants.listDensity) {
-                        ListDensityVariant.COMPACT -> 4.dp
-                        ListDensityVariant.BALANCED -> 7.dp
-                        ListDensityVariant.COZY -> 11.dp
+                        ListDensityVariant.COMPACT -> 3.dp
+                        ListDensityVariant.BALANCED -> 5.dp
+                        ListDensityVariant.COZY -> 9.dp
                     },
                 ),
             ) {
@@ -398,20 +398,20 @@ private fun RecentlyViewedStrip(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
+            modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
         ) {
             Icon(
                 imageVector = LocalAppIcons.current.history,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
-                modifier = Modifier.size(13.dp),
+                modifier = Modifier.size(12.dp),
             )
-            Spacer(Modifier.width(5.dp))
+            Spacer(Modifier.width(4.dp))
             Text(
                 text = stringResource(R.string.library_recently_viewed).uppercase(),
-                fontSize = 10.sp,
+                fontSize = 9.5.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 0.7.sp,
+                letterSpacing = 0.8.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -419,35 +419,36 @@ private fun RecentlyViewedStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             recent.forEach { h ->
+                val pillShape = if (style.surfaceKind == SurfaceKind.SWISS_GRID || style.surfaceKind == SurfaceKind.BRUTAL) chipShape else RoundedCornerShape(50)
                 Row(
                     modifier = Modifier
                         .applyGlassOrStyleSurface(
                             style = style,
-                            shape = chipShape,
+                            shape = pillShape,
                             fillColor = style.chorusBg,
-                            borderWidth = if (style.surfaceKind == SurfaceKind.BRUTAL) 1.75.dp else 1.dp,
+                            borderWidth = if (style.surfaceKind == SurfaceKind.BRUTAL) 1.5.dp else 0.9.dp,
                             borderColor = style.chorusBorder,
-                            cornerRadiusForClay = 14.dp,
+                            cornerRadiusForClay = 18.dp,
                         )
                         .clickable { onOpenHymn(h.bookId, h.number) }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = 9.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(6.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary),
-                    )
-                    Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "${h.number}. ${h.title}",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        text = "#${h.number}",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = h.title.take(18) + if (h.title.length > 18) "…" else "",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -455,6 +456,15 @@ private fun RecentlyViewedStrip(
                 }
             }
         }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = "ALL HYMNS",
+            fontSize = 9.5.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.9.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+            modifier = Modifier.padding(start = 2.dp),
+        )
     }
 }
 
@@ -541,7 +551,7 @@ private fun DailyHymnHeroCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 15.dp, vertical = 12.dp),
+                        .padding(horizontal = 13.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -568,7 +578,7 @@ private fun DailyHymnHeroCard(
                         Spacer(Modifier.height(3.dp))
                         Text(
                             text = hymn.title,
-                            fontSize = 16.sp,
+                            fontSize = 14.5.sp,
                             fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
                             color = style.heroTitle,
                             maxLines = 1,
@@ -578,7 +588,7 @@ private fun DailyHymnHeroCard(
                     Spacer(Modifier.width(12.dp))
                     Box(
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(28.dp)
                             .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(6.dp) else CircleShape)
                             .background(style.heroArrowBg),
                         contentAlignment = Alignment.Center,
