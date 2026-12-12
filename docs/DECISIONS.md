@@ -319,3 +319,16 @@ docs/PLAN.md §2.
   check finds no release; distribution resumes when the repository is
   public again, from a separate public releases repository, or through
   Play (owner decision D2).
+- **D-38 (2026-12-12)** New logo, and the repository is public again
+  (owner decisions). The owner-supplied logo (glowing open book with a
+  music note on deep navy) replaces the placeholder book mark; its
+  source lives in `docs/brand/`, and the launcher icon is generated
+  from the SVG (adaptive foreground with the artwork inside the safe
+  zone, background `#00031F`, a monochrome layer for themed icons, and
+  square/round PNG fallbacks so Android 7.x gets a real icon instead of
+  the system default). The repository was made public again after a
+  short private period, so GitHub Releases and the in-app update check
+  work again; the separate code-only repository considered while it
+  was private was not kept. The hymn rights are still unsettled (D-37),
+  so the release rule still keeps every unsettled book out of release
+  builds.
