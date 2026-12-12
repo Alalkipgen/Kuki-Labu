@@ -46,6 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -296,8 +297,15 @@ fun SettingsScreen(
         // Section 2: Reading Experience (10sp–40sp + Custom Button + Sleek StyledSlider)
         SettingsSectionCard(title = "Reading") {
             val sizeSp = settings.effectiveReaderTextSizeSp(ReaderTextSizes)
-            val sizeInt = sizeSp.roundToInt().coerceIn(10, 40)
-            val lineHeight = ReaderLineHeights[settings.readerLineHeightStep]
+            val savedSizeInt = sizeSp.roundToInt().coerceIn(10, 40)
+            // Slider drafts: the value follows the finger, and is saved once
+            // when the drag ends (a re-read of the saved value resets them).
+            var sizeDraft by remember(savedSizeInt) { mutableIntStateOf(savedSizeInt) }
+            val sizeInt = sizeDraft
+            var lineStepDraft by remember(settings.readerLineHeightStep) {
+                mutableIntStateOf(settings.readerLineHeightStep)
+            }
+            val lineHeight = ReaderLineHeights[lineStepDraft]
 
             // Live Mini Lyric Preview Card
             Surface(
@@ -380,9 +388,10 @@ fun SettingsScreen(
                 )
                 StyledSlider(
                     value = sizeInt.toFloat(),
-                    onValueChange = { v ->
-                        val clamped = v.roundToInt().coerceIn(10, 40)
-                        scope.launch { container.settingsStore.setCustomTextSizeSp(clamped) }
+                    onValueChange = { v -> sizeDraft = v.roundToInt().coerceIn(10, 40) },
+                    onValueChangeFinished = {
+                        val chosen = sizeDraft
+                        scope.launch { container.settingsStore.setCustomTextSizeSp(chosen) }
                     },
                     valueRange = 10f..40f,
                     modifier = Modifier.weight(1f),
@@ -411,8 +420,12 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(4.dp))
             StyledSlider(
-                value = settings.readerLineHeightStep.toFloat(),
-                onValueChange = { v -> scope.launch { container.settingsStore.setLineHeightStep(v.roundToInt()) } },
+                value = lineStepDraft.toFloat(),
+                onValueChange = { v -> lineStepDraft = v.roundToInt().coerceIn(0, ReaderLineHeights.lastIndex) },
+                onValueChangeFinished = {
+                    val chosen = lineStepDraft
+                    scope.launch { container.settingsStore.setLineHeightStep(chosen) }
+                },
                 valueRange = 0f..(ReaderLineHeights.lastIndex.toFloat()),
                 steps = ReaderLineHeights.size - 2,
             )
@@ -439,6 +452,9 @@ fun SettingsScreen(
 
         // Section 3: Auto-Scroll (Sleek StyledSlider + Segmented Delay Track)
         SettingsSectionCard(title = "Auto-scroll") {
+            var durationDraft by remember(settings.autoScrollDurationSec) {
+                mutableIntStateOf(settings.autoScrollDurationSec)
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -449,15 +465,18 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
-                StyledValuePill(AutoScrollMath.formatDuration(settings.autoScrollDurationSec))
+                StyledValuePill(AutoScrollMath.formatDuration(durationDraft))
             }
             Spacer(Modifier.height(4.dp))
             StyledSlider(
-                value = settings.autoScrollDurationSec.toFloat(),
+                value = durationDraft.toFloat(),
                 onValueChange = { v ->
-                    val snapped = ((v / 10f).roundToInt() * 10)
+                    durationDraft = ((v / 10f).roundToInt() * 10)
                         .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
-                    scope.launch { container.settingsStore.setAutoScrollDurationSec(snapped) }
+                },
+                onValueChangeFinished = {
+                    val chosen = durationDraft
+                    scope.launch { container.settingsStore.setAutoScrollDurationSec(chosen) }
                 },
                 valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
             )
