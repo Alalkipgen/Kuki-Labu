@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,8 +25,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.HorizontalDivider
@@ -38,7 +41,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,6 +67,7 @@ import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
@@ -136,7 +143,7 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "${settings.uiStyle.label} · ${UiStyle.entries.size} Designs",
+                        text = "${settings.uiStyle.label}${if (settings.variantOverrides.hasCustomizations()) " (Custom)" else ""} · ${UiStyle.entries.size} Designs",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -419,8 +426,14 @@ fun UiStyleStudioScreen(
     container: AppContainer,
     settings: UserSettings,
     onBack: () -> Unit,
+    onOpenCustomizer: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
+    val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+    var showSaveDialog by remember { mutableStateOf(false) }
+    var saveName by remember { mutableStateOf("") }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -437,8 +450,180 @@ fun UiStyleStudioScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // Top Customize Current Style Card
+            val customizerShape = styleCardShape(style, 18.dp)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(customizerShape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = customizerShape,
+                            fillColor = style.chorusBg,
+                            borderWidth = 1.5.dp,
+                            borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                        )
+                        .clickable(onClick = onOpenCustomizer)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(style.pillActiveBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = icons.tune,
+                            contentDescription = null,
+                            tint = style.pillActiveText,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "Customize Current Style",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            if (settings.variantOverrides.hasCustomizations()) {
+                                Spacer(Modifier.width(6.dp))
+                                StyledValuePill("CUSTOM")
+                            }
+                        }
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = "Cards, corners, blur, icons, badges, dock & colors",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Icon(
+                        imageVector = icons.chevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+
+            // My Saved Themes Strip
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "MY SAVED THEMES",
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.9.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val chipShape = RoundedCornerShape(14.dp)
+                    Row(
+                        modifier = Modifier
+                            .clip(chipShape)
+                            .background(style.pillActiveBg)
+                            .clickable {
+                                saveName = ""
+                                showSaveDialog = true
+                            }
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Add,
+                            contentDescription = null,
+                            tint = style.pillActiveText,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = "Save Current",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = style.pillActiveText,
+                        )
+                    }
+                    settings.savedCustomThemes.forEach { saved ->
+                        val isMatch = saved.baseStyleName == settings.uiStyle.name &&
+                            saved.overrides == settings.variantOverrides
+                        Row(
+                            modifier = Modifier
+                                .clip(chipShape)
+                                .background(if (isMatch) style.chorusBg else style.cardBg)
+                                .border(
+                                    width = if (isMatch) 1.5.dp else 1.dp,
+                                    color = if (isMatch) MaterialTheme.colorScheme.primary else style.cardBorder,
+                                    shape = chipShape,
+                                )
+                                .clickable {
+                                    scope.launch { container.settingsStore.applyCustomTheme(saved) }
+                                }
+                                .padding(start = 12.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = saved.name,
+                                fontSize = 12.sp,
+                                fontWeight = if (isMatch) FontWeight.Bold else FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .clickable {
+                                        scope.launch { container.settingsStore.deleteCustomTheme(saved.id) }
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Close,
+                                    contentDescription = "Delete theme",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Text(
+                text = "12 CURATED PRESETS",
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.9.sp,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 2.dp),
+            )
+
             UiStyle.entries.chunked(2).forEach { pair ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -447,10 +632,12 @@ fun UiStyleStudioScreen(
                     pair.forEach { preset ->
                         UiStylePreviewCard(
                             preset = preset,
-                            selected = settings.uiStyle == preset && settings.theme != ThemeChoice.DYNAMIC,
+                            selected = settings.uiStyle == preset &&
+                                settings.theme != ThemeChoice.DYNAMIC &&
+                                !settings.variantOverrides.hasCustomizations(),
                             onClick = {
                                 scope.launch {
-                                    container.settingsStore.setUiStyle(preset)
+                                    container.settingsStore.selectPresetStyle(preset)
                                     if (settings.theme == ThemeChoice.DYNAMIC) {
                                         container.settingsStore.setTheme(ThemeChoice.SYSTEM)
                                     }
@@ -464,6 +651,23 @@ fun UiStyleStudioScreen(
             }
             Spacer(Modifier.height(12.dp))
         }
+    }
+
+    if (showSaveDialog) {
+        SaveCustomThemeDialog(
+            name = saveName,
+            onNameChange = { saveName = it },
+            onDismiss = { showSaveDialog = false },
+            onSave = {
+                val trimmed = saveName.trim()
+                if (trimmed.isNotEmpty()) {
+                    scope.launch {
+                        container.settingsStore.saveCustomTheme(trimmed, settings.uiStyle, settings.variantOverrides)
+                    }
+                    showSaveDialog = false
+                }
+            },
+        )
     }
 }
 
