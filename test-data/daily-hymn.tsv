@@ -1,0 +1,13 @@
+# Hymn of the day parity fixture (D-33): Android DailyHymnTest and
+# tool/web_daily_test.mjs both read this file, so the app and the PWA
+# must pick the same entry. The corpus is entries 1..size of one book.
+size	epochDay	step	pickedNumber
+755	20000	264	286
+755	20001	264	550
+756	20000	265	441
+760	20000	267	241
+800	20431	267	678
+1	5	264	1
+264	19999	265	200
+1000	20500	267	501
+2	20000	265	1

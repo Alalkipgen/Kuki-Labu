@@ -257,4 +257,13 @@ docs/PLAN.md §2.
   and the Support `RoomDatabase.Callback` — never invoked on a
   driver-built database — was removed. Coroutine cancellation is
   rethrown, never reported as an update or import error.
+- **D-33 (2026-12-12)** The hymn of the day covers every entry for any
+  corpus size. The daily step is the first number from 264 up that is
+  coprime with the number of entries (264 stays for today's 755, so
+  current picks are unchanged); the fixed 264 covered only
+  size / gcd(264, size) entries — a third of a 756-entry corpus. Android
+  (`DailyHymn.stepFor`) and the PWA (`dailyStep`) read one parity
+  fixture, `test-data/daily-hymn.tsv`. Search highlights fold ’ ‘ ʼ to '
+  one char for one char, so a query typed with ' highlights a line
+  written with ’ (it already matched, but showed no highlight).
 

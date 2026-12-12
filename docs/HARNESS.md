@@ -61,6 +61,11 @@ must never be described as covering a layer that has no tests in it.
   only an explicit activation message, and exposes a user-controlled
   accessible reload path. This is a static contract gate; a real-browser
   lifecycle test remains a later PWA harness task.
+- Hymn of the day parity (D-33): `tool/web_daily_test.mjs` and the JVM
+  `DailyHymnTest` read the same `test-data/daily-hymn.tsv` (size, day,
+  step, picked entry), so the PWA and the app pick the same hymn; both
+  also check that a full cycle visits every entry for several corpus
+  sizes. Runs in the CI `web-search` job.
 - The on-device half landed 2026-12-02: `FtsSearchInstrumentedTest`
   (in the instrumented suite, §1) imports the committed pack through
   the real PackImporter into a real HymnDb and runs every golden
