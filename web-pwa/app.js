@@ -416,6 +416,11 @@ function renderLibrary() {
     li.appendChild(more);
     ul.appendChild(li);
   }
+  // With no published book at all (a content-free holding deploy), say so
+  // instead of implying that one book happens to be empty.
+  $('library-empty').textContent = INDEX.books.length
+    ? 'No hymns in this book yet.'
+    : 'No hymn books are available yet. Please check back later.';
   $('library-empty').hidden = list.length > 0;
 }
 

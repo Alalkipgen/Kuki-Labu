@@ -4,7 +4,7 @@
    Bump CACHE when the shell files change. */
 'use strict';
 
-const CACHE = 'kuki-labu-v10';
+const CACHE = 'kuki-labu-v11';
 const SHELL = [
   './',
   './index.html',
@@ -55,15 +55,18 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith('hymns-pack.json')) {
-    // Stale-while-revalidate for the data file.
+    // Stale-while-revalidate for the data file. The revalidation is held
+    // open with waitUntil, so the browser cannot stop the worker before
+    // the fresh pack (for example, a content-free holding pack) is stored.
+    const network = fetch(req).then(async resp => {
+      if (resp.ok) await (await caches.open(CACHE)).put(req, resp.clone());
+      return resp;
+    });
+    event.waitUntil(network.catch(() => {}));
     event.respondWith(
-      caches.open(CACHE).then(async cache => {
-        const cached = await cache.match(req);
-        const network = fetch(req)
-          .then(resp => { if (resp.ok) cache.put(req, resp.clone()); return resp; })
-          .catch(() => cached);
-        return cached || network;
-      })
+      caches.open(CACHE)
+        .then(cache => cache.match(req))
+        .then(cached => cached || network)
     );
     return;
   }

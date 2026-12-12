@@ -13,6 +13,11 @@ on:
       - "tool/check_public_pack.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      holding:
+        description: "Owner-approved: deploy a content-free site (empty hymn pack) while no book is settled"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,10 +36,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Push events stay strict: an empty pack fails, so nothing is
+      # deployed. Only an explicit owner dispatch with holding=true may
+      # deploy an empty pack, which replaces any older deploy (HTTP 200,
+      # so the PWA's stale-while-revalidate cache is overwritten too).
+      # Unsettled or unproofread content is rejected in both modes.
       - name: Generate public hymn pack
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          HOLDING: ${{ inputs.holding }}
         run: |
           python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
-          python3 tool/check_public_pack.py web-pwa/hymns-pack.json
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$HOLDING" = "true" ]; then
+            python3 tool/check_public_pack.py web-pwa/hymns-pack.json --allow-empty
+          else
+            python3 tool/check_public_pack.py web-pwa/hymns-pack.json
+          fi
       # enablement: the workflow enables Pages for the repo itself, so
       # no owner has to flip Settings -> Pages -> Source by hand.
       - uses: actions/configure-pages@v5
