@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,22 +21,24 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,7 +67,9 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -84,13 +88,18 @@ fun SettingsScreen(
     container: AppContainer,
     settings: UserSettings,
     onOpenStyleStudio: () -> Unit = {},
+    onOpenCustomizer: () -> Unit = {},
     onOpenFontStudio: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val books by container.repository.books().collectAsState(initial = emptyList())
     val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
     val context = LocalContext.current
     val versionName = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "0.1.0"
+
+    var showCustomSizeDialog by remember { mutableStateOf(false) }
+    var customSizeInput by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -100,7 +109,7 @@ fun SettingsScreen(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Section 1: Appearance — Clean Outer Rows opening dedicated Inner Studio Screens
+        // Section 1: Appearance — 3 Dedicated Outer Rows (UI Style Studio, Style Customizer, Font Studio)
         SettingsSectionCard(title = "Appearance") {
             val activePreview = styleSpecFor(settings.uiStyle)
             val iconShape = when (style.surfaceKind) {
@@ -143,7 +152,7 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "${settings.uiStyle.label}${if (settings.variantOverrides.hasCustomizations()) " (Custom)" else ""} · ${UiStyle.entries.size} Designs",
+                        text = "${settings.uiStyle.label} · ${UiStyle.entries.size} Designs",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -164,7 +173,67 @@ fun SettingsScreen(
                 color = MaterialTheme.colorScheme.outlineVariant,
             )
 
-            // Outer Row 2: Font Studio -> Inner 10-Font Studio
+            // Outer Row 2: Style Customizer (Dedicated Row!)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onOpenCustomizer)
+                    .padding(vertical = 8.dp, horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(iconShape)
+                        .background(style.pillActiveBg.copy(alpha = 0.14f))
+                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f), iconShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icons.tune,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "Style Customizer",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        if (settings.variantOverrides.hasCustomizations()) {
+                            Spacer(Modifier.width(6.dp))
+                            StyledValuePill("CUSTOM")
+                        }
+                    }
+                    Text(
+                        text = "Cards, sliders, icons & 10 lyrics UIs",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Filled.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 4.dp),
+                thickness = 0.5.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+
+            // Outer Row 3: Font Studio -> Inner 10-Font Studio
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -214,9 +283,10 @@ fun SettingsScreen(
             }
         }
 
-        // Section 2: Reading Experience (Redesigned)
+        // Section 2: Reading Experience (10sp–40sp + Custom Button + Sleek StyledSlider)
         SettingsSectionCard(title = "Reading") {
-            val sizeSp = ReaderTextSizes[settings.readerTextStep]
+            val sizeSp = settings.effectiveReaderTextSizeSp(ReaderTextSizes)
+            val sizeInt = sizeSp.roundToInt().coerceIn(10, 40)
             val lineHeight = ReaderLineHeights[settings.readerLineHeightStep]
 
             // Live Mini Lyric Preview Card
@@ -260,16 +330,63 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
-                StyledValuePill("${sizeSp.toInt()}sp")
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    StyledValuePill("${sizeInt}sp")
+                    val customPillShape = RoundedCornerShape(50)
+                    Box(
+                        modifier = Modifier
+                            .clip(customPillShape)
+                            .background(style.pillActiveBg)
+                            .clickable {
+                                customSizeInput = sizeInt.toString()
+                                showCustomSizeDialog = true
+                            }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = "Custom",
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = style.pillActiveText,
+                        )
+                    }
+                }
             }
-            Slider(
-                value = settings.readerTextStep.toFloat(),
-                onValueChange = { v -> scope.launch { container.settingsStore.setTextStep(v.roundToInt()) } },
-                valueRange = 0f..(ReaderTextSizes.lastIndex.toFloat()),
-                steps = ReaderTextSizes.size - 2,
-            )
+            Spacer(Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SmallStepButton(
+                    label = "−",
+                    onClick = {
+                        val next = (sizeInt - 1).coerceIn(10, 40)
+                        scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                    },
+                )
+                StyledSlider(
+                    value = sizeInt.toFloat(),
+                    onValueChange = { v ->
+                        val clamped = v.roundToInt().coerceIn(10, 40)
+                        scope.launch { container.settingsStore.setCustomTextSizeSp(clamped) }
+                    },
+                    valueRange = 10f..40f,
+                    modifier = Modifier.weight(1f),
+                )
+                SmallStepButton(
+                    label = "+",
+                    onClick = {
+                        val next = (sizeInt + 1).coerceIn(10, 40)
+                        scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
+                    },
+                )
+            }
 
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -282,7 +399,8 @@ fun SettingsScreen(
                 )
                 StyledValuePill("${lineHeight}×")
             }
-            Slider(
+            Spacer(Modifier.height(4.dp))
+            StyledSlider(
                 value = settings.readerLineHeightStep.toFloat(),
                 onValueChange = { v -> scope.launch { container.settingsStore.setLineHeightStep(v.roundToInt()) } },
                 valueRange = 0f..(ReaderLineHeights.lastIndex.toFloat()),
@@ -309,7 +427,7 @@ fun SettingsScreen(
             )
         }
 
-        // Section 3: Auto-Scroll (Redesigned with Pill Readout & Full-Width Segmented Delay Track)
+        // Section 3: Auto-Scroll (Sleek StyledSlider + Segmented Delay Track)
         SettingsSectionCard(title = "Auto-scroll") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -323,7 +441,8 @@ fun SettingsScreen(
                 )
                 StyledValuePill(AutoScrollMath.formatDuration(settings.autoScrollDurationSec))
             }
-            Slider(
+            Spacer(Modifier.height(4.dp))
+            StyledSlider(
                 value = settings.autoScrollDurationSec.toFloat(),
                 onValueChange = { v ->
                     val snapped = ((v / 10f).roundToInt() * 10)
@@ -418,6 +537,93 @@ fun SettingsScreen(
             )
         }
     }
+
+    if (showCustomSizeDialog) {
+        val parsed = customSizeInput.toIntOrNull()
+        val isValid = parsed != null && parsed in 10..40
+        val btnShape = RoundedCornerShape(50)
+        StyledDialogSurface(onDismissRequest = { showCustomSizeDialog = false }) {
+            Text(
+                text = "Custom Text Size",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Enter any reader text size from 10sp to 40sp.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            OutlinedTextField(
+                value = customSizeInput,
+                onValueChange = { input ->
+                    if (input.length <= 2 && input.all { it.isDigit() }) {
+                        customSizeInput = input
+                    }
+                },
+                label = { Text("Size (10–40 sp)") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                shape = styleCardShape(style, 14.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(14.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                TextButton(
+                    onClick = { showCustomSizeDialog = false },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.jump_cancel))
+                }
+                Button(
+                    enabled = isValid,
+                    onClick = {
+                        parsed?.let { sp ->
+                            scope.launch { container.settingsStore.setCustomTextSizeSp(sp) }
+                        }
+                        showCustomSizeDialog = false
+                    },
+                    shape = btnShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = style.pillActiveBg,
+                        contentColor = style.pillActiveText,
+                    ),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text("Apply", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallStepButton(
+    label: String,
+    onClick: () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    Box(
+        modifier = Modifier
+            .size(30.dp)
+            .clip(CircleShape)
+            .background(style.pillInactiveBg)
+            .border(1.dp, style.cardBorder, CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 /** Dedicated Inner Screen for UI Style Studio (12 Designs). */
@@ -426,13 +632,8 @@ fun UiStyleStudioScreen(
     container: AppContainer,
     settings: UserSettings,
     onBack: () -> Unit,
-    onOpenCustomizer: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
-    val style = LocalAppStyle.current
-    val icons = LocalAppIcons.current
-    var showSaveDialog by remember { mutableStateOf(false) }
-    var saveName by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -450,180 +651,8 @@ fun UiStyleStudioScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // Top Customize Current Style Card
-            val customizerShape = styleCardShape(style, 18.dp)
-            Box(modifier = Modifier.fillMaxWidth()) {
-                if (style.brutalShadow != null) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .offset(x = 3.5.dp, y = 3.5.dp)
-                            .clip(customizerShape)
-                            .background(style.brutalShadow),
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = customizerShape,
-                            fillColor = style.chorusBg,
-                            borderWidth = 1.5.dp,
-                            borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
-                        )
-                        .clickable(onClick = onOpenCustomizer)
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(style.pillActiveBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = icons.tune,
-                            contentDescription = null,
-                            tint = style.pillActiveText,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "Customize Current Style",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            if (settings.variantOverrides.hasCustomizations()) {
-                                Spacer(Modifier.width(6.dp))
-                                StyledValuePill("CUSTOM")
-                            }
-                        }
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = "Cards, corners, blur, icons, badges, dock & colors",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    Icon(
-                        imageVector = icons.chevronRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-
-            // My Saved Themes Strip
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "MY SAVED THEMES",
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.9.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val chipShape = RoundedCornerShape(14.dp)
-                    Row(
-                        modifier = Modifier
-                            .clip(chipShape)
-                            .background(style.pillActiveBg)
-                            .clickable {
-                                saveName = ""
-                                showSaveDialog = true
-                            }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Add,
-                            contentDescription = null,
-                            tint = style.pillActiveText,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            text = "Save Current",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = style.pillActiveText,
-                        )
-                    }
-                    settings.savedCustomThemes.forEach { saved ->
-                        val isMatch = saved.baseStyleName == settings.uiStyle.name &&
-                            saved.overrides == settings.variantOverrides
-                        Row(
-                            modifier = Modifier
-                                .clip(chipShape)
-                                .background(if (isMatch) style.chorusBg else style.cardBg)
-                                .border(
-                                    width = if (isMatch) 1.5.dp else 1.dp,
-                                    color = if (isMatch) MaterialTheme.colorScheme.primary else style.cardBorder,
-                                    shape = chipShape,
-                                )
-                                .clickable {
-                                    scope.launch { container.settingsStore.applyCustomTheme(saved) }
-                                }
-                                .padding(start = 12.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = saved.name,
-                                fontSize = 12.sp,
-                                fontWeight = if (isMatch) FontWeight.Bold else FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Box(
-                                modifier = Modifier
-                                    .size(20.dp)
-                                    .clip(CircleShape)
-                                    .clickable {
-                                        scope.launch { container.settingsStore.deleteCustomTheme(saved.id) }
-                                    },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Close,
-                                    contentDescription = "Delete theme",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(13.dp),
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            Text(
-                text = "12 CURATED PRESETS",
-                fontSize = 10.5.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.9.sp,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 2.dp),
-            )
-
             UiStyle.entries.chunked(2).forEach { pair ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -632,9 +661,7 @@ fun UiStyleStudioScreen(
                     pair.forEach { preset ->
                         UiStylePreviewCard(
                             preset = preset,
-                            selected = settings.uiStyle == preset &&
-                                settings.theme != ThemeChoice.DYNAMIC &&
-                                !settings.variantOverrides.hasCustomizations(),
+                            selected = settings.uiStyle == preset && settings.theme != ThemeChoice.DYNAMIC,
                             onClick = {
                                 scope.launch {
                                     container.settingsStore.selectPresetStyle(preset)
@@ -651,23 +678,6 @@ fun UiStyleStudioScreen(
             }
             Spacer(Modifier.height(12.dp))
         }
-    }
-
-    if (showSaveDialog) {
-        SaveCustomThemeDialog(
-            name = saveName,
-            onNameChange = { saveName = it },
-            onDismiss = { showSaveDialog = false },
-            onSave = {
-                val trimmed = saveName.trim()
-                if (trimmed.isNotEmpty()) {
-                    scope.launch {
-                        container.settingsStore.saveCustomTheme(trimmed, settings.uiStyle, settings.variantOverrides)
-                    }
-                    showSaveDialog = false
-                }
-            },
-        )
     }
 }
 
@@ -725,7 +735,6 @@ private fun StudioTopBar(
     title: String,
     onBack: () -> Unit,
 ) {
-    val style = LocalAppStyle.current
     Row(
         modifier = Modifier
             .fillMaxWidth()

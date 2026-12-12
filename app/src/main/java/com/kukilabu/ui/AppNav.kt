@@ -197,6 +197,7 @@ fun AppNav(
                             container = container,
                             settings = settings,
                             onOpenStyleStudio = { nav.navigate(Routes.UI_STYLE_STUDIO) },
+                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
                             onOpenFontStudio = { nav.navigate(Routes.FONT_STUDIO) },
                         )
                     }
@@ -205,7 +206,6 @@ fun AppNav(
                             container = container,
                             settings = settings,
                             onBack = { nav.popBackStack() },
-                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
                         )
                     }
                     composable(Routes.STYLE_CUSTOMIZER) {

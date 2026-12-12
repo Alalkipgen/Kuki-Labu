@@ -28,12 +28,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,12 +59,15 @@ import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.domain.IconPackVariant
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.ReaderLayoutVariant
+import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.ui.components.HymnNumberBadge
+import com.kukilabu.ui.components.MiniSliderPreview
 import com.kukilabu.ui.components.StyledCircleIconButton
-import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
@@ -75,14 +75,15 @@ import com.kukilabu.ui.theme.appIconSetFor
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.applyVariantOverrides
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 private enum class CustomizerTab(val label: String) {
     SURFACE("Surface"),
+    SLIDERS("Sliders"),
     ICONS("Icons"),
-    LAYOUT("Layout"),
-    COLORS("Colors"),
+    LYRICS("Lyrics"),
 }
 
 @Composable
@@ -93,14 +94,15 @@ fun StyleCustomizerScreen(
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
-    val overrides = settings.variantOverrides
     val scope = rememberCoroutineScope()
     var activeTab by remember { mutableStateOf(CustomizerTab.SURFACE) }
-    var showSaveDialog by remember { mutableStateOf(false) }
-    var themeNameInput by remember { mutableStateOf("") }
+    var draft by remember(settings.variantOverrides) { mutableStateOf(settings.variantOverrides) }
 
-    fun update(transform: (UiVariantOverrides) -> UiVariantOverrides) {
-        scope.launch { container.settingsStore.updateVariantOverrides(transform) }
+    val basePresetSpec = remember(settings.uiStyle) { styleSpecFor(settings.uiStyle) }
+    val previewSpec = remember(basePresetSpec, draft) { basePresetSpec.applyVariantOverrides(draft) }
+
+    fun updateDraft(transform: (UiVariantOverrides) -> UiVariantOverrides) {
+        draft = transform(draft)
     }
 
     Column(
@@ -139,35 +141,21 @@ fun StyleCustomizerScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (overrides.hasCustomizations()) {
-                val pillShape = RoundedCornerShape(50)
-                Box(
-                    modifier = Modifier
-                        .clip(pillShape)
-                        .background(style.pillInactiveBg)
-                        .border(1.dp, style.cardBorder, pillShape)
-                        .clickable { scope.launch { container.settingsStore.resetVariantOverrides() } }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        text = "Reset",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+            if (draft.hasCustomizations()) {
+                StyledValuePill("MODIFIED")
             }
         }
 
-        // Sticky Live Mini Preview Card
+        // Sticky Live Mini Preview Card reflecting unsaved draft
         LiveMiniPreviewCard(
-            overrides = overrides,
+            previewSpec = previewSpec,
+            overrides = draft,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
         )
 
         Spacer(Modifier.height(8.dp))
 
-        // 4-Tab Segmented Switcher
+        // 4-Tab Segmented Switcher: Surface | Sliders | Icons | Lyrics
         StyledSegmentedTrack(
             options = CustomizerTab.entries,
             selected = activeTab,
@@ -188,30 +176,70 @@ fun StyleCustomizerScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when (activeTab) {
-                CustomizerTab.SURFACE -> SurfaceTabContent(overrides = overrides, onUpdate = ::update)
-                CustomizerTab.ICONS -> IconsTabContent(overrides = overrides, onUpdate = ::update)
-                CustomizerTab.LAYOUT -> LayoutTabContent(overrides = overrides, onUpdate = ::update)
-                CustomizerTab.COLORS -> ColorsTabContent(overrides = overrides, onUpdate = ::update)
+                CustomizerTab.SURFACE -> SurfaceTabContent(
+                    baseSpec = basePresetSpec,
+                    overrides = draft,
+                    onUpdate = ::updateDraft,
+                )
+                CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
+                    overrides = draft,
+                    onUpdate = ::updateDraft,
+                )
+                CustomizerTab.ICONS -> IconsTabContent(
+                    baseSpec = basePresetSpec,
+                    overrides = draft,
+                    onUpdate = ::updateDraft,
+                )
+                CustomizerTab.LYRICS -> LyricsTabContent(
+                    overrides = draft,
+                    onUpdate = ::updateDraft,
+                )
             }
             Spacer(Modifier.height(8.dp))
         }
 
-        // Bottom Save Action Bar
+        // Clean 2-Button Bottom Bar: Reset + Apply (no Save Theme popup!)
         val btnShape = when (style.surfaceKind) {
             SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
             SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
             SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
             else -> RoundedCornerShape(50)
         }
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            Surface(
+                shape = btnShape,
+                color = style.pillInactiveBg,
+                border = BorderStroke(1.2.dp, style.cardBorder),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(46.dp)
+                    .clip(btnShape)
+                    .clickable {
+                        draft = UiVariantOverrides()
+                        scope.launch { container.settingsStore.resetVariantOverrides() }
+                    },
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "Reset",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
             Button(
                 onClick = {
-                    themeNameInput = ""
-                    showSaveDialog = true
+                    val toCommit = draft
+                    scope.launch {
+                        container.settingsStore.setVariantOverrides(toCommit)
+                        onBack()
+                    }
                 },
                 shape = btnShape,
                 colors = ButtonDefaults.buttonColors(
@@ -219,44 +247,27 @@ fun StyleCustomizerScreen(
                     contentColor = style.pillActiveText,
                 ),
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
+                    .weight(1.5f)
+                    .height(46.dp),
             ) {
                 Text(
-                    text = "Save as Custom Theme",
+                    text = "Apply",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                 )
             }
         }
     }
-
-    if (showSaveDialog) {
-        SaveCustomThemeDialog(
-            name = themeNameInput,
-            onNameChange = { themeNameInput = it },
-            onDismiss = { showSaveDialog = false },
-            onSave = {
-                val trimmed = themeNameInput.trim()
-                if (trimmed.isNotEmpty()) {
-                    scope.launch {
-                        container.settingsStore.saveCustomTheme(trimmed, settings.uiStyle, overrides)
-                    }
-                    showSaveDialog = false
-                }
-            },
-        )
-    }
 }
 
 @Composable
 private fun LiveMiniPreviewCard(
+    previewSpec: AppStyleSpec,
     overrides: UiVariantOverrides,
     modifier: Modifier = Modifier,
 ) {
-    val style = LocalAppStyle.current
-    val icons = LocalAppIcons.current
-    val shape = styleCardShape(style)
+    val previewIcons = remember(overrides.iconPack) { appIconSetFor(overrides.iconPack) }
+    val shape = styleCardShape(previewSpec)
     val verticalPad = when (overrides.listDensity) {
         ListDensityVariant.COMPACT -> 7.dp
         ListDensityVariant.BALANCED -> 10.dp
@@ -269,28 +280,28 @@ private fun LiveMiniPreviewCard(
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.9.sp,
-            color = MaterialTheme.colorScheme.primary,
+            color = previewSpec.colors.primary,
             modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
         )
         Box(modifier = Modifier.fillMaxWidth()) {
-            if (style.brutalShadow != null) {
+            if (previewSpec.brutalShadow != null) {
                 Box(
                     modifier = Modifier
                         .matchParentSize()
                         .offset(x = 3.5.dp, y = 3.5.dp)
                         .clip(shape)
-                        .background(style.brutalShadow),
+                        .background(previewSpec.brutalShadow),
                 )
             }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .applyGlassOrStyleSurface(
-                        style = style,
+                        style = previewSpec,
                         shape = shape,
-                        fillColor = style.cardBg,
-                        borderWidth = style.cardBorderWidth,
-                        borderColor = style.cardBorder,
+                        fillColor = previewSpec.cardBg,
+                        borderWidth = previewSpec.cardBorderWidth,
+                        borderColor = previewSpec.cardBorder,
                     )
                     .padding(horizontal = 12.dp, vertical = verticalPad),
             ) {
@@ -298,46 +309,47 @@ private fun LiveMiniPreviewCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    HymnNumberBadge(style = style, number = 1)
+                    HymnNumberBadge(style = previewSpec, number = 1)
                     Spacer(Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "LEISET CHUNGA CHENG MIJOUSEN",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = previewSpec.colors.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Spacer(Modifier.height(2.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = icons.musicNote,
+                                imageVector = previewIcons.musicNote,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = previewSpec.colors.primary,
                                 modifier = Modifier.size(12.dp),
                             )
                             Spacer(Modifier.width(4.dp))
                             Text(
-                                text = "Doh is G · ${overrides.readerLayout.label}",
+                                text = "${overrides.sliderStyle.label} · ${overrides.readerLayout.label}",
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = previewSpec.colors.onSurfaceVariant,
                                 maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
                     Spacer(Modifier.width(6.dp))
                     Icon(
-                        imageVector = icons.favourites,
+                        imageVector = previewIcons.favourites,
                         contentDescription = null,
-                        tint = style.heartColor,
+                        tint = previewSpec.heartColor,
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(Modifier.width(6.dp))
                     Icon(
-                        imageVector = icons.chevronRight,
+                        imageVector = previewIcons.chevronRight,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = previewSpec.colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -348,14 +360,15 @@ private fun LiveMiniPreviewCard(
 
 @Composable
 private fun SurfaceTabContent(
+    baseSpec: AppStyleSpec,
     overrides: UiVariantOverrides,
     onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
 
-    // 1. Card Surface Style — each card shows a miniature live visual sample!
-    CustomizerCard(title = "Card Surface Style") {
+    // 1. Card Architecture (7 Dramatic Designs with Visual Mini-Samples)
+    CustomizerCard(title = "Card Architecture") {
         CardStyleOverride.entries.chunked(2).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -363,8 +376,8 @@ private fun SurfaceTabContent(
             ) {
                 pair.forEach { option ->
                     val selected = overrides.cardStyle == option
-                    val sampleSpec = remember(style, overrides, option) {
-                        style.applyVariantOverrides(overrides.copy(cardStyle = option))
+                    val sampleSpec = remember(baseSpec, overrides, option) {
+                        baseSpec.applyVariantOverrides(overrides.copy(cardStyle = option))
                     }
                     val outerShape = styleCardShape(style, 14.dp)
                     Surface(
@@ -384,13 +397,19 @@ private fun SurfaceTabContent(
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            // Mini visual sample box showing how this surface style looks
                             val previewBg = when (option) {
                                 CardStyleOverride.GLASS -> Brush.linearGradient(
                                     listOf(
                                         MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
                                         Color(0xFF38BDF8).copy(alpha = 0.22f),
                                         Color(0xFFA855F7).copy(alpha = 0.20f),
+                                    ),
+                                )
+                                CardStyleOverride.GRADIENT_GLOW -> Brush.linearGradient(
+                                    listOf(
+                                        Color(0xFFEC4899).copy(alpha = 0.24f),
+                                        Color(0xFF8B5CF6).copy(alpha = 0.26f),
+                                        Color(0xFF06B6D4).copy(alpha = 0.24f),
                                     ),
                                 )
                                 else -> Brush.linearGradient(listOf(sampleSpec.canvasBg, sampleSpec.canvasBg))
@@ -410,41 +429,17 @@ private fun SurfaceTabContent(
                                         verticalArrangement = Arrangement.Center,
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .width(12.dp)
-                                                    .height(4.dp)
-                                                    .clip(CircleShape)
-                                                    .background(sampleSpec.colors.primary),
-                                            )
+                                            Box(Modifier.width(12.dp).height(4.dp).clip(CircleShape).background(sampleSpec.colors.primary))
                                             Spacer(Modifier.width(6.dp))
-                                            Box(
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .height(4.dp)
-                                                    .clip(CircleShape)
-                                                    .background(sampleSpec.colors.onSurface.copy(alpha = 0.65f)),
-                                            )
+                                            Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.65f)))
                                         }
                                         Spacer(Modifier.height(7.dp))
                                         HorizontalDivider(thickness = 1.dp, color = sampleSpec.cardBorder)
                                         Spacer(Modifier.height(7.dp))
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .width(12.dp)
-                                                    .height(4.dp)
-                                                    .clip(CircleShape)
-                                                    .background(sampleSpec.colors.primary.copy(alpha = 0.7f)),
-                                            )
+                                            Box(Modifier.width(12.dp).height(4.dp).clip(CircleShape).background(sampleSpec.colors.primary.copy(alpha = 0.7f)))
                                             Spacer(Modifier.width(6.dp))
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth(0.7f)
-                                                    .height(4.dp)
-                                                    .clip(CircleShape)
-                                                    .background(sampleSpec.colors.onSurface.copy(alpha = 0.45f)),
-                                            )
+                                            Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.45f)))
                                         }
                                     }
                                 } else {
@@ -452,6 +447,7 @@ private fun SurfaceTabContent(
                                         CardStyleOverride.CYBER_CUT -> CutCornerShape(8.dp)
                                         CardStyleOverride.BRUTAL -> RoundedCornerShape(5.dp)
                                         CardStyleOverride.CLAY -> RoundedCornerShape(12.dp)
+                                        CardStyleOverride.GRADIENT_GLOW -> RoundedCornerShape(11.dp)
                                         else -> RoundedCornerShape(9.dp)
                                     }
                                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -462,6 +458,27 @@ private fun SurfaceTabContent(
                                                     .offset(x = 3.dp, y = 3.dp)
                                                     .clip(miniShape)
                                                     .background(sampleSpec.brutalShadow),
+                                            )
+                                        }
+                                        val borderMod = if (option == CardStyleOverride.GRADIENT_GLOW) {
+                                            Modifier.border(
+                                                width = 1.75.dp,
+                                                brush = Brush.horizontalGradient(listOf(Color(0xFFEC4899), Color(0xFF8B5CF6), Color(0xFF06B6D4))),
+                                                shape = miniShape,
+                                            )
+                                        } else {
+                                            Modifier.border(
+                                                width = when (option) {
+                                                    CardStyleOverride.BRUTAL -> 2.dp
+                                                    CardStyleOverride.GLASS, CardStyleOverride.CYBER_CUT -> 1.25.dp
+                                                    else -> 1.dp
+                                                },
+                                                color = when (option) {
+                                                    CardStyleOverride.GLASS -> if (style.isDark) Color(0xAA7DD3FC) else Color.White
+                                                    CardStyleOverride.CLAY -> if (style.isDark) Color(0x55FFFFFF) else Color.White
+                                                    else -> sampleSpec.cardBorder
+                                                },
+                                                shape = miniShape,
                                             )
                                         }
                                         Row(
@@ -476,20 +493,7 @@ private fun SurfaceTabContent(
                                                         else -> sampleSpec.cardBg
                                                     },
                                                 )
-                                                .border(
-                                                    width = when (option) {
-                                                        CardStyleOverride.BRUTAL -> 2.dp
-                                                        CardStyleOverride.GLASS -> 1.25.dp
-                                                        CardStyleOverride.CYBER_CUT -> 1.25.dp
-                                                        else -> 1.dp
-                                                    },
-                                                    color = when (option) {
-                                                        CardStyleOverride.GLASS -> if (style.isDark) Color(0xAA7DD3FC) else Color.White
-                                                        CardStyleOverride.CLAY -> if (style.isDark) Color(0x55FFFFFF) else Color.White
-                                                        else -> sampleSpec.cardBorder
-                                                    },
-                                                    shape = miniShape,
-                                                )
+                                                .then(borderMod)
                                                 .padding(horizontal = 7.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
@@ -500,29 +504,12 @@ private fun SurfaceTabContent(
                                                     .background(sampleSpec.colors.primary.copy(alpha = 0.25f)),
                                                 contentAlignment = Alignment.Center,
                                             ) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .size(5.dp)
-                                                        .clip(CircleShape)
-                                                        .background(sampleSpec.colors.primary),
-                                                )
+                                                Box(Modifier.size(5.dp).clip(CircleShape).background(sampleSpec.colors.primary))
                                             }
                                             Spacer(Modifier.width(6.dp))
                                             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .width(46.dp)
-                                                        .height(3.5.dp)
-                                                        .clip(CircleShape)
-                                                        .background(sampleSpec.colors.onSurface.copy(alpha = 0.7f)),
-                                                )
-                                                Box(
-                                                    modifier = Modifier
-                                                        .width(28.dp)
-                                                        .height(2.5.dp)
-                                                        .clip(CircleShape)
-                                                        .background(sampleSpec.colors.onSurfaceVariant.copy(alpha = 0.5f)),
-                                                )
+                                                Box(Modifier.width(46.dp).height(3.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.7f)))
+                                                Box(Modifier.width(28.dp).height(2.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurfaceVariant.copy(alpha = 0.5f)))
                                             }
                                         }
                                     }
@@ -554,12 +541,13 @@ private fun SurfaceTabContent(
                         }
                     }
                 }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
         }
     }
 
-    // 2. Corner Radius — visual corner shape preview boxes!
+    // 2. Corner Radius
     CustomizerCard(title = "Corner Radius") {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -626,7 +614,7 @@ private fun SurfaceTabContent(
         }
     }
 
-    // 3. Glass Blur Intensity
+    // 3. Glass Blur Intensity (using sleek StyledSlider!)
     CustomizerCard(title = "Glass Blur Intensity") {
         val currentBlur = overrides.glassBlurDp ?: style.glassBlurRadius.value.roundToInt()
         Row(
@@ -641,26 +629,359 @@ private fun SurfaceTabContent(
             )
             StyledValuePill("${currentBlur}dp")
         }
-        Slider(
+        Spacer(Modifier.height(4.dp))
+        StyledSlider(
             value = currentBlur.toFloat(),
             onValueChange = { v ->
                 val snapped = (v / 2f).roundToInt() * 2
                 onUpdate { it.copy(glassBlurDp = snapped.coerceIn(8, 32)) }
             },
             valueRange = 8f..32f,
+            sliderStyle = overrides.sliderStyle,
         )
+    }
+
+    // 4. Accent Color Override (9 Swatches)
+    CustomizerCard(title = "Accent Color") {
+        AccentColorVariant.entries.chunked(3).forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                row.forEach { swatch ->
+                    val selected = overrides.accentColor == swatch
+                    val color = Color(swatch.hexArgb)
+                    val checkTint = if (color.luminance() > 0.5f) Color(0xFF0F172A) else Color.White
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable {
+                                onUpdate { cur ->
+                                    cur.copy(accentColor = if (cur.accentColor == swatch) null else swatch)
+                                }
+                            }
+                            .padding(vertical = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(color)
+                                .border(
+                                    width = if (selected) 2.5.dp else 1.dp,
+                                    color = if (selected) MaterialTheme.colorScheme.onSurface else Color.White.copy(alpha = 0.6f),
+                                    shape = CircleShape,
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (selected) {
+                                Icon(
+                                    imageVector = icons.check,
+                                    contentDescription = null,
+                                    tint = checkTint,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = swatch.label,
+                            fontSize = 10.5.sp,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+        }
     }
 }
 
 @Composable
-private fun IconsTabContent(
+private fun SlidersAndLayoutTabContent(
     overrides: UiVariantOverrides,
     onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
 
-    // 1. Icon Pack — 4 live icons per pack
+    // 1. Slider Bar Designs (5 Sleek Visual Options!)
+    CustomizerCard(title = "Slider Bar Style") {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SliderStyleVariant.entries.forEach { sliderVariant ->
+                val selected = overrides.sliderStyle == sliderVariant
+                val shape = styleCardShape(style, 14.dp)
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(shape)
+                        .clickable { onUpdate { it.copy(sliderStyle = sliderVariant) } },
+                    shape = shape,
+                    color = if (selected) style.chorusBg else style.cardBg,
+                    border = BorderStroke(
+                        width = if (selected) 2.dp else 1.dp,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                    ),
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = sliderVariant.label,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                )
+                                Text(
+                                    text = sliderVariant.subtitle,
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (selected) {
+                                Icon(
+                                    imageVector = icons.check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(5.dp))
+                        MiniSliderPreview(variant = sliderVariant)
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. List Density
+    CustomizerCard(title = "List Density") {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ListDensityVariant.entries.forEach { density ->
+                val selected = overrides.listDensity == density
+                val shape = styleCardShape(style, 14.dp)
+                val (rowCount, barHeight, gap) = when (density) {
+                    ListDensityVariant.COMPACT -> Triple(4, 6.dp, 3.dp)
+                    ListDensityVariant.BALANCED -> Triple(3, 9.dp, 5.dp)
+                    ListDensityVariant.COZY -> Triple(2, 14.dp, 7.dp)
+                }
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(shape)
+                        .clickable { onUpdate { it.copy(listDensity = density) } },
+                    shape = shape,
+                    color = if (selected) style.chorusBg else style.cardBg,
+                    border = BorderStroke(
+                        width = if (selected) 2.dp else 1.dp,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(42.dp),
+                            verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
+                        ) {
+                            repeat(rowCount) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(barHeight)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(
+                                            if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.20f),
+                                        ),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(7.dp))
+                        Text(
+                            text = density.label,
+                            fontSize = 11.5.sp,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. Navigation Dock
+    CustomizerCard(title = "Navigation Dock") {
+        DockStyleOverride.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { dock ->
+                    val selected = overrides.dockStyle == dock
+                    val shape = styleCardShape(style, 14.dp)
+                    Surface(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(shape)
+                            .clickable {
+                                onUpdate { cur ->
+                                    cur.copy(dockStyle = if (cur.dockStyle == dock) null else dock)
+                                }
+                            },
+                        shape = shape,
+                        color = if (selected) style.chorusBg else style.cardBg,
+                        border = BorderStroke(
+                            width = if (selected) 2.dp else 1.dp,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                        ),
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(36.dp)
+                                    .clip(RoundedCornerShape(9.dp))
+                                    .background(style.canvasBg),
+                                contentAlignment = Alignment.BottomCenter,
+                            ) {
+                                when (dock) {
+                                    DockStyleOverride.FLAT_EDITORIAL -> {
+                                        Column(Modifier.fillMaxWidth().background(style.navBg)) {
+                                            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                                            MiniDockDotsRow(showLabels = true)
+                                        }
+                                    }
+                                    DockStyleOverride.ICON_ONLY -> {
+                                        Box(
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 6.dp, vertical = 5.dp)
+                                                .clip(RoundedCornerShape(50))
+                                                .background(style.navBg)
+                                                .border(1.dp, style.navBorder, RoundedCornerShape(50)),
+                                        ) { MiniDockDotsRow(showLabels = false) }
+                                    }
+                                    DockStyleOverride.GLASS_PILL -> {
+                                        Box(
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 6.dp, vertical = 5.dp)
+                                                .clip(RoundedCornerShape(50))
+                                                .background(
+                                                    Brush.horizontalGradient(
+                                                        listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), Color(0xFF38BDF8).copy(alpha = 0.22f)),
+                                                    ),
+                                                )
+                                                .border(1.25.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(50)),
+                                        ) { MiniDockDotsRow(showLabels = true) }
+                                    }
+                                    DockStyleOverride.STANDARD_PILL -> {
+                                        Box(
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 6.dp, vertical = 5.dp)
+                                                .clip(RoundedCornerShape(50))
+                                                .background(style.cardBg)
+                                                .border(1.dp, style.cardBorder, RoundedCornerShape(50)),
+                                        ) { MiniDockDotsRow(showLabels = true) }
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(7.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    text = dock.label,
+                                    fontSize = 12.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (selected) {
+                                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // 4. Home Visibility Toggles
+    CustomizerCard(title = "Home Sections") {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = "Show Hymn of the Day",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(
+                checked = overrides.showHymnOfDay,
+                onCheckedChange = { on -> onUpdate { it.copy(showHymnOfDay = on) } },
+            )
+        }
+        HorizontalDivider(
+            modifier = Modifier.padding(vertical = 6.dp),
+            thickness = 0.5.dp,
+            color = MaterialTheme.colorScheme.outlineVariant,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = "Show Recently Viewed",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(
+                checked = overrides.showRecentlyViewed,
+                onCheckedChange = { on -> onUpdate { it.copy(showRecentlyViewed = on) } },
+            )
+        }
+    }
+}
+
+@Composable
+private fun IconsTabContent(
+    baseSpec: AppStyleSpec,
+    overrides: UiVariantOverrides,
+    onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+
     CustomizerCard(title = "Icon Pack") {
         IconPackVariant.entries.chunked(2).forEach { pair ->
             Row(
@@ -724,7 +1045,6 @@ private fun IconsTabContent(
         }
     }
 
-    // 2. Number Badge Style — live HymnNumberBadge(12) preview inside each card!
     CustomizerCard(title = "Number Badge Style") {
         BadgeStyleOverride.entries.chunked(2).forEach { pair ->
             Row(
@@ -733,8 +1053,8 @@ private fun IconsTabContent(
             ) {
                 pair.forEach { badge ->
                     val selected = overrides.badgeStyle == badge
-                    val badgeSpec = remember(style, overrides, badge) {
-                        style.applyVariantOverrides(overrides.copy(badgeStyle = badge))
+                    val badgeSpec = remember(baseSpec, overrides, badge) {
+                        baseSpec.applyVariantOverrides(overrides.copy(badgeStyle = badge))
                     }
                     val shape = styleCardShape(style, 14.dp)
                     Surface(
@@ -763,20 +1083,8 @@ private fun IconsTabContent(
                                 HymnNumberBadge(style = badgeSpec, number = 12)
                                 Spacer(Modifier.width(8.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth(0.85f)
-                                            .height(4.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)),
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth(0.55f)
-                                            .height(3.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)),
-                                    )
+                                    Box(Modifier.fillMaxWidth(0.85f).height(4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)))
+                                    Box(Modifier.fillMaxWidth(0.55f).height(3.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)))
                                 }
                             }
                             Spacer(Modifier.height(6.dp))
@@ -794,12 +1102,7 @@ private fun IconsTabContent(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
-                                    Icon(
-                                        imageVector = icons.check,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(14.dp),
-                                    )
+                                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
                                 }
                             }
                         }
@@ -812,95 +1115,27 @@ private fun IconsTabContent(
 }
 
 @Composable
-private fun LayoutTabContent(
+private fun LyricsTabContent(
     overrides: UiVariantOverrides,
     onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
 
-    // 1. List Density — 3 visual wireframe cards showing row height & spacing!
-    CustomizerCard(title = "List Density") {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            ListDensityVariant.entries.forEach { density ->
-                val selected = overrides.listDensity == density
-                val shape = styleCardShape(style, 14.dp)
-                val (rowCount, barHeight, gap) = when (density) {
-                    ListDensityVariant.COMPACT -> Triple(4, 6.dp, 3.dp)
-                    ListDensityVariant.BALANCED -> Triple(3, 9.dp, 5.dp)
-                    ListDensityVariant.COZY -> Triple(2, 14.dp, 7.dp)
-                }
-                Surface(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(shape)
-                        .clickable { onUpdate { it.copy(listDensity = density) } },
-                    shape = shape,
-                    color = if (selected) style.chorusBg else style.cardBg,
-                    border = BorderStroke(
-                        width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(42.dp),
-                            verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
-                        ) {
-                            repeat(rowCount) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(barHeight)
-                                        .clip(RoundedCornerShape(4.dp))
-                                        .background(
-                                            if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
-                                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.20f),
-                                        ),
-                                )
-                            }
-                        }
-                        Spacer(Modifier.height(7.dp))
-                        Text(
-                            text = density.label,
-                            fontSize = 11.5.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    // 2. Navigation Dock — 4 miniature bottom dock previews!
-    CustomizerCard(title = "Navigation Dock") {
-        DockStyleOverride.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = "Lyrics Page UI (${ReaderLayoutVariant.entries.size} Designs)") {
+        ReaderLayoutVariant.entries.chunked(2).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                pair.forEach { dock ->
-                    val selected = overrides.dockStyle == dock
+                pair.forEach { layout ->
+                    val selected = overrides.readerLayout == layout
                     val shape = styleCardShape(style, 14.dp)
                     Surface(
                         modifier = Modifier
                             .weight(1f)
                             .clip(shape)
-                            .clickable {
-                                onUpdate { cur ->
-                                    cur.copy(dockStyle = if (cur.dockStyle == dock) null else dock)
-                                }
-                            },
+                            .clickable { onUpdate { it.copy(readerLayout = layout) } },
                         shape = shape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
@@ -908,72 +1143,12 @@ private fun LayoutTabContent(
                             color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
                         ),
                     ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
-                            // Mini dock wireframe sample
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(38.dp)
-                                    .clip(RoundedCornerShape(9.dp))
-                                    .background(style.canvasBg),
-                                contentAlignment = Alignment.BottomCenter,
-                            ) {
-                                when (dock) {
-                                    DockStyleOverride.FLAT_EDITORIAL -> {
-                                        Column(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .background(style.navBg),
-                                        ) {
-                                            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                                            MiniDockDotsRow(showLabels = true)
-                                        }
-                                    }
-                                    DockStyleOverride.ICON_ONLY -> {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(style.navBg)
-                                                .border(1.dp, style.navBorder, RoundedCornerShape(50)),
-                                        ) {
-                                            MiniDockDotsRow(showLabels = false)
-                                        }
-                                    }
-                                    DockStyleOverride.GLASS_PILL -> {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(
-                                                    Brush.horizontalGradient(
-                                                        listOf(
-                                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
-                                                            Color(0xFF38BDF8).copy(alpha = 0.22f),
-                                                        ),
-                                                    ),
-                                                )
-                                                .border(1.25.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(50)),
-                                        ) {
-                                            MiniDockDotsRow(showLabels = true)
-                                        }
-                                    }
-                                    DockStyleOverride.STANDARD_PILL -> {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(style.cardBg)
-                                                .border(1.dp, style.cardBorder, RoundedCornerShape(50)),
-                                        ) {
-                                            MiniDockDotsRow(showLabels = true)
-                                        }
-                                    }
-                                }
-                            }
+                        Column(modifier = Modifier.padding(9.dp)) {
+                            MiniReaderThumbnail(
+                                layout = layout,
+                                active = selected,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
                             Spacer(Modifier.height(7.dp))
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -981,122 +1156,31 @@ private fun LayoutTabContent(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 Text(
-                                    text = dock.label,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    text = layout.label,
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
                                 )
                                 if (selected) {
-                                    Icon(
-                                        imageVector = icons.check,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(14.dp),
-                                    )
+                                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
                                 }
                             }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-        }
-    }
-
-    // 3. Lyrics Reader Layout — with miniature lyrics page thumbnail on left!
-    CustomizerCard(title = "Lyrics Reader Layout") {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            ReaderLayoutVariant.entries.forEach { layout ->
-                val selected = overrides.readerLayout == layout
-                val shape = styleCardShape(style, 14.dp)
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(shape)
-                        .clickable { onUpdate { it.copy(readerLayout = layout) } },
-                    shape = shape,
-                    color = if (selected) style.chorusBg else style.cardBg,
-                    border = BorderStroke(
-                        width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
-                    ),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        // Miniature Lyrics Page Thumbnail
-                        MiniReaderThumbnail(layout = layout, active = selected)
-                        Spacer(Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = layout.label,
-                                fontSize = 13.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            )
                             Text(
                                 text = layout.subtitle,
-                                fontSize = 11.5.sp,
+                                fontSize = 10.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        if (selected) {
-                            Icon(
-                                imageVector = icons.check,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
                 }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
-        }
-    }
-
-    // 4. Home Visibility Toggles
-    CustomizerCard(title = "Home Sections") {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "Show Hymn of the Day",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            Switch(
-                checked = overrides.showHymnOfDay,
-                onCheckedChange = { on -> onUpdate { it.copy(showHymnOfDay = on) } },
-            )
-        }
-        HorizontalDivider(
-            modifier = Modifier.padding(vertical = 6.dp),
-            thickness = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "Show Recently Viewed",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            Switch(
-                checked = overrides.showRecentlyViewed,
-                onCheckedChange = { on -> onUpdate { it.copy(showRecentlyViewed = on) } },
-            )
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
@@ -1143,200 +1227,130 @@ private fun MiniDockDotsRow(showLabels: Boolean) {
 private fun MiniReaderThumbnail(
     layout: ReaderLayoutVariant,
     active: Boolean,
-) {
-    val style = LocalAppStyle.current
-    val primary = MaterialTheme.colorScheme.primary
-    val textLine = MaterialTheme.colorScheme.onSurface.copy(alpha = if (active) 0.7f else 0.45f)
-    val thumbShape = RoundedCornerShape(9.dp)
-
-    Column(
-        modifier = Modifier
-            .width(54.dp)
-            .height(52.dp)
-            .clip(thumbShape)
-            .background(style.canvasBg)
-            .border(1.dp, if (active) primary.copy(alpha = 0.6f) else style.cardBorder, thumbShape)
-            .padding(5.dp),
-        horizontalAlignment = if (layout == ReaderLayoutVariant.CENTERED) Alignment.CenterHorizontally else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(3.dp),
-    ) {
-        when (layout) {
-            ReaderLayoutVariant.CARDED -> {
-                // Framed header card
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(11.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(style.cardBg)
-                        .border(0.75.dp, primary.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 3.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(0.75f)
-                            .height(3.dp)
-                            .clip(CircleShape)
-                            .background(primary),
-                    )
-                }
-                // Verse lines
-                Box(Modifier.fillMaxWidth(0.85f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.65f).height(2.5.dp).clip(CircleShape).background(textLine))
-                // Accented chorus card with left bar
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(12.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(primary.copy(alpha = 0.14f)),
-                ) {
-                    Box(Modifier.width(2.5.dp).fillMaxHeight().background(primary))
-                    Column(
-                        modifier = Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        Box(Modifier.fillMaxWidth(0.7f).height(2.dp).clip(CircleShape).background(primary.copy(alpha = 0.8f)))
-                        Box(Modifier.fillMaxWidth(0.5f).height(2.dp).clip(CircleShape).background(textLine))
-                    }
-                }
-            }
-
-            ReaderLayoutVariant.BOOK_PAGE -> {
-                // Clean title + divider + classic book lines
-                Box(Modifier.fillMaxWidth(0.8f).height(3.5.dp).clip(CircleShape).background(primary))
-                HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
-                Spacer(Modifier.height(1.dp))
-                Box(Modifier.fillMaxWidth(0.92f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.75f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.85f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.60f).height(2.5.dp).clip(CircleShape).background(textLine))
-            }
-
-            ReaderLayoutVariant.CENTERED -> {
-                // Centered worship projection lines
-                Box(Modifier.fillMaxWidth(0.7f).height(3.5.dp).clip(CircleShape).background(primary))
-                Box(Modifier.fillMaxWidth(0.45f).height(2.5.dp).clip(CircleShape).background(primary.copy(alpha = 0.45f)))
-                Spacer(Modifier.height(1.dp))
-                Box(Modifier.fillMaxWidth(0.85f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.65f).height(2.5.dp).clip(CircleShape).background(textLine))
-                Box(Modifier.fillMaxWidth(0.75f).height(2.5.dp).clip(CircleShape).background(textLine))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ColorsTabContent(
-    overrides: UiVariantOverrides,
-    onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
-) {
-    val icons = LocalAppIcons.current
-    CustomizerCard(title = "Accent Color Override") {
-        AccentColorVariant.entries.chunked(3).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                row.forEach { swatch ->
-                    val selected = overrides.accentColor == swatch
-                    val color = Color(swatch.hexArgb)
-                    val checkTint = if (color.luminance() > 0.5f) Color(0xFF0F172A) else Color.White
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable {
-                                onUpdate { cur ->
-                                    cur.copy(accentColor = if (cur.accentColor == swatch) null else swatch)
-                                }
-                            }
-                            .padding(vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(CircleShape)
-                                .background(color)
-                                .border(
-                                    width = if (selected) 2.5.dp else 1.dp,
-                                    color = if (selected) MaterialTheme.colorScheme.onSurface else Color.White.copy(alpha = 0.6f),
-                                    shape = CircleShape,
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (selected) {
-                                Icon(
-                                    imageVector = icons.check,
-                                    contentDescription = null,
-                                    tint = checkTint,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            }
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = swatch.label,
-                            fontSize = 11.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(6.dp))
-        }
-        if (overrides.accentColor != null) {
-            Spacer(Modifier.height(4.dp))
-            VariantOptionChip(
-                label = "Use Base Preset Color",
-                selected = false,
-                onClick = { onUpdate { it.copy(accentColor = null) } },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
-
-@Composable
-private fun VariantOptionChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
-    val shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-        else -> RoundedCornerShape(12.dp)
+    val primary = MaterialTheme.colorScheme.primary
+    val textLine = MaterialTheme.colorScheme.onSurface.copy(alpha = if (active) 0.72f else 0.45f)
+    val thumbShape = RoundedCornerShape(9.dp)
+
+    val bgBrush = when (layout) {
+        ReaderLayoutVariant.SPOTIFY_FULL -> Brush.linearGradient(listOf(Color(0xFF1E3A8A), Color(0xFF312E81)))
+        ReaderLayoutVariant.APPLE_GLOW -> Brush.linearGradient(listOf(primary.copy(alpha = 0.25f), Color(0xFFA855F7).copy(alpha = 0.22f)))
+        ReaderLayoutVariant.STAGE_PRO -> Brush.linearGradient(listOf(Color(0xFF090D16), Color(0xFF111827)))
+        ReaderLayoutVariant.MANUSCRIPT -> Brush.linearGradient(listOf(Color(0xFFFAF3E3), Color(0xFFF3E7CE)))
+        else -> Brush.linearGradient(listOf(style.canvasBg, style.canvasBg))
     }
-    Box(
+    val lineColor = when (layout) {
+        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> Color.White.copy(alpha = 0.85f)
+        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF3E2F20).copy(alpha = 0.75f)
+        else -> textLine
+    }
+    val accentLine = when (layout) {
+        ReaderLayoutVariant.SPOTIFY_FULL -> Color(0xFF93C5FD)
+        ReaderLayoutVariant.STAGE_PRO -> Color(0xFFFDE047)
+        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF9A3412)
+        else -> primary
+    }
+
+    Column(
         modifier = modifier
-            .clip(shape)
-            .background(if (selected) style.pillActiveBg else style.pillInactiveBg)
-            .border(
-                width = if (selected) 1.5.dp else 1.dp,
-                color = if (selected) style.pillActiveBg else style.cardBorder,
-                shape = shape,
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 9.dp),
-        contentAlignment = Alignment.Center,
+            .height(54.dp)
+            .clip(thumbShape)
+            .background(bgBrush)
+            .border(1.dp, if (active) primary.copy(alpha = 0.7f) else style.cardBorder, thumbShape)
+            .padding(6.dp),
+        horizontalAlignment = if (layout == ReaderLayoutVariant.CENTERED || layout == ReaderLayoutVariant.STAGE_PRO) Alignment.CenterHorizontally else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(3.5.dp),
     ) {
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) style.pillActiveText else style.pillInactiveText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        when (layout) {
+            ReaderLayoutVariant.CARDED -> {
+                Box(
+                    Modifier.fillMaxWidth().height(11.dp).clip(RoundedCornerShape(4.dp)).background(style.cardBg)
+                        .border(0.75.dp, primary.copy(alpha = 0.5f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) { Box(Modifier.fillMaxWidth(0.7f).height(3.dp).clip(CircleShape).background(accentLine)) }
+                Box(Modifier.fillMaxWidth(0.85f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                Row(Modifier.fillMaxWidth().height(13.dp).clip(RoundedCornerShape(3.dp)).background(primary.copy(alpha = 0.14f))) {
+                    Box(Modifier.width(2.5.dp).fillMaxHeight().background(primary))
+                    Column(Modifier.padding(horizontal = 4.dp, vertical = 2.5.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Box(Modifier.fillMaxWidth(0.65f).height(2.dp).clip(CircleShape).background(primary))
+                        Box(Modifier.fillMaxWidth(0.45f).height(2.dp).clip(CircleShape).background(lineColor))
+                    }
+                }
+            }
+            ReaderLayoutVariant.BOOK_PAGE -> {
+                Box(Modifier.fillMaxWidth(0.75f).height(3.5.dp).clip(CircleShape).background(accentLine))
+                HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
+                Box(Modifier.fillMaxWidth(0.9f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.7f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.82f).height(2.5.dp).clip(CircleShape).background(lineColor))
+            }
+            ReaderLayoutVariant.CENTERED, ReaderLayoutVariant.STAGE_PRO -> {
+                Box(Modifier.fillMaxWidth(0.65f).height(4.dp).clip(CircleShape).background(accentLine))
+                Spacer(Modifier.height(1.dp))
+                Box(Modifier.fillMaxWidth(0.85f).height(3.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.62f).height(3.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.76f).height(3.dp).clip(CircleShape).background(lineColor))
+            }
+            ReaderLayoutVariant.SPOTIFY_FULL -> {
+                Box(Modifier.fillMaxWidth(0.55f).height(3.dp).clip(CircleShape).background(accentLine))
+                Spacer(Modifier.height(1.dp))
+                Box(Modifier.fillMaxWidth(0.9f).height(4.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.75f).height(4.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.6f).height(3.5.dp).clip(CircleShape).background(lineColor.copy(alpha = 0.5f)))
+            }
+            ReaderLayoutVariant.APPLE_GLOW -> {
+                Box(
+                    Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = if (style.isDark) 0.10f else 0.55f))
+                        .padding(5.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Box(Modifier.fillMaxWidth(0.6f).height(3.dp).clip(CircleShape).background(accentLine))
+                        Box(Modifier.fillMaxWidth(0.9f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                        Box(Modifier.fillMaxWidth(0.72f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                    }
+                }
+            }
+            ReaderLayoutVariant.SPLIT_CARDS -> {
+                repeat(2) {
+                    Box(
+                        Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(5.dp)).background(style.cardBg)
+                            .border(0.75.dp, style.cardBorder, RoundedCornerShape(5.dp)).padding(horizontal = 5.dp, vertical = 3.dp),
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Box(Modifier.fillMaxWidth(0.8f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                            Box(Modifier.fillMaxWidth(0.55f).height(2.dp).clip(CircleShape).background(accentLine.copy(alpha = 0.6f)))
+                        }
+                    }
+                }
+            }
+            ReaderLayoutVariant.MINIMAL_ZEN -> {
+                Spacer(Modifier.height(2.dp))
+                Box(Modifier.fillMaxWidth(0.5f).height(3.dp).clip(CircleShape).background(accentLine))
+                Spacer(Modifier.height(2.dp))
+                Box(Modifier.fillMaxWidth(0.82f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                Box(Modifier.fillMaxWidth(0.68f).height(2.5.dp).clip(CircleShape).background(lineColor))
+            }
+            ReaderLayoutVariant.EDITORIAL_DROP -> {
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                    Text("1", fontSize = 16.sp, fontWeight = FontWeight.Black, color = accentLine, lineHeight = 16.sp)
+                    Spacer(Modifier.width(5.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 2.dp)) {
+                        Box(Modifier.fillMaxWidth(0.9f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                        Box(Modifier.fillMaxWidth(0.75f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                        Box(Modifier.fillMaxWidth(0.85f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                    }
+                }
+            }
+            ReaderLayoutVariant.MANUSCRIPT -> {
+                Box(Modifier.fillMaxWidth(0.7f).height(3.dp).clip(CircleShape).background(accentLine))
+                HorizontalDivider(thickness = 0.75.dp, color = accentLine.copy(alpha = 0.35f))
+                Box(Modifier.fillMaxWidth(0.88f).height(2.5.dp).clip(CircleShape).background(lineColor))
+                HorizontalDivider(thickness = 0.5.dp, color = accentLine.copy(alpha = 0.22f))
+                Box(Modifier.fillMaxWidth(0.72f).height(2.5.dp).clip(CircleShape).background(lineColor))
+            }
+        }
     }
 }
 
@@ -1378,82 +1392,6 @@ private fun CustomizerCard(
                 )
                 Spacer(Modifier.height(10.dp))
                 content()
-            }
-        }
-    }
-}
-
-@Composable
-internal fun SaveCustomThemeDialog(
-    name: String,
-    onNameChange: (String) -> Unit,
-    onDismiss: () -> Unit,
-    onSave: () -> Unit,
-) {
-    val style = LocalAppStyle.current
-    val buttonShape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-        else -> RoundedCornerShape(50)
-    }
-    StyledDialogSurface(onDismissRequest = onDismiss) {
-        Text(
-            text = "Save Custom Theme",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = "Give your customized UI style a name so you can switch back to it in 1 tap.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(14.dp))
-        OutlinedTextField(
-            value = name,
-            onValueChange = { if (it.length <= 28) onNameChange(it) },
-            placeholder = { Text("e.g., Sunday Night Glass") },
-            singleLine = true,
-            shape = styleCardShape(style, 14.dp),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(Modifier.height(16.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            TextButton(
-                onClick = onDismiss,
-                shape = buttonShape,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(44.dp)
-                    .border(1.dp, style.cardBorder, buttonShape),
-            ) {
-                Text(
-                    text = stringResource(R.string.jump_cancel),
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Button(
-                onClick = onSave,
-                enabled = name.trim().isNotEmpty(),
-                shape = buttonShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = style.pillActiveBg,
-                    contentColor = style.pillActiveText,
-                ),
-                modifier = Modifier
-                    .weight(1f)
-                    .height(44.dp),
-            ) {
-                Text(
-                    text = "Save",
-                    fontWeight = FontWeight.Bold,
-                )
             }
         }
     }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kuki-Labu</string>
+    <string name="app_name">Kuki Labu</string>
     <string name="shortcut_search">Search</string>
     <string name="shortcut_search_long">Search hymns</string>
     <string name="shortcut_favourites">Favourites</string>
@@ -76,7 +76,7 @@
     <string name="settings_keep_screen_on">Keep screen on while reading</string>
     <string name="settings_show_solfa">Show the sol-fa line in the reader</string>
     <string name="settings_about">About</string>
-    <string name="settings_version">Kuki-Labu %1$s · Data version %2$d</string>
+    <string name="settings_version">Kuki Labu %1$s · Data version %2$d</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
     <string name="settings_rights_note">Free and offline. Hymn texts: see each book\'s rights status in the Library.</string>
     <string name="settings_credits">Credits</string>
