@@ -2,13 +2,19 @@ package com.kukilabu.data.update
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.content.pm.Signature
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.core.content.pm.PackageInfoCompat
 import com.kukilabu.domain.FoundUpdate
 import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.Sha256Sums
+import com.kukilabu.domain.UpdateArchiveCheck
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -25,6 +31,9 @@ import java.security.MessageDigest
 import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
 import kotlin.coroutines.cancellation.CancellationException
+
+/** A non-200 answer from GitHub, with the message to show for it. */
+internal class HttpStatusException(val code: Int, message: String) : IOException(message)
 
 sealed interface UpdateCheckResult {
     data object UpToDate : UpdateCheckResult
@@ -65,7 +74,7 @@ class AppUpdater(
                     url = GitHubReleaseParser.RELEASES_API_URL,
                     maxBytes = GitHubReleaseParser.MAX_API_BYTES,
                     accept = "application/vnd.github+json",
-                ) ?: return@withContext UpdateCheckResult.Error("Could not read GitHub Releases.")
+                ) ?: return@withContext UpdateCheckResult.Error("GitHub Releases sent too much data.")
 
                 val candidate = GitHubReleaseParser.findCandidate(body, currentVersionName, json)
                 if (candidate != null) {
@@ -73,6 +82,8 @@ class AppUpdater(
                 } else {
                     UpdateCheckResult.UpToDate
                 }
+            } catch (e: HttpStatusException) {
+                UpdateCheckResult.Error(e.message ?: "GitHub Releases answered HTTP ${e.code}.")
             } catch (_: IOException) {
                 UpdateCheckResult.Offline
             } catch (e: SecurityException) {
@@ -99,6 +110,12 @@ class AppUpdater(
                 ?: return@withContext UpdateDownloadResult.MissingChecksum
             Sha256Sums.find(sumsText, update.apkName)
                 ?: return@withContext UpdateDownloadResult.MissingChecksum
+        } catch (e: HttpStatusException) {
+            return@withContext if (e.code == HttpURLConnection.HTTP_NOT_FOUND) {
+                UpdateDownloadResult.MissingChecksum
+            } else {
+                UpdateDownloadResult.Failed(e.message ?: "Checksum fetch failed (HTTP ${e.code}).")
+            }
         } catch (_: IOException) {
             return@withContext UpdateDownloadResult.Offline
         } catch (e: CancellationException) {
@@ -118,7 +135,7 @@ class AppUpdater(
             try {
                 val code = conn.responseCode
                 if (code != HttpURLConnection.HTTP_OK) {
-                    return@withContext UpdateDownloadResult.Failed("Download failed (HTTP $code).")
+                    return@withContext UpdateDownloadResult.Failed("Download failed: " + httpFailureMessage(conn, code))
                 }
                 val declared = conn.contentLengthLong
                 if (declared > 0L && declared != update.apkSize) {
@@ -159,6 +176,8 @@ class AppUpdater(
                 if (!actualSha256.equals(expectedSha256, ignoreCase = true)) {
                     return@withContext UpdateDownloadResult.Corrupted
                 }
+                // Same package, newer versionCode, same signer — or the file is discarded.
+                archiveProblem(target)?.let { return@withContext UpdateDownloadResult.Failed(it) }
                 succeeded = true
                 UpdateDownloadResult.Ready(target)
             } finally {
@@ -198,6 +217,22 @@ class AppUpdater(
         }
     }
 
+    /** The [UpdateArchiveCheck] verdict on a downloaded APK, read with the package manager. */
+    private fun archiveProblem(apk: File): String? {
+        val pm = appContext.packageManager
+        val archive = PackageReader.archiveInfo(pm, apk)
+            ?: return "The downloaded file is not a readable Android app. It was deleted."
+        val installed = PackageReader.installedInfo(pm, appContext.packageName)
+        return UpdateArchiveCheck.problem(
+            expectedPackage = appContext.packageName,
+            installedVersionCode = PackageInfoCompat.getLongVersionCode(installed),
+            installedSigners = PackageReader.signerDigests(installed),
+            archivePackage = archive.packageName,
+            archiveVersionCode = PackageInfoCompat.getLongVersionCode(archive),
+            archiveSigners = PackageReader.signerDigests(archive),
+        )
+    }
+
     fun discardCachedApk() {
         cachedApkFile.delete()
     }
@@ -209,12 +244,22 @@ class AppUpdater(
     ): String? {
         val conn = openAllowedHttpsConnection(url, accept)
         return try {
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
+            val code = conn.responseCode
+            if (code != HttpURLConnection.HTTP_OK) throw HttpStatusException(code, httpFailureMessage(conn, code))
             readCappedUtf8(conn.inputStream, maxBytes)
         } finally {
             conn.disconnect()
         }
     }
+
+    private fun httpFailureMessage(conn: HttpURLConnection, code: Int): String =
+        GitHubReleaseParser.httpFailureMessage(
+            code = code,
+            retryAfterSeconds = conn.getHeaderField("Retry-After"),
+            rateLimitRemaining = conn.getHeaderField("X-RateLimit-Remaining"),
+            rateLimitResetEpochSeconds = conn.getHeaderField("X-RateLimit-Reset"),
+            nowEpochSeconds = System.currentTimeMillis() / 1000L,
+        )
 
     private fun openAllowedHttpsConnection(
         initialUrl: String,
@@ -229,6 +274,11 @@ class AppUpdater(
             val host = parsed.host.lowercase(Locale.ROOT)
             if (host !in ALLOWED_HOSTS) {
                 throw SecurityException("Untrusted update host: $host")
+            }
+            // No credentials in the URL and no non-default port, on the
+            // first request and on every redirect hop.
+            if (parsed.userInfo != null || (parsed.port != -1 && parsed.port != 443)) {
+                throw SecurityException("Untrusted update URL.")
             }
             val conn = (parsed.openConnection() as HttpsURLConnection).apply {
                 instanceFollowRedirects = false
@@ -291,3 +341,61 @@ class AppUpdater(
         )
     }
 }
+
+/**
+ * Package-manager reads for the archive check. Calls that exist only on
+ * newer Android versions live in their own `@RequiresApi` objects, so the
+ * updater itself never references a class missing on API 24.
+ */
+private object PackageReader {
+    fun archiveInfo(pm: PackageManager, apk: File): PackageInfo? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Api33.archiveInfo(pm, apk.path, signingFlags())
+        else -> @Suppress("DEPRECATION") pm.getPackageArchiveInfo(apk.path, signingFlags())
+    }
+
+    fun installedInfo(pm: PackageManager, packageName: String): PackageInfo = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Api33.installedInfo(pm, packageName, signingFlags())
+        else -> @Suppress("DEPRECATION") pm.getPackageInfo(packageName, signingFlags())
+    }
+
+    /** SHA-256 digests of the signing certificates; empty when Android did not report them. */
+    fun signerDigests(info: PackageInfo): Set<String> {
+        val signatures: Array<Signature>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            Api28.signatures(info)
+        } else {
+            @Suppress("DEPRECATION")
+            info.signatures
+        }
+        return signatures.orEmpty()
+            .map { sig ->
+                MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
+                    .joinToString(separator = "") { b -> "%02X".format(Locale.ROOT, b) }
+            }
+            .toSet()
+    }
+
+    private fun signingFlags(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        PackageManager.GET_SIGNING_CERTIFICATES
+    } else {
+        @Suppress("DEPRECATION")
+        PackageManager.GET_SIGNATURES
+    }
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private object Api28 {
+        fun signatures(info: PackageInfo): Array<Signature>? {
+            val signing = info.signingInfo ?: return null
+            return if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private object Api33 {
+        fun archiveInfo(pm: PackageManager, path: String, flags: Int): PackageInfo? =
+            pm.getPackageArchiveInfo(path, PackageManager.PackageInfoFlags.of(flags.toLong()))
+
+        fun installedInfo(pm: PackageManager, packageName: String, flags: Int): PackageInfo =
+            pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
+    }
+}
+
