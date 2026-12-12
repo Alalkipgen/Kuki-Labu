@@ -50,7 +50,7 @@ object SearchRank {
 
     /**
      * The lyric text when a query token occurs in it, else null. Null for a
-     * writer-only hit, so it reaches [TIER_WRITER] (before D-30 the people
+     * writer-only hit, so it reaches [TIER_WRITER] (previously the people
      * text counted as lyrics and that tier was unreachable). Only nullness
      * feeds ranking; the snippet shown is a real line found by Snippet.
      * Shared by the repository and the golden-search harness.

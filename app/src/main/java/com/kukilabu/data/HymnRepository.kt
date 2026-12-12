@@ -57,7 +57,7 @@ class HymnRepository(
 
     /**
      * Imports [pack] unless the database already holds exactly this content
-     * in the current index format (docs/DECISIONS.md D-28). The key compares
+     * in the current index format (see docs/DECISIONS.md). The key compares
      * the pack's content fingerprint, not just its hand-set dataVersion, so a
      * pack with fewer books (for example, a settled-only release replacing a
      * dev build) always replaces the old rows.
@@ -68,7 +68,7 @@ class HymnRepository(
      * redundant re-import on the next launch, never mixed content.
      */
     /**
-     * The launch fast path (D-32): true when [meta] (the pack's sidecar)
+     * The launch fast path (see docs/DECISIONS.md): true when [meta] (the pack's sidecar)
      * says the database already holds this content in the current index
      * format. The repository then adopts the pack's normalization from the
      * sidecar and the caller skips parsing the full pack. Any doubt — a
@@ -142,7 +142,7 @@ class HymnRepository(
     }
 
     /**
-     * Ranked search, optionally within one book (D-30). The book filter is
+     * Ranked search, optionally within one book (see docs/DECISIONS.md). The book filter is
      * applied in SQL, so the phrase search and its loosened fallback both
      * run inside the selected book, and nothing is capped before ranking:
      * every FTS match is ranked by tier, then by SQLite's rank. Snippets are
@@ -200,7 +200,7 @@ class HymnRepository(
     /**
      * One FTS MATCH against the trigram index, best rank first, optionally
      * within one book. No LIMIT: the corpus is a few hundred hymns, and a
-     * cap here would cut results before tier ranking (D-30).
+     * cap here would cut results before tier ranking (see docs/DECISIONS.md).
      */
     private suspend fun ftsMatch(match: String, bookId: String?): List<HymnEntity> {
         val sql = "SELECT h.* FROM hymns h " +
@@ -308,7 +308,7 @@ class HymnRepository(
 
     /**
      * hymnsByKeys in chunks of [LOOKUP_BATCH] keys, under SQLite's
-     * classic 999-parameter limit whatever the list length (D-31).
+     * classic 999-parameter limit whatever the list length (see docs/DECISIONS.md).
      */
     private suspend fun hymnsByKeysBatched(keys: List<EntryKey>): List<HymnEntity> =
         keys.distinct().chunked(LOOKUP_BATCH).flatMap { chunk ->
@@ -317,7 +317,7 @@ class HymnRepository(
 
     /**
      * Runs a multi-statement user-data change as one immediate transaction
-     * (D-31): a failure part-way leaves the setlist exactly as it was.
+     * (see docs/DECISIONS.md): a failure part-way leaves the setlist exactly as it was.
      * DAO calls inside the block run on the transaction's connection.
      */
     private suspend fun <R> userTransaction(block: suspend () -> R): R =
@@ -390,7 +390,7 @@ class HymnRepository(
      * (domain/SetlistShare), entries are validated against the corpus in
      * batched lookups, unknown keys are reported in the result (never
      * silently dropped), and the setlist plus its known entries are
-     * written in one transaction, in order (D-31).
+     * written in one transaction, in order (see docs/DECISIONS.md).
      */
     suspend fun importSetlist(text: String): SetlistImportResult {
         val decoded = when (val d = SetlistShare.parse(text)) {

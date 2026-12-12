@@ -7,7 +7,9 @@ A free, offline-first Kuki (Thadou) hymn book for Android (plus a lightweight co
 - Big, readable text; Default elder-friendly themes (Light, AMOLED Dark, Sepia)
   with planned opt-in Youth Theme Studio and Custom-Time Auto-Scroll;
   favourites, history, and setlists with run mode. No ads, no accounts,
-  no tracking, no network permission.
+  no tracking. The only network use is the optional **Check for updates**
+  in Settings (GitHub Releases, started by you); hymns, search and
+  setlists never need a connection.
 
 **Status:** active development. The Android app (library, reader, search,
 favourites, history, setlists + run mode, settings) and companion Web PWA

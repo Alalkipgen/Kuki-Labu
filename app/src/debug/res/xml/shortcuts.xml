@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Debug override: the debug build's application ID has the .dev suffix
-     (docs/DECISIONS.md D-27), and shortcut intents need the exact package.
+     (see docs/DECISIONS.md), and shortcut intents need the exact package.
      Keep in sync with src/main/res/xml/shortcuts.xml.
 
      Launcher shortcuts (docs/PLAN.md, favourites phase): long-press

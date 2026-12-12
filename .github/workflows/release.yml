@@ -4,7 +4,7 @@ on:
     tags: ["v*"]
 
 # The job creates a draft GitHub Release, so it needs write access to
-# repository contents and nothing else (docs/DECISIONS.md D-29).
+# repository contents and nothing else (see docs/DECISIONS.md).
 permissions:
   contents: write
 
@@ -91,7 +91,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew assembleRelease -PappVersionName="$VERSION_NAME"
       # Defence in depth: check the pack inside the APK that will ship,
-      # not just the pack we generated before the build (D-27).
+      # not just the pack we generated before the build (see docs/DECISIONS.md).
       - name: Check the shipped pack
         run: |
           for apk in app/build/outputs/apk/release/*.apk; do
@@ -103,7 +103,7 @@ jobs:
         # repository variable (Settings → Secrets and variables → Actions
         # → Variables) holding the certificate SHA-256 digest; until the
         # owner sets it, this step prints the digest and fails, so a wrong
-        # key can never publish silently (D-29).
+        # key can never publish silently (see docs/DECISIONS.md).
         env:
           EXPECTED_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
         run: |

@@ -27,7 +27,7 @@ import java.io.FileNotFoundException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
 
-/** Where the one-per-process startup import stands (D-32). */
+/** Where the one-per-process startup import stands (see docs/DECISIONS.md). */
 sealed interface StartupState {
     data object Importing : StartupState
 
@@ -58,7 +58,7 @@ class AppContainer(context: Context) {
     /**
      * Process-lifetime scope for work that must not die with a screen: the
      * startup import runs here, so rotating or recreating the activity
-     * mid-import neither cancels it nor starts a second one (D-32).
+     * mid-import neither cancels it nor starts a second one (see docs/DECISIONS.md).
      */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val startupStarted = AtomicBoolean(false)
@@ -80,7 +80,7 @@ class AppContainer(context: Context) {
 
     /**
      * Reads the pack's sidecar, or null when it is missing or unreadable —
-     * the caller then decides from the full pack, as before D-32.
+     * the caller then decides from the full pack, as before the sidecar existed.
      */
     private fun loadBundledPackMeta(): HymnPackMeta? = try {
         val text = appContext.assets.open("hymns-pack.meta.json").bufferedReader().use { it.readText() }
@@ -100,10 +100,10 @@ class AppContainer(context: Context) {
     }
 
     /**
-     * The startup import (D-28): imports the bundled pack when its content or
+     * The startup import (see docs/DECISIONS.md): imports the bundled pack when its content or
      * the index format changed, then records the key. Returns true when an
      * import ran. When the pack's sidecar says nothing changed, the full
-     * pack is not even parsed (D-32). Serialized, so two callers never
+     * pack is not even parsed (see docs/DECISIONS.md). Serialized, so two callers never
      * import at once; failures propagate to the caller.
      */
     suspend fun importBundledPackIfChanged(): Boolean = importLock.withLock {

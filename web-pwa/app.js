@@ -3,7 +3,7 @@
    app ships, mirrors the Android domain rules (normalization, ranking
    tiers, number-jump — app/src/main/java/com/kukilabu/domain/), and
    stores favourites/history/settings in localStorage, entry-keyed by
-   (bookId, number) like the app (D-19). */
+   (bookId, number) like the app (see docs/DECISIONS.md). */
 'use strict';
 
 /* ---------- Pure logic (mirrors the Android domain layer) ---------- */
@@ -24,7 +24,7 @@ function normalizeText(raw, variants) {
 // domain/DailyHymn.kt: the hymn of the day — a pure function of the
 // day number and the entry list, identical to the app's pick. The step
 // is the first number from 264 up that is coprime with the corpus size,
-// so a full cycle visits every entry (D-33; test-data/daily-hymn.tsv).
+// so a full cycle visits every entry (test-data/daily-hymn.tsv).
 function dailyStep(size) {
   const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
   let step = 264;

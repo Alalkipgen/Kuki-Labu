@@ -15,7 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * D-30: writer/composer names are not lyrics. Converted from the
+ * Search correctness: writer/composer names are not lyrics. Converted from the
  * 2026-12-12 review finding F2: the people text was appended to the
  * indexed body and counted as a lyric match, so a writer-only hit could
  * never reach the writer tier. Phrases still match across line breaks.

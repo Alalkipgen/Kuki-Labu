@@ -6,9 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class HymnPack(
     val dataVersion: Int,
-    /** SHA-256 of the canonical content (tool/pack_data.py); null in pre-D-28 packs. */
+    /** SHA-256 of the canonical content (tool/pack_data.py); null in packs built before content hashes. */
     val contentHash: String? = null,
-    /** "release" (settled books only) or "dev" (every book); null in pre-D-28 packs. */
+    /** "release" (settled books only) or "dev" (every book); null in packs built before content hashes. */
     val packMode: String? = null,
     val normalization: Map<String, String> = emptyMap(),
     val books: List<PackBook> = emptyList(),
@@ -16,7 +16,7 @@ data class HymnPack(
 )
 
 /**
- * The pack's sidecar, assets/hymns-pack.meta.json (D-32): written by
+ * The pack's sidecar, assets/hymns-pack.meta.json (see docs/DECISIONS.md): written by
  * tool/pack_data.py from the same values as the pack, so the launch-time
  * "already imported?" check can skip parsing the full pack.
  */

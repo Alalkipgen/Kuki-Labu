@@ -29,7 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * D-28: the bundled pack is re-imported whenever its content changes, even
+ * Re-import on content change: the bundled pack is re-imported whenever its content changes, even
  * when the hand-set dataVersion does not. The case that matters is a
  * settled-only release pack (fewer books) installed over a dev build that
  * imported every book: the old rows must disappear from the library and
@@ -145,7 +145,7 @@ class PackReimportInstrumentedTest {
     }
 
     /**
-     * D-32: the launch fast path. A sidecar whose hash matches the stored
+     * The startup import: the launch fast path. A sidecar whose hash matches the stored
      * key skips the import and hands the repository the pack's
      * normalization; a different hash, or an emptied table, falls back.
      */
