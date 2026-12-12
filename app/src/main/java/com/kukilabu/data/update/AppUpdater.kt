@@ -8,6 +8,7 @@ import android.content.pm.Signature
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
 import com.kukilabu.domain.FoundUpdate
@@ -219,45 +220,17 @@ class AppUpdater(
     /** The [UpdateArchiveCheck] verdict on a downloaded APK, read with the package manager. */
     private fun archiveProblem(apk: File): String? {
         val pm = appContext.packageManager
-        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            PackageManager.GET_SIGNING_CERTIFICATES
-        } else {
-            @Suppress("DEPRECATION")
-            PackageManager.GET_SIGNATURES
-        }
-        val archive = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.getPackageArchiveInfo(apk.path, PackageManager.PackageInfoFlags.of(flags.toLong()))
-        } else {
-            @Suppress("DEPRECATION")
-            pm.getPackageArchiveInfo(apk.path, flags)
-        } ?: return "The downloaded file is not a readable Android app. It was deleted."
-        val installed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.getPackageInfo(appContext.packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
-        } else {
-            @Suppress("DEPRECATION")
-            pm.getPackageInfo(appContext.packageName, flags)
-        }
+        val archive = PackageReader.archiveInfo(pm, apk)
+            ?: return "The downloaded file is not a readable Android app. It was deleted."
+        val installed = PackageReader.installedInfo(pm, appContext.packageName)
         return UpdateArchiveCheck.problem(
             expectedPackage = appContext.packageName,
             installedVersionCode = PackageInfoCompat.getLongVersionCode(installed),
-            installedSigners = signerDigests(installed),
+            installedSigners = PackageReader.signerDigests(installed),
             archivePackage = archive.packageName,
             archiveVersionCode = PackageInfoCompat.getLongVersionCode(archive),
-            archiveSigners = signerDigests(archive),
+            archiveSigners = PackageReader.signerDigests(archive),
         )
-    }
-
-    private fun signerDigests(info: PackageInfo): Set<String> {
-        val signatures: Array<Signature>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val signing = info.signingInfo ?: return emptySet()
-            if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
-        } else {
-            @Suppress("DEPRECATION")
-            info.signatures
-        }
-        return signatures.orEmpty()
-            .map { MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).toUpperHex() }
-            .toSet()
     }
 
     fun discardCachedApk() {
@@ -368,3 +341,61 @@ class AppUpdater(
         )
     }
 }
+
+/**
+ * Package-manager reads for the archive check. Calls that exist only on
+ * newer Android versions live in their own `@RequiresApi` objects, so the
+ * updater itself never references a class missing on API 24.
+ */
+private object PackageReader {
+    fun archiveInfo(pm: PackageManager, apk: File): PackageInfo? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Api33.archiveInfo(pm, apk.path, signingFlags())
+        else -> @Suppress("DEPRECATION") pm.getPackageArchiveInfo(apk.path, signingFlags())
+    }
+
+    fun installedInfo(pm: PackageManager, packageName: String): PackageInfo = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Api33.installedInfo(pm, packageName, signingFlags())
+        else -> @Suppress("DEPRECATION") pm.getPackageInfo(packageName, signingFlags())
+    }
+
+    /** SHA-256 digests of the signing certificates; empty when Android did not report them. */
+    fun signerDigests(info: PackageInfo): Set<String> {
+        val signatures: Array<Signature>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            Api28.signatures(info)
+        } else {
+            @Suppress("DEPRECATION")
+            info.signatures
+        }
+        return signatures.orEmpty()
+            .map { sig ->
+                MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
+                    .joinToString(separator = "") { b -> "%02X".format(Locale.ROOT, b) }
+            }
+            .toSet()
+    }
+
+    private fun signingFlags(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        PackageManager.GET_SIGNING_CERTIFICATES
+    } else {
+        @Suppress("DEPRECATION")
+        PackageManager.GET_SIGNATURES
+    }
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private object Api28 {
+        fun signatures(info: PackageInfo): Array<Signature>? {
+            val signing = info.signingInfo ?: return null
+            return if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private object Api33 {
+        fun archiveInfo(pm: PackageManager, path: String, flags: Int): PackageInfo? =
+            pm.getPackageArchiveInfo(path, PackageManager.PackageInfoFlags.of(flags.toLong()))
+
+        fun installedInfo(pm: PackageManager, packageName: String, flags: Int): PackageInfo =
+            pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
+    }
+}
+
