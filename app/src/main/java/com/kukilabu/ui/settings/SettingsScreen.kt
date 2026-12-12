@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -103,6 +104,7 @@ fun SettingsScreen(
 
     var showCustomSizeDialog by remember { mutableStateOf(false) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
+    var showUpdateDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var customSizeInput by remember { mutableStateOf("") }
 
@@ -475,6 +477,74 @@ fun SettingsScreen(
             )
         }
 
+        // Section 3.5: App Updates (GitHub Releases in-app updater with SHA-256 verify)
+        run {
+            val rowShape = styleCardShape(style)
+            val updateTint = MaterialTheme.colorScheme.primary
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(rowShape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = rowShape,
+                            fillColor = style.cardBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.cardBorder,
+                        )
+                        .clickable { showUpdateDialog = true }
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(updateTint.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.SystemUpdate,
+                            contentDescription = null,
+                            tint = updateTint,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "App Updates",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Check GitHub Releases · v$versionName",
+                            fontSize = 11.5.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+
         // Section 4: Reset to Default (compact row with confirmation dialog)
         run {
             val rowShape = styleCardShape(style)
@@ -608,6 +678,14 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (showUpdateDialog) {
+        AppUpdateDialog(
+            updater = container.appUpdater,
+            currentVersionName = versionName,
+            onDismiss = { showUpdateDialog = false },
+        )
     }
 
     if (showResetConfirmDialog) {
