@@ -129,6 +129,8 @@
     <string name="reader_fav_add">Add to favourites</string>
     <string name="reader_fav_remove">Remove from favourites</string>
     <string name="reader_loading">Loading…</string>
+    <string name="reader_not_found">This hymn (%1$s %2$d) is not in this version of the hymn book.</string>
+    <string name="reader_load_failed">Could not open this hymn: %1$s</string>
     <string name="reader_chorus">Chorus</string>
     <string name="reader_verse">Verse %1$d</string>
     <string name="reader_share_section">Share this section</string>
