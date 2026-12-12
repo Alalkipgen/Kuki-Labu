@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.view.WindowManager
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -23,11 +24,16 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -37,13 +43,13 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -52,7 +58,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,6 +74,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -78,6 +86,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -86,11 +95,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.ui.graphics.Brush
-import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
@@ -100,9 +104,16 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
+import com.kukilabu.ui.theme.DockKind
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -337,73 +348,156 @@ fun ReaderScreen(
     }
 
     val style = LocalAppStyle.current
-    Column(Modifier.fillMaxSize().background(style.canvasBg)) {
+    val actionPillShape: Shape = when (style.dockKind) {
+        DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
+        DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
+        DockKind.CYBER_CHAMFER -> CutCornerShape(10.dp)
+        DockKind.LINEAR_SLIM -> RoundedCornerShape(14.dp)
+        else -> RoundedCornerShape(24.dp)
+    }
+    val headerCardShape = styleCardShape(style, style.cardRadius)
+    val chorusShape = styleCardShape(style, style.cardRadius)
+    val solfaPillShape: Shape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(6.dp)
+        else -> RoundedCornerShape(50)
+    }
+    val verseBadgeShape: Shape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(3.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(5.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(5.dp)
+        else -> CircleShape
+    }
+
+    // Transparent root so AmbientStyleBackdrop flows smoothly behind the Lyrics Page across all 12 styles
+    Column(Modifier.fillMaxSize().background(Color.Transparent)) {
         if (!focusMode) {
-            Surface(color = style.canvasBg) {
-                Column {
+            // Floating Styled Top Bar
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                StyledCircleIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.reader_back),
+                    onClick = onBack,
+                )
+                Box {
+                    if (style.brutalShadow != null) {
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .offset(x = 2.5.dp, y = 2.5.dp)
+                                .clip(actionPillShape)
+                                .background(style.brutalShadow),
+                        )
+                    }
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = actionPillShape,
+                                fillColor = style.navBg,
+                                borderWidth = style.cardBorderWidth,
+                                borderColor = style.navBorder,
+                                cornerRadiusForClay = 20.dp,
+                            )
+                            .padding(horizontal = 4.dp, vertical = 1.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back))
+                        IconButton(
+                            onClick = { autoScrollOpen = !autoScrollOpen },
+                            modifier = Modifier.size(38.dp),
+                        ) {
+                            Icon(
+                                Icons.Filled.Timer,
+                                contentDescription = stringResource(R.string.reader_autoscroll_toggle),
+                                tint = if (autoScrollRunning || autoScrollOpen) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
                         }
-                        Row {
-                            IconButton(onClick = { autoScrollOpen = !autoScrollOpen }) {
+                        IconButton(
+                            onClick = { focusMode = true },
+                            modifier = Modifier.size(38.dp),
+                        ) {
+                            Icon(
+                                Icons.Filled.Fullscreen,
+                                contentDescription = stringResource(R.string.reader_focus_enter),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        Box {
+                            IconButton(
+                                onClick = { shareMenuOpen = true },
+                                modifier = Modifier.size(38.dp),
+                            ) {
                                 Icon(
-                                    Icons.Filled.Timer,
-                                    contentDescription = stringResource(R.string.reader_autoscroll_toggle),
-                                    tint = if (autoScrollRunning || autoScrollOpen) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.onSurface,
+                                    Icons.Filled.Share,
+                                    contentDescription = stringResource(R.string.reader_share),
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(20.dp),
                                 )
                             }
-                            IconButton(onClick = { focusMode = true }) {
-                                Icon(Icons.Filled.Fullscreen, contentDescription = stringResource(R.string.reader_focus_enter))
-                            }
-                            Box {
-                                IconButton(onClick = { shareMenuOpen = true }) {
-                                    Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.reader_share))
-                                }
-                                DropdownMenu(expanded = shareMenuOpen, onDismissRequest = { shareMenuOpen = false }) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.reader_share_via)) },
-                                        onClick = {
-                                            shareMenuOpen = false
-                                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                                type = "text/plain"
-                                                putExtra(Intent.EXTRA_TEXT, shareText)
-                                            }
-                                            context.startActivity(Intent.createChooser(intent, null))
-                                        },
-                                    )
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.reader_copy)) },
-                                        onClick = {
-                                            shareMenuOpen = false
-                                            scope.launch {
-                                                clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
-                                            }
-                                        },
-                                    )
-                                }
-                            }
-                            IconButton(onClick = { setlistPickerOpen = true }) {
-                                Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = stringResource(R.string.reader_add_to_setlist))
-                            }
-                            IconButton(onClick = { vm.toggleFavourite() }) {
-                                Icon(
-                                    if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                                    contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
-                                    tint = if (fav) style.heartColor else MaterialTheme.colorScheme.onSurface,
+                            DropdownMenu(
+                                expanded = shareMenuOpen,
+                                onDismissRequest = { shareMenuOpen = false },
+                                shape = styleCardShape(style, 14.dp),
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.reader_share_via)) },
+                                    onClick = {
+                                        shareMenuOpen = false
+                                        val intent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_TEXT, shareText)
+                                        }
+                                        context.startActivity(Intent.createChooser(intent, null))
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.reader_copy)) },
+                                    onClick = {
+                                        shareMenuOpen = false
+                                        scope.launch {
+                                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
+                                        }
+                                    },
                                 )
                             }
+                        }
+                        IconButton(
+                            onClick = { setlistPickerOpen = true },
+                            modifier = Modifier.size(38.dp),
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.PlaylistAdd,
+                                contentDescription = stringResource(R.string.reader_add_to_setlist),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = { vm.toggleFavourite() },
+                            modifier = Modifier.size(38.dp),
+                        ) {
+                            Icon(
+                                if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                                contentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
+                                tint = if (fav) style.heartColor else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
                         }
                     }
-                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }
         }
+
         Box(
             Modifier.weight(1f).pointerInput(bookId, number) {
                 val edgeFraction = 0.2f
@@ -438,15 +532,25 @@ fun ReaderScreen(
         ) {
             Column(Modifier.fillMaxSize()) {
                 if (!focusMode && runState.current != null) {
-                    Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                         Row(
-                            Modifier.fillMaxWidth().padding(12.dp),
+                            Modifier
+                                .fillMaxWidth()
+                                .applyGlassOrStyleSurface(
+                                    style = style,
+                                    shape = headerCardShape,
+                                    fillColor = style.cardBg,
+                                    borderWidth = style.cardBorderWidth,
+                                    borderColor = style.cardBorder,
+                                )
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     stringResource(R.string.reader_setlist_position, runState.position + 1, runState.total),
                                     style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                                 Text(
@@ -458,44 +562,118 @@ fun ReaderScreen(
                             Button(
                                 onClick = { goTo(1) },
                                 enabled = runState.hasNext,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = style.pillActiveBg,
+                                    contentColor = style.pillActiveText,
+                                ),
                             ) {
                                 Text(stringResource(if (runState.hasNext) R.string.reader_advance else R.string.reader_advance_done))
                             }
                         }
                     }
                 }
+
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp),
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
                 ) {
+                    // Upgraded Framed Hymn Header Card (compact padding so 200% fontScale arming test stays green)
                     item {
-                        Spacer(Modifier.height(6.dp))
-                        Text("${e.number}. ${e.text.title}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                        val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
-                        val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
-                        if (meta.isNotEmpty()) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(meta, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(4.dp))
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            if (style.brutalShadow != null) {
+                                Box(
+                                    modifier = Modifier
+                                        .matchParentSize()
+                                        .offset(x = 3.5.dp, y = 3.5.dp)
+                                        .clip(headerCardShape)
+                                        .background(style.brutalShadow),
+                                )
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                                            Modifier.padding(vertical = 4.dp)
+                                        } else {
+                                            Modifier
+                                                .applyGlassOrStyleSurface(
+                                                    style = style,
+                                                    shape = headerCardShape,
+                                                    fillColor = style.cardBg,
+                                                    borderWidth = style.cardBorderWidth,
+                                                    borderColor = style.cardBorder,
+                                                )
+                                                .padding(horizontal = 14.dp, vertical = 10.dp)
+                                        },
+                                    ),
+                            ) {
+                                Text(
+                                    text = "${e.number}. ${e.text.title}",
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
+                                val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
+                                if (meta.isNotEmpty()) {
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        text = meta,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                val solfa = e.text.solfa
+                                if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                                    Spacer(Modifier.height(6.dp))
+                                    val solfaSize = (textSize.value * 0.72f).coerceIn(12f, 20f).sp
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(solfaPillShape)
+                                            .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg)
+                                            .border(
+                                                width = 1.dp,
+                                                color = style.badgeBorder ?: style.chorusBorder,
+                                                shape = solfaPillShape,
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.MusicNote,
+                                            contentDescription = null,
+                                            tint = style.badgeText,
+                                            modifier = Modifier.size(14.dp),
+                                        )
+                                        Spacer(Modifier.width(5.dp))
+                                        Text(
+                                            text = stringResource(R.string.reader_solfa, solfa),
+                                            fontSize = solfaSize,
+                                            lineHeight = (solfaSize.value * 1.35f).sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = style.badgeText,
+                                        )
+                                    }
+                                }
+                            }
                         }
-                        val solfa = e.text.solfa
-                        if (settings.showSolfa && !solfa.isNullOrBlank()) {
+                        if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
                             Spacer(Modifier.height(4.dp))
-                            val solfaSize = (textSize.value * 0.85f).sp
-                            Text(
-                                stringResource(R.string.reader_solfa, solfa),
-                                fontSize = solfaSize,
-                                lineHeight = (solfaSize.value * 1.5f).sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                            HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
                         }
                         Spacer(Modifier.height(8.dp))
                     }
+
+                    // Upgraded Verse Blocks + Elevated Chorus Cards
                     itemsIndexed(e.text.verses) { index, stanza ->
                         val verseLabel = stringResource(R.string.reader_verse, index + 1)
                         val chorusLabel = chorusLabelText
                         Column(
                             Modifier
                                 .fillMaxWidth()
+                                .padding(horizontal = 4.dp)
                                 .sectionLongPress {
                                     sectionShare = SectionSharePayload(
                                         fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, verseLabel, stanza),
@@ -516,166 +694,253 @@ fun ReaderScreen(
                                     )
                                 },
                         ) {
-                            Text("${index + 1}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.height(2.dp))
-                            stanza.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
+                            // Crisp Verse Number Badge
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .clip(verseBadgeShape)
+                                    .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg)
+                                    .then(
+                                        if (style.badgeBorder != null) Modifier.border(1.dp, style.badgeBorder, verseBadgeShape)
+                                        else Modifier,
+                                    ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = "${index + 1}",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+                                    color = style.badgeText,
+                                )
+                            }
+                            Spacer(Modifier.height(4.dp))
+                            stanza.forEach { line ->
+                                Text(
+                                    text = line,
+                                    fontSize = textSize,
+                                    lineHeight = lineHeight,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
                         }
+
                         val chorus = e.text.chorus
                         if (chorus != null && (e.text.chorusAfterEachVerse || index == 0)) {
                             Spacer(Modifier.height(12.dp))
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(IntrinsicSize.Min)
-                                    .clip(RoundedCornerShape(style.cardRadius))
-                                    .background(style.chorusBg)
-                                    .border(style.cardBorderWidth, style.chorusBorder, RoundedCornerShape(style.cardRadius))
-                                    .sectionLongPress {
-                                        sectionShare = SectionSharePayload(
-                                            fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
-                                            lyricLines = chorus.joinToString("\n"),
-                                            sectionLabel = chorusLabel,
-                                        )
-                                    }
-                                    .semantics {
-                                        customActions = listOf(
-                                            CustomAccessibilityAction(shareSectionLabel) {
-                                                sectionShare = SectionSharePayload(
-                                                    fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
-                                                    lyricLines = chorus.joinToString("\n"),
-                                                    sectionLabel = chorusLabel,
-                                                )
-                                                true
-                                            },
-                                        )
-                                    },
-                            ) {
-                                Box(
-                                    Modifier
-                                        .width(4.dp)
-                                        .fillMaxHeight()
-                                        .background(Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd))),
-                                )
-                                Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                                    Text(
-                                        chorusLabel,
-                                        fontWeight = FontWeight.Bold,
-                                        fontStyle = FontStyle.Italic,
-                                        color = MaterialTheme.colorScheme.primary,
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                if (style.brutalShadow != null) {
+                                    Box(
+                                        modifier = Modifier
+                                            .matchParentSize()
+                                            .offset(x = 3.5.dp, y = 3.5.dp)
+                                            .clip(chorusShape)
+                                            .background(style.brutalShadow),
                                     )
-                                    Spacer(Modifier.height(2.dp))
-                                    chorus.forEach { line -> Text(line, fontSize = textSize, lineHeight = lineHeight) }
+                                }
+                                Row(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height(IntrinsicSize.Min)
+                                        .applyGlassOrStyleSurface(
+                                            style = style,
+                                            shape = chorusShape,
+                                            fillColor = style.chorusBg,
+                                            borderWidth = style.cardBorderWidth,
+                                            borderColor = style.chorusBorder,
+                                        )
+                                        .sectionLongPress {
+                                            sectionShare = SectionSharePayload(
+                                                fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
+                                                lyricLines = chorus.joinToString("\n"),
+                                                sectionLabel = chorusLabel,
+                                            )
+                                        }
+                                        .semantics {
+                                            customActions = listOf(
+                                                CustomAccessibilityAction(shareSectionLabel) {
+                                                    sectionShare = SectionSharePayload(
+                                                        fullShareText = com.kukilabu.domain.ShareText.section(e, bookTitle, chorusLabel, chorus),
+                                                        lyricLines = chorus.joinToString("\n"),
+                                                        sectionLabel = chorusLabel,
+                                                    )
+                                                    true
+                                                },
+                                            )
+                                        },
+                                ) {
+                                    Box(
+                                        Modifier
+                                            .width(4.5.dp)
+                                            .fillMaxHeight()
+                                            .background(Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd))),
+                                    )
+                                    Column(Modifier.padding(horizontal = 14.dp, vertical = 11.dp)) {
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(solfaPillShape)
+                                                .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.cardBg)
+                                                .padding(horizontal = 8.dp, vertical = 2.dp),
+                                        ) {
+                                            Text(
+                                                text = chorusLabel.uppercase(),
+                                                fontSize = 11.sp,
+                                                letterSpacing = 0.8.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                fontStyle = FontStyle.Italic,
+                                                color = style.badgeText,
+                                            )
+                                        }
+                                        Spacer(Modifier.height(5.dp))
+                                        chorus.forEach { line ->
+                                            Text(
+                                                text = line,
+                                                fontSize = textSize,
+                                                lineHeight = lineHeight,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                        Spacer(Modifier.height(18.dp))
+                        Spacer(Modifier.height(16.dp))
                     }
+
                     item {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.reader_source, e.text.source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(28.dp))
+                        Text(
+                            stringResource(R.string.reader_source, e.text.source),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(24.dp))
                     }
                 }
             }
             if (focusMode) {
-                IconButton(
+                StyledCircleIconButton(
+                    icon = Icons.Filled.FullscreenExit,
+                    contentDescription = stringResource(R.string.reader_focus_exit),
                     onClick = { focusMode = false },
-                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
-                ) {
-                    Icon(Icons.Filled.FullscreenExit, contentDescription = stringResource(R.string.reader_focus_exit))
-                }
+                    modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+                )
             }
         }
+
         if (autoScrollOpen) {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.fillMaxWidth()) {
-                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
+            Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = headerCardShape,
+                            fillColor = style.navBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.navBorder,
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Button(
+                            onClick = toggleAutoScrollPlay,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = style.pillActiveBg,
+                                contentColor = style.pillActiveText,
+                            ),
                         ) {
-                            Button(onClick = toggleAutoScrollPlay) {
-                                Icon(
-                                    if (autoScrollRunning && countdownSec == 0) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                    contentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
-                                )
-                                Text(
-                                    if (autoScrollRunning && countdownSec > 0) stringResource(R.string.reader_autoscroll_countdown, countdownSec)
-                                    else AutoScrollMath.formatDuration(durationSec),
-                                    modifier = Modifier.padding(start = 6.dp),
-                                )
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
-                                val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
-                                TextButton(
-                                    onClick = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
-                                    modifier = Modifier.semantics { contentDescription = fasterLabel },
-                                ) { Text("−10s") }
-                                TextButton(
-                                    onClick = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
-                                    modifier = Modifier.semantics { contentDescription = slowerLabel },
-                                ) { Text("+10s") }
-                            }
+                            Icon(
+                                if (autoScrollRunning && countdownSec == 0) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                contentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
+                            )
+                            Text(
+                                if (autoScrollRunning && countdownSec > 0) stringResource(R.string.reader_autoscroll_countdown, countdownSec)
+                                else AutoScrollMath.formatDuration(durationSec),
+                                modifier = Modifier.padding(start = 6.dp),
+                            )
                         }
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            AutoScrollMath.SPEED_PRESETS.forEach { preset ->
-                                FilterChip(
-                                    selected = speedMultiplier == preset,
-                                    onClick = { speedMultiplier = preset },
-                                    label = { Text("${preset}x") },
-                                )
-                            }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
+                            val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
+                            TextButton(
+                                onClick = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
+                                modifier = Modifier.semantics { contentDescription = fasterLabel },
+                            ) { Text("−10s") }
+                            TextButton(
+                                onClick = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
+                                modifier = Modifier.semantics { contentDescription = slowerLabel },
+                            ) { Text("+10s") }
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        AutoScrollMath.SPEED_PRESETS.forEach { preset ->
+                            FilterChip(
+                                selected = speedMultiplier == preset,
+                                onClick = { speedMultiplier = preset },
+                                label = { Text("${preset}x") },
+                            )
                         }
                     }
                 }
             }
         }
+
         if (!focusMode) {
             val smallerLabel = stringResource(R.string.reader_text_smaller)
             val largerLabel = stringResource(R.string.reader_text_larger)
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 4.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(26.dp),
-                    color = style.navBg,
-                    border = BorderStroke(style.cardBorderWidth, style.navBorder),
-                    shadowElevation = 6.dp,
-                    modifier = Modifier.fillMaxWidth(),
+            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 6.dp)) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .clip(actionPillShape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = actionPillShape,
+                            fillColor = style.navBg,
+                            borderWidth = style.cardBorderWidth,
+                            borderColor = style.navBorder,
+                            cornerRadiusForClay = 24.dp,
+                        )
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        TextButton(onClick = { goTo(-1) }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                            Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.reader_prev))
-                        }
-                        Row {
-                            TextButton(
-                                onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
-                                modifier = Modifier.semantics { contentDescription = smallerLabel },
-                            ) { Text("A−") }
-                            TextButton(
-                                onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
-                                modifier = Modifier.semantics { contentDescription = largerLabel },
-                            ) { Text("A+") }
-                        }
-                        TextButton(onClick = { goTo(1) }) {
-                            Text(stringResource(R.string.reader_next))
-                            Spacer(Modifier.width(4.dp))
-                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
-                        }
+                    TextButton(onClick = { goTo(-1) }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.reader_prev), fontWeight = FontWeight.SemiBold)
+                    }
+                    Row {
+                        TextButton(
+                            onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep - 1) } },
+                            modifier = Modifier.semantics { contentDescription = smallerLabel },
+                        ) { Text("A−", fontWeight = FontWeight.Bold) }
+                        TextButton(
+                            onClick = { scope.launch { container.settingsStore.setTextStep(settings.readerTextStep + 1) } },
+                            modifier = Modifier.semantics { contentDescription = largerLabel },
+                        ) { Text("A+", fontWeight = FontWeight.Bold) }
+                    }
+                    TextButton(onClick = { goTo(1) }) {
+                        Text(stringResource(R.string.reader_next), fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.width(4.dp))
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
                     }
                 }
             }
@@ -683,72 +948,86 @@ fun ReaderScreen(
     }
 
     sectionShare?.let { payload ->
-        AlertDialog(
-            onDismissRequest = { sectionShare = null },
-            title = { Text(stringResource(R.string.reader_share_section)) },
-            text = {
-                Column {
-                    Text(payload.fullShareText)
-                    Spacer(Modifier.height(12.dp))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        LyricCardStyle.entries.forEach { st ->
-                            FilterChip(
-                                selected = cardStyle == st,
-                                onClick = { cardStyle = st },
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            when (st) {
-                                                LyricCardStyle.MIDNIGHT -> R.string.card_style_midnight
-                                                LyricCardStyle.FOREST -> R.string.card_style_forest
-                                                LyricCardStyle.SUNSET -> R.string.card_style_sunset
-                                                LyricCardStyle.PAPER -> R.string.card_style_paper
-                                            }
-                                        )
-                                    )
-                                },
+        StyledDialogSurface(onDismissRequest = { sectionShare = null }) {
+            Text(
+                text = stringResource(R.string.reader_share_section),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(payload.fullShareText, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(12.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                LyricCardStyle.entries.forEach { st ->
+                    FilterChip(
+                        selected = cardStyle == st,
+                        onClick = { cardStyle = st },
+                        label = {
+                            Text(
+                                stringResource(
+                                    when (st) {
+                                        LyricCardStyle.MIDNIGHT -> R.string.card_style_midnight
+                                        LyricCardStyle.FOREST -> R.string.card_style_forest
+                                        LyricCardStyle.SUNSET -> R.string.card_style_sunset
+                                        LyricCardStyle.PAPER -> R.string.card_style_paper
+                                    },
+                                ),
+                            )
+                        },
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = cardAspect == LyricCardAspect.STORY,
+                    onClick = { cardAspect = LyricCardAspect.STORY },
+                    label = { Text(stringResource(R.string.card_aspect_story)) },
+                )
+                FilterChip(
+                    selected = cardAspect == LyricCardAspect.SQUARE,
+                    onClick = { cardAspect = LyricCardAspect.SQUARE },
+                    label = { Text(stringResource(R.string.card_aspect_square)) },
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = {
+                    sectionShare = null
+                    val footer = listOfNotNull(bookTitle, "#${e.number}", payload.sectionLabel, "Kuki-Labu")
+                        .joinToString(" · ")
+                    val chosenStyle = cardStyle
+                    val chosenAspect = cardAspect
+                    scope.launch {
+                        val file = withContext(Dispatchers.IO) {
+                            LyricCardRenderer.renderToCacheFile(
+                                context = context,
+                                lyricLines = payload.lyricLines,
+                                hymnTitle = e.text.title,
+                                footerMeta = footer,
+                                style = chosenStyle,
+                                aspect = chosenAspect,
                             )
                         }
+                        LyricCardRenderer.launchShareIntent(context, file)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(
-                            selected = cardAspect == LyricCardAspect.STORY,
-                            onClick = { cardAspect = LyricCardAspect.STORY },
-                            label = { Text(stringResource(R.string.card_aspect_story)) },
-                        )
-                        FilterChip(
-                            selected = cardAspect == LyricCardAspect.SQUARE,
-                            onClick = { cardAspect = LyricCardAspect.SQUARE },
-                            label = { Text(stringResource(R.string.card_aspect_square)) },
-                        )
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = style.pillActiveBg,
+                    contentColor = style.pillActiveText,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.reader_share_image_card)) }
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                TextButton(onClick = {
+                    sectionShare = null
+                    scope.launch {
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Button(
-                        onClick = {
-                            sectionShare = null
-                            val footer = listOfNotNull(bookTitle, "#${e.number}", payload.sectionLabel, "Kuki-Labu")
-                                .joinToString(" · ")
-                            val chosenStyle = cardStyle
-                            val chosenAspect = cardAspect
-                            scope.launch {
-                                val file = withContext(Dispatchers.IO) {
-                                    LyricCardRenderer.renderToCacheFile(
-                                        context = context,
-                                        lyricLines = payload.lyricLines,
-                                        hymnTitle = e.text.title,
-                                        footerMeta = footer,
-                                        style = chosenStyle,
-                                        aspect = chosenAspect,
-                                    )
-                                }
-                                LyricCardRenderer.launchShareIntent(context, file)
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text(stringResource(R.string.reader_share_image_card)) }
-                }
-            },
-            confirmButton = {
+                }) { Text(stringResource(R.string.reader_copy)) }
                 TextButton(onClick = {
                     sectionShare = null
                     val intent = Intent(Intent.ACTION_SEND).apply {
@@ -756,63 +1035,68 @@ fun ReaderScreen(
                         putExtra(Intent.EXTRA_TEXT, payload.fullShareText)
                     }
                     context.startActivity(Intent.createChooser(intent, null))
-                }) { Text(stringResource(R.string.reader_share_via)) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    sectionShare = null
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
-                    }
-                }) { Text(stringResource(R.string.reader_copy)) }
-            },
-        )
+                }) { Text(stringResource(R.string.reader_share_via), fontWeight = FontWeight.Bold) }
+            }
+        }
     }
 
     if (setlistPickerOpen) {
-        AlertDialog(
-            onDismissRequest = { setlistPickerOpen = false },
-            title = { Text(stringResource(R.string.reader_add_to_setlist)) },
-            text = {
-                Column {
-                    allSetlists.forEach { setlist ->
-                        TextButton(onClick = { vm.addToSetlist(setlist.id); setlistPickerOpen = false }) {
-                            Text(setlist.name)
-                        }
-                    }
-                    if (settings.collections.isNotEmpty()) {
-                        HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                        Text(stringResource(R.string.collections_title), style = MaterialTheme.typography.labelLarge)
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            settings.collections.forEach { col ->
-                                FilterChip(
-                                    selected = currentKey in col.entries,
-                                    onClick = { scope.launch { container.settingsStore.toggleCollectionEntry(col.id, currentKey) } },
-                                    label = { Text(col.name) },
-                                )
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = newSetlistName,
-                        onValueChange = { newSetlistName = it },
-                        label = { Text(stringResource(R.string.setlists_name_label)) },
-                        singleLine = true,
-                    )
-                }
-            },
-            confirmButton = {
+        StyledDialogSurface(onDismissRequest = { setlistPickerOpen = false }) {
+            Text(
+                text = stringResource(R.string.reader_add_to_setlist),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.height(8.dp))
+            allSetlists.forEach { setlist ->
                 TextButton(
+                    onClick = { vm.addToSetlist(setlist.id); setlistPickerOpen = false },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(setlist.name, modifier = Modifier.fillMaxWidth())
+                }
+            }
+            if (settings.collections.isNotEmpty()) {
+                HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                Text(stringResource(R.string.collections_title), style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    settings.collections.forEach { col ->
+                        FilterChip(
+                            selected = currentKey in col.entries,
+                            onClick = { scope.launch { container.settingsStore.toggleCollectionEntry(col.id, currentKey) } },
+                            label = { Text(col.name) },
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = newSetlistName,
+                onValueChange = { newSetlistName = it },
+                label = { Text(stringResource(R.string.setlists_name_label)) },
+                singleLine = true,
+                shape = styleCardShape(style, 14.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                TextButton(onClick = { setlistPickerOpen = false }) { Text(stringResource(R.string.jump_cancel)) }
+                Button(
                     enabled = newSetlistName.isNotBlank(),
                     onClick = {
                         vm.createSetlistAndAdd(newSetlistName.trim())
                         newSetlistName = ""
                         setlistPickerOpen = false
                     },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = style.pillActiveBg,
+                        contentColor = style.pillActiveText,
+                    ),
                 ) { Text(stringResource(R.string.setlists_create)) }
-            },
-            dismissButton = { TextButton(onClick = { setlistPickerOpen = false }) { Text(stringResource(R.string.jump_cancel)) } },
-        )
+            }
+        }
     }
 }

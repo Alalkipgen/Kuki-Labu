@@ -8,6 +8,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,12 +31,21 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.FormatListNumbered
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.SortByAlpha
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Tag
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,11 +62,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -74,6 +83,8 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
 import com.kukilabu.ui.components.HymnListRow
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.StyledDialogSurface
+import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -81,13 +92,28 @@ import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.flow.flowOf
 import java.util.Calendar
 
+private fun orderedBooks(books: List<BookInfo>): List<BookInfo> {
+    fun rank(b: BookInfo): Int {
+        val key = b.id.lowercase()
+        val title = b.title.lowercase()
+        return when {
+            key.startsWith("houbung") || title.startsWith("houbung") -> 0
+            key.startsWith("ladeilhen") || title.startsWith("ladeilhen") -> 1
+            key.startsWith("lachom") || title.startsWith("lachom") -> 2
+            else -> 3
+        }
+    }
+    return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
+}
+
 @Composable
 fun LibraryScreen(
     container: AppContainer,
     onOpenHymn: (bookId: String, number: Int) -> Unit,
     onOpenSetlists: () -> Unit = {},
 ) {
-    val books by container.repository.books().collectAsState(initial = emptyList())
+    val rawBooks by container.repository.books().collectAsState(initial = emptyList())
+    val books = remember(rawBooks) { orderedBooks(rawBooks) }
     val historyKeys by container.repository.historyKeys().collectAsState(initial = emptyList())
     var recent by remember { mutableStateOf<List<HymnSummary>>(emptyList()) }
     LaunchedEffect(historyKeys) {
@@ -114,6 +140,7 @@ fun LibraryScreen(
 
     var selectedBook by rememberSaveable { mutableStateOf<String?>(null) }
     var sortAlpha by rememberSaveable { mutableStateOf(false) }
+    var sortMenuOpen by remember { mutableStateOf(false) }
     var showJump by remember { mutableStateOf(false) }
 
     val activeBookId = selectedBook ?: books.firstOrNull()?.id
@@ -128,99 +155,25 @@ fun LibraryScreen(
     }
 
     val style = LocalAppStyle.current
-    val pillTrackShape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-        else -> RoundedCornerShape(50)
-    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Transparent),
     ) {
-        // Row 1: Full-width 3-Book Switcher so Houbungla, Lachom, AND Ladeilhen are ALWAYS 100% visible
+        // Row 1: Full-width 3-Book Switcher in exact order: Houbungla | Ladeilhen | Lachom
         if (books.isNotEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
-            ) {
-                if (style.brutalShadow != null) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .offset(x = 3.dp, y = 3.dp)
-                            .clip(pillTrackShape)
-                            .background(style.brutalShadow),
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = pillTrackShape,
-                            fillColor = style.pillInactiveBg,
-                            borderWidth = style.cardBorderWidth,
-                            borderColor = style.pillInactiveBorder,
-                            cornerRadiusForClay = 24.dp,
-                        )
-                        .padding(3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    books.forEach { b: BookInfo ->
-                        val selected = b.id == activeBookId
-                        val itemShape: Shape = when (style.surfaceKind) {
-                            SurfaceKind.SWISS_GRID -> RoundedCornerShape(2.dp)
-                            SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-                            SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-                            else -> RoundedCornerShape(50)
-                        }
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(itemShape)
-                                .background(
-                                    if (selected) style.pillActiveBg else Color.Transparent,
-                                )
-                                .clickable { selectedBook = b.id }
-                                .padding(horizontal = 6.dp, vertical = 7.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center,
-                            ) {
-                                Text(
-                                    text = b.title,
-                                    fontSize = 13.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected) style.pillActiveText else style.pillInactiveText,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis,
-                                    textAlign = TextAlign.Center,
-                                )
-                                if (selected && style.accentDot != null) {
-                                    Spacer(Modifier.width(4.dp))
-                                    Box(
-                                        modifier = Modifier
-                                            .size(5.dp)
-                                            .clip(CircleShape)
-                                            .background(style.accentDot),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
+            StyledSegmentedTrack(
+                options = books,
+                selected = currentBook,
+                labelOf = { it.title },
+                onSelect = { selectedBook = it.id },
+                modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
+            )
         }
 
-        // Row 2: Compact Utility Strip (Hymn count badge on left + Sort, Jump #, Setlists icons on right)
+        // Row 2: Compact Utility Strip (Hymn count badge on left + Sort Menu, Jump #, Setlists icons on right)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -228,25 +181,126 @@ fun LibraryScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(
-                text = if (sorted.isNotEmpty()) "${sorted.size} HYMNS" else "",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-                fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                StyledCircleIconButton(
-                    icon = Icons.Filled.SwapVert,
-                    contentDescription = if (sortAlpha) {
-                        stringResource(R.string.library_sort_number)
-                    } else {
-                        stringResource(R.string.library_sort_alpha)
-                    },
-                    active = sortAlpha,
-                    onClick = { sortAlpha = !sortAlpha },
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = if (sorted.isNotEmpty()) "${sorted.size} HYMNS" else "",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.8.sp,
+                    fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (sortAlpha && sorted.isNotEmpty()) {
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = "· A–Z",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box {
+                    StyledCircleIconButton(
+                        icon = Icons.Filled.SwapVert,
+                        contentDescription = if (sortAlpha) {
+                            stringResource(R.string.library_sort_number)
+                        } else {
+                            stringResource(R.string.library_sort_alpha)
+                        },
+                        active = sortAlpha || sortMenuOpen,
+                        onClick = { sortMenuOpen = true },
+                    )
+                    DropdownMenu(
+                        expanded = sortMenuOpen,
+                        onDismissRequest = { sortMenuOpen = false },
+                        shape = styleCardShape(style, 16.dp),
+                        containerColor = if (style.surfaceKind == SurfaceKind.GLASS && !style.isDark) {
+                            Color(0xF2F5F9FF)
+                        } else if (style.surfaceKind == SurfaceKind.GLASS && style.isDark) {
+                            Color(0xF00D1B35)
+                        } else {
+                            style.colors.surfaceContainerHigh
+                        },
+                    ) {
+                        Text(
+                            text = "SORT BY",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.9.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                        )
+                        HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = "Number (1–999)",
+                                    fontWeight = if (!sortAlpha) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (!sortAlpha) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Filled.FormatListNumbered,
+                                    contentDescription = null,
+                                    tint = if (!sortAlpha) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                            trailingIcon = if (!sortAlpha) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(17.dp),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                            onClick = {
+                                sortAlpha = false
+                                sortMenuOpen = false
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = "Title (A–Z)",
+                                    fontWeight = if (sortAlpha) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (sortAlpha) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Filled.SortByAlpha,
+                                    contentDescription = null,
+                                    tint = if (sortAlpha) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                            trailingIcon = if (sortAlpha) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(17.dp),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                            onClick = {
+                                sortAlpha = true
+                                sortMenuOpen = false
+                            },
+                        )
+                    }
+                }
                 StyledCircleIconButton(
                     icon = Icons.Filled.Tag,
                     contentDescription = stringResource(R.string.library_go_to_number),
@@ -286,45 +340,10 @@ fun LibraryScreen(
 
                 if (recent.isNotEmpty()) {
                     item(key = "recent_strip") {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
-                                .padding(vertical = 3.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.library_recently_viewed),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(end = 2.dp),
-                            )
-                            recent.forEach { h ->
-                                val chipShape = RoundedCornerShape(50)
-                                Box(
-                                    modifier = Modifier
-                                        .applyGlassOrStyleSurface(
-                                            style = style,
-                                            shape = chipShape,
-                                            fillColor = style.pillInactiveBg,
-                                            borderWidth = 1.dp,
-                                            borderColor = style.pillInactiveBorder,
-                                            cornerRadiusForClay = 16.dp,
-                                        )
-                                        .clickable { onOpenHymn(h.bookId, h.number) }
-                                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                                ) {
-                                    Text(
-                                        text = "${h.number}. ${h.title}",
-                                        fontSize = 11.sp,
-                                        color = style.pillInactiveText,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                            }
-                        }
+                        RecentlyViewedStrip(
+                            recent = recent,
+                            onOpenHymn = onOpenHymn,
+                        )
                     }
                 }
 
@@ -347,6 +366,86 @@ fun LibraryScreen(
                 onOpenHymn(activeBookId, number)
             },
         )
+    }
+}
+
+@Composable
+private fun RecentlyViewedStrip(
+    recent: List<HymnSummary>,
+    onOpenHymn: (bookId: String, number: Int) -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val chipShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+        else -> RoundedCornerShape(14.dp)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 2.dp, bottom = 4.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.History,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                modifier = Modifier.size(13.dp),
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                text = stringResource(R.string.library_recently_viewed).uppercase(),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.7.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            recent.forEach { h ->
+                Row(
+                    modifier = Modifier
+                        .applyGlassOrStyleSurface(
+                            style = style,
+                            shape = chipShape,
+                            fillColor = style.chorusBg,
+                            borderWidth = if (style.surfaceKind == SurfaceKind.BRUTAL) 1.75.dp else 1.dp,
+                            borderColor = style.chorusBorder,
+                            cornerRadiusForClay = 14.dp,
+                        )
+                        .clickable { onOpenHymn(h.bookId, h.number) }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = "${h.number}. ${h.title}",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -401,7 +500,6 @@ private fun DailyHymnHeroCard(
                 )
                 .clickable(onClick = onClick),
         ) {
-            // Decorative per-style background texture inside Hero Card
             if (style.surfaceKind == SurfaceKind.BENTO || style.surfaceKind == SurfaceKind.STANDARD) {
                 Canvas(Modifier.matchParentSize()) {
                     drawCircle(
@@ -423,7 +521,6 @@ private fun DailyHymnHeroCard(
                     .height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                // Nordic Zen editorial terracotta left accent bar
                 if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
                     Box(
                         modifier = Modifier
@@ -496,13 +593,17 @@ private fun JumpToNumberDialog(
     onDismiss: () -> Unit,
     onJump: (Int) -> Unit,
 ) {
+    val style = LocalAppStyle.current
     var input by remember { mutableStateOf("") }
     var invalidNumber by remember { mutableStateOf<Int?>(null) }
-    val numbers = remember(hymns) { hymns.map { it.number }.toSet() }
+    val hymnByNum = remember(hymns) { hymns.associateBy { it.number } }
+    val matchedPreview = remember(input, hymnByNum) {
+        input.trim().toIntOrNull()?.let { hymnByNum[it] }
+    }
 
     fun submit() {
         val n = input.trim().toIntOrNull()
-        if (n != null && n in numbers) {
+        if (n != null && n in hymnByNum) {
             onJump(n)
         } else {
             invalidNumber = n ?: 0
@@ -511,33 +612,148 @@ private fun JumpToNumberDialog(
 
     LaunchedEffect(input) { invalidNumber = null }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.jump_title)) },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = input,
-                    onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) input = it },
-                    label = { Text(stringResource(R.string.jump_number_label)) },
-                    singleLine = true,
-                    isError = invalidNumber != null,
-                    supportingText = invalidNumber?.let { bad ->
-                        { Text(stringResource(R.string.jump_no_hymn, bad)) }
-                    },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Go,
-                    ),
-                    keyboardActions = KeyboardActions(onGo = { submit() }),
+    val badgeShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(6.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+        else -> CircleShape
+    }
+    val inputShape = styleCardShape(style, 14.dp)
+    val buttonShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+        else -> RoundedCornerShape(50)
+    }
+
+    StyledDialogSurface(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(badgeShape)
+                    .background(style.pillActiveBg),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Tag,
+                    contentDescription = null,
+                    tint = style.pillActiveText,
+                    modifier = Modifier.size(22.dp),
                 )
             }
-        },
-        confirmButton = {
-            TextButton(onClick = { submit() }) { Text(stringResource(R.string.jump_go)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.jump_cancel)) }
-        },
-    )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = stringResource(R.string.jump_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(14.dp))
+            OutlinedTextField(
+                value = input,
+                onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) input = it },
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.jump_number_label),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+                textStyle = TextStyle(
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+                ),
+                singleLine = true,
+                isError = invalidNumber != null,
+                supportingText = invalidNumber?.let { bad ->
+                    {
+                        Text(
+                            text = stringResource(R.string.jump_no_hymn, bad),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                },
+                shape = inputShape,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = style.pillActiveBg,
+                    unfocusedBorderColor = style.cardBorder,
+                    focusedContainerColor = style.cardBg.copy(alpha = 0.65f),
+                    unfocusedContainerColor = style.cardBg.copy(alpha = 0.45f),
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Go,
+                ),
+                keyboardActions = KeyboardActions(onGo = { submit() }),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (matchedPreview != null) {
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(style.chorusBg)
+                        .border(1.dp, style.chorusBorder, RoundedCornerShape(10.dp))
+                        .clickable { onJump(matchedPreview.number) }
+                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "${matchedPreview.number} · ${matchedPreview.title}",
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                TextButton(
+                    onClick = onDismiss,
+                    shape = buttonShape,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp)
+                        .border(1.dp, style.cardBorder, buttonShape),
+                ) {
+                    Text(
+                        text = stringResource(R.string.jump_cancel),
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Button(
+                    onClick = { submit() },
+                    shape = buttonShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = style.pillActiveBg,
+                        contentColor = style.pillActiveText,
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.jump_go),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        }
+    }
 }
