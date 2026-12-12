@@ -208,6 +208,128 @@ fun AmbientStyleBackdrop(
                 }
             }
 
+            BackdropKind.AURA_PASTEL -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(Color(0xFFF5E9FF), Color(0xFFFFF1E6), Color(0xFFFDF2F8)),
+                        ),
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x88C084FC), Color(0x00C084FC)),
+                            center = Offset(w * 0.15f, h * 0.12f),
+                            radius = w * 0.65f,
+                        ),
+                        center = Offset(w * 0.15f, h * 0.12f),
+                        radius = w * 0.65f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x80FDBA74), Color(0x00FDBA74)),
+                            center = Offset(w * 0.85f, h * 0.40f),
+                            radius = w * 0.62f,
+                        ),
+                        center = Offset(w * 0.85f, h * 0.40f),
+                        radius = w * 0.62f,
+                    )
+                }
+            }
+
+            BackdropKind.SAKURA_GLASS -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(Color(0xFFFFE4EC), Color(0xFFFFF1F5), Color(0xFFFCE7F3)),
+                        ),
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x88F472B6), Color(0x00F472B6)),
+                            center = Offset(w * 0.82f, h * 0.10f),
+                            radius = w * 0.65f,
+                        ),
+                        center = Offset(w * 0.82f, h * 0.10f),
+                        radius = w * 0.65f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x70FB7185), Color(0x00FB7185)),
+                            center = Offset(w * 0.18f, h * 0.72f),
+                            radius = w * 0.62f,
+                        ),
+                        center = Offset(w * 0.18f, h * 0.72f),
+                        radius = w * 0.62f,
+                    )
+                }
+            }
+
+            BackdropKind.EMBER_AURORA -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(Color(0xFF150E0C))
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x66EA580C), Color(0x00EA580C)),
+                            center = Offset(w * 0.20f, h * 0.08f),
+                            radius = w * 0.75f,
+                        ),
+                        center = Offset(w * 0.20f, h * 0.08f),
+                        radius = w * 0.75f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x55E11D48), Color(0x00E11D48)),
+                            center = Offset(w * 0.85f, h * 0.75f),
+                            radius = w * 0.70f,
+                        ),
+                        center = Offset(w * 0.85f, h * 0.75f),
+                        radius = w * 0.70f,
+                    )
+                }
+            }
+
+            BackdropKind.SYNTHWAVE_NEON -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(Color(0xFF0B0719))
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x77EC4899), Color(0x00EC4899)),
+                            center = Offset(w * 0.82f, h * 0.14f),
+                            radius = w * 0.68f,
+                        ),
+                        center = Offset(w * 0.82f, h * 0.14f),
+                        radius = w * 0.68f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(Color(0x6622D3EE), Color(0x0022D3EE)),
+                            center = Offset(w * 0.16f, h * 0.78f),
+                            radius = w * 0.68f,
+                        ),
+                        center = Offset(w * 0.16f, h * 0.78f),
+                        radius = w * 0.68f,
+                    )
+                }
+            }
+
+            BackdropKind.CHROME_Y2K -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(Color(0xFFDCE4EE), Color(0xFFF1F5F9), Color(0xFFD5DFEC)),
+                        ),
+                    )
+                }
+            }
+
             BackdropKind.SOLID -> Unit
         }
     }
