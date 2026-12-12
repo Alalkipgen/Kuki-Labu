@@ -430,23 +430,15 @@ private fun RecentlyViewedStrip(
                 ) {
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(style.badgeBg.copy(alpha = if (style.badgeBg == Color.Transparent) 0f else 0.9f))
-                            .padding(horizontal = 5.dp, vertical = 1.dp),
-                    ) {
-                        Text(
-                            text = h.number.toString(),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                            color = style.badgeText,
-                        )
-                    }
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = h.title,
+                        text = "${h.number}. ${h.title}",
                         fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
