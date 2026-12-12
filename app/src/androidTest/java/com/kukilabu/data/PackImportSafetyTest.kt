@@ -48,7 +48,7 @@ class PackImportSafetyTest {
         try {
             val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
             val goodPack = samplePack(dataVersion = 1)
-            repository.importIfNewer(goodPack, alreadyImportedVersion = 0)
+            repository.importIfChanged(goodPack, importedKey = null)
 
             try {
                 // This is the same decode boundary used before the app's

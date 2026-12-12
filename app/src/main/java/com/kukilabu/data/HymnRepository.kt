@@ -49,13 +49,39 @@ class HymnRepository(
     @Volatile private var vocabulary: Set<String>? = null
     @Volatile private var vocabularyFor: Map<String, String>? = null
 
-    suspend fun importIfNewer(pack: HymnPack, alreadyImportedVersion: Int): Boolean {
+    /**
+     * Imports [pack] unless the database already holds exactly this content
+     * in the current index format (docs/DECISIONS.md D-28). The key compares
+     * the pack's content fingerprint, not just its hand-set dataVersion, so a
+     * pack with fewer books (for example, a settled-only release replacing a
+     * dev build) always replaces the old rows.
+     *
+     * Returns the key to persist once the import has committed, or null when
+     * no import was needed. The import itself is one immediate transaction
+     * (clear + insert), so a crash before the key is saved only causes one
+     * redundant re-import on the next launch, never mixed content.
+     */
+    suspend fun importIfChanged(pack: HymnPack, importedKey: String?): String? {
         normalization = pack.normalization
-        if (pack.dataVersion <= alreadyImportedVersion && hymnDb.hymns().hymnCount() > 0) return false
+        val key = importKey(pack)
+        if (key == importedKey && (pack.songs.isEmpty() || hymnDb.hymns().hymnCount() > 0)) return null
         importer.import(pack)
         vocabulary = null
         vocabularyFor = null
-        return true
+        return key
+    }
+
+    companion object {
+        /**
+         * Version of the derived search data (normalized columns, FTS rows).
+         * Bump it whenever PackImporter changes what it derives from a pack,
+         * so existing installs re-import even when the pack is unchanged.
+         */
+        const val INDEX_FORMAT = 1
+
+        /** The stored import key: content fingerprint (or dataVersion for old packs) + index format. */
+        fun importKey(pack: HymnPack): String =
+            "${pack.contentHash ?: "v${pack.dataVersion}"}:$INDEX_FORMAT"
     }
 
     fun books(): Flow<List<BookInfo>> = hymnDb.hymns().books().map { list ->

@@ -65,7 +65,7 @@ class FtsSearchInstrumentedTest {
             val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
             val packText = context.assets.open("hymns-pack.json").bufferedReader().use { it.readText() }
             val pack = json.decodeFromString<HymnPack>(packText)
-            assertTrue("pack import failed", repository.importIfNewer(pack, 0))
+            assertTrue("pack import failed", repository.importIfChanged(pack, null) != null)
 
             val rows = loadGolden()
             assertTrue("golden set is empty — the test would pass vacuously", rows.isNotEmpty())
