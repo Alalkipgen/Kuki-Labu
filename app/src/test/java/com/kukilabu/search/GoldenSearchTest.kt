@@ -49,8 +49,10 @@ class GoldenSearchTest {
     }
 
     private fun loadPack(root: File): HymnPack {
-        val packFile = File(root, "app/src/main/assets/hymns-pack.json")
-        assertTrue("committed pack missing: ${packFile.path}", packFile.isFile)
+        // The dev pack is generated per variant (packDebugHymns); Gradle passes its path.
+        val packFile = System.getProperty("kukilabu.devPack")?.let(::File)
+            ?: File(root, "app/build/generated/hymnpack/debug/hymns-pack.json")
+        assertTrue("dev pack missing: ${packFile.path} (run gradle packDebugHymns)", packFile.isFile)
         return Json { ignoreUnknownKeys = true }.decodeFromString<HymnPack>(packFile.readText())
     }
 

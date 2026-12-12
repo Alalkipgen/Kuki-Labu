@@ -1,5 +1,7 @@
 import java.io.FileInputStream
 import java.util.Properties
+import javax.inject.Inject
+import org.gradle.process.ExecOperations
 
 plugins {
     alias(libs.plugins.android.application)
@@ -47,6 +49,13 @@ android {
     }
 
     buildTypes {
+        // Dev builds carry every book in data/, including unsettled ones, so
+        // they get their own application ID: a dev build can never update a
+        // production install, or be updated by one (docs/DECISIONS.md D-27).
+        debug {
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -127,24 +136,80 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
 }
 
-// pack-data: validate data/ and pack it into a single asset the app
-// imports on first launch. Release builds exclude books whose rights
-// are not settled (see docs/DECISIONS.md).
-tasks.register<Exec>("packData") {
-    group = "build"
-    description = "Validate and pack hymn data into app assets."
-    // Release builds pass -PreleasePack: the pack then excludes books whose
-    // rights are not settled (the release rule in docs/DECISIONS.md). The
-    // release workflow sets the property; a plain local release build
-    // without it packs everything, so releases are cut by the workflow.
-    val releasePack = providers.gradleProperty("releasePack").isPresent
-    // Absolute path: Exec runs with the app/ project dir as working dir,
-    // but the script lives at the repo root.
-    val args = mutableListOf("python3", rootProject.file("tool/pack_data.py").absolutePath)
-    if (releasePack) args += "--release"
-    commandLine(args)
-    inputs.dir(rootProject.layout.projectDirectory.dir("data"))
-    inputs.property("releasePack", releasePack)
-    outputs.file(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
+// Hymn pack: one generated asset per variant (docs/DECISIONS.md D-27).
+// Release variants always pack with --release, which excludes books whose
+// rights are not settled; no Gradle property is needed, and a plain local
+// release build is settled-only too. Debug variants pack every book for
+// development. The pack is generated under build/, never into src/.
+abstract class PackHymnsTask : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val dataDir: DirectoryProperty
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val scripts: ConfigurableFileCollection
+
+    @get:Input
+    abstract val releaseMode: Property<Boolean>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    /** The pre-D-27 pack location; a stale copy there would shadow the generated pack. */
+    @get:Internal
+    abstract val legacyAsset: RegularFileProperty
+
+    @get:Inject
+    abstract val execOps: ExecOperations
+
+    @TaskAction
+    fun pack() {
+        val legacy = legacyAsset.get().asFile
+        if (legacy.exists()) {
+            logger.warn("Removing stale ${legacy.path}: the hymn pack is now generated per variant under build/.")
+            legacy.delete()
+        }
+        val outDir = outputDir.get().asFile
+        outDir.listFiles()?.forEach { it.deleteRecursively() }
+        val script = scripts.files.first { it.name == "pack_data.py" }
+        execOps.exec {
+            commandLine(
+                buildList {
+                    add("python3")
+                    add(script.absolutePath)
+                    if (releaseMode.get()) add("--release")
+                    add("--output")
+                    add(File(outDir, "hymns-pack.json").absolutePath)
+                },
+            )
+        }
+    }
 }
-tasks.named("preBuild").configure { dependsOn("packData") }
+
+androidComponents {
+    onVariants { variant ->
+        val name = variant.name.replaceFirstChar { it.uppercase() }
+        val packTask = tasks.register<PackHymnsTask>("pack${name}Hymns") {
+            group = "build"
+            description = "Validate data/ and pack the ${variant.name} hymn pack."
+            dataDir.set(rootProject.layout.projectDirectory.dir("data"))
+            scripts.from(
+                rootProject.file("tool/pack_data.py"),
+                rootProject.file("tool/validate_data.py"),
+            )
+            releaseMode.set(variant.buildType == "release")
+            outputDir.set(layout.buildDirectory.dir("generated/hymnpack/${variant.name}"))
+            legacyAsset.set(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(packTask, PackHymnsTask::outputDir)
+    }
+}
+
+// JVM tests (GoldenSearchTest) read the dev pack, whichever variant they run for.
+tasks.withType<Test>().configureEach {
+    dependsOn("packDebugHymns")
+    val devPack = layout.buildDirectory.file("generated/hymnpack/debug/hymns-pack.json")
+    inputs.file(devPack).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("kukilabu.devPack", devPack.get().asFile.absolutePath)
+}

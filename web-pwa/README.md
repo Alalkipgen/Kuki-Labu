@@ -19,9 +19,9 @@ this directory as-is.
   the list in order — localStorage, same entry keys), settings
   (Light / Dark / Sepia tokens from docs/DESIGN.md) and an About
   section with the data version and per-book rights.
-- `hymns-pack.json` — a committed copy of the app's pack
-  (`app/src/main/assets/hymns-pack.json`); refresh it with
-  `sh web-pwa/sync-data.sh` whenever the pack changes.
+- `hymns-pack.json` — the public, release-scoped pack (settled and
+  proofread books only; empty until a book is settled). Refresh it with
+  `sh web-pwa/sync-data.sh`. Pages regenerates it on deploy.
 - `sw.js` — service worker: app shell cache-first, hymn pack
   stale-while-revalidate, so the book opens fully offline.
 - `manifest.webmanifest` + `icons/` — installable PWA metadata

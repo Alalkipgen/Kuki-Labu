@@ -9,3 +9,5 @@
 *.jks
 *.keystore
 __pycache__/
+# Generated hymn packs (per variant under app/build/; legacy location kept ignored)
+/app/src/main/assets/hymns-pack.json

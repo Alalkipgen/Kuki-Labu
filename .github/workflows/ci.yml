@@ -15,17 +15,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Validate hymn data
         run: python3 tool/validate_data.py
-      - name: Pack freshness (committed pack matches data/)
-        run: |
-          python3 tool/pack_data.py
-          git diff --exit-code app/src/main/assets/hymns-pack.json
+      # The app pack is generated per variant under app/build/ (D-27), so
+      # there is no committed copy to keep fresh. Instead, prove the release
+      # rule on a mixed fixture: settled kept, unsettled excluded.
+      - name: Release rule (mixed settled/unsettled fixture)
+        run: python3 tool/test_release_rule.py
       - name: PWA pack freshness and publication policy
         run: |
           python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
           python3 tool/check_public_pack.py web-pwa/hymns-pack.json --allow-empty
           git diff --exit-code web-pwa/hymns-pack.json
-      - name: Lint, unit tests, debug build
-        run: gradle lint test assembleDebug
+      - name: Lint, unit tests, debug build, release pack
+        run: gradle lint test assembleDebug packReleaseHymns
+      # What a release build would bundle today: only settled books
+      # (none yet, hence --allow-empty; the release workflow is strict).
+      - name: Release variant pack is settled-only
+        run: python3 tool/check_release_pack.py app/build/generated/hymnpack/release/hymns-pack.json --allow-empty
       - name: Room schemas (commit new versions under app/schemas/)
         if: success()
         uses: actions/upload-artifact@v5
