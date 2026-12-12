@@ -16,6 +16,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.domain.UiVariantOverrides
 
 private val InterFontFamily = FontFamily(
     Font(R.font.inter_regular, FontWeight.Normal),
@@ -125,11 +126,12 @@ fun KukiLabuTheme(
     choice: ThemeChoice = ThemeChoice.SYSTEM,
     systemDark: Boolean = false,
     fontPreset: FontPreset = FontPreset.INTER,
+    variantOverrides: UiVariantOverrides = UiVariantOverrides(),
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val baseSpec = remember(uiStyle) { styleSpecFor(uiStyle) }
-    val resolvedSpec = if (choice == ThemeChoice.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val withDynamic = if (choice == ThemeChoice.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val dynColors = if (systemDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         baseSpec.copy(
             isDark = systemDark,
@@ -141,8 +143,16 @@ fun KukiLabuTheme(
     } else {
         baseSpec
     }
+    val resolvedSpec = remember(withDynamic, variantOverrides) {
+        withDynamic.applyVariantOverrides(variantOverrides)
+    }
+    val iconSet = remember(variantOverrides.iconPack) { appIconSetFor(variantOverrides.iconPack) }
     val typography = remember(fontPreset) { typographyFor(fontFamilyFor(fontPreset)) }
-    CompositionLocalProvider(LocalAppStyle provides resolvedSpec) {
+    CompositionLocalProvider(
+        LocalAppStyle provides resolvedSpec,
+        LocalAppIcons provides iconSet,
+        LocalUiVariants provides variantOverrides,
+    ) {
         MaterialTheme(colorScheme = resolvedSpec.colors, typography = typography, content = content)
     }
 }

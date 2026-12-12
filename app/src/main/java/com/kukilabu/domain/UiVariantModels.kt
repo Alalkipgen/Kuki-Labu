@@ -1,0 +1,145 @@
+package com.kukilabu.domain
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+
+@Serializable
+enum class CardStyleOverride(val label: String) {
+    GLASS("Glass Blur"),
+    CLAY("3D Clay"),
+    BRUTAL("Neo-Brutal"),
+    EDITORIAL_FLAT("Flat Book"),
+    STANDARD("Clean Card"),
+    CYBER_CUT("Cyber Cut"),
+}
+
+@Serializable
+enum class CornerRadiusVariant(val label: String, val radiusDp: Int) {
+    SHARP("Sharp", 4),
+    SOFT("Soft", 16),
+    PILL("Pill", 24),
+}
+
+@Serializable
+enum class AccentColorVariant(val label: String, val hexArgb: Long) {
+    BLUE("Ocean Blue", 0xFF1D4ED8L),
+    TEAL("Mint Teal", 0xFF0D9488L),
+    VIOLET("Royal Violet", 0xFF7C3AEDL),
+    CORAL("Sunset Coral", 0xFFEA4C59L),
+    GOLD("Warm Amber", 0xFFD97706L),
+    EMERALD("Cyber Mint", 0xFF10B981L),
+    ROSE("Crimson Rose", 0xFFE11D48L),
+    CYAN("Sky Cyan", 0xFF0284C7L),
+    MONO("Obsidian", 0xFF18181BL),
+}
+
+@Serializable
+enum class IconPackVariant(val label: String, val subtitle: String) {
+    ROUNDED("Rounded", "Soft & friendly"),
+    OUTLINED("Outlined", "Light & airy"),
+    FILLED("Filled", "Bold & clear"),
+    SHARP("Sharp", "Crisp technical"),
+}
+
+@Serializable
+enum class BadgeStyleOverride(val label: String) {
+    PILL_FILLED("Filled Pill"),
+    OUTLINE_RING("Hollow Ring"),
+    MONOSPACE_TAG("[01] Mono"),
+    TYPO_ONLY("Text Only"),
+}
+
+@Serializable
+enum class ListDensityVariant(val label: String) {
+    COMPACT("Compact"),
+    BALANCED("Balanced"),
+    COZY("Cozy"),
+}
+
+@Serializable
+enum class DockStyleOverride(val label: String) {
+    GLASS_PILL("Glass Pill"),
+    STANDARD_PILL("Classic Pill"),
+    ICON_ONLY("Icon Only"),
+    FLAT_EDITORIAL("Flat Bar"),
+}
+
+@Serializable
+enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
+    CARDED("Carded", "Framed header & chorus"),
+    BOOK_PAGE("Book Page", "Classic hymnbook lines"),
+    CENTERED("Centered", "Worship projection"),
+}
+
+@Serializable
+data class UiVariantOverrides(
+    val cardStyle: CardStyleOverride? = null,
+    val cornerRadius: CornerRadiusVariant? = null,
+    val glassBlurDp: Int? = null,
+    val accentColor: AccentColorVariant? = null,
+    val iconPack: IconPackVariant = IconPackVariant.ROUNDED,
+    val badgeStyle: BadgeStyleOverride? = null,
+    val listDensity: ListDensityVariant = ListDensityVariant.BALANCED,
+    val dockStyle: DockStyleOverride? = null,
+    val readerLayout: ReaderLayoutVariant = ReaderLayoutVariant.CARDED,
+    val showHymnOfDay: Boolean = true,
+    val showRecentlyViewed: Boolean = true,
+) {
+    fun hasCustomizations(): Boolean = this != UiVariantOverrides()
+}
+
+@Serializable
+data class SavedCustomTheme(
+    val id: String,
+    val name: String,
+    val baseStyleName: String,
+    val overrides: UiVariantOverrides,
+)
+
+object VariantCodec {
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    fun parseOverrides(raw: String?): UiVariantOverrides {
+        if (raw.isNullOrBlank()) return UiVariantOverrides()
+        return runCatching { json.decodeFromString<UiVariantOverrides>(raw) }
+            .getOrDefault(UiVariantOverrides())
+    }
+
+    fun serializeOverrides(overrides: UiVariantOverrides): String =
+        json.encodeToString(overrides)
+
+    fun parseSavedThemes(raw: String?): List<SavedCustomTheme> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return runCatching { json.decodeFromString<List<SavedCustomTheme>>(raw) }
+            .getOrDefault(emptyList())
+    }
+
+    fun serializeSavedThemes(themes: List<SavedCustomTheme>): String =
+        json.encodeToString(themes)
+
+    fun addTheme(
+        existing: List<SavedCustomTheme>,
+        name: String,
+        baseStyleName: String,
+        overrides: UiVariantOverrides,
+        id: String,
+    ): List<SavedCustomTheme> {
+        val trimmed = name.trim().take(28)
+        if (trimmed.isEmpty()) return existing
+        val entry = SavedCustomTheme(
+            id = id,
+            name = trimmed,
+            baseStyleName = baseStyleName,
+            overrides = overrides,
+        )
+        return (listOf(entry) + existing.filterNot { it.name.equals(trimmed, ignoreCase = true) })
+            .take(12)
+    }
+
+    fun deleteTheme(existing: List<SavedCustomTheme>, id: String): List<SavedCustomTheme> =
+        existing.filterNot { it.id == id }
+}

@@ -20,11 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -57,6 +52,7 @@ import androidx.navigation.navDeepLink
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.ui.favourites.FavouritesScreen
 import com.kukilabu.ui.library.LibraryScreen
 import com.kukilabu.ui.reader.ReaderScreen
@@ -65,12 +61,15 @@ import com.kukilabu.ui.setlists.SetlistDetailScreen
 import com.kukilabu.ui.setlists.SetlistsScreen
 import com.kukilabu.ui.settings.FontStudioScreen
 import com.kukilabu.ui.settings.SettingsScreen
+import com.kukilabu.ui.settings.StyleCustomizerScreen
 import com.kukilabu.ui.settings.UiStyleStudioScreen
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.DockKind
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalHazeState
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import dev.chrisbanes.haze.HazeState
@@ -83,6 +82,7 @@ object Routes {
     const val FAVOURITES = "favourites"
     const val SETTINGS = "settings"
     const val UI_STYLE_STUDIO = "settings/ui-style-studio"
+    const val STYLE_CUSTOMIZER = "settings/style-customizer"
     const val FONT_STUDIO = "settings/font-studio"
     const val SETLISTS = "setlists"
     const val SETLIST = "setlist/{setlistId}"
@@ -106,11 +106,12 @@ fun AppNav(
         val link = deepLinkIntent ?: return@LaunchedEffect
         if (nav.handleDeepLink(link)) onDeepLinkConsumed()
     }
+    val icons = LocalAppIcons.current
     val tabs = listOf(
-        Tab(Routes.LIBRARY, R.string.tab_library, Icons.Filled.LibraryMusic),
-        Tab(Routes.SEARCH, R.string.tab_search, Icons.Filled.Search),
-        Tab(Routes.FAVOURITES, R.string.tab_favourites, Icons.Filled.Favorite),
-        Tab(Routes.SETTINGS, R.string.tab_settings, Icons.Filled.Settings),
+        Tab(Routes.LIBRARY, R.string.tab_library, icons.library),
+        Tab(Routes.SEARCH, R.string.tab_search, icons.search),
+        Tab(Routes.FAVOURITES, R.string.tab_favourites, icons.favourites),
+        Tab(Routes.SETTINGS, R.string.tab_settings, icons.settings),
     )
     val entry by nav.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
@@ -201,6 +202,14 @@ fun AppNav(
                     }
                     composable(Routes.UI_STYLE_STUDIO) {
                         UiStyleStudioScreen(
+                            container = container,
+                            settings = settings,
+                            onBack = { nav.popBackStack() },
+                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
+                        )
+                    }
+                    composable(Routes.STYLE_CUSTOMIZER) {
+                        StyleCustomizerScreen(
                             container = container,
                             settings = settings,
                             onBack = { nav.popBackStack() },
@@ -322,6 +331,7 @@ private fun DockTabRow(
     onSelectTab: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val iconOnly = LocalUiVariants.current.dockStyle == DockStyleOverride.ICON_ONLY
     val activeItemShape: Shape = when (style.dockKind) {
         DockKind.SWISS_TECH -> RoundedCornerShape(2.dp)
         DockKind.BRUTAL_BOX -> RoundedCornerShape(6.dp)
@@ -358,7 +368,7 @@ private fun DockTabRow(
                     .clip(activeItemShape)
                     .then(activeBgMod)
                     .clickable(role = Role.Tab) { onSelectTab(tab.route) }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = if (iconOnly) 10.dp else 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 // Linear Dark top glowing indicator line
@@ -377,7 +387,7 @@ private fun DockTabRow(
                         imageVector = tab.icon,
                         contentDescription = labelText,
                         tint = activeTint,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(if (iconOnly) 22.dp else 20.dp),
                     )
                     if (selected && style.accentDot != null) {
                         Box(
@@ -388,16 +398,18 @@ private fun DockTabRow(
                         )
                     }
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = labelText,
-                    fontSize = 11.sp,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                    color = activeTint,
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (!iconOnly) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = labelText,
+                        fontSize = 11.sp,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        color = activeTint,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 // AMOLED Cyber-Mint neon underline
                 if (selected && style.dockKind == DockKind.CYBER_CHAMFER) {
                     Spacer(Modifier.height(2.dp))

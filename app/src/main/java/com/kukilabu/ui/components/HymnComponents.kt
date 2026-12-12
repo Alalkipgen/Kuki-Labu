@@ -41,10 +41,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.BadgeKind
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.bentoTileColors
@@ -64,6 +67,18 @@ fun HymnListRow(
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val style = LocalAppStyle.current
+    val icons = LocalAppIcons.current
+    val density = LocalUiVariants.current.listDensity
+    val rowVerticalPad = when (density) {
+        ListDensityVariant.COMPACT -> 6.dp
+        ListDensityVariant.BALANCED -> 10.dp
+        ListDensityVariant.COZY -> 15.dp
+    }
+    val flatVerticalPad = when (density) {
+        ListDensityVariant.COMPACT -> 8.dp
+        ListDensityVariant.BALANCED -> 12.dp
+        ListDensityVariant.COZY -> 16.dp
+    }
 
     // Nordic Zen: Cardless serene editorial book row with refined hairline divider
     if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
@@ -76,7 +91,7 @@ fun HymnListRow(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 12.dp),
+                    .padding(horizontal = 6.dp, vertical = flatVerticalPad),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -108,7 +123,7 @@ fun HymnListRow(
                     trailingContent()
                 } else {
                     Icon(
-                        imageVector = Icons.Filled.ChevronRight,
+                        imageVector = icons.chevronRight,
                         contentDescription = null,
                         tint = style.badgeText.copy(alpha = 0.55f),
                         modifier = Modifier.size(16.dp),
@@ -150,7 +165,7 @@ fun HymnListRow(
                     borderColor = style.cardBorder,
                 )
                 .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = rowVerticalPad),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HymnNumberBadge(style = style, number = hymn.number)
@@ -177,7 +192,7 @@ fun HymnListRow(
                 trailingContent()
             } else {
                 Icon(
-                    imageVector = Icons.Filled.ChevronRight,
+                    imageVector = icons.chevronRight,
                     contentDescription = null,
                     tint = if (style.surfaceKind == SurfaceKind.BRUTAL) {
                         Color(0xFF111111)

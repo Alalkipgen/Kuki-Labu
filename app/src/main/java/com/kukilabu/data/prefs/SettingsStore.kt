@@ -10,7 +10,10 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.CollectionsCodec
+import com.kukilabu.domain.SavedCustomTheme
 import com.kukilabu.domain.SongCollection
+import com.kukilabu.domain.UiVariantOverrides
+import com.kukilabu.domain.VariantCodec
 import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -86,6 +89,10 @@ data class UserSettings(
     val perSongAutoScrollSec: Map<String, Int> = emptyMap(),
     /** User-created collections / mood tags. */
     val collections: List<SongCollection> = emptyList(),
+    /** Layer 2: User-customized UI variant overrides layered on top of [uiStyle]. */
+    val variantOverrides: UiVariantOverrides = UiVariantOverrides(),
+    /** Saved custom themes combining a base [UiStyle] with [UiVariantOverrides]. */
+    val savedCustomThemes: List<SavedCustomTheme> = emptyList(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -105,6 +112,8 @@ class SettingsStore(private val context: Context) {
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
         val perSongAutoScroll = stringPreferencesKey("per_song_auto_scroll")
         val collections = stringPreferencesKey("collections")
+        val variantOverrides = stringPreferencesKey("ui_variant_overrides")
+        val savedCustomThemes = stringPreferencesKey("saved_custom_themes")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -128,11 +137,54 @@ class SettingsStore(private val context: Context) {
             autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 5),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
             collections = CollectionsCodec.parse(p[Keys.collections]),
+            variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
+            savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),
         )
     }
 
     suspend fun setUiStyle(style: UiStyle) =
         context.dataStore.edit { it[Keys.uiStyle] = style.name }
+
+    /** Select one of the 12 curated presets and clear custom variant overrides. */
+    suspend fun selectPresetStyle(style: UiStyle) =
+        context.dataStore.edit {
+            it[Keys.uiStyle] = style.name
+            it.remove(Keys.variantOverrides)
+        }
+
+    suspend fun updateVariantOverrides(transform: (UiVariantOverrides) -> UiVariantOverrides) =
+        context.dataStore.edit { p ->
+            val current = VariantCodec.parseOverrides(p[Keys.variantOverrides])
+            p[Keys.variantOverrides] = VariantCodec.serializeOverrides(transform(current))
+        }
+
+    suspend fun resetVariantOverrides() =
+        context.dataStore.edit { it.remove(Keys.variantOverrides) }
+
+    suspend fun saveCustomTheme(name: String, baseStyle: UiStyle, overrides: UiVariantOverrides) =
+        context.dataStore.edit { p ->
+            val current = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes])
+            val nextId = "theme_${System.currentTimeMillis()}"
+            val updated = VariantCodec.addTheme(current, name, baseStyle.name, overrides, nextId)
+            p[Keys.savedCustomThemes] = VariantCodec.serializeSavedThemes(updated)
+        }
+
+    suspend fun applyCustomTheme(theme: SavedCustomTheme) =
+        context.dataStore.edit { p ->
+            val resolvedStyle = runCatching { UiStyle.valueOf(theme.baseStyleName) }
+                .getOrDefault(UiStyle.LIQUID_GLASS)
+            p[Keys.uiStyle] = resolvedStyle.name
+            p[Keys.variantOverrides] = VariantCodec.serializeOverrides(theme.overrides)
+            if (p[Keys.theme] == ThemeChoice.DYNAMIC.name) {
+                p[Keys.theme] = ThemeChoice.SYSTEM.name
+            }
+        }
+
+    suspend fun deleteCustomTheme(id: String) =
+        context.dataStore.edit { p ->
+            val current = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes])
+            p[Keys.savedCustomThemes] = VariantCodec.serializeSavedThemes(VariantCodec.deleteTheme(current, id))
+        }
 
     suspend fun setTheme(theme: ThemeChoice) =
         context.dataStore.edit { it[Keys.theme] = theme.name }
