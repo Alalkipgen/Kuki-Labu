@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/kuki-labu-logo-512.png" alt="Kuki-Labu logo" width="160"></p>
+
 # Kuki-Labu
 
 A free, offline-first Kuki (Thadou) hymn book for Android.
