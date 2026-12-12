@@ -116,4 +116,24 @@ class AppUpdateModelsTest {
         // Already on 0.2.0 -> no update
         assertNull(GitHubReleaseParser.findCandidate(json, "0.2.0"))
     }
+
+    @Test
+    fun displayLabel_neverInventsAVersion() {
+        assertEquals("v0.2.0", ReleaseVersion.displayLabel("0.2.0"))
+        assertEquals("v0.0.0-dev", ReleaseVersion.displayLabel("0.0.0-dev"))
+        assertEquals("unknown", ReleaseVersion.displayLabel("unknown"))
+    }
+
+    @Test
+    fun releaseVersionCode_matchesTheReleaseWorkflowFormula() {
+        // release.yml and app/build.gradle.kts derive versionCode as
+        // MAJOR*10000 + MINOR*100 + PATCH; the parser's bounds (major <= 999,
+        // minor/patch <= 99) keep that strictly increasing with the version.
+        fun code(v: ReleaseVersion) = v.major * 10000 + v.minor * 100 + v.patch
+        val ordered = listOf("0.1.0", "0.2.0", "0.2.99", "0.99.0", "1.0.0", "999.99.99")
+            .map { ReleaseVersion.parse(it)!! }
+        ordered.zipWithNext { a, b -> assertTrue("$a < $b", code(a) < code(b)) }
+        assertEquals(200, code(ReleaseVersion.parse("v0.2.0")!!))
+        assertNull(ReleaseVersion.parse("v0.2.100"))
+    }
 }

@@ -22,6 +22,19 @@ val keystoreProps = Properties().apply {
 fun signingValue(propKey: String, envKey: String): String? =
     keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
 
+// The app version comes from the release tag: release.yml passes
+// -PappVersionName=X.Y.Z (from tag vX.Y.Z) and the code is derived as
+// X*10000 + Y*100 + Z, the same shape the in-app updater parses. Local
+// builds without the property are 0.0.0 (code 1; debug shows 0.0.0-dev),
+// so they can never pass for a published release (docs/DECISIONS.md D-29).
+val appVersionName: String = providers.gradleProperty("appVersionName").orNull ?: "0.0.0"
+val appVersionCode: Int = run {
+    val m = Regex("""(0|[1-9]\d{0,2})\.(0|[1-9]\d?)\.(0|[1-9]\d?)""").matchEntire(appVersionName)
+        ?: throw GradleException("appVersionName '$appVersionName' is not MAJOR.MINOR.PATCH")
+    val (major, minor, patch) = m.destructured
+    maxOf(1, major.toInt() * 10000 + minor.toInt() * 100 + patch.toInt())
+}
+
 android {
     namespace = "com.kukilabu.app"
     compileSdk {
@@ -34,8 +47,8 @@ android {
         applicationId = "com.kukilabu.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

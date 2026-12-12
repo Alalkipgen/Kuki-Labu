@@ -181,3 +181,22 @@ docs/PLAN.md §2.
   `PackReimportInstrumentedTest` and the hash checks in
   `tool/test_release_rule.py`. An empty library now says that no hymn
   books are available yet instead of showing a blank list.
+
+- **D-29 (2026-12-12)** Release builds take their version from the tag.
+  Only `vMAJOR.MINOR.PATCH` tags release (the shape the in-app updater
+  parses: major ≤ 999, minor/patch ≤ 99); `versionName` is the tag
+  without `v` and `versionCode` = MAJOR×10000 + MINOR×100 + PATCH, passed
+  as `-PappVersionName`. Local builds without it are `0.0.0` (code 1;
+  debug `0.0.0-dev`), so a hand-built APK never passes for a published
+  release, and Settings shows the installed version or "unknown" instead
+  of a hard-coded fallback. Before publishing, release.yml checks the
+  APK's package (`com.kukilabu.app`), version, and signing certificate;
+  the expected certificate SHA-256 is the repository variable
+  `RELEASE_CERT_SHA256`, which only the owner can confirm — until it is
+  set, the release job prints the digest and stops. The job also checks
+  that the top CHANGELOG section is the tagged version, strips
+  whitespace from the base64 keystore secret, fails early on a missing
+  signing secret, runs the validated Gradle wrapper instead of the
+  runner's Gradle, pins its actions by commit SHA, and declares
+  `permissions: contents: write`.
+

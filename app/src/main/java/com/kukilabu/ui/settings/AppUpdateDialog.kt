@@ -53,6 +53,7 @@ import com.kukilabu.data.update.UpdateCheckResult
 import com.kukilabu.data.update.UpdateDownloadResult
 import com.kukilabu.domain.FoundUpdate
 import com.kukilabu.domain.GitHubReleaseParser
+import com.kukilabu.domain.ReleaseVersion
 import com.kukilabu.ui.components.StyledDialogSurface
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -188,7 +189,7 @@ fun AppUpdateDialog(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "Installed: v$currentVersionName",
+                    text = "Installed: ${ReleaseVersion.displayLabel(currentVersionName)}",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -229,7 +230,7 @@ fun AppUpdateDialog(
                         modifier = Modifier.size(22.dp),
                     )
                     Text(
-                        text = "You're up to date (v$currentVersionName).",
+                        text = "You're up to date (${ReleaseVersion.displayLabel(currentVersionName)}).",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
