@@ -1327,7 +1327,10 @@ fun ReaderScreen(
                             val snapped = ((v / 5f).roundToInt() * 5)
                                 .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
                             durationSec = snapped
-                            scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, snapped) }
+                        },
+                        onValueChangeFinished = {
+                            val chosen = durationSec
+                            scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, chosen) }
                         },
                         valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
                         modifier = Modifier.weight(1f),
