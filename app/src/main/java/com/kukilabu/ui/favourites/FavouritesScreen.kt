@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -126,7 +127,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
     LaunchedEffect(keys) { vm.loadRows(keys) }
 
     val style = LocalAppStyle.current
-    Column(Modifier.fillMaxSize().background(style.canvasBg).padding(horizontal = 14.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxSize().background(Color.Transparent).padding(horizontal = 14.dp, vertical = 12.dp)) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             SegmentedButton(
                 selected = segment == 0,
