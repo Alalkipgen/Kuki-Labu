@@ -1,0 +1,344 @@
+package com.kukilabu.ui.theme
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
+
+/** Returns the proper geometric shape for the active UI style (rounded, sharp, or cyber chamfered). */
+fun styleCardShape(style: AppStyleSpec, radius: Dp = style.cardRadius): Shape =
+    when (style.surfaceKind) {
+        SurfaceKind.CYBER_CUT -> CutCornerShape(radius)
+        else -> RoundedCornerShape(radius)
+    }
+
+/**
+ * Rich, bespoke ambient canvas drawn behind the app content.
+ * Marked as a HazeSource by the caller so Liquid Glass & Spatial Dark Glass
+ * refract and blur the glowing ambient orbs in real time.
+ */
+@Composable
+fun AmbientStyleBackdrop(
+    style: AppStyleSpec,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(style.canvasBg),
+    ) {
+        when (style.backdropKind) {
+            BackdropKind.LIQUID_MESH -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    // Base airy sky-ice gradient
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color(0xFFDCEBFF),
+                                Color(0xFFEAF3FF),
+                                Color(0xFFF3EBFF),
+                                Color(0xFFE3F4FF),
+                            ),
+                        ),
+                    )
+                    // Luminous floating orbs that shine & refract through Haze Liquid Glass cards
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x9938BDF8), Color(0x0038BDF8)),
+                            center = Offset(w * 0.14f, h * 0.08f),
+                            radius = w * 0.65f,
+                        ),
+                        center = Offset(w * 0.14f, h * 0.08f),
+                        radius = w * 0.65f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x88818CF8), Color(0x00818CF8)),
+                            center = Offset(w * 0.88f, h * 0.24f),
+                            radius = w * 0.60f,
+                        ),
+                        center = Offset(w * 0.88f, h * 0.24f),
+                        radius = w * 0.60f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x8022D3EE), Color(0x0022D3EE)),
+                            center = Offset(w * 0.20f, h * 0.62f),
+                            radius = w * 0.58f,
+                        ),
+                        center = Offset(w * 0.20f, h * 0.62f),
+                        radius = w * 0.58f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x77C084FC), Color(0x00C084FC)),
+                            center = Offset(w * 0.82f, h * 0.86f),
+                            radius = w * 0.62f,
+                        ),
+                        center = Offset(w * 0.82f, h * 0.86f),
+                        radius = w * 0.62f,
+                    )
+                }
+            }
+
+            BackdropKind.SPATIAL_AURORA -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    val h = size.height
+                    drawRect(Color(0xFF040814))
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0xAA0284C7), Color(0x000284C7)),
+                            center = Offset(w * 0.18f, h * 0.12f),
+                            radius = w * 0.70f,
+                        ),
+                        center = Offset(w * 0.18f, h * 0.12f),
+                        radius = w * 0.70f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x997C3AED), Color(0x007C3AED)),
+                            center = Offset(w * 0.88f, h * 0.36f),
+                            radius = w * 0.65f,
+                        ),
+                        center = Offset(w * 0.88f, h * 0.36f),
+                        radius = w * 0.65f,
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x8006B6D4), Color(0x0006B6D4)),
+                            center = Offset(w * 0.22f, h * 0.82f),
+                            radius = w * 0.65f,
+                        ),
+                        center = Offset(w * 0.22f, h * 0.82f),
+                        radius = w * 0.65f,
+                    )
+                }
+            }
+
+            BackdropKind.LINEAR_AURA -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    drawRect(Color(0xFF0A0B0F))
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x405E6AD2), Color(0x005E6AD2)),
+                            center = Offset(w * 0.5f, 0f),
+                            radius = w * 0.95f,
+                        ),
+                        center = Offset(w * 0.5f, 0f),
+                        radius = w * 0.95f,
+                    )
+                }
+            }
+
+            BackdropKind.SPOTIFY_WASH -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colorStops = arrayOf(
+                                0.0f to Color(0xFF0E4F55),
+                                0.28f to Color(0xFF122729),
+                                0.55f to Color(0xFF121212),
+                                1.0f to Color(0xFF121212),
+                            ),
+                        ),
+                    )
+                }
+            }
+
+            BackdropKind.SWISS_DOTS -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawRect(Color(0xFFF6F6F3))
+                    val step = 16.dp.toPx()
+                    val dotRadius = 1.dp.toPx()
+                    val maxY = (size.height * 0.30f).coerceAtLeast(220.dp.toPx())
+                    var y = step
+                    while (y < maxY) {
+                        var x = step
+                        while (x < size.width) {
+                            drawCircle(
+                                color = Color(0x18111111),
+                                radius = dotRadius,
+                                center = Offset(x, y),
+                            )
+                            x += step
+                        }
+                        y += step
+                    }
+                }
+            }
+
+            BackdropKind.AMOLED_GLOW -> {
+                Canvas(Modifier.fillMaxSize()) {
+                    val w = size.width
+                    drawRect(Color.Black)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0x3300F5A0), Color(0x0000F5A0)),
+                            center = Offset(w * 0.5f, 0f),
+                            radius = w * 0.85f,
+                        ),
+                        center = Offset(w * 0.5f, 0f),
+                        radius = w * 0.85f,
+                    )
+                }
+            }
+
+            BackdropKind.SOLID -> Unit
+        }
+    }
+}
+
+/**
+ * Applies real-time Haze 2.2.0 frosted glass blur + diagonal specular refraction border
+ * when the active style is a Glass style, or clean dual-shadow Clay / Linear sheen / standard fills.
+ */
+@Composable
+fun Modifier.applyGlassOrStyleSurface(
+    style: AppStyleSpec,
+    shape: Shape,
+    hazeState: HazeState? = LocalHazeState.current,
+    fillColor: Color = style.cardBg,
+    borderWidth: Dp = style.cardBorderWidth,
+    borderColor: Color = style.cardBorder,
+    cornerRadiusForClay: Dp = style.cardRadius,
+): Modifier {
+    val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius) {
+        HazeBlurStyle {
+            blurRadius(style.glassBlurRadius)
+            noiseFactor(0.06f)
+            backgroundColor(style.canvasBg)
+            colorEffects(listOf(HazeColorEffect.tint(style.glassTint)))
+        }
+    }
+
+    return when (style.surfaceKind) {
+        SurfaceKind.GLASS -> {
+            val specularRim = Brush.linearGradient(
+                colors = if (style.isDark) {
+                    listOf(
+                        Color(0xCCBAE6FD),
+                        Color(0x227DD3FC),
+                        Color(0x77A855F7),
+                    )
+                } else {
+                    listOf(
+                        Color(0xF5FFFFFF),
+                        Color(0x33FFFFFF),
+                        Color(0xAAFFFFFF),
+                    )
+                },
+            )
+            val sheen = Brush.verticalGradient(
+                colors = if (style.isDark) {
+                    listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
+                } else {
+                    listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
+                },
+            )
+            this
+                .clip(shape)
+                .then(
+                    if (hazeState != null) {
+                        Modifier.hazeBlur(
+                            input = HazeInput.Sources(hazeState),
+                            style = glassBlurStyle,
+                        )
+                    } else {
+                        Modifier.background(fillColor)
+                    },
+                )
+                .background(sheen)
+                .border(borderWidth, specularRim, shape)
+        }
+
+        SurfaceKind.CLAY -> {
+            // True 3D Dual-Shadow Claymorphism: bright top-left highlight + soft bottom-right shadow
+            this
+                .drawBehind {
+                    val cr = CornerRadius(cornerRadiusForClay.toPx(), cornerRadiusForClay.toPx())
+                    val offsetPx = 3.dp.toPx()
+                    drawRoundRect(
+                        color = Color(0xD9FFFFFF),
+                        topLeft = Offset(-offsetPx, -offsetPx),
+                        size = size,
+                        cornerRadius = cr,
+                        style = Fill,
+                    )
+                    drawRoundRect(
+                        color = Color(0x3664748B),
+                        topLeft = Offset(offsetPx, offsetPx),
+                        size = size,
+                        cornerRadius = cr,
+                        style = Fill,
+                    )
+                }
+                .clip(shape)
+                .background(fillColor)
+                .border(1.dp, Color(0xCCFFFFFF), shape)
+        }
+
+        SurfaceKind.LINEAR_SHEEN -> {
+            val topSheenBorder = Brush.verticalGradient(
+                colors = listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
+            )
+            this
+                .clip(shape)
+                .background(fillColor)
+                .border(1.dp, topSheenBorder, shape)
+        }
+
+        SurfaceKind.CYBER_CUT -> {
+            this
+                .clip(shape)
+                .background(fillColor)
+                .border(1.dp, borderColor, shape)
+        }
+
+        else -> {
+            this
+                .clip(shape)
+                .background(fillColor)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(borderWidth, borderColor, shape) else Modifier)
+        }
+    }
+}
+
+/** Cycling pastel colors for Bento Vibrant & Neo-Brutal Pop number tiles so lists feel dynamic. */
+fun bentoTileColors(index: Int): Pair<Color, Color> = when (index % 4) {
+    0 -> Color(0xFFFFE4E6) to Color(0xFFBE123C) // Coral Rose
+    1 -> Color(0xFFEDE9FE) to Color(0xFF6D28D9) // Electric Violet
+    2 -> Color(0xFFCCFBF1) to Color(0xFF0F766E) // Fresh Teal
+    else -> Color(0xFFFEF3C7) to Color(0xFFB45309) // Warm Amber
+}
+
+fun brutalTileBg(index: Int): Color = when (index % 4) {
+    0 -> Color(0xFFFFE500) // Acid Yellow
+    1 -> Color(0xFF86EFAC) // Pop Mint
+    2 -> Color(0xFFFF90E8) // Pop Pink
+    else -> Color(0xFF7DD3FC) // Pop Sky
+}

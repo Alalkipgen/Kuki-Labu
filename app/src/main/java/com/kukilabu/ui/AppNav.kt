@@ -1,36 +1,44 @@
 package com.kukilabu.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,7 +64,16 @@ import com.kukilabu.ui.search.SearchScreen
 import com.kukilabu.ui.setlists.SetlistDetailScreen
 import com.kukilabu.ui.setlists.SetlistsScreen
 import com.kukilabu.ui.settings.SettingsScreen
+import com.kukilabu.ui.theme.AmbientStyleBackdrop
+import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.DockKind
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalHazeState
+import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 object Routes {
     const val LIBRARY = "library"
@@ -95,149 +112,279 @@ fun AppNav(
     val currentRoute = entry?.destination?.route
     val showTabs = currentRoute in tabs.map { it.route }
     val style = LocalAppStyle.current
+    val backdropHazeState = rememberHazeState()
 
-    Scaffold(
-        containerColor = style.canvasBg,
-        bottomBar = {
-            if (showTabs) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                ) {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(26.dp),
-                        color = style.navBg,
-                        border = BorderStroke(style.cardBorderWidth, style.navBorder),
-                        shadowElevation = 6.dp,
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            tabs.forEach { tab ->
-                                val selected = currentRoute == tab.route
-                                val labelText = stringResource(tab.label)
-                                Column(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(if (selected) style.navActiveBg else androidx.compose.ui.graphics.Color.Transparent)
-                                        .clickable(role = Role.Tab) {
-                                            nav.navigate(tab.route) {
-                                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        }
-                                        .padding(vertical = 6.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) {
-                                    Box(contentAlignment = Alignment.TopEnd) {
-                                        Icon(
-                                            imageVector = tab.icon,
-                                            contentDescription = labelText,
-                                            tint = if (selected) style.navActiveTint else style.navInactiveTint,
-                                            modifier = Modifier.size(20.dp),
-                                        )
-                                        if (selected && style.accentDot != null) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(5.dp)
-                                                    .clip(CircleShape)
-                                                    .background(style.accentDot),
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = labelText,
-                                        fontSize = 11.sp,
-                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                        color = if (selected) style.navActiveTint else style.navInactiveTint,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Full-screen per-style ambient backdrop (mesh orbs, aurora, gradient wash, dot-matrix)
+        AmbientStyleBackdrop(
+            style = style,
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(backdropHazeState),
+        )
+
+        CompositionLocalProvider(LocalHazeState provides backdropHazeState) {
+            Scaffold(
+                containerColor = Color.Transparent,
+                bottomBar = {
+                    if (showTabs) {
+                        StyledBottomDock(
+                            style = style,
+                            hazeState = backdropHazeState,
+                            tabs = tabs,
+                            currentRoute = currentRoute,
+                            onSelectTab = { route ->
+                                nav.navigate(route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
                                 }
-                            }
-                        }
+                            },
+                        )
+                    }
+                },
+            ) { padding ->
+                NavHost(
+                    navController = nav,
+                    startDestination = Routes.LIBRARY,
+                    modifier = Modifier.padding(padding),
+                ) {
+                    composable(Routes.LIBRARY) {
+                        LibraryScreen(
+                            container,
+                            onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                            onOpenSetlists = { nav.navigate(Routes.SETLISTS) },
+                        )
+                    }
+                    composable(Routes.SETLISTS) {
+                        SetlistsScreen(
+                            container,
+                            onBack = { nav.popBackStack() },
+                            onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
+                        )
+                    }
+                    composable(
+                        Routes.SETLIST,
+                        arguments = listOf(navArgument("setlistId") { type = NavType.LongType }),
+                    ) { backStack ->
+                        val setlistId = backStack.arguments?.getLong("setlistId") ?: return@composable
+                        SetlistDetailScreen(
+                            container,
+                            setlistId,
+                            onBack = { nav.popBackStack() },
+                            onPlayEntry = { b, n -> nav.navigate(Routes.reader(b, n, setlistId)) },
+                        )
+                    }
+                    composable(
+                        Routes.SEARCH,
+                        deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
+                    ) {
+                        SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                    }
+                    composable(
+                        Routes.FAVOURITES,
+                        deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
+                    ) {
+                        FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                    }
+                    composable(Routes.SETTINGS) {
+                        SettingsScreen(container, settings)
+                    }
+                    composable(
+                        Routes.READER,
+                        arguments = listOf(
+                            navArgument("bookId") { type = NavType.StringType },
+                            navArgument("number") { type = NavType.IntType },
+                            navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
+                        ),
+                    ) { backStack ->
+                        val bookId = backStack.arguments?.getString("bookId") ?: return@composable
+                        val number = backStack.arguments?.getInt("number") ?: return@composable
+                        val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
+                        ReaderScreen(
+                            container,
+                            settings,
+                            bookId,
+                            number,
+                            setlistId = setlistId,
+                            onBack = { nav.popBackStack() },
+                            onOpenHymn = { b, n ->
+                                nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
+                                    popUpTo(Routes.READER) { inclusive = true }
+                                }
+                            },
+                        )
                     }
                 }
             }
-        },
-    ) { padding ->
-        NavHost(navController = nav, startDestination = Routes.LIBRARY, modifier = Modifier.padding(padding)) {
-            composable(Routes.LIBRARY) {
-                LibraryScreen(
-                    container,
-                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                    onOpenSetlists = { nav.navigate(Routes.SETLISTS) },
-                )
-            }
-            composable(Routes.SETLISTS) {
-                SetlistsScreen(
-                    container,
-                    onBack = { nav.popBackStack() },
-                    onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
-                )
-            }
-            composable(
-                Routes.SETLIST,
-                arguments = listOf(navArgument("setlistId") { type = NavType.LongType }),
-            ) { backStack ->
-                val setlistId = backStack.arguments?.getLong("setlistId") ?: return@composable
-                SetlistDetailScreen(
-                    container,
-                    setlistId,
-                    onBack = { nav.popBackStack() },
-                    onPlayEntry = { b, n -> nav.navigate(Routes.reader(b, n, setlistId)) },
-                )
-            }
-            composable(
-                Routes.SEARCH,
-                deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
-            ) {
-                SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
-            }
-            composable(
-                Routes.FAVOURITES,
-                deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
-            ) {
-                FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
-            }
-            composable(Routes.SETTINGS) {
-                SettingsScreen(container, settings)
-            }
-            composable(
-                Routes.READER,
-                arguments = listOf(
-                    navArgument("bookId") { type = NavType.StringType },
-                    navArgument("number") { type = NavType.IntType },
-                    navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
+        }
+    }
+}
+
+@Composable
+private fun StyledBottomDock(
+    style: AppStyleSpec,
+    hazeState: HazeState,
+    tabs: List<Tab>,
+    currentRoute: String?,
+    onSelectTab: (String) -> Unit,
+) {
+    if (style.dockKind == DockKind.FLAT_EDITORIAL) {
+        // Nordic Zen: serene full-width editorial bottom bar with top hairline
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(style.navBg)
+                .navigationBarsPadding(),
+        ) {
+            HorizontalDivider(thickness = 0.75.dp, color = style.navBorder)
+            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
+        }
+        return
+    }
+
+    val dockShape: Shape = when (style.dockKind) {
+        DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
+        DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
+        DockKind.CYBER_CHAMFER -> CutCornerShape(12.dp)
+        DockKind.LINEAR_SLIM -> RoundedCornerShape(14.dp)
+        else -> RoundedCornerShape(28.dp)
+    }
+    val dockRadius = when (style.dockKind) {
+        DockKind.SWISS_TECH -> 4.dp
+        DockKind.BRUTAL_BOX -> 8.dp
+        DockKind.CYBER_CHAMFER -> 12.dp
+        DockKind.LINEAR_SLIM -> 14.dp
+        else -> 28.dp
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+    ) {
+        if (style.brutalShadow != null) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(x = 3.5.dp, y = 3.5.dp)
+                    .clip(dockShape)
+                    .background(style.brutalShadow),
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .applyGlassOrStyleSurface(
+                    style = style,
+                    shape = dockShape,
+                    hazeState = hazeState,
+                    fillColor = style.navBg,
+                    borderWidth = style.cardBorderWidth,
+                    borderColor = style.navBorder,
+                    cornerRadiusForClay = dockRadius,
                 ),
-            ) { backStack ->
-                val bookId = backStack.arguments?.getString("bookId") ?: return@composable
-                val number = backStack.arguments?.getInt("number") ?: return@composable
-                val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
-                ReaderScreen(
-                    container,
-                    settings,
-                    bookId,
-                    number,
-                    setlistId = setlistId,
-                    onBack = { nav.popBackStack() },
-                    onOpenHymn = { b, n ->
-                        nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
-                            popUpTo(Routes.READER) { inclusive = true }
-                        }
-                    },
+        ) {
+            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
+        }
+    }
+}
+
+@Composable
+private fun DockTabRow(
+    style: AppStyleSpec,
+    tabs: List<Tab>,
+    currentRoute: String?,
+    onSelectTab: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val activeItemShape: Shape = when (style.dockKind) {
+        DockKind.SWISS_TECH -> RoundedCornerShape(2.dp)
+        DockKind.BRUTAL_BOX -> RoundedCornerShape(6.dp)
+        DockKind.CYBER_CHAMFER -> CutCornerShape(8.dp)
+        DockKind.LINEAR_SLIM -> RoundedCornerShape(10.dp)
+        else -> RoundedCornerShape(22.dp)
+    }
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        tabs.forEach { tab ->
+            val selected = currentRoute == tab.route
+            val labelText = stringResource(tab.label)
+            val activeBgMod = when {
+                !selected -> Modifier
+                style.surfaceKind == SurfaceKind.BENTO -> Modifier.background(
+                    Brush.horizontalGradient(listOf(style.heroStart, style.heroEnd)),
                 )
+                style.dockKind == DockKind.BRUTAL_BOX -> Modifier
+                    .background(style.navActiveBg)
+                    .border(1.5.dp, style.cardBorder, activeItemShape)
+                else -> Modifier.background(style.navActiveBg)
+            }
+            val activeTint = if (selected && style.surfaceKind == SurfaceKind.BENTO) Color.White
+            else if (selected) style.navActiveTint
+            else style.navInactiveTint
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(activeItemShape)
+                    .then(activeBgMod)
+                    .clickable(role = Role.Tab) { onSelectTab(tab.route) }
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // Linear Dark top glowing indicator line
+                if (selected && style.dockKind == DockKind.LINEAR_SLIM) {
+                    Box(
+                        modifier = Modifier
+                            .width(20.dp)
+                            .height(2.dp)
+                            .clip(CircleShape)
+                            .background(style.navActiveTint),
+                    )
+                    Spacer(Modifier.height(3.dp))
+                }
+                Box(contentAlignment = Alignment.TopEnd) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = labelText,
+                        tint = activeTint,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    if (selected && style.accentDot != null) {
+                        Box(
+                            modifier = Modifier
+                                .size(5.dp)
+                                .clip(CircleShape)
+                                .background(style.accentDot),
+                        )
+                    }
+                }
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = labelText,
+                    fontSize = 11.sp,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    color = activeTint,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                // AMOLED Cyber-Mint neon underline
+                if (selected && style.dockKind == DockKind.CYBER_CHAMFER) {
+                    Spacer(Modifier.height(2.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(18.dp)
+                            .height(2.dp)
+                            .background(style.navActiveTint),
+                    )
+                }
             }
         }
     }
