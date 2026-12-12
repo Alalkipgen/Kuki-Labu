@@ -179,6 +179,8 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                 segment = idx
                 if (idx != 1) activeCollectionId = null
             },
+            compact = true,
+            modifier = Modifier.padding(horizontal = 10.dp),
         )
 
         if (segment == 1 && activeCollection == null) {
@@ -363,7 +365,7 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
                                     shape = RoundedCornerShape(50),
                                 )
                                 .clickable { selectedBookFilter = id }
-                                .padding(horizontal = 12.dp, vertical = 5.dp),
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 text = label,

@@ -104,7 +104,7 @@ data class UserSettings(
     /** Default total duration (seconds) for Reader custom-time auto-scroll. */
     val autoScrollDurationSec: Int = AutoScrollMath.DEFAULT_DURATION_SEC,
     /** Intro countdown delay (seconds) before auto-scroll starts moving. */
-    val autoScrollDelaySec: Int = 5,
+    val autoScrollDelaySec: Int = 0,
     /** Per-song saved auto-scroll durations keyed by `bookId:number`. */
     val perSongAutoScrollSec: Map<String, Int> = emptyMap(),
     /** User-created collections / mood tags. */
@@ -166,7 +166,7 @@ class SettingsStore(private val context: Context) {
             autoScrollDurationSec = AutoScrollMath.clampDurationSec(
                 p[Keys.autoScrollDurationSec] ?: AutoScrollMath.DEFAULT_DURATION_SEC,
             ),
-            autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 5),
+            autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 0),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
             collections = CollectionsCodec.parse(p[Keys.collections]),
             variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
@@ -201,6 +201,23 @@ class SettingsStore(private val context: Context) {
 
     suspend fun resetVariantOverrides() =
         context.dataStore.edit { it.remove(Keys.variantOverrides) }
+
+    /** Reset appearance, typography, reader, auto-scroll, and customizer settings to factory defaults. */
+    suspend fun resetAllToDefaults() =
+        context.dataStore.edit { p ->
+            p.remove(Keys.uiStyle)
+            p.remove(Keys.theme)
+            p.remove(Keys.fontPreset)
+            p.remove(Keys.textStep)
+            p.remove(Keys.customTextSizeSp)
+            p.remove(Keys.keepOn)
+            p.remove(Keys.lineHeightStep)
+            p.remove(Keys.showSolfa)
+            p.remove(Keys.autoScrollDurationSec)
+            p.remove(Keys.autoScrollDelaySec)
+            p.remove(Keys.perSongAutoScroll)
+            p.remove(Keys.variantOverrides)
+        }
 
     suspend fun saveCustomTheme(name: String, baseStyle: UiStyle, overrides: UiVariantOverrides) =
         context.dataStore.edit { p ->

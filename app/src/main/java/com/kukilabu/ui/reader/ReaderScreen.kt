@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -121,7 +122,9 @@ import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.ui.components.StyledDialogSurface
+import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.MAX_SPOTIFY_SHARE_LINES
 import com.kukilabu.ui.share.SelectableLyricLine
@@ -261,7 +264,8 @@ fun ReaderScreen(
     var shareStudioLaunch by remember { mutableStateOf<ShareStudioLaunch?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
-    var shareMenuOpen by remember { mutableStateOf(false) }
+    var moreMenuOpen by remember { mutableStateOf(false) }
+    var readerBgOverride by remember { mutableStateOf<Color?>(null) }
 
     val listState = rememberLazyListState()
     val currentKey = EntryKey(bookId, number)
@@ -405,7 +409,10 @@ fun ReaderScreen(
     val isSplitCards = readerLayout == ReaderLayoutVariant.SPLIT_CARDS || readerLayout == ReaderLayoutVariant.APPLE_GLOW
     val isDropCap = readerLayout == ReaderLayoutVariant.EDITORIAL_DROP
 
-    val readerCanvasModifier = when (readerLayout) {
+    val isDarkBgOverride = readerBgOverride == Color(0xFF0F172A)
+    val readerCanvasModifier = if (readerBgOverride != null) {
+        Modifier.background(readerBgOverride!!)
+    } else when (readerLayout) {
         ReaderLayoutVariant.SPOTIFY_FULL -> Modifier.background(
             Brush.verticalGradient(listOf(Color(0xFF1E3A8A), Color(0xFF172554), Color(0xFF0F172A))),
         )
@@ -423,9 +430,11 @@ fun ReaderScreen(
         else -> Modifier.background(Color.Transparent)
     }
 
-    val lyricTextColor = when (readerLayout) {
-        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> Color(0xFFF8FAFC)
-        ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF2B2118)
+    val lyricTextColor = when {
+        isDarkBgOverride -> Color(0xFFF8FAFC)
+        readerBgOverride != null -> Color(0xFF0F172A)
+        readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO -> Color(0xFFF8FAFC)
+        readerLayout == ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF2B2118)
         else -> MaterialTheme.colorScheme.onSurface
     }
     val lyricAccentColor = when (readerLayout) {
@@ -470,23 +479,25 @@ fun ReaderScreen(
         if (!focusMode) {
             val smallerLabel = stringResource(R.string.reader_text_smaller)
             val largerLabel = stringResource(R.string.reader_text_larger)
+            val addToSetlistLabel = stringResource(R.string.reader_add_to_setlist)
+            val shareLabel = stringResource(R.string.reader_share)
             Row(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.weight(1f).padding(end = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                StyledCircleIconButton(
+                    icon = icons.arrowBack,
+                    contentDescription = stringResource(R.string.reader_back),
+                    onClick = onBack,
+                )
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 14.dp, end = 8.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    StyledCircleIconButton(
-                        icon = icons.arrowBack,
-                        contentDescription = stringResource(R.string.reader_back),
-                        onClick = onBack,
-                    )
                     TopBarNumberBadge(
                         number = e.number,
                         bookTitle = bookTitle,
@@ -555,46 +566,50 @@ fun ReaderScreen(
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                         }
-                        IconButton(
-                            onClick = { setlistPickerOpen = true },
-                            modifier = Modifier.size(36.dp),
-                        ) {
-                            Icon(
-                                icons.playlistAdd,
-                                contentDescription = stringResource(R.string.reader_add_to_setlist),
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(19.dp),
-                            )
-                        }
                         Box {
                             IconButton(
-                                onClick = { shareMenuOpen = true },
-                                modifier = Modifier.size(36.dp),
+                                onClick = { moreMenuOpen = true },
+                                modifier = Modifier.size(34.dp),
                             ) {
                                 Icon(
-                                    icons.share,
-                                    contentDescription = stringResource(R.string.reader_share),
+                                    imageVector = Icons.Rounded.MoreVert,
+                                    contentDescription = "More options",
                                     tint = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(19.dp),
                                 )
                             }
                             DropdownMenu(
-                                expanded = shareMenuOpen,
-                                onDismissRequest = { shareMenuOpen = false },
-                                shape = styleCardShape(style, 14.dp),
+                                expanded = moreMenuOpen,
+                                onDismissRequest = { moreMenuOpen = false },
+                                shape = styleCardShape(style, 16.dp),
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("Share Lyric Card") },
+                                    text = { Text(addToSetlistLabel, fontWeight = FontWeight.Medium) },
+                                    leadingIcon = {
+                                        Icon(icons.playlistAdd, contentDescription = null, modifier = Modifier.size(19.dp))
+                                    },
                                     onClick = {
-                                        shareMenuOpen = false
+                                        moreMenuOpen = false
+                                        setlistPickerOpen = true
+                                    },
+                                    modifier = Modifier.semantics { contentDescription = addToSetlistLabel },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Share Lyric Card", fontWeight = FontWeight.Medium) },
+                                    leadingIcon = {
+                                        Icon(icons.share, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    },
+                                    onClick = {
+                                        moreMenuOpen = false
                                         val defaultIds = allSelectableLines.take(2).map { it.id }
                                         shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = defaultIds)
                                     },
+                                    modifier = Modifier.semantics { contentDescription = shareLabel },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.reader_share_via)) },
                                     onClick = {
-                                        shareMenuOpen = false
+                                        moreMenuOpen = false
                                         val intent = Intent(Intent.ACTION_SEND).apply {
                                             type = "text/plain"
                                             putExtra(Intent.EXTRA_TEXT, shareText)
@@ -605,12 +620,94 @@ fun ReaderScreen(
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.reader_copy)) },
                                     onClick = {
-                                        shareMenuOpen = false
+                                        moreMenuOpen = false
                                         scope.launch {
                                             clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
                                         }
                                     },
                                 )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 4.dp),
+                                    thickness = 0.5.dp,
+                                    color = MaterialTheme.colorScheme.outlineVariant,
+                                )
+                                // Quick Theme Switcher inside 3-dots menu
+                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                                    Text(
+                                        text = "Theme",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    val quickThemes = listOf(
+                                        "Light" to UiStyle.LIQUID_GLASS,
+                                        "Dark" to UiStyle.LINEAR_DARK,
+                                        "Sepia" to UiStyle.KINDLE_EINK,
+                                        "Aura" to UiStyle.IOS_AURA_PASTEL,
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                        quickThemes.forEach { (label, uiStyle) ->
+                                            val isSelected = settings.uiStyle == uiStyle
+                                            Surface(
+                                                shape = RoundedCornerShape(50),
+                                                color = if (isSelected) style.pillActiveBg else style.pillInactiveBg,
+                                                border = BorderStroke(
+                                                    width = 1.dp,
+                                                    color = if (isSelected) style.pillActiveBg else style.cardBorder,
+                                                ),
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(50))
+                                                    .clickable {
+                                                        readerBgOverride = null
+                                                        scope.launch { container.settingsStore.selectPresetStyle(uiStyle) }
+                                                    },
+                                            ) {
+                                                Text(
+                                                    text = label,
+                                                    fontSize = 11.sp,
+                                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                                    color = if (isSelected) style.pillActiveText else MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    Text(
+                                        text = "Background Color",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    val bgSwatches: List<Pair<Color?, Color>> = listOf(
+                                        null to style.canvasBg,
+                                        Color(0xFFE0F2FE) to Color(0xFFE0F2FE),
+                                        Color(0xFFEDE9FE) to Color(0xFFEDE9FE),
+                                        Color(0xFFFEF3C7) to Color(0xFFFEF3C7),
+                                        Color(0xFFDCFCE7) to Color(0xFFDCFCE7),
+                                        Color(0xFF0F172A) to Color(0xFF0F172A),
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        bgSwatches.forEach { (overrideVal, previewColor) ->
+                                            val active = readerBgOverride == overrideVal
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(24.dp)
+                                                    .clip(CircleShape)
+                                                    .background(previewColor)
+                                                    .border(
+                                                        width = if (active) 2.dp else 1.dp,
+                                                        color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                                                        shape = CircleShape,
+                                                    )
+                                                    .clickable { readerBgOverride = overrideVal },
+                                            )
+                                        }
+                                    }
+                                    Spacer(Modifier.height(4.dp))
+                                }
                             }
                         }
                     }
@@ -1164,66 +1261,64 @@ fun ReaderScreen(
         }
 
         if (autoScrollOpen) {
-            Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
-                Column(
-                    Modifier
+            val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
+            val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
+            val trayShape = RoundedCornerShape(50)
+            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Row(
+                    modifier = Modifier
                         .fillMaxWidth()
                         .applyGlassOrStyleSurface(
                             style = style,
-                            shape = headerCardShape,
+                            shape = trayShape,
                             fillColor = style.navBg,
-                            borderWidth = style.cardBorderWidth,
+                            borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
                             borderColor = style.navBorder,
+                            cornerRadiusForClay = 24.dp,
                         )
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Button(
-                            onClick = toggleAutoScrollPlay,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = style.pillActiveBg,
-                                contentColor = style.pillActiveText,
-                            ),
-                        ) {
-                            Icon(
-                                if (autoScrollRunning && countdownSec == 0) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                contentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
-                            )
-                            Text(
-                                if (autoScrollRunning && countdownSec > 0) stringResource(R.string.reader_autoscroll_countdown, countdownSec)
-                                else AutoScrollMath.formatDuration(durationSec),
-                                modifier = Modifier.padding(start = 6.dp),
-                            )
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
-                            val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
-                            TextButton(
-                                onClick = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
-                                modifier = Modifier.semantics { contentDescription = fasterLabel },
-                            ) { Text("−10s") }
-                            TextButton(
-                                onClick = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
-                                modifier = Modifier.semantics { contentDescription = slowerLabel },
-                            ) { Text("+10s") }
-                        }
-                    }
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        AutoScrollMath.SPEED_PRESETS.forEach { preset ->
-                            FilterChip(
-                                selected = speedMultiplier == preset,
-                                onClick = { speedMultiplier = preset },
-                                label = { Text("${preset}x") },
-                            )
-                        }
-                    }
+                    Text(
+                        text = AutoScrollMath.formatDuration(durationSec),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    StyledSlider(
+                        value = durationSec.toFloat(),
+                        onValueChange = { v ->
+                            val snapped = ((v / 5f).roundToInt() * 5)
+                                .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
+                            durationSec = snapped
+                            scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, snapped) }
+                        },
+                        valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = "−10s",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .clickable { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) }
+                            .padding(horizontal = 6.dp, vertical = 4.dp)
+                            .semantics { contentDescription = fasterLabel },
+                    )
+                    Text(
+                        text = "+10s",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .clickable { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) }
+                            .padding(horizontal = 6.dp, vertical = 4.dp)
+                            .semantics { contentDescription = slowerLabel },
+                    )
                 }
             }
         }
@@ -1873,26 +1968,6 @@ private fun LyricsMusicPlayerDock(
             .navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (autoScrollRunning && !autoScrollOpen) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
-                modifier = Modifier
-                    .padding(bottom = 4.dp)
-                    .clip(RoundedCornerShape(50))
-                    .clickable(onClick = onToggleSpeedTray),
-            ) {
-                Text(
-                    text = if (countdownSec > 0) "Starting in ${countdownSec}s · Speed" else "Auto-scroll ${speedMultiplier}x · Adjust",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                )
-            }
-        }
-
         when (dockStyle) {
             LyricsPlayerDockStyle.FLOATING_GLASS -> {
                 val pillShape = RoundedCornerShape(50)

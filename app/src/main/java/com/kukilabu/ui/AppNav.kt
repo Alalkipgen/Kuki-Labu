@@ -270,7 +270,7 @@ private fun StyledBottomDock(
                 .navigationBarsPadding(),
         ) {
             HorizontalDivider(thickness = 0.75.dp, color = style.navBorder)
-            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
+            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 6.dp, vertical = 3.5.dp))
         }
         return
     }
@@ -294,7 +294,7 @@ private fun StyledBottomDock(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 24.dp, vertical = 5.dp),
     ) {
         if (style.brutalShadow != null) {
             Box(
@@ -318,7 +318,7 @@ private fun StyledBottomDock(
                     cornerRadiusForClay = dockRadius,
                 ),
         ) {
-            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
+            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 6.dp, vertical = 3.5.dp))
         }
     }
 }
@@ -368,7 +368,7 @@ private fun DockTabRow(
                     .clip(activeItemShape)
                     .then(activeBgMod)
                     .clickable(role = Role.Tab) { onSelectTab(tab.route) }
-                    .padding(vertical = if (iconOnly) 10.dp else 6.dp),
+                    .padding(vertical = if (iconOnly) 8.dp else 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 // Linear Dark top glowing indicator line
@@ -387,7 +387,7 @@ private fun DockTabRow(
                         imageVector = tab.icon,
                         contentDescription = labelText,
                         tint = activeTint,
-                        modifier = Modifier.size(if (iconOnly) 22.dp else 20.dp),
+                        modifier = Modifier.size(if (iconOnly) 20.dp else 18.dp),
                     )
                     if (selected && style.accentDot != null) {
                         Box(
@@ -402,7 +402,7 @@ private fun DockTabRow(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = labelText,
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                         color = activeTint,
                         maxLines = 1,

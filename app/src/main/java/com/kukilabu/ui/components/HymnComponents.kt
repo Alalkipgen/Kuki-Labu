@@ -462,6 +462,7 @@ fun <T> StyledSegmentedTrack(
     labelOf: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val style = LocalAppStyle.current
     val trackShape: Shape = when (style.surfaceKind) {
@@ -510,7 +511,7 @@ fun <T> StyledSegmentedTrack(
                         .clip(itemShape)
                         .background(if (isSelected) style.pillActiveBg else Color.Transparent)
                         .clickable { onSelect(option) }
-                        .padding(horizontal = 4.dp, vertical = 5.dp),
+                        .padding(horizontal = 4.dp, vertical = if (compact) 3.5.dp else 5.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Row(
