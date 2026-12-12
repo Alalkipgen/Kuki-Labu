@@ -7,6 +7,7 @@ import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.SearchRank
 import com.kukilabu.domain.model.HymnSummary
 import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -65,7 +66,7 @@ class GoldenSearchTest {
                 if (song.status != "active") return@mapNotNull null
                 FixtureEntry(
                     summary = HymnSummary(song.id, book.id, entry.number, song.title, song.firstLine),
-                    normalizedBody = Normalize.text(PackImporter.searchBodyText(song), pack.normalization),
+                    normalizedBody = PackImporter.normalizedSearchBody(song, pack.normalization),
                     normalizedTitle = Normalize.text(song.title, pack.normalization),
                     normalizedFirstLine = Normalize.text(song.firstLine, pack.normalization),
                     normalizedWriter = Normalize.text(PackImporter.searchPeopleText(song), pack.normalization),
@@ -74,22 +75,32 @@ class GoldenSearchTest {
         }
     }
 
-    /** Mirrors HymnRepository.search, with FTS selection as containment. */
-    private fun search(corpus: List<FixtureEntry>, pack: HymnPack, rawQuery: String): List<String> {
+    /**
+     * Mirrors HymnRepository.search, with FTS selection as containment: the
+     * optional book filter applies before the phrase search and before its
+     * loosened fallback, and nothing is capped before ranking (D-30).
+     */
+    private fun searchHits(
+        corpus: List<FixtureEntry>,
+        pack: HymnPack,
+        rawQuery: String,
+        bookId: String? = null,
+    ): List<com.kukilabu.domain.model.SearchHit> {
         val q = Normalize.text(rawQuery, pack.normalization)
         if (q.length < 3) return emptyList() // trigram needs >= 3 chars
+        val pool = if (bookId == null) corpus else corpus.filter { it.summary.bookId == bookId }
         fun candidatesOf(entries: List<FixtureEntry>) = entries.map { e ->
             Candidate(
                 summary = e.summary,
                 normalizedTitle = e.normalizedTitle,
                 normalizedFirstLine = e.normalizedFirstLine,
                 normalizedWriter = e.normalizedWriter,
-                matchedLine = SearchRank.matchedLine(e.normalizedBody, q),
+                matchedLine = SearchRank.matchedLyrics(e.normalizedBody, q, e.normalizedWriter),
                 ftsScore = 0.0,
             )
         }
         var hits = SearchRank.rank(
-            candidatesOf(corpus.filter { it.normalizedBody.contains(q) }), q,
+            candidatesOf(pool.filter { it.normalizedBody.contains(q) }), q,
         )
         if (hits.isEmpty()) {
             // The repository's phrase loosening, mirrored: every
@@ -97,14 +108,17 @@ class GoldenSearchTest {
             val tokens = SearchRank.looseningTokens(q)
             if (tokens.size >= 2) {
                 hits = SearchRank.rank(
-                    candidatesOf(corpus.filter { e -> tokens.all { e.normalizedBody.contains(it) } }), q,
+                    candidatesOf(pool.filter { e -> tokens.all { e.normalizedBody.contains(it) } }), q,
                 )
             }
         }
         return hits
+    }
+
+    private fun search(corpus: List<FixtureEntry>, pack: HymnPack, rawQuery: String): List<String> =
+        searchHits(corpus, pack, rawQuery)
             .take(3)
             .map { "${it.summary.bookId}/${it.summary.number}" }
-    }
 
     private fun loadGolden(root: File): List<GoldenRow> =
         File(root, "test-data/golden-search.tsv").readLines()
@@ -153,4 +167,58 @@ class GoldenSearchTest {
             accuracy >= 0.90,
         )
     }
+
+    /**
+     * D-30: broad queries are not capped before ranking, and a book filter
+     * returns every match in that book (the old screen filtered the first
+     * 60 FTS rows after the query, so "jesu" in Ladeilhen lost most hits).
+     */
+    @Test
+    fun broadQueriesAreUncappedAndFilterWithinTheBook() {
+        val root = repoRoot()
+        val pack = loadPack(root)
+        val corpus = fixtureCorpus(pack)
+        val bookIds = corpus.map { it.summary.bookId }.distinct()
+        var sawMoreThanSixty = false
+        for (raw in listOf("jesu", "pakai", "pathen")) {
+            val q = Normalize.text(raw, pack.normalization)
+            val all = searchHits(corpus, pack, raw)
+            val reference = corpus.count { it.normalizedBody.contains(q) }
+            assertEquals("'$raw' all books", reference, all.size)
+            if (all.size > 60) sawMoreThanSixty = true
+            // Tiers never go backwards: ranking ran over the whole set.
+            assertEquals("'$raw' tiers sorted", all.map { it.tier }.sorted(), all.map { it.tier })
+            for (book in bookIds) {
+                val filtered = searchHits(corpus, pack, raw, book)
+                val bookRef = corpus.count { it.summary.bookId == book && it.normalizedBody.contains(q) }
+                assertEquals("'$raw' in $book", bookRef, filtered.size)
+                assertTrue("'$raw' in $book leaked another book", filtered.all { it.summary.bookId == book })
+                // Same order as the unfiltered list restricted to the book.
+                assertEquals(
+                    all.filter { it.summary.bookId == book }.map { it.summary },
+                    filtered.map { it.summary },
+                )
+            }
+        }
+        assertTrue("no broad query exceeded the old LIMIT 60; the regression is untested", sawMoreThanSixty)
+        if ("ladeilhen" in bookIds) {
+            val jesu = searchHits(corpus, pack, "jesu", "ladeilhen")
+            println("jesu in ladeilhen: ${jesu.size} hits")
+            assertTrue("jesu in ladeilhen: ${jesu.size}", jesu.size > 3)
+        }
+    }
+
+    /** D-30: the title tier stays on top however many lyric hits follow. */
+    @Test
+    fun titleTierHitsSurviveBroadQueries() {
+        val root = repoRoot()
+        val pack = loadPack(root)
+        val corpus = fixtureCorpus(pack)
+        val q = Normalize.text("jesu", pack.normalization)
+        val titleHits = corpus.count { it.normalizedTitle.contains(q) }
+        val hits = searchHits(corpus, pack, "jesu")
+        assertEquals(titleHits, hits.count { it.tier == SearchRank.TIER_TITLE })
+        assertTrue(hits.take(titleHits).all { it.tier == SearchRank.TIER_TITLE })
+    }
 }
+

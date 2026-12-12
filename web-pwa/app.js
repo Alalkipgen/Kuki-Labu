@@ -125,7 +125,9 @@ function searchEntries(index, rawQuery) {
     jumpEntry = candidates.find(e =>
       !jump.bookCode ||
       e.bookId.toLowerCase().startsWith(jump.bookCode) ||
-      e.bookTitle.toLowerCase().startsWith(jump.bookCode)) || candidates[0] || null;
+      e.bookTitle.toLowerCase().startsWith(jump.bookCode)) || null;
+    // An unknown book code jumps nowhere (as on Android) instead of
+    // silently opening the same number in the first book.
   }
   if (q.length < 3) return { jumpEntry, hits: [] };
   let pool = index.entries.filter(e => e.normBody.includes(q));

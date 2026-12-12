@@ -33,7 +33,6 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                 val song = songsById[entry.songId] ?: continue
                 if (song.status != "active") continue
                 count++
-                val bodyText = searchBodyText(song)
                 hymns += HymnEntity(
                     id = song.id,
                     bookId = book.id,
@@ -41,7 +40,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
                     title = song.title,
                     firstLine = song.firstLine,
                     writer = searchPeopleText(song).ifBlank { null },
-                    normalizedBody = Normalize.text(bodyText, pack.normalization),
+                    normalizedBody = normalizedSearchBody(song, pack.normalization),
                     bodyJson = json.encodeToString(song),
                 )
             }
@@ -78,6 +77,18 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
             song.chorus?.forEach { append(it).append('\n') }
             append(searchPeopleText(song))
         }
+
+        /**
+         * The indexed column: [searchBodyText] normalized as one string, so
+         * line breaks become spaces and a phrase still matches across them
+         * (users remember "hihen Pakai", not where the line breaks). The
+         * people text stays last; SearchRank.lyricText strips it, so a
+         * writer-only hit ranks in the writer tier (D-30). Shared with the
+         * golden-search harness. Changing it changes the derived index:
+         * bump HymnRepository.INDEX_FORMAT.
+         */
+        fun normalizedSearchBody(song: PackSong, normalization: Map<String, String>): String =
+            Normalize.text(searchBodyText(song), normalization)
 
         /** Writer/composer metadata used for the SearchRank metadata tier. */
         fun searchPeopleText(song: PackSong): String =

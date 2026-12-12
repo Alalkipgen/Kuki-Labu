@@ -200,3 +200,26 @@ docs/PLAN.md §2.
   runner's Gradle, pins its actions by commit SHA, and declares
   `permissions: contents: write`.
 
+- **D-30 (2026-12-12)** Search filters by book in SQL and ranks before
+  any cap. The book chips used to filter the first 60 FTS rows after the
+  query, so a broad word in one book lost most of its hits ("jesu" in
+  Ladeilhen showed a handful of its 52). Now `HymnRepository.search(query,
+  bookId)` filters in SQL, the phrase search and its loosened fallback
+  both run inside the selected book, and the `LIMIT 60` is gone: every
+  match is ranked by tier, then SQLite's rank (snippets are decoded for
+  the first 150 hits; later hits show their first line). Writer/composer
+  names no longer count as lyrics when ranking (`SearchRank.lyricText`),
+  so a writer-only hit finally reaches the writer tier and shows its
+  first line instead of normalized text — the PWA already ranked this
+  way. The indexed body deliberately stays one normalized string: a
+  line-by-line index was tried and dropped because a phrase could then no
+  longer match across a line break (the golden query "hihen Pakai" lost
+  two of its three expected hymns), so `INDEX_FORMAT` stays 1. A bare
+  number jumps within the selected book, and an unknown book code jumps
+  nowhere instead of opening the first book (Android and PWA). Proven by
+  `GoldenSearchTest` (broad queries uncapped and filtered),
+  `SearchLyricsWriterTest`, and `FtsSearchInstrumentedTest` (every golden
+  query × every book filter equals an uncapped reference from the pack,
+  plus a synthetic corpus for fallback-in-book, cross-line phrase,
+  writer tier and > 60 hits).
+
