@@ -51,7 +51,7 @@ class DailyHymnTest {
         }
     }
 
-    /** Same fixture as the PWA's tool/web_daily_test.mjs: both pick the same hymn. */
+    /** Fixed picks from test-data/daily-hymn.tsv: a change to the step rule shows up here. */
     @Test
     fun matchesTheSharedParityFixture() {
         var dir: File? = File(System.getProperty("user.dir")).absoluteFile

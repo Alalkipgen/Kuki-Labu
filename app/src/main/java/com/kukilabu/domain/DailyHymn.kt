@@ -5,8 +5,8 @@ import com.kukilabu.domain.model.EntryKey
 /**
  * The hymn of the day (docs/PLAN.md, library): one hymn per day,
  * the same for every user, with no server and no notification — a
- * pure function of the day number and the entry list, so the web
- * version computes the identical pick.
+ * pure function of the day number and the entry list, so every
+ * install shows the identical pick.
  *
  * The daily step is the first number from [BASE_STEP] up that is
  * coprime with the corpus size, so over `size` consecutive days the
