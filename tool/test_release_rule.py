@@ -113,6 +113,32 @@ def main() -> int:
                     failures.append(f"{name} pack contentHash is not a sha256 hex digest: {h!r}")
             if rp.get("contentHash") == dp.get("contentHash"):
                 failures.append("release and dev packs share a contentHash")
+            # D-32: the meta sidecar matches its pack, and a stale one is caught.
+            meta_dir = root / "with-meta"
+            meta_dir.mkdir()
+            mpack, mmeta = meta_dir / "hymns-pack.json", meta_dir / "hymns-pack.meta.json"
+            r = run(str(root / "tool" / "pack_data.py"), "--release", "--output", str(mpack), "--meta", str(mmeta))
+            if r.returncode != 0 or not mmeta.is_file():
+                failures.append(f"pack_data --meta wrote no sidecar: {r.stdout}{r.stderr}")
+            else:
+                pk = json.loads(mpack.read_text(encoding="utf-8"))
+                mt = json.loads(mmeta.read_text(encoding="utf-8"))
+                want = {k: pk[k] for k in ("dataVersion", "packMode", "contentHash", "normalization")}
+                want["songCount"] = len(pk["songs"])
+                if mt != want:
+                    failures.append(f"meta sidecar {sorted(mt)} does not mirror its pack")
+                if run(check, str(mpack)).returncode != 0:
+                    failures.append("check_release_pack rejected a pack with a matching meta sidecar")
+                meta_apk = root / "meta.apk"
+                with zipfile.ZipFile(meta_apk, "w") as z:
+                    z.write(mpack, "assets/hymns-pack.json")
+                    z.write(mmeta, "assets/hymns-pack.meta.json")
+                if run(check, str(meta_apk)).returncode != 0:
+                    failures.append("check_release_pack rejected an APK with a matching meta sidecar")
+                mt["contentHash"] = "0" * 64
+                mmeta.write_text(json.dumps(mt), encoding="utf-8")
+                if run(check, str(mpack)).returncode == 0:
+                    failures.append("check_release_pack accepted a stale meta sidecar")
             again = root / "release-again.json"
             r = run(str(root / "tool" / "pack_data.py"), "--release", "--output", str(again))
             if r.returncode != 0 or json.loads(again.read_text(encoding="utf-8")).get("contentHash") != rp.get("contentHash"):

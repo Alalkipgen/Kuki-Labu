@@ -5,9 +5,9 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.data.db.HymnDb
-import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
+import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackBook
 import com.kukilabu.data.pack.PackEntry
 import com.kukilabu.data.pack.PackImporter
@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -43,7 +44,6 @@ class PackReimportInstrumentedTest {
         val json = Json { ignoreUnknownKeys = true }
         val hymnDb = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
             .setDriver(BundledSQLiteDriver())
-            .addCallback(HymnFtsSchema.callback)
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)
@@ -119,7 +119,6 @@ class PackReimportInstrumentedTest {
         val json = Json { ignoreUnknownKeys = true }
         val hymnDb = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
             .setDriver(BundledSQLiteDriver())
-            .addCallback(HymnFtsSchema.callback)
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)
@@ -139,6 +138,58 @@ class PackReimportInstrumentedTest {
             assertTrue(repository.books().first().isEmpty())
             // An empty pack with a matching key must not loop on re-import.
             assertNull(repository.importIfChanged(empty, emptyKey))
+        } finally {
+            hymnDb.close()
+            userDb.close()
+        }
+    }
+
+    /**
+     * D-32: the launch fast path. A sidecar whose hash matches the stored
+     * key skips the import and hands the repository the pack's
+     * normalization; a different hash, or an emptied table, falls back.
+     */
+    @Test
+    fun metaSidecar_skipsOnlyWhenTheStoredKeyAndRowsMatch() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val json = Json { ignoreUnknownKeys = true }
+        val hymnDb = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        try {
+            val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
+            val hash = "e".repeat(64)
+            val pack = pack(hash = hash, mode = "dev", "meta-book" to "Colour of the morning")
+                .copy(normalization = mapOf("colour" to "color"))
+            val meta = HymnPackMeta(
+                dataVersion = pack.dataVersion,
+                contentHash = hash,
+                packMode = "dev",
+                normalization = pack.normalization,
+                songCount = pack.songs.size,
+            )
+            // Nothing imported yet: the sidecar alone cannot vouch for the rows.
+            assertFalse(repository.isImported(meta, importedKey = null))
+            val key = repository.importIfChanged(pack, importedKey = null)
+            assertNotNull(key)
+
+            // A fresh repository (a new process) over the same rows.
+            val relaunched = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
+            assertTrue("matching sidecar must skip the import", relaunched.isImported(meta, key))
+            // ...and the normalization came from the sidecar: the folded spelling still matches.
+            assertEquals(listOf("meta-book"), relaunched.search("colour").map { it.summary.bookId })
+
+            assertFalse(
+                "a different hash must fall back to the full pack",
+                relaunched.isImported(meta.copy(contentHash = "f".repeat(64)), key),
+            )
+            hymnDb.hymns().clearHymns()
+            assertFalse("rows gone: the sidecar must not vouch for them", relaunched.isImported(meta, key))
         } finally {
             hymnDb.close()
             userDb.close()

@@ -12,6 +12,7 @@ import com.kukilabu.data.db.HistoryEntity
 import com.kukilabu.data.db.SetlistEntity
 import com.kukilabu.data.db.SetlistEntryEntity
 import com.kukilabu.data.pack.HymnPack
+import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
 import com.kukilabu.domain.DidYouMean
@@ -66,6 +67,21 @@ class HymnRepository(
      * (clear + insert), so a crash before the key is saved only causes one
      * redundant re-import on the next launch, never mixed content.
      */
+    /**
+     * The launch fast path (D-32): true when [meta] (the pack's sidecar)
+     * says the database already holds this content in the current index
+     * format. The repository then adopts the pack's normalization from the
+     * sidecar and the caller skips parsing the full pack. Any doubt — a
+     * different key, or an empty table where the pack has songs — returns
+     * false and the caller falls back to [importIfChanged].
+     */
+    suspend fun isImported(meta: HymnPackMeta, importedKey: String?): Boolean {
+        if (importKey(meta.contentHash, meta.dataVersion) != importedKey) return false
+        if (meta.songCount > 0 && hymnDb.hymns().hymnCount() == 0) return false
+        normalization = meta.normalization
+        return true
+    }
+
     suspend fun importIfChanged(pack: HymnPack, importedKey: String?): String? {
         normalization = pack.normalization
         val key = importKey(pack)
@@ -91,8 +107,10 @@ class HymnRepository(
         const val LOOKUP_BATCH = 900
 
         /** The stored import key: content fingerprint (or dataVersion for old packs) + index format. */
-        fun importKey(pack: HymnPack): String =
-            "${pack.contentHash ?: "v${pack.dataVersion}"}:$INDEX_FORMAT"
+        fun importKey(pack: HymnPack): String = importKey(pack.contentHash, pack.dataVersion)
+
+        fun importKey(contentHash: String?, dataVersion: Int): String =
+            "${contentHash ?: "v$dataVersion"}:$INDEX_FORMAT"
     }
 
     fun books(): Flow<List<BookInfo>> = hymnDb.hymns().books().map { list ->

@@ -35,7 +35,9 @@ class ReaderScrollLongPressTest {
         val app = ApplicationProvider.getApplicationContext<KukiLabuApp>()
         val container = app.container
         runBlocking {
-            container.importBundledPackIfChanged()
+            // The same once-per-process import MainActivity starts (D-32).
+            val startup = container.awaitStartupImport()
+            org.junit.Assert.assertNull("startup import failed", startup.importError)
         }
 
         composeRule.setContent {

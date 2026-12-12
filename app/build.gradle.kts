@@ -194,6 +194,9 @@ abstract class PackHymnsTask : DefaultTask() {
                     if (releaseMode.get()) add("--release")
                     add("--output")
                     add(File(outDir, "hymns-pack.json").absolutePath)
+                    // The launch-time "already imported?" check reads this (D-32).
+                    add("--meta")
+                    add(File(outDir, "hymns-pack.meta.json").absolutePath)
                 },
             )
         }

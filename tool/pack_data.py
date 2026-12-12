@@ -32,6 +32,15 @@ def main() -> int:
             return 2
         if not output.is_absolute():
             output = ROOT / output
+    meta_out = None
+    if "--meta" in sys.argv:
+        try:
+            meta_out = Path(sys.argv[sys.argv.index("--meta") + 1])
+        except (IndexError, ValueError):
+            print("pack_data: --meta requires a path", file=sys.stderr)
+            return 2
+        if not meta_out.is_absolute():
+            meta_out = ROOT / meta_out
     check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py")] +
                            (["--release"] if release else []), capture_output=True, text=True)
     print(check.stdout, end="")
@@ -91,6 +100,14 @@ def main() -> int:
             **content}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
+    if meta_out is not None:
+        # The sidecar (D-32): everything the app needs to decide "already
+        # imported" without parsing the full pack at every launch. It is
+        # written from the same values as the pack, in the same run.
+        meta = {key: pack[key] for key in ("dataVersion", "packMode", "contentHash", "normalization")}
+        meta["songCount"] = len(songs)
+        meta_out.parent.mkdir(parents=True, exist_ok=True)
+        meta_out.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     try:
         display = output.relative_to(ROOT)
     except ValueError:

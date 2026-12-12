@@ -240,4 +240,21 @@ docs/PLAN.md §2.
   `SetlistShareTest` (bounds; a 50,000-entry paste is rejected in
   milliseconds) and `SetlistTransactionsInstrumentedTest` (a TEMP
   trigger aborts one statement part-way through each write).
+- **D-32 (2026-12-12)** The startup import runs once per process and
+  launch skips the full pack when nothing changed. `AppContainer` owns a
+  process-lifetime scope (`SupervisorJob` + IO); `MainActivity` only
+  calls `startStartupImport()` (idempotent) and shows the library when
+  `startup` is `Ready`, so rotating mid-import neither cancels nor
+  restarts it, and a later success clears the About-screen error.
+  Imports are serialized by a mutex. `pack_data.py --meta` writes
+  `hymns-pack.meta.json` beside the pack (dataVersion, packMode,
+  contentHash, normalization, songCount); when its key equals the stored
+  key and the table has rows, the repository adopts its normalization and
+  the ~1 MB pack is not parsed. A missing or unreadable sidecar falls back
+  to the full pack; `check_release_pack.py` fails a sidecar that does not
+  describe its pack. `HymnFtsSchema.ensure` now runs its DDL once per
+  database instance (a search no longer takes the writer connection),
+  and the Support `RoomDatabase.Callback` — never invoked on a
+  driver-built database — was removed. Coroutine cancellation is
+  rethrown, never reported as an update or import error.
 
