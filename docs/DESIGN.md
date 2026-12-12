@@ -101,10 +101,17 @@ Any token change re-runs this table (it is five minutes of arithmetic
 — there is no excuse for asserting contrast without measuring it, as
 the code comment previously did).
 
-**Icon and splash.** Adaptive icon: an original open-book + music
-note vector with safe-zone margins. Splash = icon on the theme
-background, no text. All artwork original or public-domain — no stock
-hymn art. *Status: adaptive icon exists; the splash screen is a
+**Icon and splash.** The logo is the owner-supplied glowing open book
+with a music note on deep navy (`#00031F`); its source is
+`docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px PNG for
+store listings. The launcher icon is generated from that SVG: an
+adaptive icon whose foreground is the full artwork (glow included)
+scaled so the book and note sit inside the 66 dp safe zone, a flat
+monochrome silhouette for Android 13 themed icons, and square and
+round PNG fallbacks for Android 7.x. Regenerate every size from the
+SVG when the logo changes — never hand-edit the PNGs. Splash = icon on
+the theme background, no text. All artwork original or public-domain —
+no stock hymn art. *Status: icon done (D-38); the splash screen is a
 Phase 0 remainder.*
 
 ## 5. Accessibility
