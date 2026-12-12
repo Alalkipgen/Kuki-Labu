@@ -10,6 +10,7 @@ import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.prefs.SettingsStore
+import com.kukilabu.data.update.AppUpdater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.Json
 
@@ -38,6 +39,8 @@ class AppContainer(context: Context) {
     @Volatile var importError: String? = null
 
     val settingsStore = SettingsStore(appContext)
+
+    val appUpdater = AppUpdater(appContext, json)
 
     val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
 
