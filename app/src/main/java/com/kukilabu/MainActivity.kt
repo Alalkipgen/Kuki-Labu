@@ -36,7 +36,6 @@ import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.isDarkStyle
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
@@ -67,12 +66,8 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(Unit) {
                 withContext(Dispatchers.IO) {
-                    val current = container.settingsStore.settings.first()
                     try {
-                        val pack = container.loadBundledPack()
-                        if (container.repository.importIfNewer(pack, current.importedDataVersion)) {
-                            container.settingsStore.setImportedDataVersion(pack.dataVersion)
-                        }
+                        container.importBundledPackIfChanged()
                     } catch (e: Exception) {
                         container.importError = e.message ?: e.javaClass.simpleName
                     }

@@ -9,6 +9,7 @@ Runs validate_data.py first and refuses to pack a broken corpus.
 With --release, books whose rights are not settled are excluded
 (see docs/DECISIONS.md), together with songs only they reference.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -79,8 +80,15 @@ def main() -> int:
                     "proofread": song.get("proofread", 0),
                     "rights": song.get("rights"), "status": song.get("status", "active"),
                 })
-    pack = {"dataVersion": manifest["dataVersion"], "normalization": normalization,
-            "books": books, "songs": songs}
+    # contentHash fingerprints exactly what the app imports, so an install
+    # re-imports whenever the content changes, even if dataVersion does not
+    # (docs/DECISIONS.md D-28). packMode records which rule built the pack.
+    content = {"normalization": normalization, "books": books, "songs": songs}
+    canonical = json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    pack = {"dataVersion": manifest["dataVersion"],
+            "packMode": "release" if release else "dev",
+            "contentHash": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+            **content}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
     try:

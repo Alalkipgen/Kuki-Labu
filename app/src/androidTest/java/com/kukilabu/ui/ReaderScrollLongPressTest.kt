@@ -13,7 +13,6 @@ import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -36,11 +35,7 @@ class ReaderScrollLongPressTest {
         val app = ApplicationProvider.getApplicationContext<KukiLabuApp>()
         val container = app.container
         runBlocking {
-            val current = container.settingsStore.settings.first()
-            val pack = container.loadBundledPack()
-            if (container.repository.importIfNewer(pack, current.importedDataVersion)) {
-                container.settingsStore.setImportedDataVersion(pack.dataVersion)
-            }
+            container.importBundledPackIfChanged()
         }
 
         composeRule.setContent {
