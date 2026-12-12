@@ -109,6 +109,8 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.navigation.compose)
+    implementation(libs.haze)
+    implementation(libs.haze.blur)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

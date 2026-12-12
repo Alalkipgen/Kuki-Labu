@@ -36,6 +36,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -56,6 +57,8 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
 import com.kukilabu.ui.theme.fontFamilyFor
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -72,7 +75,7 @@ fun SettingsScreen(container: AppContainer, settings: UserSettings) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(style.canvasBg)
+            .background(Color.Transparent)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -501,12 +504,17 @@ private fun SettingsSectionCard(
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
-    Surface(
-        shape = RoundedCornerShape(style.cardRadius),
-        color = style.cardBg,
-        border = BorderStroke(style.cardBorderWidth, style.cardBorder),
-        shadowElevation = style.cardElevation,
-        modifier = Modifier.fillMaxWidth(),
+    val shape = styleCardShape(style)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .applyGlassOrStyleSurface(
+                style = style,
+                shape = shape,
+                fillColor = style.cardBg,
+                borderWidth = style.cardBorderWidth,
+                borderColor = style.cardBorder,
+            ),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
