@@ -16,7 +16,8 @@ feature names.
    Do not bypass it, and do not make unsettled books a
    build error either. The pack is generated per variant under
    `app/build/`; never commit a pack that contains unsettled books, and
-   never upload an APK built from one from this public repository.
+   never upload an APK built from one to this repository's CI artifacts
+   or releases.
 3. Hymn IDs are stable forever: never reused, never renumbered. A
    withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
    carry placeholder `draft-…` IDs; the editor assigns the permanent

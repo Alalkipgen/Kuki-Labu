@@ -66,8 +66,7 @@ object SearchRank {
      * The words the phrase-loosening fallback requires (docs/PLAN.md
      * §3): when an exact-phrase search finds nothing, a hymn still
      * counts if every one of these words appears somewhere in its
-     * text. Only words of ≥ 3 chars qualify — the trigram minimum,
-     * the same rule the web search's fallback uses.
+     * text. Only words of ≥ 3 chars qualify — the trigram minimum.
      */
     fun looseningTokens(normalizedQuery: String): List<String> =
         normalizedQuery.split(' ').filter { it.length >= 3 }.distinct()

@@ -56,8 +56,8 @@ texts + the normalization map) — a build artifact, generated per
 variant by the Gradle `pack<Variant>Hymns` tasks into
 `app/build/generated/hymnpack/<variant>/` and never committed (D-27).
 Release variants always pack settled books only; debug (`.dev`) packs
-everything. The PWA (Phase 7) consumes the same pack format: one data
-format, two front ends.
+everything. The Android app is the only front end: the companion PWA
+(Phase 7) was discontinued (D-37).
 
 ## 3. Runtime data flow
 
@@ -168,6 +168,5 @@ as part of that feature's work.
   separately reviewed feature.
 - No DI framework, no image loader, no analytics: the dependency list
   is in plan §6.6, and additions need a DECISIONS entry.
-- No multi-module split and no shared KMP module for the PWA: the web
-  version is plain JS over the same pack JSON (plan §10) — the data
-  format is the shared contract, not shared code.
+- No multi-module split. (The discontinued PWA was plain JS over the
+  same pack JSON, so there was never a shared KMP module; D-37.)

@@ -20,11 +20,6 @@ jobs:
       # rule on a mixed fixture: settled kept, unsettled excluded.
       - name: Release rule (mixed settled/unsettled fixture)
         run: python3 tool/test_release_rule.py
-      - name: PWA pack freshness and publication policy
-        run: |
-          python3 tool/pack_data.py --release --output web-pwa/hymns-pack.json
-          python3 tool/check_public_pack.py web-pwa/hymns-pack.json --allow-empty
-          git diff --exit-code web-pwa/hymns-pack.json
       - name: Lint, unit tests, debug build, release pack
         run: ./gradlew lint test assembleDebug packReleaseHymns
       # What a release build would bundle today: only settled books
@@ -39,26 +34,10 @@ jobs:
           path: app/schemas
           if-no-files-found: ignore
           retention-days: 7
-      # No APK is uploaded: this is a public repository, and the debug
-      # APK carries every book in data/, including books whose rights are
-      # not settled. Build full-corpus test APKs locally instead.
-  web-search:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      # The golden set, run against the PWA's own search code with
-      # the same >= 90% exact-top-3 bar as the Android gate.
-      - name: Web golden search (test-data/golden-search.tsv)
-        run: |
-          python3 tool/pack_data.py --output /tmp/kuki-labu-search-pack.json
-          node tool/web_search_test.mjs /tmp/kuki-labu-search-pack.json
-      - name: PWA staged update contract
-        run: node tool/pwa_update_test.mjs
-      - name: Hymn of the day parity (test-data/daily-hymn.tsv)
-        run: node tool/web_daily_test.mjs
+      # No APK is uploaded: artifacts are downloadable by anyone who can
+      # read the repository (everyone, if it is public again), and the
+      # debug APK carries every book in data/, including books whose
+      # rights are not settled. Build full-corpus test APKs locally instead.
   ui-tests:
     runs-on: ubuntu-latest
     strategy:

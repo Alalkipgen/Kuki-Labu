@@ -9,7 +9,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 
 | Layer | What | Where | Status (2026-12-02) |
 |-------|------|-------|---------------------|
-| Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search, DailyHymn coverage + PWA parity (D-33), updater release parsing — strict asset URLs and rate-limit messages (D-34) | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist writes are also covered against a real database by `SetlistTransactionsInstrumentedTest` (fault injection, D-31) |
+| Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search, DailyHymn coverage + fixed picks (D-33), updater release parsing — strict asset URLs and rate-limit messages (D-34) | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist writes are also covered against a real database by `SetlistTransactionsInstrumentedTest` (fault injection, D-31) |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases) |
 | Lint | Android lint, errors fail the build | CI `./gradlew lint` | **Armed** — and it has earned its keep (runs #7, #8) |
@@ -35,11 +35,7 @@ must never be described as covering a layer that has no tests in it.
   (`awgin` → `ogin`, `awnem` → `onem`) and six golden rows query one
   spelling against hymns printed with the other. The set still grows
   with every `normalization.json` change (same PR) and every book
-  that lands. The web search passes all 43 rows in a local Node run
-  of the shipped PWA code against a generated development pack (top-3
-  as a set; within-tier order differs by design, §2 of the Phase 7 notes).
-  The committed `web-pwa/hymns-pack.json` is a separate public/release-scoped
-  artifact and may be empty until a book is rights-settled.
+  that lands.
 - The harness is a JVM test (`GoldenSearchTest` in `app/src/test`):
   it builds a fixture corpus from the committed pack exactly as
   PackImporter builds it (shared `PackImporter.searchBodyText`), runs
@@ -56,16 +52,12 @@ must never be described as covering a layer that has no tests in it.
   release does not ship and the failures are triaged into ranking
   fixes or normalization data — never into quietly editing the
   expected results.
-- PWA update contract: `tool/pwa_update_test.mjs` verifies that the
-  service worker does not call `skipWaiting()` unconditionally, accepts
-  only an explicit activation message, and exposes a user-controlled
-  accessible reload path. This is a static contract gate; a real-browser
-  lifecycle test remains a later PWA harness task.
-- Hymn of the day parity (D-33): `tool/web_daily_test.mjs` and the JVM
-  `DailyHymnTest` read the same `test-data/daily-hymn.tsv` (size, day,
-  step, picked entry), so the PWA and the app pick the same hymn; both
-  also check that a full cycle visits every entry for several corpus
-  sizes. Runs in the CI `web-search` job.
+- Hymn of the day (D-33): the JVM `DailyHymnTest` reads
+  `test-data/daily-hymn.tsv` (size, day, step, picked entry), so a
+  change to the step rule cannot slip in unnoticed, and checks that a
+  full cycle visits every entry for several corpus sizes.
+- The web version and its checks (web golden search, PWA update
+  contract, daily parity) were removed with the PWA (D-37).
 - The on-device half landed 2026-12-02: `FtsSearchInstrumentedTest`
   (in the instrumented suite, §1) imports the committed pack through
   the real PackImporter into a real HymnDb and runs every golden

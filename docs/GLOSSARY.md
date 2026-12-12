@@ -21,7 +21,7 @@ in docs/DECISIONS.md and the PLAN.md decision table.
 | presentation-mode | Fullscreen projection view (v1.2) |
 | data-packs | Downloadable hymn data updates (v1.2) |
 | tunes | Solfa display + contributed tune audio (v1.2) |
-| web-pwa | Static web version sharing the same data (Phase 7) |
+| web-pwa | Former static web version sharing the same data (Phase 7); discontinued and removed (D-37) |
 | pack-data | Build step packing data/ into hymns-pack.json |
 | ocr-import | OCR text → draft song files tool (dry-run by default) |
 | validate-data | Corpus validation gate (CI) |

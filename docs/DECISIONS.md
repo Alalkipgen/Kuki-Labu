@@ -301,4 +301,21 @@ docs/PLAN.md §2.
   value pill follows the finger; the reader picks the new size up on
   release. Splitting settings into smaller flows and blur defaults wait
   for measurements on low-end devices.
-
+- **D-37 (2026-12-12)** The companion PWA is discontinued, and the
+  repository is private for now (owner decisions). The hymn texts were
+  scanned from a book the church hands out free; free distribution of
+  the printed book is not permission to republish it, so the rights
+  stay unsettled until the publisher agrees in writing (D1 in the
+  2026-12-12 plan). Removed: `web-pwa/`, the Pages workflow, the CI
+  `web-search` job and the PWA pack step, and the web-only tools
+  (`check_public_pack.py`, `web_search_test.mjs`,
+  `pwa_update_test.mjs`, `web_daily_test.mjs`). GitHub Pages is
+  unpublished. Android keeps every gate it had: the golden search
+  (`GoldenSearchTest`, `FtsSearchInstrumentedTest`), the daily-hymn
+  fixture (`DailyHymnTest`), the release rule and the shipped-pack
+  check. This supersedes the Pages holding deploy in D-27 (5) and the
+  PWA parity parts of D-30 and D-33. While the repository is private,
+  its GitHub Releases are not reachable by users, so the in-app update
+  check finds no release; distribution resumes when the repository is
+  public again, from a separate public releases repository, or through
+  Play (owner decision D2).
