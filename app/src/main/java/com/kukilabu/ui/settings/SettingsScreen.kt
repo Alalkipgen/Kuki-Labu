@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.StayCurrentPortrait
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -127,24 +128,22 @@ private val RowTextInset = 68.dp
 /** How far the big title scrolls before the small title bar fades in. */
 private val CollapseAfter = 56.dp
 
-private val TextSizeRange = UserSettings.MIN_TEXT_SIZE_SP..UserSettings.MAX_TEXT_SIZE_SP
-
-private val DelayOptions = listOf(0, 5, 10, 15)
-
 /** The sheet or dialog open on top of Settings (one at a time). */
-private enum class SettingsPopup { FONT, TEXT_SIZE, UPDATES, ABOUT, RESET }
+private enum class SettingsPopup { FONT, TEXT_SPACING, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
  * Settings: a live Preview of the reading text, then Appearance (Theme ·
- * Font), Reading, Auto-scroll and App groups, and "Reset to default" as
- * a red text button at the very bottom behind a confirm sheet (see
- * docs/DECISIONS.md). Sliders follow the finger and save once on release.
+ * Font), Reading (Text & spacing › · Auto-scroll › · Keep screen on ·
+ * Show sol-fa) and App (Check for updates › · About ›) groups, and
+ * "Reset to default" as a red text button at the very bottom behind a
+ * confirm sheet. Every › opens a bottom sheet (D-49).
  */
 @Composable
 fun SettingsScreen(
     container: AppContainer,
     settings: UserSettings,
     onOpenTheme: () -> Unit = {},
+    onOpenBook: (bookId: String) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val store = container.settingsStore
@@ -161,22 +160,11 @@ fun SettingsScreen(
     val collapseAfterPx = with(LocalDensity.current) { CollapseAfter.toPx() }
     val collapsed by remember(collapseAfterPx) { derivedStateOf { scroll.value > collapseAfterPx } }
 
-    // Slider drafts: the value follows the finger (and the Preview with it)
-    // and is saved once when the drag ends; a re-read of the saved value resets them.
-    val savedSize = settings.effectiveReaderTextSizeSp(ReaderTextSizes).roundToInt()
+    val sizeSp = settings.effectiveReaderTextSizeSp(ReaderTextSizes).roundToInt()
         .coerceIn(TextSizeRange.first, TextSizeRange.last)
-    var sizeDraft by remember(savedSize) { mutableIntStateOf(savedSize) }
-    var durationDraft by remember(settings.autoScrollDurationSec) {
-        mutableIntStateOf(settings.autoScrollDurationSec)
-    }
     val lineStep = settings.readerLineHeightStep.coerceIn(0, ReaderLineHeights.lastIndex)
+    val delaySec = settings.autoScrollDelaySec
     var popup by remember { mutableStateOf<SettingsPopup?>(null) }
-
-    fun saveSize(sp: Int) {
-        val next = sp.coerceIn(TextSizeRange.first, TextSizeRange.last)
-        sizeDraft = next
-        scope.launch { store.setCustomTextSizeSp(next) }
-    }
 
     Box(Modifier.fillMaxSize()) {
         Column(
@@ -189,8 +177,9 @@ fun SettingsScreen(
             Column(Modifier.padding(horizontal = 14.dp)) {
                 PreviewCard(
                     font = settings.fontPreset,
-                    sizeSp = sizeDraft,
-                    lineHeight = ReaderLineHeights[lineStep],
+                    sizeSp = sizeSp,
+                    lineStep = lineStep,
+                    showSolfa = settings.showSolfa,
                 )
 
                 GroupLabel(stringResource(R.string.settings_group_appearance))
@@ -223,60 +212,28 @@ fun SettingsScreen(
                 GroupLabel(stringResource(R.string.settings_group_reading))
                 StyledCard {
                     SettingsRow(
-                        title = stringResource(R.string.settings_text_size),
-                        onClick = null,
+                        title = stringResource(R.string.settings_text_spacing),
+                        value = stringResource(R.string.settings_text_spacing_value, sizeSp, lineSpacingLabel(lineStep)),
+                        onClick = { popup = SettingsPopup.TEXT_SPACING },
                         leading = { IconTile(Icons.Rounded.FormatSize) },
-                        trailing = {
-                            ValuePill(
-                                text = sizeDraft.toString(),
-                                contentDescription = stringResource(R.string.settings_text_size_edit, sizeDraft),
-                                onClick = { popup = SettingsPopup.TEXT_SIZE },
-                            )
-                        },
                     )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = RowTextInset - 12.dp, end = 4.dp, bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SizeStepButton(
-                            fontSize = 14.sp,
-                            contentDescription = stringResource(R.string.reader_text_smaller),
-                            onClick = { saveSize(sizeDraft - 1) },
-                        )
-                        StyledSlider(
-                            value = sizeDraft.toFloat(),
-                            onValueChange = { v ->
-                                sizeDraft = v.roundToInt().coerceIn(TextSizeRange.first, TextSizeRange.last)
-                            },
-                            onValueChangeFinished = { saveSize(sizeDraft) },
-                            valueRange = TextSizeRange.first.toFloat()..TextSizeRange.last.toFloat(),
-                            modifier = Modifier.weight(1f),
-                        )
-                        SizeStepButton(
-                            fontSize = 24.sp,
-                            contentDescription = stringResource(R.string.reader_text_larger),
-                            onClick = { saveSize(sizeDraft + 1) },
-                        )
-                    }
                     RowDivider()
                     SettingsRow(
-                        title = stringResource(R.string.settings_line_spacing),
-                        onClick = null,
-                        leading = { IconTile(Icons.Rounded.FormatLineSpacing) },
-                    )
-                    StyledSegmentedTrack(
-                        options = ReaderLineHeights.indices.toList(),
-                        selected = lineStep,
-                        labelOf = { step ->
+                        title = stringResource(R.string.settings_autoscroll),
+                        value = if (delaySec == 0) {
                             stringResource(
-                                R.string.settings_line_spacing_value,
-                                ReadingFormat.lineSpacing(ReaderLineHeights[step]),
+                                R.string.settings_autoscroll_value_no_delay,
+                                AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                            )
+                        } else {
+                            stringResource(
+                                R.string.settings_autoscroll_value_delay,
+                                AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                                delaySec,
                             )
                         },
-                        onSelect = { step -> scope.launch { store.setLineHeightStep(step) } },
-                        modifier = Modifier.padding(start = RowTextInset, end = 16.dp, bottom = 14.dp),
+                        onClick = { popup = SettingsPopup.AUTO_SCROLL },
+                        leading = { IconTile(Icons.Rounded.Schedule) },
                     )
                     RowDivider()
                     ToggleRow(
@@ -291,48 +248,6 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_show_solfa),
                         checked = settings.showSolfa,
                         onCheckedChange = { on -> scope.launch { store.setShowSolfa(on) } },
-                    )
-                }
-
-                GroupLabel(stringResource(R.string.settings_group_autoscroll))
-                StyledCard {
-                    SettingsRow(
-                        title = stringResource(R.string.settings_duration),
-                        onClick = null,
-                        leading = { IconTile(icons.timer) },
-                        trailing = { ValuePill(AutoScrollMath.formatDuration(durationDraft)) },
-                    )
-                    StyledSlider(
-                        value = durationDraft.toFloat(),
-                        onValueChange = { v ->
-                            durationDraft = ((v / 10f).roundToInt() * 10)
-                                .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
-                        },
-                        onValueChangeFinished = {
-                            val chosen = durationDraft
-                            scope.launch { store.setAutoScrollDurationSec(chosen) }
-                        },
-                        valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
-                        modifier = Modifier.padding(start = RowTextInset, end = 16.dp, bottom = 10.dp),
-                    )
-                    RowDivider()
-                    SettingsRow(
-                        title = stringResource(R.string.settings_autoscroll_delay),
-                        onClick = null,
-                        leading = { IconTile(Icons.Rounded.HourglassEmpty) },
-                    )
-                    StyledSegmentedTrack(
-                        options = DelayOptions,
-                        selected = settings.autoScrollDelaySec,
-                        labelOf = { sec ->
-                            if (sec == 0) {
-                                stringResource(R.string.settings_delay_none)
-                            } else {
-                                stringResource(R.string.settings_delay_seconds, sec)
-                            }
-                        },
-                        onSelect = { sec -> scope.launch { store.setAutoScrollDelaySec(sec) } },
-                        modifier = Modifier.padding(start = RowTextInset, end = 16.dp, bottom = 14.dp),
                     )
                 }
 
@@ -369,23 +284,44 @@ fun SettingsScreen(
             onSelect = { preset -> scope.launch { store.setFontPreset(preset) } },
             onDismiss = dismiss,
         )
-        SettingsPopup.TEXT_SIZE -> CustomTextSizeDialog(
-            initial = sizeDraft,
-            onApply = { sp ->
-                saveSize(sp)
-                popup = null
-            },
+        SettingsPopup.TEXT_SPACING -> TextSpacingSheet(
+            font = settings.fontPreset,
+            sizeSp = sizeSp,
+            lineStep = lineStep,
+            showSolfa = settings.showSolfa,
+            onSize = { sp -> scope.launch { store.setCustomTextSizeSp(sp) } },
+            onLineStep = { step -> scope.launch { store.setLineHeightStep(step) } },
             onDismiss = dismiss,
         )
-        SettingsPopup.UPDATES -> AppUpdateDialog(
+        SettingsPopup.AUTO_SCROLL -> AutoScrollSheet(
+            durationSec = settings.autoScrollDurationSec,
+            delaySec = delaySec,
+            onDuration = { sec -> scope.launch { store.setAutoScrollDurationSec(sec) } },
+            onDelay = { sec -> scope.launch { store.setAutoScrollDelaySec(sec) } },
+            onDismiss = dismiss,
+        )
+        SettingsPopup.UPDATES -> AppUpdateSheet(
             updater = container.appUpdater,
             currentVersionName = versionName,
             onDismiss = dismiss,
         )
-        SettingsPopup.ABOUT -> AboutDialog(
-            container = container,
-            versionName = versionName,
-            dataVersion = settings.importedDataVersion,
+        SettingsPopup.ABOUT -> {
+            val books by container.repository.books().collectAsStateWithLifecycle(initialValue = emptyList())
+            AboutSheet(
+                books = books,
+                versionLabel = versionLabel,
+                dataVersion = settings.importedDataVersion,
+                importError = container.importError,
+                onOpenBook = { id ->
+                    popup = null
+                    onOpenBook(id)
+                },
+                onOpenLicences = { popup = SettingsPopup.LICENCES },
+                onDismiss = dismiss,
+            )
+        }
+        SettingsPopup.LICENCES -> LicencesSheet(
+            onBackToAbout = { popup = SettingsPopup.ABOUT },
             onDismiss = dismiss,
         )
         SettingsPopup.RESET -> ResetSheet(
@@ -396,12 +332,16 @@ fun SettingsScreen(
     }
 }
 
-/** The Preview card: two real hymn lines in the chosen font, size and line spacing. */
+/**
+ * The Preview card: the sol-fa line (while Show sol-fa is on) and a real
+ * hymn line in the chosen font, size and line spacing, then
+ * "Inter · 16 sp · 1.5×".
+ */
 @Composable
-private fun PreviewCard(font: FontPreset, sizeSp: Int, lineHeight: Float) {
-    val spacing = stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(lineHeight))
+private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa: Boolean) {
+    val lineHeight = ReaderLineHeights[lineStep]
     StyledCard {
-        Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 16.dp)) {
+        Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 14.dp)) {
             Text(
                 text = stringResource(R.string.settings_preview).uppercase(),
                 fontSize = 12.5.sp,
@@ -409,17 +349,26 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineHeight: Float) {
                 letterSpacing = 1.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(8.dp))
+            if (showSolfa) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.settings_preview_solfa, previewSolfa()),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = stringResource(R.string.settings_preview_text),
+                text = stringResource(R.string.settings_preview_text).substringBefore('\n'),
                 fontFamily = fontFamilyFor(font),
                 fontSize = sizeSp.sp,
                 lineHeight = (sizeSp * lineHeight).sp,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = stringResource(R.string.settings_preview_caption, font.label, sizeSp, spacing),
+                text = stringResource(R.string.settings_preview_caption, font.label, sizeSp, lineSpacingLabel(lineStep)),
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -572,67 +521,6 @@ private fun RowDivider() {
     )
 }
 
-/** A soft accent pill with a value ("16", "2:30"); tappable when [onClick] is set. */
-@Composable
-private fun ValuePill(
-    text: String,
-    contentDescription: String? = null,
-    onClick: (() -> Unit)? = null,
-) {
-    val shape = RoundedCornerShape(50)
-    Box(
-        modifier = Modifier
-            .sizeIn(minWidth = 56.dp, minHeight = 34.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-            .then(
-                if (onClick != null) {
-                    Modifier
-                        .clickable(role = Role.Button, onClick = onClick)
-                        .semantics { if (contentDescription != null) this.contentDescription = contentDescription }
-                } else {
-                    Modifier
-                },
-            )
-            .padding(horizontal = 14.dp, vertical = 5.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = text,
-            fontSize = 16.5.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-            maxLines = 1,
-            modifier = if (onClick != null && contentDescription != null) Modifier.clearAndSetSemantics { } else Modifier,
-        )
-    }
-}
-
-/** The small "A" and the big "A" beside the size slider: one sp smaller or larger. */
-@Composable
-private fun SizeStepButton(
-    fontSize: TextUnit,
-    contentDescription: String,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { this.contentDescription = contentDescription },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "A",
-            fontSize = fontSize,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.clearAndSetSemantics { },
-        )
-    }
-}
-
 /** "Reset to default" as a red text button with its caption, kept apart at the very bottom. */
 @Composable
 private fun ResetButton(onClick: () -> Unit) {
@@ -667,55 +555,6 @@ private fun ResetButton(onClick: () -> Unit) {
     }
 }
 
-/**
- * A bottom sheet with a big title and a round close button; [content]
- * gets a `close` that slides the sheet away before dismissing.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun TitledSheet(
-    title: String,
-    onDismiss: () -> Unit,
-    content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
-) {
-    val style = LocalAppStyle.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val scope = rememberCoroutineScope()
-    val close: () -> Unit = {
-        scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
-    }
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-        containerColor = styleSheetColor(style),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 22.dp, end = 16.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = title,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { heading() },
-            )
-            StyledCircleIconButton(
-                icon = Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.settings_close),
-                onClick = close,
-            )
-        }
-        content(close)
-    }
-}
-
 /** The Font sheet: every font, each name written in its own font; picking one saves and closes. */
 @Composable
 private fun FontSheet(
@@ -725,7 +564,7 @@ private fun FontSheet(
 ) {
     val style = LocalAppStyle.current
     val shape = styleCardShape(style)
-    TitledSheet(title = stringResource(R.string.settings_font), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_font)), onDismiss = onDismiss) { close ->
         Column(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
@@ -781,7 +620,7 @@ private fun FontSheet(
 /** "Reset to default?": says what goes back, and that favourites, setlists and history stay. */
 @Composable
 private fun ResetSheet(onReset: () -> Unit, onDismiss: () -> Unit) {
-    TitledSheet(title = stringResource(R.string.settings_reset_confirm_title), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_reset_confirm_title)), onDismiss = onDismiss) { close ->
         Text(
             text = stringResource(R.string.settings_reset_confirm_body),
             fontSize = 16.5.sp,
@@ -818,7 +657,7 @@ private fun ResetSheet(onReset: () -> Unit, onDismiss: () -> Unit) {
 
 /** Type any reader text size inside the allowed range. */
 @Composable
-private fun CustomTextSizeDialog(
+internal fun CustomTextSizeDialog(
     initial: Int,
     onApply: (Int) -> Unit,
     onDismiss: () -> Unit,
@@ -872,121 +711,6 @@ private fun CustomTextSizeDialog(
                 modifier = Modifier.weight(1f),
             )
         }
-    }
-}
-
-/** About: version, data version, rights note, per-book credits and the font licence. */
-@Composable
-private fun AboutDialog(
-    container: AppContainer,
-    versionName: String,
-    dataVersion: Int,
-    onDismiss: () -> Unit,
-) {
-    val icons = LocalAppIcons.current
-    val books by container.repository.books().collectAsStateWithLifecycle(initialValue = emptyList())
-    StyledDialogSurface(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 460.dp)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(46.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = icons.library,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Spacer(Modifier.height(4.dp))
-            StyledValuePill(stringResource(R.string.settings_version, versionName, dataVersion))
-            container.importError?.let { err ->
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = stringResource(R.string.settings_import_failed, err),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = stringResource(R.string.settings_rights_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (books.isNotEmpty()) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 10.dp),
-                    thickness = 0.5.dp,
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                )
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(R.string.settings_credits).uppercase(),
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.8.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    books.forEachIndexed { idx, b ->
-                        val rightsLabel = when (b.rightsStatus) {
-                            "public_domain" -> stringResource(R.string.rights_public_domain)
-                            "permission" -> stringResource(R.string.rights_permission)
-                            else -> stringResource(R.string.rights_other)
-                        }
-                        Text(b.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            stringResource(R.string.credits_rights, rightsLabel),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (!b.edition.isNullOrBlank()) {
-                            Text(
-                                b.edition,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        if (idx < books.lastIndex) Spacer(Modifier.height(6.dp))
-                    }
-                }
-            }
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 10.dp),
-                thickness = 0.5.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            Text(
-                text = stringResource(R.string.settings_font_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        Spacer(Modifier.height(14.dp))
-        ActionPill(
-            text = stringResource(R.string.settings_close),
-            onClick = onDismiss,
-            kind = PillKind.PRIMARY,
-            modifier = Modifier.fillMaxWidth(),
-        )
     }
 }
 
