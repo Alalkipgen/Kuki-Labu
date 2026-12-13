@@ -104,7 +104,7 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.library.NumberPadSheet
-import com.kukilabu.ui.share.LyricCardAspect
+import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -1018,23 +1018,31 @@ fun ReaderScreen(
     }
 
     lyricCardFor?.let { index ->
+        val cardSolfa = e.text.solfa?.takeIf { it.isNotBlank() }?.let(SolfaLine::display)
         LyricCardSheet(
             number = e.number,
             title = displayTitle,
             bookTitle = bookTitle,
+            solfa = cardSolfa,
             sections = lyricSections,
             initialSection = index,
-            onShare = { section, cardStyle ->
-                val footer = listOfNotNull(bookTitle, "#${e.number}", section.label).joinToString(" · ")
+            initialStyle = LyricCardLayout.storedStyle(settings.lyricCardStyle),
+            initialAspect = LyricCardLayout.storedAspect(settings.lyricCardAspect),
+            onShare = { section, cardStyle, cardAspect ->
+                scope.launch {
+                    // Only a shared card sets the next card's colour and size (D-48).
+                    container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name)
+                }
                 scope.launch {
                     val file = withContext(Dispatchers.IO) {
                         LyricCardRenderer.renderToCacheFile(
                             context = context,
                             lyricLines = section.lines.joinToString("\n"),
                             hymnTitle = displayTitle,
-                            footerMeta = footer,
+                            subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
+                            solfa = cardSolfa,
                             style = cardStyle,
-                            aspect = LyricCardAspect.PORTRAIT,
+                            aspect = cardAspect,
                             hymnNumber = e.number,
                         )
                     }

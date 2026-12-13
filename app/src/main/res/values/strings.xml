@@ -215,6 +215,13 @@
     <string name="reader_copy_short">Copy</string>
     <string name="reader_share_text">Share text</string>
     <string name="reader_share_image">Share image</string>
+    <string name="lyric_card_section">Section</string>
+    <string name="lyric_card_colour">Colour</string>
+    <string name="lyric_card_size">Size</string>
+    <string name="lyric_card_post">Post</string>
+    <string name="lyric_card_story">Story</string>
+    <string name="lyric_card_square">Square</string>
+    <string name="lyric_card_preview">Lyric card preview: %1$s, %2$s, %3$s</string>
     <string name="reader_fav_added">Added to favourites</string>
     <string name="reader_added_to_setlist">Added to %1$s</string>
     <string name="reader_copied">Copied</string>

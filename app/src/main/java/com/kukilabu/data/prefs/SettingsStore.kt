@@ -119,6 +119,10 @@ data class UserSettings(
     val variantOverrides: UiVariantOverrides = UiVariantOverrides(),
     /** Saved custom themes combining a base [UiStyle] with [UiVariantOverrides]. */
     val savedCustomThemes: List<SavedCustomTheme> = emptyList(),
+    /** The lyric card colour last shared (a LyricCardStyle name; null = Ocean, D-48). */
+    val lyricCardStyle: String? = null,
+    /** The lyric card size last shared (a LyricCardAspect name; null = 4:5 Post, D-48). */
+    val lyricCardAspect: String? = null,
 ) {
     /** Effective reader text size in sp: uses [customTextSizeSp] (10..40) if set, else step table. */
     fun effectiveReaderTextSizeSp(stepSizes: List<Float>): Float =
@@ -158,6 +162,8 @@ class SettingsStore(private val context: Context) {
         val collectionsMoved = booleanPreferencesKey("collections_moved_to_setlists")
         val variantOverrides = stringPreferencesKey("ui_variant_overrides")
         val savedCustomThemes = stringPreferencesKey("saved_custom_themes")
+        val lyricCardStyle = stringPreferencesKey("lyric_card_style")
+        val lyricCardAspect = stringPreferencesKey("lyric_card_aspect")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -187,6 +193,8 @@ class SettingsStore(private val context: Context) {
             collections = CollectionsCodec.parse(p[Keys.collections]),
             variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
             savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),
+            lyricCardStyle = p[Keys.lyricCardStyle],
+            lyricCardAspect = p[Keys.lyricCardAspect],
         )
     }
 
@@ -244,6 +252,8 @@ class SettingsStore(private val context: Context) {
             p.remove(Keys.autoScrollDelaySec)
             p.remove(Keys.perSongAutoScroll)
             p.remove(Keys.variantOverrides)
+            p.remove(Keys.lyricCardStyle)
+            p.remove(Keys.lyricCardAspect)
         }
 
     suspend fun saveCustomTheme(name: String, baseStyle: UiStyle, overrides: UiVariantOverrides) =
@@ -310,6 +320,13 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setReaderBackground(index: Int) =
         context.dataStore.edit { it[Keys.readerBackground] = index.coerceIn(0, MAX_READER_BACKGROUND) }
+
+    /** Remembers the colour and size of a lyric card that was shared (names of the UI enums, D-48). */
+    suspend fun setLyricCardChoice(style: String, aspect: String) =
+        context.dataStore.edit {
+            it[Keys.lyricCardStyle] = style
+            it[Keys.lyricCardAspect] = aspect
+        }
 
     suspend fun setRepeatChorusFull(on: Boolean) =
         context.dataStore.edit { it[Keys.repeatChorusFull] = on }

@@ -571,3 +571,29 @@ docs/PLAN.md §2.
   (remaining time); the instrumented `ReaderDockTest` (▶ → dock
   controls and no top bar, −/+ change the length, ❚❚ → Resume) and
   `LibraryReaderSmokeTest` (banner, Next card, Setlist finished).
+- **D-48 (2026-12-14)** Lyric card redesign (owner decisions; the
+  owner's "lyric card + settings sheets v2" package). The sheet's
+  preview is the shared image itself: `LyricCardRenderer` draws it
+  off the main thread at the preview box's pixel size, so the
+  preview and the PNG cannot drift apart (the old preview was a
+  separate Compose mock-up). The sheet offers all eight colours the
+  renderer already had (Ocean · Midnight · Emerald · Sunset · Rose ·
+  Velvet · Parchment · Neon) in a sideways row with names, and three
+  sizes — **4:5 Post** (default; whole in feeds and chats), 9:16
+  Story and 1:1 Square. The colour and size are remembered
+  (`lyric_card_style`, `lyric_card_aspect` in settings) only when
+  Share image is tapped, so trying a colour does not change the
+  default; the section is never remembered. The card: the number
+  badge, the title on up to two lines (ellipsised at a word, no
+  longer cut at 30 characters), "BOOK · SECTION" in the accent, the
+  lyrics at the biggest size that fits (from 66/76/58 px down to
+  34 px in 2 px steps, centred; a section that still does not fit
+  starts at the top and fades out instead of being cut) beside an
+  accent bar, then a divider, the sol-fa pill ("Doh is C · m", left
+  out when the hymn has none) and a small "Kuki Labu" wordmark at
+  55 % opacity — so a shared card names the app without the old
+  big ♪ badge competing with the hymn. The layout numbers live in
+  `LyricCardLayout` (plain Kotlin). Tests: `LyricCardLayoutTest`;
+  the instrumented `LyricCardSheetTest` (preview follows section,
+  colour and size; Share image returns exactly those; each size is
+  1080 wide and the preview is the same image scaled).
