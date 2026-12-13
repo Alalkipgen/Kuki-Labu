@@ -22,13 +22,13 @@ val keystoreProps = Properties().apply {
 fun signingValue(propKey: String, envKey: String): String? =
     keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
 
-// Test APKs (docs/DECISIONS.md D-50): -PtestApk=true builds the release
-// build type signed with the separate TEST key (environment variables
-// TEST_KEYSTORE_PATH, TEST_KEYSTORE_PASSWORD, TEST_KEY_ALIAS,
+// Test APKs (docs/DECISIONS.md D-50, D-51): -PtestApk=true builds the
+// release build type signed with the separate TEST key (environment
+// variables TEST_KEYSTORE_PATH, TEST_KEYSTORE_PASSWORD, TEST_KEY_ALIAS,
 // TEST_KEY_PASSWORD) instead of the production key, adds "-test[.N]" to
-// the version name (N from -PtestBuildNumber) and packs the made-up
-// sample-data/ book after the settled books. Only
-// .github/workflows/test-apk.yml sets it; without it nothing changes.
+// the version name (N from -PtestBuildNumber) and packs every book in
+// data/, like a debug build. Only .github/workflows/test-apk.yml sets
+// it; without it nothing changes and release builds stay settled-only.
 val testApk: Boolean = providers.gradleProperty("testApk").orNull.toBoolean()
 val testBuildNumber: String? = providers.gradleProperty("testBuildNumber").orNull?.also {
     if (!Regex("""[1-9]\d{0,8}""").matches(it)) throw GradleException("testBuildNumber '$it' is not a positive number")
@@ -172,9 +172,8 @@ dependencies {
 // Release variants always pack with --release, which excludes books whose
 // rights are not settled; no Gradle property is needed, and a plain local
 // release build is settled-only too. Debug variants pack every book for
-// development. The pack is generated under build/, never into src/. A test
-// APK (-PtestApk=true, D-50) adds the made-up sample-data/ book to the
-// release pack.
+// development, and so does a test APK (-PtestApk=true, D-51). The pack is
+// generated under build/, never into src/.
 abstract class PackHymnsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -186,12 +185,6 @@ abstract class PackHymnsTask : DefaultTask() {
 
     @get:Input
     abstract val releaseMode: Property<Boolean>
-
-    /** Test APKs only: the made-up sample hymns packed after data/'s books. */
-    @get:Optional
-    @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sampleDir: DirectoryProperty
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -219,10 +212,6 @@ abstract class PackHymnsTask : DefaultTask() {
                     add("python3")
                     add(script.absolutePath)
                     if (releaseMode.get()) add("--release")
-                    if (sampleDir.isPresent) {
-                        add("--sample")
-                        add(sampleDir.get().asFile.absolutePath)
-                    }
                     add("--output")
                     add(File(outDir, "hymns-pack.json").absolutePath)
                     // The launch-time "already imported?" check reads this (see docs/DECISIONS.md).
@@ -245,10 +234,7 @@ androidComponents {
                 rootProject.file("tool/pack_data.py"),
                 rootProject.file("tool/validate_data.py"),
             )
-            releaseMode.set(variant.buildType == "release")
-            if (testApk && variant.buildType == "release") {
-                sampleDir.set(rootProject.layout.projectDirectory.dir("sample-data"))
-            }
+            releaseMode.set(variant.buildType == "release" && !testApk)
             outputDir.set(layout.buildDirectory.dir("generated/hymnpack/${variant.name}"))
             legacyAsset.set(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
         }

@@ -8,8 +8,6 @@ defence in depth on what actually ships:
 - every book in the pack must be settled ("permission" or "public-domain");
 - the pack must contain at least one song, unless --allow-empty is given
   (CI uses that to check the release variant before any book is settled);
-- no book may be the made-up sample book of test APKs (id "ui-sample",
-  D-50), unless --allow-sample is given (only the Test APK workflow);
 - when the sidecar hymns-pack.meta.json is present, it must describe
   exactly this pack (contentHash, dataVersion, packMode, normalization,
   songCount): the app trusts it to skip re-parsing the pack at launch.
@@ -17,7 +15,7 @@ defence in depth on what actually ships:
 The input may be a pack JSON file, or an .apk/.aab: the pack is then read
 from assets/hymns-pack.json (APK) or base/assets/hymns-pack.json (AAB).
 
-Usage: python3 tool/check_release_pack.py [PACK.json|APP.apk|APP.aab] [--allow-empty] [--allow-sample]
+Usage: python3 tool/check_release_pack.py [PACK.json|APP.apk|APP.aab] [--allow-empty]
 Default path: app/build/generated/hymnpack/release/hymns-pack.json
 Exit 0 = pass; exit 1 = fail or unreadable; exit 2 = usage error.
 """
@@ -32,7 +30,6 @@ SETTLED = {"permission", "public-domain"}
 ARCHIVE_ENTRIES = ("assets/hymns-pack.json", "base/assets/hymns-pack.json")
 META_NAME = "hymns-pack.meta.json"
 META_KEYS = ("dataVersion", "packMode", "contentHash", "normalization")
-SAMPLE_BOOK_ID = "ui-sample"
 
 
 def read_pack(path: Path) -> tuple[dict, dict | None]:
@@ -62,10 +59,8 @@ def meta_mismatches(pack: dict, meta: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    flags = {"--allow-empty", "--allow-sample"}
-    args = [a for a in argv if a not in flags]
-    allow_empty = "--allow-empty" in argv
-    allow_sample = "--allow-sample" in argv
+    args = [a for a in argv if a != "--allow-empty"]
+    allow_empty = len(args) != len(argv)
     if len(args) > 1 or any(a.startswith("--") for a in args):
         print(__doc__.strip().splitlines()[-4], file=sys.stderr)
         return 2
@@ -84,12 +79,6 @@ def main(argv: list[str]) -> int:
     if unsettled:
         print("check_release_pack: FAIL — books whose rights are not settled are in "
               f"the pack: {', '.join(unsettled)}", file=sys.stderr)
-        failed = True
-    sample = [b.get("id") for b in books if b.get("id") == SAMPLE_BOOK_ID]
-    if sample and not allow_sample:
-        print("check_release_pack: FAIL — the pack carries the made-up sample book "
-              f"{SAMPLE_BOOK_ID!r} of test APKs; a production release must not "
-              "(see docs/DECISIONS.md D-50).", file=sys.stderr)
         failed = True
     if not songs and not allow_empty:
         print("check_release_pack: FAIL — the pack contains zero songs; "

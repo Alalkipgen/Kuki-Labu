@@ -11,10 +11,7 @@ and another stays unsettled. Then checks that:
 4. check_release_pack.py reads the pack inside an APK-shaped zip, and
    fails a doctored APK that carries an unsettled book;
 5. each pack records packMode and a deterministic contentHash that
-   differs between the release and dev packs (the re-import key);
-6. pack_data.py --release --sample sample-data adds the made-up sample
-   book of test APKs after the settled book, and check_release_pack.py
-   refuses that pack unless --allow-sample is given (D-50).
+   differs between the release and dev packs (the re-import key).
 
 Runs offline with the standard library only; exit 0 = pass.
 """
@@ -146,21 +143,6 @@ def main() -> int:
             r = run(str(root / "tool" / "pack_data.py"), "--release", "--output", str(again))
             if r.returncode != 0 or json.loads(again.read_text(encoding="utf-8")).get("contentHash") != rp.get("contentHash"):
                 failures.append("contentHash is not deterministic across two release packs")
-            # Test APKs: the sample book rides along, and a release check refuses it.
-            shutil.copytree(ROOT / "sample-data", root / "sample-data")
-            with_sample = root / "with-sample.json"
-            r = run(str(root / "tool" / "pack_data.py"), "--release", "--sample", str(root / "sample-data"),
-                    "--output", str(with_sample))
-            if r.returncode != 0:
-                failures.append(f"pack_data --sample failed: {r.stdout}{r.stderr}")
-            else:
-                sp = json.loads(with_sample.read_text(encoding="utf-8"))
-                if [b["id"] for b in sp["books"]] != [settled_id, "ui-sample"]:
-                    failures.append(f"sample pack books = {[b['id'] for b in sp['books']]}, want [{settled_id}, ui-sample]")
-                if run(check, str(with_sample)).returncode == 0:
-                    failures.append("check_release_pack accepted a pack with the sample book")
-                if run(check, str(with_sample), "--allow-sample").returncode != 0:
-                    failures.append("check_release_pack --allow-sample rejected the test APK pack")
     for f in failures:
         print(f"FAIL: {f}", file=sys.stderr)
     print(f"test_release_rule: settled={settled_id} unsettled={unsettled_id} "

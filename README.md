@@ -30,9 +30,10 @@ browser or files app when Android asks, then open the file.
 **Test APKs** (for checking changes on a phone): Actions → *Test APK* →
 the latest run → Artifacts (kept 7 days). Each push to `main` builds one,
 and *Run workflow* builds any branch. They are signed with a separate
-test key and carry made-up *Sample Hymns*, not the real books. A test
-install and a release install cannot update each other — uninstall
-first when switching (see [docs/DECISIONS.md](docs/DECISIONS.md) D-50).
+test key and carry every book in `data/` (rights still unsettled — for
+checking only, not for sharing). A test install and a release install
+cannot update each other — uninstall first when switching (see
+[docs/DECISIONS.md](docs/DECISIONS.md) D-50, D-51).
 
 ## Build
 JDK 17 and the Android SDK; the Gradle wrapper does the rest.
@@ -47,7 +48,6 @@ Data tools are Python 3 with no dependencies:
 python3 tool/validate_data.py           # corpus checks (CI gate)
 python3 tool/pack_data.py               # data/ → build/hymns-pack.json (dev pack)
 python3 tool/test_release_rule.py       # release rule on a mixed fixture
-python3 tool/validate_data.py --data sample-data  # the test APKs' sample hymns
 python3 tool/ocr_import.py --book <id>  # OCR text → draft songs
 ```
 

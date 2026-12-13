@@ -666,3 +666,18 @@ docs/PLAN.md §2.
   test workflow passes it), so a production release can never ship
   the sample book. `tool/test_release_rule.py` covers both. The Test
   Release Build workflow stays disabled.
+- **D-51 (2026-12-14)** Test APKs carry the real hymn texts (owner
+  decision; supersedes the hymn part of D-50). A test APK packs every
+  book in `data/`, like a debug build: `-PtestApk=true` also turns off
+  `--release` for the release build type's pack, and the Test APK
+  workflow checks that the APK carries every book in
+  `data/manifest.json` with its hymns. The made-up `sample-data/` and
+  its tool options (`--sample`, `--allow-sample`, `--data`) are
+  removed. The texts are already public in this repository; their
+  rights are still unsettled (D-37), so test APKs are for checking on
+  the owner's and testers' phones, not for handing out, and public CI
+  may now upload full-corpus APKs only from this workflow (amends
+  D-27 (3)). Unchanged: release builds without the property are
+  settled-only, release.yml still checks the shipped pack, test APKs
+  are signed only with the test key and kept 7 days, and a test
+  install and a production install cannot update each other.
