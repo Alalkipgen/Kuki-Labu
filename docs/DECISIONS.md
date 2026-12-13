@@ -711,4 +711,7 @@ docs/PLAN.md §2.
   hairline. (7) Reset to default becomes a red card row; it confirms
   in a dialog and then offers Undo (`SettingsStore.resetAllToDefaults`
   returns what it cleared, `restoreSettings` puts it back) — amends
-  D-44's sheet.
+  D-44's sheet. (8) Because rows can now stop behind the dock, UI
+  tests tap tab-screen rows via `performScrollToAboveDock` (scrolls
+  on past the dock, tagged `tab_dock`); a plain `performScrollTo()`
+  tapped the dock instead on the API 24 emulator.

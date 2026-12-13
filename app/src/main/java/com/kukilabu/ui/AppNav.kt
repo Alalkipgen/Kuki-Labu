@@ -47,6 +47,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import com.kukilabu.ui.components.LocalDockInset
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -259,6 +260,9 @@ fun AppNav(
     }
 }
 
+/** The floating tab dock; UI tests lift rows clear of it (D-52). */
+const val TAB_DOCK_TEST_TAG = "tab_dock"
+
 @Composable
 private fun StyledBottomDock(
     style: AppStyleSpec,
@@ -271,6 +275,7 @@ private fun StyledBottomDock(
         // Nordic Zen: serene full-width editorial bottom bar with top hairline
         Column(
             modifier = Modifier
+                .testTag(TAB_DOCK_TEST_TAG)
                 .fillMaxWidth()
                 .background(style.navBg)
                 .navigationBarsPadding(),
@@ -298,6 +303,7 @@ private fun StyledBottomDock(
 
     Box(
         modifier = Modifier
+            .testTag(TAB_DOCK_TEST_TAG)
             .fillMaxWidth()
             .navigationBarsPadding()
             .padding(horizontal = 24.dp, vertical = 5.dp),
