@@ -77,6 +77,7 @@ import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import java.util.Calendar
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
@@ -150,12 +151,16 @@ fun LibraryScreen(
     var showNumberPad by rememberSaveable { mutableStateOf(false) }
 
     val activeBookId = selectedBook ?: books.firstOrNull()?.id
-    // null until the book's first emission, so switching books never
-    // flashes the empty state.
-    val hymns by remember(activeBookId) {
-        if (activeBookId == null) flowOf(emptyList())
-        else container.repository.hymnsInBook(activeBookId)
+    // Each emission is tagged with its book. Right after a switch the
+    // collected state still holds the previous book's list; it must not
+    // reach the list, or the new book's saved scroll position would be
+    // clamped to the old list's length. null = not loaded yet (no flash
+    // of the empty state either).
+    val loaded by remember(activeBookId) {
+        if (activeBookId == null) flowOf(null to emptyList())
+        else container.repository.hymnsInBook(activeBookId).map { activeBookId to it }
     }.collectAsState(initial = null)
+    val hymns = loaded?.takeIf { it.first == activeBookId }?.second
 
     val sorted = remember(hymns, sortAlpha) {
         val list = hymns ?: return@remember null
