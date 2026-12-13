@@ -28,6 +28,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -117,6 +120,8 @@ fun AppNav(
             restoreState = true
         }
     }
+    // About › See book: the Library tab opens on that book.
+    var requestedBook by remember { mutableStateOf<String?>(null) }
     val style = LocalAppStyle.current
     val backdropHazeState = rememberHazeState()
 
@@ -153,6 +158,8 @@ fun AppNav(
                         LibraryScreen(
                             container,
                             onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                            requestedBookId = requestedBook,
+                            onBookRequestHandled = { requestedBook = null },
                         )
                     }
                     composable(
@@ -179,6 +186,10 @@ fun AppNav(
                             container = container,
                             settings = settings,
                             onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
+                            onOpenBook = { bookId ->
+                                requestedBook = bookId
+                                selectTab(Routes.LIBRARY)
+                            },
                         )
                     }
                     composable(Routes.UI_STYLE_STUDIO) {

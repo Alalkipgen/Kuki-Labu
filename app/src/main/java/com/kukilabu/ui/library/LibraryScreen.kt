@@ -115,6 +115,9 @@ private val ListStatesSaver = listSaver<MutableMap<String, LazyListState>, Any>(
 fun LibraryScreen(
     container: AppContainer,
     onOpenHymn: (bookId: String, number: Int) -> Unit,
+    /** A book to show (About › See book); [onBookRequestHandled] runs once it is shown. */
+    requestedBookId: String? = null,
+    onBookRequestHandled: () -> Unit = {},
 ) {
     val rawBooks by container.repository.books().collectAsState(initial = emptyList())
     val books = remember(rawBooks) { orderedBooks(rawBooks) }
@@ -149,6 +152,13 @@ fun LibraryScreen(
     var selectedBook by rememberSaveable { mutableStateOf<String?>(null) }
     var sortAlpha by rememberSaveable { mutableStateOf(false) }
     var showNumberPad by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(requestedBookId, books) {
+        val wanted = requestedBookId ?: return@LaunchedEffect
+        if (books.isEmpty()) return@LaunchedEffect
+        if (books.any { it.id == wanted }) selectedBook = wanted
+        onBookRequestHandled()
+    }
 
     val activeBookId = selectedBook ?: books.firstOrNull()?.id
     // Each emission is tagged with its book. Right after a switch the

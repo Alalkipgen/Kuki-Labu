@@ -1,0 +1,348 @@
+package com.kukilabu.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kukilabu.app.R
+import com.kukilabu.data.prefs.FontPreset
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.ReadingFormat
+import com.kukilabu.domain.SolfaLine
+import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.StyledSlider
+import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.ReaderLineHeights
+import com.kukilabu.ui.theme.fontFamilyFor
+import kotlin.math.roundToInt
+
+/** The start delays offered, in seconds (0 = none). */
+internal val DelayOptions = listOf(0, 5, 10, 15)
+
+internal val TextSizeRange = UserSettings.MIN_TEXT_SIZE_SP..UserSettings.MAX_TEXT_SIZE_SP
+
+/** The preview's sol-fa line as the lyrics page writes it ("Doh is B♭ · sₗ"). */
+@Composable
+internal fun previewSolfa(): String = SolfaLine.display(stringResource(R.string.settings_preview_solfa_sample))
+
+/** "1.5×" for a line spacing step. */
+@Composable
+internal fun lineSpacingLabel(step: Int): String = stringResource(
+    R.string.settings_line_spacing_value,
+    ReadingFormat.lineSpacing(ReaderLineHeights[step.coerceIn(0, ReaderLineHeights.lastIndex)]),
+)
+
+/** "Off" or "5s". */
+@Composable
+internal fun delayLabel(sec: Int): String =
+    if (sec == 0) stringResource(R.string.settings_delay_none) else stringResource(R.string.settings_delay_seconds, sec)
+
+/**
+ * Text & spacing: a live preview (two lines, and the sol-fa chip while
+ * Show sol-fa is on), Text size (−, slider, + and a pill that takes a
+ * typed size) and Line spacing. Each change saves at once — the slider
+ * when it is let go — so the Settings row and the lyrics page follow.
+ */
+@Composable
+internal fun TextSpacingSheet(
+    font: FontPreset,
+    sizeSp: Int,
+    lineStep: Int,
+    showSolfa: Boolean,
+    onSize: (Int) -> Unit,
+    onLineStep: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var sizeDraft by remember(sizeSp) { mutableIntStateOf(sizeSp) }
+    var typing by remember { mutableStateOf(false) }
+    fun save(sp: Int) {
+        val next = sp.coerceIn(TextSizeRange.first, TextSizeRange.last)
+        sizeDraft = next
+        onSize(next)
+    }
+    val step = lineStep.coerceIn(0, ReaderLineHeights.lastIndex)
+    val sizeLabel = stringResource(R.string.settings_text_size)
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_text_spacing)), onDismiss = onDismiss) { close ->
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
+        ) {
+            SheetCard {
+                Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 16.dp)) {
+                    SheetCaps(stringResource(R.string.settings_preview))
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.settings_preview_text),
+                        fontFamily = fontFamilyFor(font),
+                        fontSize = sizeDraft.sp,
+                        lineHeight = (sizeDraft * ReaderLineHeights[step]).sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    if (showSolfa) {
+                        Spacer(Modifier.height(12.dp))
+                        SolfaChip(previewSolfa())
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.padding(start = 4.dp, end = 0.dp, top = 20.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SheetLabel(stringResource(R.string.settings_text_size), Modifier.weight(1f))
+                SoftPill(
+                    text = stringResource(R.string.settings_text_size_value, sizeDraft),
+                    height = 34.dp,
+                    onClick = { typing = true },
+                    contentDescription = stringResource(R.string.settings_text_size_edit, sizeDraft),
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                RoundStepButton(
+                    icon = Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.reader_text_smaller),
+                    onClick = { save(sizeDraft - 1) },
+                    enabled = sizeDraft > TextSizeRange.first,
+                )
+                Text(
+                    "A",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clearAndSetSemantics { },
+                )
+                StyledSlider(
+                    value = sizeDraft.toFloat(),
+                    onValueChange = { v -> sizeDraft = v.roundToInt().coerceIn(TextSizeRange.first, TextSizeRange.last) },
+                    onValueChangeFinished = { save(sizeDraft) },
+                    valueRange = TextSizeRange.first.toFloat()..TextSizeRange.last.toFloat(),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { contentDescription = sizeLabel },
+                )
+                Text(
+                    "A",
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clearAndSetSemantics { },
+                )
+                RoundStepButton(
+                    icon = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.reader_text_larger),
+                    onClick = { save(sizeDraft + 1) },
+                    enabled = sizeDraft < TextSizeRange.last,
+                )
+            }
+
+            SheetLabel(
+                stringResource(R.string.settings_line_spacing),
+                Modifier.padding(start = 4.dp, top = 22.dp, bottom = 8.dp),
+            )
+            StyledSegmentedTrack(
+                options = ReaderLineHeights.indices.toList(),
+                selected = step,
+                labelOf = { lineSpacingLabel(it) },
+                onSelect = onLineStep,
+                large = true,
+            )
+
+            SheetCaption(
+                text = stringResource(R.string.settings_also_in_reader),
+                center = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp, bottom = 14.dp),
+            )
+            SheetButton(
+                text = stringResource(R.string.settings_done),
+                filled = true,
+                onClick = close,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+    if (typing) {
+        CustomTextSizeDialog(
+            initial = sizeDraft,
+            onApply = { sp ->
+                save(sp)
+                typing = false
+            },
+            onDismiss = { typing = false },
+        )
+    }
+}
+
+/** The sol-fa chip of the previews: a note and "Doh is B♭ · sₗ" in a soft accent pill. */
+@Composable
+internal fun SolfaChip(text: String) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .heightIn(min = 34.dp)
+            .clip(RoundedCornerShape(17.dp))
+            .background(primary.copy(alpha = 0.14f))
+            .padding(start = 10.dp, end = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(LocalAppIcons.current.musicNote, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(text, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = primary)
+    }
+}
+
+/**
+ * Auto-scroll: the default time to scroll one whole hymn (−/+ ten
+ * seconds, or the slider, 0:30–10:00) and the countdown before it starts.
+ * Each change saves at once — the slider when it is let go.
+ */
+@Composable
+internal fun AutoScrollSheet(
+    durationSec: Int,
+    delaySec: Int,
+    onDuration: (Int) -> Unit,
+    onDelay: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val min = AutoScrollMath.MIN_DURATION_SEC
+    val max = AutoScrollMath.MAX_DURATION_SEC
+    var draft by remember(durationSec) { mutableIntStateOf(durationSec.coerceIn(min, max)) }
+    fun save(sec: Int) {
+        val next = (((sec + 5) / 10) * 10).coerceIn(min, max)
+        draft = next
+        onDuration(next)
+    }
+    val durationLabel = stringResource(R.string.settings_default_duration)
+    SettingsSheet(
+        header = SheetHeader(stringResource(R.string.settings_autoscroll), icon = Icons.Rounded.Schedule),
+        onDismiss = onDismiss,
+    ) { close ->
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
+        ) {
+            SheetLabel(stringResource(R.string.settings_default_duration), Modifier.padding(start = 4.dp, bottom = 8.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                RoundStepButton(
+                    icon = Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.settings_duration_less),
+                    onClick = { save(draft - AutoScrollMath.DURATION_STEP_SEC) },
+                    size = 56.dp,
+                    enabled = draft > min,
+                )
+                Text(
+                    text = AutoScrollMath.formatDuration(draft),
+                    fontSize = 56.sp,
+                    lineHeight = 64.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-1).sp,
+                    style = TextStyle(fontFeatureSettings = "tnum"),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                RoundStepButton(
+                    icon = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.settings_duration_more),
+                    onClick = { save(draft + AutoScrollMath.DURATION_STEP_SEC) },
+                    size = 56.dp,
+                    enabled = draft < max,
+                )
+            }
+            StyledSlider(
+                value = draft.toFloat(),
+                onValueChange = { v -> draft = ((v / 10f).roundToInt() * 10).coerceIn(min, max) },
+                onValueChangeFinished = { save(draft) },
+                valueRange = min.toFloat()..max.toFloat(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = durationLabel },
+            )
+            Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
+                Text(
+                    AutoScrollMath.formatDuration(min),
+                    fontSize = 13.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    AutoScrollMath.formatDuration(max),
+                    fontSize = 13.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            SheetCaption(
+                stringResource(R.string.settings_duration_caption),
+                Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp),
+            )
+            Spacer(Modifier.height(18.dp))
+            SheetCardDivider()
+
+            SheetLabel(
+                stringResource(R.string.settings_autoscroll_delay),
+                Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp),
+            )
+            StyledSegmentedTrack(
+                options = DelayOptions,
+                selected = delaySec,
+                labelOf = { delayLabel(it) },
+                onSelect = onDelay,
+                large = true,
+            )
+            SheetCaption(
+                stringResource(R.string.settings_delay_caption),
+                Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 22.dp),
+            )
+            SheetButton(
+                text = stringResource(R.string.settings_done),
+                filled = true,
+                onClick = close,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}

@@ -1,6 +1,9 @@
 package com.kukilabu.ui
 
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -19,11 +22,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Settings tab (see docs/DECISIONS.md): a line spacing button
- * changes the Preview at once, and Reset to default puts the reading
- * settings back while favourites, setlists and history stay. Settings
- * and user.db persist on a reused emulator, so each test restores what
- * it changed. No sleeps — every step waits on semantics.
+ * The Settings tab (see docs/DECISIONS.md D-49): the Text & spacing and
+ * Auto-scroll sheets change the setting at once and the Reading rows
+ * show it, About opens the offline licence texts, and Reset to default
+ * puts the reading settings back while favourites, setlists and history
+ * stay. Settings and user.db persist on a reused emulator, so each test
+ * restores what it changed. No sleeps — every step waits on semantics
+ * or on the settings store.
  */
 @RunWith(AndroidJUnit4::class)
 class SettingsScreenTest {
@@ -33,22 +38,73 @@ class SettingsScreenTest {
 
     private val container get() = (composeRule.activity.application as KukiLabuApp).container
 
+    private fun settingsNow(): UserSettings = runBlocking { container.settingsStore.settings.first() }
+
     @Test
-    fun lineSpacingButtonUpdatesThePreview() {
-        val before = runBlocking { container.settingsStore.settings.first().readerLineHeightStep }
+    fun lineSpacingInTheTextAndSpacingSheetUpdatesTheRow() {
+        val before = settingsNow().readerLineHeightStep
         try {
             openSettings()
-            // The buttons sit in their own sideways scroller, and performScrollTo
-            // only moves the nearest one: bring the row below them into view on
-            // the page first, which puts the buttons on screen too.
-            composeRule.onNodeWithText("Keep screen on").performScrollTo()
-            composeRule.onNodeWithText("1.8×").performClick()
-            composeRule.waitUntilExactlyOneExists(hasText(" sp · 1.8×", substring = true), TIMEOUT_MS)
-            composeRule.onNodeWithText("1.3×").performClick()
-            composeRule.waitUntilExactlyOneExists(hasText(" sp · 1.3×", substring = true), TIMEOUT_MS)
+            composeRule.onNodeWithText(TEXT_SPACING).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(LINE_SPACING), TIMEOUT_MS)
+
+            composeRule.onNodeWithText("1.8×").performScrollTo().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().readerLineHeightStep == 2 }
+            // The sheet's preview and the Reading row behind it both say so.
+            composeRule.waitUntilAtLeastOneExists(hasText(" sp · 1.8×", substring = true), TIMEOUT_MS)
+
+            composeRule.onNodeWithText("1.3×").performScrollTo().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().readerLineHeightStep == 0 }
+
+            composeRule.onNodeWithText(DONE).performScrollTo().performClick()
+            composeRule.waitUntilDoesNotExist(hasText(LINE_SPACING), TIMEOUT_MS)
+            // The Preview caption and the Text & spacing row.
+            composeRule.waitUntilAtLeastOneExists(hasText(" sp · 1.3×", substring = true), TIMEOUT_MS)
         } finally {
             runBlocking { container.settingsStore.setLineHeightStep(before) }
         }
+    }
+
+    @Test
+    fun startDelayInTheAutoScrollSheetUpdatesTheRow() {
+        val before = settingsNow().autoScrollDelaySec
+        try {
+            runBlocking { container.settingsStore.setAutoScrollDelaySec(0) }
+            openSettings()
+            // Auto-scroll is a row in Reading now, not a group of its own.
+            composeRule.onNodeWithText(AUTO_SCROLL_GROUP).assertDoesNotExist()
+            composeRule.onNodeWithText(AUTO_SCROLL).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(START_DELAY), TIMEOUT_MS)
+
+            composeRule.onNodeWithText("10s").performScrollTo().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().autoScrollDelaySec == 10 }
+
+            composeRule.onNodeWithText(DONE).performScrollTo().performClick()
+            composeRule.waitUntilDoesNotExist(hasText(START_DELAY), TIMEOUT_MS)
+            composeRule.waitUntilExactlyOneExists(hasText(" · 10s delay", substring = true), TIMEOUT_MS)
+        } finally {
+            runBlocking { container.settingsStore.setAutoScrollDelaySec(before) }
+        }
+    }
+
+    @Test
+    fun aboutOpensTheOfflineLicenceTexts() {
+        openSettings()
+        composeRule.onNodeWithText(ABOUT).performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(LICENCES), TIMEOUT_MS)
+        composeRule.onNodeWithText(LICENCES).performScrollTo().performClick()
+
+        // The fonts card starts open; its Read licence shows the OFL text.
+        composeRule.waitUntilAtLeastOneExists(hasText(READ_LICENCE), TIMEOUT_MS)
+        composeRule.onAllNodesWithText(READ_LICENCE).onFirst().performScrollTo().performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(OFL_HEADING, substring = true), TIMEOUT_MS)
+
+        // ← goes back to the list, and ← again back to About.
+        composeRule.onNodeWithContentDescription(BACK_TO_LIST).performClick()
+        composeRule.waitUntilDoesNotExist(hasText(OFL_HEADING, substring = true), TIMEOUT_MS)
+        composeRule.waitUntilAtLeastOneExists(hasText(READ_LICENCE), TIMEOUT_MS)
+        composeRule.onNodeWithContentDescription(BACK_TO_ABOUT).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(SOURCE_CODE), TIMEOUT_MS)
     }
 
     @Test
@@ -102,5 +158,18 @@ class SettingsScreenTest {
         const val RESET_BUTTON = "Reset to default"
         const val RESET_PROMISE = "Your favourites, setlists and history stay."
         const val RESET_ACTION = "Reset"
+        const val TEXT_SPACING = "Text & spacing"
+        const val LINE_SPACING = "Line spacing"
+        const val AUTO_SCROLL = "Auto-scroll"
+        const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"
+        const val START_DELAY = "Start delay"
+        const val DONE = "Done"
+        const val ABOUT = "About"
+        const val LICENCES = "Open-source licences"
+        const val READ_LICENCE = "Read licence"
+        const val OFL_HEADING = "SIL OPEN FONT LICENSE Version 1.1"
+        const val BACK_TO_LIST = "Back to Open-source licences"
+        const val BACK_TO_ABOUT = "Back to About"
+        const val SOURCE_CODE = "Source code on GitHub"
     }
 }

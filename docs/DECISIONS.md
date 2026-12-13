@@ -597,3 +597,42 @@ docs/PLAN.md §2.
   the instrumented `LyricCardSheetTest` (preview follows section,
   colour and size; Share image returns exactly those; each size is
   1080 wide and the preview is the same image scaled).
+- **D-49 (2026-12-14)** Settings redesign (owner decisions; the
+  owner's "lyric card + settings sheets v2" package). The Reading
+  group is four rows: **Text & spacing** ("16 sp · 1.5×") and
+  **Auto-scroll** ("2:30 · No delay" / "2:30 · 5s delay") open
+  sheets, Keep screen on and Show sol-fa stay toggles; the separate
+  Auto-scroll group is gone. The Text & spacing sheet has its own
+  preview (two hymn lines and, with Show sol-fa on, a "Doh is B♭ ·
+  sₗ" chip) above the size slider (10–40 sp, −/+ by 1 sp, the "16 sp"
+  pill still opens the type-a-size dialog) and the 1.3× · 1.5× ·
+  1.8× buttons, with "Also on the lyrics page › Aa"; the Auto-scroll
+  sheet has the default duration as −/m:ss/+ (10 s steps) over a
+  0:30–10:00 slider, and Start delay Off · 5s · 10s · 15s. Changes
+  apply at once (no Save); Done only closes. About, App updates and
+  the new **Open-source licences** page are bottom sheets in the
+  same style (`SettingsSheetParts`: 28 dp corners, a 40 dp ✕,
+  54 dp buttons with the main one 1.45× wider), replacing the old
+  dialogs. About shows the app version and a **Data v1** chip (the
+  pack's data version, so a data-only update is visible), Free ·
+  Offline, a credits row per book (hymn count; opens to the edition
+  or the rights status; **See book** closes Settings' sheet and
+  opens that book in the Library tab), Source code on GitHub and
+  Open-source licences. The licences sheet works offline: the
+  Apache 2.0 text and the SIL OFL 1.1 text live in `res/raw`, the
+  OFL file listing all 21 bundled font families with each one's
+  copyright line, and four library groups (Compose · Material 3;
+  AndroidX · Room · DataStore; Haze; Kotlin · kotlinx.serialization)
+  point to the Apache text. App updates keeps the updater states and
+  checks (D-34) but shows them as cards — Checking, You're up to date,
+  New version (size · release date, up to three "What's new" lines
+  from the release notes, View release on GitHub), Downloading
+  (percent and MB, "checked (SHA-256) before it installs"), Ready to
+  install, Allow app installs (coming back from Android's page with
+  the switch on goes straight to Ready), You're offline, Couldn't
+  check, Download didn't finish. While downloading the sheet cannot
+  be swiped away; Cancel download stops it, deletes the part-file
+  and returns to the New version card, and leaving the sheet in any
+  other way stops it too. Tests: `UpdateFormatTest`; the instrumented
+  `SettingsScreenTest` (Text & spacing and Auto-scroll sheets update
+  the rows, About → licences → OFL text and back, Reset).

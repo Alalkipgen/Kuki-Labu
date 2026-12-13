@@ -157,7 +157,8 @@ object GitHubReleaseParser {
     const val REPO_OWNER = "Alalkipgen"
     const val REPO_NAME = "Kuki-Labu"
     const val RELEASES_API_URL = "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/releases?per_page=10"
-    const val RELEASES_PAGE_URL = "https://github.com/$REPO_OWNER/$REPO_NAME/releases"
+    const val REPO_PAGE_URL = "https://github.com/$REPO_OWNER/$REPO_NAME"
+    const val RELEASES_PAGE_URL = "$REPO_PAGE_URL/releases"
     const val DOWNLOAD_PREFIX = "https://github.com/$REPO_OWNER/$REPO_NAME/releases/download/"
     const val MAX_API_BYTES = 512L * 1024L
     const val MAX_NOTES_CHARS = 8_000
