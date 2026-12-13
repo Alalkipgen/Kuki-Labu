@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
@@ -30,9 +31,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,10 +58,12 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.DailyHymn
+import com.kukilabu.domain.FastScrollMarks
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
+import com.kukilabu.ui.components.FastScrollRail
 import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberHymnNumberWidth
@@ -72,6 +77,7 @@ import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import java.util.Calendar
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
@@ -90,6 +96,20 @@ private fun orderedBooks(books: List<BookInfo>): List<BookInfo> {
     return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
 }
 
+
+/** Saves each book × order's scroll position as flat (key, index, offset) triples. */
+private val ListStatesSaver = listSaver<MutableMap<String, LazyListState>, Any>(
+    save = { map ->
+        map.flatMap { (key, state) ->
+            listOf(key, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset)
+        }
+    },
+    restore = { flat ->
+        flat.chunked(3).associateTo(mutableMapOf()) { (key, index, offset) ->
+            key as String to LazyListState(index as Int, offset as Int)
+        }
+    },
+)
 
 @Composable
 fun LibraryScreen(
@@ -131,16 +151,37 @@ fun LibraryScreen(
     var showNumberPad by rememberSaveable { mutableStateOf(false) }
 
     val activeBookId = selectedBook ?: books.firstOrNull()?.id
-    val hymns by remember(activeBookId) {
-        if (activeBookId == null) flowOf(emptyList())
-        else container.repository.hymnsInBook(activeBookId)
-    }.collectAsState(initial = emptyList())
+    // Each emission is tagged with its book. Right after a switch the
+    // collected state still holds the previous book's list; it must not
+    // reach the list, or the new book's saved scroll position would be
+    // clamped to the old list's length. null = not loaded yet (no flash
+    // of the empty state either).
+    val loaded by remember(activeBookId) {
+        if (activeBookId == null) flowOf(null to emptyList())
+        else container.repository.hymnsInBook(activeBookId).map { activeBookId to it }
+    }.collectAsState(initial = null)
+    val hymns = loaded?.takeIf { it.first == activeBookId }?.second
 
     val sorted = remember(hymns, sortAlpha) {
-        if (sortAlpha) hymns.sortedBy { it.title.lowercase() }
-        else hymns.sortedBy { it.number }
+        val list = hymns ?: return@remember null
+        if (sortAlpha) list.sortedBy { it.title.lowercase() }
+        else list.sortedBy { it.number }
+    }
+    val railMarks = remember(sorted, sortAlpha) {
+        when {
+            sorted == null -> emptyList()
+            sortAlpha -> FastScrollMarks.forTitles(sorted.map { it.title })
+            else -> FastScrollMarks.forNumbers(sorted.map { it.number })
+        }
     }
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
+
+    // Each book × order keeps its own scroll position (D-41), across
+    // book switches, trips to the Reader and configuration changes.
+    val listStates = rememberSaveable(saver = ListStatesSaver) { mutableMapOf() }
+    val listState = listStates.getOrPut("$activeBookId:${if (sortAlpha) "az" else "num"}") { LazyListState() }
+    // Once the list has moved past its first item the tabs drop their counts.
+    val compactTabs by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -152,13 +193,17 @@ fun LibraryScreen(
                     selected = currentBook,
                     labelOf = { it.title },
                     subLabelOf = { it.hymnCount.takeIf { n -> n > 0 }?.toString() },
+                    showSubLabels = !compactTabs,
                     onSelect = { selectedBook = it.id },
                     large = true,
                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
                 )
             }
 
-            if (sorted.isEmpty()) {
+            if (sorted == null) {
+                // Loading: keep the space quiet for the frame or two it takes.
+                Spacer(Modifier.fillMaxSize())
+            } else if (sorted.isEmpty()) {
                 Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
                     AppEmptyState(
                         stringResource(if (books.isEmpty()) R.string.library_no_books else R.string.library_empty),
@@ -166,52 +211,70 @@ fun LibraryScreen(
                 }
             } else {
                 val numberWidth = rememberHymnNumberWidth(sorted.maxOf { it.number })
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    // Bottom room so the last row clears the # Number button.
-                    contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 84.dp),
-                ) {
-                    val daily = dailyHymn
-                    if (variants.showHymnOfDay && daily != null) {
-                        item(key = "daily_hymn", contentType = "daily_hymn") {
-                            Box(Modifier.padding(bottom = 10.dp)) {
-                                DailyHymnHeroCard(
-                                    hymn = daily,
-                                    onClick = { onOpenHymn(daily.bookId, daily.number) },
+                val daily = dailyHymn.takeIf { variants.showHymnOfDay }
+                val resume = continueHymn.takeIf { variants.showContinueCard }
+                // Items above the first row: the rail and the bubble count rows.
+                val firstRowIndex = (if (daily != null) 1 else 0) + (if (resume != null) 1 else 0) + 1
+                Box(Modifier.fillMaxSize()) {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        // Bottom room so the last row clears the # Number button.
+                        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 84.dp),
+                    ) {
+                        if (daily != null) {
+                            item(key = "daily_hymn", contentType = "daily_hymn") {
+                                Box(Modifier.padding(bottom = 10.dp)) {
+                                    DailyHymnHeroCard(
+                                        hymn = daily,
+                                        onClick = { onOpenHymn(daily.bookId, daily.number) },
+                                    )
+                                }
+                            }
+                        }
+
+                        if (resume != null) {
+                            item(key = "continue", contentType = "continue") {
+                                ContinueCard(
+                                    hymn = resume,
+                                    bookTitle = bookTitles[resume.bookId].takeIf { resume.bookId != activeBookId },
+                                    onClick = { onOpenHymn(resume.bookId, resume.number) },
+                                    modifier = Modifier.padding(bottom = 6.dp),
                                 )
                             }
                         }
-                    }
 
-                    val resume = continueHymn
-                    if (variants.showContinueCard && resume != null) {
-                        item(key = "continue", contentType = "continue") {
-                            ContinueCard(
-                                hymn = resume,
-                                bookTitle = bookTitles[resume.bookId].takeIf { resume.bookId != activeBookId },
-                                onClick = { onOpenHymn(resume.bookId, resume.number) },
-                                modifier = Modifier.padding(bottom = 6.dp),
+                        item(key = "all_hymns_header", contentType = "header") {
+                            AllHymnsHeader(sortAlpha = sortAlpha, onSortAlpha = { sortAlpha = it })
+                        }
+
+                        // One grouped panel: each row draws its slice (first/middle/last).
+                        itemsIndexed(
+                            sorted,
+                            key = { _, h -> "${h.bookId}:${h.number}" },
+                            contentType = { _, _ -> "hymn" },
+                        ) { index, h ->
+                            HymnPanelRow(
+                                hymn = h,
+                                position = PanelPosition.of(index, sorted.size),
+                                numberWidth = numberWidth,
+                                onClick = { onOpenHymn(h.bookId, h.number) },
                             )
                         }
                     }
 
-                    item(key = "all_hymns_header", contentType = "header") {
-                        AllHymnsHeader(sortAlpha = sortAlpha, onSortAlpha = { sortAlpha = it })
-                    }
-
-                    // One grouped panel: each row draws its slice (first/middle/last).
-                    itemsIndexed(
-                        sorted,
-                        key = { _, h -> "${h.bookId}:${h.number}" },
-                        contentType = { _, _ -> "hymn" },
-                    ) { index, h ->
-                        HymnPanelRow(
-                            hymn = h,
-                            position = PanelPosition.of(index, sorted.size),
-                            numberWidth = numberWidth,
-                            onClick = { onOpenHymn(h.bookId, h.number) },
-                        )
-                    }
+                    FastScrollRail(
+                        listState = listState,
+                        firstRowIndex = firstRowIndex,
+                        rowCount = sorted.size,
+                        marks = railMarks,
+                        bubbleTextOf = { row ->
+                            val h = sorted[row]
+                            if (sortAlpha) FastScrollMarks.letterOf(h.title) else h.number.toString()
+                        },
+                        // Clear of the tabs above and the # Number button below.
+                        modifier = Modifier.fillMaxSize().padding(top = 10.dp, bottom = 80.dp),
+                    )
                 }
             }
         }
