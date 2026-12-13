@@ -138,18 +138,24 @@ a setlist, prev/next follow the setlist's play order instead.
   equal widths when they fit, natural widths when not, and they
   scroll sideways as a last resort (D-40, D-43).
 - **Settings:** big "Settings" title (a small title bar fades in on
-  scroll) and a live **Preview** of two hymn lines in the chosen
-  font, size and line spacing. Groups: Appearance (Theme → style
-  grid with Customize first · Font → font sheet), Reading (text-size
-  slider 10–40 sp between a small and a big "A", value pill → type a
-  size; line spacing 1.3× · 1.5× · 1.8× buttons; Keep screen on;
-  Show sol-fa), Auto-scroll (Duration · Start delay), App (Check for
-  updates · About: app version from the build, data version,
-  per-book rights and credits, import-failure message when present).
-  **Reset to default** is a red text button at the very bottom and
-  confirms in a sheet ("Your favourites, setlists and history
-  stay.") (D-44). *The lyric-error link is a Phase 4 completion
-  task.*
+  scroll) and a live **Preview** of a hymn line in the chosen font,
+  size and line spacing (with a "Sol-fa: …" line when Show sol-fa is
+  on, and "Font · 16 sp · 1.5×" under it). Groups: Appearance (Theme
+  → style grid with Customize first · Font → font sheet), Reading
+  (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
+  between −/A and A/+, value pill → type a size, line spacing 1.3× ·
+  1.5× · 1.8×; Auto-scroll → sheet: default duration −/m:ss/+ over a
+  0:30–10:00 slider, Start delay Off · 5s · 10s · 15s; Keep screen
+  on; Show sol-fa), App (Check for updates → App updates sheet ·
+  About → About sheet: app version, data version, Free · Offline,
+  per-book credits with See book, Source code on GitHub,
+  Open-source licences → offline licence texts; import-failure
+  message when present). Settings sheets share one style: 28 dp top
+  corners, a 40 dp ✕, 54 dp buttons (two side by side at 1 : 1.45)
+  (D-49). **Reset to default** is a red text button at the very
+  bottom and confirms in a sheet ("Your favourites, setlists and
+  history stay.") (D-44). *The lyric-error link is a Phase 4
+  completion task.*
 
 ## 4. Tokens
 
@@ -163,7 +169,7 @@ weights, not a brand.
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
-control in Settings), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
+control in Settings → Text & spacing), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
 respects system font scale up to 200% without clipping — verified by
 the reader UI test in docs/HARNESS.md (a Phase 2 task; not yet
 armed).
