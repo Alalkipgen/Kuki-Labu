@@ -636,3 +636,33 @@ docs/PLAN.md §2.
   other way stops it too. Tests: `UpdateFormatTest`; the instrumented
   `SettingsScreenTest` (Text & spacing and Auto-scroll sheets update
   the rows, About → licences → OFL text and back, Reset).
+- **D-50 (2026-12-14)** Test APKs for checking changes on a phone
+  (owner decision). New workflow `test-apk.yml` (every push to main,
+  and *Run workflow* on any branch) builds the **release** build type
+  — minified like a real release — but signs it with a separate
+  **test key** (`TEST_KEYSTORE_B64`, `TEST_KEYSTORE_PASSWORD`,
+  `TEST_KEY_ALIAS`, `TEST_KEY_PASSWORD`; its certificate digest is the
+  variable `TEST_CERT_SHA256`), and uploads it as the artifact
+  `kuki-labu-test-apk-<run>` for 7 days. The production key and
+  secrets are never read: Gradle's `-PtestApk=true` switches the
+  release build type to the `test` signing config (environment
+  variables `TEST_KEYSTORE_PATH`, …) and adds `-test.<run>` to the
+  version name; without the property nothing changes, and release.yml
+  does not pass it. The workflow fails if the APK is signed with the
+  production certificate. Every test APK uses the same key, so a newer
+  one installs over an older one; a test install and a production
+  install cannot update each other (different signatures) — uninstall
+  first when switching. Hymns: the rights of all three books are still
+  unsettled, so a release-type pack has none, and D-27 keeps unsettled
+  text out of public artifacts. A test APK therefore packs the settled
+  books (none yet) plus **Sample Hymns** — twelve made-up texts in
+  `sample-data/` (book id `ui-sample`; verses, choruses, sol-fa, a long
+  title, long lines, a hymn without sol-fa), written for this project
+  and marked public domain so they pass the release rule. This amends
+  D-27 (3): public CI may upload an APK only when it carries no
+  unsettled text. `pack_data.py --sample DIR` adds the sample book
+  (and `validate_data.py --data DIR` checks it); `check_release_pack.py`
+  fails a pack carrying `ui-sample` unless `--allow-sample` (only the
+  test workflow passes it), so a production release can never ship
+  the sample book. `tool/test_release_rule.py` covers both. The Test
+  Release Build workflow stays disabled.

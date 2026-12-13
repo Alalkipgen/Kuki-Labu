@@ -1,0 +1,27 @@
+{
+  "id": "sample-011",
+  "work": {
+    "title": "Mountain Road"
+  },
+  "language": "english",
+  "title": "Mountain Road",
+  "firstLine": "The mountain road goes round and round",
+  "verses": [
+    [
+      "The mountain road goes round and round,",
+      "Through pine and fog and broken ground."
+    ],
+    [
+      "A truck goes groaning up the hill,",
+      "The driver whistling, steady still."
+    ],
+    [
+      "And at the top the whole wide view,",
+      "Of folded ridges, green and blue."
+    ]
+  ],
+  "solfa": "Doh is D, s",
+  "source": "Sample text written for Kuki Labu test builds — not a real hymn (sample 11)",
+  "proofread": 2,
+  "status": "active"
+}

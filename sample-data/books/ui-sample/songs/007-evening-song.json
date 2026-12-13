@@ -1,0 +1,36 @@
+{
+  "id": "sample-007",
+  "work": {
+    "title": "Evening Song"
+  },
+  "language": "english",
+  "title": "Evening Song",
+  "firstLine": "The lamps are lit along the street",
+  "verses": [
+    [
+      "The lamps are lit along the street,",
+      "The day is folding up its sheet."
+    ],
+    [
+      "The dishes rest, the floor is swept,",
+      "The promises of noon are kept."
+    ],
+    [
+      "The dogs lie down beside the door,",
+      "And no one asks for any more."
+    ],
+    [
+      "So close the gate and dim the light,",
+      "And wish the neighbours all good night."
+    ]
+  ],
+  "chorus": [
+    "Good night, good night,",
+    "The hills are holding the last of the light."
+  ],
+  "chorusAfterEachVerse": true,
+  "solfa": "Doh is C",
+  "source": "Sample text written for Kuki Labu test builds — not a real hymn (sample 7)",
+  "proofread": 2,
+  "status": "active"
+}

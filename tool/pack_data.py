@@ -8,6 +8,10 @@ unless --output is given. Nothing is written into src/ (see docs/DECISIONS.md).
 Runs validate_data.py first and refuses to pack a broken corpus.
 With --release, books whose rights are not settled are excluded
 (see docs/DECISIONS.md), together with songs only they reference.
+With --sample DIR, the books of another corpus with the same layout are
+added after data/'s — only test APKs do this, with the made-up hymns in
+sample-data/ (D-50); tool/check_release_pack.py refuses such a pack
+unless --allow-sample is given.
 """
 import hashlib
 import json
@@ -41,18 +45,30 @@ def main() -> int:
             return 2
         if not meta_out.is_absolute():
             meta_out = ROOT / meta_out
-    check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py")] +
-                           (["--release"] if release else []), capture_output=True, text=True)
-    print(check.stdout, end="")
-    if check.returncode != 0:
-        print("pack_data: validation failed; not packing")
-        return 1
+    roots = [DATA]
+    if "--sample" in sys.argv:
+        try:
+            sample = Path(sys.argv[sys.argv.index("--sample") + 1])
+        except (IndexError, ValueError):
+            print("pack_data: --sample requires a directory", file=sys.stderr)
+            return 2
+        roots.append(sample if sample.is_absolute() else ROOT / sample)
+    for data_root in roots:
+        check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py"), "--data", str(data_root)] +
+                               (["--release"] if release else []), capture_output=True, text=True)
+        print(check.stdout, end="")
+        if check.returncode != 0:
+            print(f"pack_data: validation of {data_root} failed; not packing")
+            return 1
 
     manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
     normalization = json.loads((DATA / "normalization.json").read_text(encoding="utf-8"))
+    book_dirs = []
+    for data_root in roots:
+        root_manifest = json.loads((data_root / "manifest.json").read_text(encoding="utf-8"))
+        book_dirs += [data_root / "books" / meta["id"] for meta in root_manifest["books"]]
     books, songs, seen = [], [], set()
-    for book_meta in manifest["books"]:
-        book_dir = DATA / "books" / book_meta["id"]
+    for book_dir in book_dirs:
         book = json.loads((book_dir / "book.json").read_text(encoding="utf-8"))
         if release and book.get("rightsStatus") not in SETTLED:
             print(f"pack_data: excluding unsettled book {book['book']} (release mode)")

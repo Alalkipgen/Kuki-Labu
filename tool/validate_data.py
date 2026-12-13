@@ -7,6 +7,9 @@ song schema (required fields, non-empty verses, optional worship metadata),
 and — with --release — the release scope: unsettled books are excluded
 (not errors), and every song in a settled book must be at proofread 2.
 
+--data DIR validates another corpus with the same layout instead of data/
+(the made-up sample-data/ that test APKs carry, docs/DECISIONS.md D-50).
+
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
 import json
@@ -22,16 +25,30 @@ errors: list[str] = []
 warnings: list[str] = []
 
 
+def shown(path: Path) -> Path:
+    try:
+        return path.relative_to(ROOT)
+    except ValueError:
+        return path
+
+
 def load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001 - report and continue
-        errors.append(f"{path.relative_to(ROOT)}: invalid JSON: {e}")
+        errors.append(f"{shown(path)}: invalid JSON: {e}")
         return None
 
 
 def main() -> int:
+    global DATA
     release = "--release" in sys.argv
+    if "--data" in sys.argv:
+        try:
+            DATA = Path(sys.argv[sys.argv.index("--data") + 1]).resolve()
+        except (IndexError, ValueError):
+            print("validate_data: --data requires a directory", file=sys.stderr)
+            return 2
     manifest = load_json(DATA / "manifest.json")
     if manifest is None:
         print("\n".join(errors))
@@ -85,7 +102,7 @@ def main() -> int:
             if song is None:
                 continue
             total_songs += 1
-            rel = f.relative_to(ROOT)
+            rel = shown(f)
             for field in REQUIRED_SONG_FIELDS:
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
