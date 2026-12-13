@@ -159,13 +159,6 @@
     <string name="setlist_import_ok">OK</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
     <string name="reader_share">Share hymn</string>
-    <string name="reader_share_image_card">Share Image Card</string>
-    <string name="card_aspect_story">9:16 Story</string>
-    <string name="card_aspect_square">1:1 Post</string>
-    <string name="card_style_midnight">Midnight</string>
-    <string name="card_style_forest">Forest</string>
-    <string name="card_style_sunset">Sunset</string>
-    <string name="card_style_paper">Paper</string>
     <string name="reader_copy">Copy to clipboard</string>
 
     <!-- Reader -->
@@ -178,23 +171,29 @@
     <string name="reader_chorus">Chorus</string>
     <string name="reader_verse">Verse %1$d</string>
     <string name="reader_share_section">Share this section</string>
-    <string name="reader_prev">Prev</string>
-    <string name="reader_next">Next</string>
-    <string name="reader_setlist_position">Setlist item %1$d of %2$d</string>
-    <string name="reader_next_item">Next: %1$s</string>
-    <string name="reader_setlist_complete">End of setlist</string>
-    <string name="reader_advance">Advance</string>
-    <string name="reader_advance_done">Complete</string>
+    <string name="reader_prev">Previous hymn</string>
+    <string name="reader_next">Next hymn</string>
+    <string name="reader_prev_number">Previous hymn, %1$d</string>
+    <string name="reader_next_number">Next hymn, %1$d</string>
+    <string name="reader_setlist_position">%1$s · %2$d of %3$d</string>
+    <string name="reader_setlist_exit">Exit</string>
+    <string name="reader_next_in_setlist">Next in setlist</string>
+    <string name="reader_setlist_next">Next</string>
+    <string name="reader_setlist_finished">Setlist finished</string>
+    <string name="reader_setlist_done">Done</string>
     <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
-    <string name="reader_autoscroll_toggle">Auto-scroll controls</string>
+    <string name="reader_autoscroll">Auto-scroll</string>
+    <string name="reader_autoscroll_caption">Auto-scroll · %1$s</string>
     <string name="reader_autoscroll_play">Start auto-scroll</string>
     <string name="reader_autoscroll_pause">Pause auto-scroll</string>
-    <string name="reader_autoscroll_slower">Longer duration</string>
-    <string name="reader_autoscroll_faster">Shorter duration</string>
-    <string name="reader_autoscroll_countdown">Starting in %1$ds</string>
+    <string name="reader_autoscroll_left">%1$s left</string>
+    <string name="reader_autoscroll_resume">Resume · %1$s</string>
+    <string name="reader_autoscroll_starting">Starting in %1$d</string>
+    <string name="reader_autoscroll_slower">Slower</string>
+    <string name="reader_autoscroll_faster">Faster</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
     <!-- Lyrics page top bar and sheets -->
@@ -214,6 +213,11 @@
     <string name="reader_lyric_card">Lyric card</string>
     <string name="reader_share_short">Share</string>
     <string name="reader_copy_short">Copy</string>
+    <string name="reader_share_text">Share text</string>
+    <string name="reader_share_image">Share image</string>
+    <string name="reader_fav_added">Added to favourites</string>
+    <string name="reader_added_to_setlist">Added to %1$s</string>
+    <string name="reader_copied">Copied</string>
     <string name="reader_tip_long_press">Tip: long-press a verse to share only that verse</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

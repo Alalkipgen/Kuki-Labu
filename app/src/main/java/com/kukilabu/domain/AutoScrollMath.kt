@@ -40,6 +40,16 @@ object AutoScrollMath {
         return "$mins:${secs.toString().padStart(2, '0')}"
     }
 
+    /**
+     * Seconds of auto-scroll left at [progress] (0..1 through the
+     * page) for a run of [durationSec]; rounds up so "0:00" shows
+     * only at the end.
+     */
+    fun remainingSec(durationSec: Int, progress: Float): Int {
+        val left = clampDurationSec(durationSec) * (1f - progress.coerceIn(0f, 1f))
+        return kotlin.math.ceil(left - 1e-3f).toInt().coerceAtLeast(0)
+    }
+
     fun songKey(bookId: String, number: Int): String = "$bookId:$number"
 
     /** Parses newline-delimited `bookId:number=seconds` entries. */

@@ -83,10 +83,22 @@ a setlist, prev/next follow the setlist's play order instead.
   pill "⟳ Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
   opens in place and folds back with ⌃; Aa › "Repeat chorus in
   full" shows every repeat in full. The source line is centred
-  italic, "Source: Houbungla, hymn 2" (D-46). Bottom dock:
-  favourite, prev, auto-scroll, next, focus mode. Prev/next move to
-  the adjacent **existing** hymn; swipe and edge taps page too;
-  long-press a verse to share it (D-45).
+  italic, "Source: Houbungla, hymn 2" (D-46). Bottom dock (72 dp,
+  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto-scroll · 3 › ·
+  ⛶; ‹ n / n › name the adjacent **existing** hymn (the setlist's
+  neighbours during a run); swipe and edge taps page too. ♥ answers
+  with a snackbar "Added to favourites · Undo". While auto-scroll
+  runs the top bar steps aside, a 3 dp progress line runs along the
+  top and the dock becomes − · ❚❚ 1:38 left · + under "Auto-scroll ·
+  2:30" (− slower, + faster, 10 s a step, kept per hymn); a touch or
+  a drag pauses it and the dock comes back with "▶ Resume · 1:38".
+  Focus mode leaves only a 44 dp ⤡ at top right. A setlist run shows
+  "Sunday Service · 2 of 5 · Exit" above the header and, after the
+  source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
+  Next ›" (on the last hymn "Setlist finished · Done"). Long-press a
+  verse or the chorus for a sheet with its lines and Lyric card ·
+  Share text · Copy; the lyric card sheet previews the image with a
+  chip per section and four colours, then Share image (D-47).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
   or lyric line") with a round clear button; book chips All ·
   Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp

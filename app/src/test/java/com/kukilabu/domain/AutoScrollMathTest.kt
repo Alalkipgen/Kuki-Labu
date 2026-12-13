@@ -48,4 +48,13 @@ class AutoScrollMathTest {
         assertEquals(1, decoded.size)
         assertTrue(decoded["houbungla:5"] == 90)
     }
+
+    @Test
+    fun remainingTimeFollowsProgress() {
+        assertEquals(150, AutoScrollMath.remainingSec(150, 0f))
+        assertEquals(75, AutoScrollMath.remainingSec(150, 0.5f))
+        assertEquals(1, AutoScrollMath.remainingSec(150, 0.999f))
+        assertEquals(0, AutoScrollMath.remainingSec(150, 1f))
+        assertEquals(30, AutoScrollMath.remainingSec(10, 0f)) // clamped to the minimum duration
+    }
 }
