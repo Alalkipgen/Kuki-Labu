@@ -454,3 +454,27 @@ docs/PLAN.md §2.
   to reorder is left for later. Tests: `CollectionsMoveTest`,
   `HistoryDaysTest`, `BookOrderTest`; the shortcut test now waits
   for "No favourites yet".
+- **D-44 (2026-12-14)** Search · Saved · Settings redesign, step 3
+  of 3: Settings (owner decision; the owner's mockup package). The
+  tab gets the big "Settings" title, and a small title bar fades in
+  once it scrolls away. A **Preview** card comes first: two real
+  hymn lines in the chosen font, size and line spacing, with
+  "Inter · 16 sp · 1.5×" below; it follows the size slider while it
+  is dragged. Then four groups of one-line rows (icon tile, title,
+  value, chevron; a switch row toggles from anywhere on the row):
+  **Appearance** — Theme opens the style grid, with Customize as its
+  first card, and Font opens a sheet listing every font in its own
+  face (the separate Font Studio screen is gone); **Reading** — Text
+  size is a slider between a small and a big "A" (each steps one sp)
+  and a value pill that opens the type-a-size dialog, Line spacing
+  is three buttons (1.3× · 1.5× · 1.8×) because there are only
+  three steps, then Keep screen on and Show sol-fa; **Auto-scroll**
+  — Duration and Start delay; **App** — Check for updates (with the
+  version) and About. **Reset to default** moves to the very bottom
+  as a red text button, away from everyday controls, and asks first
+  in a sheet that says favourites, setlists and history stay (it
+  only clears the DataStore settings; user.db is untouched). Every
+  label is a string resource. Sliders still save once, on release
+  (D-36). Tests: `ReadingFormatTest`; the instrumented
+  `SettingsScreenTest` (a line spacing button changes the Preview;
+  Reset keeps favourites, setlists and history).
