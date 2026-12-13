@@ -1051,14 +1051,14 @@ private fun SlidersAndLayoutTabContent(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Show Recently Viewed",
+                text = "Show Continue card",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Switch(
-                checked = overrides.showRecentlyViewed,
-                onCheckedChange = { on -> onUpdate { it.copy(showRecentlyViewed = on) } },
+                checked = overrides.showContinueCard,
+                onCheckedChange = { on -> onUpdate { it.copy(showContinueCard = on) } },
             )
         }
     }

@@ -1,6 +1,29 @@
 package com.kukilabu.ui.setlists
 
 import android.content.Intent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import com.kukilabu.ui.components.AppEmptyState
+import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.styleCardShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.kukilabu.app.R
 import androidx.compose.ui.text.font.FontWeight
@@ -46,8 +70,16 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SetlistImportResult
 import kotlinx.coroutines.launch
 
+/**
+ * The setlists list, shown inside the Saved tab's Setlists segment
+ * (D-40): the count, Import and New setlist, then one card per setlist.
+ */
 @Composable
-fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (Long) -> Unit) {
+fun SetlistsScreen(
+    container: AppContainer,
+    onOpenSetlist: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val setlists by container.repository.setlists().collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()
     var creating by remember { mutableStateOf(false) }
@@ -55,30 +87,116 @@ fun SetlistsScreen(container: AppContainer, onBack: () -> Unit, onOpenSetlist: (
     var importing by remember { mutableStateOf(false) }
     var importText by remember { mutableStateOf("") }
     var importMessage by remember { mutableStateOf<String?>(null) }
+    val style = LocalAppStyle.current
+    val cardShape = styleCardShape(style)
+    val buttonShape = when (style.surfaceKind) {
+        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+        else -> RoundedCornerShape(50)
+    }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.reader_back))
+    Column(modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = pluralStringResource(R.plurals.setlists_count_header, setlists.size, setlists.size),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f).padding(start = 2.dp),
+            )
+            TextButton(onClick = { importing = true }) {
+                Text(stringResource(R.string.setlists_import), fontWeight = FontWeight.SemiBold)
             }
-            Text(stringResource(R.string.setlists_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            TextButton(onClick = { importing = true }) { Text(stringResource(R.string.setlists_import)) }
-            TextButton(onClick = { creating = true }) { Text(stringResource(R.string.setlists_new)) }
+            Row(
+                modifier = Modifier
+                    .clip(buttonShape)
+                    .background(style.pillActiveBg)
+                    .clickable(role = Role.Button) { creating = true }
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Add,
+                    contentDescription = null,
+                    tint = style.pillActiveText,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = stringResource(R.string.setlists_new),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = style.pillActiveText,
+                )
+            }
         }
+        Spacer(Modifier.height(8.dp))
         if (setlists.isEmpty()) {
-            Text(stringResource(R.string.setlists_empty), Modifier.padding(top = 24.dp))
+            AppEmptyState(stringResource(R.string.setlists_empty))
         }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 2.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             items(setlists, key = { it.id }) { setlist ->
-                Column(
-                    Modifier.fillMaxWidth().clickable { onOpenSetlist(setlist.id) }.padding(vertical = 12.dp),
-                ) {
-                    Text(setlist.name, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        stringResource(R.string.setlists_count, setlist.entryCount),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                Box(Modifier.fillMaxWidth()) {
+                    if (style.brutalShadow != null) {
+                        Box(
+                            Modifier
+                                .matchParentSize()
+                                .offset(x = 3.5.dp, y = 3.5.dp)
+                                .clip(cardShape)
+                                .background(style.brutalShadow),
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .applyGlassOrStyleSurface(
+                                style = style,
+                                shape = cardShape,
+                                fillColor = style.cardBg,
+                                borderWidth = style.cardBorderWidth,
+                                borderColor = style.cardBorder,
+                            )
+                            .clickable { onOpenSetlist(setlist.id) }
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(11.dp))
+                                .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = LocalAppIcons.current.setlists,
+                                contentDescription = null,
+                                tint = style.badgeText,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                text = setlist.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.height(3.dp))
+                            StyledValuePill(stringResource(R.string.setlists_count, setlist.entryCount))
+                        }
+                    }
                 }
             }
         }

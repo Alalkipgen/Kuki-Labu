@@ -21,13 +21,26 @@ class UiVariantModelsTest {
             listDensity = ListDensityVariant.COMPACT,
             dockStyle = DockStyleOverride.ICON_ONLY,
             readerLayout = ReaderLayoutVariant.CENTERED,
-            showHymnOfDay = false,
-            showRecentlyViewed = false,
+            showHymnOfDay = true,
+            showContinueCard = false,
         )
         assertTrue(custom.hasCustomizations())
 
         val encoded = VariantCodec.serializeOverrides(custom)
         assertEquals(custom, VariantCodec.parseOverrides(encoded))
+    }
+
+    @Test
+    fun hymnOfDayIsOffByDefaultEvenWhenTheOldKeySaidOn() {
+        assertFalse(UiVariantOverrides().showHymnOfDay)
+        assertTrue(UiVariantOverrides().showContinueCard)
+        // Overrides saved before D-40 stored the old default (true) under
+        // the old key; it must not switch the card back on.
+        val old = VariantCodec.parseOverrides("""{"showHymnOfDay":true,"showRecentlyViewed":false}""")
+        assertFalse(old.showHymnOfDay)
+        assertFalse(old.showContinueCard)
+        val now = VariantCodec.parseOverrides("""{"hymnOfDayOnHome":true}""")
+        assertTrue(now.showHymnOfDay)
     }
 
     @Test

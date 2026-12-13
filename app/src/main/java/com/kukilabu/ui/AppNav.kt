@@ -58,7 +58,6 @@ import com.kukilabu.ui.library.LibraryScreen
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.search.SearchScreen
 import com.kukilabu.ui.setlists.SetlistDetailScreen
-import com.kukilabu.ui.setlists.SetlistsScreen
 import com.kukilabu.ui.settings.FontStudioScreen
 import com.kukilabu.ui.settings.SettingsScreen
 import com.kukilabu.ui.settings.StyleCustomizerScreen
@@ -84,7 +83,6 @@ object Routes {
     const val UI_STYLE_STUDIO = "settings/ui-style-studio"
     const val STYLE_CUSTOMIZER = "settings/style-customizer"
     const val FONT_STUDIO = "settings/font-studio"
-    const val SETLISTS = "setlists"
     const val SETLIST = "setlist/{setlistId}"
     fun setlist(setlistId: Long) = "setlist/$setlistId"
     const val READER = "reader/{bookId}/{number}?setlistId={setlistId}"
@@ -110,7 +108,7 @@ fun AppNav(
     val tabs = listOf(
         Tab(Routes.LIBRARY, R.string.tab_library, icons.library),
         Tab(Routes.SEARCH, R.string.tab_search, icons.search),
-        Tab(Routes.FAVOURITES, R.string.tab_favourites, icons.favourites),
+        Tab(Routes.FAVOURITES, R.string.tab_saved, icons.saved),
         Tab(Routes.SETTINGS, R.string.tab_settings, icons.settings),
     )
     val entry by nav.currentBackStackEntryAsState()
@@ -158,14 +156,6 @@ fun AppNav(
                         LibraryScreen(
                             container,
                             onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                            onOpenSetlists = { nav.navigate(Routes.SETLISTS) },
-                        )
-                    }
-                    composable(Routes.SETLISTS) {
-                        SetlistsScreen(
-                            container,
-                            onBack = { nav.popBackStack() },
-                            onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
                         )
                     }
                     composable(
@@ -190,7 +180,12 @@ fun AppNav(
                         Routes.FAVOURITES,
                         deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
                     ) {
-                        FavouritesScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                        // The Saved tab (D-40): favourites, setlists, collections, history.
+                        FavouritesScreen(
+                            container,
+                            onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                            onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
+                        )
                     }
                     composable(Routes.SETTINGS) {
                         SettingsScreen(
