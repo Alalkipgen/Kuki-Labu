@@ -1,0 +1,27 @@
+{
+  "id": "sample-002",
+  "work": {
+    "title": "A Very Long Sample Title That Runs Onto a Second Line So the Layout Can Be Checked"
+  },
+  "language": "english",
+  "title": "A Very Long Sample Title That Runs Onto a Second Line So the Layout Can Be Checked",
+  "firstLine": "This title is long on purpose",
+  "verses": [
+    [
+      "This title is long on purpose,",
+      "to see how the header wraps,",
+      "and how the list and lyric card",
+      "handle a name this size."
+    ],
+    [
+      "The words are only a sample,",
+      "written to fill the page,",
+      "so every screen in the app",
+      "has something real to show."
+    ]
+  ],
+  "solfa": "Doh is B♭, s₁",
+  "source": "Sample text written for Kuki Labu test builds — not a real hymn (sample 2)",
+  "proofread": 2,
+  "status": "active"
+}

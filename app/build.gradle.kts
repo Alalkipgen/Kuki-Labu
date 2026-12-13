@@ -22,6 +22,18 @@ val keystoreProps = Properties().apply {
 fun signingValue(propKey: String, envKey: String): String? =
     keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
 
+// Test APKs (docs/DECISIONS.md D-50): -PtestApk=true builds the release
+// build type signed with the separate TEST key (environment variables
+// TEST_KEYSTORE_PATH, TEST_KEYSTORE_PASSWORD, TEST_KEY_ALIAS,
+// TEST_KEY_PASSWORD) instead of the production key, adds "-test[.N]" to
+// the version name (N from -PtestBuildNumber) and packs the made-up
+// sample-data/ book after the settled books. Only
+// .github/workflows/test-apk.yml sets it; without it nothing changes.
+val testApk: Boolean = providers.gradleProperty("testApk").orNull.toBoolean()
+val testBuildNumber: String? = providers.gradleProperty("testBuildNumber").orNull?.also {
+    if (!Regex("""[1-9]\d{0,8}""").matches(it)) throw GradleException("testBuildNumber '$it' is not a positive number")
+}
+
 // The app version comes from the release tag: release.yml passes
 // -PappVersionName=X.Y.Z (from tag vX.Y.Z) and the code is derived as
 // X*10000 + Y*100 + Z, the same shape the in-app updater parses. Local
@@ -59,6 +71,12 @@ android {
             keyAlias = signingValue("keyAlias", "KEY_ALIAS")
             keyPassword = signingValue("keyPassword", "KEY_PASSWORD")
         }
+        create("test") {
+            storeFile = System.getenv("TEST_KEYSTORE_PATH")?.let { file(it) }
+            storePassword = System.getenv("TEST_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("TEST_KEY_ALIAS")
+            keyPassword = System.getenv("TEST_KEY_PASSWORD")
+        }
     }
 
     buildTypes {
@@ -76,7 +94,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName(if (testApk) "test" else "release")
+            if (testApk) versionNameSuffix = "-test" + testBuildNumber?.let { ".$it" }.orEmpty()
         }
     }
 
@@ -153,7 +172,9 @@ dependencies {
 // Release variants always pack with --release, which excludes books whose
 // rights are not settled; no Gradle property is needed, and a plain local
 // release build is settled-only too. Debug variants pack every book for
-// development. The pack is generated under build/, never into src/.
+// development. The pack is generated under build/, never into src/. A test
+// APK (-PtestApk=true, D-50) adds the made-up sample-data/ book to the
+// release pack.
 abstract class PackHymnsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -165,6 +186,12 @@ abstract class PackHymnsTask : DefaultTask() {
 
     @get:Input
     abstract val releaseMode: Property<Boolean>
+
+    /** Test APKs only: the made-up sample hymns packed after data/'s books. */
+    @get:Optional
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sampleDir: DirectoryProperty
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -192,6 +219,10 @@ abstract class PackHymnsTask : DefaultTask() {
                     add("python3")
                     add(script.absolutePath)
                     if (releaseMode.get()) add("--release")
+                    if (sampleDir.isPresent) {
+                        add("--sample")
+                        add(sampleDir.get().asFile.absolutePath)
+                    }
                     add("--output")
                     add(File(outDir, "hymns-pack.json").absolutePath)
                     // The launch-time "already imported?" check reads this (see docs/DECISIONS.md).
@@ -215,6 +246,9 @@ androidComponents {
                 rootProject.file("tool/validate_data.py"),
             )
             releaseMode.set(variant.buildType == "release")
+            if (testApk && variant.buildType == "release") {
+                sampleDir.set(rootProject.layout.projectDirectory.dir("sample-data"))
+            }
             outputDir.set(layout.buildDirectory.dir("generated/hymnpack/${variant.name}"))
             legacyAsset.set(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
         }

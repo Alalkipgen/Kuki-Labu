@@ -1,0 +1,39 @@
+{
+  "id": "sample-003",
+  "work": {
+    "title": "Along the River"
+  },
+  "language": "english",
+  "title": "Along the River",
+  "firstLine": "Along the river, reeds are bending low",
+  "verses": [
+    [
+      "Along the river, reeds are bending low,",
+      "The water hurries where it wants to go."
+    ],
+    [
+      "A heron waits beside the shallow stones,",
+      "And keeps its patience, standing all alone."
+    ],
+    [
+      "The ferry leaves the landing right on time,",
+      "With sacks of rice and baskets full of lime."
+    ],
+    [
+      "At noon the boatmen rest beneath the trees,",
+      "And talk of rain and markets and the breeze."
+    ],
+    [
+      "By evening, lanterns flicker on the shore,",
+      "And someone sings the song they sang before."
+    ],
+    [
+      "Along the river, night is soft and wide,",
+      "The stars come down to travel with the tide."
+    ]
+  ],
+  "solfa": "Doh is D",
+  "source": "Sample text written for Kuki Labu test builds — not a real hymn (sample 3)",
+  "proofread": 2,
+  "status": "active"
+}
