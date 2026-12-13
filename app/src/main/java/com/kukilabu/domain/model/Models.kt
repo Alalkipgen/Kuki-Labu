@@ -50,6 +50,12 @@ data class BookInfo(
     val hymnCount: Int,
 )
 
+/** One History entry: the hymn and when it was last opened (epoch millis). */
+data class HistoryItem(
+    val key: EntryKey,
+    val viewedAt: Long,
+)
+
 /** A named, ordered list of entries for a service (docs/PLAN.md §5.2). */
 data class Setlist(
     val id: Long,

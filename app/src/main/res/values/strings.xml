@@ -60,19 +60,24 @@
     <string name="search_no_number_in_book">No hymn %1$d in %2$s.</string>
     <string name="undo">Undo</string>
 
-    <!-- Favourites, Collections and History -->
+    <!-- Saved: Favourites, Setlists and History -->
+    <string name="saved_title">Saved</string>
     <string name="favourites_title">Favourites</string>
-    <string name="collections_title">Collections</string>
-    <string name="collections_new">New collection</string>
-    <string name="collections_name_hint">e.g. Youth Night, Acoustic</string>
-    <string name="collections_empty">No collections yet. Group hymns by mood or event.</string>
-    <string name="collections_items_empty">No hymns in this collection yet.</string>
-    <string name="collections_delete">Delete collection</string>
-    <string name="collections_back">All collections</string>
+    <string name="favourites_hint">Tap the heart on any hymn to save it here.</string>
+    <string name="favourites_empty_title">No favourites yet</string>
+    <string name="favourites_none_in_book">No favourites in %1$s.</string>
+    <string name="favourites_removed">Removed from favourites</string>
+    <string name="browse_library">Browse Library</string>
     <string name="history_title">History</string>
     <string name="history_clear">Clear history</string>
-    <string name="favourites_empty">No favourites yet. Tap the heart on any hymn.</string>
-    <string name="history_empty">Nothing viewed yet.</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_earlier">Earlier</string>
+    <string name="history_empty_title">Nothing opened yet</string>
+    <string name="history_empty_body">The hymns you open show up here, newest first.</string>
+    <string name="history_none_in_book">Nothing opened in %1$s yet.</string>
+    <string name="saved_book_filter">Book filter</string>
     <string name="entry_withdrawn">Withdrawn from the book</string>
     <string name="entry_remove">Remove entry</string>
 
@@ -117,14 +122,19 @@
     <string name="setlists_new">New setlist</string>
     <string name="setlists_name_label">Name</string>
     <string name="setlists_create">Create</string>
-    <string name="setlists_empty">No setlists yet. Create one for the next service.</string>
-    <string name="setlists_count">%1$d hymns</string>
+    <string name="setlists_empty_title">No setlists yet</string>
+    <string name="setlists_empty_body">Make one for the next service, or import one someone shared with you.</string>
+    <string name="setlists_all">All setlists</string>
     <string name="setlist_play">Play</string>
+    <string name="setlist_play_named">Play %1$s</string>
+    <string name="setlist_card_summary">%1$s · %2$s</string>
+    <string name="setlist_entry_options">Move or remove %1$s</string>
     <string name="setlist_rename">Rename</string>
     <string name="setlist_save">Save</string>
     <string name="setlist_delete">Delete setlist</string>
+    <string name="setlist_delete_short">Delete</string>
     <string name="setlist_delete_confirm">Delete “%1$s”? The list goes away; the hymns stay.</string>
-    <string name="setlist_entries_empty">No hymns yet. Open a hymn and tap the playlist icon to add it here.</string>
+    <string name="setlist_entries_empty">No hymns yet. Open a hymn and choose Add to setlist from its menu.</string>
     <string name="setlist_remove_entry">Remove from setlist</string>
     <string name="setlist_share">Share</string>
     <string name="setlist_move_up">Move up</string>
@@ -178,8 +188,8 @@
     <string name="reader_autoscroll_countdown">Starting in %1$ds</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
-    <plurals name="setlists_count_header">
-        <item quantity="one">%1$d SETLIST</item>
-        <item quantity="other">%1$d SETLISTS</item>
+    <plurals name="setlist_hymn_count">
+        <item quantity="one">%1$d hymn</item>
+        <item quantity="other">%1$d hymns</item>
     </plurals>
 </resources>

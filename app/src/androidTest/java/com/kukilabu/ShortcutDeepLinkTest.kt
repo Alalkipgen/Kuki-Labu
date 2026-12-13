@@ -55,7 +55,8 @@ class ShortcutFavouritesDeepLinkTest {
         val launchIntent = rule.activity.intent
         rule.activity.startActivity(shortcutIntent("kukilabu://favourites"))
         try {
-            rule.waitUntilExactlyOneExists(hasText("No favourites yet. Tap the heart on any hymn."), 15_000)
+            // The Saved tab opens on Favourites (a fresh install has none).
+            rule.waitUntilExactlyOneExists(hasText("No favourites yet"), 15_000)
         } finally {
             rule.activity.setIntent(launchIntent)
         }
