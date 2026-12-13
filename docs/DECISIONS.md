@@ -395,3 +395,29 @@ docs/PLAN.md §2.
   drags the rail to the bottom (#517 "Lapi"), checks the counts
   folded away, then visits Ladeilhen and comes back to the same
   place.
+- **D-42 (2026-12-13)** Search · Saved · Settings redesign, step 1
+  of 3: Search (owner decision; the owner's mockup package). The
+  screen gets the shared layout the other tabs will use: a big
+  36 sp title, section headers, result-group headers with a count
+  pill, grouped panel rows, 40 dp filter chips and an Undo snackbar
+  (`ui/components/ScreenParts.kt`). The book chips shrink their
+  padding to fit all four on a 360 dp phone and scroll only when a
+  large font makes that impossible. Before typing, recent queries
+  are chips (Clear is undoable) and the last four opened hymns are
+  listed. Results are grouped by why they matched: Hymn number (a
+  bare number now lists that number in **every** book, not just the
+  first), In titles, In lyrics, Writer or composer, and a new
+  **Ignoring spaces** group: Thadou is written apart or together
+  ("kalen na", "ka lenna", "kalenna"), so after the normal search
+  the query and each line are compared with spaces and punctuation
+  removed (per line, at least 4 letters, never a bare number), and
+  hymns found only that way are listed last (`SearchRank.TIER_NO_SPACE`,
+  `domain/NoSpaceSearch.kt`). It is a separate repository call, so
+  the normal results and their ranking, and the golden gate, are
+  unchanged; all three spellings now find the same eight hymns.
+  Groups show 25 rows, then "Show all N". A lyric hit's snippet is
+  now a lyric line (the title is tried last), trimmed to start near
+  the match. Ranking and snippets run off the main thread.
+  Tests: `NoSpaceSearchTest`, `GoldenSearchTest` (three spellings),
+  `SnippetTest` (window), `RecentSearchesTest` (Undo restore), and
+  the instrumented FTS test checks the space-free group on device.

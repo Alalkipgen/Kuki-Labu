@@ -14,25 +14,42 @@ object Snippet {
 
     /**
      * Lines are tried in the order given (callers pass title, first
-     * line, then lyric lines). A line matches when its normalized form
-     * contains the whole normalized query, or any query token of
-     * ≥ 3 chars (the trigram minimum).
+     * line, then lyric lines). The first line whose normalized form
+     * contains the whole normalized query wins; only when no line has
+     * the whole phrase does the first line with any query token of
+     * ≥ 3 chars (the trigram minimum) win, so "ka lenna" shows the line
+     * with "ka lenna", not an earlier line that only has "lenna" (D-42).
      */
     fun find(lines: List<String>, rawQuery: String, variants: Map<String, String>): Result? {
         val q = Normalize.text(rawQuery, variants)
         if (q.length < 3) return null
         val tokens = q.split(' ').filter { it.length >= 3 }.distinct()
         if (tokens.isEmpty()) return null
-        for (line in lines) {
-            val normalizedLine = Normalize.text(line, variants)
-            if (normalizedLine.contains(q)) {
-                val spans = occurrences(line, q).ifEmpty { tokenSpans(line, tokens) }
-                return Result(line, spans)
-            }
-            val hitTokens = tokens.filter { normalizedLine.contains(it) }
-            if (hitTokens.isNotEmpty()) return Result(line, tokenSpans(line, hitTokens))
+        val normalized = lines.map { Normalize.text(it, variants) }
+        lines.indices.firstOrNull { normalized[it].contains(q) }?.let { i ->
+            val line = lines[i]
+            return Result(line, occurrences(line, q).ifEmpty { tokenSpans(line, tokens) })
+        }
+        for (i in lines.indices) {
+            val hitTokens = tokens.filter { normalized[i].contains(it) }
+            if (hitTokens.isNotEmpty()) return Result(lines[i], tokenSpans(lines[i], hitTokens))
         }
         return null
+    }
+
+    /**
+     * [line] cut to start shortly before its first highlight ("…ka lenna
+     * gamthip"), at a word start, so a one-line snippet still shows the
+     * match when it sits late in a long line; [spans] are shifted to the
+     * cut text. Lines whose first match is near the start are unchanged.
+     */
+    fun window(line: String, spans: List<IntRange>, lead: Int = 18): Result {
+        val first = spans.minOfOrNull { it.first } ?: return Result(line, spans)
+        if (first <= lead + 6) return Result(line, spans)
+        val space = line.lastIndexOf(' ', first - lead)
+        val cut = if (space > 0) space + 1 else first - lead
+        val shift = cut - 1 // one char for the ellipsis
+        return Result("…" + line.substring(cut), spans.map { (it.first - shift)..(it.last - shift) })
     }
 
     private fun tokenSpans(line: String, tokens: List<String>): List<IntRange> =

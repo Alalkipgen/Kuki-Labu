@@ -15,6 +15,7 @@ import com.kukilabu.data.pack.PackSong
 import com.kukilabu.data.pack.PackWork
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.SearchRank
+import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -228,6 +229,20 @@ class FtsSearchInstrumentedTest {
         assertEquals("m-title", hallelujah.first().summary.id)
         assertEquals(SearchRank.TIER_TITLE, hallelujah.first().tier)
         assertEquals(81, repository.search("hallelujah").size)
+
+        // D-42 "Ignoring spaces": the joined spelling finds the split
+        // line, with that line as the snippet, only within one line (C's
+        // "kapathen" / "lungset" sit on two lines), within the filter,
+        // and never repeating a hymn the normal search already found.
+        assertTrue(repository.search("pathenlungset").isEmpty())
+        val joined = repository.searchIgnoringSpaces("pathenlungset")
+        assertEquals(listOf("book-a"), joined.map { it.summary.bookId })
+        assertEquals(SearchRank.TIER_NO_SPACE, joined.single().tier)
+        assertEquals("Pathen lungset ahi", joined.single().matchedLine)
+        assertEquals(listOf(0..13), joined.single().matchedSpans)
+        assertTrue(repository.searchIgnoringSpaces("pathenlungset", "book-b").isEmpty())
+        val excluded = repository.search("pathen lungset").map { EntryKey(it.summary.bookId, it.summary.number) }.toSet()
+        assertTrue(repository.searchIgnoringSpaces("pathen lungset", exclude = excluded).isEmpty())
     }
 }
 

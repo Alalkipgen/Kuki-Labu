@@ -17,6 +17,7 @@ import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
 import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.EntryRows
+import com.kukilabu.domain.NoSpaceSearch
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.SearchRank
@@ -33,9 +34,11 @@ import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.domain.model.SetlistImport
 import com.kukilabu.domain.model.SetlistImportResult
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 /** The only door to storage (AGENTS.md). UI and ViewModels talk to this. */
@@ -54,6 +57,10 @@ class HymnRepository(
     // never outlive the corpus or the map it came from.
     @Volatile private var vocabulary: Set<String>? = null
     @Volatile private var vocabularyFor: Map<String, String>? = null
+
+    // The compact lines for "Ignoring spaces" (D-42), cached the same way.
+    @Volatile private var noSpaceIndex: List<NoSpaceSearch.Entry>? = null
+    @Volatile private var noSpaceIndexFor: Map<String, String>? = null
 
     /**
      * Imports [pack] unless the database already holds exactly this content
@@ -89,6 +96,8 @@ class HymnRepository(
         importer.import(pack)
         vocabulary = null
         vocabularyFor = null
+        noSpaceIndex = null
+        noSpaceIndexFor = null
         return key
     }
 
@@ -186,14 +195,67 @@ class HymnRepository(
                 ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
             val song = runCatching { json.decodeFromString<PackSong>(row.bodyJson) }.getOrNull()
                 ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
-            val lines = listOf(song.title, song.firstLine) +
-                song.verses.flatten() + (song.chorus ?: emptyList())
-            // No real line to show (for example a writer-only hit): show the
-            // first line rather than normalized lyric text.
-            val snippet = Snippet.find(lines, rawQuery, normalization)
+            val lines = snippetLines(song)
+            // A lyric-tier hit shows a lyric line (D-42): the title is only
+            // tried when no lyric line has a query word. No real line to
+            // show (for example a writer-only hit): show the first line
+            // rather than normalized lyric text.
+            val snippet = (if (hit.tier >= SearchRank.TIER_FIRST_LINE) Snippet.find(lines.drop(1), rawQuery, normalization) else null)
+                ?: Snippet.find(lines, rawQuery, normalization)
                 ?: return@mapIndexed hit.copy(matchedLine = null, matchedSpans = emptyList())
             hit.copy(matchedLine = snippet.line, matchedSpans = snippet.spans)
         }
+    }
+
+    /** Title, first line, verse and chorus lines: the lines a snippet may show. */
+    private fun snippetLines(song: PackSong): List<String> =
+        listOf(song.title, song.firstLine) + song.verses.flatten() + (song.chorus ?: emptyList())
+
+    /**
+     * "Ignoring spaces" (D-42): hymns with a line that contains the query
+     * once every space is removed from both ("kalen na" finds "Ka lenna"
+     * and "kalenna"), within [bookId] when given, minus [exclude] (the
+     * normal results). Tier [SearchRank.TIER_NO_SPACE], in corpus order,
+     * each with its matching line as the snippet. Kept apart from
+     * [search] so the normal results and their ranking are unchanged.
+     */
+    suspend fun searchIgnoringSpaces(
+        rawQuery: String,
+        bookId: String? = null,
+        exclude: Set<EntryKey> = emptySet(),
+    ): List<SearchHit> {
+        val q = NoSpaceSearch.compactQuery(Normalize.text(rawQuery, normalization)) ?: return emptyList()
+        val matches = NoSpaceSearch.matches(noSpaceEntries(), q, bookId, exclude)
+        if (matches.isEmpty()) return emptyList()
+        val rows = hymnsByKeysBatched(matches.take(SNIPPET_LIMIT).map { it.key })
+            .associateBy { EntryKey(it.bookId, it.number) }
+        return matches.mapIndexed { index, entry ->
+            val hit = SearchHit(entry.summary, SearchRank.TIER_NO_SPACE, matchedLine = null)
+            if (index >= SNIPPET_LIMIT) return@mapIndexed hit
+            val song = rows[entry.key]?.let { row -> runCatching { json.decodeFromString<PackSong>(row.bodyJson) }.getOrNull() }
+                ?: return@mapIndexed hit
+            val snippet = NoSpaceSearch.snippet(snippetLines(song), rawQuery, normalization)
+                ?: return@mapIndexed hit
+            hit.copy(matchedLine = snippet.line, matchedSpans = snippet.spans)
+        }
+    }
+
+    /** The compact lines of every hymn, built once per corpus off the main thread. */
+    private suspend fun noSpaceEntries(): List<NoSpaceSearch.Entry> {
+        val cached = noSpaceIndex
+        if (cached != null && noSpaceIndexFor === normalization) return cached
+        val variants = normalization
+        val rows = hymnDb.hymns().allHymns()
+        val built = withContext(Dispatchers.Default) {
+            rows.sortedBy { it.rowid }.mapNotNull { row ->
+                val song = runCatching { json.decodeFromString<PackSong>(row.bodyJson) }.getOrNull()
+                    ?: return@mapNotNull null
+                NoSpaceSearch.entryOf(row.toSummary(), snippetLines(song), variants)
+            }
+        }
+        noSpaceIndex = built
+        noSpaceIndexFor = variants
+        return built
     }
 
     /**

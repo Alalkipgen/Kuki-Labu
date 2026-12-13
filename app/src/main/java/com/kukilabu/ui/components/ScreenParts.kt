@@ -1,0 +1,445 @@
+package com.kukilabu.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.panelDividerColor
+import com.kukilabu.ui.theme.panelDividerWidth
+import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.usesListPanel
+import kotlinx.coroutines.delay
+
+/*
+ * Shared pieces of the Search · Saved · Settings layout (D-42): the big
+ * screen title, section and group headers, grouped panel rows, filter
+ * chips and the Undo snackbar. Every piece takes its colours and
+ * shapes from the active style (LocalAppStyle), so all styles share
+ * one layout.
+ */
+
+/** The big screen title ("Search", "Saved", "Settings"): 36 sp bold, a heading for TalkBack. */
+@Composable
+fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
+    val style = LocalAppStyle.current
+    Text(
+        text = text,
+        fontSize = 36.sp,
+        lineHeight = 41.sp,
+        letterSpacing = (-0.6).sp,
+        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 16.dp)
+            .semantics { heading() },
+    )
+}
+
+/** A section title ("Recent", "Recently opened") with an optional text action on the right. */
+@Composable
+fun SectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    action: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 6.dp, end = 2.dp, top = 22.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            fontSize = 20.sp,
+            lineHeight = 25.sp,
+            letterSpacing = (-0.2).sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+        )
+        if (action != null && onAction != null) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClick = onAction)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = action,
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/** A result group label with its count in a soft pill ("In titles  65"); TalkBack reads [spokenLabel]. */
+@Composable
+fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifier = Modifier) {
+    val accent = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 8.dp, end = 8.dp, top = 20.dp, bottom = 9.dp)
+            .semantics(mergeDescendants = true) {
+                heading()
+                contentDescription = spokenLabel
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            fontSize = 15.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(accent.copy(alpha = 0.14f))
+                .padding(horizontal = 8.dp, vertical = 1.dp),
+        ) {
+            Text(
+                text = count.toString(),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = accent,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * One row of a grouped list panel, drawing its own slice of the panel
+ * (see [panelSegment]) with a hairline below unless it is the last row.
+ * Editorial styles draw flat rows. The whole row is the tap target.
+ */
+@Composable
+fun PanelListRow(
+    position: PanelPosition,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    minHeight: Dp = 56.dp,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val panel = style.usesListPanel()
+    val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
+    val dividerColor = style.panelDividerColor()
+    val dividerWidth = style.panelDividerWidth()
+    val dividerInset = if (panel) 14.dp else 6.dp
+    val showDivider = !position.roundsBottom
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (panel) Modifier.panelSegment(style, position) else Modifier)
+            .clip(shape)
+            .then(
+                if (showDivider) {
+                    Modifier.drawBehind {
+                        val y = size.height - dividerWidth.toPx() / 2f
+                        drawLine(
+                            color = dividerColor,
+                            start = Offset(dividerInset.toPx(), y),
+                            end = Offset(size.width - dividerInset.toPx(), y),
+                            strokeWidth = dividerWidth.toPx(),
+                        )
+                    }
+                } else {
+                    Modifier
+                },
+            )
+            .clickable(onClick = onClick)
+            .heightIn(min = minHeight)
+            .padding(start = if (panel) 14.dp else 6.dp, end = if (panel) 12.dp else 6.dp, top = 9.dp, bottom = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
+}
+
+private val PanelNumberStyle = TextStyle(fontSize = 16.5.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
+
+/** The hymn number column of a panel row, in the accent colour. */
+@Composable
+fun PanelRowNumber(number: Int, width: Dp) {
+    Text(
+        text = number.toString(),
+        style = PanelNumberStyle,
+        color = MaterialTheme.colorScheme.primary,
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier.width(width),
+    )
+}
+
+/** The chip shape of the active style (square-ish for grid, brutal and cyber styles). */
+fun styleChipShape(style: AppStyleSpec): Shape = when (style.surfaceKind) {
+    SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
+    SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
+    SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
+    else -> RoundedCornerShape(50)
+}
+
+private val ChipTextStyle = TextStyle(fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+private val ChipGap = 8.dp
+private val ChipMaxPadding = 16.dp
+private val ChipMinPadding = 8.dp
+
+/**
+ * A row of filter chips (All · Houbungla · Ladeilhen · Lachom) that fits
+ * on one line: the chips' side padding shrinks from 16 dp to 8 dp so all
+ * of them show on a 360 dp phone; only when even that does not fit (a
+ * large font scale) does the row scroll, so no label is ever cut.
+ * [soft] = the quieter Saved style (soft accent fill, accent text)
+ * instead of the solid accent fill.
+ */
+@Composable
+fun <T> FitChipRow(
+    options: List<T>,
+    selected: T,
+    labelOf: (T) -> String,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    soft: Boolean = false,
+    groupLabel: String? = null,
+) {
+    val measurer = rememberTextMeasurer()
+    val baseStyle = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val labels = options.map(labelOf)
+        val textWidth = remember(labels, density, baseStyle) {
+            with(density) {
+                labels.sumOf { measurer.measure(it, baseStyle.merge(ChipTextStyle)).size.width }.toDp()
+            }
+        }
+        val gaps = ChipGap * (options.size - 1).coerceAtLeast(0)
+        val spare = maxWidth - textWidth - gaps
+        val padding = if (options.isEmpty()) ChipMaxPadding else (spare / (2 * options.size)).coerceIn(ChipMinPadding, ChipMaxPadding)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .then(if (groupLabel != null) Modifier.semantics { contentDescription = groupLabel } else Modifier),
+            horizontalArrangement = Arrangement.spacedBy(ChipGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            options.forEach { option ->
+                FilterChipPill(
+                    label = labelOf(option),
+                    selected = option == selected,
+                    soft = soft,
+                    horizontalPadding = padding,
+                    onClick = { onSelect(option) },
+                )
+            }
+        }
+    }
+}
+
+/** One 40 dp filter chip in the active style. */
+@Composable
+fun FilterChipPill(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    soft: Boolean = false,
+    horizontalPadding: Dp = ChipMaxPadding,
+) {
+    val style = LocalAppStyle.current
+    val shape = styleChipShape(style)
+    val accent = MaterialTheme.colorScheme.primary
+    val selectedBg = if (soft) accent.copy(alpha = if (style.isDark) 0.30f else 0.20f) else style.pillActiveBg
+    val selectedText = if (soft) (if (style.isDark) MaterialTheme.colorScheme.onSurface else accent) else style.pillActiveText
+    Box(
+        modifier = modifier
+            .height(40.dp)
+            .clip(shape)
+            .then(
+                if (selected) {
+                    Modifier.background(selectedBg, shape)
+                } else {
+                    Modifier.applyGlassOrStyleSurface(
+                        style = style,
+                        shape = shape,
+                        fillColor = style.pillInactiveBg,
+                        borderWidth = 1.dp,
+                        borderColor = style.pillInactiveBorder,
+                        cornerRadiusForClay = 20.dp,
+                    )
+                },
+            )
+            .semantics { this.selected = selected }
+            .clickable(role = Role.Tab, onClick = onClick)
+            .padding(horizontal = horizontalPadding),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.merge(ChipTextStyle),
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) selectedText else style.pillInactiveText,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+/** "Show all 192" under a capped result group. */
+@Composable
+fun ShowAllButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val style = LocalAppStyle.current
+    val shape = styleChipShape(style)
+    Box(modifier.fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .heightIn(min = 44.dp)
+                .clip(shape)
+                .applyGlassOrStyleSurface(
+                    style = style,
+                    shape = shape,
+                    fillColor = style.pillInactiveBg,
+                    borderWidth = 1.dp,
+                    borderColor = style.pillInactiveBorder,
+                    cornerRadiusForClay = 20.dp,
+                )
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = text,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * A short-lived dark bar with an Undo action ("Recent searches cleared ·
+ * Undo"), above the dock. It hides itself after about four seconds
+ * (longer when the accessibility service asks for more time) and is
+ * announced politely by TalkBack. [key] restarts the timer.
+ */
+@Composable
+fun UndoSnackbar(
+    message: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+    onTimeout: () -> Unit,
+    modifier: Modifier = Modifier,
+    key: Any? = message,
+) {
+    val style = LocalAppStyle.current
+    val a11y = LocalAccessibilityManager.current
+    val timeout = rememberUpdatedState(onTimeout)
+    LaunchedEffect(key) {
+        val millis = a11y?.calculateRecommendedTimeoutMillis(
+            4_200L,
+            containsIcons = false,
+            containsText = true,
+            containsControls = true,
+        ) ?: 4_200L
+        delay(millis)
+        timeout.value()
+    }
+    val bg = if (style.isDark) Color(0xF2E9EEFF) else Color(0xED0E1B4D)
+    val fg = if (style.isDark) Color(0xFF0E1B4D) else Color.White
+    val actionColor = if (style.isDark) Color(0xFF0B50DA) else Color(0xFFA9C4FF)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(bg)
+            .semantics { liveRegion = LiveRegionMode.Polite }
+            .padding(start = 18.dp, end = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = message,
+            fontSize = 15.sp,
+            color = fg,
+            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+        )
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button, onClick = onAction)
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = actionLabel, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = actionColor)
+        }
+    }
+}

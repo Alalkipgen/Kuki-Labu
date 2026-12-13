@@ -335,4 +335,12 @@ class SettingsStore(private val context: Context) {
 
     suspend fun clearRecentSearches() =
         context.dataStore.edit { it.remove(Keys.recentSearches) }
+
+    /** Puts back a list taken before Clear (the Undo in Search, D-42); any query recorded since stays on top. */
+    suspend fun restoreRecentSearches(previous: List<String>) =
+        context.dataStore.edit { p ->
+            val current = p[Keys.recentSearches]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
+            p[Keys.recentSearches] =
+                com.kukilabu.domain.RecentSearches.restore(current, previous).joinToString("\n")
+        }
 }

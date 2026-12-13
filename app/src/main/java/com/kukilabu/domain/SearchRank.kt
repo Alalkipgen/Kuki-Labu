@@ -15,7 +15,8 @@ data class Candidate(
 
 /**
  * Ranking tiers (docs/PLAN.md §6.4): exact number (handled by number-jump,
- * tier -1 at the call site) > title > first line > any lyric line > writer.
+ * tier 0 at the call site) > title > first line > any lyric line > writer
+ * > ignoring spaces.
  * Pure Kotlin so the golden-search harness can test it on the JVM.
  */
 object SearchRank {
@@ -23,6 +24,9 @@ object SearchRank {
     const val TIER_FIRST_LINE = 2
     const val TIER_LINE = 3
     const val TIER_WRITER = 4
+
+    /** Found only when spaces are ignored (D-42, [NoSpaceSearch]); listed after every other tier. */
+    const val TIER_NO_SPACE = 5
 
     fun tierOf(candidate: Candidate, normalizedQuery: String): Int {
         val q = normalizedQuery.trim()
