@@ -78,6 +78,8 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.ui.components.FitChipRow
+import com.kukilabu.ui.components.fadeBottom
+import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.GroupHeader
 import com.kukilabu.ui.components.PanelListRow
 import com.kukilabu.ui.components.PanelRowNumber
@@ -337,15 +339,17 @@ internal fun SearchContent(
                     labelOf = { id -> if (id == null) allLabel else bookTitles[id] ?: id },
                     onSelect = onSelectBook,
                     groupLabel = stringResource(R.string.search_book_filter),
-                    modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp),
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
 
+            val dock = LocalDockInset.current
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 96.dp),
+                    .fillMaxWidth()
+                    .fadeBottom(dock + 46.dp),
+                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = dock + 26.dp),
             ) {
                 when {
                     query.isBlank() -> {
@@ -475,7 +479,9 @@ internal fun SearchContent(
                 onAction = onUndo,
                 onTimeout = onUndoTimeout,
                 key = undoKey,
-                modifier = Modifier.align(Alignment.BottomCenter),
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = LocalDockInset.current),
             )
         }
     }
@@ -650,21 +656,24 @@ private fun RecentlyOpenedRow(
     PanelListRow(position = position, onClick = onClick) {
         PanelRowNumber(hymn.number, numberWidth)
         Spacer(Modifier.width(6.dp))
-        Text(
-            text = remember(hymn.title) { TitleCase.display(hymn.title) },
-            style = ResultTitleStyle,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = bookTitle,
-            fontSize = 13.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-        )
+        // The book goes under the title, so the title keeps the row's width (D-52).
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = remember(hymn.title) { TitleCase.display(hymn.title) },
+                style = ResultTitleStyle,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = bookTitle,
+                fontSize = 13.5.sp,
+                lineHeight = 18.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

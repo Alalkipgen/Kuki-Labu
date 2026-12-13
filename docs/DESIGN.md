@@ -30,26 +30,29 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
-- **Library (Home):** book tabs on top, each with its hymn count;
-  a Continue card ("Continue · #93" + title) for the last hymn read;
-  "All hymns" with a 1–9 | A–Z toggle; the hymns in one grouped
-  panel: each row is the number (accent colour, one fixed-width
-  column) and the title in Title Case (up to two lines), at least
-  52 dp tall, inset dividers, no chevron (D-39). A "# Number" button
-  (bottom right) opens the number keypad: book tabs, the typed
-  number, the title it will open (or "No hymn 600", with Open
-  disabled), a 3 × 4 keypad and Open (D-40). Long books get a
-  fast-scroll rail on the right edge: it appears while the list
-  moves and fades 1.3 s after it stops; dragging it jumps the list
-  (1 → 517 in one drag) while a bubble shows the number (or, in A–Z
-  order, the letter) at the top of the list. Labels: every 100 for
-  books over 300 hymns, every 50 over 120, every 10 below that,
-  letters in A–Z order; books under 40 hymns (Lachom) get no rail.
-  Its touch strip is 48 dp wide and it is hidden from TalkBack,
-  which scrolls the list itself. Once the list has scrolled past its
-  first item the book tabs fold their counts away (compact) and stay
-  pinned on top. Each book × order keeps its own scroll position
-  (D-41). Hymn of the day is off
+- **Library (Home):** book tabs on top, names only (15.5 sp bold,
+  at least 12 dp each side of a label; the track scrolls sideways
+  rather than squeeze) and pinned; a Continue card ("Continue · #93"
+  + title) for the last hymn read; **"All hymns 517"** (20 sp bold,
+  the count 16 sp muted) with a compact 1–9 | A–Z toggle; the hymns
+  in one grouped panel: each row is the number (accent colour, one
+  fixed-width column) and the title in Title Case (up to two lines),
+  at least 52 dp tall, inset dividers, no chevron (D-39). A round
+  56 dp **#** button (bottom right, 16 dp above the dock; **A** in
+  A–Z order; the glyph sized in dp so it never outgrows the circle;
+  a long press shows "Go to hymn number" / "Jump to a letter")
+  opens the **Jump to** sheet with two tabs. **# Number**: book
+  tabs, the typed number (42 sp), the title it will open with
+  "Houbungla · Hymn 93" (or "No hymn 600" in red), a 3 × 4 keypad
+  (blank · 0 · ⌫; long-press ⌫ clears) and a full-width Open, grey
+  until the number is a hymn (D-40). **A Letter** (the tab it opens
+  on in A–Z order): "Houbungla · titles A–Z" and an A–Z grid of six
+  columns; letters no title in the book starts with are grey and
+  disabled ("F, no titles"); a letter switches the list to A–Z,
+  brings its first title to the top and tints that row for a moment.
+  There is no fast-scroll rail: it covered the titles and the sort
+  toggle (D-52, replacing D-41's rail). Each book × order keeps its
+  own scroll position (D-41). Hymn of the day is off
   by default (Settings → Style → Home sections). Numbering gaps are
   shown honestly (missing numbers are simply absent — never
   renumbered).
@@ -112,8 +115,11 @@ a setlist, prev/next follow the setlist's play order instead.
   or lyric line") with a round clear button; book chips All ·
   Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp
   phone (the padding shrinks; they scroll only at large font sizes).
+  The chip row runs to the screen edges (14 dp inside its scroll)
+  and fades out over 44 dp on a side it can still scroll to (D-52).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
-  **Recently opened** (the last four hymns from History). Results as
+  **Recently opened** (the last four hymns from History; the book
+  under each title, 13.5 sp muted). Results as
   you type (debounced 120 ms), grouped under a header with a count —
   **Hymn number** (a bare number lists that number in every book),
   **In titles**, **In lyrics**, **Writer or composer** and
@@ -122,14 +128,18 @@ a setlist, prev/next follow the setlist's play order instead.
   matched words on a soft yellow marker. A zero-result search offers
   a did-you-mean suggestion when a close vocabulary word exists
   (D-42).
-- **Saved:** big "Saved" title; segments Favourites | Setlists |
-  History (collections were folded into setlists). Favourites and
+- **Saved:** big "Saved" title; underline tabs Favourites |
+  Setlists | History (three equal 50 dp tabs, the selected one
+  accent bold over a 3 dp bar under its label, on a faint divider —
+  D-52; collections were folded into setlists). Favourites and
   History share the Search panel rows and soft book chips (All ·
   Houbungla · Ladeilhen · Lachom); favourites in book + number
-  order, the heart removes with Undo, and a one-line hint ("Tap the
-  heart on any hymn to save it here") sits below the list. History
-  is grouped **Today · Yesterday · Earlier** with a time or date on
-  each row; Clear history → Undo. Setlists: New setlist and Import,
+  order, the heart removes with Undo, and a tip card ("♡ Tip: tap
+  the heart on any hymn to save it here." with ×) sits below the
+  list until closed once; it stays closed, even after Reset (D-52).
+  History is grouped **Today · Yesterday · Earlier**; each row has
+  "Houbungla · 10:31 PM" (or the date) under its title, so the title
+  keeps the row's width; Clear history → Undo. Setlists: New setlist and Import,
   then cards (count, first two hymns, round Play); a setlist opens
   in place with "← All setlists", Play, numbered hymns (handle →
   Move up / Move down / Remove) and Share · Rename · Delete. Empty
@@ -152,10 +162,22 @@ a setlist, prev/next follow the setlist's play order instead.
   Open-source licences → offline licence texts; import-failure
   message when present). Settings sheets share one style: 28 dp top
   corners, a 40 dp ✕, 54 dp buttons (two side by side at 1 : 1.45)
-  (D-49). **Reset to default** is a red text button at the very
-  bottom and confirms in a sheet ("Your favourites, setlists and
-  history stay.") (D-44). *The lyric-error link is a Phase 4
-  completion task.*
+  (D-49). Rows measure instead of squeezing: when "title + 12 dp +
+  value" fits, the value sits at the end of the row; when not, it
+  moves under the title (14 sp) and the title wraps at word breaks —
+  never "Auto-sc | roll" at a large font size. The small title bar
+  gets a 1 px hairline and a soft shadow once it shows (D-52).
+  **Reset to default** is a card row at the very bottom (red icon
+  tile, red title, caption "Theme, font and reading settings"); it
+  confirms in a dialog ("Your favourites, setlists and history
+  stay." · Cancel / Reset) and then offers **Undo** in a snackbar
+  (D-44, D-52). *The lyric-error link is a Phase 4 completion task.*
+- **Under the dock (all four tabs):** the tab screens run under the
+  floating dock. Each list ends with the dock's height + 26 dp of
+  room (the Library + 84 dp, for the # button), so its last row
+  scrolls fully clear of the dock, and the content fades out from
+  46 dp above the dock to nothing at the bottom edge. Undo snackbars
+  sit just above the dock (D-52).
 
 ## 4. Tokens
 

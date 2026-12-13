@@ -62,6 +62,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kukilabu.ui.components.fadeBottom
+import com.kukilabu.ui.components.LocalDockInset
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -87,8 +89,10 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import kotlinx.coroutines.launch
 
-private val ListPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 96.dp)
-private val DetailPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 96.dp)
+/** The list's padding: the bottom clears the floating dock the list runs under (D-52). */
+@Composable
+private fun listPadding(top: Dp) =
+    PaddingValues(start = 14.dp, end = 14.dp, top = top, bottom = LocalDockInset.current + 26.dp)
 
 /**
  * The Saved tab's Setlists section: New setlist and Import, then one
@@ -113,8 +117,8 @@ fun SetlistsContent(
     var importMessage by remember { mutableStateOf<String?>(null) }
 
     LazyColumn(
-        modifier = modifier,
-        contentPadding = ListPadding,
+        modifier = modifier.fadeBottom(LocalDockInset.current + 46.dp),
+        contentPadding = listPadding(top = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "actions") {
@@ -367,7 +371,10 @@ fun SetlistDetailContent(
     val numberWidth = max(40.dp, rememberHymnNumberWidth(loaded?.maxOfOrNull { it.key.number } ?: 0))
     val accent = MaterialTheme.colorScheme.primary
 
-    LazyColumn(modifier = modifier, contentPadding = DetailPadding) {
+    LazyColumn(
+        modifier = modifier.fadeBottom(LocalDockInset.current + 46.dp),
+        contentPadding = listPadding(top = 4.dp),
+    ) {
         item(key = "back") {
             Row(
                 modifier = Modifier

@@ -20,8 +20,15 @@
     <string name="library_all_hymns">All hymns</string>
     <string name="library_continue">Continue · #%1$d</string>
     <string name="library_continue_book">Continue · %1$s #%2$d</string>
-    <string name="library_number_fab"># Number</string>
-    <string name="jump_title">Go to hymn number</string>
+    <string name="jump_title">Jump to</string>
+    <string name="jump_number_title">Go to hymn number</string>
+    <string name="jump_tab_number"># Number</string>
+    <string name="jump_tab_letter">A Letter</string>
+    <string name="jump_number_cd">Go to hymn number</string>
+    <string name="jump_letter_cd">Jump to a letter</string>
+    <string name="jump_letter_caption">%1$s · titles A–Z</string>
+    <string name="jump_letter_hint">Grey = no title starts with that letter.</string>
+    <string name="jump_letter_none">%1$s, no titles</string>
     <string name="jump_open">Open</string>
     <string name="jump_hint">Type a hymn number</string>
     <string name="jump_preview_meta">%1$s · Hymn %2$d</string>
@@ -64,6 +71,8 @@
     <string name="saved_title">Saved</string>
     <string name="favourites_title">Favourites</string>
     <string name="favourites_hint">Tap the heart on any hymn to save it here.</string>
+    <string name="favourites_tip">Tip: tap the heart on any hymn to save it here.</string>
+    <string name="favourites_tip_dismiss">Dismiss tip</string>
     <string name="favourites_empty_title">No favourites yet</string>
     <string name="favourites_none_in_book">No favourites in %1$s.</string>
     <string name="favourites_removed">Removed from favourites</string>
@@ -107,6 +116,7 @@
     <string name="settings_reset_confirm_title">Reset to default?</string>
     <string name="settings_reset_confirm_body">Theme, font, reading and auto-scroll settings go back to default. Your favourites, setlists and history stay.</string>
     <string name="settings_reset_action">Reset</string>
+    <string name="settings_reset_done">Settings reset</string>
     <string name="settings_custom_size_title">Custom text size</string>
     <string name="settings_custom_size_body">Enter any reader text size from %1$d to %2$d sp.</string>
     <string name="settings_custom_size_label">Size (%1$d–%2$d sp)</string>

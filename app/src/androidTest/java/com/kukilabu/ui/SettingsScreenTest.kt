@@ -26,7 +26,8 @@ import org.junit.runner.RunWith
  * Auto-scroll sheets change the setting at once and the Reading rows
  * show it, About opens the offline licence texts, and Reset to default
  * puts the reading settings back while favourites, setlists and history
- * stay. Settings and user.db persist on a reused emulator, so each test
+ * stay. Rows are scrolled clear of the floating tab dock before a tap
+ * (D-52). Settings and user.db persist on a reused emulator, so each test
  * restores what it changed. No sleeps — every step waits on semantics
  * or on the settings store.
  */
@@ -45,7 +46,7 @@ class SettingsScreenTest {
         val before = settingsNow().readerLineHeightStep
         try {
             openSettings()
-            composeRule.onNodeWithText(TEXT_SPACING).performScrollTo().performClick()
+            composeRule.onNodeWithText(TEXT_SPACING).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(LINE_SPACING), TIMEOUT_MS)
 
             composeRule.onNodeWithText("1.8×").performScrollTo().performClick()
@@ -73,7 +74,7 @@ class SettingsScreenTest {
             openSettings()
             // Auto-scroll is a row in Reading now, not a group of its own.
             composeRule.onNodeWithText(AUTO_SCROLL_GROUP).assertDoesNotExist()
-            composeRule.onNodeWithText(AUTO_SCROLL).performScrollTo().performClick()
+            composeRule.onNodeWithText(AUTO_SCROLL).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(START_DELAY), TIMEOUT_MS)
 
             composeRule.onNodeWithText("10s").performScrollTo().performClick()
@@ -90,7 +91,7 @@ class SettingsScreenTest {
     @Test
     fun aboutOpensTheOfflineLicenceTexts() {
         openSettings()
-        composeRule.onNodeWithText(ABOUT).performScrollTo().performClick()
+        composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(LICENCES), TIMEOUT_MS)
         composeRule.onNodeWithText(LICENCES).performScrollTo().performClick()
 
@@ -123,7 +124,7 @@ class SettingsScreenTest {
         }
         try {
             openSettings()
-            composeRule.onNodeWithText(RESET_BUTTON).performScrollTo().performClick()
+            composeRule.onNodeWithText(RESET_BUTTON).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(RESET_PROMISE, substring = true), TIMEOUT_MS)
             composeRule.onNodeWithText(RESET_ACTION).performClick()
             composeRule.waitUntil(TIMEOUT_MS) {

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,22 +44,25 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.domain.LetterJump
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.styleSheetColor
-import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
@@ -71,12 +73,28 @@ const val NUMPAD_PREVIEW_TEST_TAG = "numpad_preview"
 const val NUMPAD_OPEN_TEST_TAG = "numpad_open"
 const val NUMPAD_BACKSPACE_TEST_TAG = "numpad_backspace"
 fun numpadKeyTestTag(digit: Int) = "numpad_key_$digit"
+fun jumpLetterTestTag(letter: String) = "jump_letter_$letter"
 
 /**
- * The "# Number" keypad (D-40): pick a book, tap the number, see the
- * title before opening, so a misheard number is caught before the
- * reader opens. A number the book doesn't have says so and Open stays
- * disabled.
+ * The Library's A Letter tab (D-52): the letters [letters] that the
+ * current book's titles start with ([bookTitle]); tapping one calls
+ * [onLetter]. [startOnLetters] opens the sheet on this tab (A–Z order).
+ */
+class LetterJumpOptions(
+    val bookTitle: String,
+    val letters: Set<String>,
+    val startOnLetters: Boolean,
+    val onLetter: (String) -> Unit,
+)
+
+/**
+ * The Jump to sheet (D-40, D-52). # Number: pick a book, tap the number,
+ * see the title before opening, so a misheard number is caught before
+ * the reader opens; a number the book doesn't have says so and Open
+ * stays disabled. A Letter (Library only, [letterJump]): an A–Z grid
+ * that jumps the list to the first title with that letter; letters no
+ * title starts with are greyed out. Without [letterJump] (the Reader)
+ * the sheet is the number keypad alone, titled "Go to hymn number".
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,11 +104,13 @@ fun NumberPadSheet(
     hymnsInBook: (String) -> Flow<List<HymnSummary>>,
     onDismiss: () -> Unit,
     onOpen: (bookId: String, number: Int) -> Unit,
+    letterJump: LetterJumpOptions? = null,
 ) {
     val style = LocalAppStyle.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var bookId by rememberSaveable { mutableStateOf(initialBookId) }
     var input by rememberSaveable { mutableStateOf("") }
+    var letterTab by rememberSaveable { mutableStateOf(letterJump?.startOnLetters == true) }
     val book = books.firstOrNull { it.id == bookId } ?: books.first()
     val hymns by remember(book.id) { hymnsInBook(book.id) }.collectAsState(initial = null)
 
@@ -100,22 +120,61 @@ fun NumberPadSheet(
         containerColor = numberPadSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        NumberPadContent(
-            books = books,
-            book = book,
-            onSelectBook = { bookId = it.id },
-            hymns = hymns,
-            input = input,
-            onInput = { input = it },
-            onDismiss = onDismiss,
-            onOpen = onOpen,
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(if (letterJump != null) R.string.jump_title else R.string.jump_number_title),
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                StyledCircleIconButton(
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.jump_close),
+                    onClick = onDismiss,
+                    size = 40.dp,
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            if (letterJump != null) {
+                StyledSegmentedTrack(
+                    options = listOf(false, true),
+                    selected = letterTab,
+                    labelOf = { letters ->
+                        stringResource(if (letters) R.string.jump_tab_letter else R.string.jump_tab_number)
+                    },
+                    onSelect = { letterTab = it },
+                    large = true,
+                    verticalPadding = 9.dp,
+                )
+                Spacer(Modifier.height(12.dp))
+            }
+            if (letterJump != null && letterTab) {
+                LetterGrid(letterJump)
+            } else {
+                NumberPadContent(
+                    books = books,
+                    book = book,
+                    onSelectBook = { bookId = it.id },
+                    hymns = hymns,
+                    input = input,
+                    onInput = { input = it },
+                    onOpen = onOpen,
+                )
+            }
+        }
     }
 }
 
-internal fun numberPadSheetColor(style: com.kukilabu.ui.theme.AppStyleSpec): Color = styleSheetColor(style)
+internal fun numberPadSheetColor(style: AppStyleSpec): Color = styleSheetColor(style)
 
-/** The keypad sheet's content; [hymns] is null while the book is loading. */
+/** The # Number tab: book tabs, the typed number, its title, the keypad, Open. [hymns] is null while loading. */
 @Composable
 internal fun NumberPadContent(
     books: List<BookInfo>,
@@ -124,7 +183,6 @@ internal fun NumberPadContent(
     hymns: List<HymnSummary>?,
     input: String,
     onInput: (String) -> Unit,
-    onDismiss: () -> Unit,
     onOpen: (bookId: String, number: Int) -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -133,80 +191,43 @@ internal fun NumberPadContent(
     val number = input.toIntOrNull()
     val match = number?.let { byNumber[it] }
     val loaded = hymns != null
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     // Smaller phones get a shorter keypad so the whole sheet fits.
     val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val short = windowHeight < 700.dp
-    val keyHeight = if (short) 52.dp else 62.dp
-    val displaySize = if (short) 60.sp else 82.sp
+    val keyHeight = if (windowHeight < 700.dp) 48.dp else 54.dp
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 18.dp, end = 18.dp, bottom = 18.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = stringResource(R.string.jump_title),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            StyledCircleIconButton(
-                icon = Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.jump_close),
-                onClick = onDismiss,
-            )
-        }
-        Spacer(Modifier.height(12.dp))
+    Column(Modifier.fillMaxWidth()) {
         if (books.size > 1) {
             StyledSegmentedTrack(
                 options = books,
                 selected = book,
                 labelOf = { it.title },
                 onSelect = onSelectBook,
-                large = true,
+                small = true,
             )
-            Spacer(Modifier.height(4.dp))
         }
 
-        // The typed number, with a caret.
-        Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = input.ifEmpty { "0" },
-                fontSize = displaySize,
-                lineHeight = displaySize,
-                fontWeight = FontWeight.Bold,
-                fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                color = if (input.isEmpty()) {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-                maxLines = 1,
-            )
-            Spacer(Modifier.width(4.dp))
-            Box(
-                Modifier
-                    .width(3.dp)
-                    .height(if (short) 50.dp else 66.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(MaterialTheme.colorScheme.primary),
-            )
-        }
+        // The typed number; a faded 0 until the first digit.
+        Text(
+            text = input.ifEmpty { "0" },
+            fontSize = 42.sp,
+            lineHeight = 48.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+            color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp, bottom = 2.dp),
+        )
 
         // What the number opens, before it opens.
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .panelSegment(style, PanelPosition.ONLY, 22.dp)
-                .heightIn(min = 68.dp)
-                .padding(horizontal = 14.dp, vertical = 10.dp)
+                .heightIn(min = 56.dp)
                 .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
                 .testTag(NUMPAD_PREVIEW_TEST_TAG),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -215,32 +236,30 @@ internal fun NumberPadContent(
             when {
                 number == null -> Text(
                     text = stringResource(R.string.jump_hint),
-                    fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    color = muted,
                     textAlign = TextAlign.Center,
                 )
                 match != null -> {
                     Text(
                         text = remember(match.title) { TitleCase.display(match.title) },
-                        fontSize = 19.sp,
-                        lineHeight = 24.sp,
+                        fontSize = 16.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.jump_preview_meta, book.title, match.number),
                         fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = muted,
                         textAlign = TextAlign.Center,
                     )
                 }
                 loaded -> Text(
                     text = stringResource(R.string.jump_no_hymn, number),
-                    fontSize = 17.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
@@ -249,26 +268,23 @@ internal fun NumberPadContent(
         }
         Spacer(Modifier.height(12.dp))
 
-        // 3 × 4 keypad: 1–9, then delete · 0 · Open.
-        val keyShape: Shape = when (style.surfaceKind) {
-            SurfaceKind.SWISS_GRID -> RoundedCornerShape(6.dp)
-            SurfaceKind.BRUTAL -> RoundedCornerShape(10.dp)
-            SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-            else -> RoundedCornerShape(24.dp)
-        }
+        // 3 × 4 keypad: 1–9, then a blank · 0 · delete.
+        val keyShape = keyShape(style.surfaceKind, 18.dp)
         fun type(d: Int) {
             if (input.isEmpty() && d == 0) return
             if (input.length < maxDigits) onInput(input + d)
         }
         listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { d ->
                     DigitKey(d, keyHeight, keyShape, Modifier.weight(1f)) { type(d) }
                 }
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.weight(1f))
+            DigitKey(0, keyHeight, keyShape, Modifier.weight(1f)) { type(0) }
             PadKey(
                 height = keyHeight,
                 shape = keyShape,
@@ -280,23 +296,78 @@ internal fun NumberPadContent(
                     imageVector = Icons.AutoMirrored.Rounded.Backspace,
                     contentDescription = stringResource(R.string.jump_backspace),
                     tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(28.dp),
+                    modifier = Modifier.size(26.dp),
                 )
             }
-            DigitKey(0, keyHeight, keyShape, Modifier.weight(1f)) { type(0) }
-            OpenKey(
-                enabled = match != null,
-                height = keyHeight,
-                shape = keyShape,
-                onClick = { match?.let { onOpen(book.id, it.number) } },
-                modifier = Modifier.weight(1f),
-            )
         }
+        Spacer(Modifier.height(14.dp))
+        OpenButton(
+            enabled = match != null,
+            onClick = { match?.let { onOpen(book.id, it.number) } },
+        )
+    }
+}
+
+/** The A Letter tab: a 6-column A–Z grid; letters no title starts with are greyed out. */
+@Composable
+private fun LetterGrid(options: LetterJumpOptions) {
+    val style = LocalAppStyle.current
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val shape = keyShape(style.surfaceKind, 16.dp)
+    val radius = keyRadius(style.surfaceKind, 16.dp)
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.jump_letter_caption, options.bookTitle),
+            fontSize = 14.sp,
+            color = muted,
+            modifier = Modifier.padding(start = 2.dp, end = 2.dp, top = 2.dp, bottom = 10.dp),
+        )
+        LetterJump.ALPHABET.chunked(6).forEachIndexed { i, row ->
+            if (i > 0) Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { letter ->
+                    val enabled = letter in options.letters
+                    val none = stringResource(R.string.jump_letter_none, letter)
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .alpha(if (enabled) 1f else 0.35f)
+                            .panelSegment(style, PanelPosition.ONLY, radius)
+                            .clip(shape)
+                            .combinedClickable(
+                                enabled = enabled,
+                                role = Role.Button,
+                                onClick = { options.onLetter(letter) },
+                            )
+                            .then(if (enabled) Modifier else Modifier.semantics { contentDescription = none })
+                            .testTag(jumpLetterTestTag(letter)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = letter,
+                            fontSize = 21.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (enabled) MaterialTheme.colorScheme.onSurface else muted,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                // Pad the last row so its keys keep the grid's width.
+                repeat(6 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+        Text(
+            text = stringResource(R.string.jump_letter_hint),
+            fontSize = 13.sp,
+            color = muted,
+            modifier = Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp),
+        )
     }
 }
 
 @Composable
-private fun DigitKey(digit: Int, height: androidx.compose.ui.unit.Dp, shape: Shape, modifier: Modifier, onClick: () -> Unit) {
+private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, onClick: () -> Unit) {
     PadKey(
         height = height,
         shape = shape,
@@ -305,8 +376,8 @@ private fun DigitKey(digit: Int, height: androidx.compose.ui.unit.Dp, shape: Sha
     ) {
         Text(
             text = digit.toString(),
-            fontSize = 30.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 23.sp,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -314,7 +385,7 @@ private fun DigitKey(digit: Int, height: androidx.compose.ui.unit.Dp, shape: Sha
 
 @Composable
 private fun PadKey(
-    height: androidx.compose.ui.unit.Dp,
+    height: Dp,
     shape: Shape,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -325,54 +396,48 @@ private fun PadKey(
     Box(
         modifier = modifier
             .height(height)
-            .panelSegment(style, PanelPosition.ONLY, keyRadius(style.surfaceKind))
+            .panelSegment(style, PanelPosition.ONLY, keyRadius(style.surfaceKind, 18.dp))
             .clip(shape)
             .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
 
+/** The full-width Open pill under the keypad; grey until the number is a hymn. */
 @Composable
-private fun OpenKey(
-    enabled: Boolean,
-    height: androidx.compose.ui.unit.Dp,
-    shape: Shape,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun OpenButton(enabled: Boolean, onClick: () -> Unit) {
     val style = LocalAppStyle.current
+    val shape = keyShape(style.surfaceKind, 24.dp)
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Box(
-        modifier = modifier
-            .height(height)
-            .alpha(if (enabled) 1f else 0.4f)
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clip(shape)
-            .background(style.pillActiveBg)
+            .background(if (enabled) style.pillActiveBg else muted.copy(alpha = 0.22f))
             .combinedClickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .testTag(NUMPAD_OPEN_TEST_TAG),
+            .testTag(NUMPAD_OPEN_TEST_TAG)
+            .padding(horizontal = 22.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = stringResource(R.string.jump_open),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = style.pillActiveText,
-                maxLines = 1,
-            )
-            Spacer(Modifier.width(6.dp))
-            Icon(
-                imageVector = LocalAppIcons.current.arrowForward,
-                contentDescription = null,
-                tint = style.pillActiveText,
-                modifier = Modifier.size(20.dp),
-            )
-        }
+        Text(
+            text = stringResource(R.string.jump_open),
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (enabled) style.pillActiveText else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+            maxLines = 1,
+        )
     }
 }
 
-private fun keyRadius(kind: SurfaceKind) = when (kind) {
+private fun keyRadius(kind: SurfaceKind, round: Dp) = when (kind) {
     SurfaceKind.SWISS_GRID -> 6.dp
     SurfaceKind.BRUTAL -> 10.dp
     SurfaceKind.CYBER_CUT -> 10.dp
-    else -> 24.dp
+    else -> round
+}
+
+private fun keyShape(kind: SurfaceKind, round: Dp): Shape = when (kind) {
+    SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
+    else -> RoundedCornerShape(keyRadius(kind, round))
 }
