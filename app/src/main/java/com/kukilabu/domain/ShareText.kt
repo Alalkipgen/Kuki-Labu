@@ -78,4 +78,20 @@ object ShareText {
                 }
             }
         }
+
+    /** One shareable part of a hymn: verse [verse] (1-based), or the chorus when [verse] is null. */
+    data class Section(val verse: Int?, val lines: List<String>)
+
+    /**
+     * The hymn's parts for the lyric card, in reading order and each
+     * once: verse 1, the chorus, then verse 2, 3… Empty parts are left out.
+     */
+    fun sections(entry: HymnEntry): List<Section> = buildList {
+        val chorus = entry.text.chorus?.takeIf { it.isNotEmpty() }
+        entry.text.verses.forEachIndexed { index, stanza ->
+            if (stanza.isNotEmpty()) add(Section(index + 1, stanza))
+            if (index == 0 && chorus != null) add(Section(null, chorus))
+        }
+        if (entry.text.verses.isEmpty() && chorus != null) add(Section(null, chorus))
+    }
 }

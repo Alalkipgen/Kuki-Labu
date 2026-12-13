@@ -112,7 +112,7 @@ private enum class ReaderTheme(val label: Int, val uiStyle: UiStyle, val paper: 
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReaderSheet(
+internal fun ReaderSheet(
     title: String?,
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
@@ -540,7 +540,7 @@ private fun BackgroundSwatch(colour: Color?, name: String, selected: Boolean, on
 
 /** One of the ⋮ sheet's four tiles: a soft accent box with an icon, the label below. */
 @Composable
-private fun RowScope.ActionTile(icon: ImageVector, label: String, description: String, onClick: () -> Unit) {
+internal fun RowScope.ActionTile(icon: ImageVector, label: String, description: String, onClick: () -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
     Column(
         modifier = Modifier

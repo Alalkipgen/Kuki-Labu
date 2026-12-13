@@ -536,3 +536,38 @@ docs/PLAN.md §2.
   badge, chorus and header stay readable. Tests: `SourceLineTest`;
   the instrumented `ReaderChorusTest` (Houbungla 2: a repeat opens
   and folds again; with the switch on there are no pills).
+- **D-47 (2026-12-14)** Reader redesign, step 3 of 3: dock,
+  auto-scroll, setlist run and share sheets (owner decision; the
+  owner's mockup package). The bottom dock is ♥ · ‹ n · ▶ Auto-scroll
+  · n › · ⛶, the neighbours named by number (the setlist's
+  neighbours during a run, looked up once when the hymn opens); it
+  keeps the Customize › Lyrics Player Dock Style and Play Button
+  choices, restyled. ♥ shows a snackbar ("Added to favourites" /
+  "Removed from favourites") with Undo. Auto-scroll has no separate
+  speed tray any more: ▶ turns the dock itself into − · ❚❚ m:ss
+  left · + with "Auto-scroll · 2:30" above it; − makes the run
+  slower (+10 s) and + faster (−10 s), saved per hymn as before;
+  the top bar steps aside and a 3 dp progress line runs along the
+  top. A touch on the page or a drag pauses it (a touch no longer
+  also turns the page), and the dock returns with "Resume · m:ss";
+  reaching the end, paging or a keypad jump ends the run. ▶ with
+  the end already in view starts again from the top. Focus mode
+  keeps only a 44 dp exit button at 80 % opacity. A setlist run
+  shows a banner "Name · 2 of 5" with Exit (Exit reopens this hymn
+  outside the run) and, after the source line, a "Next in setlist"
+  card with the next hymn and Next ›, or "Setlist finished" and
+  Done on the last one — replacing "Setlist item n of m · Next: … ·
+  Advance". Add to setlist is a sheet (each setlist with its hymn
+  count; "+ New setlist" opens a name field in place) and confirms
+  with "Added to Name". Long-pressing a verse or the chorus opens a
+  sheet with its lines and Lyric card · Share text · Copy, and
+  tints that section while open; the lyric card sheet previews the
+  4:5 image with a chip per section (Verse 1 · Chorus · Verse 2 …)
+  and four colours, then Share image. These replace the old
+  "Share Studio" dialog (`SpotifyLyricShareDialog`, removed) and
+  its 1–5 line picker: a card is one whole section. Copy shows
+  "Copied" only below Android 13, which confirms copies itself.
+  Tests: `ShareTextTest` (sections), `AutoScrollMathTest`
+  (remaining time); the instrumented `ReaderDockTest` (▶ → dock
+  controls and no top bar, −/+ change the length, ❚❚ → Resume) and
+  `LibraryReaderSmokeTest` (banner, Next card, Setlist finished).
