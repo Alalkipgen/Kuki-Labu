@@ -66,6 +66,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.BookOrder
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.NumberJump
 import com.kukilabu.domain.SearchGroup
@@ -181,7 +182,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         val hits = repository.search(q, bookFilter).toMutableList()
         val jump = NumberJump.parse(q)
         if (jump != null) {
-            val books = orderedSearchBooks(repository.books().first())
+            val books = BookOrder.sorted(repository.books().first())
             val targets = when {
                 // A typed book code must name a book; an unknown code jumps
                 // nowhere instead of silently opening the first book.
@@ -222,20 +223,6 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
     }
 }
 
-private fun orderedSearchBooks(books: List<BookInfo>): List<BookInfo> {
-    fun rank(b: BookInfo): Int {
-        val key = b.id.lowercase()
-        val title = b.title.lowercase()
-        return when {
-            key.startsWith("houbung") || title.startsWith("houbung") -> 0
-            key.startsWith("ladeilhen") || title.startsWith("ladeilhen") -> 1
-            key.startsWith("lachom") || title.startsWith("lachom") -> 2
-            else -> 3
-        }
-    }
-    return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
-}
-
 /** The cleared recent searches, kept until Undo or the snackbar times out. */
 private data class UndoClear(val previous: List<String>, val id: Long = System.nanoTime())
 
@@ -248,7 +235,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val recents by vm.recents.collectAsStateWithLifecycle()
     val recentlyOpened by vm.recentlyOpened.collectAsStateWithLifecycle()
     val rawBooks by vm.books.collectAsStateWithLifecycle()
-    val books = remember(rawBooks) { orderedSearchBooks(rawBooks) }
+    val books = remember(rawBooks) { BookOrder.sorted(rawBooks) }
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(selectedBookFilter) { vm.setBookFilter(selectedBookFilter) }
     var undo by remember { mutableStateOf<UndoClear?>(null) }

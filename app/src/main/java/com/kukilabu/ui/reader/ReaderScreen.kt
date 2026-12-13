@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,7 +59,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -1602,51 +1600,6 @@ fun ReaderScreen(
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-            }
-
-            // Optional Collections Chips
-            if (settings.collections.isNotEmpty()) {
-                HorizontalDivider(
-                    thickness = 0.75.dp,
-                    color = style.cardBorder,
-                )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.collections_title).uppercase(),
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.9.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    settings.collections.forEach { col ->
-                        val isIn = currentKey in col.entries
-                        FilterChip(
-                            selected = isIn,
-                            onClick = { scope.launch { container.settingsStore.toggleCollectionEntry(col.id, currentKey) } },
-                            label = {
-                                Text(
-                                    text = col.name,
-                                    fontWeight = if (isIn) FontWeight.Bold else FontWeight.Medium,
-                                )
-                            },
-                            leadingIcon = if (isIn) {
-                                {
-                                    Icon(
-                                        imageVector = icons.check,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(15.dp),
-                                    )
-                                }
-                            } else null,
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
             }
 
             // Create New Setlist Section

@@ -6,17 +6,23 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,12 +31,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -43,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -56,6 +65,7 @@ import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.usesListPanel
 import kotlinx.coroutines.delay
 
@@ -176,12 +186,13 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
 /**
  * One row of a grouped list panel, drawing its own slice of the panel
  * (see [panelSegment]) with a hairline below unless it is the last row.
- * Editorial styles draw flat rows. The whole row is the tap target.
+ * Editorial styles draw flat rows. The whole row is the tap target;
+ * [onClick] = null for a row that only carries its own buttons.
  */
 @Composable
 fun PanelListRow(
     position: PanelPosition,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     minHeight: Dp = 56.dp,
     content: @Composable RowScope.() -> Unit,
@@ -213,7 +224,7 @@ fun PanelListRow(
                     Modifier
                 },
             )
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = minHeight)
             .padding(start = if (panel) 14.dp else 6.dp, end = if (panel) 12.dp else 6.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -440,6 +451,161 @@ fun UndoSnackbar(
             contentAlignment = Alignment.Center,
         ) {
             Text(text = actionLabel, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = actionColor)
+        }
+    }
+}
+
+/** The red of destructive actions (Delete, Reset): a fixed red on light styles, the style's error colour on dark ones. */
+@Composable
+fun dangerColor(): Color {
+    val style = LocalAppStyle.current
+    return if (style.isDark) MaterialTheme.colorScheme.error else Color(0xFFD5281B)
+}
+
+/**
+ * A card in the active style (glass, clay, brutal offset shadow, …) with
+ * the style's corner radius; [onClick] makes the whole card one tap target.
+ */
+@Composable
+fun StyledCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val shape = styleCardShape(style)
+    Box(modifier.fillMaxWidth()) {
+        if (style.brutalShadow != null) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .offset(x = 3.5.dp, y = 3.5.dp)
+                    .clip(shape)
+                    .background(style.brutalShadow),
+            )
+        }
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .applyGlassOrStyleSurface(style = style, shape = shape)
+                .clip(shape)
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            content = content,
+        )
+    }
+}
+
+/** How an [ActionPill] is filled: the accent fill, a quiet glass pill with accent text, or red text for a destructive action. */
+enum class PillKind { PRIMARY, SECONDARY, DANGER }
+
+/** A 46 dp pill button with an optional leading icon ("+ New setlist", "Import", "Share", "Delete"). */
+@Composable
+fun ActionPill(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    kind: PillKind = PillKind.SECONDARY,
+    enabled: Boolean = true,
+) {
+    val style = LocalAppStyle.current
+    val shape = styleChipShape(style)
+    val content = when (kind) {
+        PillKind.PRIMARY -> style.pillActiveText
+        PillKind.SECONDARY -> MaterialTheme.colorScheme.primary
+        PillKind.DANGER -> dangerColor()
+    }
+    Row(
+        modifier = modifier
+            .alpha(if (enabled) 1f else 0.45f)
+            .heightIn(min = 46.dp)
+            .clip(shape)
+            .then(
+                if (kind == PillKind.PRIMARY) {
+                    Modifier.background(style.pillActiveBg, shape)
+                } else {
+                    Modifier.applyGlassOrStyleSurface(
+                        style = style,
+                        shape = shape,
+                        fillColor = style.pillInactiveBg,
+                        borderWidth = 1.dp,
+                        borderColor = style.pillInactiveBorder,
+                        cornerRadiusForClay = 23.dp,
+                    )
+                },
+            )
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        if (icon != null) {
+            Icon(imageVector = icon, contentDescription = null, tint = content, modifier = Modifier.size(19.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = content,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/**
+ * An empty list, said kindly: an icon in a soft circle, a title, one line
+ * on what to do, and an optional button ("No favourites yet" · Browse Library).
+ */
+@Composable
+fun EmptyStateCard(
+    icon: ImageVector,
+    title: String,
+    body: String,
+    modifier: Modifier = Modifier,
+    action: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    StyledCard(modifier.padding(top = 16.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 22.dp, vertical = 26.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                Modifier
+                    .size(64.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(30.dp))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = title,
+                fontSize = 20.sp,
+                lineHeight = 25.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = body,
+                fontSize = 15.5.sp,
+                lineHeight = 22.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            if (action != null && onAction != null) {
+                Spacer(Modifier.height(18.dp))
+                ActionPill(text = action, onClick = onAction, kind = PillKind.PRIMARY)
+            }
         }
     }
 }
