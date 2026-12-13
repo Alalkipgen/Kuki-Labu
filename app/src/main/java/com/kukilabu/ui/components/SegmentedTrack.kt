@@ -49,9 +49,10 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  * sideways as a last resort (four segments on a small phone at a large
  * font scale).
  *
- * [large] is the roomy size of the Library's book tabs: every segment
- * keeps at least 12 dp each side of its label, and the track scrolls
- * sooner rather than squeezing (D-52). [small] is the quieter size of
+ * [large] is the size of the Library's book tabs: 14 sp SemiBold
+ * labels that grow with the font size only up to [ChipMaxFontScale],
+ * and at least 6 dp each side of a label before the track scrolls (see
+ * docs/DECISIONS.md). [small] is the quieter size of
  * the book tabs inside the Jump to sheet. [verticalPadding] overrides
  * the segment height (the sheet's # Number | A Letter tabs).
  * [fillWidth] = false sizes the track to its segments instead of the
@@ -91,7 +92,7 @@ fun <T> StyledSegmentedTrack(
         else -> 5.dp
     }
     val labelSize = when {
-        large -> 15.5.sp
+        large -> cappedFontSize(14.sp)
         small -> 14.sp
         else -> 12.5.sp
     }
@@ -155,7 +156,11 @@ fun <T> StyledSegmentedTrack(
                                 Text(
                                     text = labelOf(option),
                                     fontSize = labelSize,
-                                    fontWeight = if (isSelected || boldLabels) FontWeight.Bold else FontWeight.Medium,
+                                    fontWeight = when {
+                                        large -> FontWeight.SemiBold
+                                        isSelected || boldLabels -> FontWeight.Bold
+                                        else -> FontWeight.Medium
+                                    },
                                     color = if (isSelected) style.pillActiveText else style.pillInactiveText,
                                     maxLines = 1,
                                     softWrap = false,
@@ -183,11 +188,10 @@ fun <T> StyledSegmentedTrack(
                 else (viewport - chrome - gap * (n - 1)).coerceAtLeast(0)
                 // Side padding is added here, not by the segment, so it can
                 // shrink from 10 dp to 4 dp before the track has to scroll.
-                // The book tabs ([large]) never go below 12 dp a side: a
-                // squeezed pill reads as a cut label (D-52).
+                // The book tabs ([large]) keep at least 6 dp a side.
                 val content = IntArray(n) { measurables[it].maxIntrinsicWidth(Constraints.Infinity) }
                 val roomy = (if (large) 24.dp else 20.dp).roundToPx()
-                val tight = (if (large) 24.dp else if (small) 12.dp else 8.dp).roundToPx()
+                val tight = (if (large || small) 12.dp else 8.dp).roundToPx()
                 val pad = if (content.sum() + roomy * n <= available) roomy else tight
                 val natural = IntArray(n) { content[it] + pad }
                 val widest = natural.max()

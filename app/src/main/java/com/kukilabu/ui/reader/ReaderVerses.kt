@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
@@ -27,6 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.layout
@@ -45,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -146,12 +150,12 @@ private fun Modifier.bleed(bleed: Dp): Modifier = layout { measurable, constrain
     layout((placeable.width - extra).coerceAtLeast(0), placeable.height) { placeable.place(-extra / 2, 0) }
 }
 
-/** The chorus band's ⟳, centred under the verse badges. */
+/** The chorus band's repeat mark (🔁, sung again), centred under the verse badges. */
 @Composable
 private fun ChorusMark(accentColor: Color, modifier: Modifier = Modifier) {
     Box(modifier.width(ChorusTextStart), contentAlignment = Alignment.CenterStart) {
         Icon(
-            imageVector = Icons.Rounded.Autorenew,
+            imageVector = Icons.Rounded.Repeat,
             contentDescription = null,
             tint = accentColor,
             modifier = Modifier.padding(start = 16.dp).size(20.dp),
@@ -166,16 +170,32 @@ internal data class ChorusLook(
     val fillColor: Color,
     val borderColor: Color,
     val borderWidth: Dp,
+    /** A 4 dp bar down the chorus's start edge; transparent = none. */
+    val barColor: Color = Color.Transparent,
 )
+
+private val ChorusBarWidth = 4.dp
 
 private fun Modifier.chorusSurface(look: ChorusLook, shape: Shape): Modifier =
     clip(shape)
         .background(look.fillColor)
+        .then(
+            if (look.barColor.alpha > 0f) {
+                Modifier.drawBehind {
+                    val w = ChorusBarWidth.toPx()
+                    val x = if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - w
+                    drawRect(look.barColor, topLeft = Offset(x, 0f), size = Size(w, size.height))
+                }
+            } else {
+                Modifier
+            },
+        )
         .then(if (look.borderWidth > 0.dp) Modifier.border(look.borderWidth, look.borderColor, shape) else Modifier)
 
 /**
  * The chorus in full: a soft band reaching a little past the verses,
- * with ⟳ in the verse-number column and a small "CHORUS" over lines
+ * a 4 dp accent bar down its start edge in the default layout, 🔁 in
+ * the verse-number column and a small "CHORUS" over lines
  * that start where the verse text does. [onFold] adds a ⌃ button for
  * a repeat the reader opened from its folded pill.
  */
@@ -256,7 +276,7 @@ internal fun ChorusCard(
 }
 
 /**
- * A repeat of the chorus, folded: "⟳ Chorus · first line… ⌄" in a
+ * A repeat of the chorus, folded: "🔁 Chorus · first line… ⌄" in a
  * 48 dp band like the full chorus. Tapping it opens the chorus in place.
  */
 @Composable

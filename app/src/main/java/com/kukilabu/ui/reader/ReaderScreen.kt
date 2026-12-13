@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.os.Build
 import android.view.WindowManager
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -389,6 +391,16 @@ fun ReaderScreen(
     var autoScrollActive by remember(songKey) { mutableStateOf(false) }
     var countdownSec by remember(songKey) { mutableIntStateOf(0) }
     var focusMode by remember { mutableStateOf(false) }
+    // Focus mode's Exit button fades after 3 s; a tap on the page wakes it.
+    var focusExitWake by remember { mutableIntStateOf(0) }
+    var focusExitDim by remember { mutableStateOf(false) }
+    LaunchedEffect(focusMode, focusExitWake) {
+        focusExitDim = false
+        if (focusMode) {
+            delay(3_000)
+            focusExitDim = true
+        }
+    }
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -625,13 +637,15 @@ fun ReaderScreen(
     // Repeats of the chorus the reader has opened from their folded pill.
     var expandedChoruses by rememberSaveable(bookId, number) { mutableStateOf(emptyList<Int>()) }
     val chorusLook = when (readerLayout) {
-        // The default layout: a soft accent band, no card edge or bar.
+        // The default layout: a light accent band with an accent bar down
+        // its start edge, visible even in the middle of a long chorus.
         ReaderLayoutVariant.CARDED -> ChorusLook(
             shape = styleCardShape(style, 20.dp),
             foldedShape = styleCardShape(style, 24.dp),
-            fillColor = lyricAccentColor.copy(alpha = if (lyricsOnDark) 0.10f else 0.075f),
+            fillColor = lyricAccentColor.copy(alpha = if (lyricsOnDark) 0.08f else 0.06f),
             borderColor = Color.Transparent,
             borderWidth = 0.dp,
+            barColor = lyricAccentColor,
         )
         ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO, ReaderLayoutVariant.MANUSCRIPT -> ChorusLook(
             shape = chorusShape,
@@ -707,6 +721,8 @@ fun ReaderScreen(
                         detectTapGestures(
                             onDoubleTap = { focusMode = !focusMode },
                             onTap = { offset ->
+                                // Any tap brings the faded focus Exit button back.
+                                if (focusMode) focusExitWake++
                                 when {
                                     // A touch while the page scrolls itself only pauses it.
                                     autoScrollRunning -> pauseAutoScroll()
@@ -750,7 +766,8 @@ fun ReaderScreen(
                     contentPadding = PaddingValues(
                         top = statusTop + if (focusMode) 8.dp else ReaderTopBarHeight,
                         bottom = when {
-                            focusMode -> navBottom + 24.dp
+                            // Room for the focus Exit button below the last line.
+                            focusMode -> navBottom + 80.dp
                             dockMode == DockMode.IDLE -> dockHeight + 40.dp
                             else -> dockHeight + 72.dp
                         },
@@ -1029,12 +1046,19 @@ fun ReaderScreen(
                 )
             }
             if (focusMode) {
+                // Bottom right, clear of the sol-fa chip; it fades after 3 s
+                // and any tap on the page brings it back.
+                val exitAlpha by animateFloatAsState(if (focusExitDim) 0.4f else 0.8f, label = "focusExit")
                 StyledCircleIconButton(
                     icon = icons.fullscreenExit,
                     contentDescription = stringResource(R.string.reader_focus_exit),
                     onClick = { focusMode = false },
                     size = 44.dp,
-                    modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp).alpha(0.8f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .navigationBarsPadding()
+                        .padding(16.dp)
+                        .alpha(exitAlpha),
                 )
             }
 

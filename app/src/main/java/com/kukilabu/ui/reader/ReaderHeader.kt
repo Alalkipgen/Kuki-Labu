@@ -196,7 +196,7 @@ private fun SolfaChip(text: String, large: Boolean, accentColor: Color) {
         modifier = Modifier
             .heightIn(min = height)
             .clip(shape)
-            .border(1.25.dp, accentColor.copy(alpha = 0.36f), shape)
+            .border(1.25.dp, accentColor.copy(alpha = 0.25f), shape)
             .padding(horizontal = if (large) 14.dp else 11.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -209,8 +209,8 @@ private fun SolfaChip(text: String, large: Boolean, accentColor: Color) {
         Spacer(Modifier.width(6.dp))
         Text(
             text = text,
-            fontSize = if (large) 15.5.sp else 14.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = if (large) 14.sp else 12.5.sp,
+            fontWeight = FontWeight.SemiBold,
             color = accentColor,
         )
     }

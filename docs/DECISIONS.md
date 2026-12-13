@@ -752,3 +752,37 @@ docs/PLAN.md §2.
   `performScrollToAboveDock(rule, READER_DOCK_TEST_TAG)`; the dock is
   tagged `reader_dock`. Not done: the slider has no value bubble (the
   m:ss chip beside the heading shows the live value).
+- **D-54 (2026-12-14)** Real UI Part 3 — polish from the owner's
+  phone review of Parts 1 and 2 (seven points, mockups agreed in
+  chat). (1) The **#** button really sits bottom right now: its
+  `.align` was handed to Material 3's `TooltipBox`, which puts the
+  modifier on a Box of its own, so the alignment was lost and the
+  button drew top left. `NumberFab` wraps the tooltip in a Box that
+  takes the caller's modifier. (2) Chips and tabs never run off the
+  screen at a large font size: the Search/Saved book chips are 34 dp,
+  13.5 sp, 6 dp apart (the row stays 40 dp tall, so touch targets
+  reach past the pill); the Library book tabs are 14 sp SemiBold with
+  at least 6 dp a side (was 12 dp, amends D-52). Text in both grows
+  with the phone's font size only up to 1.15× — lyrics and every
+  other text still follow the full system scale. (3) The chip row is
+  exactly as wide as the search field, the Saved tabs and the cards:
+  chips keep their text widths and the spare room is shared out as
+  equal side padding (`domain/ChipFit`, no upper cap — the old 16 dp
+  cap left the row ending short), laid out SpaceBetween so the last
+  chip ends on the 14 dp line. Below 8 dp a side the row scrolls as
+  before. Not equal-width chips: the owner wants the row's edges to
+  line up, with "Houbungla" still longer than "All". (4) The sol-fa
+  chip is quieter: 12.5 sp SemiBold (14 sp in Roomy), outline at
+  25 %. (5) Focus mode's Exit (⤡) moves to bottom right, where it no
+  longer covers the sol-fa chip; it fades to 40 % after 3 s and any
+  tap on the page brings it back, and the lyrics keep 80 dp under
+  their last line. (6) The chorus mark is Repeat (🔁) instead of
+  Autorenew (⟳, which reads as "refresh"; ♪ already means sol-fa).
+  In the default layout the chorus band is lighter (6 % / 8 % on
+  dark) with a 4 dp accent bar down its start edge, so a long chorus
+  is still recognisable mid-scroll — amends D-53 (10), which had
+  dropped the side bar; no cards. (7) Settings › Appearance gets a
+  **Customize theme** row between Theme and Font (with the "Custom"
+  pill once anything is changed); Theme keeps its Customize card, and
+  both open the same Style Customizer. Not done: the hymn number in
+  the Focus-mode header ("2 · HOUBUNGLA") — left for later.
