@@ -17,6 +17,13 @@ object AutoScrollMath {
 
     fun clampDelaySec(seconds: Int): Int = seconds.coerceIn(0, 30)
 
+    /** A dragged duration snapped to the nearest [DURATION_STEP_SEC] and kept in range (157 -> 160). */
+    fun snapDurationSec(seconds: Int): Int {
+        val step = DURATION_STEP_SEC
+        val snapped = Math.floorDiv(seconds + step / 2, step) * step
+        return clampDurationSec(snapped)
+    }
+
     /**
      * Returns scroll speed in pixels per second given estimated total
      * scrollable pixels, target duration in seconds, and speed multiplier.
@@ -68,6 +75,9 @@ object AutoScrollMath {
         }
         return out
     }
+
+    /** The per-song durations without [songKey]'s, which then follows the default again. */
+    fun withoutSong(map: Map<String, Int>, songKey: String): Map<String, Int> = map.filterKeys { it != songKey }
 
     /** Serializes per-song durations, keeping the most recent [MAX_SAVED_SONGS] entries. */
     fun serializePerSongDurations(map: Map<String, Int>): String {

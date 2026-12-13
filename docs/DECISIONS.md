@@ -715,3 +715,40 @@ docs/PLAN.md §2.
   tests tap tab-screen rows via `performScrollToAboveDock` (scrolls
   on past the dock, tagged `tab_dock`); a plain `performScrollTo()`
   tapped the dock instead on the API 24 emulator.
+- **D-53 (2026-12-14)** Real UI Part 2 — the lyrics page fixed for
+  large font sizes (owner's design pack "Real UI Part 2": screenshots
+  at 1.5×, mockup, README R1–R13). The phone runs Android 14's
+  non-linear font scale, so the lyrics (22 sp → about 27 dp) keep
+  their size; the fixes are layout, labels and a few styles. (1) The
+  running dock reads **−10s / faster** · ❚❚ m:ss left · **+10s /
+  slower** under "Auto-scroll · total m:ss" (the old − and + meant the
+  opposite of the Aa sheet); a step at 0:30 or 10:00 is disabled, and
+  "m:ss left" is worked out again on every change. (2) Paused, the
+  dock reads ‹ · ▶ Resume · › · **× Stop** under "Paused · m:ss
+  left"; ♥ steps aside until the run ends and Stop brings the normal
+  dock back (amends D-47). The play pill says only "Auto" / "Resume"
+  (the time lives in the caption). (3) Only the dock's progress line
+  shows while auto-scroll is active; the top bar's line shows only
+  when nothing runs. (4) Aa opens at half height and is ordered Text
+  size (A− / A+) → Line spacing → **Auto-scroll · this hymn** (m:ss,
+  −10s / +10s and a 0:30–10:00 slider in 10 s steps, saved on
+  release; "Reset to default (m:ss)" clears this hymn's own length via
+  `SettingsStore.clearSongAutoScrollSec`) → Start delay (global, "all
+  hymns") → toggles → **Look**: Header, Theme, Page colour
+  ("Background" renamed). (5) Header layout "Comfortable" is renamed
+  **Roomy** ("More space"), in the Aa sheet and in Customize alike;
+  its captions wrap to two lines. (6) ⋮ More: the title wraps to two
+  lines and the actions are list rows (40 dp icon tile, label, ›).
+  (7) Sheets are fully opaque. (8) The collapsed top bar is one row,
+  number + title, for every style. (9) The lyrics run edge to edge:
+  under the status bar and under a floating dock, fading out beneath
+  both; the list keeps room to scroll its end clear of the dock. The
+  reader route is no longer padded by the NavHost; every other
+  destination clears the system bars itself. (10) Lyrics: book label
+  letter spacing 1.2 sp, sol-fa chip outlined at the row's end, soft
+  24 dp verse numbers, 0.6 em hanging indent, and the chorus as a
+  tinted band with ⟳ and a small "CHORUS" label instead of the side
+  bar and card. (11) UI tests tap lyrics-page items through
+  `performScrollToAboveDock(rule, READER_DOCK_TEST_TAG)`; the dock is
+  tagged `reader_dock`. Not done: the slider has no value bubble (the
+  m:ss chip beside the heading shows the live value).

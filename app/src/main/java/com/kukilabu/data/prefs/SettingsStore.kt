@@ -381,6 +381,18 @@ class SettingsStore(private val context: Context) {
             p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(current)
         }
 
+    /** Forgets this hymn's own auto-scroll time, so it follows the default again (Aa › Reset to default). */
+    suspend fun clearSongAutoScrollSec(bookId: String, number: Int) =
+        context.dataStore.edit { p ->
+            val current = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll])
+            val rest = AutoScrollMath.withoutSong(current, AutoScrollMath.songKey(bookId, number))
+            if (rest.isEmpty()) {
+                p.remove(Keys.perSongAutoScroll)
+            } else {
+                p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(rest)
+            }
+        }
+
     /**
      * The stored collections still waiting to be folded into setlists
      * (see docs/DECISIONS.md), or empty once the move is done. The stored

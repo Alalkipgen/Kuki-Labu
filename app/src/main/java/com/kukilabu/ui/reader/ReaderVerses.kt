@@ -1,14 +1,13 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -25,14 +23,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -40,7 +37,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,8 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
-import com.kukilabu.ui.theme.LocalAppStyle
-import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 
 /** How the lyric text is set: size, line height, colour and weight. */
 internal data class LyricTextStyle(
@@ -62,9 +60,9 @@ internal data class LyricTextStyle(
 )
 
 /**
- * A stanza's lines. A line that wraps hangs 1 em in, so the start of
- * every sung line stays easy to find at large sizes. Centred layouts
- * skip the indent (it would push the centre off).
+ * A stanza's lines. A line that wraps hangs 0.6 em in, so the start of
+ * every sung line stays easy to find at large sizes without losing much
+ * width. Centred layouts skip the indent (it would push the centre off).
  */
 @Composable
 internal fun LyricLines(
@@ -74,7 +72,7 @@ internal fun LyricLines(
     modifier: Modifier = Modifier,
 ) {
     val indentStyle = LocalTextStyle.current.copy(
-        textIndent = if (centered) TextIndent.None else TextIndent(restLine = 1.em),
+        textIndent = if (centered) TextIndent.None else TextIndent(restLine = 0.6.em),
     )
     Column(
         modifier = modifier,
@@ -95,25 +93,30 @@ internal fun LyricLines(
     }
 }
 
+/** The verse number's disc, and the gap between it and the verse. */
+internal val VerseBadgeSize = 24.dp
+internal val VerseBadgeGap = 8.dp
+
+/** Where the chorus band's text starts: in line with the verse text (badge column + gap). */
+private val ChorusTextStart = 42.dp
+
+/** How far the chorus band reaches past the lyrics column on each side. */
+private val ChorusBleed = 6.dp
+
 /**
- * The verse number: a 30 dp accent disc beside the first line.
- * TalkBack reads "Verse 2". The digits keep their size at large font
- * scales so they stay inside the disc.
+ * The verse number: a soft 24 dp accent disc beside the first line,
+ * the digit in the accent. TalkBack reads "Verse 2". The digits keep
+ * their size at large font scales so they stay inside the disc.
  */
 @Composable
 internal fun VerseBadge(number: Int, accentColor: Color, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.reader_verse, number)
-    val digitColor = if (accentColor.luminance() > 0.45f) Color(0xFF0B1230) else Color.White
-    val digitSize = with(LocalDensity.current) { 14.5.dp.toSp() }
+    val digitSize = with(LocalDensity.current) { 13.dp.toSp() }
     Box(
         modifier = modifier
-            .size(30.dp)
+            .size(VerseBadgeSize)
             .clip(CircleShape)
-            .background(
-                Brush.verticalGradient(
-                    listOf(lerp(accentColor, Color.White, 0.14f), lerp(accentColor, Color.Black, 0.10f)),
-                ),
-            )
+            .background(accentColor.copy(alpha = 0.16f))
             .clearAndSetSemantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
@@ -122,46 +125,59 @@ internal fun VerseBadge(number: Int, accentColor: Color, modifier: Modifier = Mo
             fontSize = digitSize,
             lineHeight = digitSize,
             fontWeight = FontWeight.Bold,
-            color = digitColor,
-            maxLines = 1,
-        )
-    }
-}
-
-/** "⟳ Chorus": sentence case, not italic; the icon marks it besides the colour. */
-@Composable
-private fun ChorusLabel(label: String, accentColor: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = Icons.Rounded.Autorenew,
-            contentDescription = null,
-            tint = accentColor,
-            modifier = Modifier.size(20.dp),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = label,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
             color = accentColor,
             maxLines = 1,
         )
     }
 }
 
-/** The chorus's look in the current lyrics page layout. */
+/** Widens a full-width item by [bleed] on both sides (the lyrics list clips only top and bottom). */
+private fun Modifier.bleed(bleed: Dp): Modifier = layout { measurable, constraints ->
+    val extra = (bleed * 2).roundToPx()
+    if (!constraints.hasBoundedWidth) {
+        val placeable = measurable.measure(constraints)
+        return@layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+    val wide = constraints.copy(
+        minWidth = (constraints.minWidth + extra).coerceAtMost(constraints.maxWidth + extra),
+        maxWidth = constraints.maxWidth + extra,
+    )
+    val placeable = measurable.measure(wide)
+    layout((placeable.width - extra).coerceAtLeast(0), placeable.height) { placeable.place(-extra / 2, 0) }
+}
+
+/** The chorus band's ⟳, centred under the verse badges. */
+@Composable
+private fun ChorusMark(accentColor: Color, modifier: Modifier = Modifier) {
+    Box(modifier.width(ChorusTextStart), contentAlignment = Alignment.CenterStart) {
+        Icon(
+            imageVector = Icons.Rounded.Autorenew,
+            contentDescription = null,
+            tint = accentColor,
+            modifier = Modifier.padding(start = 16.dp).size(20.dp),
+        )
+    }
+}
+
+/** The chorus's look in the current lyrics page layout ([foldedShape] for a folded repeat). */
 internal data class ChorusLook(
     val shape: Shape,
+    val foldedShape: Shape,
     val fillColor: Color,
     val borderColor: Color,
     val borderWidth: Dp,
-    val bar: Brush,
 )
 
+private fun Modifier.chorusSurface(look: ChorusLook, shape: Shape): Modifier =
+    clip(shape)
+        .background(look.fillColor)
+        .then(if (look.borderWidth > 0.dp) Modifier.border(look.borderWidth, look.borderColor, shape) else Modifier)
+
 /**
- * The chorus in full: a card with a 5 dp accent bar on its left and
- * "⟳ Chorus" over the lines. [onFold] adds a ⌃ button for a repeat
- * the reader opened from its folded pill.
+ * The chorus in full: a soft band reaching a little past the verses,
+ * with ⟳ in the verse-number column and a small "CHORUS" over lines
+ * that start where the verse text does. [onFold] adds a ⌃ button for
+ * a repeat the reader opened from its folded pill.
  */
 @Composable
 internal fun ChorusCard(
@@ -174,44 +190,39 @@ internal fun ChorusCard(
     onFold: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val style = LocalAppStyle.current
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .applyGlassOrStyleSurface(
-                style = style,
-                shape = look.shape,
-                fillColor = look.fillColor,
-                borderWidth = look.borderWidth,
-                borderColor = look.borderColor,
-            )
-            .clip(look.shape),
+            .bleed(ChorusBleed)
+            .chorusSurface(look, look.shape)
+            .padding(end = 12.dp, top = 10.dp, bottom = 14.dp),
     ) {
-        Box(
-            Modifier
-                .width(5.dp)
-                .fillMaxHeight()
-                .background(look.bar),
-        )
+        ChorusMark(accentColor, Modifier.height(28.dp))
         Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 18.dp, end = 12.dp, top = 10.dp, bottom = 16.dp),
+            modifier = Modifier.weight(1f),
             horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = if (centered && onFold == null) Arrangement.Center else Arrangement.Start,
             ) {
-                ChorusLabel(label, accentColor)
+                Text(
+                    text = label.uppercase(),
+                    fontSize = 12.sp,
+                    lineHeight = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.2.sp,
+                    color = accentColor,
+                    maxLines = 1,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+                )
                 if (onFold != null) {
                     Spacer(Modifier.weight(1f))
                     val foldLabel = stringResource(R.string.reader_chorus_fold)
                     Box(
                         modifier = Modifier
-                            .size(48.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable(role = Role.Button, onClick = onFold)
                             .clearAndSetSemantics {
@@ -223,7 +234,7 @@ internal fun ChorusCard(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(32.dp)
                                 .clip(CircleShape)
                                 .background(accentColor.copy(alpha = 0.10f)),
                             contentAlignment = Alignment.Center,
@@ -238,7 +249,7 @@ internal fun ChorusCard(
                     }
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             LyricLines(lines = lines, text = text, centered = centered)
         }
     }
@@ -246,7 +257,7 @@ internal fun ChorusCard(
 
 /**
  * A repeat of the chorus, folded: "⟳ Chorus · first line… ⌄" in a
- * 54 dp pill. Tapping it opens the chorus in place.
+ * 48 dp band like the full chorus. Tapping it opens the chorus in place.
  */
 @Composable
 internal fun FoldedChorus(
@@ -258,43 +269,33 @@ internal fun FoldedChorus(
     onExpand: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val style = LocalAppStyle.current
-    val pillShape = RoundedCornerShape(27.dp)
     val foldedLabel = stringResource(R.string.reader_chorus_folded)
     val showLabel = stringResource(R.string.reader_chorus_show)
+    val preview = remember(label, firstLine, accentColor) {
+        buildAnnotatedString {
+            withStyle(SpanStyle(color = accentColor, fontWeight = FontWeight.Bold)) { append(label) }
+            append(" · ")
+            append(firstLine.trimEnd(',', '.', ';', ':', ' ') + "…")
+        }
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 54.dp)
-            .height(IntrinsicSize.Min)
-            .applyGlassOrStyleSurface(
-                style = style,
-                shape = pillShape,
-                fillColor = look.fillColor,
-                borderWidth = look.borderWidth,
-                borderColor = look.borderColor,
-                cornerRadiusForClay = 27.dp,
-            )
-            .clip(pillShape)
+            .bleed(ChorusBleed)
+            .heightIn(min = 48.dp)
+            .chorusSurface(look, look.foldedShape)
             .clickable(role = Role.Button, onClickLabel = showLabel, onClick = onExpand)
             .clearAndSetSemantics {
                 contentDescription = foldedLabel
                 role = Role.Button
                 onClick(label = showLabel) { onExpand(); true }
-            },
+            }
+            .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .width(5.dp)
-                .fillMaxHeight()
-                .background(look.bar),
-        )
-        Spacer(Modifier.width(18.dp))
-        ChorusLabel(label, accentColor)
-        Spacer(Modifier.width(14.dp))
+        ChorusMark(accentColor)
         Text(
-            text = firstLine.trimEnd(',', '.', ';', ':', ' ') + "…",
+            text = preview,
             fontSize = 15.5.sp,
             color = metaColor,
             maxLines = 1,

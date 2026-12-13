@@ -20,12 +20,17 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -59,13 +64,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
@@ -82,6 +92,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -144,6 +155,59 @@ private fun Modifier.sectionHighlight(on: Boolean, color: Color): Modifier =
             )
         }
     }
+
+/**
+ * Lets the lyrics run edge to edge: they fade out under the status bar
+ * (clear at [statusTop] − 6 dp, full at + 26 dp) and above the dock.
+ * Idle, the fade starts 44 dp above the dock and clears at the
+ * navigation bar (about a seventh is left by the dock's middle); while
+ * auto-scroll runs or is paused it starts 92 dp above the caption and
+ * clears at it, so the caption never sits on text. With no dock
+ * ([dockHeightPx] null, focus mode) a short fade meets the navigation bar.
+ */
+private fun Modifier.lyricsFade(statusTop: Dp, dockHeightPx: Int?, navBottom: Dp, autoScroll: Boolean): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val topClear = (statusTop - 6.dp).toPx()
+            val topSolid = (statusTop + 26.dp).toPx()
+            drawRect(
+                brush = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black, startY = topClear, endY = topSolid),
+                size = Size(size.width, topSolid),
+                blendMode = BlendMode.DstIn,
+            )
+            val navTop = size.height - navBottom.toPx()
+            val dockTop = size.height - (dockHeightPx ?: 0)
+            val from: Float
+            val to: Float
+            val midStop: Float
+            val midAlpha: Float
+            when {
+                dockHeightPx == null -> {
+                    from = navTop - 32.dp.toPx(); to = navTop; midStop = 0.5f; midAlpha = 0.4f
+                }
+                autoScroll -> {
+                    from = dockTop - 92.dp.toPx(); to = dockTop; midStop = 0.8f; midAlpha = 0.10f
+                }
+                else -> {
+                    from = dockTop - 44.dp.toPx(); to = navTop; midStop = 0.74f; midAlpha = 0.14f
+                }
+            }
+            if (to > from) {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Black,
+                        midStop to Color.Black.copy(alpha = midAlpha),
+                        1f to Color.Transparent,
+                        startY = from,
+                        endY = to,
+                    ),
+                    topLeft = Offset(0f, from),
+                    size = Size(size.width, size.height - from),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+        }
 
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
     pointerInput(onLongPress) {
@@ -462,11 +526,23 @@ fun ReaderScreen(
         autoScrollRunning = false
         countdownSec = 0
     }
+    // × on the paused dock: the run ends where it is and the dock is back to normal.
+    val stopAutoScroll: () -> Unit = {
+        autoScrollRunning = false
+        autoScrollActive = false
+        countdownSec = 0
+    }
 
-    val adjustDuration: (Int) -> Unit = { deltaSec ->
-        val updated = AutoScrollMath.clampDurationSec(durationSec + deltaSec)
+    // This hymn's own run length, from the dock's −10s / +10s or the Aa sheet.
+    val setDuration: (Int) -> Unit = { sec ->
+        val updated = AutoScrollMath.clampDurationSec(sec)
         durationSec = updated
         scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, updated) }
+    }
+    val adjustDuration: (Int) -> Unit = { deltaSec -> setDuration(durationSec + deltaSec) }
+    val resetDuration: () -> Unit = {
+        durationSec = settings.autoScrollDurationSec
+        scope.launch { container.settingsStore.clearSongAutoScrollSec(bookId, number) }
     }
 
     val style = LocalAppStyle.current
@@ -548,21 +624,18 @@ fun ReaderScreen(
     val verseGap = (effectiveSizeSp * 1.15f).dp
     // Repeats of the chorus the reader has opened from their folded pill.
     var expandedChoruses by rememberSaveable(bookId, number) { mutableStateOf(emptyList<Int>()) }
-    val accentBar = Brush.verticalGradient(listOf(lyricAccentColor, lyricAccentColor.copy(alpha = 0.75f)))
     val chorusLook = when (readerLayout) {
+        // The default layout: a soft accent band, no card edge or bar.
         ReaderLayoutVariant.CARDED -> ChorusLook(
-            shape = styleCardShape(style, 24.dp),
-            fillColor = when {
-                isDarkBgOverride -> Color.White.copy(alpha = 0.08f)
-                readerBgOverride != null -> Color.White.copy(alpha = 0.55f)
-                else -> style.cardBg
-            },
-            borderColor = if (isDarkBgOverride) Color.White.copy(alpha = 0.16f) else style.cardBorder,
-            borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-            bar = accentBar,
+            shape = styleCardShape(style, 20.dp),
+            foldedShape = styleCardShape(style, 24.dp),
+            fillColor = lyricAccentColor.copy(alpha = if (lyricsOnDark) 0.10f else 0.075f),
+            borderColor = Color.Transparent,
+            borderWidth = 0.dp,
         )
         ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO, ReaderLayoutVariant.MANUSCRIPT -> ChorusLook(
             shape = chorusShape,
+            foldedShape = chorusShape,
             fillColor = when (readerLayout) {
                 ReaderLayoutVariant.SPOTIFY_FULL -> Color.White.copy(alpha = 0.12f)
                 ReaderLayoutVariant.STAGE_PRO -> Color(0xFF111827)
@@ -570,14 +643,13 @@ fun ReaderScreen(
             },
             borderColor = lyricAccentColor.copy(alpha = 0.40f),
             borderWidth = style.cardBorderWidth,
-            bar = accentBar,
         )
         else -> ChorusLook(
             shape = chorusShape,
+            foldedShape = chorusShape,
             fillColor = style.chorusBg,
             borderColor = style.chorusBorder,
             borderWidth = style.cardBorderWidth,
-            bar = Brush.verticalGradient(listOf(style.chorusBarStart, style.chorusBarEnd)),
         )
     }
     val headerStyle = variants.lyricsHeaderStyle
@@ -613,8 +685,19 @@ fun ReaderScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().then(readerCanvasModifier)) {
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    var dockHeightPx by remember { mutableIntStateOf(0) }
+    val dockHeight = with(LocalDensity.current) { dockHeightPx.toDp() }
+    val dockMode = when {
+        autoScrollRunning -> DockMode.RUNNING
+        autoScrollActive -> DockMode.PAUSED
+        else -> DockMode.IDLE
+    }
+
+    // The lyrics run edge to edge, under the status bar and the dock, and
+    // fade out at both; the top bar and the dock float over them.
+    Box(Modifier.fillMaxSize().then(readerCanvasModifier)) {
         Box(
             Modifier.fillMaxSize().pointerInput(bookId, number) {
                 val edgeFraction = 0.2f
@@ -651,10 +734,27 @@ fun ReaderScreen(
         ) {
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-                    // The floating top bar sits over the first 74 dp; focus
-                    // mode hides it, so the lyrics start near the top.
-                    contentPadding = PaddingValues(top = if (focusMode) 8.dp else ReaderTopBarHeight),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .lyricsFade(
+                            statusTop = statusTop,
+                            dockHeightPx = if (focusMode) null else dockHeightPx,
+                            navBottom = navBottom,
+                            autoScroll = dockMode != DockMode.IDLE,
+                        )
+                        .padding(horizontal = 16.dp),
+                    // The floating top bar sits over the first 74 dp below the
+                    // status bar; focus mode hides it, so the lyrics start near
+                    // the top. The end stays clear of the dock (and of the
+                    // caption above it while auto-scroll is on).
+                    contentPadding = PaddingValues(
+                        top = statusTop + if (focusMode) 8.dp else ReaderTopBarHeight,
+                        bottom = when {
+                            focusMode -> navBottom + 24.dp
+                            dockMode == DockMode.IDLE -> dockHeight + 40.dp
+                            else -> dockHeight + 72.dp
+                        },
+                    ),
                 ) {
                     if (showSetlistBanner) item {
                         SetlistBanner(
@@ -751,12 +851,12 @@ fun ReaderScreen(
                                     verticalAlignment = Alignment.Top,
                                 ) {
                                     Box(
-                                        modifier = Modifier.height(firstLineHeight.coerceAtLeast(30.dp)),
+                                        modifier = Modifier.height(firstLineHeight.coerceAtLeast(VerseBadgeSize)),
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         VerseBadge(index + 1, lyricAccentColor)
                                     }
-                                    Spacer(Modifier.width(12.dp))
+                                    Spacer(Modifier.width(VerseBadgeGap))
                                     LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
                                 }
                             } else {
@@ -909,13 +1009,6 @@ fun ReaderScreen(
                     }
                 }
             }
-            if (autoScrollRunning) {
-                ProgressLine(
-                    progress = readProgress,
-                    color = lyricAccentColor,
-                    modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(3.dp),
-                )
-            }
             if (!focusMode && !autoScrollRunning) {
                 ReaderTopBar(
                     headerStyle = headerStyle,
@@ -924,14 +1017,15 @@ fun ReaderScreen(
                     title = displayTitle,
                     collapsed = barCollapsed,
                     progress = readProgress,
+                    // Paused, the dock's own line shows how far the run got.
+                    showProgress = !autoScrollActive,
                     accentColor = lyricAccentColor,
                     textColor = lyricTextColor,
-                    metaColor = lyricMetaColor,
                     onBack = onBack,
                     onNumberClick = openNumberPad,
                     onOpenReading = { readingSheetOpen = true },
                     onOpenMore = { moreSheetOpen = true },
-                    modifier = Modifier.align(Alignment.TopCenter),
+                    modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
                 )
             }
             if (focusMode) {
@@ -940,33 +1034,16 @@ fun ReaderScreen(
                     contentDescription = stringResource(R.string.reader_focus_exit),
                     onClick = { focusMode = false },
                     size = 44.dp,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).alpha(0.8f),
+                    modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp).alpha(0.8f),
                 )
             }
-            SnackbarHost(
-                hostState = snackbar,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 6.dp),
-            ) { data ->
-                Snackbar(
-                    snackbarData = data,
-                    shape = RoundedCornerShape(18.dp),
-                    containerColor = Color(0xF00E1B4D),
-                    contentColor = Color.White,
-                    actionColor = Color(0xFF9DBBFF),
-                )
-            }
-        }
 
         if (!focusMode) {
-            val remainingSec by remember(readProgress) {
+            val remainingSec by remember(readProgress, durationSec) {
                 derivedStateOf { AutoScrollMath.remainingSec(durationSec, readProgress()) }
             }
             ReaderDock(
-                mode = when {
-                    autoScrollRunning -> DockMode.RUNNING
-                    autoScrollActive -> DockMode.PAUSED
-                    else -> DockMode.IDLE
-                },
+                mode = dockMode,
                 dockStyle = variants.lyricsPlayerDockStyle,
                 playButtonStyle = variants.playButtonStyle,
                 isFavourite = fav,
@@ -981,10 +1058,32 @@ fun ReaderScreen(
                 onNext = { goTo(1) },
                 onPlay = playAutoScroll,
                 onPause = pauseAutoScroll,
-                // − slows the run down (a longer duration), + speeds it up.
-                onSlower = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
+                onStop = stopAutoScroll,
+                // − shortens the run (scrolls faster), + lengthens it (slower).
                 onFaster = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
+                onSlower = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
                 onEnterFocus = { focusMode = true },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .onSizeChanged { dockHeightPx = it.height }
+                    // Taps on the dock's empty parts must not reach the lyrics
+                    // below (an edge tap there turns the page).
+                    .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
+            )
+        }
+        SnackbarHost(
+            hostState = snackbar,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = if (focusMode) navBottom else dockHeight)
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+        ) { data ->
+            Snackbar(
+                snackbarData = data,
+                shape = RoundedCornerShape(18.dp),
+                containerColor = Color(0xF00E1B4D),
+                contentColor = Color.White,
+                actionColor = Color(0xFF9DBBFF),
             )
         }
     }
@@ -1066,6 +1165,10 @@ fun ReaderScreen(
             onBackground = { index -> scope.launch { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
             onRepeatChorus = { on -> scope.launch { container.settingsStore.setRepeatChorusFull(on) } },
+            durationSec = durationSec,
+            onDuration = setDuration,
+            onResetDuration = resetDuration,
+            onDelay = { sec -> scope.launch { container.settingsStore.setAutoScrollDelaySec(sec) } },
             onDismiss = { readingSheetOpen = false },
         )
     }

@@ -14,6 +14,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.ui.reader.READER_DOCK_TEST_TAG
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
@@ -58,9 +59,14 @@ class ReaderChorusTest {
     fun repeatsFoldAndOpenInPlace() {
         showHymn2(UserSettings(keepScreenOn = false))
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasContentDescription(FOLDED))
-        composeRule.onAllNodesWithContentDescription(FOLDED).onFirst().performClick()
+        // The dock floats over the lyrics, so keep the tap clear of it.
+        composeRule.onAllNodesWithContentDescription(FOLDED).onFirst()
+            .performScrollToAboveDock(composeRule, READER_DOCK_TEST_TAG)
+            .performClick()
         composeRule.waitUntilAtLeastOneExists(hasContentDescription(FOLD), TIMEOUT_MS)
-        composeRule.onAllNodesWithContentDescription(FOLD).onFirst().performClick()
+        composeRule.onAllNodesWithContentDescription(FOLD).onFirst()
+            .performScrollToAboveDock(composeRule, READER_DOCK_TEST_TAG)
+            .performClick()
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithContentDescription(FOLD).fetchSemanticsNodes().isEmpty()
         }
