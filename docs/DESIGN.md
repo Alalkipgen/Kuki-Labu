@@ -97,8 +97,17 @@ a setlist, prev/next follow the setlist's play order instead.
   source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
   Next ›" (on the last hymn "Setlist finished · Done"). Long-press a
   verse or the chorus for a sheet with its lines and Lyric card ·
-  Share text · Copy; the lyric card sheet previews the image with a
-  chip per section and four colours, then Share image (D-47).
+  Share text · Copy. The lyric card sheet's preview is the image
+  that will be shared (same renderer, scaled into a 318 dp box);
+  below it a chip per section, the eight colours (44 dp dots with
+  names, a 3 dp ring on the chosen one, scrolling sideways), the
+  sizes 4:5 Post · 9:16 Story · 1:1 Square, then Share image. It
+  opens with the colour and size of the last shared card (default
+  Ocean · 4:5). The card (1080 px wide): number badge 132 px, title
+  54 px bold on up to two lines, "BOOK · SECTION" 30 px in the
+  accent, lyrics auto-fitted (4:5 from 66 px, 9:16 from 76, 1:1
+  from 58, never below 34) beside a 9 px accent bar, then a divider,
+  the sol-fa pill and a small "Kuki Labu" wordmark (D-47, D-48).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
   or lyric line") with a round clear button; book chips All ·
   Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp

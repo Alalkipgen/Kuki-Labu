@@ -1,5 +1,16 @@
 package com.kukilabu.ui.reader
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,16 +70,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.ui.share.LyricCardAspect
+import com.kukilabu.ui.share.LyricCardLayout
+import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
 import com.kukilabu.ui.theme.LocalAppIcons
-
-/** The four card colours the lyric card sheet offers, in swatch order. */
-internal val LyricCardSwatches = listOf(
-    LyricCardStyle.SPOTIFY_OCEAN,
-    LyricCardStyle.MIDNIGHT,
-    LyricCardStyle.SUNSET,
-    LyricCardStyle.FOREST,
-)
 
 /** A labelled part of the hymn for the verse and lyric card sheets: "Verse 2" or "Chorus". */
 internal data class LyricSection(val label: String, val lines: List<String>)
@@ -231,64 +237,54 @@ internal fun VerseSheet(
 }
 
 /**
- * The lyric card sheet: a live preview of the image, a chip per
- * section (Verse 1 · Chorus · Verse 2 …), four colours and Share image.
+ * The lyric card sheet (D-48): the preview is the shared image itself,
+ * drawn by [LyricCardRenderer] at the preview's size, so what it shows
+ * is what gets shared. Then a chip per section (Verse 1 · Chorus …),
+ * the eight colours in a scrolling row, the three sizes (4:5 Post ·
+ * 9:16 Story · 1:1 Square) and Share image. The sheet opens with the
+ * colour and size of the last shared card; [onShare] stores them.
  */
 @Composable
 internal fun LyricCardSheet(
     number: Int,
     title: String,
     bookTitle: String?,
+    solfa: String?,
     sections: List<LyricSection>,
     initialSection: Int,
-    onShare: (section: LyricSection, style: LyricCardStyle) -> Unit,
+    initialStyle: LyricCardStyle,
+    initialAspect: LyricCardAspect,
+    onShare: (section: LyricSection, style: LyricCardStyle, aspect: LyricCardAspect) -> Unit,
     onDismiss: () -> Unit,
 ) {
     if (sections.isEmpty()) return
     var selected by rememberSaveable { mutableIntStateOf(initialSection.coerceIn(0, sections.lastIndex)) }
-    var swatch by rememberSaveable { mutableIntStateOf(0) }
-    val primary = MaterialTheme.colorScheme.primary
-    val style = LyricCardSwatches[swatch]
+    var style by rememberSaveable { mutableStateOf(initialStyle) }
+    var aspect by rememberSaveable { mutableStateOf(initialAspect) }
     val section = sections[selected.coerceIn(0, sections.lastIndex)]
     ReaderSheet(title = stringResource(R.string.reader_lyric_card), onDismiss = onDismiss) { close ->
         Column(
-            Modifier.fillMaxWidth().padding(bottom = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 20.dp),
         ) {
-            val cardShape = RoundedCornerShape(26.dp)
-            Column(
-                modifier = Modifier
-                    .padding(horizontal = 56.dp)
-                    .fillMaxWidth()
-                    .shadow(14.dp, cardShape, ambientColor = Color(style.startColor), spotColor = Color(style.startColor))
-                    .clip(cardShape)
-                    .background(Brush.linearGradient(listOf(Color(style.startColor), Color(style.endColor))))
-                    .padding(horizontal = 24.dp, vertical = 24.dp)
-                    .semantics(mergeDescendants = true) {},
-            ) {
-                section.lines.take(8).forEach { line ->
-                    Text(
-                        text = line,
-                        fontSize = 16.5.sp,
-                        lineHeight = 23.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(style.textColor),
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = buildString {
-                        append("#").append(number).append(' ').append(title)
-                        if (!bookTitle.isNullOrBlank()) append(" · ").append(bookTitle)
-                    },
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(style.textColor).copy(alpha = 0.85f),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Spacer(Modifier.height(18.dp))
+            LyricCardPreview(
+                number = number,
+                title = title,
+                subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
+                solfa = solfa,
+                lines = section.lines,
+                style = style,
+                aspect = aspect,
+                description = stringResource(
+                    R.string.lyric_card_preview,
+                    section.label,
+                    style.label,
+                    aspect.shortLabel,
+                ),
+            )
+            CardLabel(stringResource(R.string.lyric_card_section))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -297,64 +293,240 @@ internal fun LyricCardSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 sections.forEachIndexed { index, part ->
-                    val on = index == selected
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 40.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(
-                                if (on) {
-                                    Brush.verticalGradient(listOf(primary.copy(alpha = 0.88f), primary))
-                                } else {
-                                    Brush.linearGradient(listOf(primary.copy(alpha = 0.10f), primary.copy(alpha = 0.10f)))
-                                },
-                            )
-                            .selectable(selected = on, role = Role.RadioButton) { selected = index }
-                            .padding(horizontal = 16.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
+                    CardChip(
+                        on = index == selected,
+                        onClick = { selected = index },
+                        modifier = Modifier.heightIn(min = 40.dp).padding(horizontal = 16.dp),
+                    ) { color ->
                         Text(
                             text = part.label,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (on) Color.White else MaterialTheme.colorScheme.onSurface,
+                            color = color,
                             maxLines = 1,
                         )
                     }
                 }
             }
-            Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                LyricCardSwatches.forEachIndexed { index, option ->
-                    val on = index == swatch
-                    Box(
+            CardLabel(stringResource(R.string.lyric_card_colour), value = style.label)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                LyricCardStyle.entries.forEach { option ->
+                    ColourSwatch(option = option, on = option == style, onClick = { style = option })
+                }
+            }
+            CardLabel(stringResource(R.string.lyric_card_size))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                LyricCardAspect.entries.sortedBy { it.order }.forEach { option ->
+                    val name = stringResource(option.nameRes)
+                    CardChip(
+                        on = option == aspect,
+                        onClick = { aspect = option },
                         modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .then(if (on) Modifier.border(2.5.dp, primary, CircleShape) else Modifier)
-                            .selectable(selected = on, role = Role.RadioButton) { swatch = index }
-                            .semantics { contentDescription = option.label },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            Modifier
-                                .size(if (on) 36.dp else 40.dp)
-                                .clip(CircleShape)
-                                .background(Brush.linearGradient(listOf(Color(option.startColor), Color(option.endColor)))),
-                        )
+                            .weight(1f)
+                            .height(48.dp)
+                            .semantics { contentDescription = "${option.shortLabel} $name" },
+                    ) { color ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            AspectGlyph(option, color)
+                            Spacer(Modifier.width(6.dp))
+                            Text(option.shortLabel, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1)
+                            Spacer(Modifier.width(4.dp))
+                            Text(name, fontSize = 13.sp, color = color.copy(alpha = 0.8f), maxLines = 1)
+                        }
                     }
                 }
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(20.dp))
             Box(Modifier.padding(horizontal = 20.dp)) {
                 SheetButton(
                     text = stringResource(R.string.reader_share_image),
                     filled = true,
                     icon = LocalAppIcons.current.share,
-                    onClick = { close { onShare(section, style) } },
+                    onClick = { close { onShare(section, style, aspect) } },
                 )
             }
         }
+    }
+}
+
+/** The order of the size chips: 4:5 Post (the default) · 9:16 Story · 1:1 Square. */
+private val LyricCardAspect.order: Int
+    get() = when (this) {
+        LyricCardAspect.PORTRAIT -> 0
+        LyricCardAspect.STORY -> 1
+        LyricCardAspect.SQUARE -> 2
+    }
+
+private val LyricCardAspect.nameRes: Int
+    get() = when (this) {
+        LyricCardAspect.PORTRAIT -> R.string.lyric_card_post
+        LyricCardAspect.STORY -> R.string.lyric_card_story
+        LyricCardAspect.SQUARE -> R.string.lyric_card_square
+    }
+
+/**
+ * The card exactly as it will be shared, scaled into a 318 dp tall box:
+ * drawn off the main thread at the box's pixel size, the last image
+ * staying up while the next one draws.
+ */
+@Composable
+private fun LyricCardPreview(
+    number: Int,
+    title: String,
+    subtitle: String,
+    solfa: String?,
+    lines: List<String>,
+    style: LyricCardStyle,
+    aspect: LyricCardAspect,
+    description: String,
+) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(318.dp)
+            .padding(horizontal = 20.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        val density = LocalDensity.current
+        val boxW = with(density) { maxWidth.toPx() }
+        val boxH = with(density) { maxHeight.toPx() }
+        val scale = minOf(boxW / aspect.width, boxH / aspect.height, 1f)
+        val cardW = with(density) { (aspect.width * scale).toDp() }
+        val cardH = with(density) { (aspect.height * scale).toDp() }
+        var image by remember { mutableStateOf<ImageBitmap?>(null) }
+        val text = lines.joinToString("\n")
+        LaunchedEffect(text, title, subtitle, solfa, style, aspect, number, scale) {
+            image = withContext(Dispatchers.Default) {
+                LyricCardRenderer.renderBitmap(text, title, subtitle, solfa, style, aspect, number, scale).asImageBitmap()
+            }
+        }
+        val shape = RoundedCornerShape(22.dp)
+        Box(
+            modifier = Modifier
+                .size(cardW, cardH)
+                .shadow(14.dp, shape, ambientColor = Color(style.startColor), spotColor = Color(style.startColor))
+                .clip(shape)
+                .background(Brush.linearGradient(listOf(Color(style.startColor), Color(style.endColor))))
+                .testTag("lyric_card_preview")
+                .clearAndSetSemantics { contentDescription = description },
+        ) {
+            image?.let {
+                Image(
+                    bitmap = it,
+                    contentDescription = null,
+                    contentScale = ContentScale.FillBounds,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardLabel(text: String, value: String? = null) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+        if (value != null) {
+            Spacer(Modifier.width(8.dp))
+            Text(value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** A selectable pill: the accent gradient when [on], a soft accent tint otherwise. */
+@Composable
+private fun CardChip(
+    on: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (Color) -> Unit,
+) {
+    val primary = MaterialTheme.colorScheme.primary
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                if (on) {
+                    Brush.verticalGradient(listOf(primary.copy(alpha = 0.88f), primary))
+                } else {
+                    Brush.linearGradient(listOf(primary.copy(alpha = 0.10f), primary.copy(alpha = 0.10f)))
+                },
+            )
+            .selectable(selected = on, role = Role.RadioButton, onClick = onClick)
+            .then(modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        content(if (on) Color.White else MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+/** One colour: a 44 dp gradient dot (a 3 dp ring when chosen) over its name. */
+@Composable
+private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    Column(
+        modifier = Modifier
+            .width(70.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .selectable(selected = on, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = 4.dp)
+            .semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .then(if (on) Modifier.border(3.dp, primary, CircleShape) else Modifier)
+                .padding(4.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(listOf(Color(option.startColor), Color(option.endColor))))
+                    .then(
+                        if (option == LyricCardStyle.PAPER) {
+                            Modifier.border(1.dp, Color(option.accentColor).copy(alpha = 0.25f), CircleShape)
+                        } else {
+                            Modifier
+                        },
+                    ),
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = option.label,
+            fontSize = 13.5.sp,
+            fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+            color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
+}
+
+/** The outline of a size: a tall, taller or square rounded rectangle. */
+@Composable
+private fun AspectGlyph(aspect: LyricCardAspect, color: Color) {
+    val (w, h) = when (aspect) {
+        LyricCardAspect.PORTRAIT -> 14.dp to 17.dp
+        LyricCardAspect.STORY -> 11.dp to 19.dp
+        LyricCardAspect.SQUARE -> 16.dp to 16.dp
+    }
+    Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(w, h).border(2.dp, color, RoundedCornerShape(3.dp)))
     }
 }
 
