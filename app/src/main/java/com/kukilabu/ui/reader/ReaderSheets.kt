@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -45,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -53,21 +55,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.styleSheetColor
+import com.kukilabu.ui.settings.DelayOptions
+import com.kukilabu.ui.settings.delayLabel
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
@@ -109,16 +119,19 @@ private enum class ReaderTheme(val label: Int, val uiStyle: UiStyle, val paper: 
 /**
  * A reader bottom sheet: a big title and a round close button; [content]
  * gets a `close` that slides the sheet away and then runs its action.
+ * With [skipPartiallyExpanded] false a tall sheet opens at half height
+ * (the lyrics stay in view) and drags up to full.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReaderSheet(
     title: String?,
     onDismiss: () -> Unit,
+    skipPartiallyExpanded: Boolean = true,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
     val scope = rememberCoroutineScope()
     val close: (() -> Unit) -> Unit = { then ->
         scope.launch { sheetState.hide() }.invokeOnCompletion {
@@ -162,14 +175,17 @@ internal fun ReaderSheet(
 }
 
 /**
- * The Aa sheet: every reading setting in one place — text size,
- * line spacing, the lyrics header, theme, background and sol-fa.
- * Each choice applies at once (the size when the slider is let go).
+ * The Aa sheet: every reading setting in one place — text size, line
+ * spacing, this hymn's auto-scroll time (with the start delay, which is
+ * for all hymns), sol-fa and chorus switches, then the look: header,
+ * theme and page colour. It opens at half height. Each choice applies
+ * at once (a slider when it is let go).
  */
 @Composable
 internal fun ReadingSheet(
     settings: UserSettings,
     headerStyle: LyricsHeaderStyle,
+    durationSec: Int,
     onTextSize: (Int) -> Unit,
     onLineStep: (Int) -> Unit,
     onHeaderStyle: (LyricsHeaderStyle) -> Unit,
@@ -177,6 +193,9 @@ internal fun ReadingSheet(
     onBackground: (Int) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
     onRepeatChorus: (Boolean) -> Unit,
+    onDuration: (Int) -> Unit,
+    onResetDuration: () -> Unit,
+    onDelay: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val savedSize = settings.effectiveReaderTextSizeSp(ReaderTextSizes).roundToInt()
@@ -188,8 +207,21 @@ internal fun ReadingSheet(
         sizeDraft = next
         onTextSize(next)
     }
+    val minDuration = AutoScrollMath.MIN_DURATION_SEC
+    val maxDuration = AutoScrollMath.MAX_DURATION_SEC
+    var durationDraft by remember(durationSec) { mutableIntStateOf(durationSec.coerceIn(minDuration, maxDuration)) }
+    fun saveDuration(sec: Int) {
+        val next = AutoScrollMath.snapDurationSec(sec)
+        durationDraft = next
+        onDuration(next)
+    }
+    val step = AutoScrollMath.DURATION_STEP_SEC
 
-    ReaderSheet(title = stringResource(R.string.reader_sheet_reading), onDismiss = onDismiss) {
+    ReaderSheet(
+        title = stringResource(R.string.reader_sheet_reading),
+        onDismiss = onDismiss,
+        skipPartiallyExpanded = false,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -200,8 +232,16 @@ internal fun ReadingSheet(
                 SectionLabel(stringResource(R.string.settings_text_size), Modifier.weight(1f))
                 ValueChip(sizeDraft.toString())
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SizeStep("A", 15.sp, stringResource(R.string.reader_text_smaller)) { saveSize(sizeDraft - 1) }
+            Row(
+                modifier = Modifier.padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                StepPill(
+                    text = stringResource(R.string.reader_text_smaller_mark),
+                    description = stringResource(R.string.reader_text_smaller),
+                    enabled = sizeDraft > UserSettings.MIN_TEXT_SIZE_SP,
+                ) { saveSize(sizeDraft - 1) }
                 StyledSlider(
                     value = sizeDraft.toFloat(),
                     onValueChange = { v ->
@@ -211,7 +251,11 @@ internal fun ReadingSheet(
                     valueRange = UserSettings.MIN_TEXT_SIZE_SP.toFloat()..UserSettings.MAX_TEXT_SIZE_SP.toFloat(),
                     modifier = Modifier.weight(1f),
                 )
-                SizeStep("A", 28.sp, stringResource(R.string.reader_text_larger)) { saveSize(sizeDraft + 1) }
+                StepPill(
+                    text = stringResource(R.string.reader_text_larger_mark),
+                    description = stringResource(R.string.reader_text_larger),
+                    enabled = sizeDraft < UserSettings.MAX_TEXT_SIZE_SP,
+                ) { saveSize(sizeDraft + 1) }
             }
 
             SectionLabel(stringResource(R.string.settings_line_spacing), Modifier.padding(top = 14.dp, bottom = 10.dp))
@@ -225,7 +269,115 @@ internal fun ReadingSheet(
                 large = true,
             )
 
-            SectionLabel(stringResource(R.string.reader_header), Modifier.padding(top = 22.dp, bottom = 10.dp))
+            // This hymn's own auto-scroll time: −10s / +10s or the slider
+            // (saved when let go), and back to the Settings default.
+            val hymnTimeLabel = stringResource(R.string.reader_autoscroll_this_hymn)
+            val durationText = AutoScrollMath.formatDuration(durationDraft)
+            Row(Modifier.padding(top = 22.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                SectionLabel(hymnTimeLabel, Modifier.weight(1f))
+                ValueChip(durationText)
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                StepPill(
+                    text = stringResource(R.string.reader_autoscroll_step_less, step),
+                    description = stringResource(R.string.reader_autoscroll_faster, step),
+                    enabled = durationDraft > minDuration,
+                    minWidth = 56.dp,
+                ) { saveDuration(durationDraft - step) }
+                StyledSlider(
+                    value = durationDraft.toFloat(),
+                    onValueChange = { v -> durationDraft = AutoScrollMath.snapDurationSec(v.roundToInt()) },
+                    onValueChangeFinished = { saveDuration(durationDraft) },
+                    valueRange = minDuration.toFloat()..maxDuration.toFloat(),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics {
+                            contentDescription = hymnTimeLabel
+                            stateDescription = durationText
+                        },
+                )
+                StepPill(
+                    text = stringResource(R.string.reader_autoscroll_step_more, step),
+                    description = stringResource(R.string.reader_autoscroll_slower, step),
+                    enabled = durationDraft < maxDuration,
+                    minWidth = 56.dp,
+                ) { saveDuration(durationDraft + step) }
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 2.dp)) {
+                HintText(stringResource(R.string.reader_autoscroll_faster_short), Modifier.weight(1f))
+                HintText(stringResource(R.string.reader_autoscroll_slower_short))
+            }
+
+            Row(Modifier.padding(top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                SectionLabel(stringResource(R.string.settings_autoscroll_delay), Modifier.weight(1f))
+                HintText(stringResource(R.string.reader_all_hymns))
+            }
+            StyledSegmentedTrack(
+                options = DelayOptions,
+                selected = settings.autoScrollDelaySec,
+                labelOf = { delayLabel(it) },
+                onSelect = onDelay,
+                large = true,
+            )
+            val primary = MaterialTheme.colorScheme.primary
+            Box(
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable(role = Role.Button) {
+                        durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
+                        onResetDuration()
+                    }
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.reader_autoscroll_reset,
+                        AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                    ),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = primary,
+                )
+            }
+
+            Spacer(Modifier.height(8.dp))
+            val icons = LocalAppIcons.current
+            ToggleRow(
+                icon = icons.musicNote,
+                label = stringResource(R.string.reader_show_solfa),
+                checked = settings.showSolfa,
+                onChange = onShowSolfa,
+            )
+            ToggleRow(
+                icon = Icons.Rounded.Repeat,
+                label = stringResource(R.string.reader_repeat_chorus),
+                checked = settings.repeatChorusFull,
+                onChange = onRepeatChorus,
+            )
+
+            // The look: how the lyrics page is laid out and coloured.
+            HorizontalDivider(
+                modifier = Modifier.padding(top = 20.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+            )
+            Text(
+                text = stringResource(R.string.reader_look).uppercase(),
+                fontSize = 12.5.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.75.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(top = 16.dp)
+                    .semantics { heading() },
+            )
+
+            SectionLabel(stringResource(R.string.reader_header), Modifier.padding(top = 12.dp, bottom = 10.dp))
             LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle)
 
             SectionLabel(stringResource(R.string.reader_theme), Modifier.padding(top = 22.dp, bottom = 10.dp))
@@ -255,29 +407,14 @@ internal fun ReadingSheet(
                     )
                 }
             }
-
-            Spacer(Modifier.height(18.dp))
-            val icons = LocalAppIcons.current
-            ToggleRow(
-                icon = icons.musicNote,
-                label = stringResource(R.string.reader_show_solfa),
-                checked = settings.showSolfa,
-                onChange = onShowSolfa,
-            )
-            ToggleRow(
-                icon = Icons.Rounded.Repeat,
-                label = stringResource(R.string.reader_repeat_chorus),
-                checked = settings.repeatChorusFull,
-                onChange = onRepeatChorus,
-            )
         }
     }
 }
 
 /**
- * The ⋮ sheet: the hymn (number tile, title, book), then Add to
- * setlist · Lyric card · Share · Copy, a long-press tip and Cancel.
- * Each action closes the sheet first.
+ * The ⋮ sheet: the hymn (number tile, title on up to two lines, book),
+ * then Add to setlist · Lyric card · Share · Copy as list rows, a
+ * long-press tip and Cancel. Each action closes the sheet first.
  */
 @Composable
 internal fun MoreSheet(
@@ -315,9 +452,10 @@ internal fun MoreSheet(
                     Text(
                         text = title,
                         fontSize = 18.sp,
+                        lineHeight = 23.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (bookTitle != null) {
@@ -334,26 +472,29 @@ internal fun MoreSheet(
                 modifier = Modifier.padding(vertical = 14.dp),
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionTile(
+            Column {
+                ActionRow(
                     icon = icons.playlistAdd,
                     label = stringResource(R.string.reader_add_to_setlist),
                     description = stringResource(R.string.reader_add_to_setlist),
                     onClick = { close(onAddToSetlist) },
                 )
-                ActionTile(
+                RowDivider()
+                ActionRow(
                     icon = Icons.Rounded.Image,
                     label = stringResource(R.string.reader_lyric_card),
                     description = stringResource(R.string.reader_lyric_card),
                     onClick = { close(onLyricCard) },
                 )
-                ActionTile(
+                RowDivider()
+                ActionRow(
                     icon = icons.share,
                     label = stringResource(R.string.reader_share_short),
                     description = stringResource(R.string.reader_share),
                     onClick = { close(onShare) },
                 )
-                ActionTile(
+                RowDivider()
+                ActionRow(
                     icon = Icons.Rounded.ContentCopy,
                     label = stringResource(R.string.reader_copy_short),
                     description = stringResource(R.string.reader_copy),
@@ -450,19 +591,106 @@ private fun ValueChip(text: String) {
     }
 }
 
-/** The small and big "A" beside the size slider: one sp smaller or larger. */
+/**
+ * A small pill step button beside a slider: "A−" / "A+" (one sp) or
+ * "−10s" / "+10s" (ten seconds); dimmed at the end of the range.
+ */
 @Composable
-private fun SizeStep(text: String, fontSize: androidx.compose.ui.unit.TextUnit, description: String, onClick: () -> Unit) {
+private fun StepPill(
+    text: String,
+    description: String,
+    enabled: Boolean,
+    minWidth: Dp = 48.dp,
+    onClick: () -> Unit,
+) {
+    val style = LocalAppStyle.current
+    val shape = RoundedCornerShape(19.dp)
     Box(
         modifier = Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .clearAndSetSemantics { contentDescription = description },
+            .heightIn(min = 38.dp)
+            .widthIn(min = minWidth)
+            .clip(shape)
+            .background(if (style.isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.85f))
+            .border(1.dp, style.cardBorder, shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+                if (enabled) onClick { onClick(); true } else disabled()
+            }
+            .alpha(if (enabled) 1f else 0.4f)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = fontSize, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            text = text,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
     }
+}
+
+/** A small grey note: "faster", "slower", "all hymns". */
+@Composable
+private fun HintText(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        fontSize = 13.5.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier,
+    )
+}
+
+/** One of the ⋮ sheet's actions: an accent icon tile, the label and ›; at least 56 dp tall. */
+@Composable
+private fun ActionRow(icon: ImageVector, label: String, description: String, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+                onClick { onClick(); true }
+            }
+            .padding(horizontal = 2.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .background(primary.copy(alpha = 0.13f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Text(
+            text = label,
+            fontSize = 16.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            imageVector = LocalAppIcons.current.chevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
+
+@Composable
+private fun RowDivider() {
+    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 }
 
 @Composable

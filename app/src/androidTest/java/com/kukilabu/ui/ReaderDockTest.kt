@@ -2,6 +2,7 @@ package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -23,9 +24,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The lyrics page dock (D-47): ▶ Auto-scroll turns the dock into
- * − · ❚❚ m:ss left · + with the top bar out of the way; − and + change
- * the run's length; pausing brings the dock back with "Resume · m:ss".
+ * The lyrics page dock: ▶ Auto turns the dock into
+ * −10s · ❚❚ m:ss left · +10s under "Auto-scroll · total m:ss", with the
+ * top bar out of the way; −10s and +10s change the run's length; pausing
+ * shows ‹ · Resume · › with × Stop in place of ♥, and Stop brings the
+ * normal dock back.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderDockTest {
@@ -69,19 +72,29 @@ class ReaderDockTest {
             "the top bar steps aside while the page scrolls",
             composeRule.onAllNodesWithContentDescription(MORE).fetchSemanticsNodes().isEmpty(),
         )
-        composeRule.onNodeWithContentDescription("Slower").performClick()
+        composeRule.onNodeWithText("Auto-scroll · total 2:30").assertExists()
+        composeRule.onNodeWithContentDescription(FASTER).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
-        composeRule.onNodeWithText("Auto-scroll · 2:40").assertExists()
-        composeRule.onNodeWithContentDescription("Faster").performClick()
+        composeRule.onNodeWithText("Auto-scroll · total 2:20").assertExists()
+        composeRule.onNodeWithContentDescription(SLOWER).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
-        composeRule.onNodeWithText("Auto-scroll · 2:30").assertExists()
+        composeRule.onNodeWithText("Auto-scroll · total 2:30").assertExists()
 
         composeRule.onNodeWithContentDescription(PAUSE).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
         composeRule.mainClock.autoAdvance = true
-        composeRule.waitUntilExactlyOneExists(hasContentDescription("Resume · ", substring = true), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(RESUME), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasContentDescription(MORE), TIMEOUT_MS)
-        composeRule.onNodeWithContentDescription(FAV_ADD_OR_REMOVE, substring = true).assertExists()
+        composeRule.waitUntilExactlyOneExists(hasText("Paused · ", substring = true), TIMEOUT_MS)
+        assertTrue(
+            "paused, Stop takes the place of the heart",
+            composeRule.onAllNodesWithContentDescription(FAV_ADD_OR_REMOVE, substring = true)
+                .fetchSemanticsNodes().isEmpty(),
+        )
+
+        composeRule.onNodeWithContentDescription(STOP).performClick()
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(START), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(FAV_ADD_OR_REMOVE, substring = true), TIMEOUT_MS)
     }
 
     private companion object {
@@ -90,6 +103,10 @@ class ReaderDockTest {
         const val FIRST_LINE = "Eisem'a eihuhhing pau chu vahchoijun"
         const val START = "Start auto-scroll"
         const val PAUSE = "Pause auto-scroll"
+        const val RESUME = "Resume auto-scroll"
+        const val STOP = "Stop auto-scroll"
+        const val FASTER = "10 seconds faster"
+        const val SLOWER = "10 seconds slower"
         const val MORE = "More options"
         const val FAV_ADD_OR_REMOVE = "favourites"
     }

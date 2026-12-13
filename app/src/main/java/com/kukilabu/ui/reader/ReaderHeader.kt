@@ -1,6 +1,6 @@
 package com.kukilabu.ui.reader
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,9 +44,9 @@ import com.kukilabu.ui.theme.LocalAppIcons
 
 /**
  * The top of the lyrics page in the chosen [headerStyle]:
- * - Compact: BOOK and the sol-fa chip on one line, then the title
- *   (the number sits in the top bar);
- * - Comfortable: BOOK, the title, then the sol-fa chip on its own line;
+ * - Compact: BOOK with the sol-fa chip at the end of its line, then
+ *   the title (the number sits in the top bar);
+ * - Roomy: BOOK, the title, then the sol-fa chip on its own line;
  * - Classic: a big number beside BOOK, the title, then the sol-fa chip.
  * The title is read as "2. Title" and reports its bottom edge
  * ([onTitleBottom], px from the header's top) so the top bar knows when
@@ -82,11 +82,20 @@ internal fun ReaderHeader(
             LyricsHeaderStyle.COMPACT -> {
                 if (book != null || solfa != null) {
                     FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = if (centered) Modifier else Modifier.fillMaxWidth(),
+                        // The chip sits at the end of the book's line; on a
+                        // narrow screen it wraps below the book.
+                        horizontalArrangement = if (centered) {
+                            Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+                        } else {
+                            Arrangement.SpaceBetween
+                        },
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
-                        if (book != null) BookLabel(book, metaColor)
+                        if (book != null) {
+                            BookLabel(book, metaColor, Modifier.padding(end = if (centered) 0.dp else 12.dp))
+                        }
                         if (solfa != null) SolfaChip(solfa, large = false, accentColor = accentColor)
                     }
                     Spacer(Modifier.height(8.dp))
@@ -162,30 +171,32 @@ internal fun ReaderHeader(
     }
 }
 
-/** "HOUBUNGLA": the book name, small, spaced capitals. */
+/** "HOUBUNGLA": the book name, small, lightly spaced capitals. */
 @Composable
-private fun BookLabel(book: String, color: Color) {
+private fun BookLabel(book: String, color: Color, modifier: Modifier = Modifier) {
     Text(
         text = book,
         fontSize = 13.5.sp,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 2.4.sp,
+        letterSpacing = 1.2.sp,
         color = color,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
     )
 }
 
-/** The sol-fa chip ("♪ Doh is C · m"): 28 dp beside the book in Compact, 36 dp on its own line. */
+/** The sol-fa chip ("♪ Doh is C · m"), outlined: 30 dp beside the book in Compact, 36 dp on its own line. */
 @Composable
 private fun SolfaChip(text: String, large: Boolean, accentColor: Color) {
     val icons = LocalAppIcons.current
-    val height = if (large) 36.dp else 28.dp
+    val height = if (large) 36.dp else 30.dp
+    val shape = RoundedCornerShape(height / 2)
     Row(
         modifier = Modifier
             .heightIn(min = height)
-            .clip(RoundedCornerShape(height / 2))
-            .background(accentColor.copy(alpha = 0.12f))
+            .clip(shape)
+            .border(1.25.dp, accentColor.copy(alpha = 0.36f), shape)
             .padding(horizontal = if (large) 14.dp else 11.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

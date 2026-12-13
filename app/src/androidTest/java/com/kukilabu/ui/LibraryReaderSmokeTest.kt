@@ -19,6 +19,7 @@ import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
+import com.kukilabu.ui.reader.READER_DOCK_TEST_TAG
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -114,7 +115,9 @@ class LibraryReaderSmokeTest {
         // After the lyrics: the next hymn's card with Next ›.
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(SECOND_HYMN_TITLE))
         composeRule.onNodeWithText(SECOND_HYMN_TITLE).assertIsDisplayed()
-        composeRule.onNode(hasText("Next") and hasClickAction()).performClick()
+        composeRule.onNode(hasText("Next") and hasClickAction())
+            .performScrollToAboveDock(composeRule, READER_DOCK_TEST_TAG)
+            .performClick()
 
         // The last hymn: the banner moves on and the card says the list is done.
         composeRule.waitUntilExactlyOneExists(hasText("$setlistName · 2 of 2"), TIMEOUT_MS)

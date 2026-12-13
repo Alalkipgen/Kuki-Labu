@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -158,30 +159,37 @@ fun AppNav(
                 // end with LocalDockInset of room and fade out beneath it.
                 val layoutDirection = LocalLayoutDirection.current
                 val dockInset = if (showTabs) padding.calculateBottomPadding() else 0.dp
+                // Each screen keeps clear of the status bar itself, so the
+                // lyrics page can run under it (and under the navigation bar)
+                // without the other screens moving as it opens or closes.
+                val statusBar = padding.calculateTopPadding()
+                val navBar = padding.calculateBottomPadding()
                 CompositionLocalProvider(LocalDockInset provides dockInset) {
                     NavHost(
                         navController = nav,
                         startDestination = Routes.LIBRARY,
                         modifier = Modifier.padding(
                             start = padding.calculateStartPadding(layoutDirection),
-                            top = padding.calculateTopPadding(),
                             end = padding.calculateEndPadding(layoutDirection),
-                            bottom = if (showTabs) 0.dp else padding.calculateBottomPadding(),
                         ),
                     ) {
                         composable(Routes.LIBRARY) {
-                            LibraryScreen(
-                                container,
-                                onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                                requestedBookId = requestedBook,
-                                onBookRequestHandled = { requestedBook = null },
-                            )
+                            ClearOfBars(top = statusBar) {
+                                LibraryScreen(
+                                    container,
+                                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                                    requestedBookId = requestedBook,
+                                    onBookRequestHandled = { requestedBook = null },
+                                )
+                            }
                         }
                         composable(
                             Routes.SEARCH,
                             deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
                         ) {
-                            SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                            ClearOfBars(top = statusBar) {
+                                SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                            }
                         }
                         composable(
                             Routes.FAVOURITES,
@@ -189,39 +197,47 @@ fun AppNav(
                         ) {
                             // The Saved tab: Favourites · Setlists · History; an open
                             // setlist shows inside it (see docs/DECISIONS.md).
-                            FavouritesScreen(
-                                container,
-                                onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                                onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
-                                onBrowseLibrary = { selectTab(Routes.LIBRARY) },
-                            )
+                            ClearOfBars(top = statusBar) {
+                                FavouritesScreen(
+                                    container,
+                                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                                    onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
+                                    onBrowseLibrary = { selectTab(Routes.LIBRARY) },
+                                )
+                            }
                         }
                         composable(Routes.SETTINGS) {
-                            SettingsScreen(
-                                container = container,
-                                settings = settings,
-                                onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
-                                onOpenBook = { bookId ->
-                                    requestedBook = bookId
-                                    selectTab(Routes.LIBRARY)
-                                },
-                            )
+                            ClearOfBars(top = statusBar) {
+                                SettingsScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
+                                    onOpenBook = { bookId ->
+                                        requestedBook = bookId
+                                        selectTab(Routes.LIBRARY)
+                                    },
+                                )
+                            }
                         }
                         composable(Routes.UI_STYLE_STUDIO) {
                             // Theme, with Customize inside it (see docs/DECISIONS.md).
-                            UiStyleStudioScreen(
-                                container = container,
-                                settings = settings,
-                                onBack = { nav.popBackStack() },
-                                onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
-                            )
+                            ClearOfBars(top = statusBar, bottom = navBar) {
+                                UiStyleStudioScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onBack = { nav.popBackStack() },
+                                    onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
+                                )
+                            }
                         }
                         composable(Routes.STYLE_CUSTOMIZER) {
-                            StyleCustomizerScreen(
-                                container = container,
-                                settings = settings,
-                                onBack = { nav.popBackStack() },
-                            )
+                            ClearOfBars(top = statusBar, bottom = navBar) {
+                                StyleCustomizerScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onBack = { nav.popBackStack() },
+                                )
+                            }
                         }
                         composable(
                             Routes.READER,
@@ -234,6 +250,7 @@ fun AppNav(
                             val bookId = backStack.arguments?.getString("bookId") ?: return@composable
                             val number = backStack.arguments?.getInt("number") ?: return@composable
                             val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
+                            // Edge to edge: the lyrics page pads its own bars.
                             ReaderScreen(
                                 container,
                                 settings,
@@ -435,4 +452,10 @@ private fun DockTabRow(
             }
         }
     }
+}
+
+/** A screen kept clear of the status bar and, when [bottom] is set, the navigation bar. */
+@Composable
+private fun ClearOfBars(top: Dp, bottom: Dp = 0.dp, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().padding(top = top, bottom = bottom)) { content() }
 }
