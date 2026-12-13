@@ -220,6 +220,11 @@ fun AppNav(
                                     popUpTo(Routes.READER) { inclusive = true }
                                 }
                             },
+                            onJumpToHymn = { b, n ->
+                                nav.navigate(Routes.reader(b, n)) {
+                                    popUpTo(Routes.READER) { inclusive = true }
+                                }
+                            },
                         )
                     }
                 }

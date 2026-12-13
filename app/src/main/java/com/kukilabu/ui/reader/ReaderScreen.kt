@@ -5,6 +5,11 @@ import android.content.ClipData
 import android.content.Intent
 import android.view.WindowManager
 import androidx.compose.foundation.background
+import com.kukilabu.ui.library.NumberPadSheet
+import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.SolfaLine
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -26,7 +31,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -50,32 +54,27 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -93,7 +92,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -109,10 +107,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.TitleCase
-import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.domain.LyricsPlayerDockStyle
-import com.kukilabu.domain.LyricsSolfaStyle
-import com.kukilabu.domain.LyricsTitleStyle
 import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
@@ -121,7 +116,6 @@ import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
-import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.share.LyricCardRenderer
@@ -203,6 +197,8 @@ class ReaderViewModel(
     private val key = EntryKey(bookId, number)
     val entry = MutableStateFlow<HymnEntry?>(null)
     val bookTitle = MutableStateFlow<String?>(null)
+    /** The hymn's book, for the go-to-number keypad (searches this book only). */
+    val book = MutableStateFlow<BookInfo?>(null)
     val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
@@ -235,8 +231,9 @@ class ReaderViewModel(
             entry.value = found
             load.value = ReaderLoad.Loaded
             try {
-                bookTitle.value = container.repository.books().first()
-                    .firstOrNull { it.id == bookId }?.title
+                val info = container.repository.books().first().firstOrNull { it.id == bookId }
+                book.value = info
+                bookTitle.value = info?.title
                 container.repository.recordView(key)
             } catch (e: CancellationException) {
                 throw e
@@ -284,6 +281,8 @@ fun ReaderScreen(
     setlistId: Long = -1L,
     onBack: () -> Unit,
     onOpenHymn: (String, Int) -> Unit,
+    /** Opens a hymn picked on the keypad; outside a setlist run, unlike prev/next. */
+    onJumpToHymn: (String, Int) -> Unit = onOpenHymn,
 ) {
     val vm: ReaderViewModel = viewModel(key = "$bookId/$number/$setlistId") {
         ReaderViewModel(container, bookId, number, setlistId)
@@ -291,6 +290,7 @@ fun ReaderScreen(
     val entry by vm.entry.collectAsStateWithLifecycle()
     val load by vm.load.collectAsStateWithLifecycle()
     val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
+    val book by vm.book.collectAsStateWithLifecycle()
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
@@ -298,8 +298,10 @@ fun ReaderScreen(
     var shareStudioLaunch by remember { mutableStateOf<ShareStudioLaunch?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
     var newSetlistName by remember { mutableStateOf("") }
-    var moreMenuOpen by remember { mutableStateOf(false) }
-    var readerBgOverride by remember { mutableStateOf<Color?>(null) }
+    var moreSheetOpen by remember { mutableStateOf(false) }
+    var readingSheetOpen by remember { mutableStateOf(false) }
+    var numberPadOpen by remember { mutableStateOf(false) }
+    val readerBgOverride = ReaderBackgrounds.getOrNull(settings.readerBackground)
 
     val listState = rememberLazyListState()
     val currentKey = EntryKey(bookId, number)
@@ -436,16 +438,12 @@ fun ReaderScreen(
 
     // Per-layout visual tokens across all 10 Lyrics Page UI Designs
     val isCenteredReader = readerLayout == ReaderLayoutVariant.CENTERED || readerLayout == ReaderLayoutVariant.STAGE_PRO
-    val isFlatHeader = style.surfaceKind == SurfaceKind.EDITORIAL_FLAT ||
-        readerLayout == ReaderLayoutVariant.BOOK_PAGE ||
-        readerLayout == ReaderLayoutVariant.MINIMAL_ZEN ||
-        readerLayout == ReaderLayoutVariant.MANUSCRIPT
     val isSplitCards = readerLayout == ReaderLayoutVariant.SPLIT_CARDS || readerLayout == ReaderLayoutVariant.APPLE_GLOW
     val isDropCap = readerLayout == ReaderLayoutVariant.EDITORIAL_DROP
 
-    val isDarkBgOverride = readerBgOverride == Color(0xFF0F172A)
+    val isDarkBgOverride = settings.readerBackground == NIGHT_BACKGROUND
     val readerCanvasModifier = if (readerBgOverride != null) {
-        Modifier.background(readerBgOverride!!)
+        Modifier.background(readerBgOverride)
     } else when (readerLayout) {
         ReaderLayoutVariant.SPOTIFY_FULL -> Modifier.background(
             Brush.verticalGradient(listOf(Color(0xFF1E3A8A), Color(0xFF172554), Color(0xFF0F172A))),
@@ -487,13 +485,6 @@ fun ReaderScreen(
         else -> FontWeight.Normal
     }
 
-    val actionPillShape: Shape = when (style.dockKind) {
-        DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
-        DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
-        DockKind.CYBER_CHAMFER -> CutCornerShape(10.dp)
-        DockKind.LINEAR_SLIM -> RoundedCornerShape(14.dp)
-        else -> RoundedCornerShape(24.dp)
-    }
     val headerCardShape = styleCardShape(style, style.cardRadius)
     val chorusShape = styleCardShape(style, style.cardRadius)
     val solfaPillShape: Shape = when (style.surfaceKind) {
@@ -509,248 +500,43 @@ fun ReaderScreen(
         else -> CircleShape
     }
 
-    Column(Modifier.fillMaxSize().then(readerCanvasModifier)) {
-        if (!focusMode) {
-            val smallerLabel = stringResource(R.string.reader_text_smaller)
-            val largerLabel = stringResource(R.string.reader_text_larger)
-            val addToSetlistLabel = stringResource(R.string.reader_add_to_setlist)
-            val shareLabel = stringResource(R.string.reader_share)
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                StyledCircleIconButton(
-                    icon = icons.arrowBack,
-                    contentDescription = stringResource(R.string.reader_back),
-                    onClick = onBack,
-                )
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 14.dp, end = 8.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TopBarNumberBadge(
-                        number = e.number,
-                        bookTitle = bookTitle,
-                        numberStyle = variants.lyricsNumberStyle,
-                        accentColor = lyricAccentColor,
-                        textColor = lyricTextColor,
-                        metaColor = lyricMetaColor,
-                    )
-                }
-                Box {
-                    if (style.brutalShadow != null) {
-                        Box(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .offset(x = 2.5.dp, y = 2.5.dp)
-                                .clip(actionPillShape)
-                                .background(style.brutalShadow),
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .applyGlassOrStyleSurface(
-                                style = style,
-                                shape = actionPillShape,
-                                fillColor = style.navBg,
-                                borderWidth = style.cardBorderWidth,
-                                borderColor = style.navBorder,
-                                cornerRadiusForClay = 20.dp,
-                            )
-                            .padding(horizontal = 4.dp, vertical = 1.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .clickable {
-                                    val next = (effectiveSizeSp.roundToInt() - 2).coerceIn(10, 40)
-                                    scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
-                                }
-                                .semantics { contentDescription = smallerLabel },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = "A−",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .clickable {
-                                    val next = (effectiveSizeSp.roundToInt() + 2).coerceIn(10, 40)
-                                    scope.launch { container.settingsStore.setCustomTextSizeSp(next) }
-                                }
-                                .semantics { contentDescription = largerLabel },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = "A+",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
-                        Box {
-                            IconButton(
-                                onClick = { moreMenuOpen = true },
-                                modifier = Modifier.size(34.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.MoreVert,
-                                    contentDescription = "More options",
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(19.dp),
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = moreMenuOpen,
-                                onDismissRequest = { moreMenuOpen = false },
-                                shape = styleCardShape(style, 16.dp),
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text(addToSetlistLabel, fontWeight = FontWeight.Medium) },
-                                    leadingIcon = {
-                                        Icon(icons.playlistAdd, contentDescription = null, modifier = Modifier.size(19.dp))
-                                    },
-                                    onClick = {
-                                        moreMenuOpen = false
-                                        setlistPickerOpen = true
-                                    },
-                                    modifier = Modifier.semantics { contentDescription = addToSetlistLabel },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("Share Lyric Card", fontWeight = FontWeight.Medium) },
-                                    leadingIcon = {
-                                        Icon(icons.share, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    },
-                                    onClick = {
-                                        moreMenuOpen = false
-                                        val defaultIds = allSelectableLines.take(2).map { it.id }
-                                        shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = defaultIds)
-                                    },
-                                    modifier = Modifier.semantics { contentDescription = shareLabel },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.reader_share_via)) },
-                                    onClick = {
-                                        moreMenuOpen = false
-                                        val intent = Intent(Intent.ACTION_SEND).apply {
-                                            type = "text/plain"
-                                            putExtra(Intent.EXTRA_TEXT, shareText)
-                                        }
-                                        context.startActivity(Intent.createChooser(intent, null))
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.reader_copy)) },
-                                    onClick = {
-                                        moreMenuOpen = false
-                                        scope.launch {
-                                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText)))
-                                        }
-                                    },
-                                )
-                                HorizontalDivider(
-                                    modifier = Modifier.padding(vertical = 4.dp),
-                                    thickness = 0.5.dp,
-                                    color = MaterialTheme.colorScheme.outlineVariant,
-                                )
-                                // Quick Theme Switcher inside 3-dots menu
-                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
-                                    Text(
-                                        text = "Theme",
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    val quickThemes = listOf(
-                                        "Light" to UiStyle.LIQUID_GLASS,
-                                        "Dark" to UiStyle.LINEAR_DARK,
-                                        "Sepia" to UiStyle.KINDLE_EINK,
-                                        "Aura" to UiStyle.IOS_AURA_PASTEL,
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                        quickThemes.forEach { (label, uiStyle) ->
-                                            val isSelected = settings.uiStyle == uiStyle
-                                            Surface(
-                                                shape = RoundedCornerShape(50),
-                                                color = if (isSelected) style.pillActiveBg else style.pillInactiveBg,
-                                                border = BorderStroke(
-                                                    width = 1.dp,
-                                                    color = if (isSelected) style.pillActiveBg else style.cardBorder,
-                                                ),
-                                                modifier = Modifier
-                                                    .clip(RoundedCornerShape(50))
-                                                    .clickable {
-                                                        readerBgOverride = null
-                                                        scope.launch { container.settingsStore.selectPresetStyle(uiStyle) }
-                                                    },
-                                            ) {
-                                                Text(
-                                                    text = label,
-                                                    fontSize = 11.sp,
-                                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                                    color = if (isSelected) style.pillActiveText else MaterialTheme.colorScheme.onSurface,
-                                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-                                                )
-                                            }
-                                        }
-                                    }
-                                    Spacer(Modifier.height(10.dp))
-                                    Text(
-                                        text = "Background Color",
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    val bgSwatches: List<Pair<Color?, Color>> = listOf(
-                                        null to style.canvasBg,
-                                        Color(0xFFE0F2FE) to Color(0xFFE0F2FE),
-                                        Color(0xFFEDE9FE) to Color(0xFFEDE9FE),
-                                        Color(0xFFFEF3C7) to Color(0xFFFEF3C7),
-                                        Color(0xFFDCFCE7) to Color(0xFFDCFCE7),
-                                        Color(0xFF0F172A) to Color(0xFF0F172A),
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        bgSwatches.forEach { (overrideVal, previewColor) ->
-                                            val active = readerBgOverride == overrideVal
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(24.dp)
-                                                    .clip(CircleShape)
-                                                    .background(previewColor)
-                                                    .border(
-                                                        width = if (active) 2.dp else 1.dp,
-                                                        color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                                                        shape = CircleShape,
-                                                    )
-                                                    .clickable { readerBgOverride = overrideVal },
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.height(4.dp))
-                                }
-                            }
-                        }
-                    }
+    val headerStyle = variants.lyricsHeaderStyle
+    val displayTitle = remember(e.text.title) { TitleCase.display(e.text.title) }
+    val numberGoToLabel = stringResource(R.string.reader_number_go_to, e.number)
+    val openNumberPad: () -> Unit = { numberPadOpen = true }
+    val showSetlistBanner = !focusMode && runState.current != null
+    // The bar turns into its pill once the title has scrolled under it.
+    var titleBottomPx by remember(bookId, number) { mutableIntStateOf(Int.MAX_VALUE) }
+    val headerIndex = if (showSetlistBanner) 1 else 0
+    val barCollapsed by remember(listState, headerIndex) {
+        derivedStateOf {
+            val first = listState.firstVisibleItemIndex
+            first > headerIndex || (first == headerIndex && listState.firstVisibleItemScrollOffset > titleBottomPx)
+        }
+    }
+    // Rough reading progress for the pill's line: items vary in height, so
+    // the visible ones stand in for the rest.
+    val readProgress: () -> Float = remember(listState) {
+        {
+            val layout = listState.layoutInfo
+            val visible = layout.visibleItemsInfo
+            when {
+                !listState.canScrollForward -> 1f
+                visible.isEmpty() -> 0f
+                else -> {
+                    val avg = visible.sumOf { it.size }.toFloat() / visible.size
+                    val scrolled = listState.firstVisibleItemIndex * avg + listState.firstVisibleItemScrollOffset
+                    val total = avg * layout.totalItemsCount - layout.viewportSize.height
+                    if (total <= 0f) 1f else (scrolled / total).coerceIn(0f, 1f)
                 }
             }
         }
+    }
 
+    Column(Modifier.fillMaxSize().then(readerCanvasModifier)) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
         Box(
-            Modifier.weight(1f).pointerInput(bookId, number) {
+            Modifier.fillMaxSize().pointerInput(bookId, number) {
                 val edgeFraction = 0.2f
                 val swipeThreshold = 96.dp.toPx()
                 coroutineScope {
@@ -781,9 +567,15 @@ fun ReaderScreen(
                 }
             },
         ) {
-            Column(Modifier.fillMaxSize()) {
-                if (!focusMode && runState.current != null) {
-                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                    // The floating top bar sits over the first 74 dp; focus
+                    // mode hides it, so the lyrics start near the top.
+                    contentPadding = PaddingValues(top = if (focusMode) 8.dp else ReaderTopBarHeight),
+                ) {
+                    if (showSetlistBanner) item {
+                    Box(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         Row(
                             Modifier
                                 .fillMaxWidth()
@@ -822,157 +614,28 @@ fun ReaderScreen(
                             }
                         }
                     }
-                }
+                    }
 
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
-                ) {
-                    // Editorial Minimalist Header (modular Title Style + compact Sol-fa Style)
+                    // The header: number (Classic), book, title, tune and sol-fa.
                     item {
-                        Spacer(Modifier.height(4.dp))
-                        val displayTitle = remember(e.text.title) { TitleCase.display(e.text.title) }
-                        val semanticTitle = "${e.number}. $displayTitle"
-                        val titleStyle = variants.lyricsTitleStyle
-                        val solfaStyle = variants.lyricsSolfaStyle
-                        val effectiveCenteredTitle = isCenteredReader || titleStyle == LyricsTitleStyle.CENTERED_CLASSIC
-
-                        when (titleStyle) {
-                            LyricsTitleStyle.EDITORIAL_CLEAN -> {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                                    horizontalAlignment = if (effectiveCenteredTitle) Alignment.CenterHorizontally else Alignment.Start,
-                                ) {
-                                    Text(
-                                        text = displayTitle,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL || readerLayout == ReaderLayoutVariant.SPOTIFY_FULL) FontWeight.Black else FontWeight.Bold,
-                                        color = lyricTextColor,
-                                        textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .semantics { text = AnnotatedString(semanticTitle) },
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    HorizontalDivider(
-                                        thickness = 0.75.dp,
-                                        color = lyricMetaColor.copy(alpha = 0.28f),
-                                    )
-                                }
-                            }
-                            LyricsTitleStyle.GRADIENT_BANNER -> {
-                                val bannerShape = styleCardShape(style, 14.dp)
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(bannerShape)
-                                        .background(
-                                            Brush.linearGradient(
-                                                listOf(
-                                                    lyricAccentColor.copy(alpha = if (style.isDark) 0.24f else 0.14f),
-                                                    lyricAccentColor.copy(alpha = if (style.isDark) 0.10f else 0.04f),
-                                                ),
-                                            ),
-                                        )
-                                        .border(1.dp, lyricAccentColor.copy(alpha = 0.28f), bannerShape)
-                                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                                ) {
-                                    Text(
-                                        text = displayTitle,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = lyricTextColor,
-                                        textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .semantics { text = AnnotatedString(semanticTitle) },
-                                    )
-                                }
-                            }
-                            LyricsTitleStyle.ACCENT_LEFT_BAR -> {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(IntrinsicSize.Min)
-                                        .padding(vertical = 2.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .width(3.5.dp)
-                                            .fillMaxHeight()
-                                            .clip(CircleShape)
-                                            .background(lyricAccentColor),
-                                    )
-                                    Spacer(Modifier.width(10.dp))
-                                    Text(
-                                        text = displayTitle,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = lyricTextColor,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .semantics { text = AnnotatedString(semanticTitle) },
-                                    )
-                                }
-                            }
-                            LyricsTitleStyle.CENTERED_CLASSIC -> {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) {
-                                    Text(
-                                        text = displayTitle,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        fontFamily = FontFamily.Serif,
-                                        fontWeight = FontWeight.Bold,
-                                        color = lyricTextColor,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .semantics { text = AnnotatedString(semanticTitle) },
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    Box(
-                                        modifier = Modifier
-                                            .width(44.dp)
-                                            .height(2.dp)
-                                            .clip(CircleShape)
-                                            .background(lyricAccentColor.copy(alpha = 0.65f)),
-                                    )
-                                }
-                            }
-                        }
-
                         val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
-                        val meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · ")
-                        if (meta.isNotEmpty()) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = meta,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = lyricMetaColor,
-                                textAlign = if (effectiveCenteredTitle) TextAlign.Center else TextAlign.Start,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-
                         val solfa = e.text.solfa
-                        if (settings.showSolfa && !solfa.isNullOrBlank()) {
-                            Spacer(Modifier.height(5.dp))
-                            val solfaText = stringResource(R.string.reader_solfa, solfa)
-                            val solfaSize = (textSize.value * 0.62f).coerceIn(11f, 15f).sp
-                            LyricsSolfaBar(
-                                solfaText = solfaText,
-                                solfaSize = solfaSize,
-                                solfaStyle = solfaStyle,
-                                noteIcon = icons.musicNote,
-                                accentColor = lyricAccentColor,
-                                metaColor = lyricMetaColor,
-                                isDark = style.isDark,
-                            )
-                        }
-                        Spacer(Modifier.height(10.dp))
+                        ReaderHeader(
+                            headerStyle = headerStyle,
+                            number = e.number,
+                            bookTitle = bookTitle,
+                            title = displayTitle,
+                            meta = listOfNotNull(tuneLabel, e.text.meter, e.text.scripture).joinToString(" · "),
+                            solfa = if (settings.showSolfa && !solfa.isNullOrBlank()) SolfaLine.display(solfa) else null,
+                            textSizeSp = effectiveSizeSp,
+                            centered = isCenteredReader,
+                            textColor = lyricTextColor,
+                            accentColor = lyricAccentColor,
+                            metaColor = lyricMetaColor,
+                            numberLabel = numberGoToLabel,
+                            onNumberClick = openNumberPad,
+                            onTitleBottom = { titleBottomPx = it },
+                        )
                     }
 
                     // Verses & Chorus rendered across all 10 ReaderLayoutVariant designs
@@ -1284,6 +947,24 @@ fun ReaderScreen(
                         Spacer(Modifier.height(24.dp))
                     }
                 }
+            }
+            if (!focusMode) {
+                ReaderTopBar(
+                    headerStyle = headerStyle,
+                    numberStyle = variants.lyricsNumberStyle,
+                    number = e.number,
+                    title = displayTitle,
+                    collapsed = barCollapsed,
+                    progress = readProgress,
+                    accentColor = lyricAccentColor,
+                    textColor = lyricTextColor,
+                    metaColor = lyricMetaColor,
+                    onBack = onBack,
+                    onNumberClick = openNumberPad,
+                    onOpenReading = { readingSheetOpen = true },
+                    onOpenMore = { moreSheetOpen = true },
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
             }
             if (focusMode) {
                 StyledCircleIconButton(
@@ -1670,264 +1351,66 @@ fun ReaderScreen(
             }
         }
     }
-}
 
+    if (readingSheetOpen) {
+        ReadingSheet(
+            settings = settings,
+            headerStyle = headerStyle,
+            onTextSize = { sp -> scope.launch { container.settingsStore.setCustomTextSizeSp(sp) } },
+            onLineStep = { step -> scope.launch { container.settingsStore.setLineHeightStep(step) } },
+            onHeaderStyle = { chosen ->
+                scope.launch { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
+            },
+            onTheme = { theme -> scope.launch { container.settingsStore.selectPresetStyle(theme) } },
+            onBackground = { index -> scope.launch { container.settingsStore.setReaderBackground(index) } },
+            onShowSolfa = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
+            onDismiss = { readingSheetOpen = false },
+        )
+    }
 
-@Composable
-private fun TopBarNumberBadge(
-    number: Int,
-    bookTitle: String?,
-    numberStyle: LyricsNumberStyle,
-    accentColor: Color,
-    textColor: Color,
-    metaColor: Color,
-) {
-    val style = LocalAppStyle.current
-    val paddedNum = number.toString().padStart(2, '0')
-    val cleanBook = bookTitle?.takeIf { it.isNotBlank() }
+    if (moreSheetOpen) {
+        MoreSheet(
+            number = e.number,
+            title = displayTitle,
+            bookTitle = bookTitle,
+            onAddToSetlist = { setlistPickerOpen = true },
+            onLyricCard = {
+                shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = allSelectableLines.take(2).map { it.id })
+            },
+            onShare = {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                context.startActivity(Intent.createChooser(intent, null))
+            },
+            onCopy = {
+                scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText))) }
+            },
+            onDismiss = { moreSheetOpen = false },
+        )
+    }
 
-    when (numberStyle) {
-        LyricsNumberStyle.GLASS_PILL -> {
-            val pillShape = RoundedCornerShape(50)
-            Row(
-                modifier = Modifier
-                    .clip(pillShape)
-                    .background(style.navBg)
-                    .border(1.dp, style.navBorder, pillShape)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "#$number",
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = accentColor,
-                    maxLines = 1,
-                )
-                if (cleanBook != null) {
-                    Text(
-                        text = " · $cleanBook",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = metaColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+    if (numberPadOpen) {
+        // This book only: the keypad hides its book tabs for a single book.
+        val padBook = book ?: BookInfo(bookId, bookTitle ?: bookId, null, "", 0)
+        NumberPadSheet(
+            books = listOf(padBook),
+            initialBookId = padBook.id,
+            hymnsInBook = { id -> container.repository.hymnsInBook(id) },
+            onDismiss = { numberPadOpen = false },
+            onOpen = { pickedBook, picked ->
+                numberPadOpen = false
+                if (pickedBook != bookId || picked != number) {
+                    autoScrollRunning = false
+                    countdownSec = 0
+                    onJumpToHymn(pickedBook, picked)
                 }
-            }
-        }
-        LyricsNumberStyle.SOLID_ACCENT -> {
-            val pillShape = RoundedCornerShape(50)
-            Row(
-                modifier = Modifier
-                    .clip(pillShape)
-                    .background(style.pillActiveBg)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "#$number",
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = style.pillActiveText,
-                    maxLines = 1,
-                )
-                if (cleanBook != null) {
-                    Text(
-                        text = " · $cleanBook",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = style.pillActiveText.copy(alpha = 0.85f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-        LyricsNumberStyle.SWISS_MONO -> {
-            val stampShape = RoundedCornerShape(4.dp)
-            Row(
-                modifier = Modifier
-                    .clip(stampShape)
-                    .background(style.cardBg)
-                    .border(1.25.dp, accentColor.copy(alpha = 0.7f), stampShape)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "[ $paddedNum ]",
-                    fontSize = 12.sp,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Black,
-                    color = accentColor,
-                    maxLines = 1,
-                )
-                if (cleanBook != null) {
-                    Spacer(Modifier.width(5.dp))
-                    Text(
-                        text = cleanBook.uppercase(),
-                        fontSize = 10.sp,
-                        letterSpacing = 0.6.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = textColor.copy(alpha = 0.8f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-        LyricsNumberStyle.MINIMAL_SLASH -> {
-            Row(
-                modifier = Modifier.padding(horizontal = 2.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = paddedNum,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Black,
-                    color = accentColor,
-                    maxLines = 1,
-                )
-                if (cleanBook != null) {
-                    Text(
-                        text = " / $cleanBook",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = metaColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
+            },
+        )
     }
 }
 
-@Composable
-private fun LyricsSolfaBar(
-    solfaText: String,
-    solfaSize: androidx.compose.ui.unit.TextUnit,
-    solfaStyle: LyricsSolfaStyle,
-    noteIcon: androidx.compose.ui.graphics.vector.ImageVector,
-    accentColor: Color,
-    metaColor: Color,
-    isDark: Boolean,
-) {
-    when (solfaStyle) {
-        LyricsSolfaStyle.RIGHT_WHISPER -> {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = noteIcon,
-                    contentDescription = null,
-                    tint = accentColor.copy(alpha = 0.8f),
-                    modifier = Modifier.size(12.dp),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = solfaText,
-                    fontSize = solfaSize,
-                    lineHeight = (solfaSize.value * 1.25f).sp,
-                    fontStyle = FontStyle.Italic,
-                    fontWeight = FontWeight.Medium,
-                    color = metaColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        LyricsSolfaStyle.DARK_MICRO_CHIP -> {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(if (isDark) Color(0xFF1E293B) else Color(0xFF0F172A))
-                        .padding(horizontal = 9.dp, vertical = 2.5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = noteIcon,
-                        contentDescription = null,
-                        tint = Color(0xFF93C5FD),
-                        modifier = Modifier.size(11.dp),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = solfaText,
-                        fontSize = solfaSize,
-                        lineHeight = (solfaSize.value * 1.2f).sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFFF8FAFC),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-        LyricsSolfaStyle.CENTERED_QUOTE -> {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.width(18.dp).height(1.dp).background(accentColor.copy(alpha = 0.35f)))
-                Spacer(Modifier.width(6.dp))
-                Icon(
-                    imageVector = noteIcon,
-                    contentDescription = null,
-                    tint = accentColor.copy(alpha = 0.8f),
-                    modifier = Modifier.size(11.dp),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = solfaText,
-                    fontSize = solfaSize,
-                    lineHeight = (solfaSize.value * 1.25f).sp,
-                    fontFamily = FontFamily.Serif,
-                    fontStyle = FontStyle.Italic,
-                    color = metaColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.width(6.dp))
-                Box(Modifier.width(18.dp).height(1.dp).background(accentColor.copy(alpha = 0.35f)))
-            }
-        }
-        LyricsSolfaStyle.LEFT_MONO_BAR -> {
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
-                        .height(14.dp)
-                        .clip(CircleShape)
-                        .background(accentColor),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = solfaText,
-                    fontSize = solfaSize,
-                    lineHeight = (solfaSize.value * 1.25f).sp,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Medium,
-                    color = metaColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LyricsMusicPlayerDock(
     dockStyle: LyricsPlayerDockStyle,

@@ -44,6 +44,35 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun lyricsHeaderDefaultsToCompactAndOldOverridesStillParse() {
+        assertEquals(LyricsHeaderStyle.COMPACT, UiVariantOverrides().lyricsHeaderStyle)
+        // Saved before the lyrics header existed, with the title and
+        // sol-fa styles the Customizer no longer offers.
+        val old = VariantCodec.parseOverrides(
+            """{"lyricsTitleStyle":"GRADIENT_BANNER","lyricsSolfaStyle":"LEFT_MONO_BAR","lyricsNumberStyle":"SWISS_MONO"}""",
+        )
+        assertEquals(LyricsHeaderStyle.COMPACT, old.lyricsHeaderStyle)
+        assertEquals(LyricsTitleStyle.GRADIENT_BANNER, old.lyricsTitleStyle)
+        assertEquals(LyricsNumberStyle.SWISS_MONO, old.lyricsNumberStyle)
+        val classic = UiVariantOverrides(lyricsHeaderStyle = LyricsHeaderStyle.CLASSIC)
+        assertEquals(classic, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(classic)))
+    }
+
+    @Test
+    fun aPresetThemeKeepsOnlyTheReadingChoices() {
+        val custom = UiVariantOverrides(
+            accentColor = AccentColorVariant.VIOLET,
+            lyricsNumberStyle = LyricsNumberStyle.SOLID_ACCENT,
+            lyricsHeaderStyle = LyricsHeaderStyle.COMFORTABLE,
+        )
+        assertEquals(
+            UiVariantOverrides(lyricsHeaderStyle = LyricsHeaderStyle.COMFORTABLE),
+            custom.readerChoicesOnly(),
+        )
+        assertFalse(UiVariantOverrides(accentColor = AccentColorVariant.TEAL).readerChoicesOnly().hasCustomizations())
+    }
+
+    @Test
     fun malformedJsonFallsBackSafely() {
         assertEquals(UiVariantOverrides(), VariantCodec.parseOverrides("{bad json"))
         assertEquals(emptyList<SavedCustomTheme>(), VariantCodec.parseSavedThemes("not-a-list"))

@@ -478,3 +478,39 @@ docs/PLAN.md §2.
   (D-36). Tests: `ReadingFormatTest`; the instrumented
   `SettingsScreenTest` (a line spacing button changes the Preview;
   Reset keeps favourites, setlists and history).
+- **D-45 (2026-12-14)** Reader redesign, step 1 of 3: the top of the
+  lyrics page (owner decision; the owner's mockup package and his
+  recommendations). A floating top bar ← · number ▾ · Aa · ⋮
+  replaces the old row and its overflow menu; when the title
+  scrolls under it, it turns into a glass pill with a smaller number,
+  the title and a reading-progress line. **Customize › Lyrics** now
+  starts with **Lyrics header** — Compact (default), Comfortable or
+  Classic (`LyricsHeaderStyle`, stored with the other overrides) —
+  and the **Top Bar Number** card shows only for Compact and
+  Comfortable (Classic puts the number in the header). The Title
+  Style and Sol-fa Style cards are gone: the header decides both, so
+  the combinations to check drop from 192 to 9. Their enum fields
+  stay in `UiVariantOverrides`, unused, so stored settings still
+  parse. **Tapping the number** (Classic: the big number or the
+  collapsed "2 · Title" pill) opens the Library's go-to-number
+  keypad with only this hymn's book, so its book tabs are hidden;
+  the keypad already says "No hymn N". The picked hymn replaces the
+  current one on the back stack (a keypad jump leaves a setlist
+  run); picking the same number just closes it. **Aa** opens one
+  Reading sheet: text size, line spacing, header, theme, background
+  and Show sol-fa. The theme cards are the app-wide presets (picking
+  one keeps the lyrics header choice); the background tint
+  (`reader_background`, Auto · Sky · Lavender · Cream · Mint ·
+  Night) is the lyrics page's own and is not reset by a theme
+  change. **⋮** opens a sheet with Add to setlist · Lyric card ·
+  Share · Copy. The sol-fa shows as a chip, "Doh is E♭ · m"
+  (`domain/SolfaLine.kt` reads the books' many spellings; a line
+  that is not a key is shown as written). The ten lyrics page
+  layouts stay; the remaining items in the package — verse badges,
+  the chorus card that folds after its first time with a "Repeat
+  chorus in full" switch, the source line, the new dock with
+  auto-scroll controls, the setlist banner and the share sheets —
+  follow in steps 2 and 3. Tests: `SolfaLineTest`,
+  `UiVariantModelsTest`; the instrumented `ReaderTopBarTest`
+  (number → keypad → jump within the book; Aa → Reading sheet);
+  `ReaderSolfaTest` now looks for the chip.
