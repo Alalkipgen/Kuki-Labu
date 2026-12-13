@@ -108,7 +108,7 @@ data class AppIconSet(
     val search: ImageVector,
     val favourites: ImageVector,
     val favouriteBorder: ImageVector,
-    /** The Saved tab (favourites, setlists, collections, history). */
+    /** The Saved tab (favourites, setlists, history). */
     val saved: ImageVector,
     val settings: ImageVector,
     val arrowBack: ImageVector,

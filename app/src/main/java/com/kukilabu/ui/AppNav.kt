@@ -57,7 +57,6 @@ import com.kukilabu.ui.favourites.FavouritesScreen
 import com.kukilabu.ui.library.LibraryScreen
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.search.SearchScreen
-import com.kukilabu.ui.setlists.SetlistDetailScreen
 import com.kukilabu.ui.settings.FontStudioScreen
 import com.kukilabu.ui.settings.SettingsScreen
 import com.kukilabu.ui.settings.StyleCustomizerScreen
@@ -83,8 +82,6 @@ object Routes {
     const val UI_STYLE_STUDIO = "settings/ui-style-studio"
     const val STYLE_CUSTOMIZER = "settings/style-customizer"
     const val FONT_STUDIO = "settings/font-studio"
-    const val SETLIST = "setlist/{setlistId}"
-    fun setlist(setlistId: Long) = "setlist/$setlistId"
     const val READER = "reader/{bookId}/{number}?setlistId={setlistId}"
     fun reader(bookId: String, number: Int, setlistId: Long? = null) =
         if (setlistId != null) "reader/$bookId/$number?setlistId=$setlistId" else "reader/$bookId/$number"
@@ -114,6 +111,14 @@ fun AppNav(
     val entry by nav.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
     val showTabs = currentRoute in tabs.map { it.route }
+    // Switching tabs keeps each tab's own state (scroll, segment) for when it comes back.
+    val selectTab: (String) -> Unit = { route ->
+        nav.navigate(route) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
     val style = LocalAppStyle.current
     val backdropHazeState = rememberHazeState()
 
@@ -136,13 +141,7 @@ fun AppNav(
                             hazeState = backdropHazeState,
                             tabs = tabs,
                             currentRoute = currentRoute,
-                            onSelectTab = { route ->
-                                nav.navigate(route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onSelectTab = selectTab,
                         )
                     }
                 },
@@ -159,18 +158,6 @@ fun AppNav(
                         )
                     }
                     composable(
-                        Routes.SETLIST,
-                        arguments = listOf(navArgument("setlistId") { type = NavType.LongType }),
-                    ) { backStack ->
-                        val setlistId = backStack.arguments?.getLong("setlistId") ?: return@composable
-                        SetlistDetailScreen(
-                            container,
-                            setlistId,
-                            onBack = { nav.popBackStack() },
-                            onPlayEntry = { b, n -> nav.navigate(Routes.reader(b, n, setlistId)) },
-                        )
-                    }
-                    composable(
                         Routes.SEARCH,
                         deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
                     ) {
@@ -180,11 +167,13 @@ fun AppNav(
                         Routes.FAVOURITES,
                         deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
                     ) {
-                        // The Saved tab (D-40): favourites, setlists, collections, history.
+                        // The Saved tab: Favourites · Setlists · History; an open
+                        // setlist shows inside it (see docs/DECISIONS.md).
                         FavouritesScreen(
                             container,
                             onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                            onOpenSetlist = { id -> nav.navigate(Routes.setlist(id)) },
+                            onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
+                            onBrowseLibrary = { selectTab(Routes.LIBRARY) },
                         )
                     }
                     composable(Routes.SETTINGS) {

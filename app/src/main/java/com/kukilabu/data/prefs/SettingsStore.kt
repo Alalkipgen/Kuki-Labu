@@ -14,8 +14,8 @@ import com.kukilabu.domain.SavedCustomTheme
 import com.kukilabu.domain.SongCollection
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
-import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 enum class UiStyle(val label: String, val subtitle: String) {
@@ -146,6 +146,7 @@ class SettingsStore(private val context: Context) {
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
         val perSongAutoScroll = stringPreferencesKey("per_song_auto_scroll")
         val collections = stringPreferencesKey("collections")
+        val collectionsMoved = booleanPreferencesKey("collections_moved_to_setlists")
         val variantOverrides = stringPreferencesKey("ui_variant_overrides")
         val savedCustomThemes = stringPreferencesKey("saved_custom_themes")
     }
@@ -300,24 +301,18 @@ class SettingsStore(private val context: Context) {
             p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(current)
         }
 
-    suspend fun createCollection(name: String) =
-        context.dataStore.edit { p ->
-            val current = CollectionsCodec.parse(p[Keys.collections])
-            val nextId = "c${System.currentTimeMillis()}"
-            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.create(current, name, nextId))
-        }
+    /**
+     * The stored collections still waiting to be folded into setlists
+     * (see docs/DECISIONS.md), or empty once the move is done. The stored
+     * collections themselves are never deleted.
+     */
+    suspend fun collectionsToMove(): List<SongCollection> {
+        val p = context.dataStore.data.first()
+        return if (p[Keys.collectionsMoved] == true) emptyList() else CollectionsCodec.parse(p[Keys.collections])
+    }
 
-    suspend fun deleteCollection(id: String) =
-        context.dataStore.edit { p ->
-            val current = CollectionsCodec.parse(p[Keys.collections])
-            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.delete(current, id))
-        }
-
-    suspend fun toggleCollectionEntry(collectionId: String, key: EntryKey) =
-        context.dataStore.edit { p ->
-            val current = CollectionsCodec.parse(p[Keys.collections])
-            p[Keys.collections] = CollectionsCodec.serialize(CollectionsCodec.toggleEntry(current, collectionId, key))
-        }
+    suspend fun markCollectionsMoved() =
+        context.dataStore.edit { it[Keys.collectionsMoved] = true }
 
     suspend fun recordRecentSearch(query: String) =
         context.dataStore.edit { p ->

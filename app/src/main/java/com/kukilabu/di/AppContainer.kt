@@ -132,6 +132,26 @@ class AppContainer(context: Context) {
                 e.message ?: e.javaClass.simpleName
             }
             _startup.value = StartupState.Ready(error)
+            moveCollectionsToSetlists()
+        }
+    }
+
+    /**
+     * Collections were folded into setlists (see docs/DECISIONS.md): once,
+     * each stored collection is merged into the setlist with its name. The
+     * merge skips hymns already there, so a move cut short is finished on
+     * the next start; the flag is set only after every collection is in.
+     * A failure leaves the collections stored and is retried next start.
+     */
+    private suspend fun moveCollectionsToSetlists() {
+        try {
+            val pending = settingsStore.collectionsToMove()
+            pending.forEach { repository.mergeIntoSetlist(it.name, it.entries) }
+            if (pending.isNotEmpty()) settingsStore.markCollectionsMoved()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Kept for the next start; the stored collections are untouched.
         }
     }
 
