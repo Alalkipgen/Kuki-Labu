@@ -2,7 +2,9 @@ package com.kukilabu.ui
 
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
@@ -81,7 +84,7 @@ class LibraryReaderSmokeTest {
     }
 
     @Test
-    fun setlistRun_exposesCurrentNextAdvanceAndTerminalState() {
+    fun setlistRun_showsBannerNextCardAndFinish() {
         val setlistName = "Run mode ${System.currentTimeMillis()}"
 
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
@@ -105,12 +108,19 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasText(SECOND_HYMN_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Play").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 1 of 2"), TIMEOUT_MS)
-        composeRule.onNodeWithText("Next: $SECOND_HYMN_TITLE").assertIsDisplayed()
-        composeRule.onNodeWithText("Advance").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Setlist item 2 of 2"), TIMEOUT_MS)
-        composeRule.onNodeWithText("End of setlist").assertIsDisplayed()
-        composeRule.onNodeWithText("Complete").assertIsDisplayed()
+        composeRule.waitUntilExactlyOneExists(hasText("$setlistName · 1 of 2"), TIMEOUT_MS)
+        composeRule.onNodeWithText("Exit").assertIsDisplayed()
+
+        // After the lyrics: the next hymn's card with Next ›.
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(SECOND_HYMN_TITLE))
+        composeRule.onNodeWithText(SECOND_HYMN_TITLE).assertIsDisplayed()
+        composeRule.onNode(hasText("Next") and hasClickAction()).performClick()
+
+        // The last hymn: the banner moves on and the card says the list is done.
+        composeRule.waitUntilExactlyOneExists(hasText("$setlistName · 2 of 2"), TIMEOUT_MS)
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Setlist finished"))
+        composeRule.onNodeWithText("Setlist finished").assertIsDisplayed()
+        composeRule.onNode(hasText("Done") and hasClickAction()).assertIsDisplayed()
     }
 
     /** A Library list row (not the Continue card or a recent chip) showing [title]. */

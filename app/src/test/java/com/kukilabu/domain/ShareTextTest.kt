@@ -110,4 +110,28 @@ class ShareTextTest {
         )
         assertEquals("3. River Song (Sample)\n\nFlow on, flow on, evermore,", text)
     }
+
+    @Test fun sectionsListVerseOneThenChorusThenTheRestOnce() {
+        val sections = ShareText.sections(
+            entry(
+                listOf(listOf("One a", "One b"), emptyList(), listOf("Three")),
+                chorusAfterEachVerse = true,
+            ),
+        )
+        assertEquals(
+            listOf(
+                ShareText.Section(1, listOf("One a", "One b")),
+                ShareText.Section(null, listOf("Flow on, flow on, evermore,")),
+                ShareText.Section(3, listOf("Three")),
+            ),
+            sections,
+        )
+    }
+
+    @Test fun sectionsWithoutChorusAreTheVerses() {
+        assertEquals(
+            listOf(ShareText.Section(1, listOf("A")), ShareText.Section(2, listOf("B"))),
+            ShareText.sections(entry(listOf(listOf("A"), listOf("B")), chorus = null)),
+        )
+    }
 }

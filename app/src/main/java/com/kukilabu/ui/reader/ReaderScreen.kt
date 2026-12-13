@@ -3,16 +3,10 @@ package com.kukilabu.ui.reader
 import android.app.Activity
 import android.content.ClipData
 import android.content.Intent
+import android.os.Build
 import android.view.WindowManager
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import com.kukilabu.domain.SourceLine
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.platform.LocalDensity
-import com.kukilabu.ui.library.NumberPadSheet
-import com.kukilabu.domain.model.BookInfo
-import com.kukilabu.domain.SolfaLine
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -20,32 +14,15 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.interaction.DragInteraction
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.Surface
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,32 +33,35 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -89,6 +69,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
@@ -109,29 +92,27 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
-import com.kukilabu.domain.TitleCase
-import com.kukilabu.domain.LyricsPlayerDockStyle
-import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
+import com.kukilabu.domain.SolfaLine
+import com.kukilabu.domain.SourceLine
+import com.kukilabu.domain.TitleCase
+import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
-import com.kukilabu.ui.components.StyledDialogSurface
-import com.kukilabu.ui.components.StyledSlider
+import com.kukilabu.ui.library.NumberPadSheet
+import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardRenderer
-import com.kukilabu.ui.share.MAX_SPOTIFY_SHARE_LINES
-import com.kukilabu.ui.share.SelectableLyricLine
-import com.kukilabu.ui.share.SpotifyLyricShareDialog
-import com.kukilabu.ui.theme.DockKind
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -140,17 +121,29 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.math.roundToInt
 
-private data class ShareStudioLaunch(
-    val initialSelectedIds: List<Int>,
-    val startAtPreview: Boolean = false,
-)
+/**
+ * A soft accent wash behind the verse or chorus whose sheet is open,
+ * drawn a little past its bounds so nothing moves.
+ */
+private fun Modifier.sectionHighlight(on: Boolean, color: Color): Modifier =
+    if (!on) {
+        this
+    } else {
+        drawBehind {
+            val inset = 10.dp.toPx()
+            drawRoundRect(
+                color = color.copy(alpha = 0.10f),
+                topLeft = Offset(-inset, -inset),
+                size = Size(size.width + inset * 2, size.height + inset * 2),
+                cornerRadius = CornerRadius(22.dp.toPx()),
+            )
+        }
+    }
 
 private fun Modifier.sectionLongPress(onLongPress: () -> Unit): Modifier =
     pointerInput(onLongPress) {
@@ -215,6 +208,13 @@ class ReaderViewModel(
 
     val load = MutableStateFlow<ReaderLoad>(ReaderLoad.Loading)
 
+    /** Every book, for the book names on the setlist's next card. */
+    val books: StateFlow<List<BookInfo>> = container.repository.books()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The hymns before and after this one (in the setlist during a run), for the dock's ‹ n and n ›. */
+    val neighbours = MutableStateFlow<Pair<EntryKey?, EntryKey?>>(null to null)
+
     init {
         viewModelScope.launch {
             // A missing hymn or a failed read used to leave "Loading…" on
@@ -243,13 +243,18 @@ class ReaderViewModel(
             } catch (_: Exception) {
                 // The book title and history are extras: the hymn is already on screen.
             }
+            try {
+                neighbours.value = neighbour(-1) to neighbour(1)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Without them the dock shows plain ‹ and ›; swipes still look them up.
+            }
         }
     }
 
-    fun toggleFavourite() {
-        viewModelScope.launch {
-            container.repository.setFavourite(key, !isFavourite.value)
-        }
+    fun setFavourite(favourite: Boolean) {
+        viewModelScope.launch { container.repository.setFavourite(key, favourite) }
     }
 
     fun addToSetlist(setlistId: Long) {
@@ -297,10 +302,14 @@ fun ReaderScreen(
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
+    val neighbours by vm.neighbours.collectAsStateWithLifecycle()
+    val books by vm.books.collectAsStateWithLifecycle()
     var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
-    var shareStudioLaunch by remember { mutableStateOf<ShareStudioLaunch?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
-    var newSetlistName by remember { mutableStateOf("") }
+    // The part of the hymn (an index into its sections) whose long-press sheet is open.
+    var verseSheetFor by remember { mutableStateOf<Int?>(null) }
+    var lyricCardFor by remember { mutableStateOf<Int?>(null) }
+    val snackbar = remember { SnackbarHostState() }
     var moreSheetOpen by remember { mutableStateOf(false) }
     var readingSheetOpen by remember { mutableStateOf(false) }
     var numberPadOpen by remember { mutableStateOf(false) }
@@ -311,15 +320,16 @@ fun ReaderScreen(
     val songKey = AutoScrollMath.songKey(bookId, number)
     val savedDuration = settings.perSongAutoScrollSec[songKey] ?: settings.autoScrollDurationSec
     var durationSec by remember(songKey, savedDuration) { mutableIntStateOf(savedDuration) }
-    var autoScrollOpen by remember(songKey) { mutableStateOf(false) }
     var autoScrollRunning by remember(songKey) { mutableStateOf(false) }
+    // Started and not yet finished: paused, the dock offers "Resume · m:ss".
+    var autoScrollActive by remember(songKey) { mutableStateOf(false) }
     var countdownSec by remember(songKey) { mutableIntStateOf(0) }
-    var speedMultiplier by remember(songKey) { mutableFloatStateOf(1.0f) }
     var focusMode by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
+    val resources = LocalResources.current
 
     DisposableEffect(settings.keepScreenOn, autoScrollRunning) {
         val window = (context as? Activity)?.window
@@ -338,7 +348,7 @@ fun ReaderScreen(
         }
     }
 
-    LaunchedEffect(autoScrollRunning, durationSec, speedMultiplier) {
+    LaunchedEffect(autoScrollRunning, durationSec) {
         if (!autoScrollRunning) return@LaunchedEffect
         while (countdownSec > 0 && isActive) {
             delay(1_000L)
@@ -351,6 +361,7 @@ fun ReaderScreen(
             lastFrameNanos = nowNanos
             if (!listState.canScrollForward) {
                 autoScrollRunning = false
+                autoScrollActive = false
                 break
             }
             val layout = listState.layoutInfo
@@ -362,7 +373,7 @@ fun ReaderScreen(
             }
             val estimatedTotal = (avgItemHeight * layout.totalItemsCount - layout.viewportSize.height)
                 .coerceAtLeast(1200f)
-            val pxPerSec = AutoScrollMath.pixelsPerSecond(estimatedTotal, durationSec, speedMultiplier)
+            val pxPerSec = AutoScrollMath.pixelsPerSecond(estimatedTotal, durationSec)
             if (pxPerSec > 0f && dtSec > 0f) {
                 listState.scrollBy(pxPerSec * dtSec)
             }
@@ -377,55 +388,79 @@ fun ReaderScreen(
     val textSize = effectiveSizeSp.sp
     val lineHeight = (effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val chorusLabelText = stringResource(R.string.reader_chorus)
-    val shareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
     val runState = SetlistRun.state(setlistEntries, currentKey)
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
     }
     val shareSectionLabel = stringResource(R.string.reader_share_section)
+    // Verse 1, the chorus, verse 2… — what the verse and lyric card sheets share.
+    val sectionParts = remember(e) { com.kukilabu.domain.ShareText.sections(e) }
+    val lyricSections = sectionParts.map { part ->
+        LyricSection(part.verse?.let { stringResource(R.string.reader_verse, it) } ?: chorusLabelText, part.lines)
+    }
+    val chorusSection = sectionParts.indexOfFirst { it.verse == null }
 
-    // Flatten all hymn lines for Spotify-style 1–5 line selector
-    val allSelectableLines = remember(e, chorusLabelText) {
-        val out = mutableListOf<SelectableLyricLine>()
-        var nextId = 0
-        e.text.verses.forEachIndexed { idx, stanza ->
-            val vLabel = "Verse ${idx + 1}"
-            stanza.forEach { line ->
-                out.add(SelectableLyricLine(nextId++, vLabel, line))
-            }
-            if (idx == 0 && e.text.chorus != null) {
-                e.text.chorus.forEach { line ->
-                    out.add(SelectableLyricLine(nextId++, chorusLabelText, line))
-                }
-            }
+    fun showMessage(message: String, action: String? = null, onAction: () -> Unit = {}) {
+        scope.launch {
+            snackbar.currentSnackbarData?.dismiss()
+            val result = snackbar.showSnackbar(message, actionLabel = action, duration = SnackbarDuration.Short)
+            if (result == SnackbarResult.ActionPerformed) onAction()
         }
-        out
     }
 
-    fun launchShareForSection(sectionLabel: String) {
-        val ids = allSelectableLines
-            .filter { it.sectionLabel == sectionLabel }
-            .take(MAX_SPOTIFY_SHARE_LINES)
-            .map { it.id }
-        shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = ids, startAtPreview = false)
+    val copiedLabel = stringResource(R.string.reader_copied)
+    fun copyText(text: String) {
+        scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", text))) }
+        // Android 13 and later confirm a copy themselves.
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) showMessage(copiedLabel)
+    }
+
+    fun shareText(text: String) {
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        context.startActivity(Intent.createChooser(intent, null))
+    }
+
+    fun sectionText(section: LyricSection): String =
+        com.kukilabu.domain.ShareText.section(e, bookTitle, section.label, section.lines) + "\n\n— Kuki Labu"
+
+    val favAddedLabel = stringResource(R.string.reader_fav_added)
+    val favRemovedLabel = stringResource(R.string.favourites_removed)
+    val undoLabel = stringResource(R.string.undo)
+    val toggleFavourite: () -> Unit = {
+        val nowFavourite = !fav
+        vm.setFavourite(nowFavourite)
+        showMessage(if (nowFavourite) favAddedLabel else favRemovedLabel, undoLabel) { vm.setFavourite(!nowFavourite) }
     }
 
     val goTo: (Int) -> Unit = { delta ->
         autoScrollRunning = false
+        autoScrollActive = false
         countdownSec = 0
         scope.launch { vm.neighbour(delta)?.let { onOpenHymn(it.bookId, it.number) } }
     }
 
-    val toggleAutoScrollPlay: () -> Unit = {
-        if (autoScrollRunning && countdownSec > 0) {
-            countdownSec = 0
-        } else if (autoScrollRunning) {
-            autoScrollRunning = false
-        } else {
-            countdownSec = settings.autoScrollDelaySec
+    // ▶ starts from here after the countdown (from the top when the end
+    // is already in view); after a pause it resumes at once.
+    val playAutoScroll: () -> Unit = {
+        if (autoScrollActive) {
             autoScrollRunning = true
+        } else {
+            scope.launch {
+                if (!listState.canScrollForward) listState.scrollToItem(0)
+                countdownSec = settings.autoScrollDelaySec
+                autoScrollActive = true
+                autoScrollRunning = true
+            }
         }
+    }
+    val pauseAutoScroll: () -> Unit = {
+        autoScrollRunning = false
+        countdownSec = 0
     }
 
     val adjustDuration: (Int) -> Unit = { deltaSec ->
@@ -445,6 +480,12 @@ fun ReaderScreen(
     val isDropCap = readerLayout == ReaderLayoutVariant.EDITORIAL_DROP
 
     val isDarkBgOverride = settings.readerBackground == NIGHT_BACKGROUND
+    // Light text on a dark page: Night, the dark layouts, or a dark theme.
+    val lyricsOnDark = isDarkBgOverride || (
+        readerBgOverride == null && readerLayout != ReaderLayoutVariant.MANUSCRIPT &&
+            (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO || style.isDark)
+        )
+    val setlistName = allSetlists.firstOrNull { it.id == setlistId }?.name ?: stringResource(R.string.setlists_title)
     val readerCanvasModifier = if (readerBgOverride != null) {
         Modifier.background(readerBgOverride)
     } else when (readerLayout) {
@@ -584,6 +625,8 @@ fun ReaderScreen(
                             onDoubleTap = { focusMode = !focusMode },
                             onTap = { offset ->
                                 when {
+                                    // A touch while the page scrolls itself only pauses it.
+                                    autoScrollRunning -> pauseAutoScroll()
                                     offset.x < size.width * edgeFraction -> goTo(-1)
                                     offset.x > size.width * (1 - edgeFraction) -> goTo(1)
                                 }
@@ -614,45 +657,16 @@ fun ReaderScreen(
                     contentPadding = PaddingValues(top = if (focusMode) 8.dp else ReaderTopBarHeight),
                 ) {
                     if (showSetlistBanner) item {
-                    Box(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .applyGlassOrStyleSurface(
-                                    style = style,
-                                    shape = headerCardShape,
-                                    fillColor = style.cardBg,
-                                    borderWidth = style.cardBorderWidth,
-                                    borderColor = style.cardBorder,
-                                )
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    stringResource(R.string.reader_setlist_position, runState.position + 1, runState.total),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                                Text(
-                                    nextSummary?.let { stringResource(R.string.reader_next_item, TitleCase.display(it.title)) }
-                                        ?: stringResource(R.string.reader_setlist_complete),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            Button(
-                                onClick = { goTo(1) },
-                                enabled = runState.hasNext,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = style.pillActiveBg,
-                                    contentColor = style.pillActiveText,
-                                ),
-                            ) {
-                                Text(stringResource(if (runState.hasNext) R.string.reader_advance else R.string.reader_advance_done))
-                            }
-                        }
-                    }
+                        SetlistBanner(
+                            name = setlistName,
+                            position = runState.position + 1,
+                            total = runState.total,
+                            accentColor = lyricAccentColor,
+                            textColor = lyricTextColor,
+                            dark = lyricsOnDark,
+                            onExit = { onJumpToHymn(bookId, number) },
+                            modifier = Modifier.padding(vertical = 4.dp),
+                        )
                     }
 
                     // The header: number (Classic), book, title, tune and sol-fa.
@@ -679,7 +693,7 @@ fun ReaderScreen(
 
                     // Verses, each followed by the chorus where the text repeats it.
                     itemsIndexed(e.text.verses) { index, stanza ->
-                        val verseSectionKey = "Verse ${index + 1}"
+                        val verseSection = sectionParts.indexOfFirst { it.verse == index + 1 }
                         val chorusLabel = chorusLabelText
 
                         val verseWrapperMod = if (isSplitCards) {
@@ -700,12 +714,14 @@ fun ReaderScreen(
                         }
 
                         Column(
-                            verseWrapperMod
-                                .sectionLongPress { launchShareForSection(verseSectionKey) }
+                            Modifier
+                                .sectionHighlight(verseSection >= 0 && verseSheetFor == verseSection, lyricAccentColor)
+                                .then(verseWrapperMod)
+                                .sectionLongPress { if (verseSection >= 0) verseSheetFor = verseSection }
                                 .semantics {
                                     customActions = listOf(
                                         CustomAccessibilityAction(shareSectionLabel) {
-                                            launchShareForSection(verseSectionKey)
+                                            if (verseSection >= 0) verseSheetFor = verseSection
                                             true
                                         },
                                     )
@@ -818,11 +834,12 @@ fun ReaderScreen(
                                         null
                                     },
                                     modifier = Modifier
-                                        .sectionLongPress { launchShareForSection(chorusLabel) }
+                                        .sectionHighlight(chorusSection >= 0 && verseSheetFor == chorusSection, lyricAccentColor)
+                                        .sectionLongPress { if (chorusSection >= 0) verseSheetFor = chorusSection }
                                         .semantics {
                                             customActions = listOf(
                                                 CustomAccessibilityAction(shareSectionLabel) {
-                                                    launchShareForSection(chorusLabel)
+                                                    if (chorusSection >= 0) verseSheetFor = chorusSection
                                                     true
                                                 },
                                             )
@@ -845,9 +862,61 @@ fun ReaderScreen(
                         )
                         Spacer(Modifier.height(24.dp))
                     }
+
+                    // In a setlist run: the next hymn, or the end of the list.
+                    if (runState.current != null) item {
+                        val cardFill = when {
+                            lyricsOnDark -> Color.White.copy(alpha = 0.08f)
+                            readerBgOverride != null -> Color.White.copy(alpha = 0.55f)
+                            else -> style.cardBg
+                        }
+                        val cardBorder = if (lyricsOnDark) Color.White.copy(alpha = 0.16f) else style.cardBorder
+                        val next = runState.next
+                        if (next != null) {
+                            val nextBook = books.firstOrNull { it.id == next.bookId }?.title ?: next.bookId
+                            SetlistNextCard(
+                                overline = stringResource(R.string.reader_next_in_setlist),
+                                number = next.number,
+                                title = nextSummary?.let { TitleCase.display(it.title) }.orEmpty(),
+                                meta = stringResource(R.string.reader_setlist_position, nextBook, runState.position + 2, runState.total),
+                                action = stringResource(R.string.reader_setlist_next),
+                                showChevron = true,
+                                accentColor = lyricAccentColor,
+                                textColor = lyricTextColor,
+                                metaColor = lyricMetaColor,
+                                fillColor = cardFill,
+                                borderColor = cardBorder,
+                                onAction = { goTo(1) },
+                            )
+                        } else {
+                            SetlistNextCard(
+                                overline = null,
+                                number = null,
+                                title = stringResource(R.string.reader_setlist_finished),
+                                meta = setlistName + " · " +
+                                    pluralStringResource(R.plurals.setlist_hymn_count, runState.total, runState.total),
+                                action = stringResource(R.string.reader_setlist_done),
+                                showChevron = false,
+                                accentColor = lyricAccentColor,
+                                textColor = lyricTextColor,
+                                metaColor = lyricMetaColor,
+                                fillColor = cardFill,
+                                borderColor = cardBorder,
+                                onAction = onBack,
+                            )
+                        }
+                        Spacer(Modifier.height(24.dp))
+                    }
                 }
             }
-            if (!focusMode) {
+            if (autoScrollRunning) {
+                ProgressLine(
+                    progress = readProgress,
+                    color = lyricAccentColor,
+                    modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(3.dp),
+                )
+            }
+            if (!focusMode && !autoScrollRunning) {
                 ReaderTopBar(
                     headerStyle = headerStyle,
                     numberStyle = variants.lyricsNumberStyle,
@@ -867,388 +936,113 @@ fun ReaderScreen(
             }
             if (focusMode) {
                 StyledCircleIconButton(
-                    icon = Icons.Filled.FullscreenExit,
+                    icon = icons.fullscreenExit,
                     contentDescription = stringResource(R.string.reader_focus_exit),
                     onClick = { focusMode = false },
-                    modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+                    size = 44.dp,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).alpha(0.8f),
+                )
+            }
+            SnackbarHost(
+                hostState = snackbar,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 6.dp),
+            ) { data ->
+                Snackbar(
+                    snackbarData = data,
+                    shape = RoundedCornerShape(18.dp),
+                    containerColor = Color(0xF00E1B4D),
+                    contentColor = Color.White,
+                    actionColor = Color(0xFF9DBBFF),
                 )
             }
         }
 
-        if (autoScrollOpen) {
-            val fasterLabel = stringResource(R.string.reader_autoscroll_faster)
-            val slowerLabel = stringResource(R.string.reader_autoscroll_slower)
-            val trayShape = RoundedCornerShape(50)
-            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = trayShape,
-                            fillColor = style.navBg,
-                            borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-                            borderColor = style.navBorder,
-                            cornerRadiusForClay = 24.dp,
-                        )
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = AutoScrollMath.formatDuration(durationSec),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    StyledSlider(
-                        value = durationSec.toFloat(),
-                        onValueChange = { v ->
-                            val snapped = ((v / 5f).roundToInt() * 5)
-                                .coerceIn(AutoScrollMath.MIN_DURATION_SEC, AutoScrollMath.MAX_DURATION_SEC)
-                            durationSec = snapped
-                        },
-                        onValueChangeFinished = {
-                            val chosen = durationSec
-                            scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, chosen) }
-                        },
-                        valueRange = AutoScrollMath.MIN_DURATION_SEC.toFloat()..AutoScrollMath.MAX_DURATION_SEC.toFloat(),
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = "−10s",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .clickable { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) }
-                            .padding(horizontal = 6.dp, vertical = 4.dp)
-                            .semantics { contentDescription = fasterLabel },
-                    )
-                    Text(
-                        text = "+10s",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .clickable { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) }
-                            .padding(horizontal = 6.dp, vertical = 4.dp)
-                            .semantics { contentDescription = slowerLabel },
-                    )
-                }
-            }
-        }
-
         if (!focusMode) {
-            LyricsMusicPlayerDock(
+            val remainingSec by remember(readProgress) {
+                derivedStateOf { AutoScrollMath.remainingSec(durationSec, readProgress()) }
+            }
+            ReaderDock(
+                mode = when {
+                    autoScrollRunning -> DockMode.RUNNING
+                    autoScrollActive -> DockMode.PAUSED
+                    else -> DockMode.IDLE
+                },
                 dockStyle = variants.lyricsPlayerDockStyle,
                 playButtonStyle = variants.playButtonStyle,
                 isFavourite = fav,
-                autoScrollRunning = autoScrollRunning,
+                prevNumber = neighbours.first?.number,
+                nextNumber = neighbours.second?.number,
+                durationSec = durationSec,
+                remainingSec = remainingSec,
                 countdownSec = countdownSec,
-                speedMultiplier = speedMultiplier,
-                autoScrollOpen = autoScrollOpen,
-                favIcon = if (fav) icons.favourites else icons.favouriteBorder,
-                favContentDescription = if (fav) stringResource(R.string.reader_fav_remove) else stringResource(R.string.reader_fav_add),
-                prevContentDescription = stringResource(R.string.reader_prev),
-                playContentDescription = if (autoScrollRunning) stringResource(R.string.reader_autoscroll_pause) else stringResource(R.string.reader_autoscroll_play),
-                nextContentDescription = stringResource(R.string.reader_next),
-                focusIcon = icons.fullscreen,
-                focusContentDescription = stringResource(R.string.reader_focus_enter),
-                onToggleFavourite = { vm.toggleFavourite() },
+                progress = readProgress,
+                onToggleFavourite = toggleFavourite,
                 onPrev = { goTo(-1) },
-                onTogglePlay = toggleAutoScrollPlay,
-                onToggleSpeedTray = { autoScrollOpen = !autoScrollOpen },
                 onNext = { goTo(1) },
+                onPlay = playAutoScroll,
+                onPause = pauseAutoScroll,
+                // − slows the run down (a longer duration), + speeds it up.
+                onSlower = { adjustDuration(AutoScrollMath.DURATION_STEP_SEC) },
+                onFaster = { adjustDuration(-AutoScrollMath.DURATION_STEP_SEC) },
                 onEnterFocus = { focusMode = true },
             )
         }
     }
 
-    // Spotify-Style 1–5 Line Lyrics Share Studio
-    shareStudioLaunch?.let { launch ->
-        SpotifyLyricShareDialog(
-            hymnTitle = e.text.title,
-            hymnNumber = e.number,
+    if (setlistPickerOpen) {
+        AddToSetlistSheet(
+            setlists = allSetlists,
+            onAdd = { setlist ->
+                vm.addToSetlist(setlist.id)
+                showMessage(resources.getString(R.string.reader_added_to_setlist, setlist.name))
+            },
+            onCreate = { name ->
+                vm.createSetlistAndAdd(name)
+                showMessage(resources.getString(R.string.reader_added_to_setlist, name))
+            },
+            onDismiss = { setlistPickerOpen = false },
+        )
+    }
+
+    verseSheetFor?.let { index ->
+        val section = lyricSections.getOrNull(index)
+        if (section != null) {
+            VerseSheet(
+                section = section,
+                onLyricCard = { lyricCardFor = index },
+                onShareText = { shareText(sectionText(section)) },
+                onCopy = { copyText(sectionText(section)) },
+                onDismiss = { verseSheetFor = null },
+            )
+        }
+    }
+
+    lyricCardFor?.let { index ->
+        LyricCardSheet(
+            number = e.number,
+            title = displayTitle,
             bookTitle = bookTitle,
-            allLines = allSelectableLines,
-            initialSelectedIds = launch.initialSelectedIds,
-            startAtPreview = launch.startAtPreview,
-            onDismiss = { shareStudioLaunch = null },
-            onShareImage = { selectedLinesText, sectionMeta, chosenStyle, chosenAspect ->
-                shareStudioLaunch = null
-                val footer = listOfNotNull(bookTitle, "#${e.number}", sectionMeta.takeIf { it.isNotBlank() }, "Kuki Labu")
-                    .joinToString(" · ")
+            sections = lyricSections,
+            initialSection = index,
+            onShare = { section, cardStyle ->
+                val footer = listOfNotNull(bookTitle, "#${e.number}", section.label).joinToString(" · ")
                 scope.launch {
                     val file = withContext(Dispatchers.IO) {
                         LyricCardRenderer.renderToCacheFile(
                             context = context,
-                            lyricLines = selectedLinesText,
-                            hymnTitle = e.text.title,
+                            lyricLines = section.lines.joinToString("\n"),
+                            hymnTitle = displayTitle,
                             footerMeta = footer,
-                            style = chosenStyle,
-                            aspect = chosenAspect,
+                            style = cardStyle,
+                            aspect = LyricCardAspect.PORTRAIT,
                             hymnNumber = e.number,
                         )
                     }
                     LyricCardRenderer.launchShareIntent(context, file)
                 }
             },
-            onCopyText = { selectedLinesText ->
-                shareStudioLaunch = null
-                val formatted = buildString {
-                    append("${e.number}. ${e.text.title}")
-                    bookTitle?.let { append(" — $it") }
-                    append("\n\n")
-                    append(selectedLinesText)
-                    append("\n\n— Kuki Labu")
-                }
-                scope.launch {
-                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", formatted)))
-                }
-            },
-            onShareText = { selectedLinesText ->
-                shareStudioLaunch = null
-                val formatted = buildString {
-                    append("${e.number}. ${e.text.title}")
-                    bookTitle?.let { append(" — $it") }
-                    append("\n\n")
-                    append(selectedLinesText)
-                    append("\n\n— Kuki Labu")
-                }
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, formatted)
-                }
-                context.startActivity(Intent.createChooser(intent, null))
-            },
+            onDismiss = { lyricCardFor = null },
         )
-    }
-
-    if (setlistPickerOpen) {
-        val btnShape = when (style.surfaceKind) {
-            SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-            SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-            SurfaceKind.CYBER_CUT -> androidx.compose.foundation.shape.CutCornerShape(8.dp)
-            else -> RoundedCornerShape(50)
-        }
-        StyledDialogSurface(onDismissRequest = { setlistPickerOpen = false }) {
-            // Rich Header: Accent Icon Tile + Title + Current Hymn Subtitle + Close
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(styleCardShape(style, 12.dp))
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                        .border(
-                            1.dp,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                            styleCardShape(style, 12.dp),
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = icons.playlistAdd,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.reader_add_to_setlist),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = "#${e.number} · ${TitleCase.display(e.text.title)}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                IconButton(
-                    onClick = { setlistPickerOpen = false },
-                    modifier = Modifier.size(34.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.jump_cancel),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(14.dp))
-
-            // Existing Setlists List (styled interactive cards)
-            if (allSetlists.isNotEmpty()) {
-                Text(
-                    text = "YOUR SETLISTS",
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.9.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
-                )
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 196.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    allSetlists.forEach { setlist ->
-                        val rowShape = styleCardShape(style, 13.dp)
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(rowShape)
-                                .background(style.cardBg)
-                                .border(1.dp, style.cardBorder, rowShape)
-                                .clickable {
-                                    vm.addToSetlist(setlist.id)
-                                    setlistPickerOpen = false
-                                }
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    imageVector = icons.musicNote,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                text = setlist.name,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                            ) {
-                                Text(
-                                    text = "+ Add",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-                                )
-                            }
-                        }
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-            } else {
-                Surface(
-                    shape = styleCardShape(style, 13.dp),
-                    color = style.pillInactiveBg,
-                    border = BorderStroke(1.dp, style.cardBorder),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = "No setlists yet — create your first worship setlist below.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-
-            // Create New Setlist Section
-            HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = "CREATE NEW SETLIST",
-                fontSize = 10.5.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.9.sp,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
-            )
-            OutlinedTextField(
-                value = newSetlistName,
-                onValueChange = { newSetlistName = it },
-                label = { Text(stringResource(R.string.setlists_name_label)) },
-                singleLine = true,
-                shape = styleCardShape(style, 14.dp),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Surface(
-                    shape = btnShape,
-                    color = style.pillInactiveBg,
-                    border = BorderStroke(1.dp, style.cardBorder),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(44.dp)
-                        .clip(btnShape)
-                        .clickable { setlistPickerOpen = false },
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            text = stringResource(R.string.jump_cancel),
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.5.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-                Button(
-                    enabled = newSetlistName.isNotBlank(),
-                    onClick = {
-                        vm.createSetlistAndAdd(newSetlistName.trim())
-                        newSetlistName = ""
-                        setlistPickerOpen = false
-                    },
-                    shape = btnShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = style.pillActiveBg,
-                        contentColor = style.pillActiveText,
-                    ),
-                    modifier = Modifier
-                        .weight(1.4f)
-                        .height(44.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.setlists_create),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.5.sp,
-                    )
-                }
-            }
-        }
     }
 
     if (readingSheetOpen) {
@@ -1274,19 +1068,9 @@ fun ReaderScreen(
             title = displayTitle,
             bookTitle = bookTitle,
             onAddToSetlist = { setlistPickerOpen = true },
-            onLyricCard = {
-                shareStudioLaunch = ShareStudioLaunch(initialSelectedIds = allSelectableLines.take(2).map { it.id })
-            },
-            onShare = {
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, shareText)
-                }
-                context.startActivity(Intent.createChooser(intent, null))
-            },
-            onCopy = {
-                scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("hymn", fullLyricsText))) }
-            },
+            onLyricCard = { lyricCardFor = 0 },
+            onShare = { shareText(hymnShareText) },
+            onCopy = { copyText(fullLyricsText) },
             onDismiss = { moreSheetOpen = false },
         )
     }
@@ -1303,362 +1087,12 @@ fun ReaderScreen(
                 numberPadOpen = false
                 if (pickedBook != bookId || picked != number) {
                     autoScrollRunning = false
+                    autoScrollActive = false
                     countdownSec = 0
                     onJumpToHymn(pickedBook, picked)
                 }
             },
         )
-    }
-}
-
-@Composable
-private fun LyricsMusicPlayerDock(
-    dockStyle: LyricsPlayerDockStyle,
-    playButtonStyle: PlayButtonStyle,
-    isFavourite: Boolean,
-    autoScrollRunning: Boolean,
-    countdownSec: Int,
-    speedMultiplier: Float,
-    autoScrollOpen: Boolean,
-    favIcon: androidx.compose.ui.graphics.vector.ImageVector,
-    favContentDescription: String,
-    prevContentDescription: String,
-    playContentDescription: String,
-    nextContentDescription: String,
-    focusIcon: androidx.compose.ui.graphics.vector.ImageVector,
-    focusContentDescription: String,
-    onToggleFavourite: () -> Unit,
-    onPrev: () -> Unit,
-    onTogglePlay: () -> Unit,
-    onToggleSpeedTray: () -> Unit,
-    onNext: () -> Unit,
-    onEnterFocus: () -> Unit,
-) {
-    val style = LocalAppStyle.current
-    val iconTint = MaterialTheme.colorScheme.onSurface
-    val favTint = if (isFavourite) style.heartColor else iconTint
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        when (dockStyle) {
-            LyricsPlayerDockStyle.FLOATING_GLASS -> {
-                val pillShape = RoundedCornerShape(50)
-                Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .applyGlassOrStyleSurface(
-                                style = style,
-                                shape = pillShape,
-                                fillColor = style.navBg,
-                                borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-                                borderColor = style.navBorder,
-                                cornerRadiusForClay = 28.dp,
-                            )
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
-                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
-                        }
-                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        AutoScrollPlayButton(
-                            playButtonStyle = playButtonStyle,
-                            isPlaying = autoScrollRunning && countdownSec == 0,
-                            contentDescription = playContentDescription,
-                            onClick = onTogglePlay,
-                            onLongClick = onToggleSpeedTray,
-                        )
-                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
-                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
-            }
-            LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .applyGlassOrStyleSurface(
-                                style = style,
-                                shape = CircleShape,
-                                fillColor = style.navBg,
-                                borderWidth = 1.dp,
-                                borderColor = style.navBorder,
-                                cornerRadiusForClay = 23.dp,
-                            )
-                            .clickable(onClick = onToggleFavourite),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
-                    }
-                    Row(
-                        modifier = Modifier
-                            .applyGlassOrStyleSurface(
-                                style = style,
-                                shape = RoundedCornerShape(50),
-                                fillColor = style.navBg,
-                                borderWidth = 1.dp,
-                                borderColor = style.navBorder,
-                                cornerRadiusForClay = 26.dp,
-                            )
-                            .padding(horizontal = 10.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(onClick = onPrev, modifier = Modifier.size(38.dp)) {
-                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(24.dp))
-                        }
-                        AutoScrollPlayButton(
-                            playButtonStyle = playButtonStyle,
-                            isPlaying = autoScrollRunning && countdownSec == 0,
-                            contentDescription = playContentDescription,
-                            onClick = onTogglePlay,
-                            onLongClick = onToggleSpeedTray,
-                        )
-                        IconButton(onClick = onNext, modifier = Modifier.size(38.dp)) {
-                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(24.dp))
-                        }
-                    }
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .applyGlassOrStyleSurface(
-                                style = style,
-                                shape = CircleShape,
-                                fillColor = style.navBg,
-                                borderWidth = 1.dp,
-                                borderColor = style.navBorder,
-                                cornerRadiusForClay = 23.dp,
-                            )
-                            .clickable(onClick = onEnterFocus),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
-                    }
-                }
-            }
-            LyricsPlayerDockStyle.NEO_BRUTAL -> {
-                val brutalShape = RoundedCornerShape(8.dp)
-                val inkColor = if (style.isDark) Color(0xFFF8FAFC) else Color(0xFF0F172A)
-                Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .offset(x = 3.5.dp, y = 3.5.dp)
-                            .clip(brutalShape)
-                            .background(inkColor),
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(brutalShape)
-                            .background(style.cardBg)
-                            .border(2.dp, inkColor, brutalShape)
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
-                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
-                        }
-                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        AutoScrollPlayButton(
-                            playButtonStyle = playButtonStyle,
-                            isPlaying = autoScrollRunning && countdownSec == 0,
-                            contentDescription = playContentDescription,
-                            onClick = onTogglePlay,
-                            onLongClick = onToggleSpeedTray,
-                        )
-                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
-                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
-            }
-            LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {
-                Column(Modifier.fillMaxWidth()) {
-                    HorizontalDivider(
-                        thickness = 0.75.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 18.dp, vertical = 6.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
-                            Icon(favIcon, contentDescription = favContentDescription, tint = favTint, modifier = Modifier.size(21.dp))
-                        }
-                        IconButton(onClick = onPrev, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipPrevious, contentDescription = prevContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        AutoScrollPlayButton(
-                            playButtonStyle = playButtonStyle,
-                            isPlaying = autoScrollRunning && countdownSec == 0,
-                            contentDescription = playContentDescription,
-                            onClick = onTogglePlay,
-                            onLongClick = onToggleSpeedTray,
-                        )
-                        IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
-                            Icon(Icons.Rounded.SkipNext, contentDescription = nextContentDescription, tint = iconTint, modifier = Modifier.size(25.dp))
-                        }
-                        IconButton(onClick = onEnterFocus, modifier = Modifier.size(40.dp)) {
-                            Icon(focusIcon, contentDescription = focusContentDescription, tint = iconTint, modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun AutoScrollPlayButton(
-    playButtonStyle: PlayButtonStyle,
-    isPlaying: Boolean,
-    contentDescription: String,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit,
-) {
-    val style = LocalAppStyle.current
-    val primary = MaterialTheme.colorScheme.primary
-    val playIcon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
-
-    when (playButtonStyle) {
-        PlayButtonStyle.SPOTIFY_CIRCLE -> {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(style.pillActiveBg)
-                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = playIcon,
-                    contentDescription = contentDescription,
-                    tint = style.pillActiveText,
-                    modifier = Modifier.size(26.dp),
-                )
-            }
-        }
-        PlayButtonStyle.APPLE_GLASS_ORB -> {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                primary.copy(alpha = 0.24f),
-                                primary.copy(alpha = 0.10f),
-                            ),
-                        ),
-                    )
-                    .border(
-                        width = 1.5.dp,
-                        brush = Brush.verticalGradient(
-                            listOf(
-                                Color.White.copy(alpha = if (style.isDark) 0.55f else 0.95f),
-                                primary.copy(alpha = 0.45f),
-                            ),
-                        ),
-                        shape = CircleShape,
-                    )
-                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = playIcon,
-                    contentDescription = contentDescription,
-                    tint = primary,
-                    modifier = Modifier.size(25.dp),
-                )
-            }
-        }
-        PlayButtonStyle.SQUIRCLE_STUDIO -> {
-            val squircle = RoundedCornerShape(13.dp)
-            val fill = if (style.isDark) Color(0xFF1E293B) else Color(0xFF0F172A)
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(squircle)
-                    .background(fill)
-                    .border(1.5.dp, primary.copy(alpha = 0.75f), squircle)
-                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = playIcon,
-                    contentDescription = contentDescription,
-                    tint = Color.White,
-                    modifier = Modifier.size(25.dp),
-                )
-            }
-        }
-        PlayButtonStyle.NEON_VINYL -> {
-            Box(
-                modifier = Modifier
-                    .size(46.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF090D16))
-                    .border(
-                        width = 2.dp,
-                        brush = Brush.sweepGradient(
-                            listOf(
-                                primary,
-                                Color(0xFF38BDF8),
-                                Color(0xFFA855F7),
-                                primary,
-                            ),
-                        ),
-                        shape = CircleShape,
-                    )
-                    .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .border(0.75.dp, Color.White.copy(alpha = 0.18f), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = playIcon,
-                        contentDescription = contentDescription,
-                        tint = Color(0xFF38BDF8),
-                        modifier = Modifier.size(23.dp),
-                    )
-                }
-            }
-        }
     }
 }
 
