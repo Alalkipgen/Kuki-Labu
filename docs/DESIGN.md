@@ -62,12 +62,20 @@ a setlist, prev/next follow the setlist's play order instead.
   *Swipe / tap-edge paging is built (the bottom-bar buttons remain
   as the gesture alternative). Specified but not yet built:
   long-press verse share (Phase 2 completion task).*
-- **Search:** single field ("Number, title, or any lyric line"),
-  results as you type (debounced 120 ms); each result shows number +
-  title and the matched line — the real lyric line, with the match
-  highlighted. A zero-result search offers a did-you-mean suggestion
-  when a close vocabulary word exists. *Specified but not yet built:
-  recent searches (Phase 3 completion).*
+- **Search:** big "Search" title; one 56 dp field ("Number, title
+  or lyric line") with a round clear button; book chips All ·
+  Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp
+  phone (the padding shrinks; they scroll only at large font sizes).
+  Before typing: **Recent** query chips (✕ each; Clear → Undo) and
+  **Recently opened** (the last four hymns from History). Results as
+  you type (debounced 120 ms), grouped under a header with a count —
+  **Hymn number** (a bare number lists that number in every book),
+  **In titles**, **In lyrics**, **Writer or composer** and
+  **Ignoring spaces** — 25 rows per group, then "Show all N". Title
+  matches are accent bold; lyric rows show `Book · "line"` with the
+  matched words on a soft yellow marker. A zero-result search offers
+  a did-you-mean suggestion when a close vocabulary word exists
+  (D-42).
 - **Saved:** segments Favourites | Setlists | Collections | History;
   favourites in book + number order; setlists with Import and New
   setlist; history most-recent-first, clearable; empty states teach

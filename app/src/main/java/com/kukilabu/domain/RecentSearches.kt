@@ -24,4 +24,11 @@ object RecentSearches {
 
     fun remove(current: List<String>, query: String): List<String> =
         current.filterNot { it.equals(query, ignoreCase = true) }
+
+    /**
+     * Undo of Clear: [previous] comes back below anything recorded
+     * since the clear ([current]), without duplicates, capped at [MAX].
+     */
+    fun restore(current: List<String>, previous: List<String>): List<String> =
+        (current + previous.filterNot { p -> current.any { it.equals(p, ignoreCase = true) } }).take(MAX)
 }
