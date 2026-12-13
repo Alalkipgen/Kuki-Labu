@@ -1,5 +1,8 @@
 package com.kukilabu.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -43,6 +46,7 @@ import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -495,8 +499,12 @@ fun StyledCard(
     }
 }
 
-/** How an [ActionPill] is filled: the accent fill, a quiet glass pill with accent text, or red text for a destructive action. */
-enum class PillKind { PRIMARY, SECONDARY, DANGER }
+/**
+ * How an [ActionPill] is filled: the accent fill, a quiet glass pill with
+ * accent text, red text for a destructive action, or a red fill for the
+ * confirming button of one ("Reset").
+ */
+enum class PillKind { PRIMARY, SECONDARY, DANGER, DANGER_FILLED }
 
 /** A 46 dp pill button with an optional leading icon ("+ New setlist", "Import", "Share", "Delete"). */
 @Composable
@@ -510,10 +518,12 @@ fun ActionPill(
 ) {
     val style = LocalAppStyle.current
     val shape = styleChipShape(style)
+    val danger = dangerColor()
     val content = when (kind) {
         PillKind.PRIMARY -> style.pillActiveText
         PillKind.SECONDARY -> MaterialTheme.colorScheme.primary
-        PillKind.DANGER -> dangerColor()
+        PillKind.DANGER -> danger
+        PillKind.DANGER_FILLED -> Color.White
     }
     Row(
         modifier = modifier
@@ -521,17 +531,18 @@ fun ActionPill(
             .heightIn(min = 46.dp)
             .clip(shape)
             .then(
-                if (kind == PillKind.PRIMARY) {
-                    Modifier.background(style.pillActiveBg, shape)
-                } else {
-                    Modifier.applyGlassOrStyleSurface(
-                        style = style,
-                        shape = shape,
-                        fillColor = style.pillInactiveBg,
-                        borderWidth = 1.dp,
-                        borderColor = style.pillInactiveBorder,
-                        cornerRadiusForClay = 23.dp,
-                    )
+                when (kind) {
+                    PillKind.PRIMARY -> Modifier.background(style.pillActiveBg, shape)
+                    PillKind.DANGER_FILLED -> Modifier.background(danger, shape)
+                    else ->
+                        Modifier.applyGlassOrStyleSurface(
+                            style = style,
+                            shape = shape,
+                            fillColor = style.pillInactiveBg,
+                            borderWidth = 1.dp,
+                            borderColor = style.pillInactiveBorder,
+                            cornerRadiusForClay = 23.dp,
+                        )
                 },
             )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -606,6 +617,49 @@ fun EmptyStateCard(
                 Spacer(Modifier.height(18.dp))
                 ActionPill(text = action, onClick = onAction, kind = PillKind.PRIMARY)
             }
+        }
+    }
+}
+
+/** The fill of a bottom sheet in the active style: frosted white (or navy) on glass, the style's raised surface otherwise. */
+fun styleSheetColor(style: AppStyleSpec): Color = when {
+    style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xF20D1B35)
+    style.surfaceKind == SurfaceKind.GLASS -> Color(0xF7F4F7FF)
+    else -> style.colors.surfaceContainerHigh
+}
+
+/**
+ * The small title bar that fades in at the top once the big
+ * [ScreenTitle] has scrolled away ("Settings", 17.5 sp bold). It only
+ * repeats the title, so accessibility services skip it.
+ */
+@Composable
+fun CollapsedTitleBar(text: String, visible: Boolean, modifier: Modifier = Modifier) {
+    val style = LocalAppStyle.current
+    AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(
+                    if (style.surfaceKind == SurfaceKind.GLASS) {
+                        Modifier.applyGlassOrStyleSurface(style = style, shape = RectangleShape, borderWidth = 0.dp)
+                    } else {
+                        Modifier.background(style.canvasBg.copy(alpha = 0.97f))
+                    },
+                )
+                .heightIn(min = 52.dp)
+                .clearAndSetSemantics { },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = text,
+                fontSize = 17.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 56.dp, vertical = 14.dp),
+            )
         }
     }
 }

@@ -22,8 +22,8 @@ ui/theme/Theme.kt`.
 ## 2. Navigation model
 
 Bottom navigation, 4 tabs: **Library · Search · Saved ·
-Settings** (labels from string resources — D-13). Saved holds four
-segments: Favourites, Setlists, Collections and History (D-40).
+Settings** (labels from string resources — D-13). Saved holds three
+segments: Favourites, Setlists and History (D-40, D-43).
 The reader is a pushed screen over any tab, addressed by entry key
 (bookId + number — D-19), with prev/next hymn controls; opened from
 a setlist, prev/next follow the setlist's play order instead.
@@ -91,11 +91,18 @@ a setlist, prev/next follow the setlist's play order instead.
   (Favourites: Browse Library). Segment tracks never cut a label:
   equal widths when they fit, natural widths when not, and they
   scroll sideways as a last resort (D-40, D-43).
-- **Settings:** theme (System / Light / Dark / Sepia), text-size
-  slider with a live preview line, keep-screen-on, About (app
-  version from the build, data version, per-book rights and credits,
-  lyric-error link, import-failure message when present). *Per-book
-  credits are built; the lyric-error link is a Phase 4 completion
+- **Settings:** big "Settings" title (a small title bar fades in on
+  scroll) and a live **Preview** of two hymn lines in the chosen
+  font, size and line spacing. Groups: Appearance (Theme → style
+  grid with Customize first · Font → font sheet), Reading (text-size
+  slider 10–40 sp between a small and a big "A", value pill → type a
+  size; line spacing 1.3× · 1.5× · 1.8× buttons; Keep screen on;
+  Show sol-fa), Auto-scroll (Duration · Start delay), App (Check for
+  updates · About: app version from the build, data version,
+  per-book rights and credits, import-failure message when present).
+  **Reset to default** is a red text button at the very bottom and
+  confirms in a sheet ("Your favourites, setlists and history
+  stay.") (D-44). *The lyric-error link is a Phase 4 completion
   task.*
 
 ## 4. Tokens
