@@ -57,7 +57,6 @@ import com.kukilabu.ui.favourites.FavouritesScreen
 import com.kukilabu.ui.library.LibraryScreen
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.search.SearchScreen
-import com.kukilabu.ui.settings.FontStudioScreen
 import com.kukilabu.ui.settings.SettingsScreen
 import com.kukilabu.ui.settings.StyleCustomizerScreen
 import com.kukilabu.ui.settings.UiStyleStudioScreen
@@ -81,7 +80,6 @@ object Routes {
     const val SETTINGS = "settings"
     const val UI_STYLE_STUDIO = "settings/ui-style-studio"
     const val STYLE_CUSTOMIZER = "settings/style-customizer"
-    const val FONT_STUDIO = "settings/font-studio"
     const val READER = "reader/{bookId}/{number}?setlistId={setlistId}"
     fun reader(bookId: String, number: Int, setlistId: Long? = null) =
         if (setlistId != null) "reader/$bookId/$number?setlistId=$setlistId" else "reader/$bookId/$number"
@@ -180,27 +178,20 @@ fun AppNav(
                         SettingsScreen(
                             container = container,
                             settings = settings,
-                            onOpenStyleStudio = { nav.navigate(Routes.UI_STYLE_STUDIO) },
-                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
-                            onOpenFontStudio = { nav.navigate(Routes.FONT_STUDIO) },
+                            onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
                         )
                     }
                     composable(Routes.UI_STYLE_STUDIO) {
+                        // Theme, with Customize inside it (see docs/DECISIONS.md).
                         UiStyleStudioScreen(
                             container = container,
                             settings = settings,
                             onBack = { nav.popBackStack() },
+                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
                         )
                     }
                     composable(Routes.STYLE_CUSTOMIZER) {
                         StyleCustomizerScreen(
-                            container = container,
-                            settings = settings,
-                            onBack = { nav.popBackStack() },
-                        )
-                    }
-                    composable(Routes.FONT_STUDIO) {
-                        FontStudioScreen(
                             container = container,
                             settings = settings,
                             onBack = { nav.popBackStack() },
