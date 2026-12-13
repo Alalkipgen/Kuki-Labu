@@ -372,3 +372,26 @@ docs/PLAN.md §2.
   four segments on a small phone need. Tests: `NumberPadTest` (93 →
   title → Open → reader; 600 → message, Open disabled), and the smoke
   tests reach favourites and setlists through Saved.
+- **D-41 (2026-12-13)** Home redesign, step 3 of 3: long lists
+  (owner decision; the owner's "Option A" mockup). A fast-scroll
+  rail sits on the Library list's right edge for books of 40 hymns
+  or more: it appears while the list moves and fades 1.3 s after it
+  stops; touching or dragging it jumps the list with `scrollToItem`,
+  so Houbungla's 1 → 517 is one drag. Labels follow the book's size
+  (every 100 above 300 hymns, every 50 above 120, every 10 below,
+  initial letters in A–Z order) and are dropped where they would
+  crowd; a bubble beside the thumb shows the number, or letter, at
+  the top of the list. The strip is 48 dp wide and hidden from
+  accessibility services: TalkBack users scroll the list directly,
+  and a second, invisible control would only add noise. The rail
+  maps positions by item index (estimated from the rows on screen),
+  not by pixel height, so it needs no measuring pass over 517 rows.
+  The book tabs fold their count line away once the list has
+  scrolled past its first item. Each book × order (1–9 or A–Z) now
+  keeps its own scroll position, saved with the screen's state, so
+  switching books, opening a hymn or rotating the phone returns to
+  the same place; and switching books no longer flashes the empty
+  state while the new book loads. Test: `LibraryScrollTest` swipes,
+  drags the rail to the bottom (#517 "Lapi"), checks the counts
+  folded away, then visits Ladeilhen and comes back to the same
+  place.

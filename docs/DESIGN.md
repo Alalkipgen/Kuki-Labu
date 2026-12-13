@@ -38,7 +38,18 @@ a setlist, prev/next follow the setlist's play order instead.
   52 dp tall, inset dividers, no chevron (D-39). A "# Number" button
   (bottom right) opens the number keypad: book tabs, the typed
   number, the title it will open (or "No hymn 600", with Open
-  disabled), a 3 × 4 keypad and Open (D-40). Hymn of the day is off
+  disabled), a 3 × 4 keypad and Open (D-40). Long books get a
+  fast-scroll rail on the right edge: it appears while the list
+  moves and fades 1.3 s after it stops; dragging it jumps the list
+  (1 → 517 in one drag) while a bubble shows the number (or, in A–Z
+  order, the letter) at the top of the list. Labels: every 100 for
+  books over 300 hymns, every 50 over 120, every 10 below that,
+  letters in A–Z order; books under 40 hymns (Lachom) get no rail.
+  Its touch strip is 48 dp wide and it is hidden from TalkBack,
+  which scrolls the list itself. Once the list has scrolled past its
+  first item the book tabs fold their counts away (compact) and stay
+  pinned on top. Each book × order keeps its own scroll position
+  (D-41). Hymn of the day is off
   by default (Settings → Style → Home sections). Numbering gaps are
   shown honestly (missing numbers are simply absent — never
   renumbered).
