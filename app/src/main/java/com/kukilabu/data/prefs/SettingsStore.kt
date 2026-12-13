@@ -103,6 +103,8 @@ data class UserSettings(
     val showSolfa: Boolean = true,
     /** The lyrics page background: 0 follows the theme, 1..5 a fixed colour (see the reader's Aa sheet). */
     val readerBackground: Int = 0,
+    /** Every repeat of the chorus in full, instead of folded after the first. */
+    val repeatChorusFull: Boolean = false,
     /** Recent search queries, most recent first (domain/RecentSearches). */
     val recentSearches: List<String> = emptyList(),
     /** Default total duration (seconds) for Reader custom-time auto-scroll. */
@@ -147,6 +149,7 @@ class SettingsStore(private val context: Context) {
         val packKey = stringPreferencesKey("imported_pack_key")
         val showSolfa = booleanPreferencesKey("show_solfa")
         val readerBackground = intPreferencesKey("reader_background")
+        val repeatChorusFull = booleanPreferencesKey("repeat_chorus_full")
         val recentSearches = stringPreferencesKey("recent_searches")
         val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
@@ -170,6 +173,7 @@ class SettingsStore(private val context: Context) {
             importedPackKey = p[Keys.packKey],
             showSolfa = p[Keys.showSolfa] ?: true,
             readerBackground = (p[Keys.readerBackground] ?: 0).coerceIn(0, MAX_READER_BACKGROUND),
+            repeatChorusFull = p[Keys.repeatChorusFull] ?: false,
             recentSearches = p[Keys.recentSearches]
                 ?.split('\n')
                 ?.filter { it.isNotBlank() }
@@ -235,6 +239,7 @@ class SettingsStore(private val context: Context) {
             p.remove(Keys.lineHeightStep)
             p.remove(Keys.showSolfa)
             p.remove(Keys.readerBackground)
+            p.remove(Keys.repeatChorusFull)
             p.remove(Keys.autoScrollDurationSec)
             p.remove(Keys.autoScrollDelaySec)
             p.remove(Keys.perSongAutoScroll)
@@ -305,6 +310,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setReaderBackground(index: Int) =
         context.dataStore.edit { it[Keys.readerBackground] = index.coerceIn(0, MAX_READER_BACKGROUND) }
+
+    suspend fun setRepeatChorusFull(on: Boolean) =
+        context.dataStore.edit { it[Keys.repeatChorusFull] = on }
 
     suspend fun setAutoScrollDurationSec(seconds: Int) =
         context.dataStore.edit { it[Keys.autoScrollDurationSec] = AutoScrollMath.clampDurationSec(seconds) }

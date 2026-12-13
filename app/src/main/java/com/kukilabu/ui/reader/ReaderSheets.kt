@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -175,6 +176,7 @@ internal fun ReadingSheet(
     onTheme: (UiStyle) -> Unit,
     onBackground: (Int) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
+    onRepeatChorus: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val savedSize = settings.effectiveReaderTextSizeSp(ReaderTextSizes).roundToInt()
@@ -256,26 +258,18 @@ internal fun ReadingSheet(
 
             Spacer(Modifier.height(18.dp))
             val icons = LocalAppIcons.current
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .toggleable(value = settings.showSolfa, role = Role.Switch, onValueChange = onShowSolfa)
-                    .heightIn(min = 52.dp)
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(icons.musicNote, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    text = stringResource(R.string.reader_show_solfa),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(checked = settings.showSolfa, onCheckedChange = null)
-            }
+            ToggleRow(
+                icon = icons.musicNote,
+                label = stringResource(R.string.reader_show_solfa),
+                checked = settings.showSolfa,
+                onChange = onShowSolfa,
+            )
+            ToggleRow(
+                icon = Icons.Rounded.Repeat,
+                label = stringResource(R.string.reader_repeat_chorus),
+                checked = settings.repeatChorusFull,
+                onChange = onRepeatChorus,
+            )
         }
     }
 }
@@ -402,6 +396,31 @@ internal fun MoreSheet(
                 )
             }
         }
+    }
+}
+
+/** A switch row: icon, label and a switch; the whole row toggles. */
+@Composable
+private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .heightIn(min = 52.dp)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(12.dp))
+        Text(
+            text = label,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

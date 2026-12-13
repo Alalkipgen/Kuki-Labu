@@ -514,3 +514,25 @@ docs/PLAN.md §2.
   `UiVariantModelsTest`; the instrumented `ReaderTopBarTest`
   (number → keypad → jump within the book; Aa → Reading sheet);
   `ReaderSolfaTest` now looks for the chip.
+- **D-46 (2026-12-14)** Reader redesign, step 2 of 3: verses, chorus
+  and source line (owner decision; the owner's mockup package). In
+  the default lyrics page layout each verse starts with one verse
+  badge — a 30 dp accent disc, TalkBack "Verse 2" — beside its
+  first line; the other nine layouts keep their own numbering. In
+  every layout a line that wraps hangs 1 em in (centred layouts
+  excepted), and stanzas sit 1.15 × the text size apart. The chorus
+  label is "⟳ Chorus" in sentence case, no longer capitals in
+  italics. When a hymn repeats its chorus after each verse, the
+  chorus after verse 1 is shown in full and the repeats fold to a
+  pill with the chorus's first line; tapping it opens that chorus in
+  place, ⌃ folds it again, and the opened ones are remembered while
+  the page is open. The mockup folded repeats to save scrolling;
+  a congregation still sings each repeat, so Aa gets a **Repeat
+  chorus in full** switch (`repeat_chorus_full`, off by default)
+  that brings back the old behaviour. The source line drops the
+  bracketed note ("owner-provided JSON, date"; `domain/SourceLine.kt`)
+  and is centred in italics. On the Night background the accent
+  and meta colours turn light, and on the pale tints deep, so the
+  badge, chorus and header stay readable. Tests: `SourceLineTest`;
+  the instrumented `ReaderChorusTest` (Houbungla 2: a repeat opens
+  and folds again; with the switch on there are no pills).
