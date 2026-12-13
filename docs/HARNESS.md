@@ -11,7 +11,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 |-------|------|-------|---------------------|
 | Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search, DailyHymn coverage + fixed picks (D-33), updater release parsing — strict asset URLs and rate-limit messages (D-34) | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist writes are also covered against a real database by `SetlistTransactionsInstrumentedTest` (fault injection, D-31) |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
-| Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases) |
+| Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases). Since D-50 it also fails the test APKs' sample book unless `--allow-sample` (fixture covers both) |
 | Lint | Android lint, errors fail the build | CI `./gradlew lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `./gradlew test`, 43 queries against the real development corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Since D-30 it also checks that broad queries (`jesu`, `pakai`, `pathen`) are uncapped and that every book filter returns exactly that book's matches in the unfiltered order. Limits: the SQLite FTS step is emulated — see §2 |
 | Instrumented (Compose UI + on-device data) | Compose UI smoke (Library → Reader → Saved/Favourites, incl. favourite persistence); the "# Number" keypad (`NumberPadTest`, D-40); fast-scroll to the last of 517 hymns, compact tabs and per-book scroll position (`LibraryScrollTest`, D-41); golden queries through the real on-device FTS path (see §2); malformed-pack last-known-good safety; re-import when pack content changes at the same dataVersion, with user data kept (D-28); the launch fast path skips only when the meta sidecar's key and the rows match (D-32); every golden query × every book filter equal to an uncapped reference, with fallback-in-book, cross-line phrase, writer tier and > 60 hits on a synthetic corpus (D-30); atomic setlist delete/remove/move/import under an injected fault, and oversized imports rejected without writes (D-31); a missing hymn shows not-found with Back, never endless loading (D-35); reader action semantics | `app/src/androidTest` on API 24 + 36 emulators | **Armed** (2026-12-02) — four tests run in the CI `ui-tests` jobs. Compose StateFlows now use lifecycle-aware collection (2026-12-05), `PackImportSafetyTest` verifies malformed input is rejected before it can replace the current content (2026-12-06), `PackReimportInstrumentedTest` verifies a smaller pack with the same dataVersion replaces the library and search rows while favourites and setlists survive (2026-12-12, D-28), instrumented tests use the non-deprecated Compose v2 Android rule (2026-12-06), and the reader smoke asserts spoken Back, Share, Add-to-setlist, favourite, and setlist run actions. Still uncovered from the original list: reader clipping at max text + 200% font scale, the 600-item scroll test (waits on the spike corpus), and the number-jump flow |
@@ -94,7 +94,8 @@ only they reference.
    validated by setup-gradle), then
    `check_release_pack.py --allow-empty` on the release variant pack
 4. Upload `app/schemas/` as the `room-schemas` artifact (7 days). No
-   APK is uploaded (D-27)
+   APK is uploaded here (D-27); phone test builds come from
+   test-apk.yml (D-50)
 5. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
    `./gradlew connectedDebugAndroidTest` — runs the instrumented suite
    in §1 (armed 2026-12-02; before that the suite was empty and
@@ -112,6 +113,17 @@ variable `RELEASE_CERT_SHA256`; unset = fail with the digest printed)
 Actions are pinned by commit SHA and the job has only
 `contents: write`. The owner
 publishes the draft after the device pass (§5).
+
+**test-apk.yml** (push to main + manual *Run workflow* on any branch;
+D-50): decode the TEST keystore (every `TEST_*` secret must be set; the
+production secrets are never read) → `./gradlew assembleRelease
+-PtestApk=true -PtestBuildNumber=<run>` (release build type, test
+signing config, version `…-test.<run>`, release pack plus the made-up
+`sample-data/` book) → `check_release_pack.py --allow-sample` on the APK
+(settled books and the sample book only) → package/version check and
+signer check (must not be `RELEASE_CERT_SHA256`; must be the variable
+`TEST_CERT_SHA256` when set) → upload `kuki-labu-test-apk-<run>` (7
+days). Pinned by commit SHA, `contents: read`.
 
 Standing tasks: commit the CI-generated Room schemas under
 `app/schemas/` whenever the schema version changes; keep this
