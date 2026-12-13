@@ -1,11 +1,13 @@
 name: Test APK
-# A phone-installable build for checking UI changes (docs/DECISIONS.md D-50).
+# A phone-installable build for checking changes (docs/DECISIONS.md D-50, D-51).
 #
 # - The RELEASE build type (minified, like a real release, so the APK stays
 #   small), signed with a separate TEST key from the TEST_* secrets. The
 #   production key and its secrets are never read here.
-# - Hymns: the settled books (none yet) plus the made-up "Sample Hymns" in
-#   sample-data/, so no unsettled hymn text leaves the repository (D-27).
+# - Hymns: every book in data/ — the real texts, like a debug build (owner
+#   decision D-51). The texts are already public in this repository; their
+#   rights are still unsettled, so test APKs are for checking only, not
+#   for handing out. Release builds stay settled-only.
 # - Every test APK is signed with the same test key, so a newer test APK
 #   installs over an older one and keeps favourites and settings.
 # - A test-signed install CANNOT be updated by a production release (the
@@ -55,7 +57,7 @@ jobs:
           done
           printf '%s' "$TEST_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/test.jks"
           test -s "$RUNNER_TEMP/test.jks"
-      - name: Build test APK (release build type, test key, sample hymns)
+      - name: Build test APK (release build type, test key, all books)
         env:
           TEST_KEYSTORE_PATH: ${{ runner.temp }}/test.jks
           TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
@@ -65,8 +67,7 @@ jobs:
       - name: Remove the decoded keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/test.jks"
-      # Only settled books and the sample book may be inside: the same
-      # check a production release runs, allowing just the sample book.
+      # Every book in data/ must be inside, with all of its hymns.
       - name: Check the hymns inside the APK
         run: |
           shopt -s nullglob
@@ -75,12 +76,19 @@ jobs:
             echo "::error::Expected exactly one signed APK, found: ${apks[*]:-none}"
             exit 1
           fi
-          python3 tool/check_release_pack.py "${apks[0]}" --allow-sample
           python3 - "${apks[0]}" <<'PY'
           import json, sys, zipfile
+          from pathlib import Path
           pack = json.loads(zipfile.ZipFile(sys.argv[1]).read("assets/hymns-pack.json"))
-          if "ui-sample" not in [b["id"] for b in pack["books"]]:
-              sys.exit("::error::The test APK lacks the sample book.")
+          manifest = json.loads(Path("data/manifest.json").read_text(encoding="utf-8"))
+          want = [b["id"] for b in manifest["books"]]
+          got = [b["id"] for b in pack["books"]]
+          if got != want:
+              sys.exit(f"::error::Books in the APK {got}, expected every book in data/ {want}")
+          entries = sum(len(b["entries"]) for b in pack["books"])
+          if not pack["songs"] or entries == 0:
+              sys.exit("::error::The test APK has no hymns.")
+          print(f"Test APK hymns: {len(got)} books, {entries} entries, {len(pack['songs'])} songs")
           PY
       - name: Check package, version and signer (test key, never production)
         env:
@@ -129,5 +137,5 @@ jobs:
 
           - Signed with the **test key**: a newer test APK installs over this one.
           - A production (release) install cannot be updated by a test APK, and a test install cannot be updated by a production release — **uninstall first** when switching.
-          - Hymns: the made-up **Sample Hymns** book (not real hymns) plus any book whose rights are settled.
+          - Hymns: every book in data/ (the real texts). Their rights are still unsettled — for checking only, please do not share the APK.
           EOF

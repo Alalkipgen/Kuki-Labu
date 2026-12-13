@@ -37,8 +37,7 @@ jobs:
       # No APK is uploaded here: artifacts are downloadable by anyone who
       # can read the repository, and the debug APK carries every book in
       # data/, including books whose rights are not settled. Phone test
-      # builds come from test-apk.yml (test key, sample hymns only — D-50);
-      # full-corpus test APKs are built locally as the .dev app.
+      # builds come from test-apk.yml (test key, every book — D-50, D-51).
   ui-tests:
     runs-on: ubuntu-latest
     strategy:
