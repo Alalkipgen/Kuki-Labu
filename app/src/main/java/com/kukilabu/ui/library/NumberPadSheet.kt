@@ -59,6 +59,7 @@ import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -112,11 +113,7 @@ fun NumberPadSheet(
     }
 }
 
-internal fun numberPadSheetColor(style: com.kukilabu.ui.theme.AppStyleSpec): Color = when {
-    style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xF20D1B35)
-    style.surfaceKind == SurfaceKind.GLASS -> Color(0xF7F4F7FF)
-    else -> style.colors.surfaceContainerHigh
-}
+internal fun numberPadSheetColor(style: com.kukilabu.ui.theme.AppStyleSpec): Color = styleSheetColor(style)
 
 /** The keypad sheet's content; [hymns] is null while the book is loading. */
 @Composable
