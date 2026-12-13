@@ -25,7 +25,7 @@ import org.junit.runner.RunWith
  * The Compose UI smoke test (docs/HARNESS.md §1): with the bundled
  * pack imported on launch, the Library shows the first book, hymn 1
  * opens in the reader with its title and first verse line, favouriting
- * it there makes it appear under the Favourites tab. No sleeps — every
+ * it there makes it appear under the Saved tab's Favourites. No sleeps — every
  * step waits on semantics.
  */
 @RunWith(AndroidJUnit4::class)
@@ -71,10 +71,11 @@ class LibraryReaderSmokeTest {
         composeRule.onNodeWithContentDescription(FAV_ADD).performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription(FAV_REMOVE), TIMEOUT_MS)
 
-        // Back to the Library, then the Favourites tab lists the hymn.
+        // Back to the Library, then the Saved tab (Favourites segment)
+        // lists the hymn.
         composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
-        composeRule.onNodeWithText("Favourites").performClick()
+        composeRule.onNodeWithText("Saved").performClick()
         composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
     }
@@ -91,8 +92,10 @@ class LibraryReaderSmokeTest {
             container.repository.addToSetlist(id, EntryKey(BOOK_ID, 2))
             id
         }
-        composeRule.onNodeWithText("Setlists").performClick()
+        // Setlists live in the Saved tab's Setlists segment.
+        composeRule.onNodeWithText("Saved").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Setlists"), TIMEOUT_MS)
+        composeRule.onNodeWithText("Setlists").performClick()
         composeRule.waitUntilExactlyOneExists(hasText(setlistName), TIMEOUT_MS)
         composeRule.onNodeWithText(setlistName).performClick()
 

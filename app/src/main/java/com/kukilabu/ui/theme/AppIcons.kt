@@ -1,6 +1,11 @@
 package com.kukilabu.ui.theme
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CollectionsBookmark
+import androidx.compose.material.icons.sharp.Bookmark
+import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -103,6 +108,8 @@ data class AppIconSet(
     val search: ImageVector,
     val favourites: ImageVector,
     val favouriteBorder: ImageVector,
+    /** The Saved tab (favourites, setlists, collections, history). */
+    val saved: ImageVector,
     val settings: ImageVector,
     val arrowBack: ImageVector,
     val arrowForward: ImageVector,
@@ -132,6 +139,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.Rounded.Search,
         favourites = Icons.Rounded.Favorite,
         favouriteBorder = Icons.Rounded.FavoriteBorder,
+        saved = Icons.Rounded.Bookmark,
         settings = Icons.Rounded.Settings,
         arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
         arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,
@@ -156,6 +164,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.AutoMirrored.Outlined.ManageSearch,
         favourites = Icons.Outlined.FavoriteBorder,
         favouriteBorder = Icons.Outlined.FavoriteBorder,
+        saved = Icons.Outlined.BookmarkBorder,
         settings = Icons.Outlined.Tune,
         arrowBack = Icons.AutoMirrored.Outlined.ArrowBack,
         arrowForward = Icons.AutoMirrored.Outlined.ArrowForward,
@@ -180,6 +189,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.Filled.Explore,
         favourites = Icons.Filled.Bookmark,
         favouriteBorder = Icons.Filled.BookmarkBorder,
+        saved = Icons.Filled.Bookmarks,
         settings = Icons.Filled.GridView,
         arrowBack = Icons.AutoMirrored.Filled.ArrowBack,
         arrowForward = Icons.AutoMirrored.Filled.ArrowForward,
@@ -204,6 +214,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.Filled.FindInPage,
         favourites = Icons.Sharp.Star,
         favouriteBorder = Icons.Sharp.StarBorder,
+        saved = Icons.Sharp.Bookmark,
         settings = Icons.Filled.DisplaySettings,
         arrowBack = Icons.AutoMirrored.Sharp.ArrowBack,
         arrowForward = Icons.AutoMirrored.Sharp.ArrowForward,
@@ -228,6 +239,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.Filled.TravelExplore,
         favourites = Icons.Filled.VolunteerActivism,
         favouriteBorder = Icons.Filled.FavoriteBorder,
+        saved = Icons.Filled.CollectionsBookmark,
         settings = Icons.Filled.AutoAwesome,
         arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
         arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,
@@ -252,6 +264,7 @@ fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
         search = Icons.Filled.SavedSearch,
         favourites = Icons.Filled.Stars,
         favouriteBorder = Icons.Filled.StarBorder,
+        saved = Icons.Filled.Bookmarks,
         settings = Icons.Filled.Palette,
         arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
         arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,

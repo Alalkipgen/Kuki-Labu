@@ -349,3 +349,26 @@ docs/PLAN.md §2.
   row draws its own slice so the list stays lazy). Editorial styles
   keep a flat list with dividers. Steps 2 and 3 (header, number
   keypad, Saved tab, fast scroll) follow in their own decisions.
+- **D-40 (2026-12-13)** Home redesign, step 2 of 3: the Home header,
+  the "# Number" keypad and the Saved tab (owner decisions; the
+  owner's "Option A" mockup). The small icon buttons (sort menu,
+  number jump, setlists) and the "517 HYMNS" / "ALL HYMNS" captions
+  are gone. The book tabs show each book's hymn count; a Continue
+  card replaces the Recently viewed strip (it shows the last hymn
+  read, in any book, and keeps that switch's stored setting); "All
+  hymns" sits beside a 1–9 | A–Z toggle. Hymn of the day is now off
+  by default and stays available as a switch (Settings → Style →
+  Home sections); its setting moved to a new storage key so the old
+  stored default does not switch it back on. The number dialog is
+  replaced by a "# Number" button that opens a keypad sheet: pick
+  the book, tap the digits, and the sheet shows the hymn's title
+  before opening it, or "No hymn 600" with Open disabled, so a
+  misheard number is caught before the reader opens. The Favourites
+  tab becomes **Saved** (bookmark icon) with Favourites, Setlists,
+  Collections and History; setlists moved there from the Library,
+  and the old Setlists screen route is gone (the
+  `kukilabu://favourites` deep link still opens the tab). Segment
+  tracks now fit-or-scroll instead of cutting labels short, which
+  four segments on a small phone need. Tests: `NumberPadTest` (93 →
+  title → Open → reader; 600 → message, Open disabled), and the smoke
+  tests reach favourites and setlists through Saved.

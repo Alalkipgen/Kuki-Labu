@@ -32,10 +32,10 @@ class LibraryScrollTest {
     fun libraryScrollsToTheLastOf517Entries() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
-        // The hymn list is the lazy list that holds the hymns (the recent
-        // strip scrolls too, but is not lazy). Scroll by the row's key: the
-        // list also holds header items above the rows, so a row's index is
-        // not its position in the book.
+        // The hymn list is the lazy list that holds the hymns (the book
+        // tabs scroll too when they don't fit, but are not lazy). Scroll
+        // by the row's key: the list also holds header items above the
+        // rows, so a row's index is not its position in the book.
         composeRule.onNode(hasScrollToKeyAction() and hasAnyDescendant(hasText(FIRST_TITLE)))
             .performScrollToKey(LAST_KEY)
         composeRule.waitUntil(TIMEOUT_MS) {
