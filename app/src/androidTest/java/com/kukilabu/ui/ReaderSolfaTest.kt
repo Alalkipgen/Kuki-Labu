@@ -1,12 +1,14 @@
 package com.kukilabu.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
+import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,8 +28,8 @@ class ReaderSolfaTest {
     @Test
     fun readerShowsTheSolfaLine() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
-        composeRule.onNodeWithText(HYMN_TITLE).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
+        composeRule.onNode(hasText(HYMN_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG)).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(SOLFA_LINE), TIMEOUT_MS)
         composeRule.onNodeWithText(SOLFA_LINE).assertIsDisplayed()
     }
@@ -35,7 +37,7 @@ class ReaderSolfaTest {
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
-        const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
         const val SOLFA_LINE = "Sol-fa: Doh is G.d"
     }
 }

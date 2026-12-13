@@ -58,7 +58,7 @@ class ReaderArmingTest {
         // what the repository returns for this key.
         val loaded = runBlocking { container.repository.hymnByNumber("houbungla", 1) }
         assertNotNull("the repository returned no hymn for houbungla 1", loaded)
-        assertEquals(HYMN_TITLE, loaded!!.text.title)
+        assertEquals(STORED_TITLE, loaded!!.text.title)
         val extreme = UserSettings(readerTextStep = 5, keepScreenOn = false)
         composeRule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -100,7 +100,8 @@ class ReaderArmingTest {
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val LOADING_TEXT = "Loading…"
-        const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
+        const val STORED_TITLE = "LEISET CHUNGA CHENG MIJOUSEN" // as printed in the book data
+        const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // as the reader shows it (Title Case)
         const val FIRST_LINE = "Leiset chunga cheng mijousen"
     }
 }

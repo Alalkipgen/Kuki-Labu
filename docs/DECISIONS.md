@@ -332,3 +332,20 @@ docs/PLAN.md §2.
   was private was not kept. The hymn rights are still unsettled (D-37),
   so the release rule still keeps every unsettled book out of release
   builds.
+- **D-39 (2026-12-13)** Home redesign, step 1 of 3: hymn titles in
+  Title Case, and the Library list as one grouped panel (owner
+  decisions; the owner's "Option A" mockup). Titles are stored in
+  capitals; every screen that *displays* a title (Library, Search,
+  Reader header, Setlists, Continue/Recent) now shows it in Title Case
+  through `TitleCase.display`, which leaves a title alone when it
+  already has lower-case letters (the Lachom book is sentence case).
+  Lyrics, shared text and stored data are not changed, so search,
+  sharing and backups behave exactly as before. The list rows drop the
+  first line and the chevron: number (accent colour, tabular figures,
+  one fixed-width column sized to the book's largest number) and title
+  (up to two lines, three at very large font scales), at least 52 dp
+  tall, with inset dividers, inside one rounded panel that follows the
+  active style's card surface, border and shadow (`panelSegment`; each
+  row draws its own slice so the list stays lazy). Editorial styles
+  keep a flat list with dividers. Steps 2 and 3 (header, number
+  keypad, Saved tab, fast scroll) follow in their own decisions.

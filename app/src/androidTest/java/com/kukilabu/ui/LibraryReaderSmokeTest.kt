@@ -3,6 +3,7 @@ package com.kukilabu.ui
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -14,6 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -37,11 +39,11 @@ class LibraryReaderSmokeTest {
         // Library: the demo book chip and hymn 1's row (both arrive
         // asynchronously from the books/hymns flows — wait for each).
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText(HYMN_TITLE), TIMEOUT_MS)
-        composeRule.onNodeWithText(HYMN_TITLE).assertIsDisplayed()
+        composeRule.waitUntilExactlyOneExists(libraryRow(HYMN_TITLE), TIMEOUT_MS)
+        composeRule.onNode(libraryRow(HYMN_TITLE)).assertIsDisplayed()
 
         // Reader: numbered title and the first verse line.
-        composeRule.onNodeWithText(HYMN_TITLE).performClick()
+        composeRule.onNode(libraryRow(HYMN_TITLE)).performClick()
         composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
         composeRule.onNodeWithText(FIRST_VERSE_LINE).assertIsDisplayed()
 
@@ -108,12 +110,15 @@ class LibraryReaderSmokeTest {
         composeRule.onNodeWithText("Complete").assertIsDisplayed()
     }
 
+    /** A Library list row (not the Continue card or a recent chip) showing [title]. */
+    private fun libraryRow(title: String) = hasText(title) and hasTestTag(HYMN_ROW_TEST_TAG)
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
-        const val HYMN_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
-        const val SECOND_HYMN_TITLE = "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
+        const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
+        const val SECOND_HYMN_TITLE = "Eisem'a Eihuhhing Pau Chu Vahchoijun"
         const val FIRST_VERSE_LINE = "Leiset chunga cheng mijousen"
         const val FAV_ADD = "Add to favourites"
         const val FAV_REMOVE = "Remove from favourites"

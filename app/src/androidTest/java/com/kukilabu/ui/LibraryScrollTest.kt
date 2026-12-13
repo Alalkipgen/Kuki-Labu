@@ -2,12 +2,14 @@ package com.kukilabu.ui
 
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
+import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,11 +31,12 @@ class LibraryScrollTest {
     @Test
     fun libraryScrollsToTheLastOf517Entries() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE), TIMEOUT_MS)
-        // The hymn list is the scrollable that contains the hymns
-        // (the other one is the book-chips row).
+        composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
+        // The hymn list is the scrollable that contains the hymns. Scroll
+        // by the row's key: the list also holds header items above the
+        // rows, so a row's index is not its position in the book.
         composeRule.onNode(hasScrollAction() and hasAnyDescendant(hasText(FIRST_TITLE)))
-            .performScrollToIndex(LAST_INDEX)
+            .performScrollToKey(LAST_KEY)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText(LAST_TITLE).fetchSemanticsNodes().isNotEmpty()
         }
@@ -42,8 +45,8 @@ class LibraryScrollTest {
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
-        const val FIRST_TITLE = "LEISET CHUNGA CHENG MIJOUSEN"
-        const val LAST_INDEX = 516 // Houbungla has 517 entries
-        const val LAST_TITLE = "LAPI" // Houbungla 517
+        const val FIRST_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
+        const val LAST_KEY = "houbungla:517" // Houbungla has 517 entries
+        const val LAST_TITLE = "Lapi" // Houbungla 517
     }
 }
