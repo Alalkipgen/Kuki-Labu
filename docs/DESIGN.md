@@ -74,9 +74,16 @@ a setlist, prev/next follow the setlist's play order instead.
   Night, kept when the theme changes) and Show sol-fa. **⋮** opens
   a sheet: the hymn's number and title, then Add to setlist · Lyric
   card · Share · Copy, and a tip about long-pressing a verse. Body
-  at the user's text size; chorus block labelled "Chorus" (never
-  distinguished by colour alone), repeated after each verse when
-  the text says so; verse numbers beside the stanza; bottom dock:
+  at the user's text size; a line that wraps hangs 1 em in. In the
+  default layout each verse starts with a 30 dp accent disc
+  (TalkBack "Verse 2"); stanzas are 1.15 × the text size apart. The
+  chorus is a card with a 5 dp accent bar and "⟳ Chorus" (sentence
+  case, an icon as well as colour). When the text repeats it after
+  each verse, only the first is in full: the repeats fold to a 54 dp
+  pill "⟳ Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
+  opens in place and folds back with ⌃; Aa › "Repeat chorus in
+  full" shows every repeat in full. The source line is centred
+  italic, "Source: Houbungla, hymn 2" (D-46). Bottom dock:
   favourite, prev, auto-scroll, next, focus mode. Prev/next move to
   the adjacent **existing** hymn; swipe and edge taps page too;
   long-press a verse to share it (D-45).
