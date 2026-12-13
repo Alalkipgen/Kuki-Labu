@@ -1,7 +1,7 @@
 package com.kukilabu.ui
 
 import androidx.compose.ui.test.hasAnyDescendant
-import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -32,10 +32,11 @@ class LibraryScrollTest {
     fun libraryScrollsToTheLastOf517Entries() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText(FIRST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
-        // The hymn list is the scrollable that contains the hymns. Scroll
-        // by the row's key: the list also holds header items above the
-        // rows, so a row's index is not its position in the book.
-        composeRule.onNode(hasScrollAction() and hasAnyDescendant(hasText(FIRST_TITLE)))
+        // The hymn list is the lazy list that holds the hymns (the recent
+        // strip scrolls too, but is not lazy). Scroll by the row's key: the
+        // list also holds header items above the rows, so a row's index is
+        // not its position in the book.
+        composeRule.onNode(hasScrollToKeyAction() and hasAnyDescendant(hasText(FIRST_TITLE)))
             .performScrollToKey(LAST_KEY)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText(LAST_TITLE).fetchSemanticsNodes().isNotEmpty()
