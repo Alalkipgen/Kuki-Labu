@@ -20,6 +20,7 @@ import com.kukilabu.domain.EntryRows
 import com.kukilabu.domain.NoSpaceSearch
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.Candidate
+import com.kukilabu.domain.CollectionsMove
 import com.kukilabu.domain.SearchRank
 import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.SetlistShare
@@ -27,6 +28,7 @@ import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.EntryRow
+import com.kukilabu.domain.model.HistoryItem
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
@@ -341,7 +343,23 @@ class HymnRepository(
         userDb.user().pruneHistory()
     }
 
+    /** History with the time each hymn was last opened, newest first (the Saved tab's day groups). */
+    fun history(): Flow<List<HistoryItem>> =
+        userDb.user().historyEntries().map { rows ->
+            rows.map { HistoryItem(EntryKey(it.bookId, it.number), it.viewedAt) }
+        }
+
     suspend fun clearHistory() = userDb.user().clearHistory()
+
+    /**
+     * Undo of Clear history: puts [items] back with their original times.
+     * A hymn opened again in between keeps its newer time.
+     */
+    suspend fun restoreHistory(items: List<HistoryItem>) {
+        if (items.isEmpty()) return
+        userDb.user().restoreHistory(items.map { HistoryEntity(it.key.bookId, it.key.number, it.viewedAt) })
+        userDb.user().pruneHistory()
+    }
 
     suspend fun removeFromHistory(key: EntryKey) =
         userDb.user().removeHistoryEntry(key.bookId, key.number)
@@ -423,6 +441,29 @@ class HymnRepository(
         remaining.forEachIndexed { i, e ->
             if (e.position != resequenced[i]) dao.addSetlistEntry(e.copy(position = resequenced[i]))
         }
+    }
+
+    /**
+     * Adds [keys] to the setlist named [name] — created when there is none —
+     * skipping hymns it already holds, in one transaction (domain/CollectionsMove).
+     * Used to fold the old collections into setlists; safe to repeat.
+     */
+    suspend fun mergeIntoSetlist(name: String, keys: List<EntryKey>): Long = userTransaction {
+        val dao = userDb.user()
+        val existing = dao.setlistsList().map { it.id to it.name }
+        val id = CollectionsMove.targetFor(name, existing)
+            ?: dao.createSetlist(
+                SetlistEntity(name = SetlistShare.boundedName(name), createdAt = System.currentTimeMillis()),
+            )
+        val entries = dao.setlistEntriesList(id)
+        val positions = entries.map { it.position }.toMutableList()
+        val toAdd = CollectionsMove.entriesToAdd(entries.map { EntryKey(it.bookId, it.number) }, keys)
+        toAdd.forEach { key ->
+            val position = SetlistOrder.nextPosition(positions)
+            dao.addSetlistEntry(SetlistEntryEntity(id, key.bookId, key.number, position))
+            positions += position
+        }
+        id
     }
 
     /** Move an entry one step in the play order (delta -1 = up, +1 = down). */

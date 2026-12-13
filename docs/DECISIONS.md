@@ -421,3 +421,36 @@ docs/PLAN.md §2.
   Tests: `NoSpaceSearchTest`, `GoldenSearchTest` (three spellings),
   `SnippetTest` (window), `RecentSearchesTest` (Undo restore), and
   the instrumented FTS test checks the space-free group on device.
+- **D-43 (2026-12-14)** Search · Saved · Settings redesign, step 2
+  of 3: Saved (owner decision; the owner's mockup package). The tab
+  gets the big "Saved" title and three equal segments: Favourites ·
+  Setlists · History. **Collections are folded into setlists**: a
+  collection was a named group of hymns, which a setlist already is,
+  with Play, Share, Import and reordering on top. After the startup
+  import each collection is merged into the setlist of the same name
+  (created when there is none), skipping hymns it already holds, in
+  one transaction per collection (`HymnRepository.mergeIntoSetlist`,
+  `domain/CollectionsMove.kt`); a DataStore flag then marks the move
+  done. The merge is safe to repeat, so a crash part-way loses
+  nothing, and the collections stay in DataStore untouched (no user
+  data is deleted); the Reader's setlist picker drops its collection
+  chips. Favourites and History rows are the Search panel rows
+  (accent number, Title Case title on up to two lines, book below);
+  their book chips use the quieter soft style and the Search order
+  (Houbungla, Ladeilhen, Lachom; `domain/BookOrder.kt`), and
+  favourites follow that book order, then number. Tapping a heart
+  removes the favourite with an Undo snackbar; Undo puts it back in
+  the same place. History is grouped Today · Yesterday · Earlier
+  (`domain/HistoryDays.kt`, midnights from the device calendar) with
+  the time (or date, for Earlier) on each row; Clear history is
+  undoable and restores the original times. Empty states are a card
+  with an icon, a title and one line on what to do (Favourites adds
+  Browse Library). Setlists are cards (count, first two hymns, a
+  round Play button) under New setlist and Import; a setlist opens
+  inside the tab ("← All setlists", name, count, Play, the hymns
+  with a play-order badge, then Share · Rename · Delete), so the
+  separate setlist route is gone. Each hymn's handle opens Move up ·
+  Move down · Remove, which TalkBack reaches like any button; drag
+  to reorder is left for later. Tests: `CollectionsMoveTest`,
+  `HistoryDaysTest`, `BookOrderTest`; the shortcut test now waits
+  for "No favourites yet".
