@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
@@ -78,17 +78,19 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.DailyHymn
-import com.kukilabu.domain.ListDensityVariant
+import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
-import com.kukilabu.ui.components.HymnListRow
+import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
+import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
@@ -329,39 +331,44 @@ fun LibraryScreen(
                 )
             }
         } else {
+            val numberWidth = rememberHymnNumberWidth(sorted.maxOf { it.number })
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(
-                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else when (variants.listDensity) {
-                        ListDensityVariant.COMPACT -> 3.dp
-                        ListDensityVariant.BALANCED -> 5.dp
-                        ListDensityVariant.COZY -> 9.dp
-                    },
-                ),
             ) {
                 val daily = dailyHymn
                 if (variants.showHymnOfDay && daily != null) {
-                    item(key = "daily_hymn") {
-                        DailyHymnHeroCard(
-                            hymn = daily,
-                            onClick = { onOpenHymn(daily.bookId, daily.number) },
-                        )
+                    item(key = "daily_hymn", contentType = "daily_hymn") {
+                        Box(Modifier.padding(bottom = 8.dp)) {
+                            DailyHymnHeroCard(
+                                hymn = daily,
+                                onClick = { onOpenHymn(daily.bookId, daily.number) },
+                            )
+                        }
                     }
                 }
 
                 if (variants.showRecentlyViewed && recent.isNotEmpty()) {
-                    item(key = "recent_strip") {
-                        RecentlyViewedStrip(
-                            recent = recent,
-                            onOpenHymn = onOpenHymn,
-                        )
+                    item(key = "recent_strip", contentType = "recent_strip") {
+                        Box(Modifier.padding(bottom = 6.dp)) {
+                            RecentlyViewedStrip(
+                                recent = recent,
+                                onOpenHymn = onOpenHymn,
+                            )
+                        }
                     }
                 }
 
-                items(sorted, key = { "${it.bookId}:${it.number}" }) { h: HymnSummary ->
-                    HymnListRow(
+                // One grouped panel: each row draws its slice (first/middle/last).
+                itemsIndexed(
+                    sorted,
+                    key = { _, h -> "${h.bookId}:${h.number}" },
+                    contentType = { _, _ -> "hymn" },
+                ) { index, h ->
+                    HymnPanelRow(
                         hymn = h,
+                        position = PanelPosition.of(index, sorted.size),
+                        numberWidth = numberWidth,
                         onClick = { onOpenHymn(h.bookId, h.number) },
                     )
                 }
@@ -449,7 +456,7 @@ private fun RecentlyViewedStrip(
                     )
                     Spacer(Modifier.width(5.dp))
                     Text(
-                        text = h.title.take(18) + if (h.title.length > 18) "…" else "",
+                        text = TitleCase.display(h.title),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -580,7 +587,7 @@ private fun DailyHymnHeroCard(
                         }
                         Spacer(Modifier.height(3.dp))
                         Text(
-                            text = hymn.title,
+                            text = TitleCase.display(hymn.title),
                             fontSize = 14.5.sp,
                             fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
                             color = style.heroTitle,
@@ -731,7 +738,7 @@ private fun JumpToNumberDialog(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "${matchedPreview.number} · ${matchedPreview.title}",
+                        text = "${matchedPreview.number} · ${TitleCase.display(matchedPreview.title)}",
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,

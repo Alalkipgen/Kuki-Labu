@@ -1,6 +1,23 @@
 package com.kukilabu.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import com.kukilabu.domain.TitleCase
+import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.panelDividerColor
+import com.kukilabu.ui.theme.panelDividerWidth
+import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.usesListPanel
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +35,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +60,6 @@ import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.BadgeKind
-import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
@@ -68,7 +82,7 @@ fun HymnListRow(
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val style = LocalAppStyle.current
-    val icons = LocalAppIcons.current
+    val title = remember(hymn.title) { TitleCase.display(hymn.title) }
     val density = LocalUiVariants.current.listDensity
     val rowVerticalPad = when (density) {
         ListDensityVariant.COMPACT -> 4.5.dp
@@ -124,7 +138,7 @@ fun HymnListRow(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = hymn.title,
+                        text = title,
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontSize = 14.5.sp,
                             lineHeight = 18.5.sp,
@@ -144,16 +158,9 @@ fun HymnListRow(
                         )
                     }
                 }
-                Spacer(Modifier.width(8.dp))
                 if (trailingContent != null) {
+                    Spacer(Modifier.width(8.dp))
                     trailingContent()
-                } else {
-                    Icon(
-                        imageVector = icons.chevronRight,
-                        contentDescription = null,
-                        tint = style.badgeText.copy(alpha = 0.55f),
-                        modifier = Modifier.size(16.dp),
-                    )
                 }
             }
             HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
@@ -198,7 +205,7 @@ fun HymnListRow(
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = hymn.title,
+                    text = title,
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontSize = 15.sp,
                         lineHeight = 20.sp,
@@ -213,22 +220,124 @@ fun HymnListRow(
                     StyledBookTagChip(bookTag)
                 }
             }
-            Spacer(Modifier.width(6.dp))
             if (trailingContent != null) {
+                Spacer(Modifier.width(6.dp))
                 trailingContent()
-            } else {
-                Icon(
-                    imageVector = icons.chevronRight,
-                    contentDescription = null,
-                    tint = if (style.surfaceKind == SurfaceKind.BRUTAL) {
-                        Color(0xFF111111)
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
-                    },
-                    modifier = Modifier.size(18.dp),
-                )
             }
         }
+    }
+}
+
+/** Test tag on every Library hymn row, so UI tests can tell a row from the Continue card. */
+const val HYMN_ROW_TEST_TAG = "hymn_row"
+
+/**
+ * Width of the number column for a list whose highest number is
+ * [maxNumber]: wide enough for its digits at the current font scale,
+ * and the same for every row so the titles line up.
+ */
+@Composable
+fun rememberHymnNumberWidth(maxNumber: Int): Dp {
+    val digits = maxOf(2, maxNumber.toString().length)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(digits, density) {
+        val px = measurer.measure("0".repeat(digits), HymnNumberTextStyle).size.width
+        with(density) { px.toDp() } + 8.dp
+    }
+}
+
+private val HymnNumberTextStyle = TextStyle(
+    fontSize = 16.5.sp,
+    fontWeight = FontWeight.Bold,
+    fontFeatureSettings = "tnum",
+)
+
+/**
+ * One hymn in the Library's grouped list panel: the number in the
+ * accent colour, the title in Title Case (up to two lines, three at
+ * very large font scales, never cut mid-word by a fixed length), no
+ * chevron — the whole row is the tap target (≥ 52 dp). [position]
+ * picks this row's slice of the panel; Editorial styles draw flat rows
+ * with a hairline instead. A user-chosen badge style still applies.
+ */
+@Composable
+fun HymnPanelRow(
+    hymn: HymnSummary,
+    position: PanelPosition,
+    numberWidth: Dp,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val style = LocalAppStyle.current
+    val variants = LocalUiVariants.current
+    val title = remember(hymn.title) { TitleCase.display(hymn.title) }
+    val panel = style.usesListPanel()
+    val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
+    val verticalPad = when (variants.listDensity) {
+        ListDensityVariant.COMPACT -> 8.dp
+        ListDensityVariant.BALANCED -> 12.dp
+        ListDensityVariant.COZY -> 16.dp
+    }
+    val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
+    val dividerColor = style.panelDividerColor()
+    val dividerWidth = style.panelDividerWidth()
+    val dividerInset = if (panel) 14.dp else 6.dp
+    val showDivider = !position.roundsBottom
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (panel) Modifier.panelSegment(style, position) else Modifier)
+            .clip(shape)
+            .then(
+                if (showDivider) {
+                    Modifier.drawBehind {
+                        val y = size.height - dividerWidth.toPx() / 2f
+                        drawLine(
+                            color = dividerColor,
+                            start = Offset(dividerInset.toPx(), y),
+                            end = Offset(size.width - dividerInset.toPx(), y),
+                            strokeWidth = dividerWidth.toPx(),
+                        )
+                    }
+                } else {
+                    Modifier
+                },
+            )
+            .testTag(HYMN_ROW_TEST_TAG)
+            .clickable(onClick = onClick)
+            .heightIn(min = 52.dp)
+            .padding(horizontal = if (panel) 14.dp else 6.dp, vertical = verticalPad),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (variants.badgeStyle != null) {
+            HymnNumberBadge(style = style, number = hymn.number)
+            Spacer(Modifier.width(12.dp))
+        } else {
+            Text(
+                text = hymn.number.toString(),
+                style = HymnNumberTextStyle,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.width(numberWidth),
+            )
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall.copy(
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Bold else FontWeight.Normal,
+                letterSpacing = (-0.1).sp,
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

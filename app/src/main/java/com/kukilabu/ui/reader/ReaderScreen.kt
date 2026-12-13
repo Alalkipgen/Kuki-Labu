@@ -110,6 +110,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.LyricsSolfaStyle
@@ -806,7 +807,7 @@ fun ReaderScreen(
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                                 Text(
-                                    nextSummary?.let { stringResource(R.string.reader_next_item, it.title) }
+                                    nextSummary?.let { stringResource(R.string.reader_next_item, TitleCase.display(it.title)) }
                                         ?: stringResource(R.string.reader_setlist_complete),
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
@@ -832,7 +833,8 @@ fun ReaderScreen(
                     // Editorial Minimalist Header (modular Title Style + compact Sol-fa Style)
                     item {
                         Spacer(Modifier.height(4.dp))
-                        val semanticTitle = "${e.number}. ${e.text.title}"
+                        val displayTitle = remember(e.text.title) { TitleCase.display(e.text.title) }
+                        val semanticTitle = "${e.number}. $displayTitle"
                         val titleStyle = variants.lyricsTitleStyle
                         val solfaStyle = variants.lyricsSolfaStyle
                         val effectiveCenteredTitle = isCenteredReader || titleStyle == LyricsTitleStyle.CENTERED_CLASSIC
@@ -844,7 +846,7 @@ fun ReaderScreen(
                                     horizontalAlignment = if (effectiveCenteredTitle) Alignment.CenterHorizontally else Alignment.Start,
                                 ) {
                                     Text(
-                                        text = e.text.title,
+                                        text = displayTitle,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL || readerLayout == ReaderLayoutVariant.SPOTIFY_FULL) FontWeight.Black else FontWeight.Bold,
                                         color = lyricTextColor,
@@ -878,7 +880,7 @@ fun ReaderScreen(
                                         .padding(horizontal = 14.dp, vertical = 10.dp),
                                 ) {
                                     Text(
-                                        text = e.text.title,
+                                        text = displayTitle,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = lyricTextColor,
@@ -906,7 +908,7 @@ fun ReaderScreen(
                                     )
                                     Spacer(Modifier.width(10.dp))
                                     Text(
-                                        text = e.text.title,
+                                        text = displayTitle,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = lyricTextColor,
@@ -922,7 +924,7 @@ fun ReaderScreen(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
                                     Text(
-                                        text = e.text.title,
+                                        text = displayTitle,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontFamily = FontFamily.Serif,
                                         fontWeight = FontWeight.Bold,
@@ -1490,7 +1492,7 @@ fun ReaderScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "#${e.number} · ${e.text.title}",
+                        text = "#${e.number} · ${TitleCase.display(e.text.title)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
