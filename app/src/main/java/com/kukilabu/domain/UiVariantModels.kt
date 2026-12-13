@@ -99,6 +99,20 @@ enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
     MANUSCRIPT("Manuscript Paper", "Warm ruled notebook"),
 }
 
+/**
+ * Where the hymn number, book and sol-fa sit at the top of the lyrics
+ * page. Compact puts the number in the top bar and the book and sol-fa
+ * on one line (the most lyrics on the first screen); Comfortable gives
+ * the sol-fa its own line; Classic shows a big number above the title.
+ */
+@Serializable
+enum class LyricsHeaderStyle {
+    COMPACT,
+    COMFORTABLE,
+    CLASSIC,
+}
+
+/** No longer offered: the lyrics header decides the title's look. Kept so stored settings still parse. */
 @Serializable
 enum class LyricsTitleStyle(val label: String) {
     EDITORIAL_CLEAN("Editorial Clean"),
@@ -115,6 +129,7 @@ enum class LyricsNumberStyle(val label: String) {
     MINIMAL_SLASH("Minimal Slash"),
 }
 
+/** No longer offered: the lyrics header places the sol-fa. Kept so stored settings still parse. */
 @Serializable
 enum class LyricsSolfaStyle(val label: String) {
     RIGHT_WHISPER("Right Whisper"),
@@ -152,6 +167,9 @@ data class UiVariantOverrides(
     val listDensity: ListDensityVariant = ListDensityVariant.BALANCED,
     val dockStyle: DockStyleOverride? = null,
     val readerLayout: ReaderLayoutVariant = ReaderLayoutVariant.CARDED,
+    val lyricsHeaderStyle: LyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
+    // Title and sol-fa styles are no longer read (the lyrics header
+    // decides both); the fields stay so saved overrides still parse.
     val lyricsTitleStyle: LyricsTitleStyle = LyricsTitleStyle.EDITORIAL_CLEAN,
     val lyricsNumberStyle: LyricsNumberStyle = LyricsNumberStyle.GLASS_PILL,
     val lyricsSolfaStyle: LyricsSolfaStyle = LyricsSolfaStyle.RIGHT_WHISPER,
@@ -168,6 +186,12 @@ data class UiVariantOverrides(
     val showContinueCard: Boolean = true,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
+
+    /**
+     * What survives picking a preset theme: the reading choices made
+     * from the lyrics page (its header), not the theme customizations.
+     */
+    fun readerChoicesOnly(): UiVariantOverrides = UiVariantOverrides(lyricsHeaderStyle = lyricsHeaderStyle)
 }
 
 @Serializable

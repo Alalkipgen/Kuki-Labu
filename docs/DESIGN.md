@@ -53,15 +53,33 @@ a setlist, prev/next follow the setlist's play order instead.
   by default (Settings → Style → Home sections). Numbering gaps are
   shown honestly (missing numbers are simply absent — never
   renumbered).
-- **Reader:** hymn number + title header (small); tune/meter/
-  scripture meta line when present; body at the user's text size;
-  chorus block labelled "Chorus" (never distinguished by colour
-  alone), repeated after each verse when the text says so; verse
-  numbers in the margin; bottom bar: prev, text-size −/+, favourite
-  star, next. Prev/next move to the adjacent **existing** hymn.
-  *Swipe / tap-edge paging is built (the bottom-bar buttons remain
-  as the gesture alternative). Specified but not yet built:
-  long-press verse share (Phase 2 completion task).*
+- **Reader:** a floating top bar ← · number ▾ · Aa · ⋮ over the
+  lyrics. The **lyrics header** has three styles (Customize ›
+  Lyrics, or Aa): **Compact** (default) — the number in the top bar,
+  then a row with the book in spaced capitals and the sol-fa chip
+  ("♪ Doh is C · m"), the big title and the tune/meter/scripture
+  line; **Comfortable** — the same with the sol-fa chip on its own
+  line under the meta; **Classic** — a big accent number with the
+  book beside it heads the page and the bar's middle stays empty.
+  The top-bar number has four styles (Customize › Lyrics, Compact
+  and Comfortable only). Once the title scrolls under the bar it
+  becomes a glass pill: a smaller number with the title below it
+  (Classic: "2 · Title"), and a reading-progress line. The number
+  (Classic: the big number and the pill) opens the go-to-number
+  keypad for this book only ("No hymn 600" when missing; TalkBack
+  "Hymn 2, go to number"); the picked hymn opens in place of this
+  one. **Aa** opens the Reading sheet: text size −/+, line spacing
+  1.3× · 1.5× · 1.8×, header, theme (Light · Dark · Sepia · Aura,
+  app-wide), background (Auto · Sky · Lavender · Cream · Mint ·
+  Night, kept when the theme changes) and Show sol-fa. **⋮** opens
+  a sheet: the hymn's number and title, then Add to setlist · Lyric
+  card · Share · Copy, and a tip about long-pressing a verse. Body
+  at the user's text size; chorus block labelled "Chorus" (never
+  distinguished by colour alone), repeated after each verse when
+  the text says so; verse numbers beside the stanza; bottom dock:
+  favourite, prev, auto-scroll, next, focus mode. Prev/next move to
+  the adjacent **existing** hymn; swipe and edge taps page too;
+  long-press a verse to share it (D-45).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
   or lyric line") with a round clear button; book chips All ·
   Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp
