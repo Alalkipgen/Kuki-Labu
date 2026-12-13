@@ -1,12 +1,13 @@
 package com.kukilabu.ui.search
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,21 +18,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,17 +41,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,16 +66,33 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.NumberJump
+import com.kukilabu.domain.SearchGroup
+import com.kukilabu.domain.SearchGroups
+import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SearchHit
-import com.kukilabu.ui.components.HymnNumberBadge
-import com.kukilabu.ui.components.StyledBookTagChip
+import com.kukilabu.ui.components.FitChipRow
+import com.kukilabu.ui.components.GroupHeader
+import com.kukilabu.ui.components.PanelListRow
+import com.kukilabu.ui.components.PanelRowNumber
+import com.kukilabu.ui.components.ScreenTitle
+import com.kukilabu.ui.components.SectionHeader
+import com.kukilabu.ui.components.ShowAllButton
+import com.kukilabu.ui.components.UndoSnackbar
+import com.kukilabu.ui.components.rememberHymnNumberWidth
+import com.kukilabu.ui.components.styleChipShape
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
-import com.kukilabu.ui.theme.styleCardShape
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -82,6 +105,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** The hits for one query + book filter, so the screen can tell a settled empty result from a pending one. */
+data class SearchOutcome(val query: String, val bookId: String?, val hits: List<SearchHit>)
 
 class SearchViewModel(private val container: AppContainer) : ViewModel() {
     val query = MutableStateFlow("")
@@ -107,8 +134,15 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.settingsStore.removeRecentSearch(recent) }
     }
 
-    fun clearRecents() {
+    /** Clears the recent searches and returns them, for Undo. */
+    fun clearRecents(): List<String> {
+        val previous = recents.value
         viewModelScope.launch { container.settingsStore.clearRecentSearches() }
+        return previous
+    }
+
+    fun restoreRecents(previous: List<String>) {
+        viewModelScope.launch { container.settingsStore.restoreRecentSearches(previous) }
     }
 
     /** The selected book chip, or null for all books; applied in SQL (see docs/DECISIONS.md). */
@@ -118,53 +152,73 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         bookFilter.value = bookId
     }
 
-    @OptIn(FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val results: StateFlow<List<SearchHit>> = combine(
+    /** The hymns opened last (from History), within the selected book: "Recently opened" (D-42). */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val recentlyOpened: StateFlow<List<HymnSummary>> = combine(
+        container.repository.historyKeys(),
+        bookFilter,
+    ) { keys, book -> keys.filter { book == null || it.bookId == book }.take(RECENTLY_OPENED) }
+        .distinctUntilChanged()
+        .mapLatest { container.repository.summariesForKeys(it) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+    val results: StateFlow<SearchOutcome> = combine(
         query.debounce(120).distinctUntilChanged(),
         bookFilter,
     ) { q, book -> q to book }
         .distinctUntilChanged()
-        .mapLatest { (q, book) -> search(q, book) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        // Ranking and snippet decoding are CPU work: keep them off the main thread.
+        .mapLatest { (q, book) -> SearchOutcome(q, book, withContext(Dispatchers.Default) { search(q, book) }) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchOutcome("", null, emptyList()))
 
     private suspend fun search(q: String, bookFilter: String?): List<SearchHit> {
         if (q.isBlank()) {
             suggestion.value = null
             return emptyList()
         }
-        val hits = container.repository.search(q, bookFilter).toMutableList()
+        val repository = container.repository
+        val hits = repository.search(q, bookFilter).toMutableList()
         val jump = NumberJump.parse(q)
         if (jump != null) {
-            val books = container.repository.books().first()
-            val book = when {
+            val books = orderedSearchBooks(repository.books().first())
+            val targets = when {
                 // A typed book code must name a book; an unknown code jumps
                 // nowhere instead of silently opening the first book.
-                jump.bookCode != null -> books.firstOrNull { b ->
-                    b.id.equals(jump.bookCode, ignoreCase = true) ||
-                        b.id.startsWith(jump.bookCode, ignoreCase = true) ||
-                        b.title.lowercase().startsWith(jump.bookCode)
-                }
-                // A bare number jumps within the selected book.
-                bookFilter != null -> books.firstOrNull { it.id == bookFilter }
-                else -> books.firstOrNull()
-            }?.takeIf { bookFilter == null || it.id == bookFilter }
-            val entry = book?.let { container.repository.hymnByNumber(it.id, jump.number) }
-            if (entry != null) {
-                hits.removeAll { it.summary.bookId == entry.bookId && it.summary.number == entry.number }
-                hits.add(
-                    0,
+                jump.bookCode != null -> listOfNotNull(
+                    books.firstOrNull { b ->
+                        b.id.equals(jump.bookCode, ignoreCase = true) ||
+                            b.id.startsWith(jump.bookCode, ignoreCase = true) ||
+                            b.title.lowercase().startsWith(jump.bookCode)
+                    },
+                )
+                // A bare number: that number in every book that has it (D-42),
+                // or only in the selected book.
+                else -> books
+            }.filter { bookFilter == null || it.id == bookFilter }
+            val entries = targets.mapNotNull { repository.hymnByNumber(it.id, jump.number) }
+            hits.removeAll { h -> entries.any { it.bookId == h.summary.bookId && it.number == h.summary.number } }
+            hits.addAll(
+                0,
+                entries.map { e ->
                     SearchHit(
-                        com.kukilabu.domain.model.HymnSummary(
-                            entry.text.id, entry.bookId, entry.number, entry.text.title, entry.text.firstLine,
-                        ),
+                        HymnSummary(e.text.id, e.bookId, e.number, e.text.title, e.text.firstLine),
                         tier = 0,
                         matchedLine = null,
-                    ),
-                )
-            }
+                    )
+                },
+            )
         }
-        suggestion.value = if (hits.isEmpty()) container.repository.didYouMean(q) else null
+        // "Ignoring spaces" (D-42): hymns the normal search missed only
+        // because the words are split or joined differently.
+        val found = hits.mapTo(HashSet()) { EntryKey(it.summary.bookId, it.summary.number) }
+        hits += repository.searchIgnoringSpaces(q, bookFilter, found)
+        suggestion.value = if (hits.isEmpty() && jump == null) repository.didYouMean(q) else null
         return hits
+    }
+
+    companion object {
+        const val RECENTLY_OPENED = 4
     }
 }
 
@@ -182,400 +236,581 @@ private fun orderedSearchBooks(books: List<BookInfo>): List<BookInfo> {
     return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
 }
 
+/** The cleared recent searches, kept until Undo or the snackbar times out. */
+private data class UndoClear(val previous: List<String>, val id: Long = System.nanoTime())
+
 @Composable
 fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
     val query by vm.query.collectAsStateWithLifecycle()
-    val results by vm.results.collectAsStateWithLifecycle()
+    val outcome by vm.results.collectAsStateWithLifecycle()
     val suggestion by vm.suggestion.collectAsStateWithLifecycle()
     val recents by vm.recents.collectAsStateWithLifecycle()
+    val recentlyOpened by vm.recentlyOpened.collectAsStateWithLifecycle()
     val rawBooks by vm.books.collectAsStateWithLifecycle()
     val books = remember(rawBooks) { orderedSearchBooks(rawBooks) }
-    val bookTitles = remember(books) { books.associate { it.id to it.title } }
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(selectedBookFilter) { vm.setBookFilter(selectedBookFilter) }
+    var undo by remember { mutableStateOf<UndoClear?>(null) }
 
+    SearchContent(
+        query = query,
+        onQueryChange = { vm.query.value = it },
+        books = books,
+        selectedBook = selectedBookFilter,
+        onSelectBook = { selectedBookFilter = it },
+        outcome = outcome,
+        suggestion = suggestion,
+        recents = recents,
+        recentlyOpened = recentlyOpened,
+        onOpen = { hymn, fromResults ->
+            if (fromResults) vm.recordCurrentQuery()
+            onOpenHymn(hymn.bookId, hymn.number)
+        },
+        onRecordQuery = { vm.recordCurrentQuery() },
+        onRemoveRecent = { vm.removeRecent(it) },
+        onClearRecents = { undo = UndoClear(vm.clearRecents()) },
+        undoVisible = undo != null,
+        undoKey = undo?.id,
+        onUndo = {
+            undo?.let { vm.restoreRecents(it.previous) }
+            undo = null
+        },
+        onUndoTimeout = { undo = null },
+    )
+}
+
+/**
+ * The Search screen's layout (D-42), stateless so it can be previewed
+ * and screenshot-tested with plain data: big title, field, book chips,
+ * then Recent + Recently opened before typing, or the grouped results.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SearchContent(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    books: List<BookInfo>,
+    selectedBook: String?,
+    onSelectBook: (String?) -> Unit,
+    outcome: SearchOutcome,
+    suggestion: String?,
+    recents: List<String>,
+    recentlyOpened: List<HymnSummary>,
+    onOpen: (HymnSummary, Boolean) -> Unit,
+    onRecordQuery: () -> Unit,
+    onRemoveRecent: (String) -> Unit,
+    onClearRecents: () -> Unit,
+    undoVisible: Boolean,
+    undoKey: Any?,
+    onUndo: () -> Unit,
+    onUndoTimeout: () -> Unit,
+) {
+    val selectedBookFilter = selectedBook
+    val bookTitles = remember(books) { books.associate { it.id to it.title } }
     // The repository already filters by book; this guard only hides
     // results from the previous filter until the new search lands.
-    val filteredResults = remember(results, selectedBookFilter) {
-        if (selectedBookFilter == null) results
-        else results.filter { it.summary.bookId == selectedBookFilter }
+    val results = remember(outcome, selectedBookFilter) {
+        if (selectedBookFilter == null) outcome.hits
+        else outcome.hits.filter { it.summary.bookId == selectedBookFilter }
     }
+    val settled = outcome.query == query && outcome.bookId == selectedBookFilter
+    val groups = remember(results) { SearchGroups.of(results) }
+    var expanded by remember(query, selectedBookFilter) { mutableStateOf(emptySet<SearchGroup>()) }
+    val jump = remember(query) { NumberJump.parse(query) }
+    val tooShort = remember(query) { jump == null && Normalize.text(query, emptyMap()).length < 3 }
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
 
+    val maxNumber = maxOf(
+        results.maxOfOrNull { it.summary.number } ?: 0,
+        recentlyOpened.maxOfOrNull { it.number } ?: 0,
+    )
+    val numberWidth = max(40.dp, rememberHymnNumberWidth(maxNumber))
+    val open = onOpen
+
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            ScreenTitle(stringResource(R.string.search_title))
+            SearchField(
+                query = query,
+                onQueryChange = onQueryChange,
+                onSearch = {
+                    if (results.isNotEmpty()) onRecordQuery()
+                    keyboard?.hide()
+                    focusManager.clearFocus()
+                },
+                modifier = Modifier.padding(horizontal = 14.dp),
+            )
+            if (books.isNotEmpty()) {
+                val allLabel = stringResource(R.string.search_book_all)
+                FitChipRow(
+                    options = listOf<String?>(null) + books.map { it.id },
+                    selected = selectedBookFilter,
+                    labelOf = { id -> if (id == null) allLabel else bookTitles[id] ?: id },
+                    onSelect = onSelectBook,
+                    groupLabel = stringResource(R.string.search_book_filter),
+                    modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp),
+                )
+            }
+
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 96.dp),
+            ) {
+                when {
+                    query.isBlank() -> {
+                        if (recents.isNotEmpty()) {
+                            item(key = "recent_header") {
+                                SectionHeader(
+                                    title = stringResource(R.string.search_recent_title),
+                                    action = stringResource(R.string.search_recent_clear),
+                                    onAction = onClearRecents,
+                                )
+                            }
+                            item(key = "recent_chips") {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    recents.forEach { recent ->
+                                        RecentChip(
+                                            text = recent,
+                                            onClick = { onQueryChange(recent) },
+                                            onRemove = { onRemoveRecent(recent) },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (recentlyOpened.isNotEmpty()) {
+                            item(key = "opened_header") {
+                                SectionHeader(title = stringResource(R.string.search_recent_opened))
+                            }
+                            itemsIndexed(recentlyOpened, key = { _, h -> "opened/${h.bookId}/${h.number}" }) { i, h ->
+                                RecentlyOpenedRow(
+                                    hymn = h,
+                                    bookTitle = bookTitles[h.bookId] ?: h.bookId,
+                                    position = PanelPosition.of(i, recentlyOpened.size),
+                                    numberWidth = numberWidth,
+                                    onClick = { open(h, false) },
+                                )
+                            }
+                        }
+                        if (recents.isEmpty() && recentlyOpened.isEmpty()) {
+                            item(key = "start_hint") { SearchMessage(stringResource(R.string.search_start_hint)) }
+                        }
+                    }
+
+                    tooShort -> item(key = "too_short") { SearchMessage(stringResource(R.string.search_keep_typing)) }
+
+                    results.isNotEmpty() -> {
+                        if (groups.all { it.first == SearchGroup.NO_SPACE }) {
+                            item(key = "no_space_note") { NoSpaceNote() }
+                        }
+                        groups.forEach { (group, rows) ->
+                            item(key = "group/$group") {
+                                val label = groupLabel(group)
+                                GroupHeader(
+                                    label = label,
+                                    count = rows.size,
+                                    spokenLabel = stringResource(R.string.search_group_count, label, rows.size),
+                                )
+                            }
+                            val visible = SearchGroups.visible(rows, group in expanded)
+                            itemsIndexed(
+                                visible,
+                                key = { _, h -> "$group/${h.summary.bookId}/${h.summary.number}" },
+                                contentType = { _, _ -> "result" },
+                            ) { i, hit ->
+                                SearchResultRow(
+                                    hit = hit,
+                                    group = group,
+                                    bookTitle = bookTitles[hit.summary.bookId] ?: hit.summary.bookId,
+                                    position = PanelPosition.of(i, visible.size),
+                                    numberWidth = numberWidth,
+                                    onClick = { open(hit.summary, true) },
+                                )
+                            }
+                            if (visible.size < rows.size) {
+                                item(key = "more/$group") {
+                                    ShowAllButton(
+                                        text = stringResource(R.string.search_show_all, rows.size),
+                                        onClick = { expanded = expanded + group },
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    settled -> {
+                        val s = suggestion
+                        if (s != null) {
+                            item(key = "did_you_mean") {
+                                Box(
+                                    Modifier
+                                        .padding(top = 12.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .clickable(role = Role.Button) { onQueryChange(s) }
+                                        .padding(horizontal = 10.dp, vertical = 12.dp),
+                                ) {
+                                    Text(
+                                        stringResource(R.string.search_did_you_mean, s),
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+                        }
+                        item(key = "no_matches") {
+                            val book = selectedBookFilter?.let { bookTitles[it] }
+                            SearchMessage(
+                                when {
+                                    jump != null && jump.bookCode == null && book != null ->
+                                        stringResource(R.string.search_no_number_in_book, jump.number, book)
+                                    jump != null && jump.bookCode == null -> stringResource(R.string.search_no_number, jump.number)
+                                    else -> stringResource(R.string.search_no_matches)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        if (undoVisible) {
+            UndoSnackbar(
+                message = stringResource(R.string.search_recent_cleared),
+                actionLabel = stringResource(R.string.undo),
+                onAction = onUndo,
+                onTimeout = onUndoTimeout,
+                key = undoKey,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
+    }
+}
+
+@Composable
+private fun groupLabel(group: SearchGroup): String = stringResource(
+    when (group) {
+        SearchGroup.NUMBER -> R.string.search_group_number
+        SearchGroup.TITLES -> R.string.search_group_titles
+        SearchGroup.LYRICS -> R.string.search_group_lyrics
+        SearchGroup.WRITER -> R.string.search_group_writer
+        SearchGroup.NO_SPACE -> R.string.search_group_no_space
+    },
+)
+
+/** The 56 dp search field: magnifier, hint, text and a round clear button. */
+@Composable
+private fun SearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val style = LocalAppStyle.current
-    val searchBarShape = when (style.surfaceKind) {
+    val accent = MaterialTheme.colorScheme.primary
+    val shape = when (style.surfaceKind) {
         SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
         SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
         SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
         else -> RoundedCornerShape(50)
     }
-    val chipShape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-        else -> RoundedCornerShape(50)
-    }
-    val cardShape = styleCardShape(style)
-
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Transparent)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-    ) {
-        // Upgraded single-line frosted/themed Search Bar
-        Box(modifier = Modifier.fillMaxWidth()) {
-            if (style.brutalShadow != null) {
-                Box(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .offset(x = 3.5.dp, y = 3.5.dp)
-                        .clip(searchBarShape)
-                        .background(style.brutalShadow),
-                )
-            }
-            Row(
+    var focused by remember { mutableStateOf(false) }
+    Box(modifier = modifier.fillMaxWidth()) {
+        if (style.brutalShadow != null) {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .applyGlassOrStyleSurface(
-                        style = style,
-                        shape = searchBarShape,
-                        fillColor = style.cardBg,
-                        borderWidth = style.cardBorderWidth,
-                        borderColor = style.cardBorder,
-                        cornerRadiusForClay = 24.dp,
-                    )
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    if (query.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.search_hint),
-                            fontSize = 14.5.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    BasicTextField(
-                        value = query,
-                        onValueChange = { vm.query.value = it },
-                        singleLine = true,
-                        textStyle = TextStyle(
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        ),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (query.isNotEmpty()) {
-                    IconButton(
-                        onClick = { vm.query.value = "" },
-                        modifier = Modifier.size(32.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(R.string.search_recent_clear),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                }
-            }
-        }
-
-        // Book Filter Pills: All | Houbungla | Ladeilhen | Lachom
-        if (books.isNotEmpty()) {
-            Spacer(Modifier.height(10.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SearchBookChip(
-                    label = "All",
-                    selected = selectedBookFilter == null,
-                    shape = chipShape,
-                    onClick = { selectedBookFilter = null },
-                )
-                books.forEach { b ->
-                    SearchBookChip(
-                        label = b.title,
-                        selected = selectedBookFilter == b.id,
-                        shape = chipShape,
-                        onClick = { selectedBookFilter = b.id },
-                    )
-                }
-            }
-        }
-
-        if (query.isBlank() && recents.isEmpty()) {
-            Text(
-                stringResource(R.string.search_start_hint),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 24.dp, start = 4.dp),
+                    .matchParentSize()
+                    .offset(x = 3.5.dp, y = 3.5.dp)
+                    .clip(shape)
+                    .background(style.brutalShadow),
             )
         }
-
-        if (query.isBlank() && recents.isNotEmpty()) {
-            Spacer(Modifier.height(14.dp))
-            Box(modifier = Modifier.fillMaxWidth()) {
-                if (style.brutalShadow != null) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .offset(x = 3.5.dp, y = 3.5.dp)
-                            .clip(cardShape)
-                            .background(style.brutalShadow),
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+                .applyGlassOrStyleSurface(
+                    style = style,
+                    shape = shape,
+                    fillColor = style.cardBg,
+                    borderWidth = if (focused) max(1.5.dp, style.cardBorderWidth) else style.cardBorderWidth,
+                    borderColor = if (focused) accent.copy(alpha = 0.55f) else style.cardBorder,
+                    cornerRadiusForClay = 28.dp,
+                )
+                .padding(start = 18.dp, end = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = LocalAppIcons.current.search,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                if (query.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.search_hint),
+                        fontSize = 17.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Column(
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    singleLine = true,
+                    textStyle = TextStyle(fontSize = 17.5.sp, color = MaterialTheme.colorScheme.onSurface),
+                    cursorBrush = SolidColor(accent),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { onSearch() }),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = cardShape,
-                            fillColor = style.cardBg,
-                            borderWidth = style.cardBorderWidth,
-                            borderColor = style.cardBorder,
-                        )
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                        .onFocusChanged { focused = it.isFocused },
+                )
+            }
+            if (query.isNotEmpty()) {
+                Spacer(Modifier.width(6.dp))
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(accent.copy(alpha = 0.14f))
+                        .clickable(role = Role.Button) { onQueryChange("") },
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.search_recent_title).uppercase(),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.8.sp,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        TextButton(onClick = { vm.clearRecents() }) {
-                            Text(
-                                text = stringResource(R.string.search_recent_clear),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-                    }
-                    recents.forEachIndexed { idx, recent ->
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { vm.query.value = recent }
-                                .padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.History,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                text = recent,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.weight(1f).padding(vertical = 6.dp),
-                            )
-                            IconButton(
-                                onClick = { vm.removeRecent(recent) },
-                                modifier = Modifier.size(34.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Close,
-                                    contentDescription = stringResource(R.string.search_recent_remove, recent),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(17.dp),
-                                )
-                            }
-                        }
-                        if (idx < recents.lastIndex) {
-                            HorizontalDivider(
-                                thickness = 0.5.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-                            )
-                        }
-                    }
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = stringResource(R.string.search_clear_query),
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }
+    }
+}
 
-        if (filteredResults.isNotEmpty()) {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(top = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(
-                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) 0.dp else 7.dp,
-                ),
-            ) {
-                items(filteredResults, key = { "${it.summary.bookId}/${it.summary.number}-${it.tier}" }) { hit ->
-                    val bookTitle = bookTitles[hit.summary.bookId] ?: hit.summary.bookId
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        if (style.brutalShadow != null) {
-                            Box(
-                                modifier = Modifier
-                                    .matchParentSize()
-                                    .offset(x = 3.5.dp, y = 3.5.dp)
-                                    .clip(cardShape)
-                                    .background(style.brutalShadow),
-                            )
-                        }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .semantics(mergeDescendants = true) {}
-                                .then(
-                                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
-                                        Modifier
-                                    } else {
-                                        Modifier.applyGlassOrStyleSurface(
-                                            style = style,
-                                            shape = cardShape,
-                                            fillColor = style.cardBg,
-                                            borderWidth = style.cardBorderWidth,
-                                            borderColor = style.cardBorder,
-                                        )
-                                    },
-                                )
-                                .clickable {
-                                    vm.recordCurrentQuery()
-                                    onOpenHymn(hit.summary.bookId, hit.summary.number)
-                                }
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            HymnNumberBadge(style = style, number = hit.summary.number)
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = TitleCase.display(hit.summary.title),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f, fill = false),
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    StyledBookTagChip(bookTitle)
-                                }
-                                Spacer(Modifier.height(2.dp))
-                                val line = hit.matchedLine ?: hit.summary.firstLine
-                                HighlightedLine(line, hit.matchedSpans)
-                            }
-                        }
-                    }
-                    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
-                        HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
-                    }
-                }
-            }
-        } else if (query.isNotBlank()) {
-            val s = suggestion
-            if (s != null) {
-                TextButton(onClick = { vm.query.value = s }, Modifier.padding(top = 8.dp)) {
-                    Text(stringResource(R.string.search_did_you_mean, s))
-                }
-            }
+/** A recent query as a chip: tap to search again, ✕ to forget it. */
+@Composable
+private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) {
+    val style = LocalAppStyle.current
+    val shape = styleChipShape(style)
+    Row(
+        modifier = Modifier
+            .height(40.dp)
+            .clip(shape)
+            .applyGlassOrStyleSurface(
+                style = style,
+                shape = shape,
+                fillColor = style.pillInactiveBg,
+                borderWidth = 1.dp,
+                borderColor = style.pillInactiveBorder,
+                cornerRadiusForClay = 20.dp,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .height(40.dp)
+                .clickable(onClick = onClick)
+                .padding(start = 16.dp, end = 4.dp),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
-                stringResource(R.string.search_no_matches),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 16.dp, start = 4.dp),
+                text = text,
+                fontSize = 16.sp,
+                color = style.pillInactiveText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Box(
+            modifier = Modifier
+                .padding(end = 3.dp)
+                .size(36.dp)
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onRemove),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Close,
+                contentDescription = stringResource(R.string.search_recent_remove, text),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(17.dp),
             )
         }
     }
 }
 
+/** "93  Jesu Seinan Ka Jai      Houbungla" — one hymn opened lately. */
 @Composable
-private fun SearchBookChip(
-    label: String,
-    selected: Boolean,
-    shape: androidx.compose.ui.graphics.Shape,
+private fun RecentlyOpenedRow(
+    hymn: HymnSummary,
+    bookTitle: String,
+    position: PanelPosition,
+    numberWidth: Dp,
     onClick: () -> Unit,
 ) {
-    val style = LocalAppStyle.current
-    Box(
-        modifier = Modifier
-            .clip(shape)
-            .then(
-                if (selected) {
-                    Modifier.background(style.pillActiveBg)
-                } else {
-                    Modifier
-                        .applyGlassOrStyleSurface(
-                            style = style,
-                            shape = shape,
-                            fillColor = style.pillInactiveBg,
-                            borderWidth = 1.dp,
-                            borderColor = style.pillInactiveBorder,
-                            cornerRadiusForClay = 16.dp,
-                        )
-                },
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 6.dp),
-        contentAlignment = Alignment.Center,
-    ) {
+    PanelListRow(position = position, onClick = onClick) {
+        PanelRowNumber(hymn.number, numberWidth)
+        Spacer(Modifier.width(6.dp))
         Text(
-            text = label,
-            fontSize = 12.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) style.pillActiveText else style.pillInactiveText,
+            text = remember(hymn.title) { TitleCase.display(hymn.title) },
+            style = ResultTitleStyle,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = bookTitle,
+            fontSize = 13.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
     }
 }
 
-/** A snippet line with the matched ranges bolded in the primary colour. */
+private val ResultTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, letterSpacing = (-0.15).sp)
+
+/** Matched letters in a title: accent and bold. */
 @Composable
-private fun HighlightedLine(line: String, spans: List<IntRange>) {
-    val style = MaterialTheme.typography.bodySmall
-    val color = MaterialTheme.colorScheme.onSurfaceVariant
-    if (spans.isEmpty()) {
-        Text(line, style = style, color = color, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        return
+private fun titleHighlight() = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+
+/** Matched words in a lyric line: a soft yellow marker with dark text in every style. */
+private val LyricHighlight = SpanStyle(
+    background = Color(0x9EFFD54F),
+    color = Color(0xFF0E1B4D),
+    fontWeight = FontWeight.Bold,
+)
+
+/**
+ * One result: number, Title Case title (the matched part highlighted
+ * when the title matched) and a line below with the book, plus the
+ * matching lyric line for lyric and space-free hits.
+ */
+@Composable
+private fun SearchResultRow(
+    hit: SearchHit,
+    group: SearchGroup,
+    bookTitle: String,
+    position: PanelPosition,
+    numberWidth: Dp,
+    onClick: () -> Unit,
+) {
+    val titleSpanStyle = titleHighlight()
+    val rawTitle = hit.summary.title
+    val line = hit.matchedLine
+    val titleMatched = line != null && line == rawTitle && hit.matchedSpans.isNotEmpty()
+    val title = remember(hit, titleSpanStyle) {
+        val display = TitleCase.display(rawTitle)
+        if (titleMatched) highlighted(display, displaySpans(rawTitle, display, hit.matchedSpans), titleSpanStyle)
+        else AnnotatedString(display)
     }
-    val highlight = SpanStyle(
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
-    )
-    val annotated = buildAnnotatedString {
-        var pos = 0
-        for (span in spans) {
-            if (span.first < pos || span.first >= line.length) continue
-            if (span.first > pos) append(line.substring(pos, span.first))
-            val end = minOf(span.last + 1, line.length)
-            withStyle(highlight) { append(line.substring(span.first, end)) }
-            pos = end
+    val showLine = line != null && !titleMatched &&
+        (group == SearchGroup.LYRICS || group == SearchGroup.NO_SPACE)
+    val sub = remember(hit, bookTitle, showLine) {
+        if (!showLine || line == null) {
+            AnnotatedString(bookTitle)
+        } else {
+            val w = Snippet.window(line, hit.matchedSpans)
+            buildAnnotatedString {
+                append(bookTitle)
+                append(" · “")
+                append(highlighted(w.line, w.spans, LyricHighlight))
+                append("”")
+            }
         }
-        if (pos < line.length) append(line.substring(pos))
     }
-    Text(annotated, style = style, color = color, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    PanelListRow(position = position, onClick = onClick) {
+        PanelRowNumber(hit.summary.number, numberWidth)
+        Spacer(Modifier.width(6.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = ResultTitleStyle,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = sub,
+                fontSize = 13.5.sp,
+                lineHeight = 18.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 1.dp),
+            )
+        }
+    }
+}
+
+/** Spans found in the stored title, moved onto the displayed (Title Case, trimmed) title. */
+private fun displaySpans(raw: String, display: String, spans: List<IntRange>): List<IntRange> {
+    if (display.length == raw.length) return spans
+    val lead = raw.indexOfFirst { !it.isWhitespace() }.coerceAtLeast(0)
+    return if (raw.trim().length == display.length) spans.map { (it.first - lead)..(it.last - lead) } else emptyList()
+}
+
+private fun highlighted(text: String, spans: List<IntRange>, style: SpanStyle): AnnotatedString = buildAnnotatedString {
+    var pos = 0
+    for (span in spans.sortedBy { it.first }) {
+        if (span.first < pos || span.first >= text.length) continue
+        if (span.first > pos) append(text.substring(pos, span.first))
+        val end = minOf(span.last + 1, text.length)
+        withStyle(style) { append(text.substring(span.first, end)) }
+        pos = end
+    }
+    if (pos < text.length) append(text.substring(pos))
+}
+
+@Composable
+private fun SearchMessage(text: String) {
+    Text(
+        text = text,
+        fontSize = 15.5.sp,
+        lineHeight = 23.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 10.dp, vertical = 20.dp),
+    )
+}
+
+/** Shown when only the space-free group found anything. */
+@Composable
+private fun NoSpaceNote() {
+    val style = LocalAppStyle.current
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp)
+            .clip(shape)
+            .applyGlassOrStyleSurface(style = style, shape = shape, cornerRadiusForClay = 16.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Info,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = stringResource(R.string.search_no_space_note),
+            fontSize = 14.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }

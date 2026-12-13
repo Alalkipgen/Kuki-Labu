@@ -38,4 +38,17 @@ class RecentSearchesTest {
             RecentSearches.remove(listOf("alpha", "Beta", "gamma"), "beta"),
         )
     }
+
+    @Test
+    fun restorePutsTheClearedListBackBelowNewQueries() {
+        val before = listOf("kalen na", "ka lenna", "93")
+        assertEquals(before, RecentSearches.restore(emptyList(), before))
+        assertEquals(
+            listOf("pathen", "kalen na", "ka lenna", "93"),
+            RecentSearches.restore(listOf("pathen"), before),
+        )
+        assertEquals(listOf("93", "kalen na", "ka lenna"), RecentSearches.restore(listOf("93"), before))
+        val many = (1..RecentSearches.MAX).map { "q$it" }
+        assertEquals(RecentSearches.MAX, RecentSearches.restore(listOf("new"), many).size)
+    }
 }

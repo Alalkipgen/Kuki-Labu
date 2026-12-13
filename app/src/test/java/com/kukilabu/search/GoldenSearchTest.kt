@@ -3,8 +3,10 @@ package com.kukilabu.search
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.domain.Candidate
+import com.kukilabu.domain.NoSpaceSearch
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.SearchRank
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -219,6 +221,49 @@ class GoldenSearchTest {
         val hits = searchHits(corpus, pack, "jesu")
         assertEquals(titleHits, hits.count { it.tier == SearchRank.TIER_TITLE })
         assertTrue(hits.take(titleHits).all { it.tier == SearchRank.TIER_TITLE })
+    }
+
+    /**
+     * D-42 "Ignoring spaces": however the phrase is split ("kalen na",
+     * "ka lenna", "kalenna"), every hymn with that phrase in a line, in
+     * any spelling, is found: by the normal search or by the space-free
+     * group (which mirrors HymnRepository.searchIgnoringSpaces). Any
+     * extra hit comes from the normal search alone (a phrase across a
+     * line break, or inside a longer word), never from the new group.
+     */
+    @Test
+    fun ignoringSpacesFindsTheSameHymnsForEverySpelling() {
+        val root = repoRoot()
+        val pack = loadPack(root)
+        val corpus = fixtureCorpus(pack)
+        val songsById = pack.songs.associateBy { it.id }
+        val entries = corpus.map { e ->
+            val song = songsById.getValue(e.summary.id)
+            NoSpaceSearch.entryOf(
+                e.summary,
+                listOf(song.title, song.firstLine) + song.verses.flatten() + (song.chorus ?: emptyList()),
+                pack.normalization,
+            )
+        }
+        fun key(bookId: String, number: Int) = "$bookId/$number"
+        val spellings = listOf("kalen na", "ka lenna", "kalenna")
+        for (book in listOf<String?>(null) + corpus.map { it.summary.bookId }.distinct()) {
+            val core = NoSpaceSearch.matches(entries, "kalenna", book).map { key(it.summary.bookId, it.summary.number) }.toSet()
+            if (book == null) assertTrue("no hymn has 'kalenna' in any spelling", core.size >= 2)
+            for (raw in spellings) {
+                val normal = searchHits(corpus, pack, raw, book)
+                val normalKeys = normal.map { key(it.summary.bookId, it.summary.number) }.toSet()
+                val compact = NoSpaceSearch.compactQuery(Normalize.text(raw, pack.normalization))!!
+                val extra = NoSpaceSearch.matches(
+                    entries, compact, book, normal.map { EntryKey(it.summary.bookId, it.summary.number) }.toSet(),
+                ).map { key(it.summary.bookId, it.summary.number) }
+                println("'$raw' (book=$book): normal ${normal.size} + ignoring spaces ${extra.size}; core ${core.size}")
+                assertTrue("'$raw': the space-free group repeats a normal hit", extra.none { it in normalKeys })
+                val all = normalKeys + extra
+                assertTrue("'$raw' (book=$book) misses ${core - all}", all.containsAll(core))
+                assertTrue("'$raw': extras must come from the normal search", (all - core).all { it in normalKeys })
+            }
+        }
     }
 }
 
