@@ -32,8 +32,10 @@ a setlist, prev/next follow the setlist's play order instead.
 ## 3. Screen specs (essentials)
 
 - **Library:** book chips on top; segmented sort (Number | A–Z);
-  list rows = big number, title, first line small; a number-jump
-  button opens the number dialog. Numbering gaps are shown honestly
+  the hymns sit in one grouped panel: each row is the number (accent
+  colour, one fixed-width column) and the title in Title Case (up to
+  two lines), at least 52 dp tall, inset dividers, no chevron (D-39);
+  a number-jump button opens the number dialog. Numbering gaps are shown honestly
   (missing numbers are simply absent — never renumbered).
 - **Reader:** hymn number + title header (small); tune/meter/
   scripture meta line when present; body at the user's text size;

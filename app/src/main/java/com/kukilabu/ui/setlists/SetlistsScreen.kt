@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.SetlistShare
+import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SetlistImportResult
@@ -226,7 +227,7 @@ fun SetlistDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(hymn.number.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 14.dp))
-                    Text(hymn.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    Text(TitleCase.display(hymn.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     IconButton(
                         enabled = index > 0,
                         onClick = {
