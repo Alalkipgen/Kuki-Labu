@@ -33,10 +33,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,10 +46,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,10 +61,9 @@ import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.domain.IconPackVariant
 import com.kukilabu.domain.ListDensityVariant
+import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.domain.LyricsPlayerDockStyle
-import com.kukilabu.domain.LyricsSolfaStyle
-import com.kukilabu.domain.LyricsTitleStyle
 import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SliderStyleVariant
@@ -78,6 +74,8 @@ import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.reader.LyricsHeaderPicker
+import com.kukilabu.ui.reader.TopBarNumber
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -1219,105 +1217,21 @@ private fun LyricsTabContent(
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
 
-    // 1. Title Style (4 Unmistakably Distinct Designs)
-    CustomizerCard(title = "Title Style") {
-        LyricsTitleStyle.entries.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                pair.forEach { option ->
-                    val selected = overrides.lyricsTitleStyle == option
-                    LyricsOptionTile(
-                        label = option.label,
-                        selected = selected,
-                        onClick = { onUpdate { it.copy(lyricsTitleStyle = option) } },
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(42.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(style.canvasBg)
-                                .padding(horizontal = 7.dp, vertical = 6.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            when (option) {
-                                LyricsTitleStyle.EDITORIAL_CLEAN -> {
-                                    Column(Modifier.fillMaxWidth()) {
-                                        Text(
-                                            "LEISET CHUNGA",
-                                            fontSize = 8.5.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Spacer(Modifier.height(4.dp))
-                                        HorizontalDivider(thickness = 0.75.dp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f))
-                                    }
-                                }
-                                LyricsTitleStyle.GRADIENT_BANNER -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clip(RoundedCornerShape(6.dp))
-                                            .background(Brush.horizontalGradient(listOf(primary.copy(alpha = 0.25f), primary.copy(alpha = 0.08f))))
-                                            .border(0.75.dp, primary.copy(alpha = 0.35f), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 6.dp, vertical = 5.dp),
-                                    ) {
-                                        Text(
-                                            "LEISET CHUNGA",
-                                            fontSize = 8.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                }
-                                LyricsTitleStyle.ACCENT_LEFT_BAR -> {
-                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        Box(Modifier.width(3.dp).height(18.dp).clip(CircleShape).background(primary))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(
-                                            "LEISET CHUNGA",
-                                            fontSize = 8.5.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                }
-                                LyricsTitleStyle.CENTERED_CLASSIC -> {
-                                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(
-                                            "LEISET CHUNGA",
-                                            fontSize = 8.5.sp,
-                                            fontFamily = FontFamily.Serif,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            textAlign = TextAlign.Center,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Spacer(Modifier.height(3.dp))
-                                        Box(Modifier.width(24.dp).height(1.5.dp).clip(CircleShape).background(primary.copy(alpha = 0.7f)))
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-        }
+    // Where the number, book and sol-fa sit; the Aa sheet offers the same choice.
+    CustomizerCard(title = stringResource(R.string.customizer_lyrics_header)) {
+        Text(
+            text = stringResource(R.string.customizer_lyrics_header_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(10.dp))
+        LyricsHeaderPicker(selected = overrides.lyricsHeaderStyle, onSelect = { chosen ->
+            onUpdate { it.copy(lyricsHeaderStyle = chosen) }
+        })
     }
 
-    // 2. Top Bar Number Style (4 Unmistakably Distinct Designs)
-    CustomizerCard(title = "Top Bar Number") {
+    // The number in the top bar; Classic shows it big in the header instead.
+    if (overrides.lyricsHeaderStyle != LyricsHeaderStyle.CLASSIC) CustomizerCard(title = "Top Bar Number") {
         LyricsNumberStyle.entries.chunked(2).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1339,51 +1253,13 @@ private fun LyricsTabContent(
                                 .background(style.canvasBg),
                             contentAlignment = Alignment.Center,
                         ) {
-                            when (option) {
-                                LyricsNumberStyle.GLASS_PILL -> {
-                                    Row(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(50))
-                                            .background(style.navBg)
-                                            .border(1.dp, style.navBorder, RoundedCornerShape(50))
-                                            .padding(horizontal = 8.dp, vertical = 3.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text("#1", fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, color = primary)
-                                        Text(" · Houbungla", fontSize = 8.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                                    }
-                                }
-                                LyricsNumberStyle.SOLID_ACCENT -> {
-                                    Row(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(50))
-                                            .background(style.pillActiveBg)
-                                            .padding(horizontal = 8.dp, vertical = 3.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text("#1", fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, color = style.pillActiveText)
-                                        Text(" · Houbungla", fontSize = 8.5.sp, color = style.pillActiveText.copy(alpha = 0.85f), maxLines = 1)
-                                    }
-                                }
-                                LyricsNumberStyle.SWISS_MONO -> {
-                                    Row(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(3.dp))
-                                            .background(style.cardBg)
-                                            .border(1.dp, primary.copy(alpha = 0.7f), RoundedCornerShape(3.dp))
-                                            .padding(horizontal = 6.dp, vertical = 2.5.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text("[ 01 ]", fontSize = 9.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, color = primary)
-                                    }
-                                }
-                                LyricsNumberStyle.MINIMAL_SLASH -> {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("01", fontSize = 11.sp, fontWeight = FontWeight.Black, color = primary)
-                                        Text(" / Houbungla", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                                    }
-                                }
-                            }
+                            TopBarNumber(
+                                number = 1,
+                                numberStyle = option,
+                                sizeSp = 16f,
+                                accentColor = primary,
+                                textColor = MaterialTheme.colorScheme.onSurface,
+                            )
                         }
                     }
                 }
@@ -1392,74 +1268,7 @@ private fun LyricsTabContent(
         }
     }
 
-    // 3. Sol-fa Style (4 Compact Tiny Designs)
-    CustomizerCard(title = "Sol-fa Style") {
-        LyricsSolfaStyle.entries.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                pair.forEach { option ->
-                    val selected = overrides.lyricsSolfaStyle == option
-                    LyricsOptionTile(
-                        label = option.label,
-                        selected = selected,
-                        onClick = { onUpdate { it.copy(lyricsSolfaStyle = option) } },
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(style.canvasBg)
-                                .padding(horizontal = 7.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            when (option) {
-                                LyricsSolfaStyle.RIGHT_WHISPER -> {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                                        Text("♪ Doh is G", fontSize = 8.5.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                }
-                                LyricsSolfaStyle.DARK_MICRO_CHIP -> {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(50))
-                                                .background(Color(0xFF0F172A))
-                                                .padding(horizontal = 7.dp, vertical = 2.dp),
-                                        ) {
-                                            Text("♪ Doh is G", fontSize = 8.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFF8FAFC))
-                                        }
-                                    }
-                                }
-                                LyricsSolfaStyle.CENTERED_QUOTE -> {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                                        Box(Modifier.width(10.dp).height(1.dp).background(primary.copy(alpha = 0.4f)))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text("Doh is G", fontSize = 8.5.sp, fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Spacer(Modifier.width(4.dp))
-                                        Box(Modifier.width(10.dp).height(1.dp).background(primary.copy(alpha = 0.4f)))
-                                    }
-                                }
-                                LyricsSolfaStyle.LEFT_MONO_BAR -> {
-                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        Box(Modifier.width(2.dp).height(12.dp).clip(CircleShape).background(primary))
-                                        Spacer(Modifier.width(5.dp))
-                                        Text("Doh is G", fontSize = 8.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-        }
-    }
-
-    // 4. Player Dock Style (4 Unmistakably Distinct Designs)
+    // Player Dock Style (4 Unmistakably Distinct Designs)
     CustomizerCard(title = "Player Dock Style") {
         LyricsPlayerDockStyle.entries.chunked(2).forEach { pair ->
             Row(

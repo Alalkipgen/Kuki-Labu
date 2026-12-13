@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 /**
  * The `tunes` display half (docs/PLAN.md, Phase 6): hymn 1 of
  * Houbungla carries a sol-fa line in the data, and the reader shows
- * it under the title (the settings toggle defaults to on). No
+ * it as a chip beside the book (the settings toggle defaults to on). No
  * sleeps — every step waits on semantics, like the smoke test.
  */
 @RunWith(AndroidJUnit4::class)
@@ -38,6 +38,6 @@ class ReaderSolfaTest {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
-        const val SOLFA_LINE = "Sol-fa: Doh is G.d"
+        const val SOLFA_LINE = "Doh is G · d" // "Doh is G.d" in the data, shown as a chip
     }
 }

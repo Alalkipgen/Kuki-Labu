@@ -101,6 +101,8 @@ data class UserSettings(
     val importedPackKey: String? = null,
     /** Show the hymn's sol-fa line in the reader (the `tunes` display half). */
     val showSolfa: Boolean = true,
+    /** The lyrics page background: 0 follows the theme, 1..5 a fixed colour (see the reader's Aa sheet). */
+    val readerBackground: Int = 0,
     /** Recent search queries, most recent first (domain/RecentSearches). */
     val recentSearches: List<String> = emptyList(),
     /** Default total duration (seconds) for Reader custom-time auto-scroll. */
@@ -129,6 +131,9 @@ data class UserSettings(
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
+/** The highest lyrics page background index (Auto, then five colours). */
+const val MAX_READER_BACKGROUND = 5
+
 class SettingsStore(private val context: Context) {
     private object Keys {
         val uiStyle = stringPreferencesKey("ui_style")
@@ -141,6 +146,7 @@ class SettingsStore(private val context: Context) {
         val dataVersion = intPreferencesKey("imported_data_version")
         val packKey = stringPreferencesKey("imported_pack_key")
         val showSolfa = booleanPreferencesKey("show_solfa")
+        val readerBackground = intPreferencesKey("reader_background")
         val recentSearches = stringPreferencesKey("recent_searches")
         val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
@@ -163,6 +169,7 @@ class SettingsStore(private val context: Context) {
             importedDataVersion = p[Keys.dataVersion] ?: 0,
             importedPackKey = p[Keys.packKey],
             showSolfa = p[Keys.showSolfa] ?: true,
+            readerBackground = (p[Keys.readerBackground] ?: 0).coerceIn(0, MAX_READER_BACKGROUND),
             recentSearches = p[Keys.recentSearches]
                 ?.split('\n')
                 ?.filter { it.isNotBlank() }
@@ -182,11 +189,20 @@ class SettingsStore(private val context: Context) {
     suspend fun setUiStyle(style: UiStyle) =
         context.dataStore.edit { it[Keys.uiStyle] = style.name }
 
-    /** Select one of the 12 curated presets and clear custom variant overrides. */
+    /**
+     * Select one of the curated presets and clear the custom variant
+     * overrides, except the choices made from the lyrics page (its
+     * header), which are reading preferences rather than theme looks.
+     */
     suspend fun selectPresetStyle(style: UiStyle) =
-        context.dataStore.edit {
-            it[Keys.uiStyle] = style.name
-            it.remove(Keys.variantOverrides)
+        context.dataStore.edit { p ->
+            p[Keys.uiStyle] = style.name
+            val kept = VariantCodec.parseOverrides(p[Keys.variantOverrides]).readerChoicesOnly()
+            if (kept.hasCustomizations()) {
+                p[Keys.variantOverrides] = VariantCodec.serializeOverrides(kept)
+            } else {
+                p.remove(Keys.variantOverrides)
+            }
         }
 
     suspend fun setVariantOverrides(overrides: UiVariantOverrides) =
@@ -218,6 +234,7 @@ class SettingsStore(private val context: Context) {
             p.remove(Keys.keepOn)
             p.remove(Keys.lineHeightStep)
             p.remove(Keys.showSolfa)
+            p.remove(Keys.readerBackground)
             p.remove(Keys.autoScrollDurationSec)
             p.remove(Keys.autoScrollDelaySec)
             p.remove(Keys.perSongAutoScroll)
@@ -285,6 +302,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setShowSolfa(on: Boolean) =
         context.dataStore.edit { it[Keys.showSolfa] = on }
+
+    suspend fun setReaderBackground(index: Int) =
+        context.dataStore.edit { it[Keys.readerBackground] = index.coerceIn(0, MAX_READER_BACKGROUND) }
 
     suspend fun setAutoScrollDurationSec(seconds: Int) =
         context.dataStore.edit { it[Keys.autoScrollDurationSec] = AutoScrollMath.clampDurationSec(seconds) }

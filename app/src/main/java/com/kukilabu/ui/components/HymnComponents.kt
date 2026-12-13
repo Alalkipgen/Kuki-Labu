@@ -47,6 +47,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -511,6 +516,31 @@ fun StyledCircleIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     active: Boolean = false,
+    size: Dp = 34.dp,
+) {
+    StyledCircleButton(onClick = onClick, modifier = modifier, active = active, size = size) { tint ->
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(size / 2),
+        )
+    }
+}
+
+/**
+ * The round button behind [StyledCircleIconButton], for content other
+ * than one icon (the reader's "Aa"); [content] gets the tint to use.
+ * When [contentDescription] is set it replaces the content's semantics.
+ */
+@Composable
+fun StyledCircleButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    active: Boolean = false,
+    size: Dp = 34.dp,
+    contentDescription: String? = null,
+    content: @Composable (tint: Color) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val shape: Shape = when (style.surfaceKind) {
@@ -523,10 +553,10 @@ fun StyledCircleIconButton(
         SurfaceKind.SWISS_GRID -> 4.dp
         SurfaceKind.BRUTAL -> 6.dp
         SurfaceKind.CYBER_CUT -> 6.dp
-        else -> 18.dp
+        else -> size / 2
     }
 
-    Box(modifier = modifier.size(34.dp)) {
+    Box(modifier = modifier.size(size)) {
         if (style.brutalShadow != null) {
             Box(
                 modifier = Modifier
@@ -538,7 +568,7 @@ fun StyledCircleIconButton(
         }
         Box(
             modifier = Modifier
-                .size(34.dp)
+                .size(size)
                 .applyGlassOrStyleSurface(
                     style = style,
                     shape = shape,
@@ -547,15 +577,21 @@ fun StyledCircleIconButton(
                     borderColor = if (active) style.pillActiveBg else style.iconButtonBorder,
                     cornerRadiusForClay = radius,
                 )
-                .clickable(onClick = onClick),
+                .clickable(role = Role.Button, onClick = onClick)
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.clearAndSetSemantics {
+                            this.contentDescription = contentDescription
+                            role = Role.Button
+                            onClick { onClick(); true }
+                        }
+                    } else {
+                        Modifier
+                    },
+                ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = if (active) style.pillActiveText else style.iconButtonTint,
-                modifier = Modifier.size(17.dp),
-            )
+            content(if (active) style.pillActiveText else style.iconButtonTint)
         }
     }
 }
