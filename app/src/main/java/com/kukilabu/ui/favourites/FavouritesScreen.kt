@@ -4,6 +4,26 @@ import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import com.kukilabu.ui.theme.panelSegment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,7 +82,8 @@ import com.kukilabu.ui.components.PanelListRow
 import com.kukilabu.ui.components.PanelRowNumber
 import com.kukilabu.ui.components.ScreenTitle
 import com.kukilabu.ui.components.SectionHeader
-import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.LocalDockInset
+import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.setlists.SetlistDetailContent
@@ -141,6 +162,16 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
     fun removeHistoryEntry(key: EntryKey) {
         viewModelScope.launch { container.repository.removeFromHistory(key) }
     }
+
+    /** The Favourites tip is shown until closed once (D-52); null until known, so it never flashes. */
+    val tipDismissed: StateFlow<Boolean?> = container.settingsStore.settings
+        .map { it.favouritesTipDismissed }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun dismissTip() {
+        viewModelScope.launch { container.settingsStore.setFavouritesTipDismissed() }
+    }
 }
 
 /** The Saved tab's three sections, in order. */
@@ -176,6 +207,7 @@ fun FavouritesScreen(
     val books by vm.books.collectAsStateWithLifecycle()
     val favourites by vm.favourites.collectAsStateWithLifecycle()
     val history by vm.history.collectAsStateWithLifecycle()
+    val tipDismissed by vm.tipDismissed.collectAsStateWithLifecycle()
     var segment by rememberSaveable { mutableStateOf(SavedSegment.FAVOURITES) }
     var favouritesBook by rememberSaveable { mutableStateOf<String?>(null) }
     var historyBook by rememberSaveable { mutableStateOf<String?>(null) }
@@ -189,16 +221,13 @@ fun FavouritesScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             ScreenTitle(stringResource(R.string.saved_title))
-            StyledSegmentedTrack(
-                options = SavedSegment.entries,
+            SavedTabs(
                 selected = segment,
-                labelOf = { stringResource(it.label) },
                 onSelect = { picked ->
                     // Tapping Setlists again inside a setlist goes back to all setlists.
                     if (picked == SavedSegment.SETLISTS && segment == SavedSegment.SETLISTS) openSetlistId = null
                     segment = picked
                 },
-                large = true,
                 modifier = Modifier.padding(horizontal = 14.dp),
             )
             val content = Modifier
@@ -216,6 +245,8 @@ fun FavouritesScreen(
                         undo = SavedUndo.Favourite(key)
                     },
                     onBrowseLibrary = onBrowseLibrary,
+                    showTip = tipDismissed == false,
+                    onDismissTip = vm::dismissTip,
                     modifier = content,
                 )
 
@@ -270,13 +301,88 @@ fun FavouritesScreen(
                 },
                 onTimeout = { undo = null },
                 key = pending.id,
-                modifier = Modifier.align(Alignment.BottomCenter),
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = LocalDockInset.current),
             )
         }
     }
 }
 
-private val ListPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 96.dp)
+/** The lists' padding: the bottom clears the floating dock the lists run under (D-52). */
+@Composable
+private fun listPadding() = PaddingValues(start = 14.dp, end = 14.dp, top = 12.dp, bottom = LocalDockInset.current + 26.dp)
+
+/**
+ * Favourites · Setlists · History as underline tabs (D-52): three equal
+ * tabs, the selected one in the accent colour with a 3 dp bar under its
+ * label, on a faint full-width divider.
+ */
+@Composable
+private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, modifier: Modifier = Modifier) {
+    val accent = MaterialTheme.colorScheme.primary
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val divider = muted.copy(alpha = 0.18f)
+    val measurer = rememberTextMeasurer()
+    val baseStyle = LocalTextStyle.current
+    val density = LocalDensity.current
+    val labels = SavedSegment.entries.map { stringResource(it.label) }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val tabWidth = maxWidth / labels.size
+        val index = selected.ordinal
+        val labelWidth = remember(labels[index], baseStyle, density) {
+            with(density) {
+                measurer.measure(labels[index], baseStyle.merge(SavedTabStyle).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+                    .size.width.toDp()
+            }
+        }
+        val barWidth = (labelWidth + 12.dp).coerceAtMost(tabWidth)
+        val barX by animateDpAsState(tabWidth * index + (tabWidth - barWidth) / 2, label = "tabBarX")
+        val barW by animateDpAsState(barWidth, label = "tabBarWidth")
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup()
+                .drawBehind {
+                    val y = size.height - 0.5.dp.toPx()
+                    drawLine(divider, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx())
+                },
+        ) {
+            SavedSegment.entries.forEachIndexed { i, segment ->
+                val isSelected = segment == selected
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 50.dp)
+                        .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(segment) }),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = labels[i],
+                        style = SavedTabStyle,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (isSelected) accent else muted,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+                    )
+                }
+            }
+        }
+        Box(
+            Modifier
+                .align(Alignment.BottomStart)
+                .offset(x = barX)
+                .width(barW)
+                .height(3.dp)
+                .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                .background(accent),
+        )
+    }
+}
+
+private val SavedTabStyle = TextStyle(fontSize = 16.sp)
 private val RowTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 21.sp)
 
 @Composable
@@ -288,6 +394,8 @@ private fun FavouritesList(
     onOpen: (HymnSummary) -> Unit,
     onRemove: (EntryKey) -> Unit,
     onBrowseLibrary: () -> Unit,
+    showTip: Boolean,
+    onDismissTip: () -> Unit,
     modifier: Modifier,
 ) {
     if (rows == null) {
@@ -306,8 +414,9 @@ private fun FavouritesList(
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = ListPadding,
+                .fillMaxWidth()
+                .fadeBottom(LocalDockInset.current + 46.dp),
+            contentPadding = listPadding(),
         ) {
             when {
                 rows.isEmpty() -> item(key = "empty") {
@@ -337,7 +446,7 @@ private fun FavouritesList(
                             onRemove = onRemove,
                         )
                     }
-                    item(key = "hint") { FavouritesHint() }
+                    if (showTip) item(key = "tip") { FavouritesTip(onDismiss = onDismissTip) }
                 }
             }
         }
@@ -355,7 +464,7 @@ private fun FavouriteRow(
 ) {
     val hymn = row.summary
     PanelListRow(position = position, onClick = hymn?.let { { onOpen(it) } }) {
-        EntryText(row.key.number, hymn?.title, bookTitle, numberWidth)
+        EntryText(row.key.number, hymn?.title, subtitle = bookTitle, numberWidth = numberWidth)
         IconButton(onClick = { onRemove(row.key) }) {
             if (hymn != null) {
                 Icon(
@@ -375,9 +484,13 @@ private fun FavouriteRow(
     }
 }
 
-/** Number, Title Case title (two lines at most) and book; a withdrawn hymn says so in place of its title. */
+/**
+ * Number, Title Case title (two lines at most) and a one-line subtitle
+ * under it: the book, or "Houbungla · 10:31 PM" in History (D-52); a
+ * withdrawn hymn says so in place of its title.
+ */
 @Composable
-private fun RowScope.EntryText(number: Int, title: String?, bookTitle: String, numberWidth: Dp) {
+private fun RowScope.EntryText(number: Int, title: String?, subtitle: String, numberWidth: Dp) {
     val display = remember(title) { title?.let { TitleCase.display(it) } }
     PanelRowNumber(number, numberWidth)
     Spacer(Modifier.width(6.dp))
@@ -390,7 +503,7 @@ private fun RowScope.EntryText(number: Int, title: String?, bookTitle: String, n
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = bookTitle,
+            text = subtitle,
             fontSize = 13.5.sp,
             lineHeight = 18.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -400,25 +513,49 @@ private fun RowScope.EntryText(number: Int, title: String?, bookTitle: String, n
     }
 }
 
-/** "♡ Tap the heart on any hymn to save it here", under the favourites. */
+/** "♡ Tip: tap the heart on any hymn…" under the favourites, with × to close it for good (D-52). */
 @Composable
-private fun FavouritesHint() {
+private fun FavouritesTip(onDismiss: () -> Unit) {
+    val style = LocalAppStyle.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp, top = 16.dp),
-        horizontalArrangement = Arrangement.Center,
+            .padding(top = 12.dp)
+            .panelSegment(style, PanelPosition.ONLY, 18.dp)
+            .padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = LocalAppIcons.current.favouriteBorder,
             contentDescription = null,
-            tint = muted,
-            modifier = Modifier.size(18.dp),
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
         )
-        Spacer(Modifier.width(8.dp))
-        Text(text = stringResource(R.string.favourites_hint), fontSize = 14.sp, lineHeight = 19.sp, color = muted)
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = stringResource(R.string.favourites_tip),
+            fontSize = 14.sp,
+            lineHeight = 19.5.sp,
+            color = muted,
+            modifier = Modifier
+                .weight(1f)
+                .padding(vertical = 6.dp),
+        )
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onDismiss),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Close,
+                contentDescription = stringResource(R.string.favourites_tip_dismiss),
+                tint = muted,
+                modifier = Modifier.size(19.dp),
+            )
+        }
     }
 }
 
@@ -457,8 +594,9 @@ private fun HistoryList(
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = ListPadding,
+                .fillMaxWidth()
+                .fadeBottom(LocalDockInset.current + 46.dp),
+            contentPadding = listPadding(),
         ) {
             when {
                 rows.isEmpty() -> item(key = "empty") {
@@ -497,8 +635,7 @@ private fun HistoryList(
                         }
                         HistoryEntryRow(
                             row = row,
-                            time = time,
-                            bookTitle = bookTitles[row.item.key.bookId] ?: row.item.key.bookId,
+                            subtitle = "${bookTitles[row.item.key.bookId] ?: row.item.key.bookId} · $time",
                             position = PanelPosition.of(i, dayRows.size),
                             numberWidth = numberWidth,
                             onOpen = onOpen,
@@ -514,8 +651,7 @@ private fun HistoryList(
 @Composable
 private fun HistoryEntryRow(
     row: HistoryRow,
-    time: String,
-    bookTitle: String,
+    subtitle: String,
     position: PanelPosition,
     numberWidth: Dp,
     onOpen: (HymnSummary) -> Unit,
@@ -523,16 +659,8 @@ private fun HistoryEntryRow(
 ) {
     val hymn = row.summary
     PanelListRow(position = position, onClick = hymn?.let { { onOpen(it) } }) {
-        EntryText(row.item.key.number, hymn?.title, bookTitle, numberWidth)
-        Spacer(Modifier.width(8.dp))
-        if (hymn != null) {
-            Text(
-                text = time,
-                fontSize = 13.5.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-            )
-        } else {
+        EntryText(row.item.key.number, hymn?.title, subtitle = subtitle, numberWidth = numberWidth)
+        if (hymn == null) {
             IconButton(onClick = { onRemoveWithdrawn(row.item.key) }) {
                 Icon(
                     imageVector = Icons.Filled.Close,
@@ -576,7 +704,7 @@ private fun BookChips(books: List<BookInfo>, selected: String?, onSelect: (Strin
         onSelect = onSelect,
         soft = true,
         groupLabel = stringResource(R.string.saved_book_filter),
-        modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp),
+        modifier = Modifier.padding(top = 12.dp),
     )
 }
 

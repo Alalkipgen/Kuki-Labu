@@ -123,6 +123,8 @@ data class UserSettings(
     val lyricCardStyle: String? = null,
     /** The lyric card size last shared (a LyricCardAspect name; null = 4:5 Post, D-48). */
     val lyricCardAspect: String? = null,
+    /** The Saved › Favourites tip card was closed; it stays closed, even after Reset (D-52). */
+    val favouritesTipDismissed: Boolean = false,
 ) {
     /** Effective reader text size in sp: uses [customTextSizeSp] (10..40) if set, else step table. */
     fun effectiveReaderTextSizeSp(stepSizes: List<Float>): Float =
@@ -136,6 +138,9 @@ data class UserSettings(
 }
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+/** The settings Reset to default took away, so its Undo can put them back (D-52). */
+class SettingsSnapshot internal constructor(internal val values: Map<Preferences.Key<*>, Any>)
 
 /** The highest lyrics page background index (Auto, then five colours). */
 const val MAX_READER_BACKGROUND = 5
@@ -164,6 +169,27 @@ class SettingsStore(private val context: Context) {
         val savedCustomThemes = stringPreferencesKey("saved_custom_themes")
         val lyricCardStyle = stringPreferencesKey("lyric_card_style")
         val lyricCardAspect = stringPreferencesKey("lyric_card_aspect")
+        val favouritesTipDismissed = booleanPreferencesKey("favourites_tip_dismissed")
+
+        /** What Reset to default clears: looks and reading, never the user's content or import state. */
+        val resettable: List<Preferences.Key<*>> = listOf(
+            uiStyle,
+            theme,
+            fontPreset,
+            textStep,
+            customTextSizeSp,
+            keepOn,
+            lineHeightStep,
+            showSolfa,
+            readerBackground,
+            repeatChorusFull,
+            autoScrollDurationSec,
+            autoScrollDelaySec,
+            perSongAutoScroll,
+            variantOverrides,
+            lyricCardStyle,
+            lyricCardAspect,
+        )
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -195,6 +221,7 @@ class SettingsStore(private val context: Context) {
             savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),
             lyricCardStyle = p[Keys.lyricCardStyle],
             lyricCardAspect = p[Keys.lyricCardAspect],
+            favouritesTipDismissed = p[Keys.favouritesTipDismissed] ?: false,
         )
     }
 
@@ -235,26 +262,34 @@ class SettingsStore(private val context: Context) {
     suspend fun resetVariantOverrides() =
         context.dataStore.edit { it.remove(Keys.variantOverrides) }
 
-    /** Reset appearance, typography, reader, auto-scroll, and customizer settings to factory defaults. */
-    suspend fun resetAllToDefaults() =
+    /**
+     * Reset appearance, typography, reader, auto-scroll, and customizer
+     * settings to factory defaults. Returns what was cleared, for Undo.
+     */
+    suspend fun resetAllToDefaults(): SettingsSnapshot {
+        var snapshot = SettingsSnapshot(emptyMap())
         context.dataStore.edit { p ->
-            p.remove(Keys.uiStyle)
-            p.remove(Keys.theme)
-            p.remove(Keys.fontPreset)
-            p.remove(Keys.textStep)
-            p.remove(Keys.customTextSizeSp)
-            p.remove(Keys.keepOn)
-            p.remove(Keys.lineHeightStep)
-            p.remove(Keys.showSolfa)
-            p.remove(Keys.readerBackground)
-            p.remove(Keys.repeatChorusFull)
-            p.remove(Keys.autoScrollDurationSec)
-            p.remove(Keys.autoScrollDelaySec)
-            p.remove(Keys.perSongAutoScroll)
-            p.remove(Keys.variantOverrides)
-            p.remove(Keys.lyricCardStyle)
-            p.remove(Keys.lyricCardAspect)
+            val stored = p.asMap()
+            snapshot = SettingsSnapshot(Keys.resettable.mapNotNull { k -> stored[k]?.let { k to it } }.toMap())
+            Keys.resettable.forEach { p.remove(it) }
         }
+        return snapshot
+    }
+
+    /** Undo for [resetAllToDefaults]: the reset settings go back to exactly what they were. */
+    suspend fun restoreSettings(snapshot: SettingsSnapshot) {
+        context.dataStore.edit { p ->
+            Keys.resettable.forEach { p.remove(it) }
+            snapshot.values.forEach { (key, value) ->
+                @Suppress("UNCHECKED_CAST")
+                p[key as Preferences.Key<Any>] = value
+            }
+        }
+    }
+
+    /** Closes the Saved › Favourites tip for good. */
+    suspend fun setFavouritesTipDismissed(dismissed: Boolean = true) =
+        context.dataStore.edit { it[Keys.favouritesTipDismissed] = dismissed }
 
     suspend fun saveCustomTheme(name: String, baseStyle: UiStyle, overrides: UiVariantOverrides) =
         context.dataStore.edit { p ->

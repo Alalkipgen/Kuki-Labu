@@ -31,13 +31,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,12 +67,13 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.DailyHymn
-import com.kukilabu.domain.FastScrollMarks
+import com.kukilabu.domain.LetterJump
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
-import com.kukilabu.ui.components.FastScrollRail
+import com.kukilabu.ui.components.LocalDockInset
+import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberHymnNumberWidth
@@ -152,6 +162,10 @@ fun LibraryScreen(
     var selectedBook by rememberSaveable { mutableStateOf<String?>(null) }
     var sortAlpha by rememberSaveable { mutableStateOf(false) }
     var showNumberPad by rememberSaveable { mutableStateOf(false) }
+    // A letter picked on the Jump to sheet, waiting for the A–Z list to scroll to it.
+    var pendingLetter by remember { mutableStateOf<String?>(null) }
+    // The row a letter jump landed on, tinted for a moment so the eye finds it.
+    var flashKey by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(requestedBookId, books) {
         val wanted = requestedBookId ?: return@LaunchedEffect
@@ -177,33 +191,47 @@ fun LibraryScreen(
         if (sortAlpha) list.sortedBy { it.title.lowercase() }
         else list.sortedBy { it.number }
     }
-    val railMarks = remember(sorted, sortAlpha) {
-        when {
-            sorted == null -> emptyList()
-            sortAlpha -> FastScrollMarks.forTitles(sorted.map { it.title })
-            else -> FastScrollMarks.forNumbers(sorted.map { it.number })
-        }
-    }
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
+    val letters = remember(hymns) { LetterJump.lettersIn(hymns.orEmpty().map { it.title }) }
+    val daily = dailyHymn.takeIf { variants.showHymnOfDay }
+    val resume = continueHymn.takeIf { variants.showContinueCard }
+    // Items above the first hymn row: the hero card, Continue, the All hymns header.
+    val firstRowIndex = (if (daily != null) 1 else 0) + (if (resume != null) 1 else 0) + 1
 
     // Each book × order keeps its own scroll position (D-41), across
     // book switches, trips to the Reader and configuration changes.
     val listStates = rememberSaveable(saver = ListStatesSaver) { mutableMapOf() }
     val listState = listStates.getOrPut("$activeBookId:${if (sortAlpha) "az" else "num"}") { LazyListState() }
-    // Once the list has moved past its first item the tabs drop their counts.
-    val compactTabs by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
 
+    // A letter from the Jump to sheet: bring its first title to the top and tint it (D-52).
+    LaunchedEffect(pendingLetter, sorted) {
+        val letter = pendingLetter ?: return@LaunchedEffect
+        val list = sorted ?: return@LaunchedEffect
+        if (!sortAlpha) return@LaunchedEffect
+        val index = LetterJump.firstIndexOf(letter, list.map { it.title })
+        if (index >= 0) {
+            listState.scrollToItem(firstRowIndex + index)
+            flashKey = list[index].let { "${it.bookId}:${it.number}" }
+        }
+        pendingLetter = null
+    }
+    LaunchedEffect(flashKey) {
+        if (flashKey != null) {
+            delay(600)
+            flashKey = null
+        }
+    }
+
+    val dock = LocalDockInset.current
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            // Book tabs with their hymn counts.
+            // Book tabs: names only; the count sits beside "All hymns" (D-52).
             if (books.isNotEmpty()) {
                 val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
                 StyledSegmentedTrack(
                     options = books,
                     selected = currentBook,
                     labelOf = { it.title },
-                    subLabelOf = { it.hymnCount.takeIf { n -> n > 0 }?.toString() },
-                    showSubLabels = !compactTabs,
                     onSelect = { selectedBook = it.id },
                     large = true,
                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
@@ -221,94 +249,94 @@ fun LibraryScreen(
                 }
             } else {
                 val numberWidth = rememberHymnNumberWidth(sorted.maxOf { it.number })
-                val daily = dailyHymn.takeIf { variants.showHymnOfDay }
-                val resume = continueHymn.takeIf { variants.showContinueCard }
-                // Items above the first row: the rail and the bubble count rows.
-                val firstRowIndex = (if (daily != null) 1 else 0) + (if (resume != null) 1 else 0) + 1
-                Box(Modifier.fillMaxSize()) {
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier.fillMaxSize(),
-                        // Bottom room so the last row clears the # Number button.
-                        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 84.dp),
-                    ) {
-                        if (daily != null) {
-                            item(key = "daily_hymn", contentType = "daily_hymn") {
-                                Box(Modifier.padding(bottom = 10.dp)) {
-                                    DailyHymnHeroCard(
-                                        hymn = daily,
-                                        onClick = { onOpenHymn(daily.bookId, daily.number) },
-                                    )
-                                }
-                            }
-                        }
-
-                        if (resume != null) {
-                            item(key = "continue", contentType = "continue") {
-                                ContinueCard(
-                                    hymn = resume,
-                                    bookTitle = bookTitles[resume.bookId].takeIf { resume.bookId != activeBookId },
-                                    onClick = { onOpenHymn(resume.bookId, resume.number) },
-                                    modifier = Modifier.padding(bottom = 6.dp),
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .fadeBottom(dock + 46.dp),
+                    // Bottom room so the last row clears the dock and the # button.
+                    contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = dock + 84.dp),
+                ) {
+                    if (daily != null) {
+                        item(key = "daily_hymn", contentType = "daily_hymn") {
+                            Box(Modifier.padding(bottom = 10.dp)) {
+                                DailyHymnHeroCard(
+                                    hymn = daily,
+                                    onClick = { onOpenHymn(daily.bookId, daily.number) },
                                 )
                             }
                         }
+                    }
 
-                        item(key = "all_hymns_header", contentType = "header") {
-                            AllHymnsHeader(sortAlpha = sortAlpha, onSortAlpha = { sortAlpha = it })
-                        }
-
-                        // One grouped panel: each row draws its slice (first/middle/last).
-                        itemsIndexed(
-                            sorted,
-                            key = { _, h -> "${h.bookId}:${h.number}" },
-                            contentType = { _, _ -> "hymn" },
-                        ) { index, h ->
-                            HymnPanelRow(
-                                hymn = h,
-                                position = PanelPosition.of(index, sorted.size),
-                                numberWidth = numberWidth,
-                                onClick = { onOpenHymn(h.bookId, h.number) },
+                    if (resume != null) {
+                        item(key = "continue", contentType = "continue") {
+                            ContinueCard(
+                                hymn = resume,
+                                bookTitle = bookTitles[resume.bookId].takeIf { resume.bookId != activeBookId },
+                                onClick = { onOpenHymn(resume.bookId, resume.number) },
+                                modifier = Modifier.padding(bottom = 6.dp),
                             )
                         }
                     }
 
-                    FastScrollRail(
-                        listState = listState,
-                        firstRowIndex = firstRowIndex,
-                        rowCount = sorted.size,
-                        marks = railMarks,
-                        bubbleTextOf = { row ->
-                            val h = sorted[row]
-                            if (sortAlpha) FastScrollMarks.letterOf(h.title) else h.number.toString()
-                        },
-                        // Clear of the tabs above and the # Number button below.
-                        modifier = Modifier.fillMaxSize().padding(top = 10.dp, bottom = 80.dp),
-                    )
+                    item(key = "all_hymns_header", contentType = "header") {
+                        AllHymnsHeader(
+                            count = sorted.size,
+                            sortAlpha = sortAlpha,
+                            onSortAlpha = { sortAlpha = it },
+                        )
+                    }
+
+                    // One grouped panel: each row draws its slice (first/middle/last).
+                    itemsIndexed(
+                        sorted,
+                        key = { _, h -> "${h.bookId}:${h.number}" },
+                        contentType = { _, _ -> "hymn" },
+                    ) { index, h ->
+                        HymnPanelRow(
+                            hymn = h,
+                            position = PanelPosition.of(index, sorted.size),
+                            numberWidth = numberWidth,
+                            onClick = { onOpenHymn(h.bookId, h.number) },
+                            highlighted = flashKey == "${h.bookId}:${h.number}",
+                        )
+                    }
                 }
             }
         }
 
         if (books.isNotEmpty()) {
             NumberFab(
+                alpha = sortAlpha,
                 onClick = { showNumberPad = true },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = 16.dp),
+                    .padding(end = 16.dp, bottom = dock + 16.dp),
             )
         }
     }
 
     if (showNumberPad && books.isNotEmpty()) {
+        val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
         NumberPadSheet(
             books = books,
-            initialBookId = activeBookId ?: books.first().id,
+            initialBookId = currentBook.id,
             hymnsInBook = { id -> container.repository.hymnsInBook(id) },
             onDismiss = { showNumberPad = false },
             onOpen = { bookId, number ->
                 showNumberPad = false
                 onOpenHymn(bookId, number)
             },
+            letterJump = LetterJumpOptions(
+                bookTitle = currentBook.title,
+                letters = letters,
+                startOnLetters = sortAlpha,
+                onLetter = { letter ->
+                    showNumberPad = false
+                    sortAlpha = true
+                    pendingLetter = letter
+                },
+            ),
         )
     }
 }
@@ -393,26 +421,40 @@ internal fun ContinueCard(
     }
 }
 
-/** "All hymns" + the 1–9 | A–Z sort toggle. */
+/** "All hymns 517" + the compact 1–9 | A–Z sort toggle (D-52). */
 @Composable
-internal fun AllHymnsHeader(sortAlpha: Boolean, onSortAlpha: (Boolean) -> Unit) {
+internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 4.dp, top = 8.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(R.string.library_all_hymns),
-            fontSize = 23.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        Row(
             modifier = Modifier
                 .weight(1f)
-                .semantics { heading() },
-        )
+                .semantics(mergeDescendants = true) { heading() },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.library_all_hymns),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.2).sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Spacer(Modifier.width(7.dp))
+            Text(
+                text = count.toString(),
+                fontSize = 16.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
         Spacer(Modifier.width(8.dp))
         StyledSegmentedTrack(
             options = listOf(false, true),
@@ -425,53 +467,70 @@ internal fun AllHymnsHeader(sortAlpha: Boolean, onSortAlpha: (Boolean) -> Unit) 
             },
             onSelect = onSortAlpha,
             fillWidth = false,
+            compact = true,
         )
     }
 }
 
-/** The "# Number" button: opens the number keypad. */
+/**
+ * The round "#" button (D-52): opens the Jump to sheet. In A–Z order it
+ * reads "A" and the sheet opens on its letters. The glyph is sized in dp
+ * like an icon, so a large font scale cannot push it out of the circle;
+ * a long press shows what it does.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NumberFab(alpha: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
     val shape = when (style.surfaceKind) {
         SurfaceKind.SWISS_GRID -> RoundedCornerShape(6.dp)
         SurfaceKind.BRUTAL -> RoundedCornerShape(10.dp)
         SurfaceKind.CYBER_CUT -> CutCornerShape(12.dp)
-        else -> RoundedCornerShape(50)
+        else -> CircleShape
     }
-    val label = stringResource(R.string.library_number_fab)
-    Box(modifier) {
-        if (style.brutalShadow != null) {
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .offset(x = 4.dp, y = 4.dp)
-                    .clip(shape)
-                    .background(style.brutalShadow),
-            )
-        }
-        Box(
-            modifier = Modifier
-                .then(if (style.brutalShadow == null) Modifier.shadow(10.dp, shape) else Modifier)
-                .clip(shape)
-                .background(style.pillActiveBg)
-                .then(
-                    if (style.surfaceKind == SurfaceKind.BRUTAL) Modifier.border(2.dp, style.cardBorder, shape)
-                    else Modifier,
+    val label = stringResource(if (alpha) R.string.jump_letter_cd else R.string.jump_number_cd)
+    val glyph = with(LocalDensity.current) { 24.dp.toSp() }
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+        tooltip = { PlainTooltip { Text(label, fontSize = 13.sp) } },
+        state = rememberTooltipState(),
+        modifier = modifier,
+    ) {
+        Box {
+            if (style.brutalShadow != null) {
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .offset(x = 4.dp, y = 4.dp)
+                        .clip(shape)
+                        .background(style.brutalShadow),
                 )
-                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.jump_title), onClick = onClick)
-                .testTag(NUMBER_FAB_TEST_TAG)
-                .height(50.dp)
-                .padding(horizontal = 22.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = label,
-                fontSize = 16.5.sp,
-                fontWeight = FontWeight.Bold,
-                color = style.pillActiveText,
-                maxLines = 1,
-            )
+            }
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .then(if (style.brutalShadow == null) Modifier.shadow(10.dp, shape) else Modifier)
+                    .clip(shape)
+                    .background(style.pillActiveBg)
+                    .then(
+                        if (style.surfaceKind == SurfaceKind.BRUTAL) Modifier.border(2.dp, style.cardBorder, shape)
+                        else Modifier,
+                    )
+                    .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+                    .semantics { contentDescription = label }
+                    .testTag(NUMBER_FAB_TEST_TAG),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = if (alpha) "A" else "#",
+                    fontSize = glyph,
+                    lineHeight = glyph,
+                    fontWeight = FontWeight.Bold,
+                    color = style.pillActiveText,
+                    maxLines = 1,
+                    modifier = Modifier.clearAndSetSemantics { },
+                )
+            }
         }
     }
 }

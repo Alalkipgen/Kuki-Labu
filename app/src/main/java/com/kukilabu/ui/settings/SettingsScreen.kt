@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -64,6 +63,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.kukilabu.ui.components.fadeBottom
+import com.kukilabu.ui.components.LocalDockInset
+import com.kukilabu.data.prefs.SettingsSnapshot
+import com.kukilabu.ui.components.UndoSnackbar
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -165,13 +173,17 @@ fun SettingsScreen(
     val lineStep = settings.readerLineHeightStep.coerceIn(0, ReaderLineHeights.lastIndex)
     val delaySec = settings.autoScrollDelaySec
     var popup by remember { mutableStateOf<SettingsPopup?>(null) }
+    // What Reset to default cleared, while its snackbar can still undo it (D-52).
+    var resetUndo by remember { mutableStateOf<Pair<SettingsSnapshot, Long>?>(null) }
+    val dock = LocalDockInset.current
 
     Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .fadeBottom(dock + 46.dp)
                 .verticalScroll(scroll)
-                .padding(bottom = 96.dp),
+                .padding(bottom = dock + 26.dp),
         ) {
             ScreenTitle(stringResource(R.string.settings_title))
             Column(Modifier.padding(horizontal = 14.dp)) {
@@ -267,7 +279,7 @@ fun SettingsScreen(
                     )
                 }
 
-                ResetButton(onClick = { popup = SettingsPopup.RESET })
+                ResetRow(onClick = { popup = SettingsPopup.RESET })
             }
         }
         CollapsedTitleBar(
@@ -275,6 +287,21 @@ fun SettingsScreen(
             visible = collapsed,
             modifier = Modifier.align(Alignment.TopCenter),
         )
+        resetUndo?.let { (snapshot, id) ->
+            UndoSnackbar(
+                message = stringResource(R.string.settings_reset_done),
+                actionLabel = stringResource(R.string.undo),
+                onAction = {
+                    scope.launch { store.restoreSettings(snapshot) }
+                    resetUndo = null
+                },
+                onTimeout = { resetUndo = null },
+                key = id,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = dock),
+            )
+        }
     }
 
     val dismiss = { popup = null }
@@ -324,8 +351,11 @@ fun SettingsScreen(
             onBackToAbout = { popup = SettingsPopup.ABOUT },
             onDismiss = dismiss,
         )
-        SettingsPopup.RESET -> ResetSheet(
-            onReset = { scope.launch { store.resetAllToDefaults() } },
+        SettingsPopup.RESET -> ResetDialog(
+            onReset = {
+                popup = null
+                scope.launch { resetUndo = store.resetAllToDefaults() to System.nanoTime() }
+            },
             onDismiss = dismiss,
         )
         null -> Unit
@@ -445,28 +475,10 @@ private fun SettingsRow(
     ) {
         leading()
         Spacer(Modifier.width(14.dp))
-        Text(
-            text = title,
-            fontSize = 16.5.sp,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        SettingsRowText(title = title, value = value, modifier = Modifier.weight(1f))
         if (trailing != null) {
             Spacer(Modifier.width(8.dp))
             trailing()
-        }
-        if (value != null) {
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = value,
-                fontSize = 16.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = 180.dp),
-            )
         }
         if (onClick != null) {
             Spacer(Modifier.width(6.dp))
@@ -479,6 +491,54 @@ private fun SettingsRow(
         }
     }
 }
+
+/**
+ * A row's title and value (D-52), measured rather than squeezed: when
+ * "title + 12 dp + value" fits the width they share one line, value at
+ * the end; when not, the value moves under the title (14 sp) and the
+ * title wraps at word breaks, so no word is ever cut in the middle
+ * ("Auto-sc | roll") at a large font size.
+ */
+@Composable
+private fun SettingsRowText(title: String, value: String?, modifier: Modifier = Modifier) {
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val base = LocalTextStyle.current
+    val titleStyle = base.merge(RowTitleStyle)
+    if (value == null) {
+        Text(text = title, style = titleStyle, color = onSurface, modifier = modifier)
+        return
+    }
+    val valueStyle = base.merge(RowValueStyle)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier) {
+        val gap = with(density) { RowValueGap.roundToPx() }
+        val titleWidth = remember(title, titleStyle, density) {
+            measurer.measure(title, titleStyle, maxLines = 1, softWrap = false).size.width
+        }
+        val valueWidth = remember(value, valueStyle, density) {
+            measurer.measure(value, valueStyle, maxLines = 1, softWrap = false).size.width
+        }
+        if (titleWidth + gap + valueWidth <= constraints.maxWidth) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(text = title, style = titleStyle, color = onSurface, maxLines = 1, modifier = Modifier.weight(1f))
+                Spacer(Modifier.width(RowValueGap))
+                Text(text = value, style = valueStyle, color = muted, maxLines = 1)
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(text = title, style = titleStyle, color = onSurface)
+                Text(text = value, style = base.merge(RowStackedValueStyle), color = muted)
+            }
+        }
+    }
+}
+
+private val RowTitleStyle = TextStyle(fontSize = 16.5.sp)
+private val RowValueStyle = TextStyle(fontSize = 16.sp)
+private val RowStackedValueStyle = TextStyle(fontSize = 14.sp)
+private val RowValueGap = 12.dp
 
 /** A switch row; the whole row toggles, and TalkBack reads it as one switch. */
 @Composable
@@ -521,37 +581,52 @@ private fun RowDivider() {
     )
 }
 
-/** "Reset to default" as a red text button with its caption, kept apart at the very bottom. */
+/**
+ * "Reset to default" as a card row at the very bottom (D-52): a red icon
+ * tile, the red title and its caption; no chevron, it opens a confirm.
+ */
 @Composable
-private fun ResetButton(onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 36.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
+private fun ResetRow(onClick: () -> Unit) {
+    val danger = dangerColor()
+    StyledCard(modifier = Modifier.padding(top = 28.dp)) {
+        Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(50))
+                .fillMaxWidth()
                 .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 46.dp)
-                .padding(horizontal = 20.dp),
-            contentAlignment = Alignment.Center,
+                .heightIn(min = 62.dp)
+                .padding(start = 14.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = stringResource(R.string.settings_reset),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = dangerColor(),
-            )
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(tileShape(LocalAppStyle.current.surfaceKind))
+                    .background(danger.copy(alpha = 0.10f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.RestartAlt,
+                    contentDescription = null,
+                    tint = danger,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.settings_reset),
+                    fontSize = 16.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = danger,
+                )
+                Text(
+                    text = stringResource(R.string.settings_reset_caption),
+                    fontSize = 13.5.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        Text(
-            text = stringResource(R.string.settings_reset_caption),
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
     }
 }
 
@@ -617,41 +692,57 @@ private fun FontSheet(
     }
 }
 
-/** "Reset to default?": says what goes back, and that favourites, setlists and history stay. */
+/**
+ * "Reset to default?" as a dialog (D-52): what goes back to default and
+ * what stays, then Cancel · Reset. Reset comes with an Undo snackbar.
+ */
 @Composable
-private fun ResetSheet(onReset: () -> Unit, onDismiss: () -> Unit) {
-    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_reset_confirm_title)), onDismiss = onDismiss) { close ->
+private fun ResetDialog(onReset: () -> Unit, onDismiss: () -> Unit) {
+    StyledDialogSurface(onDismissRequest = onDismiss) {
+        Text(
+            text = stringResource(R.string.settings_reset_confirm_title),
+            fontSize = 21.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
+        )
+        Spacer(Modifier.height(10.dp))
         Text(
             text = stringResource(R.string.settings_reset_confirm_body),
-            fontSize = 16.5.sp,
-            lineHeight = 24.sp,
+            fontSize = 15.sp,
+            lineHeight = 22.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 22.dp),
         )
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(14.dp))
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
         ) {
-            ActionPill(
+            DialogTextButton(
                 text = stringResource(R.string.jump_cancel),
-                onClick = close,
-                kind = PillKind.SECONDARY,
-                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.primary,
+                onClick = onDismiss,
             )
-            ActionPill(
+            DialogTextButton(
                 text = stringResource(R.string.settings_reset_action),
-                onClick = {
-                    onReset()
-                    close()
-                },
-                kind = PillKind.DANGER_FILLED,
-                modifier = Modifier.weight(1f),
+                color = dangerColor(),
+                onClick = onReset,
             )
         }
+    }
+}
+
+@Composable
+private fun DialogTextButton(text: String, color: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 44.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = text, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1)
     }
 }
 
