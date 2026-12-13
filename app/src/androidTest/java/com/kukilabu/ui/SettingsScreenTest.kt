@@ -38,9 +38,13 @@ class SettingsScreenTest {
         val before = runBlocking { container.settingsStore.settings.first().readerLineHeightStep }
         try {
             openSettings()
-            composeRule.onNodeWithText("1.8×").performScrollTo().performClick()
+            // The buttons sit in their own sideways scroller, and performScrollTo
+            // only moves the nearest one: bring the row below them into view on
+            // the page first, which puts the buttons on screen too.
+            composeRule.onNodeWithText("Keep screen on").performScrollTo()
+            composeRule.onNodeWithText("1.8×").performClick()
             composeRule.waitUntilExactlyOneExists(hasText(" sp · 1.8×", substring = true), TIMEOUT_MS)
-            composeRule.onNodeWithText("1.3×").performScrollTo().performClick()
+            composeRule.onNodeWithText("1.3×").performClick()
             composeRule.waitUntilExactlyOneExists(hasText(" sp · 1.3×", substring = true), TIMEOUT_MS)
         } finally {
             runBlocking { container.settingsStore.setLineHeightStep(before) }
