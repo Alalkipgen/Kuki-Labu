@@ -87,8 +87,15 @@ interface UserDao {
     @Query("SELECT bookId, number FROM history ORDER BY viewedAt DESC LIMIT 100")
     fun historyKeys(): Flow<List<EntryKeyRow>>
 
+    @Query("SELECT * FROM history ORDER BY viewedAt DESC LIMIT 100")
+    fun historyEntries(): Flow<List<HistoryEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun recordView(h: HistoryEntity)
+
+    // Undo of Clear history: an entry opened again since then keeps its newer time.
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun restoreHistory(entries: List<HistoryEntity>)
 
     @Query(
         "DELETE FROM history WHERE (bookId || ':' || number) NOT IN " +
@@ -128,6 +135,9 @@ interface UserDao {
 
     @Query("SELECT * FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
     suspend fun setlistEntriesList(setlistId: Long): List<SetlistEntryEntity>
+
+    @Query("SELECT * FROM setlists ORDER BY createdAt")
+    suspend fun setlistsList(): List<SetlistEntity>
 
     @Query("SELECT position FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
     suspend fun positionsInSetlist(setlistId: Long): List<Int>

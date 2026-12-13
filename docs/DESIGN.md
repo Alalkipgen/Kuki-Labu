@@ -76,12 +76,21 @@ a setlist, prev/next follow the setlist's play order instead.
   matched words on a soft yellow marker. A zero-result search offers
   a did-you-mean suggestion when a close vocabulary word exists
   (D-42).
-- **Saved:** segments Favourites | Setlists | Collections | History;
-  favourites in book + number order; setlists with Import and New
-  setlist; history most-recent-first, clearable; empty states teach
-  the heart gesture in one line. Segment tracks never cut a label:
+- **Saved:** big "Saved" title; segments Favourites | Setlists |
+  History (collections were folded into setlists). Favourites and
+  History share the Search panel rows and soft book chips (All ·
+  Houbungla · Ladeilhen · Lachom); favourites in book + number
+  order, the heart removes with Undo, and a one-line hint ("Tap the
+  heart on any hymn to save it here") sits below the list. History
+  is grouped **Today · Yesterday · Earlier** with a time or date on
+  each row; Clear history → Undo. Setlists: New setlist and Import,
+  then cards (count, first two hymns, round Play); a setlist opens
+  in place with "← All setlists", Play, numbered hymns (handle →
+  Move up / Move down / Remove) and Share · Rename · Delete. Empty
+  states are an icon card with a title and one line on what to do
+  (Favourites: Browse Library). Segment tracks never cut a label:
   equal widths when they fit, natural widths when not, and they
-  scroll sideways as a last resort (D-40).
+  scroll sideways as a last resort (D-40, D-43).
 - **Settings:** theme (System / Light / Dark / Sepia), text-size
   slider with a live preview line, keep-screen-on, About (app
   version from the build, data version, per-book rights and credits,
