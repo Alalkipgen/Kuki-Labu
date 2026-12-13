@@ -1,5 +1,6 @@
 package com.kukilabu.domain
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -156,8 +157,15 @@ data class UiVariantOverrides(
     val lyricsSolfaStyle: LyricsSolfaStyle = LyricsSolfaStyle.RIGHT_WHISPER,
     val lyricsPlayerDockStyle: LyricsPlayerDockStyle = LyricsPlayerDockStyle.FLOATING_GLASS,
     val playButtonStyle: PlayButtonStyle = PlayButtonStyle.SPOTIFY_CIRCLE,
-    val showHymnOfDay: Boolean = true,
-    val showRecentlyViewed: Boolean = true,
+    // Hymn of the day is opt-in since the Home redesign (D-40). A new
+    // storage key, so a stored `true` from the old default doesn't
+    // carry over; the old key is ignored on read.
+    @SerialName("hymnOfDayOnHome")
+    val showHymnOfDay: Boolean = false,
+    // The Continue card took over the Recently viewed strip's switch,
+    // so it keeps that storage key and the owner's earlier choice.
+    @SerialName("showRecentlyViewed")
+    val showContinueCard: Boolean = true,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 }

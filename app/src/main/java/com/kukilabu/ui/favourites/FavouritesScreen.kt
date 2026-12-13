@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,6 +76,7 @@ import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.setlists.SetlistsScreen
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -119,15 +121,24 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
     }
 }
 
+/**
+ * The Saved tab (D-40): Favourites | Setlists | Collections | History.
+ * Route and deep link keep the old "favourites" name.
+ */
 @Composable
-fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
+fun FavouritesScreen(
+    container: AppContainer,
+    onOpenHymn: (String, Int) -> Unit,
+    onOpenSetlist: (Long) -> Unit = {},
+) {
     val vm: FavouritesViewModel = viewModel(factory = object : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             @Suppress("UNCHECKED_CAST")
             return FavouritesViewModel(container) as T
         }
     })
-    var segment by remember { mutableIntStateOf(0) } // 0 favourites, 1 collections, 2 history
+    // 0 favourites, 1 collections, 2 history, 3 setlists (shown in the order 0, 3, 1, 2)
+    var segment by rememberSaveable { mutableIntStateOf(0) }
     var activeCollectionId by remember { mutableStateOf<String?>(null) }
     var selectedBookFilter by remember { mutableStateOf<String?>(null) }
     var newCollectionDialog by remember { mutableStateOf(false) }
@@ -145,7 +156,8 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
     val keys = when (segment) {
         0 -> favKeys
         1 -> activeCollection?.entries ?: emptyList()
-        else -> histKeys
+        2 -> histKeys
+        else -> emptyList()
     }
     LaunchedEffect(keys) { vm.loadRows(keys) }
 
@@ -166,12 +178,13 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
     ) {
         // Non-truncated full-width 3-tab segmented track across all 12 styles
         StyledSegmentedTrack(
-            options = listOf(0, 1, 2),
+            options = listOf(0, 3, 1, 2),
             selected = segment,
             labelOf = { idx ->
                 when (idx) {
                     0 -> stringResource(R.string.favourites_title)
                     1 -> stringResource(R.string.collections_title)
+                    3 -> stringResource(R.string.setlists_title)
                     else -> stringResource(R.string.history_title)
                 }
             },
@@ -183,7 +196,13 @@ fun FavouritesScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit)
             modifier = Modifier.padding(horizontal = 10.dp),
         )
 
-        if (segment == 1 && activeCollection == null) {
+        if (segment == 3) {
+            SetlistsScreen(
+                container = container,
+                onOpenSetlist = onOpenSetlist,
+                modifier = Modifier.weight(1f).padding(top = 10.dp),
+            )
+        } else if (segment == 1 && activeCollection == null) {
             Spacer(Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),

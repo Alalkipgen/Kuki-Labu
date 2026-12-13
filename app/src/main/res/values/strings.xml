@@ -9,22 +9,29 @@
     <!-- Tabs -->
     <string name="tab_library">Library</string>
     <string name="tab_search">Search</string>
-    <string name="tab_favourites">Favourites</string>
+    <string name="tab_saved">Saved</string>
     <string name="tab_settings">Settings</string>
 
     <!-- Library -->
-    <string name="library_sort_number">Number</string>
+    <string name="library_sort_number">1–9</string>
     <string name="library_sort_alpha">A–Z</string>
-    <string name="library_go_to_number">Go to number</string>
+    <string name="library_sort_by_number">Sort by number</string>
+    <string name="library_sort_by_title">Sort by title</string>
+    <string name="library_all_hymns">All hymns</string>
+    <string name="library_continue">Continue · #%1$d</string>
+    <string name="library_continue_book">Continue · %1$s #%2$d</string>
+    <string name="library_number_fab"># Number</string>
     <string name="jump_title">Go to hymn number</string>
-    <string name="jump_number_label">Number</string>
-    <string name="jump_go">Go</string>
+    <string name="jump_open">Open</string>
+    <string name="jump_hint">Type a hymn number</string>
+    <string name="jump_preview_meta">%1$s · Hymn %2$d</string>
+    <string name="jump_backspace">Delete digit</string>
+    <string name="jump_close">Close</string>
     <string name="jump_cancel">Cancel</string>
-    <string name="jump_no_hymn">No hymn %1$d in this book</string>
+    <string name="jump_no_hymn">No hymn %1$d</string>
     <string name="library_empty">No hymns in this book yet.</string>
     <string name="library_no_books">No hymn books are available yet.</string>
     <string name="library_hymn_of_day">Hymn of the day</string>
-    <string name="library_recently_viewed">Recently viewed</string>
 
     <!-- Search -->
     <string name="search_hint">Number, title, or any lyric line</string>
@@ -88,7 +95,6 @@
     <string name="settings_font_note">Typeface: Noto Sans, used under the SIL Open Font License 1.1.</string>
 
     <!-- Setlists -->
-    <string name="library_setlists">Setlists</string>
     <string name="setlists_title">Setlists</string>
     <string name="setlists_new">New setlist</string>
     <string name="setlists_name_label">Name</string>
@@ -154,4 +160,8 @@
     <string name="reader_autoscroll_countdown">Starting in %1$ds</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
+    <plurals name="setlists_count_header">
+        <item quantity="one">%1$d SETLIST</item>
+        <item quantity="other">%1$d SETLISTS</item>
+    </plurals>
 </resources>

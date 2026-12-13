@@ -21,22 +21,27 @@ ui/theme/Theme.kt`.
 
 ## 2. Navigation model
 
-Bottom navigation, 4 tabs: **Library · Search · Favourites ·
-Settings** (labels from string resources — D-13). History lives
-inside Favourites as a segment. Setlists live under Library until
-usage justifies a tab; that decision is recorded when it happens.
+Bottom navigation, 4 tabs: **Library · Search · Saved ·
+Settings** (labels from string resources — D-13). Saved holds four
+segments: Favourites, Setlists, Collections and History (D-40).
 The reader is a pushed screen over any tab, addressed by entry key
 (bookId + number — D-19), with prev/next hymn controls; opened from
 a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
-- **Library:** book chips on top; segmented sort (Number | A–Z);
-  the hymns sit in one grouped panel: each row is the number (accent
-  colour, one fixed-width column) and the title in Title Case (up to
-  two lines), at least 52 dp tall, inset dividers, no chevron (D-39);
-  a number-jump button opens the number dialog. Numbering gaps are shown honestly
-  (missing numbers are simply absent — never renumbered).
+- **Library (Home):** book tabs on top, each with its hymn count;
+  a Continue card ("Continue · #93" + title) for the last hymn read;
+  "All hymns" with a 1–9 | A–Z toggle; the hymns in one grouped
+  panel: each row is the number (accent colour, one fixed-width
+  column) and the title in Title Case (up to two lines), at least
+  52 dp tall, inset dividers, no chevron (D-39). A "# Number" button
+  (bottom right) opens the number keypad: book tabs, the typed
+  number, the title it will open (or "No hymn 600", with Open
+  disabled), a 3 × 4 keypad and Open (D-40). Hymn of the day is off
+  by default (Settings → Style → Home sections). Numbering gaps are
+  shown honestly (missing numbers are simply absent — never
+  renumbered).
 - **Reader:** hymn number + title header (small); tune/meter/
   scripture meta line when present; body at the user's text size;
   chorus block labelled "Chorus" (never distinguished by colour
@@ -52,9 +57,12 @@ a setlist, prev/next follow the setlist's play order instead.
   highlighted. A zero-result search offers a did-you-mean suggestion
   when a close vocabulary word exists. *Specified but not yet built:
   recent searches (Phase 3 completion).*
-- **Favourites:** two segments (Favourites | History); favourites in
-  book + number order; history most-recent-first, clearable; empty
-  states teach the star gesture in one line.
+- **Saved:** segments Favourites | Setlists | Collections | History;
+  favourites in book + number order; setlists with Import and New
+  setlist; history most-recent-first, clearable; empty states teach
+  the heart gesture in one line. Segment tracks never cut a label:
+  equal widths when they fit, natural widths when not, and they
+  scroll sideways as a last resort (D-40).
 - **Settings:** theme (System / Light / Dark / Sepia), text-size
   slider with a live preview line, keep-screen-on, About (app
   version from the build, data version, per-book rights and credits,
