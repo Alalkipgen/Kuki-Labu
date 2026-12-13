@@ -1,13 +1,10 @@
 package com.kukilabu.ui.components
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,10 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
@@ -46,7 +41,6 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
-import kotlin.math.roundToInt
 
 /**
  * Segmented pill track that adapts to every UI style and never cuts a
@@ -55,10 +49,11 @@ import kotlin.math.roundToInt
  * sideways as a last resort (four segments on a small phone at a large
  * font scale).
  *
- * [subLabelOf] adds a small second line (the Library's hymn counts);
- * [showSubLabels] = false folds that line away (animated) for the
- * compact tabs of a scrolled list (D-41).
- * [large] is the roomy size used for the Library's book tabs.
+ * [large] is the roomy size of the Library's book tabs: every segment
+ * keeps at least 12 dp each side of its label, and the track scrolls
+ * sooner rather than squeezing (D-52). [small] is the quieter size of
+ * the book tabs inside the Jump to sheet. [verticalPadding] overrides
+ * the segment height (the sheet's # Number | A Letter tabs).
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
  */
@@ -72,8 +67,8 @@ fun <T> StyledSegmentedTrack(
     compact: Boolean = false,
     large: Boolean = false,
     fillWidth: Boolean = true,
-    subLabelOf: ((T) -> String?)? = null,
-    showSubLabels: Boolean = true,
+    small: Boolean = false,
+    verticalPadding: Dp? = null,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
@@ -89,17 +84,18 @@ fun <T> StyledSegmentedTrack(
         SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
         else -> RoundedCornerShape(50)
     }
-    val verticalPad = when {
+    val verticalPad = verticalPadding ?: when {
         large -> 7.dp
+        small -> 6.dp
         compact -> 3.5.dp
         else -> 5.dp
     }
-    val labelSize = if (large) 15.5.sp else 12.5.sp
-    val subLabelShown = animateFloatAsState(
-        targetValue = if (showSubLabels) 1f else 0f,
-        animationSpec = tween(180),
-        label = "subLabels",
-    )
+    val labelSize = when {
+        large -> 15.5.sp
+        small -> 14.sp
+        else -> 12.5.sp
+    }
+    val boldLabels = large || small
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -152,41 +148,26 @@ fun <T> StyledSegmentedTrack(
                                 .padding(vertical = verticalPad),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center,
-                                ) {
-                                    Text(
-                                        text = labelOf(option),
-                                        fontSize = labelSize,
-                                        fontWeight = if (isSelected || large) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) style.pillActiveText else style.pillInactiveText,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        textAlign = TextAlign.Center,
-                                    )
-                                    if (isSelected && style.accentDot != null) {
-                                        Spacer(Modifier.width(4.dp))
-                                        Box(
-                                            modifier = Modifier
-                                                .size(5.dp)
-                                                .clip(CircleShape)
-                                                .background(style.accentDot),
-                                        )
-                                    }
-                                }
-                                val sub = subLabelOf?.invoke(option)
-                                if (sub != null && (showSubLabels || subLabelShown.value > 0f)) {
-                                    Text(
-                                        modifier = Modifier.foldAway { subLabelShown.value },
-                                        text = sub,
-                                        fontSize = 12.5.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = (if (isSelected) style.pillActiveText else style.pillInactiveText)
-                                            .copy(alpha = if (isSelected) 0.88f else 0.7f),
-                                        maxLines = 1,
-                                        softWrap = false,
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                Text(
+                                    text = labelOf(option),
+                                    fontSize = labelSize,
+                                    fontWeight = if (isSelected || boldLabels) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isSelected) style.pillActiveText else style.pillInactiveText,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = TextAlign.Center,
+                                )
+                                if (isSelected && style.accentDot != null) {
+                                    Spacer(Modifier.width(4.dp))
+                                    Box(
+                                        modifier = Modifier
+                                            .size(5.dp)
+                                            .clip(CircleShape)
+                                            .background(style.accentDot),
                                     )
                                 }
                             }
@@ -202,9 +183,11 @@ fun <T> StyledSegmentedTrack(
                 else (viewport - chrome - gap * (n - 1)).coerceAtLeast(0)
                 // Side padding is added here, not by the segment, so it can
                 // shrink from 10 dp to 4 dp before the track has to scroll.
+                // The book tabs ([large]) never go below 12 dp a side: a
+                // squeezed pill reads as a cut label (D-52).
                 val content = IntArray(n) { measurables[it].maxIntrinsicWidth(Constraints.Infinity) }
-                val roomy = 20.dp.roundToPx()
-                val tight = 8.dp.roundToPx()
+                val roomy = (if (large) 24.dp else 20.dp).roundToPx()
+                val tight = (if (large) 24.dp else if (small) 12.dp else 8.dp).roundToPx()
                 val pad = if (content.sum() + roomy * n <= available) roomy else tight
                 val natural = IntArray(n) { content[it] + pad }
                 val widest = natural.max()
@@ -250,15 +233,6 @@ fun <T> StyledSegmentedTrack(
 }
 
 private val TrackBleed = 8.dp
-
-/** Shrinks to [fraction] of its height (fading with it), clipping the rest. */
-private fun Modifier.foldAway(fraction: () -> Float): Modifier =
-    clipToBounds()
-        .layout { measurable, constraints ->
-            val p = measurable.measure(constraints)
-            layout(p.width, (p.height * fraction()).roundToInt()) { p.place(0, 0) }
-        }
-        .graphicsLayer { alpha = fraction() }
 
 /** Measures [all] wider/taller on each side than it reports, drawing into that margin. */
 private fun Modifier.bleed(all: Dp): Modifier = layout { measurable, constraints ->

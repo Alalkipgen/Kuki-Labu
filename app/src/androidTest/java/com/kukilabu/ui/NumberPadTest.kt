@@ -18,9 +18,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The "# Number" keypad (D-40): typing a number shows that hymn's title
- * before it opens, and a number the book doesn't have says so and
- * keeps Open disabled.
+ * The Jump to sheet's # Number keypad (D-40, D-52): typing a number
+ * shows that hymn's title before it opens, and a number the book
+ * doesn't have says so and keeps Open disabled.
  */
 @RunWith(AndroidJUnit4::class)
 class NumberPadTest {
@@ -49,7 +49,7 @@ class NumberPadTest {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasTestTag(NUMBER_FAB_TEST_TAG), TIMEOUT_MS)
         composeRule.onNodeWithTag(NUMBER_FAB_TEST_TAG).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Go to hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Jump to"), TIMEOUT_MS)
         // The sheet's hymn list for the book arrives asynchronously.
         composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(1)), TIMEOUT_MS)
     }

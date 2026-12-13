@@ -34,6 +34,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -263,12 +266,16 @@ private val ChipTextStyle = TextStyle(fontSize = 15.5.sp, fontWeight = FontWeigh
 private val ChipGap = 8.dp
 private val ChipMaxPadding = 16.dp
 private val ChipMinPadding = 8.dp
+private val ChipRowInset = 14.dp
 
 /**
  * A row of filter chips (All · Houbungla · Ladeilhen · Lachom) that fits
  * on one line: the chips' side padding shrinks from 16 dp to 8 dp so all
  * of them show on a 360 dp phone; only when even that does not fit (a
  * large font scale) does the row scroll, so no label is ever cut.
+ * The row runs edge to edge of the screen (callers give it no side
+ * padding; it keeps 14 dp inside its scroll) and fades out 44 dp at a
+ * side it can still scroll towards (D-52).
  * [soft] = the quieter Saved style (soft accent fill, accent text)
  * instead of the solid accent fill.
  */
@@ -293,12 +300,15 @@ fun <T> FitChipRow(
             }
         }
         val gaps = ChipGap * (options.size - 1).coerceAtLeast(0)
-        val spare = maxWidth - textWidth - gaps
+        val spare = maxWidth - ChipRowInset * 2 - textWidth - gaps
         val padding = if (options.isEmpty()) ChipMaxPadding else (spare / (2 * options.size)).coerceIn(ChipMinPadding, ChipMaxPadding)
+        val scroll = rememberScrollState()
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+                .fadeEdges(start = scroll.canScrollBackward, end = scroll.canScrollForward)
+                .horizontalScroll(scroll)
+                .padding(horizontal = ChipRowInset)
                 .then(if (groupLabel != null) Modifier.semantics { contentDescription = groupLabel } else Modifier),
             horizontalArrangement = Arrangement.spacedBy(ChipGap),
             verticalAlignment = Alignment.CenterVertically,
@@ -631,15 +641,32 @@ fun styleSheetColor(style: AppStyleSpec): Color = when {
 /**
  * The small title bar that fades in at the top once the big
  * [ScreenTitle] has scrolled away ("Settings", 17.5 sp bold). It only
- * repeats the title, so accessibility services skip it.
+ * repeats the title, so accessibility services skip it. A 1 px hairline
+ * and a soft shadow under it show where the rows slide beneath (D-52).
  */
 @Composable
 fun CollapsedTitleBar(text: String, visible: Boolean, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
+    val hairline = if (style.isDark) Color.White.copy(alpha = 0.12f) else Color(0x29465AAA)
+    val shadow = if (style.isDark) Color.Black.copy(alpha = 0.30f) else Color(0x1A14204F)
     AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .drawWithContent {
+                    drawContent()
+                    val line = 1f
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(shadow, Color.Transparent),
+                            startY = size.height,
+                            endY = size.height + 8.dp.toPx(),
+                        ),
+                        topLeft = Offset(0f, size.height),
+                        size = Size(size.width, 8.dp.toPx()),
+                    )
+                    drawRect(hairline, topLeft = Offset(0f, size.height - line), size = Size(size.width, line))
+                }
                 .then(
                     if (style.surfaceKind == SurfaceKind.GLASS) {
                         Modifier.applyGlassOrStyleSurface(style = style, shape = RectangleShape, borderWidth = 0.dp)

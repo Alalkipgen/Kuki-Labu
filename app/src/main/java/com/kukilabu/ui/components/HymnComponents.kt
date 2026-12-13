@@ -1,5 +1,7 @@
 package com.kukilabu.ui.components
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.remember
@@ -273,10 +275,18 @@ fun HymnPanelRow(
     numberWidth: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Briefly tints the row: the row a letter jump landed on (D-52). */
+    highlighted: Boolean = false,
 ) {
     val style = LocalAppStyle.current
     val variants = LocalUiVariants.current
     val title = remember(hymn.title) { TitleCase.display(hymn.title) }
+    val accent = MaterialTheme.colorScheme.primary
+    val flash = animateFloatAsState(
+        targetValue = if (highlighted) 0.18f else 0f,
+        animationSpec = tween(if (highlighted) 120 else 1000),
+        label = "rowFlash",
+    )
     val panel = style.usesListPanel()
     val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
     val verticalPad = when (variants.listDensity) {
@@ -295,6 +305,10 @@ fun HymnPanelRow(
             .fillMaxWidth()
             .then(if (panel) Modifier.panelSegment(style, position) else Modifier)
             .clip(shape)
+            .drawBehind {
+                val a = flash.value
+                if (a > 0f) drawRect(accent.copy(alpha = a))
+            }
             .then(
                 if (showDivider) {
                     Modifier.drawBehind {

@@ -43,6 +43,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
+import com.kukilabu.ui.components.LocalDockInset
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -149,94 +153,105 @@ fun AppNav(
                     }
                 },
             ) { padding ->
-                NavHost(
-                    navController = nav,
-                    startDestination = Routes.LIBRARY,
-                    modifier = Modifier.padding(padding),
-                ) {
-                    composable(Routes.LIBRARY) {
-                        LibraryScreen(
-                            container,
-                            onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                            requestedBookId = requestedBook,
-                            onBookRequestHandled = { requestedBook = null },
-                        )
-                    }
-                    composable(
-                        Routes.SEARCH,
-                        deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
-                    ) {
-                        SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
-                    }
-                    composable(
-                        Routes.FAVOURITES,
-                        deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
-                    ) {
-                        // The Saved tab: Favourites · Setlists · History; an open
-                        // setlist shows inside it (see docs/DECISIONS.md).
-                        FavouritesScreen(
-                            container,
-                            onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                            onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
-                            onBrowseLibrary = { selectTab(Routes.LIBRARY) },
-                        )
-                    }
-                    composable(Routes.SETTINGS) {
-                        SettingsScreen(
-                            container = container,
-                            settings = settings,
-                            onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
-                            onOpenBook = { bookId ->
-                                requestedBook = bookId
-                                selectTab(Routes.LIBRARY)
-                            },
-                        )
-                    }
-                    composable(Routes.UI_STYLE_STUDIO) {
-                        // Theme, with Customize inside it (see docs/DECISIONS.md).
-                        UiStyleStudioScreen(
-                            container = container,
-                            settings = settings,
-                            onBack = { nav.popBackStack() },
-                            onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
-                        )
-                    }
-                    composable(Routes.STYLE_CUSTOMIZER) {
-                        StyleCustomizerScreen(
-                            container = container,
-                            settings = settings,
-                            onBack = { nav.popBackStack() },
-                        )
-                    }
-                    composable(
-                        Routes.READER,
-                        arguments = listOf(
-                            navArgument("bookId") { type = NavType.StringType },
-                            navArgument("number") { type = NavType.IntType },
-                            navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
+                // Tab screens run under the floating dock (D-52): their lists
+                // end with LocalDockInset of room and fade out beneath it.
+                val layoutDirection = LocalLayoutDirection.current
+                val dockInset = if (showTabs) padding.calculateBottomPadding() else 0.dp
+                CompositionLocalProvider(LocalDockInset provides dockInset) {
+                    NavHost(
+                        navController = nav,
+                        startDestination = Routes.LIBRARY,
+                        modifier = Modifier.padding(
+                            start = padding.calculateStartPadding(layoutDirection),
+                            top = padding.calculateTopPadding(),
+                            end = padding.calculateEndPadding(layoutDirection),
+                            bottom = if (showTabs) 0.dp else padding.calculateBottomPadding(),
                         ),
-                    ) { backStack ->
-                        val bookId = backStack.arguments?.getString("bookId") ?: return@composable
-                        val number = backStack.arguments?.getInt("number") ?: return@composable
-                        val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
-                        ReaderScreen(
-                            container,
-                            settings,
-                            bookId,
-                            number,
-                            setlistId = setlistId,
-                            onBack = { nav.popBackStack() },
-                            onOpenHymn = { b, n ->
-                                nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
-                                    popUpTo(Routes.READER) { inclusive = true }
-                                }
-                            },
-                            onJumpToHymn = { b, n ->
-                                nav.navigate(Routes.reader(b, n)) {
-                                    popUpTo(Routes.READER) { inclusive = true }
-                                }
-                            },
-                        )
+                    ) {
+                        composable(Routes.LIBRARY) {
+                            LibraryScreen(
+                                container,
+                                onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                                requestedBookId = requestedBook,
+                                onBookRequestHandled = { requestedBook = null },
+                            )
+                        }
+                        composable(
+                            Routes.SEARCH,
+                            deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
+                        ) {
+                            SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                        }
+                        composable(
+                            Routes.FAVOURITES,
+                            deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://favourites" }),
+                        ) {
+                            // The Saved tab: Favourites · Setlists · History; an open
+                            // setlist shows inside it (see docs/DECISIONS.md).
+                            FavouritesScreen(
+                                container,
+                                onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                                onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
+                                onBrowseLibrary = { selectTab(Routes.LIBRARY) },
+                            )
+                        }
+                        composable(Routes.SETTINGS) {
+                            SettingsScreen(
+                                container = container,
+                                settings = settings,
+                                onOpenTheme = { nav.navigate(Routes.UI_STYLE_STUDIO) },
+                                onOpenBook = { bookId ->
+                                    requestedBook = bookId
+                                    selectTab(Routes.LIBRARY)
+                                },
+                            )
+                        }
+                        composable(Routes.UI_STYLE_STUDIO) {
+                            // Theme, with Customize inside it (see docs/DECISIONS.md).
+                            UiStyleStudioScreen(
+                                container = container,
+                                settings = settings,
+                                onBack = { nav.popBackStack() },
+                                onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
+                            )
+                        }
+                        composable(Routes.STYLE_CUSTOMIZER) {
+                            StyleCustomizerScreen(
+                                container = container,
+                                settings = settings,
+                                onBack = { nav.popBackStack() },
+                            )
+                        }
+                        composable(
+                            Routes.READER,
+                            arguments = listOf(
+                                navArgument("bookId") { type = NavType.StringType },
+                                navArgument("number") { type = NavType.IntType },
+                                navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
+                            ),
+                        ) { backStack ->
+                            val bookId = backStack.arguments?.getString("bookId") ?: return@composable
+                            val number = backStack.arguments?.getInt("number") ?: return@composable
+                            val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
+                            ReaderScreen(
+                                container,
+                                settings,
+                                bookId,
+                                number,
+                                setlistId = setlistId,
+                                onBack = { nav.popBackStack() },
+                                onOpenHymn = { b, n ->
+                                    nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
+                                        popUpTo(Routes.READER) { inclusive = true }
+                                    }
+                                },
+                                onJumpToHymn = { b, n ->
+                                    nav.navigate(Routes.reader(b, n)) {
+                                        popUpTo(Routes.READER) { inclusive = true }
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }

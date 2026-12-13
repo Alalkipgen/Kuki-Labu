@@ -681,3 +681,34 @@ docs/PLAN.md §2.
   settled-only, release.yml still checks the shipped pack, test APKs
   are signed only with the test key and kept 7 days, and a test
   install and a production install cannot update each other.
+- **D-52 (2026-12-14)** Real UI Part 1 — Library, Search, Saved and
+  Settings fixed for large font sizes (owner's design pack "Real UI
+  Part 1": screenshots at 1.35×, mockup, README F1–F14). Layout only:
+  every style, colour and font stays. (1) The fast-scroll rail and its
+  bubble are removed (they covered titles and the sort toggle;
+  supersedes the rail part of D-41, per-book scroll positions stay):
+  the "# Number" pill becomes a round 56 dp **#** button (**A** in A–Z
+  order, glyph sized in dp, long-press tooltip) that opens a **Jump
+  to** sheet with **# Number** (the D-40 keypad, restyled: blank · 0 ·
+  ⌫ and a full-width Open) and **A Letter** (A–Z grid; letters no
+  title starts with are disabled; a letter switches to A–Z and jumps
+  to its first title). The Reader's number keypad keeps its "Go to
+  hymn number" title and has no letter tab. `FastScrollRail`,
+  `FastScrollMarks` and their test are deleted; `domain/LetterJump`
+  replaces them. (2) Book tabs show names only; the count moves
+  beside "All hymns" ("All hymns 517"); a book tab keeps at least
+  12 dp each side and the track scrolls rather than squeeze. (3) Tab
+  screens run under the floating dock (`LocalDockInset`): lists end
+  with dock + 26 dp of room and fade out beneath it (`fadeBottom`);
+  chip rows run edge to edge and fade on a side they can scroll to
+  (`fadeEdges`). (4) Saved uses underline tabs instead of a pill
+  track; History and Search › Recently opened put "Book · time" /
+  the book under the title. (5) The Favourites hint becomes a tip
+  card with ×; closing it is stored (`favourites_tip_dismissed`) and
+  Reset to default does not bring it back. (6) Settings rows measure
+  title + value and stack the value under the title when they do not
+  fit (no more mid-word cuts); the collapsed title bar gets a
+  hairline. (7) Reset to default becomes a red card row; it confirms
+  in a dialog and then offers Undo (`SettingsStore.resetAllToDefaults`
+  returns what it cleared, `restoreSettings` puts it back) — amends
+  D-44's sheet.
