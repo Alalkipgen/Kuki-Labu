@@ -12,12 +12,17 @@ import androidx.compose.ui.test.performScrollTo
  * tap lands on a tab instead. This scrolls the row into view and then
  * on by however much the dock still covers it (plus a little room); the
  * list's bottom padding (dock + 26 dp) always leaves space to do so.
+ * The lyrics page floats its own dock over the lyrics the same way;
+ * pass [dockTag] = [com.kukilabu.ui.reader.READER_DOCK_TEST_TAG] there.
  */
-fun SemanticsNodeInteraction.performScrollToAboveDock(rule: ComposeTestRule): SemanticsNodeInteraction {
+fun SemanticsNodeInteraction.performScrollToAboveDock(
+    rule: ComposeTestRule,
+    dockTag: String = TAB_DOCK_TEST_TAG,
+): SemanticsNodeInteraction {
     performScrollTo()
     rule.waitForIdle()
     val node = fetchSemanticsNode("performScrollToAboveDock() failed.")
-    val dockTop = rule.onNodeWithTag(TAB_DOCK_TEST_TAG).fetchSemanticsNode().boundsInRoot.top
+    val dockTop = rule.onNodeWithTag(dockTag).fetchSemanticsNode().boundsInRoot.top
     val covered = node.boundsInRoot.bottom - dockTop
     if (covered > 0f) {
         val scrollable = generateSequence(node.parent) { it.parent }

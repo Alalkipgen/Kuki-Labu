@@ -267,15 +267,28 @@
     <string name="reader_tune">Tune: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
-    <string name="reader_autoscroll">Auto-scroll</string>
-    <string name="reader_autoscroll_caption">Auto-scroll · %1$s</string>
+    <string name="reader_text_smaller_mark">A−</string>
+    <string name="reader_text_larger_mark">A+</string>
+    <string name="reader_autoscroll_short">Auto</string>
+    <string name="reader_autoscroll_caption">Auto-scroll · total %1$s</string>
+    <string name="reader_autoscroll_paused">Paused · %1$s left</string>
     <string name="reader_autoscroll_play">Start auto-scroll</string>
     <string name="reader_autoscroll_pause">Pause auto-scroll</string>
     <string name="reader_autoscroll_left">%1$s left</string>
-    <string name="reader_autoscroll_resume">Resume · %1$s</string>
+    <string name="reader_autoscroll_resume">Resume</string>
+    <string name="reader_autoscroll_resume_play">Resume auto-scroll</string>
+    <string name="reader_autoscroll_stop">Stop auto-scroll</string>
     <string name="reader_autoscroll_starting">Starting in %1$d</string>
-    <string name="reader_autoscroll_slower">Slower</string>
-    <string name="reader_autoscroll_faster">Faster</string>
+    <!-- −10s / +10s: a shorter run scrolls faster, a longer one slower. -->
+    <string name="reader_autoscroll_step_less">−%1$ds</string>
+    <string name="reader_autoscroll_step_more">+%1$ds</string>
+    <string name="reader_autoscroll_faster_short">faster</string>
+    <string name="reader_autoscroll_slower_short">slower</string>
+    <string name="reader_autoscroll_faster">%1$d seconds faster</string>
+    <string name="reader_autoscroll_slower">%1$d seconds slower</string>
+    <string name="reader_autoscroll_this_hymn">Auto-scroll · this hymn</string>
+    <string name="reader_autoscroll_reset">Reset to default (%1$s)</string>
+    <string name="reader_all_hymns">all hymns</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
     <!-- Lyrics page top bar and sheets -->
@@ -286,7 +299,8 @@
     <string name="reader_sheet_reading">Reading</string>
     <string name="reader_header">Header</string>
     <string name="reader_theme">Theme</string>
-    <string name="reader_background">Background</string>
+    <string name="reader_background">Page colour</string>
+    <string name="reader_look">Look</string>
     <string name="reader_show_solfa">Show sol-fa</string>
     <string name="reader_repeat_chorus">Repeat chorus in full</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
@@ -319,10 +333,10 @@
     <string name="background_mint">Mint</string>
     <string name="background_night">Night</string>
     <string name="header_compact">Compact</string>
-    <string name="header_comfortable">Comfortable</string>
+    <string name="header_comfortable">Roomy</string>
     <string name="header_classic">Classic</string>
     <string name="header_default">Default</string>
-    <string name="header_roomier">Roomier</string>
+    <string name="header_roomier">More space</string>
     <string name="header_big_number">Big number</string>
     <string name="customizer_lyrics_header">Lyrics header</string>
     <string name="customizer_lyrics_header_desc">Where the hymn number, book and sol-fa sit on the lyrics page. Also in the lyrics page › Aa.</string>

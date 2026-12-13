@@ -2,15 +2,12 @@ package com.kukilabu.ui.reader
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,7 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
@@ -71,10 +68,12 @@ private val CenterInset = BarInset + BarButton + BarGap + BarButton + 4.dp
 /**
  * The lyrics page's top bar: ← · number · Aa · ⋮. It floats over the
  * lyrics; once the title scrolls under it ([collapsed]) it turns into a
- * glass pill with the title below a smaller number and a reading
- * progress line. In Classic the number lives in the header, so the
- * middle stays empty until the pill shows "2 · Title". The number (and
- * the Classic pill) opens the go-to-number keypad.
+ * glass pill with the number and the title on one line and a thin
+ * reading progress line along its bottom edge ([showProgress]: not
+ * while auto-scroll is paused, when the dock has its own). In Classic
+ * the number lives in the header, so the middle stays empty until the
+ * pill shows. The number (and the collapsed line) opens the
+ * go-to-number keypad.
  */
 @Composable
 internal fun ReaderTopBar(
@@ -84,9 +83,9 @@ internal fun ReaderTopBar(
     title: String,
     collapsed: Boolean,
     progress: () -> Float,
+    showProgress: Boolean,
     accentColor: Color,
     textColor: Color,
-    metaColor: Color,
     onBack: () -> Unit,
     onNumberClick: () -> Unit,
     onOpenReading: () -> Unit,
@@ -153,57 +152,15 @@ internal fun ReaderTopBar(
         }
 
         if (headerStyle != LyricsHeaderStyle.CLASSIC) {
-            val numberSize by animateFloatAsState(if (collapsed) 21f else 31f, label = "barNumber")
-            Column(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(horizontal = CenterInset)
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable(role = Role.Button, onClick = onNumberClick)
-                    .clearAndSetSemantics {
-                        contentDescription = numberLabel
-                        role = Role.Button
-                        onClick { onNumberClick(); true }
-                    }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-            ) {
-                TopBarNumber(
-                    number = number,
-                    numberStyle = numberStyle,
-                    sizeSp = numberSize,
-                    accentColor = accentColor,
-                    textColor = textColor,
-                )
-                AnimatedVisibility(
-                    visible = collapsed,
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    Text(
-                        text = title,
-                        fontSize = 12.5.sp,
-                        lineHeight = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = textColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 156.dp).padding(bottom = 4.dp),
-                    )
-                }
-            }
-        } else {
             AnimatedVisibility(
-                visible = collapsed,
+                visible = !collapsed,
                 enter = fadeIn(),
                 exit = fadeOut(),
                 modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = BarInset + BarButton + 4.dp, end = CenterInset),
+                    .align(Alignment.Center)
+                    .padding(horizontal = CenterInset),
             ) {
-                Row(
+                Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
                         .clickable(role = Role.Button, onClick = onNumberClick)
@@ -213,45 +170,70 @@ internal fun ReaderTopBar(
                             onClick { onNumberClick(); true }
                         }
                         .heightIn(min = 48.dp)
-                        .padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = number.toString(),
-                        fontSize = 21.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accentColor,
-                        maxLines = 1,
+                    TopBarNumber(
+                        number = number,
+                        numberStyle = numberStyle,
+                        sizeSp = 31f,
+                        accentColor = accentColor,
+                        textColor = textColor,
                     )
-                    Text(
-                        text = " · ",
-                        fontSize = 16.sp,
-                        color = metaColor,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = title,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = textColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    DropMark(accentColor, 18.dp)
                 }
             }
         }
+        // Collapsed, every header style shows "2 Title" on one line.
+        AnimatedVisibility(
+            visible = collapsed,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = BarInset + BarButton + 4.dp, end = CenterInset),
+        ) {
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable(role = Role.Button, onClick = onNumberClick)
+                    .clearAndSetSemantics {
+                        contentDescription = numberLabel
+                        role = Role.Button
+                        onClick { onNumberClick(); true }
+                    }
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TopBarNumber(
+                    number = number,
+                    numberStyle = numberStyle,
+                    sizeSp = 19f,
+                    accentColor = accentColor,
+                    textColor = textColor,
+                )
+                Spacer(Modifier.width(7.dp))
+                Text(
+                    text = title,
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = textColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
+        }
 
-        if (collapsed) {
+        if (collapsed && showProgress) {
             ProgressLine(
                 progress = progress,
                 color = accentColor,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(start = 22.dp, end = 22.dp, bottom = 5.dp)
+                    .padding(start = 30.dp, end = 30.dp, bottom = 1.dp)
                     .fillMaxWidth()
-                    .height(4.dp),
+                    .height(3.dp),
             )
         }
     }

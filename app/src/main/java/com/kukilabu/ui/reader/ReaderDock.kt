@@ -25,15 +25,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -51,6 +52,8 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -64,16 +67,20 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 
+/** Test tag on the lyrics page dock, so UI tests can keep taps clear of it. */
+const val READER_DOCK_TEST_TAG = "reader_dock"
+
 /** What the lyrics page dock shows: its everyday buttons, a running auto-scroll, or a paused one. */
 internal enum class DockMode { IDLE, RUNNING, PAUSED }
 
 /**
- * The lyrics page dock: ♥ · ‹ n · ▶ Auto-scroll · n › · ⛶. While
- * auto-scroll runs the dock itself turns into − · ❚❚ m:ss left · +
- * (− slower, + faster) with a progress line and "Auto-scroll · 2:30"
- * above it; paused, the play button reads "Resume · m:ss". The
- * container follows Customize › Lyrics › Player Dock Style and the
- * play button its Play Button style.
+ * The lyrics page dock: ♥ · ‹ n · ▶ Auto · n › · ⛶. While auto-scroll
+ * runs the dock itself turns into −10s · ❚❚ m:ss left · +10s (− a
+ * shorter run, so faster; + a longer one, so slower) with a progress
+ * line and "Auto-scroll · total 2:30" above it. Paused, it reads
+ * ‹ · ▶ Resume · › · × (Stop) under "Paused · m:ss left", and ♥ steps
+ * aside until the run ends. The container follows Customize › Lyrics ›
+ * Player Dock Style and the play button its Play Button style.
  */
 @Composable
 internal fun ReaderDock(
@@ -92,140 +99,177 @@ internal fun ReaderDock(
     onNext: () -> Unit,
     onPlay: () -> Unit,
     onPause: () -> Unit,
-    onSlower: () -> Unit,
+    onStop: () -> Unit,
     onFaster: () -> Unit,
+    onSlower: () -> Unit,
     onEnterFocus: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val onSurface = MaterialTheme.colorScheme.onSurface
+    val step = AutoScrollMath.DURATION_STEP_SEC
     Column(
-        modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+        modifier = modifier.fillMaxWidth().testTag(READER_DOCK_TEST_TAG).navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AnimatedContent(
-            targetState = mode == DockMode.RUNNING,
+            targetState = mode,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             label = "readerDock",
-        ) { running ->
+        ) { shown ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (running) {
-                    Text(
-                        text = stringResource(R.string.reader_autoscroll_caption, AutoScrollMath.formatDuration(durationSec)),
-                        fontSize = 14.5.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                    DockRow(
-                        dockStyle = dockStyle,
-                        progress = progress,
-                        start = {
-                            DockCircleButton(
-                                icon = Icons.Rounded.Remove,
-                                description = stringResource(R.string.reader_autoscroll_slower),
-                                tint = onSurface,
-                                size = 56.dp,
-                                filled = true,
-                                onClick = onSlower,
-                            )
-                        },
-                        center = {
-                            val label = if (countdownSec > 0) {
-                                stringResource(R.string.reader_autoscroll_starting, countdownSec)
-                            } else {
-                                stringResource(R.string.reader_autoscroll_left, AutoScrollMath.formatDuration(remainingSec))
-                            }
-                            PlayPill(
-                                playButtonStyle = playButtonStyle,
-                                icon = Icons.Rounded.Pause,
-                                label = label,
-                                description = stringResource(R.string.reader_autoscroll_pause),
-                                state = label,
-                                onClick = onPause,
-                                modifier = Modifier.weight(1f),
-                            )
-                        },
-                        end = {
-                            DockCircleButton(
-                                icon = Icons.Rounded.Add,
-                                description = stringResource(R.string.reader_autoscroll_faster),
-                                tint = onSurface,
-                                size = 56.dp,
-                                filled = true,
-                                onClick = onFaster,
-                            )
-                        },
-                    )
-                } else {
-                    DockRow(
-                        dockStyle = dockStyle,
-                        progress = null,
-                        start = {
-                            DockCircleButton(
-                                icon = if (isFavourite) icons.favourites else icons.favouriteBorder,
-                                description = stringResource(if (isFavourite) R.string.reader_fav_remove else R.string.reader_fav_add),
-                                tint = if (isFavourite) style.heartColor else onSurface,
-                                size = 44.dp,
-                                filled = false,
-                                onClick = onToggleFavourite,
-                            )
-                        },
-                        center = {
-                            NeighbourButton(
-                                text = if (prevNumber != null) "‹ $prevNumber" else "‹",
-                                description = if (prevNumber != null) {
-                                    stringResource(R.string.reader_prev_number, prevNumber)
-                                } else {
-                                    stringResource(R.string.reader_prev)
-                                },
-                                enabled = prevNumber != null,
-                                onClick = onPrev,
-                            )
-                            val paused = mode == DockMode.PAUSED
-                            val label = if (paused) {
-                                stringResource(R.string.reader_autoscroll_resume, AutoScrollMath.formatDuration(remainingSec))
-                            } else {
-                                stringResource(R.string.reader_autoscroll)
-                            }
-                            PlayPill(
-                                playButtonStyle = playButtonStyle,
-                                icon = Icons.Rounded.PlayArrow,
-                                label = label,
-                                description = if (paused) label else stringResource(R.string.reader_autoscroll_play),
-                                state = null,
-                                onClick = onPlay,
-                                modifier = Modifier.weight(1f),
-                            )
-                            NeighbourButton(
-                                text = if (nextNumber != null) "$nextNumber ›" else "›",
-                                description = if (nextNumber != null) {
-                                    stringResource(R.string.reader_next_number, nextNumber)
-                                } else {
-                                    stringResource(R.string.reader_next)
-                                },
-                                enabled = nextNumber != null,
-                                onClick = onNext,
-                            )
-                        },
-                        end = if (mode == DockMode.PAUSED) {
-                            null
-                        } else {
-                            {
-                                DockCircleButton(
-                                    icon = icons.fullscreen,
-                                    description = stringResource(R.string.reader_focus_enter),
-                                    tint = onSurface,
-                                    size = 44.dp,
-                                    filled = false,
-                                    onClick = onEnterFocus,
+                when (shown) {
+                    DockMode.RUNNING -> {
+                        DockCaption(R.string.reader_autoscroll_caption, AutoScrollMath.formatDuration(durationSec))
+                        DockRow(
+                            dockStyle = dockStyle,
+                            progress = progress,
+                            start = {
+                                StepButton(
+                                    value = stringResource(R.string.reader_autoscroll_step_less, step),
+                                    hint = stringResource(R.string.reader_autoscroll_faster_short),
+                                    description = stringResource(R.string.reader_autoscroll_faster, step),
+                                    enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
+                                    onClick = onFaster,
                                 )
-                            }
-                        },
-                    )
+                            },
+                            center = {
+                                val label = if (countdownSec > 0) {
+                                    stringResource(R.string.reader_autoscroll_starting, countdownSec)
+                                } else {
+                                    stringResource(R.string.reader_autoscroll_left, AutoScrollMath.formatDuration(remainingSec))
+                                }
+                                PlayPill(
+                                    playButtonStyle = playButtonStyle,
+                                    icon = Icons.Rounded.Pause,
+                                    label = label,
+                                    description = stringResource(R.string.reader_autoscroll_pause),
+                                    state = label,
+                                    onClick = onPause,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            },
+                            end = {
+                                StepButton(
+                                    value = stringResource(R.string.reader_autoscroll_step_more, step),
+                                    hint = stringResource(R.string.reader_autoscroll_slower_short),
+                                    description = stringResource(R.string.reader_autoscroll_slower, step),
+                                    enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
+                                    onClick = onSlower,
+                                )
+                            },
+                        )
+                    }
+                    DockMode.PAUSED, DockMode.IDLE -> {
+                        val paused = shown == DockMode.PAUSED
+                        if (paused) {
+                            DockCaption(R.string.reader_autoscroll_paused, AutoScrollMath.formatDuration(remainingSec))
+                        }
+                        DockRow(
+                            dockStyle = dockStyle,
+                            progress = if (paused) progress else null,
+                            // Paused, ♥ makes room for Stop; it is back when the run ends.
+                            start = if (paused) {
+                                null
+                            } else {
+                                {
+                                    DockCircleButton(
+                                        icon = if (isFavourite) icons.favourites else icons.favouriteBorder,
+                                        description = stringResource(
+                                            if (isFavourite) R.string.reader_fav_remove else R.string.reader_fav_add,
+                                        ),
+                                        tint = if (isFavourite) style.heartColor else onSurface,
+                                        size = 44.dp,
+                                        filled = false,
+                                        onClick = onToggleFavourite,
+                                    )
+                                }
+                            },
+                            center = {
+                                NeighbourButton(
+                                    text = if (prevNumber != null) "‹ $prevNumber" else "‹",
+                                    description = if (prevNumber != null) {
+                                        stringResource(R.string.reader_prev_number, prevNumber)
+                                    } else {
+                                        stringResource(R.string.reader_prev)
+                                    },
+                                    enabled = prevNumber != null,
+                                    onClick = onPrev,
+                                )
+                                PlayPill(
+                                    playButtonStyle = playButtonStyle,
+                                    icon = Icons.Rounded.PlayArrow,
+                                    label = stringResource(
+                                        if (paused) R.string.reader_autoscroll_resume else R.string.reader_autoscroll_short,
+                                    ),
+                                    description = stringResource(
+                                        if (paused) R.string.reader_autoscroll_resume_play else R.string.reader_autoscroll_play,
+                                    ),
+                                    state = null,
+                                    onClick = onPlay,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                NeighbourButton(
+                                    text = if (nextNumber != null) "$nextNumber ›" else "›",
+                                    description = if (nextNumber != null) {
+                                        stringResource(R.string.reader_next_number, nextNumber)
+                                    } else {
+                                        stringResource(R.string.reader_next)
+                                    },
+                                    enabled = nextNumber != null,
+                                    onClick = onNext,
+                                )
+                            },
+                            end = {
+                                if (paused) {
+                                    DockCircleButton(
+                                        icon = Icons.Rounded.Close,
+                                        description = stringResource(R.string.reader_autoscroll_stop),
+                                        tint = onSurface,
+                                        size = 44.dp,
+                                        filled = false,
+                                        onClick = onStop,
+                                    )
+                                } else {
+                                    DockCircleButton(
+                                        icon = icons.fullscreen,
+                                        description = stringResource(R.string.reader_focus_enter),
+                                        tint = onSurface,
+                                        size = 44.dp,
+                                        filled = false,
+                                        onClick = onEnterFocus,
+                                    )
+                                }
+                            },
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+/** "Auto-scroll · total 2:30" or "Paused · 0:19 left" above the dock, the time in bold. */
+@Composable
+private fun DockCaption(template: Int, value: String) {
+    val text = stringResource(template, value)
+    val strong = MaterialTheme.colorScheme.onSurface
+    val annotated = remember(text, value, strong) {
+        buildAnnotatedString {
+            append(text)
+            val at = text.lastIndexOf(value)
+            if (at >= 0) addStyle(SpanStyle(color = strong, fontWeight = FontWeight.Bold), at, at + value.length)
+        }
+    }
+    Text(
+        text = annotated,
+        fontSize = 14.5.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(top = 4.dp, start = 16.dp, end = 16.dp),
+    )
 }
 
 /** The dock's container in the chosen Player Dock Style, with [start] · [center] · [end]. */
@@ -233,14 +277,14 @@ internal fun ReaderDock(
 private fun DockRow(
     dockStyle: LyricsPlayerDockStyle,
     progress: (() -> Float)?,
-    start: @Composable () -> Unit,
+    start: (@Composable () -> Unit)?,
     center: @Composable RowScope.() -> Unit,
     end: (@Composable () -> Unit)?,
 ) {
     val style = LocalAppStyle.current
     val accent = MaterialTheme.colorScheme.primary
     val content: @Composable RowScope.() -> Unit = {
-        start()
+        start?.invoke()
         Row(
             modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -310,7 +354,7 @@ private fun DockRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Pod(CircleShape) { start() }
+                    start?.let { Pod(CircleShape) { it() } }
                     Pod(RoundedCornerShape(34.dp), Modifier.weight(1f)) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(6.dp),
@@ -366,7 +410,7 @@ private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composabl
     ) { content() }
 }
 
-/** A round dock button (♥, ⛶, −, +); [filled] gives it the soft disc − and + have. */
+/** A round dock button (♥, ⛶, ×); [filled] gives it a soft disc. */
 @Composable
 private fun DockCircleButton(
     icon: ImageVector,
@@ -390,6 +434,48 @@ private fun DockCircleButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(if (filled) 26.dp else 24.dp))
+    }
+}
+
+/**
+ * −10s / +10s while auto-scroll runs: the change on top, what it does
+ * ("faster", "slower") below; dimmed at the shortest or longest run.
+ */
+@Composable
+private fun StepButton(value: String, hint: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .heightIn(min = 56.dp)
+            .widthIn(min = 58.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(neighbourFill())
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+                if (enabled) onClick { onClick(); true } else disabled()
+            }
+            .alpha(if (enabled) 1f else 0.38f)
+            .padding(horizontal = 7.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            text = value,
+            fontSize = 15.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
+        Text(
+            text = hint,
+            fontSize = 10.5.sp,
+            lineHeight = 11.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 
@@ -428,7 +514,7 @@ private fun NeighbourButton(text: String, description: String, enabled: Boolean,
     }
 }
 
-/** The dock's main pill (▶ Auto-scroll, ▶ Resume · 1:38, ❚❚ 1:38 left) in the chosen play button style. */
+/** The dock's main pill (▶ Auto, ▶ Resume, ❚❚ 1:38 left) in the chosen play button style. */
 @Composable
 private fun PlayPill(
     playButtonStyle: PlayButtonStyle,
@@ -497,12 +583,12 @@ private fun PlayPill(
                 role = Role.Button
                 onClick { onClick(); true }
             }
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
         Text(
             text = label,
             fontSize = 16.5.sp,

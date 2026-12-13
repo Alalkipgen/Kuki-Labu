@@ -57,4 +57,21 @@ class AutoScrollMathTest {
         assertEquals(0, AutoScrollMath.remainingSec(150, 1f))
         assertEquals(30, AutoScrollMath.remainingSec(10, 0f)) // clamped to the minimum duration
     }
+
+    @Test
+    fun snapsDraggedDurationsToTenSecondSteps() {
+        assertEquals(160, AutoScrollMath.snapDurationSec(157))
+        assertEquals(150, AutoScrollMath.snapDurationSec(154))
+        assertEquals(160, AutoScrollMath.snapDurationSec(155))
+        assertEquals(30, AutoScrollMath.snapDurationSec(12)) // never under the minimum
+        assertEquals(600, AutoScrollMath.snapDurationSec(640)) // nor over the maximum
+    }
+
+    @Test
+    fun resettingOneHymnKeepsTheOthers() {
+        val saved = mapOf("houbungla:2" to 90, "houbungla:5" to 200)
+        val rest = AutoScrollMath.withoutSong(saved, AutoScrollMath.songKey("houbungla", 2))
+        assertEquals(mapOf("houbungla:5" to 200), rest)
+        assertEquals(saved, AutoScrollMath.withoutSong(saved, "ladeilhen:2"))
+    }
 }

@@ -631,10 +631,14 @@ fun EmptyStateCard(
     }
 }
 
-/** The fill of a bottom sheet in the active style: frosted white (or navy) on glass, the style's raised surface otherwise. */
+/**
+ * The fill of a bottom sheet in the active style: a solid pale (or navy)
+ * sheet on glass, so lyrics and lists never show through it; the style's
+ * raised surface otherwise.
+ */
 fun styleSheetColor(style: AppStyleSpec): Color = when {
-    style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xF20D1B35)
-    style.surfaceKind == SurfaceKind.GLASS -> Color(0xF7F4F7FF)
+    style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xFF0D1B35)
+    style.surfaceKind == SurfaceKind.GLASS -> Color(0xFFF4F7FF)
     else -> style.colors.surfaceContainerHigh
 }
 

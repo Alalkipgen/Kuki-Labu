@@ -57,44 +57,55 @@ a setlist, prev/next follow the setlist's play order instead.
   shown honestly (missing numbers are simply absent — never
   renumbered).
 - **Reader:** a floating top bar ← · number ▾ · Aa · ⋮ over the
-  lyrics. The **lyrics header** has three styles (Customize ›
+  lyrics, which run edge to edge — under the status bar and under the
+  floating dock, fading out beneath both (D-53). The **lyrics
+  header** has three styles (Customize ›
   Lyrics, or Aa): **Compact** (default) — the number in the top bar,
   then a row with the book in spaced capitals and the sol-fa chip
-  ("♪ Doh is C · m"), the big title and the tune/meter/scripture
-  line; **Comfortable** — the same with the sol-fa chip on its own
+  (an outlined "♪ Doh is C · m" at the row's end), the big title and
+  the tune/meter/scripture line; **Roomy** ("More space"; called
+  Comfortable before D-53) — the same with the sol-fa chip on its own
   line under the meta; **Classic** — a big accent number with the
   book beside it heads the page and the bar's middle stays empty.
   The top-bar number has four styles (Customize › Lyrics, Compact
-  and Comfortable only). Once the title scrolls under the bar it
-  becomes a glass pill: a smaller number with the title below it
-  (Classic: "2 · Title"), and a reading-progress line. The number
+  and Roomy only). Once the title scrolls under the bar it becomes a
+  glass pill: one row with a 19 sp number and the title (every
+  style), and a reading-progress line that shows only while
+  auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
   keypad for this book only ("No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
-  one. **Aa** opens the Reading sheet: text size −/+, line spacing
-  1.3× · 1.5× · 1.8×, header, theme (Light · Dark · Sepia · Aura,
-  app-wide), background (Auto · Sky · Lavender · Cream · Mint ·
-  Night, kept when the theme changes) and Show sol-fa. **⋮** opens
-  a sheet: the hymn's number and title, then Add to setlist · Lyric
-  card · Share · Copy, and a tip about long-pressing a verse. Body
-  at the user's text size; a line that wraps hangs 1 em in. In the
-  default layout each verse starts with a 30 dp accent disc
-  (TalkBack "Verse 2"); stanzas are 1.15 × the text size apart. The
-  chorus is a card with a 5 dp accent bar and "⟳ Chorus" (sentence
-  case, an icon as well as colour). When the text repeats it after
-  each verse, only the first is in full: the repeats fold to a 54 dp
-  pill "⟳ Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
+  one. **Aa** opens the Reading sheet at half height (drag up for
+  all of it; sheets are opaque): text size A− / A+, line spacing
+  1.3× · 1.5× · 1.8×, **Auto-scroll · this hymn** (m:ss, −10s / +10s
+  and a 0:30–10:00 slider in 10 s steps, saved when released), Start
+  delay (all hymns), "Reset to default (m:ss)", the toggles (Show
+  sol-fa, …), then **Look**: header, theme (Light · Dark · Sepia ·
+  Aura, app-wide) and page colour (Auto · Sky · Lavender · Cream ·
+  Mint · Night, kept when the theme changes). **⋮** opens a sheet:
+  the hymn's number and title (up to two lines), then list rows
+  Add to setlist · Lyric card · Share · Copy (40 dp icon tile, label,
+  ›), and a tip about long-pressing a verse. Body at the user's text
+  size; a line that wraps hangs 0.6 em in. In the default layout
+  each verse starts with a soft 24 dp accent number (TalkBack
+  "Verse 2"); stanzas are 1.15 × the text size apart. The chorus is
+  a tinted band with ⟳ in the number column and a small "CHORUS"
+  label (an icon as well as colour). When the text repeats it after
+  each verse, only the first is in full: the repeats fold to a 48 dp
+  band "Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
   opens in place and folds back with ⌃; Aa › "Repeat chorus in
   full" shows every repeat in full. The source line is centred
   italic, "Source: Houbungla, hymn 2" (D-46). Bottom dock (72 dp,
-  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto-scroll · 3 › ·
-  ⛶; ‹ n / n › name the adjacent **existing** hymn (the setlist's
+  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶;
+  ‹ n / n › name the adjacent **existing** hymn (the setlist's
   neighbours during a run); swipe and edge taps page too. ♥ answers
   with a snackbar "Added to favourites · Undo". While auto-scroll
-  runs the top bar steps aside, a 3 dp progress line runs along the
-  top and the dock becomes − · ❚❚ 1:38 left · + under "Auto-scroll ·
-  2:30" (− slower, + faster, 10 s a step, kept per hymn); a touch or
-  a drag pauses it and the dock comes back with "▶ Resume · 1:38".
+  runs the top bar steps aside and the dock becomes −10s / faster ·
+  ❚❚ 1:38 left · +10s / slower under "Auto-scroll · total 2:30"
+  (10 s a step, kept per hymn), with its progress line the only one
+  on screen; a touch or a drag pauses it and the dock reads ‹ ·
+  ▶ Resume · › · × under "Paused · 1:38 left" — ♥ steps aside and ×
+  stops the run (D-53).
   Focus mode leaves only a 44 dp ⤡ at top right. A setlist run shows
   "Sunday Service · 2 of 5 · Exit" above the header and, after the
   source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·

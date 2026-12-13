@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -57,7 +58,7 @@ private fun headerStyleCaption(style: LyricsHeaderStyle): String = stringResourc
 )
 
 /**
- * The three lyrics header cards (Compact · Comfortable · Classic), each
+ * The three lyrics header cards (Compact · Roomy · Classic), each
  * with a sketch of the top of the lyrics page. Shared by the lyrics
  * page's Aa sheet and the Customizer, which edit the same setting.
  */
@@ -96,7 +97,8 @@ private fun RowScope.HeaderStyleCard(option: LyricsHeaderStyle, selected: Boolea
         HeaderSketch(option, Modifier.fillMaxWidth().height(84.dp))
         Spacer(Modifier.height(6.dp))
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            // "Comfortable" has to fit a 100 dp card on a 360 dp phone.
+            // The names fit a 100 dp card on a 360 dp phone; the captions
+            // may take two lines at large font sizes rather than be cut.
             val narrow = maxWidth < 96.dp
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
@@ -110,10 +112,11 @@ private fun RowScope.HeaderStyleCard(option: LyricsHeaderStyle, selected: Boolea
                 Text(
                     text = headerStyleCaption(option),
                     fontSize = if (narrow) 11.sp else 12.sp,
+                    lineHeight = if (narrow) 13.sp else 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
                 )
             }
         }
