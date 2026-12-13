@@ -7,6 +7,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
@@ -14,9 +16,16 @@ import android.graphics.Typeface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.TextUtils
 import androidx.core.content.FileProvider
+import androidx.core.graphics.PathParser
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 enum class LyricCardStyle(
     val label: String,
@@ -99,184 +108,260 @@ enum class LyricCardAspect(val width: Int, val height: Int, val shortLabel: Stri
 }
 
 /**
- * 100% offline Spotify-style Lyric Image Card renderer (9:16 / 1:1 / 4:5).
- * Renders crisp PNGs directly to app cache and opens the Android share sheet
- * via FileProvider — zero network permissions required.
+ * The offline lyric card renderer (4:5 Post · 9:16 Story · 1:1 Square,
+ * docs/DESIGN.md, Lyric card): the number badge, a title of up to two
+ * lines and the book · section line, the lyrics at the biggest size that
+ * fits beside an accent bar, then a divider, the sol-fa pill and a small
+ * "Kuki Labu" wordmark. The sheet's preview draws through this same code
+ * at a smaller [scale], so what the sheet shows is what gets shared
+ * (D-48). Shares through FileProvider; no network permission needed.
  */
 object LyricCardRenderer {
+    /** The Material "music note" glyph (24 × 24 viewport), drawn in the sol-fa pill. */
+    private const val NOTE_PATH =
+        "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+
+    /**
+     * Draws the card. [subtitle] is the book · section line (upper-cased
+     * here), [solfa] the display form ("Doh is C · m") or null for none.
+     * [scale] shrinks the whole card for the sheet's preview; 1 is the
+     * full 1080-wide image that gets shared.
+     */
     fun renderBitmap(
         lyricLines: String,
         hymnTitle: String,
-        footerMeta: String,
+        subtitle: String,
+        solfa: String?,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
         hymnNumber: Int? = null,
+        scale: Float = 1f,
     ): Bitmap {
-        val w = aspect.width
-        val h = aspect.height
-        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val w = aspect.width.toFloat()
+        val h = aspect.height.toFloat()
+        val bw = (w * scale).roundToInt().coerceAtLeast(1)
+        val bh = (h * scale).roundToInt().coerceAtLeast(1)
+        val bitmap = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-
-        // Rich diagonal gradient background
-        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, w.toFloat(), h.toFloat(),
-                style.startColor, style.endColor, Shader.TileMode.CLAMP,
-            )
-        }
-        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), bgPaint)
-
-        // Subtle ambient radial glow orb
-        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = RadialGradient(
-                w * 0.84f, h * 0.16f, w * 0.65f,
-                style.glowColor, Color.TRANSPARENT, Shader.TileMode.CLAMP,
-            )
-        }
-        canvas.drawCircle(w * 0.84f, h * 0.16f, w * 0.65f, glowPaint)
-
-        val padX = 88f
-        val contentWidth = (w - padX * 2).toInt()
-        val headerY = when (aspect) {
-            LyricCardAspect.STORY -> 220f
-            LyricCardAspect.PORTRAIT -> 130f
-            LyricCardAspect.SQUARE -> 96f
-        }
-        val brandY = h - when (aspect) {
-            LyricCardAspect.STORY -> 170f
-            LyricCardAspect.PORTRAIT -> 110f
-            LyricCardAspect.SQUARE -> 88f
-        }
-
-        // Top Spotify-style header: mini rounded-square hymn badge + Title + Subtitle
-        val badgeSize = 104f
-        val badgeRect = RectF(padX, headerY, padX + badgeSize, headerY + badgeSize)
-        val badgeBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(
-                48,
-                Color.red(style.accentColor),
-                Color.green(style.accentColor),
-                Color.blue(style.accentColor),
-            )
-        }
-        val badgeBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.style = Paint.Style.STROKE
-            strokeWidth = 3f
-            color = Color.argb(
-                140,
-                Color.red(style.accentColor),
-                Color.green(style.accentColor),
-                Color.blue(style.accentColor),
-            )
-        }
-        canvas.drawRoundRect(badgeRect, 22f, 22f, badgeBgPaint)
-        canvas.drawRoundRect(badgeRect, 22f, 22f, badgeBorderPaint)
-
-        val badgeLabel = hymnNumber?.let { "#$it" } ?: "♪"
-        val badgeTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.textColor
-            textSize = if (badgeLabel.length > 3) 34f else 40f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
-        }
-        val fm = badgeTextPaint.fontMetrics
-        val badgeCenterY = badgeRect.centerY() - (fm.ascent + fm.descent) / 2f
-        canvas.drawText(badgeLabel, badgeRect.centerX(), badgeCenterY, badgeTextPaint)
-
-        val headerTextX = padX + badgeSize + 28f
-        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.textColor
-            textSize = 40f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        }
-        val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(200, Color.red(style.textColor), Color.green(style.textColor), Color.blue(style.textColor))
-            textSize = 30f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        }
-        canvas.drawText(hymnTitle.take(30), headerTextX, headerY + 46f, titlePaint)
-        canvas.drawText(footerMeta.take(40), headerTextX, headerY + 90f, subPaint)
-
-        // Center Spotify-style BIG bold lyric lines
-        val bodyTopLimit = headerY + badgeSize + 72f
-        val bodyBottomLimit = brandY - 90f
-        val maxBodyHeight = (bodyBottomLimit - bodyTopLimit).coerceAtLeast(140f)
-        var bodySize = when {
-            lyricLines.length > 260 -> 46f
-            lyricLines.length > 160 -> 56f
-            else -> 68f
-        }
-        val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.textColor
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        }
-        var bodyLayout: StaticLayout
-        while (true) {
-            bodyPaint.textSize = bodySize
-            bodyLayout = StaticLayout.Builder
-                .obtain(lyricLines, 0, lyricLines.length, bodyPaint, contentWidth)
-                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-                .setLineSpacing(18f, 1.15f)
-                .build()
-            if (bodyLayout.height <= maxBodyHeight || bodySize <= 28f) break
-            bodySize -= 4f
-        }
-
-        val centeredTop = bodyTopLimit + (maxBodyHeight - bodyLayout.height) / 2f
-        val bodyTop = centeredTop.coerceAtLeast(bodyTopLimit)
-        canvas.save()
-        canvas.clipRect(0f, bodyTopLimit, w.toFloat(), bodyBottomLimit)
-        canvas.translate(padX, bodyTop)
-        bodyLayout.draw(canvas)
-        canvas.restore()
-
-        // Bottom-left Spotify-style branding badge: circle + music note + "Kuki Labu"
-        val dotRadius = 24f
-        val dotCenterX = padX + dotRadius
-        val dotCenterY = brandY
-        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.textColor
-        }
-        canvas.drawCircle(dotCenterX, dotCenterY, dotRadius, dotPaint)
-
-        val notePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.endColor
-            textSize = 30f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
-        }
-        val nfm = notePaint.fontMetrics
-        canvas.drawText("♪", dotCenterX, dotCenterY - (nfm.ascent + nfm.descent) / 2f, notePaint)
-
-        val brandPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = style.textColor
-            textSize = 36f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-        }
-        val bfm = brandPaint.fontMetrics
-        canvas.drawText(
-            "Kuki Labu",
-            padX + dotRadius * 2f + 18f,
-            dotCenterY - (bfm.ascent + bfm.descent) / 2f,
-            brandPaint,
-        )
-
+        canvas.scale(bw / w, bh / h)
+        draw(canvas, w, h, lyricLines, hymnTitle, subtitle, solfa, style, aspect, hymnNumber)
         return bitmap
     }
 
-    /** Renders the card PNG to app cache (safe to call on Dispatchers.IO). */
+    private fun draw(
+        canvas: Canvas,
+        w: Float,
+        h: Float,
+        lyricLines: String,
+        hymnTitle: String,
+        subtitle: String,
+        solfa: String?,
+        style: LyricCardStyle,
+        aspect: LyricCardAspect,
+        hymnNumber: Int?,
+    ) {
+        val m = LyricCardLayout.metrics(aspect)
+        val light = style == LyricCardStyle.PAPER
+        val bold = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        val pad = LyricCardLayout.SIDE_PAD
+        val contentRight = w - pad
+
+        drawBackground(canvas, w, h, style)
+
+        // Header: the number badge, then the title (two lines at most) and the book · section line.
+        val top = m.padTop
+        val badge = RectF(pad, top, pad + LyricCardLayout.BADGE, top + LyricCardLayout.BADGE)
+        val badgeFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (light) withAlpha(style.accentColor, 0.07f) else withAlpha(Color.WHITE, 0.14f)
+        }
+        val badgeBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.style = Paint.Style.STROKE
+            strokeWidth = 2f
+            color = if (light) withAlpha(style.accentColor, 0.22f) else withAlpha(Color.WHITE, 0.30f)
+        }
+        val r = LyricCardLayout.BADGE_RADIUS
+        canvas.drawRoundRect(badge, r, r, badgeFill)
+        canvas.drawRoundRect(RectF(badge.left + 1f, badge.top + 1f, badge.right - 1f, badge.bottom - 1f), r - 1f, r - 1f, badgeBorder)
+        val badgeLabel = hymnNumber?.let { "#$it" } ?: "♪"
+        val badgePaint = textPaint(style.textColor, LyricCardLayout.badgeTextPx(badgeLabel), bold, letterSpacingPx = -1f).apply {
+            textAlign = Paint.Align.CENTER
+        }
+        drawCentered(canvas, badgeLabel, badge.centerX(), badge.centerY(), badgePaint)
+
+        val titleX = badge.right + LyricCardLayout.BADGE_GAP
+        val titleWidth = (contentRight - titleX).toInt()
+        val titlePaint = textPaint(style.textColor, LyricCardLayout.TITLE_PX, bold, letterSpacingPx = -0.5f)
+        val titleLines = wrap(hymnTitle.trim(), titlePaint, titleWidth, LyricCardLayout.TITLE_MAX_LINES)
+        val titleLineH = LyricCardLayout.TITLE_PX * LyricCardLayout.TITLE_LINE_HEIGHT
+        val titleTop = top + 2f
+        drawLines(canvas, titleLines, titleX, titleTop, titleLineH, titlePaint)
+
+        val subPaint = textPaint(style.accentColor, LyricCardLayout.SUBTITLE_PX, bold, letterSpacingPx = 4f)
+        val subTop = titleTop + titleLines.size * titleLineH + LyricCardLayout.SUBTITLE_GAP
+        val subLineH = subPaint.fontSpacing
+        val subText = TextUtils.ellipsize(subtitle.uppercase(), subPaint, titleWidth.toFloat(), TextUtils.TruncateAt.END).toString()
+        if (subText.isNotEmpty()) drawLines(canvas, listOf(subText), titleX, subTop, subLineH, subPaint)
+        val headerBottom = maxOf(badge.bottom, subTop + subLineH)
+
+        // Footer: a divider, the sol-fa pill (when the hymn has one) and the small wordmark.
+        val wordPaint = textPaint(withAlpha(style.textColor, LyricCardLayout.WORDMARK_ALPHA), LyricCardLayout.WORDMARK_PX, bold, letterSpacingPx = 1f).apply {
+            textAlign = Paint.Align.RIGHT
+        }
+        val hasPill = !solfa.isNullOrBlank()
+        val rowH = if (hasPill) LyricCardLayout.PILL_HEIGHT else wordPaint.fontSpacing
+        val footerTop = h - m.padBottom - rowH - LyricCardLayout.FOOTER_TOP
+        val divider = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(style.accentColor, 0.45f) }
+        canvas.drawRoundRect(RectF(pad, footerTop, contentRight, footerTop + LyricCardLayout.DIVIDER), 2f, 2f, divider)
+        val rowCenter = footerTop + LyricCardLayout.FOOTER_TOP + rowH / 2f
+        val wordmark = "Kuki Labu"
+        drawCentered(canvas, wordmark, contentRight, rowCenter, wordPaint)
+        if (hasPill) {
+            val pillPaint = textPaint(style.textColor, LyricCardLayout.PILL_TEXT_PX, bold)
+            val iconSize = 44f
+            val maxText = (contentRight - pad) - wordPaint.measureText(wordmark) - 24f - (28f + iconSize + 18f + 36f)
+            val label = TextUtils.ellipsize(solfa!!.trim(), pillPaint, maxText.coerceAtLeast(0f), TextUtils.TruncateAt.END).toString()
+            val pillW = 28f + iconSize + 18f + pillPaint.measureText(label) + 36f
+            val pill = RectF(pad, rowCenter - LyricCardLayout.PILL_HEIGHT / 2f, pad + pillW, rowCenter + LyricCardLayout.PILL_HEIGHT / 2f)
+            val pillFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (light) withAlpha(style.accentColor, 0.08f) else withAlpha(Color.WHITE, 0.13f)
+            }
+            canvas.drawRoundRect(pill, pill.height() / 2f, pill.height() / 2f, pillFill)
+            drawNote(canvas, pill.left + 28f, rowCenter - iconSize / 2f, iconSize, style.accentColor)
+            drawCentered(canvas, label, pill.left + 28f + iconSize + 18f, rowCenter, pillPaint)
+        }
+
+        // Lyrics: the biggest size that fits between header and footer, centred; at the smallest
+        // size a section that still does not fit starts at the top and fades out at the bottom.
+        val bodyTop = headerBottom + LyricCardLayout.BODY_TOP_GAP
+        val bodyBottom = footerTop - LyricCardLayout.BODY_BOTTOM_GAP
+        val bodyH = (bodyBottom - bodyTop).coerceAtLeast(1f)
+        val lyricX = pad + LyricCardLayout.LYRIC_INDENT
+        val lyricWidth = (contentRight - lyricX).toInt()
+        val text = lyricLines.trim()
+        fun lyricPaint(px: Int) = textPaint(style.textColor, px.toFloat(), bold, letterSpacingPx = -0.3f)
+        fun blockHeight(px: Int) = wrap(text, lyricPaint(px), lyricWidth).size * px * LyricCardLayout.LYRIC_LINE_HEIGHT
+        val px = LyricCardLayout.fitLyricPx(m.startLyricPx) { blockHeight(it) <= bodyH }
+        val paint = lyricPaint(px)
+        val lines = wrap(text, paint, lyricWidth)
+        val lineH = px * LyricCardLayout.LYRIC_LINE_HEIGHT
+        val blockH = lines.size * lineH
+        val fits = blockH <= bodyH
+        val blockTop = if (fits) bodyTop + (bodyH - blockH) / 2f else bodyTop
+        val shownH = minOf(blockH, bodyH)
+        val layer = canvas.saveLayer(0f, bodyTop, w, bodyBottom, null)
+        canvas.clipRect(0f, bodyTop, w, bodyBottom)
+        val bar = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(style.accentColor, 0.9f) }
+        if (shownH > 20f) {
+            canvas.drawRoundRect(RectF(pad, blockTop + 10f, pad + LyricCardLayout.ACCENT_BAR, blockTop + shownH - 10f), 5f, 5f, bar)
+        }
+        drawLines(canvas, lines, lyricX, blockTop, lineH, paint)
+        if (!fits) {
+            val fadeH = minOf(140f, bodyH / 3f)
+            val fade = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(0f, bodyBottom - fadeH, 0f, bodyBottom, Color.BLACK, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            }
+            canvas.drawRect(0f, bodyBottom - fadeH, w, bodyBottom, fade)
+        }
+        canvas.restoreToCount(layer)
+    }
+
+    /** The 160° gradient with a soft glow top-right and bottom-left (the mockup's card background). */
+    private fun drawBackground(canvas: Canvas, w: Float, h: Float, style: LyricCardStyle) {
+        val angle = Math.toRadians(160.0)
+        val dx = sin(angle).toFloat()
+        val dy = -cos(angle).toFloat()
+        val half = (abs(w * dx) + abs(h * dy)) / 2f
+        val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                w / 2f - dx * half, h / 2f - dy * half, w / 2f + dx * half, h / 2f + dy * half,
+                style.startColor, style.endColor, Shader.TileMode.CLAMP,
+            )
+        }
+        canvas.drawRect(0f, 0f, w, h, bg)
+        glow(canvas, w, h, 0.88f, 0.06f, 0.46f, style.glowColor)
+        glow(canvas, w, h, 0.06f, 0.96f, 0.42f, style.glowColor)
+    }
+
+    private fun glow(canvas: Canvas, w: Float, h: Float, fx: Float, fy: Float, reach: Float, color: Int) {
+        val cx = w * fx
+        val cy = h * fy
+        // CSS "circle at x y" reaches the farthest corner; the glow fades out at [reach] of that.
+        val far = maxOf(hypot(cx, cy), hypot(w - cx, cy), hypot(cx, h - cy), hypot(w - cx, h - cy))
+        val radius = far * reach
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(cx, cy, radius, color, color and 0x00FFFFFF, Shader.TileMode.CLAMP)
+        }
+        canvas.drawCircle(cx, cy, radius, paint)
+    }
+
+    private fun drawNote(canvas: Canvas, left: Float, top: Float, size: Float, color: Int) {
+        val path = PathParser.createPathFromPathData(NOTE_PATH)
+        canvas.save()
+        canvas.translate(left, top)
+        canvas.scale(size / 24f, size / 24f)
+        canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
+        canvas.restore()
+    }
+
+    private fun textPaint(color: Int, px: Float, typeface: Typeface, letterSpacingPx: Float = 0f) =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color
+            textSize = px
+            this.typeface = typeface
+            letterSpacing = letterSpacingPx / px
+        }
+
+    /** Wraps [text] (its own line breaks kept) to [width]; past [maxLines] the last line ends in "…". */
+    private fun wrap(text: String, paint: TextPaint, width: Int, maxLines: Int = Int.MAX_VALUE): List<String> {
+        if (text.isEmpty() || width <= 0) return emptyList()
+        val builder = StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setIncludePad(false)
+        if (maxLines != Int.MAX_VALUE) {
+            builder.setMaxLines(maxLines).setEllipsize(TextUtils.TruncateAt.END)
+        }
+        val layout = builder.build()
+        return (0 until layout.lineCount).map { i ->
+            val start = layout.getLineStart(i)
+            val ellipsis = layout.getEllipsisCount(i)
+            if (ellipsis > 0) {
+                text.substring(start, start + layout.getEllipsisStart(i)).trimEnd() + "…"
+            } else {
+                text.substring(start, layout.getLineEnd(i)).trimEnd()
+            }
+        }
+    }
+
+    /** Draws [lines] from [top], each [lineH] tall with its glyphs centred in the line (CSS line-height). */
+    private fun drawLines(canvas: Canvas, lines: List<String>, x: Float, top: Float, lineH: Float, paint: TextPaint) {
+        val fm = paint.fontMetrics
+        val offset = (lineH - (fm.descent - fm.ascent)) / 2f - fm.ascent
+        lines.forEachIndexed { i, line -> canvas.drawText(line, x, top + i * lineH + offset, paint) }
+    }
+
+    private fun drawCentered(canvas: Canvas, text: String, x: Float, centerY: Float, paint: Paint) {
+        val fm = paint.fontMetrics
+        canvas.drawText(text, x, centerY - (fm.ascent + fm.descent) / 2f, paint)
+    }
+
+    private fun withAlpha(color: Int, alpha: Float): Int =
+        Color.argb((Color.alpha(color) * alpha).roundToInt(), Color.red(color), Color.green(color), Color.blue(color))
+
+    /** Renders the full-size card PNG to app cache (safe to call on Dispatchers.IO). */
     fun renderToCacheFile(
         context: Context,
         lyricLines: String,
         hymnTitle: String,
-        footerMeta: String,
+        subtitle: String,
+        solfa: String?,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
         hymnNumber: Int? = null,
     ): File {
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         val file = File(dir, "kuki_labu_card.png")
-        val bitmap = renderBitmap(lyricLines, hymnTitle, footerMeta, style, aspect, hymnNumber)
+        val bitmap = renderBitmap(lyricLines, hymnTitle, subtitle, solfa, style, aspect, hymnNumber)
         try {
             FileOutputStream(file).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
@@ -296,18 +381,5 @@ object LyricCardRenderer {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, null))
-    }
-
-    fun shareCard(
-        context: Context,
-        lyricLines: String,
-        hymnTitle: String,
-        footerMeta: String,
-        style: LyricCardStyle,
-        aspect: LyricCardAspect,
-        hymnNumber: Int? = null,
-    ) {
-        val file = renderToCacheFile(context, lyricLines, hymnTitle, footerMeta, style, aspect, hymnNumber)
-        launchShareIntent(context, file)
     }
 }
