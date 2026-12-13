@@ -1,5 +1,7 @@
 package com.kukilabu.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,8 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
@@ -42,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import kotlin.math.roundToInt
 
 /**
  * Segmented pill track that adapts to every UI style and never cuts a
@@ -51,6 +56,8 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  * font scale).
  *
  * [subLabelOf] adds a small second line (the Library's hymn counts);
+ * [showSubLabels] = false folds that line away (animated) for the
+ * compact tabs of a scrolled list (D-41).
  * [large] is the roomy size used for the Library's book tabs.
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
@@ -66,6 +73,7 @@ fun <T> StyledSegmentedTrack(
     large: Boolean = false,
     fillWidth: Boolean = true,
     subLabelOf: ((T) -> String?)? = null,
+    showSubLabels: Boolean = true,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
@@ -87,6 +95,11 @@ fun <T> StyledSegmentedTrack(
         else -> 5.dp
     }
     val labelSize = if (large) 15.5.sp else 12.5.sp
+    val subLabelShown = animateFloatAsState(
+        targetValue = if (showSubLabels) 1f else 0f,
+        animationSpec = tween(180),
+        label = "subLabels",
+    )
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -164,8 +177,9 @@ fun <T> StyledSegmentedTrack(
                                     }
                                 }
                                 val sub = subLabelOf?.invoke(option)
-                                if (sub != null) {
+                                if (sub != null && (showSubLabels || subLabelShown.value > 0f)) {
                                     Text(
+                                        modifier = Modifier.foldAway { subLabelShown.value },
                                         text = sub,
                                         fontSize = 12.5.sp,
                                         fontWeight = FontWeight.Medium,
@@ -236,6 +250,15 @@ fun <T> StyledSegmentedTrack(
 }
 
 private val TrackBleed = 8.dp
+
+/** Shrinks to [fraction] of its height (fading with it), clipping the rest. */
+private fun Modifier.foldAway(fraction: () -> Float): Modifier =
+    clipToBounds()
+        .layout { measurable, constraints ->
+            val p = measurable.measure(constraints)
+            layout(p.width, (p.height * fraction()).roundToInt()) { p.place(0, 0) }
+        }
+        .graphicsLayer { alpha = fraction() }
 
 /** Measures [all] wider/taller on each side than it reports, drawing into that margin. */
 private fun Modifier.bleed(all: Dp): Modifier = layout { measurable, constraints ->
