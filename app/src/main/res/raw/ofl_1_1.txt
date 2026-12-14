@@ -13,7 +13,7 @@ Fraunces
   Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 
 IBM Plex Sans
-  Copyright 2019 IBM Corp. All rights reserved.
+  Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
 
 Inter
   Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)

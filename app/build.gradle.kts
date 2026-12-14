@@ -96,6 +96,11 @@ android {
             )
             signingConfig = signingConfigs.getByName(if (testApk) "test" else "release")
             if (testApk) versionNameSuffix = "-test" + testBuildNumber?.let { ".$it" }.orEmpty()
+            // Phones only. The bundled SQLite library is about 1.2 MB per ABI,
+            // and x86 / x86_64 serve emulators and a few Chromebooks. Debug
+            // builds keep every ABI, so the x86_64 emulator tests are
+            // unaffected (see docs/DECISIONS.md).
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         }
     }
 
