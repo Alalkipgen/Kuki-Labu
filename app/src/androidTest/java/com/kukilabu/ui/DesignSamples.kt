@@ -8,6 +8,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -186,7 +188,12 @@ class DesignSamples {
         composeRule.waitUntilAtLeastOneExists((hasText(BOOK) or hasContentDescription(BOOK)) and isSelectable(), TIMEOUT_MS)
         await(hasText(FIRST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG))
         // The Continue card loads a moment later; wait so every picture has it.
-        await(hasText("Continue", substring = true))
+        await(hasText("Continue", substring = true), timeoutMs = 3_000L)
+        // A Continue card that loads late lands above the first row; scroll back to the top.
+        repeat(composeRule.onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().size) { index ->
+            runCatching { composeRule.onAllNodes(hasScrollToIndexAction())[index].performScrollToIndex(0) }
+        }
+        composeRule.waitForIdle()
     }
 
     private fun openTab(label: String) {
