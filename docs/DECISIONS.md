@@ -918,3 +918,16 @@ docs/PLAN.md §2.
   `StyledSliderTest` (instrumented): taps on the track's ends give
   the range's ends and the middle gives the middle; the bubble exists
   only between finger down-and-drag and up.
+- **D-60 (2026-12-14)** Auto-scroll respects reduced motion
+  (DESIGN.md §5's "reduced-motion respected by auto-scroll"). When
+  Android's Remove animations is on (animator duration scale 0, read
+  once per lyrics page by `ui/components/ReduceMotion.kt`), auto-scroll
+  no longer glides a pixel or two every frame: the distance it owes is
+  held back and scrolled in one jump once it reaches about three lyric
+  lines (`AutoScrollMath.REDUCED_MOTION_JUMP_LINES` × text size × line
+  spacing). Everything owed goes in each jump, so the run still ends
+  when its duration says. Countdown, pause, a finger on the page and
+  the dock's controls work as before. No new setting: the phone's own
+  accessibility switch decides. `AutoScrollMathTest` covers the
+  hold-back; the CI emulators run with animations off, so the
+  instrumented auto-scroll tests run the stepping path.

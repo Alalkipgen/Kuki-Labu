@@ -58,6 +58,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -115,6 +116,7 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.library.NumberPadSheet
 import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
@@ -427,12 +429,24 @@ fun ReaderScreen(
         }
     }
 
+    // Remove animations (Android's accessibility setting) turns the glide
+    // into a jump of about three lyric lines at a time, same total time.
+    val reduceMotion = rememberReduceMotion()
+    val jumpPx by rememberUpdatedState(
+        with(LocalDensity.current) {
+            val lineSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes) *
+                com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]
+            lineSp.sp.toPx() * AutoScrollMath.REDUCED_MOTION_JUMP_LINES
+        },
+    )
+
     LaunchedEffect(autoScrollRunning, durationSec) {
         if (!autoScrollRunning) return@LaunchedEffect
         while (countdownSec > 0 && isActive) {
             delay(1_000L)
             countdownSec -= 1
         }
+        var owedPx = 0f
         var lastFrameNanos = withFrameNanos { it }
         while (isActive && autoScrollRunning) {
             val nowNanos = withFrameNanos { it }
@@ -454,7 +468,16 @@ fun ReaderScreen(
                 .coerceAtLeast(1200f)
             val pxPerSec = AutoScrollMath.pixelsPerSecond(estimatedTotal, durationSec)
             if (pxPerSec > 0f && dtSec > 0f) {
-                listState.scrollBy(pxPerSec * dtSec)
+                if (reduceMotion) {
+                    owedPx += pxPerSec * dtSec
+                    val jump = AutoScrollMath.reducedMotionJump(owedPx, jumpPx)
+                    if (jump > 0f) {
+                        listState.scrollBy(jump)
+                        owedPx = 0f
+                    }
+                } else {
+                    listState.scrollBy(pxPerSec * dtSec)
+                }
             }
         }
     }
