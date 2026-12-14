@@ -3,6 +3,8 @@ package com.kukilabu
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.View
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -20,8 +22,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,17 +34,25 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.di.AppContainer
 import com.kukilabu.di.StartupState
 import com.kukilabu.ui.AppNav
 import com.kukilabu.ui.components.ProvideAppHaptics
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.isDarkStyle
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private var pendingDeepLink by mutableStateOf<Intent?>(null)
 
+    /** True once the saved look is known, so the first frame is drawn in it. */
+    private var settingsReady = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The manifest launches with Theme.KukiLabu.Starting (the splash,
+        // D-58); the running app uses the plain window theme.
+        setTheme(R.style.Theme_KukiLabu)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as KukiLabuApp).container
@@ -51,47 +63,83 @@ class MainActivity : ComponentActivity() {
             setIntent(Intent(Intent.ACTION_MAIN))
         }
         setContent {
-            val settings by container.settingsStore.settings
-                .collectAsStateWithLifecycle(initialValue = UserSettings())
-            val systemDark = isSystemInDarkTheme()
-            val darkTheme = isDarkStyle(settings.uiStyle, settings.theme, systemDark)
-            val startup by container.startup.collectAsStateWithLifecycle()
-
-            LaunchedEffect(darkTheme) {
-                val barStyle = if (darkTheme) {
-                    SystemBarStyle.dark(Color.TRANSPARENT)
-                } else {
-                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                }
-                enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+            val saved: UserSettings? by container.settingsStore.settings
+                .collectAsStateWithLifecycle(initialValue = null)
+            // Saved settings normally arrive in a few frames. If the file is
+            // slow, use the defaults after a second rather than a long splash.
+            val timedOut by produceState(false) {
+                delay(SETTINGS_WAIT_MS)
+                value = true
             }
+            val settings = saved ?: if (timedOut) UserSettings() else null
+            // Nothing is composed before then, so the first screen (and
+            // anything it remembers) starts from the saved settings.
+            if (settings != null) {
+                SideEffect { settingsReady = true }
+                AppRoot(container, settings)
+            }
+        }
+        holdSplashUntilSettingsLoad()
+    }
 
-            KukiLabuTheme(
-                uiStyle = settings.uiStyle,
-                choice = settings.theme,
-                systemDark = systemDark,
-                fontPreset = settings.fontPreset,
-                variantOverrides = settings.variantOverrides,
-            ) {
-                ProvideAppHaptics(enabled = settings.hapticsEnabled) {
-                    Surface(
-                        modifier = Modifier.fillMaxSize(),
-                        color = LocalAppStyle.current.canvasBg,
-                    ) {
-                        if (startup is StartupState.Ready) {
-                            AppNav(
-                                container = container,
-                                settings = settings,
-                                deepLinkIntent = pendingDeepLink,
-                                onDeepLinkConsumed = { pendingDeepLink = null },
-                            )
-                        } else {
-                            StartupLoading()
-                        }
+    @Composable
+    private fun AppRoot(container: AppContainer, settings: UserSettings) {
+        val systemDark = isSystemInDarkTheme()
+        val darkTheme = isDarkStyle(settings.uiStyle, settings.theme, systemDark)
+        val startup by container.startup.collectAsStateWithLifecycle()
+
+        LaunchedEffect(darkTheme) {
+            val barStyle = if (darkTheme) {
+                SystemBarStyle.dark(Color.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            }
+            enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+        }
+
+        KukiLabuTheme(
+            uiStyle = settings.uiStyle,
+            choice = settings.theme,
+            systemDark = systemDark,
+            fontPreset = settings.fontPreset,
+            variantOverrides = settings.variantOverrides,
+        ) {
+            ProvideAppHaptics(enabled = settings.hapticsEnabled) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = LocalAppStyle.current.canvasBg,
+                ) {
+                    if (startup is StartupState.Ready) {
+                        AppNav(
+                            container = container,
+                            settings = settings,
+                            deepLinkIntent = pendingDeepLink,
+                            onDeepLinkConsumed = { pendingDeepLink = null },
+                        )
+                    } else {
+                        StartupLoading()
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Keeps the splash (the system one on Android 12+, the launch theme's
+     * window before) until the saved settings are read, so the app opens in
+     * the chosen style instead of flashing the default one first.
+     */
+    private fun holdSplashUntilSettingsLoad() {
+        val content = findViewById<View>(android.R.id.content)
+        content.viewTreeObserver.addOnPreDrawListener(
+            object : ViewTreeObserver.OnPreDrawListener {
+                override fun onPreDraw(): Boolean {
+                    if (!settingsReady) return false
+                    content.viewTreeObserver.removeOnPreDrawListener(this)
+                    return true
+                }
+            },
+        )
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -100,6 +148,8 @@ class MainActivity : ComponentActivity() {
         if (intent.data != null) pendingDeepLink = intent
     }
 }
+
+private const val SETTINGS_WAIT_MS = 1_000L
 
 /** Shown only while the bundled-pack import runs at startup. */
 @Composable

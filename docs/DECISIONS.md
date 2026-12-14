@@ -881,3 +881,20 @@ docs/PLAN.md §2.
   Soft Clay `#A85438` → `#9B4D34` and Sakura Blush `#BE185D` →
   `#B21757`. A new or changed token that misses a floor fails
   `./gradlew test`.
+- **D-58 (2026-12-14)** A splash screen, and the app opens in its saved
+  look (DESIGN.md's "the splash screen is a Phase 0 remainder"). (1)
+  The manifest launches MainActivity in `Theme.KukiLabu.Starting`:
+  the launcher icon's foreground centred on its navy `#00031F`, no
+  text. Android 12+ draws it as the system splash
+  (`windowSplashScreenBackground` + `windowSplashScreenAnimatedIcon`,
+  `values-v31`); Android 7–11 show the same as the window background
+  (`drawable/splash.xml`). No new dependency: the platform attributes
+  do it, not `androidx.core:core-splashscreen`. (2) `onCreate` switches
+  to the plain `Theme.KukiLabu` before `super.onCreate`, and a
+  pre-draw listener holds the first frame until the saved settings
+  have been read; nothing is composed before then, so the first
+  screen starts in the saved theme, font and style instead of drawing
+  the defaults for a frame or two first. If the settings file is slow,
+  the defaults are used after 1 s rather than a long splash. (3)
+  `SplashTest` (instrumented) checks the launch theme and that the
+  first frame is drawn, in the running theme, within 15 s.

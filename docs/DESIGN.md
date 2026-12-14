@@ -279,8 +279,12 @@ monochrome silhouette for Android 13 themed icons, and square and
 round PNG fallbacks for Android 7.x. Regenerate every size from the
 SVG when the logo changes — never hand-edit the PNGs. Splash = icon on
 the theme background, no text. All artwork original or public-domain —
-no stock hymn art. *Status: icon done (D-38); the splash screen is a
-Phase 0 remainder.*
+no stock hymn art. *Status: icon done (D-38); splash done (D-58).*
+The launch theme (`Theme.KukiLabu.Starting`) shows the icon centred
+on the icon's navy — Android 12+ draws it as the system splash, older
+phones as the window background — and the first frame waits only
+until the saved settings are read (at most 1 s, then the defaults), so
+the app opens in the chosen theme instead of flashing the default one.
 
 ## 5. Accessibility
 
