@@ -995,3 +995,29 @@ docs/PLAN.md §2.
   clue which test was waiting. The auto-advance test now clears an
   untaken hand-off when it ends, so a failure there cannot start a
   later test's hymn scrolling by itself.
+- **D-64 (2026-12-14)** Guitar chords over the lyrics, the PLAN's
+  "Optional Guitar Chords / Key Toggle" (Phase 4). (1) Data: a song
+  may carry `key` ("G", "Bb", "F#m"), `chords` — one list of ChordPro
+  lines per stanza, "[G]Tonsot a [C]Pathen" — and `chorusChords` for
+  the chorus. They are optional and travel in the pack only when a
+  song has them, so every existing song, the pack and its
+  `contentHash` are unchanged. `validate_data.py` fails a chord line
+  that, with its [chords] removed, is not exactly its lyric line (or
+  holds a broken bracket or a non-chord such as [Verse]), and a key
+  of another shape; `tool/test_chord_rule.py` proves the rule on a
+  fixture in CI. (2) The app parses chords with `domain/ChordPro.kt`
+  and shows them only when every line of every stanza matches — a
+  hymn whose chords drifted from its words shows plain lyrics rather
+  than chords over the wrong syllables. (3) Show chords is a toggle
+  in the reader's Aa sheet, beside Show sol-fa, off by default and
+  app-wide; it appears only on a hymn with chords and names the key
+  ("Show chords · Key of G"). The PLAN put a Chords chip in the top
+  bar; the top bar already holds the number, title and actions, and
+  a chip there would show on no hymn today, so the toggle sits with
+  the other reading toggles. (4) Each chord is bold, in the accent
+  colour, at 0.72 × the lyric size over the syllable it falls on; a
+  word is one unit (chord-over-syllable columns) and words wrap like
+  text, so a chord never sits over the wrong word after a wrap. A
+  chord wider than its syllable widens that column, as on a printed
+  chord sheet. TalkBack reads the lyric line, never "G" or "C".
+  No book has chords yet; they arrive with the data.

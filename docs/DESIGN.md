@@ -84,7 +84,8 @@ a setlist, prev/next follow the setlist's play order instead.
   1.3× · 1.5× · 1.8×, **Auto-scroll · this hymn** (m:ss, −10s / +10s
   and a 0:30–10:00 slider in 10 s steps, saved when released), Start
   delay (all hymns), "Reset to default (m:ss)", the toggles (Show
-  sol-fa, …), then **Look**: header, theme (Light · Dark · Sepia ·
+  sol-fa, Show chords · Key of G — only on a hymn with chords, D-64,
+  …), then **Look**: header, theme (Light · Dark · Sepia ·
   Aura, app-wide) and page colour (Auto · Sky · Lavender · Cream ·
   Mint · Night, kept when the theme changes). **⋮** opens a sheet:
   the hymn's number and title (up to two lines), then list rows
@@ -102,7 +103,12 @@ a setlist, prev/next follow the setlist's play order instead.
   full" shows every repeat in full. The lyrics end with the last
   verse: no source line (D-56; it was "Source: Houbungla, hymn 2",
   D-46); the book and number are in the top bar and each book's
-  source is in Settings › About. Bottom dock (72 dp,
+  source is in Settings › About. With Show chords on (off by
+  default, so the page stays as elders know it), a hymn whose data
+  carries ChordPro chords shows each chord in bold accent at 0.72 ×
+  the text size over the syllable it falls on; whole words wrap
+  together, and TalkBack reads the lyric line, never the chord names
+  (D-64). Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶;
   ‹ n / n › name the adjacent **existing** hymn (the setlist's
   neighbours during a run); swipe and edge taps page too. ♥ answers

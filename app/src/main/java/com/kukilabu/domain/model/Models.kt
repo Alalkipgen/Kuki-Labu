@@ -20,6 +20,12 @@ data class HymnText(
     val source: String,
     val proofread: Int,
     val status: String,
+    /** The song key for musicians ("G"), when the data has one (D-64). */
+    val key: String? = null,
+    /** ChordPro lines parallel to [verses]; see domain/ChordPro. */
+    val chords: List<List<String>>? = null,
+    /** ChordPro lines parallel to [chorus]. */
+    val chorusChords: List<String>? = null,
 ) {
     /** Every lyric line, verses and chorus flattened, in singing order. */
     fun allLines(): List<String> = verses.flatten() + (chorus ?: emptyList())

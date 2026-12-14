@@ -89,6 +89,12 @@ def main() -> int:
                     "proofread": song.get("proofread", 0),
                     "rights": song.get("rights"), "status": song.get("status", "active"),
                 })
+                # Optional musician fields (key, ChordPro chords beside the
+                # lyrics) travel only when a song has them, so the pack and
+                # its contentHash stay the same for every song without.
+                for optional in ("key", "chords", "chorusChords"):
+                    if song.get(optional) is not None:
+                        songs[-1][optional] = song[optional]
     # contentHash fingerprints exactly what the app imports, so an install
     # re-imports whenever the content changes, even if dataVersion does not
     # (see docs/DECISIONS.md). packMode records which rule built the pack.
