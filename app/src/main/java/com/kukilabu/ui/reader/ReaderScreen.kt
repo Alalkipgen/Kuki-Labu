@@ -610,24 +610,24 @@ fun ReaderScreen(
     }
 
     val lyricTextColor = when {
-        isDarkBgOverride -> Color(0xFFF8FAFC)
-        readerBgOverride != null -> Color(0xFF0F172A)
+        isDarkBgOverride -> ReaderPageColors.NightText
+        readerBgOverride != null -> ReaderPageColors.TintText
         readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO -> Color(0xFFF8FAFC)
         readerLayout == ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF2B2118)
         else -> MaterialTheme.colorScheme.onSurface
     }
     val lyricAccentColor = when {
         // A light accent on the Night tint, a deep one on the pale tints.
-        isDarkBgOverride -> Color(0xFF7EA6FF)
-        readerBgOverride != null -> Color(0xFF0B50DA)
+        isDarkBgOverride -> ReaderPageColors.NightAccent
+        readerBgOverride != null -> ReaderPageColors.TintAccent
         readerLayout == ReaderLayoutVariant.SPOTIFY_FULL -> Color(0xFF93C5FD)
         readerLayout == ReaderLayoutVariant.STAGE_PRO -> Color(0xFFFDE047)
         readerLayout == ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF9A3412)
         else -> MaterialTheme.colorScheme.primary
     }
     val lyricMetaColor = when {
-        isDarkBgOverride -> Color(0xFFCBD5E1)
-        readerBgOverride != null -> Color(0xFF5D6788)
+        isDarkBgOverride -> ReaderPageColors.NightMeta
+        readerBgOverride != null -> ReaderPageColors.TintMeta
         readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO -> Color(0xCCCBD5E1)
         readerLayout == ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF6B5A47)
         else -> MaterialTheme.colorScheme.onSurfaceVariant
