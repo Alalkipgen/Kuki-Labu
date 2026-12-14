@@ -120,7 +120,13 @@ a setlist, prev/next follow the setlist's play order instead.
   "2 · HOUBUNGLA" (Compact and Roomy; D-54). A setlist run shows
   "Sunday Service · 2 of 5 · Exit" above the header and, after the
   source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
-  Next ›" (on the last hymn "Setlist finished · Done"). Long-press a
+  Next ›" (on the last hymn "Setlist finished · Done"). With
+  Settings › Auto-scroll › Next setlist hymn automatically on (off by
+  default, D-62), a run that reaches the end counts down on that card
+  — "Next in 30 s", as long as one more screen takes at the run's
+  pace, 5 s to 2 min — then opens the next hymn, which starts
+  auto-scrolling by itself after the usual start delay; a tap on the
+  card goes at once, a finger on the page stays. Long-press a
   verse or the chorus for a sheet with its lines and Lyric card ·
   Share text · Copy. The lyric card sheet's preview is the image
   that will be shared (same renderer, scaled into a 318 dp box);
@@ -187,7 +193,8 @@ a setlist, prev/next follow the setlist's play order instead.
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
   1.5× · 1.8×; Auto-scroll → sheet: default duration −/m:ss/+ over a
-  0:30–10:00 slider, Start delay Off · 5s · 10s · 15s; Keep screen
+  0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
+  hymn automatically switch with a caption, D-62; Keep screen
   on; Show sol-fa), App (Check for updates → App updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
   per-book credits with See book, Source code on GitHub,

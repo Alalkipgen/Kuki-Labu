@@ -84,4 +84,14 @@ class AutoScrollMathTest {
         assertEquals(180f, AutoScrollMath.reducedMotionJump(180f, jump), 0f)
         assertEquals(203.5f, AutoScrollMath.reducedMotionJump(203.5f, jump), 0f)
     }
+
+    @Test
+    fun setlistAdvanceWaitsOneScreenAtTheRunsPace() {
+        // 1,800 px of page at 60 px/s: half a minute for the last screen.
+        assertEquals(30, AutoScrollMath.setlistAdvanceHoldSec(1_800f, 60f))
+        // Never under 5 s, never over 2 minutes, and 5 s with no pace yet.
+        assertEquals(5, AutoScrollMath.setlistAdvanceHoldSec(1_800f, 900f))
+        assertEquals(120, AutoScrollMath.setlistAdvanceHoldSec(1_800f, 1f))
+        assertEquals(5, AutoScrollMath.setlistAdvanceHoldSec(1_800f, 0f))
+    }
 }
