@@ -1,0 +1,104 @@
+package com.kukilabu.ui
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.kukilabu.KukiLabuApp
+import com.kukilabu.data.prefs.ThemeChoice
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.ui.reader.READER_PAGE_TEST_TAG
+import com.kukilabu.ui.reader.ReaderScreen
+import com.kukilabu.ui.theme.KukiLabuTheme
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * The lyrics page's sideways swipe (D-68): a long drag or a fling turns
+ * to the next or previous hymn, a short slow drag springs back, and the
+ * first hymn has nothing before it.
+ */
+@RunWith(AndroidJUnit4::class)
+class ReaderSwipeTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
+
+    private var opened: Pair<String, Int>? = null
+
+    private fun showReader(number: Int) {
+        val container = ApplicationProvider.getApplicationContext<KukiLabuApp>().container
+        runBlocking {
+            assertNull("startup import failed", container.awaitStartupImport().importError)
+        }
+        composeRule.setContent {
+            KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+                ReaderScreen(
+                    container = container,
+                    settings = UserSettings(keepScreenOn = false),
+                    bookId = BOOK,
+                    number = number,
+                    onBack = {},
+                    onOpenHymn = { book, n -> opened = book to n },
+                )
+            }
+        }
+        composeRule.waitUntilExactlyOneExists(hasContentDescription("Hymn $number, go to number"), TIMEOUT_MS)
+    }
+
+    private fun drag(from: Float, to: Float, durationMillis: Long = 300) {
+        composeRule.onNodeWithTag(READER_PAGE_TEST_TAG).performTouchInput {
+            if (to < from) swipeLeft(startX = width * from, endX = width * to, durationMillis = durationMillis)
+            else swipeRight(startX = width * from, endX = width * to, durationMillis = durationMillis)
+        }
+    }
+
+    @Test
+    fun aLongDragLeftOpensTheNextHymn() {
+        showReader(2)
+        drag(0.85f, 0.25f)
+        composeRule.waitUntil(TIMEOUT_MS) { opened != null }
+        assertEquals(BOOK to 3, opened)
+    }
+
+    @Test
+    fun aLongDragRightOpensThePreviousHymn() {
+        showReader(2)
+        drag(0.15f, 0.75f)
+        composeRule.waitUntil(TIMEOUT_MS) { opened != null }
+        assertEquals(BOOK to 1, opened)
+    }
+
+    @Test
+    fun aShortSlowDragSpringsBack() {
+        showReader(2)
+        drag(0.55f, 0.45f, durationMillis = 800)
+        composeRule.mainClock.advanceTimeBy(SETTLE_MS)
+        composeRule.waitForIdle()
+        assertNull(opened)
+    }
+
+    @Test
+    fun theFirstHymnHasNothingBeforeIt() {
+        showReader(1)
+        drag(0.15f, 0.85f)
+        composeRule.mainClock.advanceTimeBy(SETTLE_MS)
+        composeRule.waitForIdle()
+        assertNull(opened)
+    }
+
+    private companion object {
+        const val TIMEOUT_MS = 15_000L
+        const val SETTLE_MS = 1_000L
+        const val BOOK = "houbungla"
+    }
+}

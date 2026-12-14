@@ -1028,3 +1028,21 @@ docs/PLAN.md §2.
   strings are gone and Theme is the style grid alone — the Settings
   row keeps the "Custom" pill that shows once something is changed.
   Test: `SettingsScreenTest` opens Theme and finds no Customize card.
+- **D-68 (2026-12-14)** The lyrics page follows the finger. A
+  sideways swipe used to do nothing until release, then open the next
+  or previous hymn past 96 dp. Now (the owner's item 3, seen in a
+  mockup first) the page moves with the finger and the neighbouring
+  hymn — its header and first three verses, laid out where its own
+  page will put them — comes in beside it, 16 dp apart. On release
+  the page turns past 35 % of the width or on a fling (800 dp/s) in
+  the direction dragged: it slides the rest of the way in 220 ms and
+  that hymn opens; otherwise it springs back. In a setlist run the
+  neighbours are the setlist's, as for ‹ ›. Towards a side with no
+  hymn (the first or last of the book or setlist) the page moves 0.3 ×
+  the drag, at most 12 % of the width, and springs back. With Remove
+  animations on the page holds still and the old release-only 96 dp
+  rule applies. The arithmetic is `domain/PageSwipe.kt`. Hymn to
+  hymn, navigation's 700 ms cross-fade is now 200 ms (for ‹ ›, the
+  keypad and edge taps too): after a swipe the neighbour is already in
+  place, and a long fade showed two pages at once. The drawn
+  neighbour is only a picture — TalkBack and taps never reach it.

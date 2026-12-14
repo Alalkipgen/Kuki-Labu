@@ -141,9 +141,34 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kotlin.math.sign
+import com.kukilabu.domain.PageSwipe
+import kotlinx.coroutines.Job
 
 /** The end of the lyrics, under the last verse (tests scroll to it). */
 const val READER_END_TEST_TAG = "reader_end"
+const val READER_PAGE_TEST_TAG = "reader_page"
+
+/** The space between the page and the neighbouring hymn coming in beside it. */
+private val PageGap = 16.dp
+
+/** A release at least this fast (per second) turns the page however short the drag. */
+private val PageFlingSpeed = 800.dp
+
+/** How long the page takes to slide the rest of the way out once it turns. */
+private const val PAGE_TURN_MS = 220
+
+/** The neighbour's verses drawn beside the page; more is never on screen. */
+private const val PEEK_VERSES = 3
 
 /**
  * A soft accent wash behind the verse or chorus whose sheet is open,
@@ -287,6 +312,12 @@ class ReaderViewModel(
     /** The hymns before and after this one (in the setlist during a run), for the dock's ‹ n and n ›. */
     val neighbours = MutableStateFlow<Pair<EntryKey?, EntryKey?>>(null to null)
 
+    /** True once [neighbours] are looked up: a null side is then truly the end. */
+    val neighboursKnown = MutableStateFlow(false)
+
+    /** The hymns before and after in full, for the page that comes in beside this one on a swipe. */
+    val neighbourEntries = MutableStateFlow<Pair<HymnEntry?, HymnEntry?>>(null to null)
+
     init {
         viewModelScope.launch {
             // A missing hymn or a failed read used to leave "Loading…" on
@@ -316,7 +347,12 @@ class ReaderViewModel(
                 // The book title and history are extras: the hymn is already on screen.
             }
             try {
-                neighbours.value = neighbour(-1) to neighbour(1)
+                val (prev, next) = neighbour(-1) to neighbour(1)
+                neighbours.value = prev to next
+                neighboursKnown.value = true
+                neighbourEntries.value =
+                    prev?.let { container.repository.hymnByNumber(it.bookId, it.number) } to
+                    next?.let { container.repository.hymnByNumber(it.bookId, it.number) }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -375,6 +411,8 @@ fun ReaderScreen(
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
     val neighbours by vm.neighbours.collectAsStateWithLifecycle()
+    val neighboursKnown by vm.neighboursKnown.collectAsStateWithLifecycle()
+    val neighbourEntries by vm.neighbourEntries.collectAsStateWithLifecycle()
     val books by vm.books.collectAsStateWithLifecycle()
     var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
@@ -573,6 +611,41 @@ fun ReaderScreen(
                 haptics.press()
                 onOpenHymn(it.bookId, it.number)
             }
+        }
+    }
+
+    // The page follows a sideways drag, the neighbouring hymn beside it
+    // (docs/DECISIONS.md). 0 = at rest; negative = dragged left, to the next.
+    var pageDragX by remember(bookId, number) { mutableFloatStateOf(0f) }
+    var pageTurning by remember(bookId, number) { mutableStateOf(false) }
+    var pageSettle by remember(bookId, number) { mutableStateOf<Job?>(null) }
+    // A side with no hymn stretches; until the lookup is done both sides may turn.
+    val canPrev by rememberUpdatedState(!neighboursKnown || neighbours.first != null)
+    val canNext by rememberUpdatedState(!neighboursKnown || neighbours.second != null)
+    val pageGapPx = with(LocalDensity.current) { PageGap.toPx() }
+    val settlePage: (Float) -> Unit = { from ->
+        pageSettle = scope.launch {
+            animate(from, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { v, _ -> pageDragX = v }
+        }
+    }
+    // Slides the page out and the neighbour in, then opens it; if there
+    // turns out to be no hymn that way, the page springs back.
+    val turnPage: (Int, Float) -> Unit = { delta, widthPx ->
+        pageTurning = true
+        scope.launch {
+            val target = vm.neighbour(delta)
+            if (target == null) {
+                pageTurning = false
+                animate(pageDragX, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { v, _ -> pageDragX = v }
+                return@launch
+            }
+            val end = if (delta > 0) -(widthPx + pageGapPx) else widthPx + pageGapPx
+            animate(pageDragX, end, animationSpec = tween(PAGE_TURN_MS)) { v, _ -> pageDragX = v }
+            autoScrollRunning = false
+            autoScrollActive = false
+            countdownSec = 0
+            haptics.press()
+            onOpenHymn(target.bookId, target.number)
         }
     }
 
@@ -804,7 +877,7 @@ fun ReaderScreen(
     // fade out at both; the top bar and the dock float over them.
     Box(Modifier.fillMaxSize().then(readerCanvasModifier)) {
         Box(
-            Modifier.fillMaxSize().pointerInput(bookId, number) {
+            Modifier.fillMaxSize().testTag(READER_PAGE_TEST_TAG).pointerInput(bookId, number) {
                 val edgeFraction = 0.2f
                 val swipeThreshold = 96.dp.toPx()
                 coroutineScope {
@@ -824,16 +897,46 @@ fun ReaderScreen(
                         )
                     }
                     launch {
+                        // With Remove animations on, the page holds still and a
+                        // long enough drag turns it on release, as it always did.
                         var totalDrag = 0f
+                        val velocity = VelocityTracker()
                         detectHorizontalDragGestures(
-                            onDragStart = { totalDrag = 0f },
-                            onHorizontalDrag = { _, amount -> totalDrag += amount },
-                            onDragEnd = {
-                                when {
-                                    totalDrag <= -swipeThreshold -> goTo(1)
-                                    totalDrag >= swipeThreshold -> goTo(-1)
+                            onDragStart = {
+                                totalDrag = 0f
+                                velocity.resetTracking()
+                                pageSettle?.cancel()
+                            },
+                            onHorizontalDrag = { change, amount ->
+                                if (!pageTurning) {
+                                    change.consume()
+                                    velocity.addPosition(change.uptimeMillis, change.position)
+                                    totalDrag += amount
+                                    if (!reduceMotion) {
+                                        pageDragX = PageSwipe.follow(pageDragX, amount, canPrev, canNext, size.width.toFloat())
+                                    }
                                 }
                             },
+                            onDragEnd = {
+                                if (pageTurning) return@detectHorizontalDragGestures
+                                if (reduceMotion) {
+                                    when {
+                                        totalDrag <= -swipeThreshold -> goTo(1)
+                                        totalDrag >= swipeThreshold -> goTo(-1)
+                                    }
+                                } else {
+                                    val turn = PageSwipe.settle(
+                                        offset = pageDragX,
+                                        velocity = velocity.calculateVelocity().x,
+                                        canPrev = canPrev,
+                                        canNext = canNext,
+                                        width = size.width.toFloat(),
+                                        flingSpeed = PageFlingSpeed.toPx(),
+                                    )
+                                    if (turn != 0) turnPage(turn, size.width.toFloat()) else settlePage(pageDragX)
+                                }
+                            },
+                            onDragCancel = { if (!pageTurning) settlePage(pageDragX) },
                         )
                     }
                 }
@@ -843,6 +946,7 @@ fun ReaderScreen(
                     state = listState,
                     modifier = Modifier
                         .fillMaxSize()
+                        .graphicsLayer { translationX = pageDragX }
                         .lyricsFade(
                             statusTop = statusTop,
                             dockHeightPx = if (focusMode) null else dockHeightPx,
@@ -1126,6 +1230,98 @@ fun ReaderScreen(
                             )
                         }
                         Spacer(Modifier.height(24.dp))
+                    }
+                }
+
+                // The neighbouring hymn beside the page while it is dragged:
+                // its header and first verses where its own page will put them.
+                // Only a picture — TalkBack and taps never reach it.
+                val peekSide by remember(bookId, number) { derivedStateOf { sign(pageDragX).toInt() } }
+                val peek = when (peekSide) {
+                    -1 -> neighbourEntries.second
+                    1 -> neighbourEntries.first
+                    else -> null
+                }
+                if (peek != null) {
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { translationX = pageDragX - peekSide * (size.width + pageGapPx) }
+                            .clearAndSetSemantics {}
+                            .lyricsFade(
+                                statusTop = statusTop,
+                                dockHeightPx = if (focusMode) null else dockHeightPx,
+                                navBottom = navBottom,
+                                autoScroll = dockMode != DockMode.IDLE,
+                            )
+                            .padding(horizontal = 16.dp)
+                            .verticalScroll(rememberScrollState(), enabled = false)
+                            .padding(top = statusTop + if (focusMode) 8.dp else ReaderTopBarHeight),
+                    ) {
+                        if (showSetlistBanner) {
+                            SetlistBanner(
+                                name = setlistName,
+                                position = runState.position + 1 - peekSide,
+                                total = runState.total,
+                                accentColor = lyricAccentColor,
+                                textColor = lyricTextColor,
+                                dark = lyricsOnDark,
+                                onExit = {},
+                                modifier = Modifier.padding(vertical = 4.dp),
+                            )
+                        }
+                        val peekText = peek.text
+                        ReaderHeader(
+                            headerStyle = headerStyle,
+                            number = peek.number,
+                            bookTitle = books.firstOrNull { it.id == peek.bookId }?.title,
+                            title = remember(peekText.title) { TitleCase.display(peekText.title) },
+                            meta = listOfNotNull(
+                                peekText.tune?.let { stringResource(R.string.reader_tune, it) },
+                                peekText.meter,
+                                peekText.scripture,
+                            ).joinToString(" · "),
+                            solfa = peekText.solfa?.takeIf { settings.showSolfa && it.isNotBlank() }?.let { SolfaLine.display(it) },
+                            textSizeSp = effectiveSizeSp,
+                            centered = isCenteredReader,
+                            textColor = lyricTextColor,
+                            accentColor = lyricAccentColor,
+                            metaColor = lyricMetaColor,
+                            numberLabel = "",
+                            onNumberClick = {},
+                            onTitleBottom = {},
+                            showNumber = focusMode,
+                        )
+                        peekText.verses.take(PEEK_VERSES).forEachIndexed { index, stanza ->
+                            if (readerLayout == ReaderLayoutVariant.CARDED) {
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
+                                    VerseBadge(index + 1, lyricAccentColor)
+                                    Spacer(Modifier.width(VerseBadgeGap))
+                                    LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
+                                }
+                            } else {
+                                LyricLines(
+                                    stanza,
+                                    lyricText,
+                                    centered = isCenteredReader,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                )
+                            }
+                            val chorus = peekText.chorus
+                            if (index == 0 && chorus != null) {
+                                Spacer(Modifier.height(verseGap))
+                                ChorusCard(
+                                    label = chorusLabelText,
+                                    lines = chorus,
+                                    text = lyricText,
+                                    accentColor = lyricAccentColor,
+                                    centered = isCenteredReader,
+                                    look = chorusLook,
+                                    onFold = null,
+                                )
+                            }
+                            Spacer(Modifier.height(verseGap))
+                        }
                     }
                 }
             }
