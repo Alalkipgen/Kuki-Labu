@@ -32,7 +32,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -77,6 +77,7 @@ import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SearchHit
+import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.FitChipRow
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
@@ -100,7 +101,6 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -110,8 +110,17 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The hits for one query + book filter, so the screen can tell a settled empty result from a pending one. */
-data class SearchOutcome(val query: String, val bookId: String?, val hits: List<SearchHit>)
+/**
+ * The hits for one query + book filter, so the screen can tell a settled
+ * empty result from a pending one, and the "did you mean" correction
+ * offered when a search finds nothing.
+ */
+data class SearchOutcome(
+    val query: String,
+    val bookId: String?,
+    val hits: List<SearchHit>,
+    val suggestion: String? = null,
+)
 
 class SearchViewModel(private val container: AppContainer) : ViewModel() {
     val query = MutableStateFlow("")
@@ -123,9 +132,6 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
     val recents: StateFlow<List<String>> = container.settingsStore.settings
         .map { it.recentSearches }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    /** A "did you mean" correction, offered only when a search finds nothing. */
-    val suggestion = MutableStateFlow<String?>(null)
 
     fun recordCurrentQuery() {
         val q = query.value
@@ -148,38 +154,38 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.settingsStore.restoreRecentSearches(previous) }
     }
 
-    /** The selected book chip, or null for all books; applied in SQL (see docs/DECISIONS.md). */
-    val bookFilter = MutableStateFlow<String?>(null)
+    private val resultsByBook = HashMap<String?, StateFlow<SearchOutcome>>()
+    private val openedByBook = HashMap<String?, StateFlow<List<HymnSummary>>>()
 
-    fun setBookFilter(bookId: String?) {
-        bookFilter.value = bookId
+    /**
+     * The hymns opened last (from History) within one book, null = every
+     * book: that filter's "Recently opened".
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun recentlyOpened(bookId: String?): StateFlow<List<HymnSummary>> = openedByBook.getOrPut(bookId) {
+        container.repository.historyKeys()
+            .map { keys -> keys.filter { bookId == null || it.bookId == bookId }.take(RECENTLY_OPENED) }
+            .distinctUntilChanged()
+            .mapLatest { container.repository.summariesForKeys(it) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     }
 
-    /** The hymns opened last (from History), within the selected book: "Recently opened" (D-42). */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val recentlyOpened: StateFlow<List<HymnSummary>> = combine(
-        container.repository.historyKeys(),
-        bookFilter,
-    ) { keys, book -> keys.filter { book == null || it.bookId == book }.take(RECENTLY_OPENED) }
-        .distinctUntilChanged()
-        .mapLatest { container.repository.summariesForKeys(it) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
+    /**
+     * The hits for the query within one book, null = every book; the book
+     * filter is applied in SQL (see docs/DECISIONS.md). Each filter's page
+     * has its own, searched only while that page is on screen (and its
+     * neighbour during a swipe).
+     */
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
-    val results: StateFlow<SearchOutcome> = combine(
-        query.debounce(120).distinctUntilChanged(),
-        bookFilter,
-    ) { q, book -> q to book }
-        .distinctUntilChanged()
-        // Ranking and snippet decoding are CPU work: keep them off the main thread.
-        .mapLatest { (q, book) -> SearchOutcome(q, book, withContext(Dispatchers.Default) { search(q, book) }) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchOutcome("", null, emptyList()))
+    fun results(bookId: String?): StateFlow<SearchOutcome> = resultsByBook.getOrPut(bookId) {
+        query.debounce(120).distinctUntilChanged()
+            // Ranking and snippet decoding are CPU work: keep them off the main thread.
+            .mapLatest { q -> withContext(Dispatchers.Default) { search(q, bookId) } }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchOutcome("", bookId, emptyList()))
+    }
 
-    private suspend fun search(q: String, bookFilter: String?): List<SearchHit> {
-        if (q.isBlank()) {
-            suggestion.value = null
-            return emptyList()
-        }
+    private suspend fun search(q: String, bookFilter: String?): SearchOutcome {
+        if (q.isBlank()) return SearchOutcome(q, bookFilter, emptyList())
         val repository = container.repository
         val hits = repository.search(q, bookFilter).toMutableList()
         val jump = NumberJump.parse(q)
@@ -216,14 +222,17 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         // because the words are split or joined differently.
         val found = hits.mapTo(HashSet()) { EntryKey(it.summary.bookId, it.summary.number) }
         hits += repository.searchIgnoringSpaces(q, bookFilter, found)
-        suggestion.value = if (hits.isEmpty() && jump == null) repository.didYouMean(q) else null
-        return hits
+        val suggestion = if (hits.isEmpty() && jump == null) repository.didYouMean(q) else null
+        return SearchOutcome(q, bookFilter, hits, suggestion)
     }
 
     companion object {
         const val RECENTLY_OPENED = 4
     }
 }
+
+/** The pages under the book chips, one per filter; UI tests swipe on it. */
+const val SEARCH_PAGER_TEST_TAG = "search_pager"
 
 /** The cleared recent searches, kept until Undo or the snackbar times out. */
 private data class UndoClear(val previous: List<String>, val id: Long = System.nanoTime())
@@ -232,14 +241,10 @@ private data class UndoClear(val previous: List<String>, val id: Long = System.n
 fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
     val query by vm.query.collectAsStateWithLifecycle()
-    val outcome by vm.results.collectAsStateWithLifecycle()
-    val suggestion by vm.suggestion.collectAsStateWithLifecycle()
     val recents by vm.recents.collectAsStateWithLifecycle()
-    val recentlyOpened by vm.recentlyOpened.collectAsStateWithLifecycle()
     val rawBooks by vm.books.collectAsStateWithLifecycle()
     val books = remember(rawBooks) { BookOrder.sorted(rawBooks) }
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(selectedBookFilter) { vm.setBookFilter(selectedBookFilter) }
     var undo by remember { mutableStateOf<UndoClear?>(null) }
 
     SearchContent(
@@ -248,10 +253,15 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
         books = books,
         selectedBook = selectedBookFilter,
         onSelectBook = { selectedBookFilter = it },
-        outcome = outcome,
-        suggestion = suggestion,
+        outcomeOf = { book ->
+            val outcome by vm.results(book).collectAsStateWithLifecycle()
+            outcome
+        },
         recents = recents,
-        recentlyOpened = recentlyOpened,
+        recentlyOpenedOf = { book ->
+            val opened by vm.recentlyOpened(book).collectAsStateWithLifecycle()
+            opened
+        },
         onOpen = { hymn, fromResults ->
             if (fromResults) vm.recordCurrentQuery()
             onOpenHymn(hymn.bookId, hymn.number)
@@ -272,7 +282,9 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
 /**
  * The Search screen's layout (D-42), stateless so it can be previewed
  * and screenshot-tested with plain data: big title, field, book chips,
- * then Recent + Recently opened before typing, or the grouped results.
+ * then one page per book filter — Recent + Recently opened before
+ * typing, or that filter's grouped results. A sideways swipe on the
+ * page changes the filter and the chips follow (see docs/DECISIONS.md).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -282,10 +294,9 @@ internal fun SearchContent(
     books: List<BookInfo>,
     selectedBook: String?,
     onSelectBook: (String?) -> Unit,
-    outcome: SearchOutcome,
-    suggestion: String?,
+    outcomeOf: @Composable (bookId: String?) -> SearchOutcome,
     recents: List<String>,
-    recentlyOpened: List<HymnSummary>,
+    recentlyOpenedOf: @Composable (bookId: String?) -> List<HymnSummary>,
     onOpen: (HymnSummary, Boolean) -> Unit,
     onRecordQuery: () -> Unit,
     onRemoveRecent: (String) -> Unit,
@@ -297,26 +308,11 @@ internal fun SearchContent(
 ) {
     val selectedBookFilter = selectedBook
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
-    // The repository already filters by book; this guard only hides
-    // results from the previous filter until the new search lands.
-    val results = remember(outcome, selectedBookFilter) {
-        if (selectedBookFilter == null) outcome.hits
-        else outcome.hits.filter { it.summary.bookId == selectedBookFilter }
-    }
-    val settled = outcome.query == query && outcome.bookId == selectedBookFilter
-    val groups = remember(results) { SearchGroups.of(results) }
-    var expanded by remember(query, selectedBookFilter) { mutableStateOf(emptySet<SearchGroup>()) }
-    val jump = remember(query) { NumberJump.parse(query) }
-    val tooShort = remember(query) { jump == null && Normalize.text(query, emptyMap()).length < 3 }
+    val filters = remember(books) { listOf<String?>(null) + books.map { it.id } }
+    // The selected filter's hits, for Search on the keyboard.
+    val results = outcomeOf(selectedBookFilter).hits
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-
-    val maxNumber = maxOf(
-        results.maxOfOrNull { it.summary.number } ?: 0,
-        recentlyOpened.maxOfOrNull { it.number } ?: 0,
-    )
-    val numberWidth = max(40.dp, rememberHymnNumberWidth(maxNumber))
-    val open = onOpen
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -343,132 +339,27 @@ internal fun SearchContent(
                 )
             }
 
-            val dock = LocalDockInset.current
-            LazyColumn(
+            CategoryPager(
+                categories = filters,
+                selected = selectedBook,
+                onSelect = onSelectBook,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .fadeBottom(dock + 46.dp),
-                contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = dock + 26.dp),
-            ) {
-                when {
-                    query.isBlank() -> {
-                        if (recents.isNotEmpty()) {
-                            item(key = "recent_header") {
-                                SectionHeader(
-                                    title = stringResource(R.string.search_recent_title),
-                                    action = stringResource(R.string.search_recent_clear),
-                                    onAction = onClearRecents,
-                                )
-                            }
-                            item(key = "recent_chips") {
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    recents.forEach { recent ->
-                                        RecentChip(
-                                            text = recent,
-                                            onClick = { onQueryChange(recent) },
-                                            onRemove = { onRemoveRecent(recent) },
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        if (recentlyOpened.isNotEmpty()) {
-                            item(key = "opened_header") {
-                                SectionHeader(title = stringResource(R.string.search_recent_opened))
-                            }
-                            itemsIndexed(recentlyOpened, key = { _, h -> "opened/${h.bookId}/${h.number}" }) { i, h ->
-                                RecentlyOpenedRow(
-                                    hymn = h,
-                                    bookTitle = bookTitles[h.bookId] ?: h.bookId,
-                                    position = PanelPosition.of(i, recentlyOpened.size),
-                                    numberWidth = numberWidth,
-                                    onClick = { open(h, false) },
-                                )
-                            }
-                        }
-                        if (recents.isEmpty() && recentlyOpened.isEmpty()) {
-                            item(key = "start_hint") { SearchMessage(stringResource(R.string.search_start_hint)) }
-                        }
-                    }
-
-                    tooShort -> item(key = "too_short") { SearchMessage(stringResource(R.string.search_keep_typing)) }
-
-                    results.isNotEmpty() -> {
-                        if (groups.all { it.first == SearchGroup.NO_SPACE }) {
-                            item(key = "no_space_note") { NoSpaceNote() }
-                        }
-                        groups.forEach { (group, rows) ->
-                            item(key = "group/$group") {
-                                val label = groupLabel(group)
-                                GroupHeader(
-                                    label = label,
-                                    count = rows.size,
-                                    spokenLabel = stringResource(R.string.search_group_count, label, rows.size),
-                                )
-                            }
-                            val visible = SearchGroups.visible(rows, group in expanded)
-                            itemsIndexed(
-                                visible,
-                                key = { _, h -> "$group/${h.summary.bookId}/${h.summary.number}" },
-                                contentType = { _, _ -> "result" },
-                            ) { i, hit ->
-                                SearchResultRow(
-                                    hit = hit,
-                                    group = group,
-                                    bookTitle = bookTitles[hit.summary.bookId] ?: hit.summary.bookId,
-                                    position = PanelPosition.of(i, visible.size),
-                                    numberWidth = numberWidth,
-                                    onClick = { open(hit.summary, true) },
-                                )
-                            }
-                            if (visible.size < rows.size) {
-                                item(key = "more/$group") {
-                                    ShowAllButton(
-                                        text = stringResource(R.string.search_show_all, rows.size),
-                                        onClick = { expanded = expanded + group },
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    settled -> {
-                        val s = suggestion
-                        if (s != null) {
-                            item(key = "did_you_mean") {
-                                Box(
-                                    Modifier
-                                        .padding(top = 12.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .clickable(role = Role.Button) { onQueryChange(s) }
-                                        .padding(horizontal = 10.dp, vertical = 12.dp),
-                                ) {
-                                    Text(
-                                        stringResource(R.string.search_did_you_mean, s),
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                            }
-                        }
-                        item(key = "no_matches") {
-                            val book = selectedBookFilter?.let { bookTitles[it] }
-                            SearchMessage(
-                                when {
-                                    jump != null && jump.bookCode == null && book != null ->
-                                        stringResource(R.string.search_no_number_in_book, jump.number, book)
-                                    jump != null && jump.bookCode == null -> stringResource(R.string.search_no_number, jump.number)
-                                    else -> stringResource(R.string.search_no_matches)
-                                },
-                            )
-                        }
-                    }
-                }
+                    .testTag(SEARCH_PAGER_TEST_TAG),
+            ) { filter ->
+                SearchPage(
+                    query = query,
+                    filter = filter,
+                    outcome = outcomeOf(filter),
+                    recents = recents,
+                    recentlyOpened = recentlyOpenedOf(filter),
+                    bookTitles = bookTitles,
+                    onQueryChange = onQueryChange,
+                    onOpen = onOpen,
+                    onRemoveRecent = onRemoveRecent,
+                    onClearRecents = onClearRecents,
+                )
             }
         }
 
@@ -483,6 +374,160 @@ internal fun SearchContent(
                     .align(Alignment.BottomCenter)
                     .padding(bottom = LocalDockInset.current),
             )
+        }
+    }
+}
+
+/** One book filter's page: Recent + Recently opened before typing, or that filter's grouped results. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SearchPage(
+    query: String,
+    filter: String?,
+    outcome: SearchOutcome,
+    recents: List<String>,
+    recentlyOpened: List<HymnSummary>,
+    bookTitles: Map<String, String>,
+    onQueryChange: (String) -> Unit,
+    onOpen: (HymnSummary, Boolean) -> Unit,
+    onRemoveRecent: (String) -> Unit,
+    onClearRecents: () -> Unit,
+) {
+    val results = outcome.hits
+    val settled = outcome.query == query
+    val groups = remember(results) { SearchGroups.of(results) }
+    var expanded by remember(query, filter) { mutableStateOf(emptySet<SearchGroup>()) }
+    val jump = remember(query) { NumberJump.parse(query) }
+    val tooShort = remember(query) { jump == null && Normalize.text(query, emptyMap()).length < 3 }
+    val maxNumber = maxOf(
+        results.maxOfOrNull { it.summary.number } ?: 0,
+        recentlyOpened.maxOfOrNull { it.number } ?: 0,
+    )
+    val numberWidth = max(40.dp, rememberHymnNumberWidth(maxNumber))
+    val dock = LocalDockInset.current
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .fadeBottom(dock + 46.dp),
+        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 2.dp, bottom = dock + 26.dp),
+    ) {
+        when {
+            query.isBlank() -> {
+                if (recents.isNotEmpty()) {
+                    item(key = "recent_header") {
+                        SectionHeader(
+                            title = stringResource(R.string.search_recent_title),
+                            action = stringResource(R.string.search_recent_clear),
+                            onAction = onClearRecents,
+                        )
+                    }
+                    item(key = "recent_chips") {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            recents.forEach { recent ->
+                                RecentChip(
+                                    text = recent,
+                                    onClick = { onQueryChange(recent) },
+                                    onRemove = { onRemoveRecent(recent) },
+                                )
+                            }
+                        }
+                    }
+                }
+                if (recentlyOpened.isNotEmpty()) {
+                    item(key = "opened_header") {
+                        SectionHeader(title = stringResource(R.string.search_recent_opened))
+                    }
+                    itemsIndexed(recentlyOpened, key = { _, h -> "opened/${h.bookId}/${h.number}" }) { i, h ->
+                        RecentlyOpenedRow(
+                            hymn = h,
+                            bookTitle = bookTitles[h.bookId] ?: h.bookId,
+                            position = PanelPosition.of(i, recentlyOpened.size),
+                            numberWidth = numberWidth,
+                            onClick = { onOpen(h, false) },
+                        )
+                    }
+                }
+                if (recents.isEmpty() && recentlyOpened.isEmpty()) {
+                    item(key = "start_hint") { SearchMessage(stringResource(R.string.search_start_hint)) }
+                }
+            }
+
+            tooShort -> item(key = "too_short") { SearchMessage(stringResource(R.string.search_keep_typing)) }
+
+            results.isNotEmpty() -> {
+                if (groups.all { it.first == SearchGroup.NO_SPACE }) {
+                    item(key = "no_space_note") { NoSpaceNote() }
+                }
+                groups.forEach { (group, rows) ->
+                    item(key = "group/$group") {
+                        val label = groupLabel(group)
+                        GroupHeader(
+                            label = label,
+                            count = rows.size,
+                            spokenLabel = stringResource(R.string.search_group_count, label, rows.size),
+                        )
+                    }
+                    val visible = SearchGroups.visible(rows, group in expanded)
+                    itemsIndexed(
+                        visible,
+                        key = { _, h -> "$group/${h.summary.bookId}/${h.summary.number}" },
+                        contentType = { _, _ -> "result" },
+                    ) { i, hit ->
+                        SearchResultRow(
+                            hit = hit,
+                            group = group,
+                            bookTitle = bookTitles[hit.summary.bookId] ?: hit.summary.bookId,
+                            position = PanelPosition.of(i, visible.size),
+                            numberWidth = numberWidth,
+                            onClick = { onOpen(hit.summary, true) },
+                        )
+                    }
+                    if (visible.size < rows.size) {
+                        item(key = "more/$group") {
+                            ShowAllButton(
+                                text = stringResource(R.string.search_show_all, rows.size),
+                                onClick = { expanded = expanded + group },
+                            )
+                        }
+                    }
+                }
+            }
+
+            settled -> {
+                val s = outcome.suggestion
+                if (s != null) {
+                    item(key = "did_you_mean") {
+                        Box(
+                            Modifier
+                                .padding(top = 12.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button) { onQueryChange(s) }
+                                .padding(horizontal = 10.dp, vertical = 12.dp),
+                        ) {
+                            Text(
+                                stringResource(R.string.search_did_you_mean, s),
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                }
+                item(key = "no_matches") {
+                    val book = filter?.let { bookTitles[it] }
+                    SearchMessage(
+                        when {
+                            jump != null && jump.bookCode == null && book != null ->
+                                stringResource(R.string.search_no_number_in_book, jump.number, book)
+                            jump != null && jump.bookCode == null -> stringResource(R.string.search_no_number, jump.number)
+                            else -> stringResource(R.string.search_no_matches)
+                        },
+                    )
+                }
+            }
         }
     }
 }

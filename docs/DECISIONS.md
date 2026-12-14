@@ -1104,3 +1104,22 @@ docs/PLAN.md §2.
   still loading the Library stays blank instead of flashing "no
   books". Test: `LibraryScrollTest` swipes to Ladeilhen and back,
   the tab following, Houbungla still at its last hymn.
+- **D-70 (2026-12-14)** Swipe between Search filters and Saved tabs,
+  the rest of the owner's sideways-swipe request (D-69). Search: each
+  book filter — All, Houbungla, Ladeilhen, Lachom — is a page of the
+  same `CategoryPager`, under the field and the chips. Each page asks
+  for its own results and its own Recently opened, so the page swiped
+  in shows that filter's hits rather than the old filter's; only the
+  pages being composed run a search, and the selected filter's hits
+  still decide whether Search on the keyboard records the query. The
+  did-you-mean correction now travels with the results it belongs to
+  instead of in a separate value. Saved: Favourites, Setlists and
+  History are the three pages; the tab bar slides to the page swiped
+  to. An open setlist stays open on its page, Back and a second tap on
+  Setlists still return to all setlists, and a setlist row's drag
+  handle keeps its drag (it takes the touch before the pager can).
+  As in the Library, a tap on a chip or tab slides there (jumps with
+  Remove animations on) and a swipe selects only once the pager
+  rests. Test: `CategorySwipeTest` swipes Search from All to
+  Houbungla and back, and Saved from Favourites to History and back,
+  the chip or tab following each time, then taps one.
