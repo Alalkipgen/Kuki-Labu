@@ -30,11 +30,13 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
-- **Library (Home):** book tabs on top, names only (14 sp SemiBold,
-  growing with the font size only up to 1.15×; at least 6 dp each
-  side of a label, then the track scrolls sideways — D-54) and pinned; a Continue card ("Continue · #93"
+- **Library (Home):** book tabs on top, names only (a 44 dp track,
+  14 sp SemiBold growing with the font size only up to 1.15×; at
+  least 6 dp each side of a label, then the track scrolls sideways —
+  D-54) and pinned; a Continue card ("Continue · #93"
   + title) for the last hymn read; **"All hymns 517"** (20 sp bold,
-  the count 16 sp muted) with a compact 1–9 | A–Z toggle; the hymns
+  the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
+  (label capped at 1.15×, D-54); the hymns
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
   at least 52 dp tall, inset dividers, no chevron (D-39). A round
@@ -62,8 +64,9 @@ a setlist, prev/next follow the setlist's play order instead.
   header** has three styles (Customize ›
   Lyrics, or Aa): **Compact** (default) — the number in the top bar,
   then a row with the book in spaced capitals and the sol-fa chip
-  (an outlined "♪ Doh is C · m" at the row's end, 12.5 sp SemiBold —
-  14 sp in Roomy — with a quiet 25 % outline, D-54), the big title and
+  (an outlined "♪ Doh is C · m" at the row's end, 32 dp, 12.5 sp
+  SemiBold capped at 1.15× — 34 dp and 13.5 sp in Roomy — with a quiet
+  25 % outline, D-54), the big title and
   the tune/meter/scripture line; **Roomy** ("More space"; called
   Comfortable before D-53) — the same with the sol-fa chip on its own
   line under the meta; **Classic** — a big accent number with the
@@ -110,8 +113,9 @@ a setlist, prev/next follow the setlist's play order instead.
   stops the run (D-53).
   Focus mode leaves only a 44 dp ⤡ at bottom right (16 dp in, above
   the navigation bar), which fades to 40 % after 3 s and comes back
-  on any tap; the lyrics keep 80 dp clear under their last line
-  (D-54). A setlist run shows
+  on any tap; the lyrics keep 80 dp clear under their last line, and
+  with the top bar gone the book label leads with the number,
+  "2 · HOUBUNGLA" (Compact and Roomy; D-54). A setlist run shows
   "Sunday Service · 2 of 5 · Exit" above the header and, after the
   source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
   Next ›" (on the last hymn "Setlist finished · Done"). Long-press a

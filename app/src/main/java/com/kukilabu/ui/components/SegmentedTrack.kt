@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,10 +51,12 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  * sideways as a last resort (four segments on a small phone at a large
  * font scale).
  *
- * [large] is the size of the Library's book tabs: 14 sp SemiBold
- * labels that grow with the font size only up to [ChipMaxFontScale],
- * and at least 6 dp each side of a label before the track scrolls (see
- * docs/DECISIONS.md). [small] is the quieter size of
+ * [large] is the size of the Library's book tabs: 40 dp segments (a
+ * 44 dp track) with 14 sp SemiBold labels that grow with the font size
+ * only up to [ChipMaxFontScale], and at least 6 dp each side of a label
+ * before the track scrolls; [compact] (the 1–9 | A–Z toggle) is 34 dp
+ * with its label capped the same way (see docs/DECISIONS.md). [small]
+ * is the quieter size of
  * the book tabs inside the Jump to sheet. [verticalPadding] overrides
  * the segment height (the sheet's # Number | A Letter tabs).
  * [fillWidth] = false sizes the track to its segments instead of the
@@ -94,7 +98,16 @@ fun <T> StyledSegmentedTrack(
     val labelSize = when {
         large -> cappedFontSize(14.sp)
         small -> 14.sp
+        compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
+    }
+    // The book tabs and the 1–9 | A–Z toggle have a fixed height: their
+    // labels are capped, so a tight line height always fits.
+    val fixedHeight: Dp? = when {
+        verticalPadding != null -> null
+        large -> 40.dp
+        compact -> 34.dp
+        else -> null
     }
     val boldLabels = large || small
     val scroll = rememberScrollState()
@@ -146,7 +159,10 @@ fun <T> StyledSegmentedTrack(
                                     if (description != null) Modifier.semantics { contentDescription = description }
                                     else Modifier,
                                 )
-                                .padding(vertical = verticalPad),
+                                .then(
+                                    if (fixedHeight != null) Modifier.height(fixedHeight)
+                                    else Modifier.padding(vertical = verticalPad),
+                                ),
                             contentAlignment = Alignment.Center,
                         ) {
                             Row(
@@ -156,6 +172,7 @@ fun <T> StyledSegmentedTrack(
                                 Text(
                                     text = labelOf(option),
                                     fontSize = labelSize,
+                                    lineHeight = if (fixedHeight != null) labelSize * 1.2f else TextUnit.Unspecified,
                                     fontWeight = when {
                                         large -> FontWeight.SemiBold
                                         isSelected || boldLabels -> FontWeight.Bold

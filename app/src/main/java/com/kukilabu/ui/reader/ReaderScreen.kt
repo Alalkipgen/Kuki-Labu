@@ -805,6 +805,7 @@ fun ReaderScreen(
                             numberLabel = numberGoToLabel,
                             onNumberClick = openNumberPad,
                             onTitleBottom = { titleBottomPx = it },
+                            showNumber = focusMode,
                         )
                     }
 
