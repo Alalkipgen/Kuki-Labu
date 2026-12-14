@@ -988,4 +988,10 @@ docs/PLAN.md §2.
   scale is replaced by the test. Its first run found one clipped
   text: the top bar's "Aa" (18 sp in the 46 dp circle) spilled out at
   200%. "Aa" is that button's icon, so it is now 18 dp, fixed like the
-  icons beside it and the verse number in its disc.
+  icons beside it and the verse number in its disc. The two long
+  reader tests (this one and `ReaderSetlistAdvanceTest`) also get a
+  4 min JUnit `Timeout` that reports the stuck thread: the API 24
+  emulator job sat until its 30 min limit more than once with no
+  clue which test was waiting. The auto-advance test now clears an
+  untaken hand-off when it ends, so a failure there cannot start a
+  later test's hymn scrolling by itself.

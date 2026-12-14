@@ -26,11 +26,13 @@ import com.kukilabu.ui.reader.READER_DOCK_TEST_TAG
 import com.kukilabu.ui.reader.READER_END_TEST_TAG
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 
 /**
@@ -42,8 +44,16 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ReaderFontScaleTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
     val composeRule = createAndroidComposeRule<ComponentActivity>()
+
+    // A stuck wait fails this test with the stuck thread's stack instead
+    // of holding the whole emulator job until CI gives up.
+    @get:Rule(order = 1)
+    val timeout: Timeout = Timeout.builder()
+        .withTimeout(4L, TimeUnit.MINUTES)
+        .withLookingForStuckThread(true)
+        .build()
 
     @Test
     fun maxTextAtDoubleFontScaleWrapsWithoutClipping() {
