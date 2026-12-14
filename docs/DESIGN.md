@@ -164,7 +164,10 @@ a setlist, prev/next follow the setlist's play order instead.
   out as equal side padding, so the row starts and ends on the same
   14 dp lines (D-54). Only when 8 dp a side does not fit does the row
   scroll, fading out over 44 dp on a side it can still scroll to
-  (D-52).
+  (D-52). Each chip is a page: a sideways swipe below the chips
+  moves to the next or previous filter and the chip follows; a tap
+  on a chip slides there, so the chip and the page always agree
+  (D-70).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
   **Recently opened** (the last four hymns from History; the book
   under each title, 13.5 sp muted). Results as
@@ -179,7 +182,9 @@ a setlist, prev/next follow the setlist's play order instead.
 - **Saved:** big "Saved" title; underline tabs Favourites |
   Setlists | History (three equal 50 dp tabs, the selected one
   accent bold over a 3 dp bar under its label, on a faint divider —
-  D-52; collections were folded into setlists). Favourites and
+  D-52; collections were folded into setlists). Each tab is a page:
+  a sideways swipe below the tabs moves to the next or previous tab
+  and the bar follows; a tap still slides there (D-70). Favourites and
   History share the Search panel rows and soft book chips (All ·
   Houbungla · Ladeilhen · Lachom); favourites in book + number
   order, the heart removes with Undo, and a tip card ("♡ Tip: tap
