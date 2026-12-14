@@ -60,7 +60,7 @@ jobs:
           FONT_SCALES: "1.0"
           TOUR_STYLE: ${{ inputs.style }}
           # SAMPLE BRANCH: the Step 2 design samples, font scales set per test.
-          TOUR_CLASS: "com.kukilabu.ui.DesignSamples#q4x_0_today_fs10,com.kukilabu.ui.DesignSamples#q4x_A_shared_button_fs10,com.kukilabu.ui.DesignSamples#q4x_B_shared_no_close_fs10,com.kukilabu.ui.DesignSamples#q4x_0_today_fs20,com.kukilabu.ui.DesignSamples#q4x_A_shared_button_fs20,com.kukilabu.ui.DesignSamples#q4x_B_shared_no_close_fs20,com.kukilabu.ui.DesignSamples#q5x_A_plain_fs10,com.kukilabu.ui.DesignSamples#q5x_B_frosted_text_fs10,com.kukilabu.ui.DesignSamples#q5x_C_frosted_pills_fs10,com.kukilabu.ui.DesignSamples#q5x_A_plain_fs20,com.kukilabu.ui.DesignSamples#q5x_B_frosted_text_fs20,com.kukilabu.ui.DesignSamples#q5x_C_frosted_pills_fs20"
+          TOUR_CLASS: "com.kukilabu.ui.DesignSamples#q5x_A_plain_fs10,com.kukilabu.ui.DesignSamples#q5x_B_frosted_text_fs10,com.kukilabu.ui.DesignSamples#q5x_C_frosted_pills_fs10,com.kukilabu.ui.DesignSamples#q5x_A_plain_fs20,com.kukilabu.ui.DesignSamples#q5x_B_frosted_text_fs20,com.kukilabu.ui.DesignSamples#q5x_C_frosted_pills_fs20"
         with:
           api-level: 36
           target: google_apis
