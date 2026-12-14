@@ -345,8 +345,10 @@ fun SettingsScreen(
         SettingsPopup.AUTO_SCROLL -> AutoScrollSheet(
             durationSec = settings.autoScrollDurationSec,
             delaySec = delaySec,
+            setlistAutoAdvance = settings.setlistAutoAdvance,
             onDuration = { sec -> scope.launch { store.setAutoScrollDurationSec(sec) } },
             onDelay = { sec -> scope.launch { store.setAutoScrollDelaySec(sec) } },
+            onSetlistAutoAdvance = { on -> scope.launch { store.setSetlistAutoAdvance(on) } },
             onDismiss = dismiss,
         )
         SettingsPopup.UPDATES -> AppUpdateSheet(

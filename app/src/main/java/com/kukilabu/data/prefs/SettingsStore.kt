@@ -115,6 +115,12 @@ data class UserSettings(
     val autoScrollDelaySec: Int = 0,
     /** Per-song saved auto-scroll durations keyed by `bookId:number`. */
     val perSongAutoScrollSec: Map<String, Int> = emptyMap(),
+    /**
+     * Playing a setlist: when auto-scroll reaches the end of a hymn, count
+     * down (one more screen at the same pace) and open the next one, with
+     * auto-scroll running (D-62). Opt-in.
+     */
+    val setlistAutoAdvance: Boolean = false,
     /** User-created collections / mood tags. */
     val collections: List<SongCollection> = emptyList(),
     /** Layer 2: User-customized UI variant overrides layered on top of [uiStyle]. */
@@ -166,6 +172,7 @@ class SettingsStore(private val context: Context) {
         val autoScrollDurationSec = intPreferencesKey("auto_scroll_duration_sec")
         val autoScrollDelaySec = intPreferencesKey("auto_scroll_delay_sec")
         val perSongAutoScroll = stringPreferencesKey("per_song_auto_scroll")
+        val setlistAutoAdvance = booleanPreferencesKey("setlist_auto_advance")
         val collections = stringPreferencesKey("collections")
         val collectionsMoved = booleanPreferencesKey("collections_moved_to_setlists")
         val variantOverrides = stringPreferencesKey("ui_variant_overrides")
@@ -190,6 +197,7 @@ class SettingsStore(private val context: Context) {
             autoScrollDurationSec,
             autoScrollDelaySec,
             perSongAutoScroll,
+            setlistAutoAdvance,
             variantOverrides,
             lyricCardStyle,
             lyricCardAspect,
@@ -221,6 +229,7 @@ class SettingsStore(private val context: Context) {
             ),
             autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 0),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
+            setlistAutoAdvance = p[Keys.setlistAutoAdvance] ?: false,
             collections = CollectionsCodec.parse(p[Keys.collections]),
             variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
             savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),
@@ -347,6 +356,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setHapticsEnabled(on: Boolean) =
         context.dataStore.edit { it[Keys.haptics] = on }
+
+    suspend fun setSetlistAutoAdvance(on: Boolean) =
+        context.dataStore.edit { it[Keys.setlistAutoAdvance] = on }
 
     suspend fun setLineHeightStep(step: Int) =
         context.dataStore.edit { it[Keys.lineHeightStep] = step.coerceIn(0, 2) }

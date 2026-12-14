@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.theme.LocalAppIcons
 
 /**
@@ -92,7 +93,23 @@ internal fun SetlistBanner(
 }
 
 /**
- * The card after the source line in a setlist run: "Next in setlist"
+ * The hand-off for setlist auto-advance (D-62): the hymn that should start
+ * auto-scrolling when it opens. Set just before the next hymn is opened,
+ * taken once by that hymn's lyrics page.
+ */
+internal object SetlistAutoAdvance {
+    @Volatile
+    var pending: EntryKey? = null
+
+    fun consume(key: EntryKey): Boolean {
+        if (pending != key) return false
+        pending = null
+        return true
+    }
+}
+
+/**
+ * The card at the end of the lyrics in a setlist run: "Next in setlist"
  * with the next hymn and Next ›, or "Setlist finished" and Done on the last one.
  */
 @Composable

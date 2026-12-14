@@ -25,6 +25,21 @@ object AutoScrollMath {
     fun reducedMotionJump(owedPx: Float, jumpPx: Float): Float =
         if (owedPx > 0f && owedPx >= jumpPx) owedPx else 0f
 
+    /** The shortest wait before setlist auto-advance opens the next hymn. */
+    const val MIN_SETLIST_ADVANCE_SEC = 5
+    const val MAX_SETLIST_ADVANCE_SEC = 120
+
+    /**
+     * Setlist auto-advance (D-62): when a run reaches the end, the last
+     * screen of lyrics is still to be sung. Wait as long as one more screen
+     * would take at the run's pace, at least [MIN_SETLIST_ADVANCE_SEC].
+     */
+    fun setlistAdvanceHoldSec(viewportPx: Float, pxPerSec: Float): Int {
+        if (pxPerSec <= 0f || viewportPx <= 0f) return MIN_SETLIST_ADVANCE_SEC
+        val sec = Math.round(viewportPx / pxPerSec)
+        return sec.coerceIn(MIN_SETLIST_ADVANCE_SEC, MAX_SETLIST_ADVANCE_SEC)
+    }
+
     fun clampDurationSec(seconds: Int): Int = seconds.coerceIn(MIN_DURATION_SEC, MAX_DURATION_SEC)
 
     fun clampDelaySec(seconds: Int): Int = seconds.coerceIn(0, 30)
