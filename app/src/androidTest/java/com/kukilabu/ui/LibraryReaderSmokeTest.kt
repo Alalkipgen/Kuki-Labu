@@ -2,6 +2,7 @@ package com.kukilabu.ui
 
 import android.os.SystemClock
 import android.view.KeyEvent
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -61,10 +62,7 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Share hymn"), TIMEOUT_MS)
         composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
-        pressBack()
-        composeRule.waitUntil(TIMEOUT_MS) {
-            composeRule.onAllNodesWithContentDescription("Share hymn").fetchSemanticsNodes().isEmpty()
-        }
+        closeMenuWithBack()
 
         // Favourite it. The app's user.db persists across runs on a
         // reused emulator, so start from whichever state the heart is
@@ -130,6 +128,30 @@ class LibraryReaderSmokeTest {
     /** A Library list row (not the Continue card or a recent chip) showing [title]. */
     private fun libraryRow(title: String) = hasText(title) and hasTestTag(HYMN_ROW_TEST_TAG)
 
+    private fun menuClosed() =
+        composeRule.onAllNodesWithContentDescription("Share hymn").fetchSemanticsNodes().isEmpty()
+
+    /**
+     * Closes the More options sheet with system Back. A Back sent while
+     * the sheet's window is still taking focus can be lost (the system
+     * hands it to a window that is already going away), so while the
+     * sheet is still open after a short wait, Back is sent again — never
+     * once it has closed, which would leave the lyrics page instead.
+     */
+    private fun closeMenuWithBack() {
+        repeat(BACK_ATTEMPTS) {
+            if (menuClosed()) return
+            pressBack()
+            try {
+                composeRule.waitUntil(BACK_WAIT_MS) { menuClosed() }
+                return
+            } catch (stillOpen: ComposeTimeoutException) {
+                // Still open: that Back was lost; send another.
+            }
+        }
+        composeRule.waitUntil(TIMEOUT_MS) { menuClosed() }
+    }
+
     /**
      * System Back, through UiAutomation. Instrumentation's own key
      * injection is refused on the API 24 emulator while a popup's window
@@ -150,6 +172,8 @@ class LibraryReaderSmokeTest {
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        const val BACK_ATTEMPTS = 4
+        const val BACK_WAIT_MS = 3_000L
         const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
