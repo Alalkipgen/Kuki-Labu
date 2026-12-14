@@ -490,46 +490,50 @@ internal fun NumberFab(alpha: Boolean, onClick: () -> Unit, modifier: Modifier =
     }
     val label = stringResource(if (alpha) R.string.jump_letter_cd else R.string.jump_number_cd)
     val glyph = with(LocalDensity.current) { 24.dp.toSp() }
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(label, fontSize = 13.sp) } },
-        state = rememberTooltipState(),
-        modifier = modifier,
-    ) {
-        Box {
-            if (style.brutalShadow != null) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .offset(x = 4.dp, y = 4.dp)
-                        .clip(shape)
-                        .background(style.brutalShadow),
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .then(if (style.brutalShadow == null) Modifier.shadow(10.dp, shape) else Modifier)
-                    .clip(shape)
-                    .background(style.pillActiveBg)
-                    .then(
-                        if (style.surfaceKind == SurfaceKind.BRUTAL) Modifier.border(2.dp, style.cardBorder, shape)
-                        else Modifier,
+    // The caller's modifier (its .align in the screen's Box) goes on this
+    // outer Box: TooltipBox wraps its modifier in a Box of its own, where
+    // an alignment is lost and the button ended up top left.
+    Box(modifier) {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+            tooltip = { PlainTooltip { Text(label, fontSize = 13.sp) } },
+            state = rememberTooltipState(),
+        ) {
+            Box {
+                if (style.brutalShadow != null) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .offset(x = 4.dp, y = 4.dp)
+                            .clip(shape)
+                            .background(style.brutalShadow),
                     )
-                    .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
-                    .semantics { contentDescription = label }
-                    .testTag(NUMBER_FAB_TEST_TAG),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = if (alpha) "A" else "#",
-                    fontSize = glyph,
-                    lineHeight = glyph,
-                    fontWeight = FontWeight.Bold,
-                    color = style.pillActiveText,
-                    maxLines = 1,
-                    modifier = Modifier.clearAndSetSemantics { },
-                )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .then(if (style.brutalShadow == null) Modifier.shadow(10.dp, shape) else Modifier)
+                        .clip(shape)
+                        .background(style.pillActiveBg)
+                        .then(
+                            if (style.surfaceKind == SurfaceKind.BRUTAL) Modifier.border(2.dp, style.cardBorder, shape)
+                            else Modifier,
+                        )
+                        .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+                        .semantics { contentDescription = label }
+                        .testTag(NUMBER_FAB_TEST_TAG),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = if (alpha) "A" else "#",
+                        fontSize = glyph,
+                        lineHeight = glyph,
+                        fontWeight = FontWeight.Bold,
+                        color = style.pillActiveText,
+                        maxLines = 1,
+                        modifier = Modifier.clearAndSetSemantics { },
+                    )
+                }
             }
         }
     }

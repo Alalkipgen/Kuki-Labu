@@ -152,6 +152,7 @@ fun SettingsScreen(
     settings: UserSettings,
     onOpenTheme: () -> Unit = {},
     onOpenBook: (bookId: String) -> Unit = {},
+    onOpenCustomizer: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val store = container.settingsStore
@@ -201,6 +202,18 @@ fun SettingsScreen(
                         value = settings.uiStyle.label,
                         onClick = onOpenTheme,
                         leading = { IconTile(Icons.Rounded.Palette) },
+                    )
+                    RowDivider()
+                    // One tap from Settings; Theme keeps its Customize card too.
+                    SettingsRow(
+                        title = stringResource(R.string.settings_customize_theme),
+                        onClick = onOpenCustomizer,
+                        leading = { IconTile(icons.tune) },
+                        trailing = if (settings.variantOverrides.hasCustomizations()) {
+                            { StyledValuePill(stringResource(R.string.settings_custom_badge)) }
+                        } else {
+                            null
+                        },
                     )
                     RowDivider()
                     SettingsRow(

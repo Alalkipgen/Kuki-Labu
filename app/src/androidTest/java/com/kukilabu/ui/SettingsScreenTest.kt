@@ -146,6 +146,19 @@ class SettingsScreenTest {
         }
     }
 
+    @Test
+    fun customizeThemeRowSitsUnderThemeAndOpensTheCustomizer() {
+        openSettings()
+        val theme = composeRule.onNodeWithText(THEME).fetchSemanticsNode().boundsInRoot
+        val customize = composeRule.onNodeWithText(CUSTOMIZE_THEME).fetchSemanticsNode().boundsInRoot
+        val font = composeRule.onNodeWithText(FONT).fetchSemanticsNode().boundsInRoot
+        // Appearance reads Theme → Customize theme → Font.
+        assertTrue(theme.top < customize.top && customize.top < font.top)
+
+        composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+    }
+
     private fun openSettings() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Settings").performClick()
@@ -159,6 +172,10 @@ class SettingsScreenTest {
         const val RESET_BUTTON = "Reset to default"
         const val RESET_PROMISE = "Your favourites, setlists and history stay."
         const val RESET_ACTION = "Reset"
+        const val THEME = "Theme"
+        const val CUSTOMIZE_THEME = "Customize theme"
+        const val FONT = "Font"
+        const val CUSTOMIZER_TITLE = "Style Customizer"
         const val TEXT_SPACING = "Text & spacing"
         const val LINE_SPACING = "Line spacing"
         const val AUTO_SCROLL = "Auto-scroll"

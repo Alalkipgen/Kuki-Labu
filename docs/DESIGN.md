@@ -30,11 +30,13 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
-- **Library (Home):** book tabs on top, names only (15.5 sp bold,
-  at least 12 dp each side of a label; the track scrolls sideways
-  rather than squeeze) and pinned; a Continue card ("Continue · #93"
+- **Library (Home):** book tabs on top, names only (a 44 dp track,
+  14 sp SemiBold growing with the font size only up to 1.15×; at
+  least 6 dp each side of a label, then the track scrolls sideways —
+  D-54) and pinned; a Continue card ("Continue · #93"
   + title) for the last hymn read; **"All hymns 517"** (20 sp bold,
-  the count 16 sp muted) with a compact 1–9 | A–Z toggle; the hymns
+  the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
+  (label capped at 1.15×, D-54); the hymns
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
   at least 52 dp tall, inset dividers, no chevron (D-39). A round
@@ -62,7 +64,9 @@ a setlist, prev/next follow the setlist's play order instead.
   header** has three styles (Customize ›
   Lyrics, or Aa): **Compact** (default) — the number in the top bar,
   then a row with the book in spaced capitals and the sol-fa chip
-  (an outlined "♪ Doh is C · m" at the row's end), the big title and
+  (an outlined "♪ Doh is C · m" at the row's end, 32 dp, 12.5 sp
+  SemiBold capped at 1.15× — 34 dp and 13.5 sp in Roomy — with a quiet
+  25 % outline, D-54), the big title and
   the tune/meter/scripture line; **Roomy** ("More space"; called
   Comfortable before D-53) — the same with the sol-fa chip on its own
   line under the meta; **Classic** — a big accent number with the
@@ -89,8 +93,9 @@ a setlist, prev/next follow the setlist's play order instead.
   size; a line that wraps hangs 0.6 em in. In the default layout
   each verse starts with a soft 24 dp accent number (TalkBack
   "Verse 2"); stanzas are 1.15 × the text size apart. The chorus is
-  a tinted band with ⟳ in the number column and a small "CHORUS"
-  label (an icon as well as colour). When the text repeats it after
+  a light tinted band with a 4 dp accent bar down its start edge, 🔁
+  (Repeat) in the number column and a small "CHORUS" label (an icon
+  as well as colour; D-54). When the text repeats it after
   each verse, only the first is in full: the repeats fold to a 48 dp
   band "Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
   opens in place and folds back with ⌃; Aa › "Repeat chorus in
@@ -106,7 +111,11 @@ a setlist, prev/next follow the setlist's play order instead.
   on screen; a touch or a drag pauses it and the dock reads ‹ ·
   ▶ Resume · › · × under "Paused · 1:38 left" — ♥ steps aside and ×
   stops the run (D-53).
-  Focus mode leaves only a 44 dp ⤡ at top right. A setlist run shows
+  Focus mode leaves only a 44 dp ⤡ at bottom right (16 dp in, above
+  the navigation bar), which fades to 40 % after 3 s and comes back
+  on any tap; the lyrics keep 80 dp clear under their last line, and
+  with the top bar gone the book label leads with the number,
+  "2 · HOUBUNGLA" (Compact and Roomy; D-54). A setlist run shows
   "Sunday Service · 2 of 5 · Exit" above the header and, after the
   source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
   Next ›" (on the last hymn "Setlist finished · Done"). Long-press a
@@ -124,10 +133,13 @@ a setlist, prev/next follow the setlist's play order instead.
   the sol-fa pill and a small "Kuki Labu" wordmark (D-47, D-48).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
   or lyric line") with a round clear button; book chips All ·
-  Houbungla · Ladeilhen · Lachom that fit on one line on a 360 dp
-  phone (the padding shrinks; they scroll only at large font sizes).
-  The chip row runs to the screen edges (14 dp inside its scroll)
-  and fades out over 44 dp on a side it can still scroll to (D-52).
+  Houbungla · Ladeilhen · Lachom (34 dp, 13.5 sp, 6 dp apart, text
+  growing only up to 1.15×) exactly as wide as the field and the
+  cards: each chip keeps its text width and the spare room is shared
+  out as equal side padding, so the row starts and ends on the same
+  14 dp lines (D-54). Only when 8 dp a side does not fit does the row
+  scroll, fading out over 44 dp on a side it can still scroll to
+  (D-52).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
   **Recently opened** (the last four hymns from History; the book
   under each title, 13.5 sp muted). Results as
@@ -162,7 +174,9 @@ a setlist, prev/next follow the setlist's play order instead.
   scroll) and a live **Preview** of a hymn line in the chosen font,
   size and line spacing (with a "Sol-fa: …" line when Show sol-fa is
   on, and "Font · 16 sp · 1.5×" under it). Groups: Appearance (Theme
-  → style grid with Customize first · Font → font sheet), Reading
+  → style grid with Customize first · Customize theme → the Style
+  Customizer, with a "Custom" pill once something is changed (D-54) ·
+  Font → font sheet), Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
   1.5× · 1.8×; Auto-scroll → sheet: default duration −/m:ss/+ over a
