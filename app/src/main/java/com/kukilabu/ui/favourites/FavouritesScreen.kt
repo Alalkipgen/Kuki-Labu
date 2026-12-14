@@ -102,6 +102,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.components.rememberAppHaptics
 
 /** One History row: the hymn, when it was last opened, and its summary (null once withdrawn from the book). */
 data class HistoryRow(val item: HistoryItem, val summary: HymnSummary?)
@@ -213,6 +214,7 @@ fun FavouritesScreen(
     var historyBook by rememberSaveable { mutableStateOf<String?>(null) }
     var openSetlistId by rememberSaveable { mutableStateOf<Long?>(null) }
     var undo by remember { mutableStateOf<SavedUndo?>(null) }
+    val haptics = rememberAppHaptics()
 
     BackHandler(enabled = segment == SavedSegment.SETLISTS && openSetlistId != null) {
         openSetlistId = null
@@ -241,6 +243,7 @@ fun FavouritesScreen(
                     onSelectBook = { favouritesBook = it },
                     onOpen = { onOpenHymn(it.bookId, it.number) },
                     onRemove = { key ->
+                        haptics.toggle(false)
                         vm.removeFavourite(key)
                         undo = SavedUndo.Favourite(key)
                     },
@@ -323,6 +326,7 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
     val accent = MaterialTheme.colorScheme.primary
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val divider = muted.copy(alpha = 0.18f)
+    val haptics = rememberAppHaptics()
     val measurer = rememberTextMeasurer()
     val baseStyle = LocalTextStyle.current
     val density = LocalDensity.current
@@ -354,7 +358,14 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 50.dp)
-                        .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(segment) }),
+                        .selectable(
+                            selected = isSelected,
+                            role = Role.Tab,
+                            onClick = {
+                                if (!isSelected) haptics.segment()
+                                onSelect(segment)
+                            },
+                        ),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

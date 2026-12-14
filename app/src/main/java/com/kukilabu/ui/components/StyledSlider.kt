@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -63,6 +65,20 @@ fun StyledSlider(
     val currentSteps by rememberUpdatedState(steps)
     var widthPx by remember { mutableFloatStateOf(1f) }
 
+    // A tick each time the value moves under the finger (D-56). Callers
+    // snap to whole steps (1 sp, 10 s, 2 dp) and hand the value back, so
+    // it only changes at a step.
+    val haptics = rememberAppHaptics()
+    val currentHaptics by rememberUpdatedState(haptics)
+    var dragging by remember { mutableStateOf(false) }
+    var tickedValue by remember { mutableFloatStateOf(value) }
+    LaunchedEffect(value) {
+        if (value != tickedValue) {
+            if (dragging) currentHaptics.step()
+            tickedValue = value
+        }
+    }
+
     val span = (valueRange.endInclusive - valueRange.start).coerceAtLeast(0.0001f)
     val fraction = ((value - valueRange.start) / span).coerceIn(0f, 1f)
 
@@ -89,14 +105,22 @@ fun StyledSlider(
             .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
             .pointerInput(Unit) {
                 detectTapGestures { offset ->
+                    currentHaptics.step()
                     currentOnValueChange(mapOffsetToValue(offset.x))
                     currentOnFinished?.invoke()
                 }
             }
             .pointerInput(Unit) {
                 detectHorizontalDragGestures(
-                    onDragEnd = { currentOnFinished?.invoke() },
-                    onDragCancel = { currentOnFinished?.invoke() },
+                    onDragStart = { dragging = true },
+                    onDragEnd = {
+                        dragging = false
+                        currentOnFinished?.invoke()
+                    },
+                    onDragCancel = {
+                        dragging = false
+                        currentOnFinished?.invoke()
+                    },
                 ) { change, _ ->
                     change.consume()
                     currentOnValueChange(mapOffsetToValue(change.position.x))
