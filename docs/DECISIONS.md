@@ -975,3 +975,14 @@ docs/PLAN.md §2.
   pauses the new run before it ends. The
   ui-tests jobs now stop after 30 min (`timeout-minutes`) instead of
   GitHub's 6 h default.
+
+- **D-63 (2026-12-14)** The reader's largest text is tested: the
+  last open item of the original harness list that the app can
+  already meet. `ReaderFontScaleTest` (instrumented, API 24 and 36)
+  opens Houbungla 2 at the 40 sp maximum with the system font scale
+  overridden to 200% (`DeviceConfigurationOverride.FontScale`), then
+  checks, at the top of the hymn and after scrolling to its end, that
+  every wrapping lyric text lays out without visual overflow and
+  inside the screen's width, and that the top bar's number and the
+  dock stay on screen. DESIGN.md's "not yet armed" note on the reader
+  scale is replaced by the test.

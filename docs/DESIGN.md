@@ -254,8 +254,10 @@ user-selectable, live preview in Settings), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
 control in Settings → Text & spacing), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
 respects system font scale up to 200% without clipping — verified by
-the reader UI test in docs/HARNESS.md (a Phase 2 task; not yet
-armed).
+`ReaderFontScaleTest` (docs/HARNESS.md): at the 40 sp maximum with
+the font scale at 200%, every lyric line wraps inside the screen at
+the top and the end of a hymn, and the top bar's number and the dock
+stay on screen (D-63).
 
 **Colour.** Three token sets in `Theme.kt`:
 - Light — paper `#FCFCF7`, surface `#F3F2EA`, ink `#1A1A1A`,
