@@ -1028,3 +1028,19 @@ docs/PLAN.md §2.
   strings are gone and Theme is the style grid alone — the Settings
   row keeps the "Custom" pill that shows once something is changed.
   Test: `SettingsScreenTest` opens Theme and finds no Customize card.
+- **D-66 (2026-12-14)** The logo moves to a light sky. The owner saw
+  three mockups of the same book and note — (A) as it was, glowing on
+  navy `#00031F`; (B) flat on white; (C) the colourful pages kept,
+  the navy and the glow gone, a light sky behind (`#E4F0FF` →
+  `#F4EEFF` → `#FFF4F8`) and the note deep blue (`#2447B8` →
+  `#14286E`) so it still reads on the light ground — and chose C.
+  (1) `docs/brand/kuki-labu-logo.svg` and the 512 px PNG are the new
+  art; every launcher size is regenerated from it. (2) The adaptive
+  icon's background is now the sky gradient as a vector drawable and
+  the foreground is the book and note alone (it was the whole art,
+  navy included); the monochrome layer is unchanged. (3) The splash
+  colour is the sky as one flat colour, `#F2F0FF`, and the launch
+  theme asks for dark status and navigation bar icons on it (the
+  first edge-to-edge call too), since white icons vanish on a light
+  splash; once the first screen draws, the style sets its own bars as
+  before.

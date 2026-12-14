@@ -297,22 +297,26 @@ A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment
 once did.
 
-**Icon and splash.** The logo is the owner-supplied glowing open book
-with a music note on deep navy (`#00031F`); its source is
-`docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px PNG for
-store listings. The launcher icon is generated from that SVG: an
-adaptive icon whose foreground is the full artwork (glow included)
-scaled so the book and note sit inside the 66 dp safe zone, a flat
-monochrome silhouette for Android 13 themed icons, and square and
-round PNG fallbacks for Android 7.x. Regenerate every size from the
-SVG when the logo changes — never hand-edit the PNGs. Splash = icon on
-the theme background, no text. All artwork original or public-domain —
-no stock hymn art. *Status: icon done (D-38); splash done (D-58).*
+**Icon and splash.** The logo is the owner-supplied open book with a
+music note: colourful pages and a deep-blue note on a light sky
+(`#E4F0FF` → `#F4EEFF` → `#FFF4F8`, chosen by the owner from three
+mockups; it replaced the first glowing art on navy `#00031F`). Its
+source is `docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px
+PNG for store listings. The launcher icon is generated from that SVG:
+an adaptive icon whose background is the sky gradient (a vector
+drawable) and whose foreground is the book and note scaled into the
+safe zone, a flat monochrome silhouette for Android 13 themed icons,
+and square and round PNG fallbacks for Android 7.x. Regenerate every
+size from the SVG when the logo changes — never hand-edit the PNGs.
+Splash = icon on the theme background, no text. All artwork original
+or public-domain — no stock hymn art. *Status: icon done (D-38, light
+sky D-66); splash done (D-58).*
 The launch theme (`Theme.KukiLabu.Starting`) shows the icon centred
-on the icon's navy — Android 12+ draws it as the system splash, older
-phones as the window background. Nothing is composed until the saved
-settings are read (at most 1 s, then the defaults), so the splash
-shows through until the first screen draws in the chosen theme instead
+on the sky as one flat colour (`#F2F0FF`) with dark bar icons —
+Android 12+ draws it as the system splash, older phones as the window
+background. Nothing is composed until the saved settings are read (at
+most 1 s, then the defaults), so the splash shows through until the
+first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
 
 ## 5. Accessibility

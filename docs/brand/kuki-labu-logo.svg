@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>Kuki-Labu</title>
+  <!-- Open book with a music note on a light sky background (see docs/DECISIONS.md). -->
   <defs>
     <!-- page and note outlines -->
     <path id="lo" d="M512.0 548.0 C502.9 538.0 495.2 527.1 485.3 517.6 C430.8 465.5 358.4 432.0 285.8 413.8 C265.6 408.8 210.3 398.0 191.8 404.4 C166.5 413.2 170.6 440.2 170.6 461.7 C170.6 469.6 169.8 477.5 169.6 485.3 C169.1 518.4 169.0 551.3 168.6 584.4 C168.6 588.3 167.8 592.1 167.7 596.0 C167.4 603.8 167.6 611.7 167.6 619.5 C167.6 638.1 161.9 665.3 175.3 679.0 C187.3 691.2 203.0 687.2 217.3 682.4 C243.1 673.9 269.4 667.5 296.4 664.6 C356.0 658.1 417.9 667.2 472.4 692.7 C486.2 699.1 499.0 707.0 512.0 714.6 Z"/>
@@ -11,9 +12,6 @@
     <clipPath id="clip-li"><use href="#li"/></clipPath>
     <clipPath id="clip-ro"><use href="#ro"/></clipPath>
     <clipPath id="clip-ri"><use href="#ri"/></clipPath>
-    <!-- soft multi-radius glow: blurs of the book/note silhouettes, colour-mixed and summed -->
-    <filter id="glow" filterUnits="userSpaceOnUse" x="-700" y="-700" width="2424" height="2424" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b0"/><feColorMatrix in="b0" values="0.05 0.02 0.1 0 0  0 0 0.08 0 0.01  0.04 0.06 0.06 0 0.12  0 0 0 0 1" result="c0"/><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b1"/><feColorMatrix in="b1" values="0.03 0 0.15 0 0  0 0.06 0.24 0 0  0.07 0.05 0.14 0 0  0 0 0 0 1" result="c1"/><feGaussianBlur in="SourceGraphic" stdDeviation="24" result="b2"/><feColorMatrix in="b2" values="0 0 0 0 0  0 0.02 0.05 0 0  0.01 0 0.33 0 0  0 0 0 0 1" result="c2"/><feGaussianBlur in="SourceGraphic" stdDeviation="48" result="b3"/><feColorMatrix in="b3" values="0.42 0 0.16 0 0  0 0.22 0.19 0 0  0.35 0.56 0.34 0 0  0 0 0 0 1" result="c3"/><feGaussianBlur in="SourceGraphic" stdDeviation="96" result="b4"/><feColorMatrix in="b4" values="0.09 0 0.19 0 0  0 0.09 0.13 0 0  0 0.01 1.26 0 0  0 0 0 0 1" result="c4"/><feGaussianBlur in="SourceGraphic" stdDeviation="180" result="b5"/><feColorMatrix in="b5" values="0 0 0 0 0  0 0.01 0 0 0  0.39 0.35 0.16 0 0  0 0 0 0 1" result="c5"/><feComposite in="c0" in2="c1" operator="arithmetic" k2="1" k3="1" result="s1"/><feComposite in="s1" in2="c2" operator="arithmetic" k2="1" k3="1" result="s2"/><feComposite in="s2" in2="c3" operator="arithmetic" k2="1" k3="1" result="s3"/><feComposite in="s3" in2="c4" operator="arithmetic" k2="1" k3="1" result="s4"/><feComposite in="s4" in2="c5" operator="arithmetic" k2="1" k3="1" result="s5"/></filter>
-    <radialGradient id="tipGlow"><stop offset="0" stop-color="#6208FF" stop-opacity="1"/><stop offset="0.17" stop-color="#6208FF" stop-opacity="0.97"/><stop offset="0.33" stop-color="#6208FF" stop-opacity="0.49"/><stop offset="0.5" stop-color="#6208FF" stop-opacity="0.23"/><stop offset="0.67" stop-color="#6208FF" stop-opacity="0.1"/><stop offset="0.83" stop-color="#6208FF" stop-opacity="0.04"/><stop offset="1" stop-color="#6208FF" stop-opacity="0"/></radialGradient>
     <linearGradient id="lo0" gradientUnits="userSpaceOnUse" x1="225.66" y1="351.96" x2="577.23" y2="607.39"><stop offset="0" stop-color="#EE0EFF"/><stop offset="0.17" stop-color="#F81BA3"/><stop offset="0.33" stop-color="#FF4F92"/><stop offset="0.5" stop-color="#F71597"/><stop offset="0.67" stop-color="#C700AF"/><stop offset="0.83" stop-color="#F42CFF"/><stop offset="1" stop-color="#FFE8FB"/></linearGradient>
     <linearGradient id="lo1" gradientUnits="userSpaceOnUse" x1="530.66" y1="472.21" x2="472.74" y2="744.7"><stop offset="0" stop-color="#FA22FF"/><stop offset="0.17" stop-color="#E000DF"/><stop offset="0.33" stop-color="#FA0DB1"/><stop offset="0.5" stop-color="#FF3082"/><stop offset="0.67" stop-color="#ED007A"/><stop offset="0.83" stop-color="#FF2DAE"/><stop offset="1" stop-color="#FFFFD8"/></linearGradient>
     <linearGradient id="lo1a" gradientUnits="userSpaceOnUse" x1="468.13" y1="571.76" x2="166.75" y2="652.51"><stop offset="0" stop-color="#fff" stop-opacity="0.02"/><stop offset="0.17" stop-color="#fff" stop-opacity="0"/><stop offset="0.33" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.67" stop-color="#fff" stop-opacity="0.76"/><stop offset="0.83" stop-color="#fff" stop-opacity="0.27"/><stop offset="1" stop-color="#fff" stop-opacity="0.16"/></linearGradient>
@@ -86,10 +84,14 @@
     <radialGradient id="dim-rig" gradientUnits="userSpaceOnUse" cx="512" cy="548" r="170"><stop offset="0" stop-color="#000" stop-opacity="0.9"/><stop offset="0.25" stop-color="#000" stop-opacity="0.88"/><stop offset="0.5" stop-color="#000" stop-opacity="0.75"/><stop offset="0.75" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <mask id="dim-ri" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><rect width="1024" height="1024" fill="url(#dim-rig)"/></mask>
     <radialGradient id="rim-ri1" gradientUnits="userSpaceOnUse" cx="512" cy="714.6" r="210"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.42" stop-color="#fff" stop-opacity="0.79"/><stop offset="0.62" stop-color="#fff" stop-opacity="0.53"/><stop offset="0.8" stop-color="#fff" stop-opacity="0.21"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <!-- light sky background, soft violet shadow under the book, deep blue note -->
+    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F0FF"/><stop offset=".55" stop-color="#F4EEFF"/><stop offset="1" stop-color="#FFF4F8"/></linearGradient>
+    <filter id="shC" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#5B3FD0" flood-opacity=".28"/></filter>
+    <linearGradient id="noteC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2447B8"/><stop offset="1" stop-color="#14286E"/></linearGradient>
   </defs>
-  <!-- 1. background + glow -->
-  <g filter="url(#glow)"><rect x="-700" y="-700" width="2424" height="2424"/><use href="#lo" fill="#F00"/><use href="#li" fill="#F00"/><use href="#ro" fill="#0F0"/><use href="#ri" fill="#0F0"/><use href="#note" fill="#00F"/></g>
-  <ellipse cx="517.73" cy="690" rx="330.04" ry="206.42" fill="url(#tipGlow)"/>
+  <!-- 1. background -->
+  <rect width="1024" height="1024" fill="url(#bgC)"/>
+  <g filter="url(#shC)">
   <!-- 2L. left pages -->
   <use href="#lo" fill="url(#lo0)"/>
   <use href="#lo" fill="url(#lo1)" mask="url(#lo1m)"/>
@@ -117,5 +119,6 @@
   <!-- 3. spine -->
   <path d="M512 548V714.6" stroke="#fff" stroke-width="4" stroke-opacity=".25"/><path d="M512 548V714.6" stroke="#fff" stroke-width="2"/>
   <!-- 4. music note -->
-  <use href="#note" fill="#FEFEFE"/>
+  <use href="#note" fill="url(#noteC)"/>
+</g>
 </svg>
