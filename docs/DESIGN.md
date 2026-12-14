@@ -33,7 +33,11 @@ a setlist, prev/next follow the setlist's play order instead.
 - **Library (Home):** book tabs on top, names only (a 44 dp track,
   14 sp SemiBold growing with the font size only up to 1.15×; at
   least 6 dp each side of a label, then the track scrolls sideways —
-  D-54) and pinned; a Continue card ("Continue · #93"
+  D-54) and pinned. Each book is a page: a sideways swipe on the
+  list turns to the next or previous book and the tab follows; a tap
+  on a tab slides there (jumps, with Remove animations on), so the
+  tab and the page always agree; up and down stays the list's own
+  scroll (D-69). Then a Continue card ("Continue · #93"
   + title) for the last hymn read; **"All hymns 517"** (20 sp bold,
   the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
   (label capped at 1.15×, D-54); the hymns
