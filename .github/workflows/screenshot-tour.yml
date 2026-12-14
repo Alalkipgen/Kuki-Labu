@@ -23,9 +23,14 @@ on:
         description: Emulator device profile
         default: pixel_6
         required: false
+  # SAMPLE BRANCH: a push here renders the samples; the encrypted bundle
+  # comes back as a commit under samples-out/ (which does not re-trigger).
+  push:
+    branches: [samples/step2]
+    paths-ignore: ["samples-out/**"]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: screenshot-tour-${{ github.ref }}
@@ -55,7 +60,7 @@ jobs:
           FONT_SCALES: "1.0"
           TOUR_STYLE: ${{ inputs.style }}
           # SAMPLE BRANCH: the Step 2 design samples, font scales set per test.
-          TOUR_CLASS: com.kukilabu.ui.DesignSamples
+          TOUR_CLASS: "com.kukilabu.ui.DesignSamples#q2_C_by_role_40dp,com.kukilabu.ui.DesignSamples#q2_D_by_role_48dp"
         with:
           api-level: 36
           target: google_apis
@@ -71,11 +76,13 @@ jobs:
           openssl cms -encrypt -binary -aes256 -in samples.tgz -outform DER -out samples.tgz.p7m tool/samples-cert.pem
           rm samples.tgz
           ls -la samples.tgz.p7m
-      - name: Encrypted pictures
+      - name: Hand the encrypted bundle back on the branch
         if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: design-samples-encrypted
-          path: samples.tgz.p7m
-          if-no-files-found: warn
-          retention-days: 1
+        run: |
+          mkdir -p samples-out
+          mv samples.tgz.p7m "samples-out/${GITHUB_SHA}.p7m"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples-out
+          git commit -m "SAMPLES ONLY: encrypted pictures for ${GITHUB_SHA}"
+          git push origin HEAD:samples/step2

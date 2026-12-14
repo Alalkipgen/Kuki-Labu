@@ -319,6 +319,13 @@ class DesignSamples {
     @Test @Sample(chipHeight = 40f)
     fun q2_B_40dp() = bookSelectors("q2_B_40dp")
 
+    // Q2 again with the chosen book selector (by role): all 40 dp vs all 48 dp.
+    @Test @Sample(selector = Selector.BY_ROLE, chipHeight = 40f)
+    fun q2_C_by_role_40dp() = bookSelectors("q2_C_by_role_40dp")
+
+    @Test @Sample(selector = Selector.BY_ROLE, chipHeight = 48f)
+    fun q2_D_by_role_48dp() = bookSelectors("q2_D_by_role_48dp")
+
     // ---- Q3: large text (today's components) ----
 
     @Test @Sample(largeText = LargeText.CAPPED, fontScale = 1.3f)
