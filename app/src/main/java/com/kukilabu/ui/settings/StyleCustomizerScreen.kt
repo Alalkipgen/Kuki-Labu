@@ -728,6 +728,7 @@ private fun SurfaceTabContent(
             },
             valueRange = 8f..32f,
             sliderStyle = overrides.sliderStyle,
+            valueLabel = { "${currentBlur}dp" },
         )
     }
 
