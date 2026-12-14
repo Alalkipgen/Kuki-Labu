@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#00031F</color>
+    <!-- The logo's sky as one flat colour: the splash and the launch
+         theme's bars (the icon itself uses the gradient drawable). -->
+    <color name="ic_launcher_background">#F2F0FF</color>
 </resources>

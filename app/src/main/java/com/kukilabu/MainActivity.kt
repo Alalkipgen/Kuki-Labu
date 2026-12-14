@@ -61,7 +61,9 @@ class MainActivity : ComponentActivity() {
         // composes over it. No frame is held back, so the app is idle as
         // soon as it has drawn (instrumentation waits for that).
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Dark bar icons over the light splash until AppRoot picks the style's own.
+        val splashBars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = splashBars, navigationBarStyle = splashBars)
         val container = (application as KukiLabuApp).container
         // Once per process, in the app scope (see docs/DECISIONS.md): a rotation mid-import
         // neither cancels it nor starts it again.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launch screen before Android 12 (D-58): the icon's navy with the
+<!-- Launch screen before Android 12: the icon's light sky with the
      icon in the middle. Android 12+ draws its own splash from the
      values-v31 theme attributes instead. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
