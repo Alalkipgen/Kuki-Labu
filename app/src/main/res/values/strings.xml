@@ -151,6 +151,8 @@
     <string name="settings_duration_more">10 seconds more</string>
     <string name="settings_duration_caption">Time to scroll one whole hymn. You can change it per hymn on the lyrics page.</string>
     <string name="settings_delay_caption">Countdown before scrolling starts.</string>
+    <string name="settings_setlist_auto_advance">Next setlist hymn automatically</string>
+    <string name="settings_setlist_auto_advance_caption">In a setlist, when auto-scroll reaches the end, the next hymn opens once the last screen has had its time, and keeps scrolling. Touch the page to stay.</string>
     <string name="about_data_version">Data v%1$d</string>
     <string name="about_free">Free</string>
     <string name="about_offline">Offline</string>
@@ -262,6 +264,7 @@
     <string name="reader_setlist_exit">Exit</string>
     <string name="reader_next_in_setlist">Next in setlist</string>
     <string name="reader_setlist_next">Next</string>
+    <string name="reader_setlist_next_in">Next in %1$d s</string>
     <string name="reader_setlist_finished">Setlist finished</string>
     <string name="reader_setlist_done">Done</string>
     <string name="reader_tune">Tune: %1$s</string>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -46,6 +49,7 @@ import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.domain.SolfaLine
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
+import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.fontFamilyFor
@@ -240,8 +244,10 @@ internal fun SolfaChip(text: String) {
 internal fun AutoScrollSheet(
     durationSec: Int,
     delaySec: Int,
+    setlistAutoAdvance: Boolean,
     onDuration: (Int) -> Unit,
     onDelay: (Int) -> Unit,
+    onSetlistAutoAdvance: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val min = AutoScrollMath.MIN_DURATION_SEC
@@ -338,7 +344,44 @@ internal fun AutoScrollSheet(
             )
             SheetCaption(
                 stringResource(R.string.settings_delay_caption),
-                Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 22.dp),
+                Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp),
+            )
+            Spacer(Modifier.height(18.dp))
+            SheetCardDivider()
+
+            // Opt-in (D-62): in a setlist, the end of one hymn opens the next.
+            val haptics = rememberAppHaptics()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .toggleable(
+                        value = setlistAutoAdvance,
+                        role = Role.Switch,
+                        onValueChange = { on ->
+                            haptics.toggle(on)
+                            onSetlistAutoAdvance(on)
+                        },
+                    )
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_setlist_auto_advance),
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp),
+                )
+                Switch(checked = setlistAutoAdvance, onCheckedChange = null)
+            }
+            SheetCaption(
+                stringResource(R.string.settings_setlist_auto_advance_caption),
+                Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 22.dp),
             )
             SheetButton(
                 text = stringResource(R.string.settings_done),

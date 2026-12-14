@@ -949,3 +949,22 @@ docs/PLAN.md §2.
   `SetlistOrderTest` (`moved`, `reordered`) and `SetlistReorderTest`
   (instrumented: a drag of about one row moves the first hymn below
   the second and saves it; a tap still opens the menu).
+- **D-62 (2026-12-14)** Setlist auto-advance (PLAN.md Phase 2's
+  "connect optional setlist auto-advance with setlist run mode").
+  Settings › Auto-scroll gains **Next setlist hymn automatically**, a
+  switch row under Start delay, **off by default**
+  (`setlist_auto_advance`; Reset to default turns it off). When it is
+  on and a run in a setlist reaches the end of a hymn that has a next
+  one, the next-hymn card's action reads "Next in n s" and counts
+  down: n is how long one more screen of lyrics would take at the
+  run's pace (`AutoScrollMath.setlistAdvanceHoldSec`, 5 s to 120 s),
+  because the last screen is still being sung when the scroll stops.
+  At 0, or on a tap on the card, the next hymn opens and starts
+  auto-scrolling by itself after the usual start delay (a one-shot
+  hand-off, `SetlistAutoAdvance`, keyed on the entry, so a hymn opened
+  any other way never starts on its own). A finger on the page cancels
+  the countdown and stays; ▶ again starts a new run. The last hymn in
+  a setlist never counts down. Tests: `AutoScrollMathTest` (the hold),
+  `SettingsScreenTest` (the switch saves both ways),
+  `ReaderSetlistAdvanceTest` (instrumented: a run's end counts down,
+  the next hymn opens and is auto-scrolling).

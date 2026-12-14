@@ -61,6 +61,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -394,6 +395,9 @@ fun ReaderScreen(
     // Started and not yet finished: paused, the dock offers "Resume · m:ss".
     var autoScrollActive by remember(songKey) { mutableStateOf(false) }
     var countdownSec by remember(songKey) { mutableIntStateOf(0) }
+    // Setlist auto-advance (D-62): seconds until the next hymn opens, or null.
+    var advanceInSec by remember(songKey) { mutableStateOf<Int?>(null) }
+    val runState = SetlistRun.state(setlistEntries, currentKey)
     var focusMode by remember { mutableStateOf(false) }
     // Focus mode's Exit button fades after 3 s; a tap on the page wakes it.
     var focusExitWake by remember { mutableIntStateOf(0) }
@@ -422,9 +426,13 @@ fun ReaderScreen(
 
     LaunchedEffect(listState) {
         listState.interactionSource.interactions.collect { interaction ->
-            if (interaction is DragInteraction.Start && autoScrollRunning) {
-                autoScrollRunning = false
-                countdownSec = 0
+            if (interaction is DragInteraction.Start) {
+                // A finger on the page stays on this hymn.
+                advanceInSec = null
+                if (autoScrollRunning) {
+                    autoScrollRunning = false
+                    countdownSec = 0
+                }
             }
         }
     }
@@ -440,13 +448,22 @@ fun ReaderScreen(
         },
     )
 
+    // The end of a run in a setlist, with Settings › Auto-scroll › Next
+    // setlist hymn on: wait as long as one more screen would take at this
+    // pace (the last screen still gets sung, at least 5 s), then go on.
+    val onAutoScrollEnd by rememberUpdatedState { holdSec: Int ->
+        if (settings.setlistAutoAdvance && runState.next != null) advanceInSec = holdSec
+    }
+
     LaunchedEffect(autoScrollRunning, durationSec) {
         if (!autoScrollRunning) return@LaunchedEffect
+        advanceInSec = null
         while (countdownSec > 0 && isActive) {
             delay(1_000L)
             countdownSec -= 1
         }
         var owedPx = 0f
+        var lastPxPerSec = 0f
         var lastFrameNanos = withFrameNanos { it }
         while (isActive && autoScrollRunning) {
             val nowNanos = withFrameNanos { it }
@@ -455,6 +472,9 @@ fun ReaderScreen(
             if (!listState.canScrollForward) {
                 autoScrollRunning = false
                 autoScrollActive = false
+                onAutoScrollEnd(
+                    AutoScrollMath.setlistAdvanceHoldSec(listState.layoutInfo.viewportSize.height.toFloat(), lastPxPerSec),
+                )
                 break
             }
             val layout = listState.layoutInfo
@@ -467,6 +487,7 @@ fun ReaderScreen(
             val estimatedTotal = (avgItemHeight * layout.totalItemsCount - layout.viewportSize.height)
                 .coerceAtLeast(1200f)
             val pxPerSec = AutoScrollMath.pixelsPerSecond(estimatedTotal, durationSec)
+            lastPxPerSec = pxPerSec
             if (pxPerSec > 0f && dtSec > 0f) {
                 if (reduceMotion) {
                     owedPx += pxPerSec * dtSec
@@ -492,7 +513,6 @@ fun ReaderScreen(
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
-    val runState = SetlistRun.state(setlistEntries, currentKey)
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
     }
@@ -552,6 +572,27 @@ fun ReaderScreen(
         }
     }
 
+    // Opens the next setlist hymn with auto-scroll running there too.
+    val advanceToNext: () -> Unit = {
+        advanceInSec = null
+        scope.launch {
+            vm.neighbour(1)?.let {
+                SetlistAutoAdvance.pending = it
+                haptics.press()
+                onOpenHymn(it.bookId, it.number)
+            }
+        }
+    }
+    LaunchedEffect(advanceInSec) {
+        val left = advanceInSec ?: return@LaunchedEffect
+        if (left > 0) {
+            delay(1_000L)
+            advanceInSec = left - 1
+        } else {
+            advanceToNext()
+        }
+    }
+
     // ▶ starts from here after the countdown (from the top when the end
     // is already in view); after a pause it resumes at once.
     val playAutoScroll: () -> Unit = {
@@ -578,6 +619,14 @@ fun ReaderScreen(
         autoScrollRunning = false
         autoScrollActive = false
         countdownSec = 0
+    }
+    // Opened by setlist auto-advance: the run carries on here, after the
+    // usual start countdown.
+    LaunchedEffect(songKey) {
+        if (SetlistAutoAdvance.consume(currentKey)) {
+            snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > 0 }
+            playAutoScroll()
+        }
     }
 
     // This hymn's own run length, from the dock's −10s / +10s or the Aa sheet.
@@ -1043,14 +1092,15 @@ fun ReaderScreen(
                                 number = next.number,
                                 title = nextSummary?.let { TitleCase.display(it.title) }.orEmpty(),
                                 meta = stringResource(R.string.reader_setlist_position, nextBook, runState.position + 2, runState.total),
-                                action = stringResource(R.string.reader_setlist_next),
+                                action = advanceInSec?.let { stringResource(R.string.reader_setlist_next_in, it) }
+                                    ?: stringResource(R.string.reader_setlist_next),
                                 showChevron = true,
                                 accentColor = lyricAccentColor,
                                 textColor = lyricTextColor,
                                 metaColor = lyricMetaColor,
                                 fillColor = cardFill,
                                 borderColor = cardBorder,
-                                onAction = { goTo(1) },
+                                onAction = { if (advanceInSec != null) advanceToNext() else goTo(1) },
                             )
                         } else {
                             SetlistNextCard(

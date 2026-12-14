@@ -92,6 +92,25 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun setlistAutoAdvanceSwitchInTheAutoScrollSheetSaves() {
+        val before = settingsNow().setlistAutoAdvance
+        try {
+            runBlocking { container.settingsStore.setSetlistAutoAdvance(false) }
+            openSettings()
+            composeRule.onNodeWithText(AUTO_SCROLL).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(START_DELAY), TIMEOUT_MS)
+
+            // Off by default (D-62); the whole row is the switch.
+            composeRule.onNodeWithText(AUTO_ADVANCE).performScrollTo().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().setlistAutoAdvance }
+            composeRule.onNodeWithText(AUTO_ADVANCE).performScrollTo().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { !settingsNow().setlistAutoAdvance }
+        } finally {
+            runBlocking { container.settingsStore.setSetlistAutoAdvance(before) }
+        }
+    }
+
+    @Test
     fun aboutOpensTheOfflineLicenceTexts() {
         openSettings()
         composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule).performClick()
@@ -217,6 +236,7 @@ class SettingsScreenTest {
         const val AUTO_SCROLL = "Auto-scroll"
         const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"
         const val START_DELAY = "Start delay"
+        const val AUTO_ADVANCE = "Next setlist hymn automatically"
         const val DONE = "Done"
         const val ABOUT = "About"
         const val LICENCES = "Open-source licences"
