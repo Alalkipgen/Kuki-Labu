@@ -985,4 +985,7 @@ docs/PLAN.md §2.
   every wrapping lyric text lays out without visual overflow and
   inside the screen's width, and that the top bar's number and the
   dock stay on screen. DESIGN.md's "not yet armed" note on the reader
-  scale is replaced by the test.
+  scale is replaced by the test. Its first run found one clipped
+  text: the top bar's "Aa" (18 sp in the 46 dp circle) spilled out at
+  200%. "Aa" is that button's icon, so it is now 18 dp, fixed like the
+  icons beside it and the verse number in its disc.

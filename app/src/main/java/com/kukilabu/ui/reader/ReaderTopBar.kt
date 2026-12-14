@@ -33,6 +33,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -60,6 +61,9 @@ internal val ReaderTopBarHeight = 74.dp
 private val BarButton = 46.dp
 private val BarGap = 8.dp
 private val BarInset = 8.dp
+
+/** The Aa glyph's size: 18 sp at the default font scale, fixed like an icon. */
+private val AaGlyphSize = 18.dp
 
 // The middle column stays clear of the buttons on both sides, so the
 // number is centred on the screen: back on the left, Aa and ⋮ on the right.
@@ -140,7 +144,17 @@ internal fun ReaderTopBar(
                 size = BarButton,
                 contentDescription = stringResource(R.string.reader_settings),
             ) { tint ->
-                Text("Aa", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = tint)
+                // "Aa" is this button's icon, so like the icons beside it it
+                // keeps its size under a large system font scale instead
+                // of spilling out of the 46 dp circle (D-63).
+                Text(
+                    "Aa",
+                    fontSize = with(LocalDensity.current) { AaGlyphSize.toSp() },
+                    fontWeight = FontWeight.Bold,
+                    color = tint,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
             Spacer(Modifier.size(BarGap))
             StyledCircleIconButton(

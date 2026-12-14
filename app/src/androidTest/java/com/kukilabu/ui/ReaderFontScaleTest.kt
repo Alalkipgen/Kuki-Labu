@@ -102,17 +102,19 @@ class ReaderFontScaleTest {
         ).fetchSemanticsNodes().mapNotNull { node -> layoutOf(node)?.let { node to it } }
             .filter { (_, layout) -> layout.layoutInput.softWrap && layout.layoutInput.maxLines == Int.MAX_VALUE }
         assertTrue("$where: no wrapping text found", wrapping.isNotEmpty())
-        wrapping.forEach { (node, layout) ->
+        // Every problem at once, so one run names all the clipped texts.
+        val problems = wrapping.mapNotNull { (node, layout) ->
             val text = layout.layoutInput.text.text
-            assertTrue("$where: \"$text\" overflows its box", !layout.hasVisualOverflow)
             val b = node.boundsInRoot
-            if (b.height > 0f && b.bottom > root.top && b.top < root.bottom) {
-                assertTrue(
-                    "$where: \"$text\" $b runs off the screen ${root.width} wide",
-                    b.left >= root.left - SLACK && b.right <= root.right + SLACK,
-                )
+            when {
+                layout.hasVisualOverflow -> "\"$text\" overflows its box"
+                b.height > 0f && b.bottom > root.top && b.top < root.bottom &&
+                    (b.left < root.left - SLACK || b.right > root.right + SLACK) ->
+                    "\"$text\" $b runs off the screen ${root.width} wide"
+                else -> null
             }
         }
+        assertTrue("$where: ${problems.joinToString("; ")}", problems.isEmpty())
     }
 
     private fun layoutOf(node: SemanticsNode): TextLayoutResult? {
