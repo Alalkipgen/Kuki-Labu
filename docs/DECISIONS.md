@@ -975,3 +975,23 @@ docs/PLAN.md §2.
   pauses the new run before it ends. The
   ui-tests jobs now stop after 30 min (`timeout-minutes`) instead of
   GitHub's 6 h default.
+
+- **D-63 (2026-12-14)** The reader's largest text is tested: the
+  last open item of the original harness list that the app can
+  already meet. `ReaderFontScaleTest` (instrumented, API 24 and 36)
+  opens Houbungla 2 at the 40 sp maximum with the system font scale
+  overridden to 200% (`DeviceConfigurationOverride.FontScale`), then
+  checks, at the top of the hymn and after scrolling to its end, that
+  every wrapping lyric text lays out without visual overflow and
+  inside the screen's width, and that the top bar's number and the
+  dock stay on screen. DESIGN.md's "not yet armed" note on the reader
+  scale is replaced by the test. Its first run found one clipped
+  text: the top bar's "Aa" (18 sp in the 46 dp circle) spilled out at
+  200%. "Aa" is that button's icon, so it is now 18 dp, fixed like the
+  icons beside it and the verse number in its disc. The two long
+  reader tests (this one and `ReaderSetlistAdvanceTest`) also get a
+  4 min JUnit `Timeout` that reports the stuck thread: the API 24
+  emulator job sat until its 30 min limit more than once with no
+  clue which test was waiting. The auto-advance test now clears an
+  untaken hand-off when it ends, so a failure there cannot start a
+  later test's hymn scrolling by itself.
