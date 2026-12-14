@@ -21,6 +21,9 @@ object DesignSample {
     /** Q5: dialogs. */
     enum class Dialogs { TODAY, PLAIN_M3, FROSTED_TEXT_BUTTONS, FROSTED_PILL_BUTTONS }
 
+    /** Q4 extras: the sheets' close button. */
+    enum class CloseStyle { TODAY, STRONG_ROUND, CLOSE_CHIP }
+
     var selector = Selector.TODAY
 
     /** Q2: book chip and bar segment height in dp; null = today (pills 34, bar 40). */
@@ -28,6 +31,10 @@ object DesignSample {
     var largeText = LargeText.TODAY
     var sheets = Sheets.TODAY
     var dialogs = Dialogs.TODAY
+    var closeStyle = CloseStyle.TODAY
+
+    /** Q4/Q5 extras: centred sheet and dialog titles, "Hymn number", dialog titles at 21 sp. */
+    var centredTitles = false
 
     val sharedSheets: Boolean get() = sheets != Sheets.TODAY
     val closeButtons: Boolean get() = sheets != Sheets.SHARED_NO_CLOSE_BUTTON
@@ -39,6 +46,8 @@ object DesignSample {
         largeText = LargeText.TODAY
         sheets = Sheets.TODAY
         dialogs = Dialogs.TODAY
+        closeStyle = CloseStyle.TODAY
+        centredTitles = false
     }
 
     private val ShortNames = mapOf("Houbungla" to "HBL", "Ladeilhen" to "LDL", "Lachom" to "LCM")

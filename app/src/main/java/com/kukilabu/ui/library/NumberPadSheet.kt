@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -67,7 +66,6 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
-import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberReduceMotion
@@ -81,6 +79,8 @@ import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.panelSegment
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.components.SampleCentredTitleRow
+import com.kukilabu.ui.components.SampleCloseButton
 
 const val NUMPAD_TEST_TAG = "numpad"
 const val NUMPAD_PREVIEW_TEST_TAG = "numpad_preview"
@@ -124,7 +124,12 @@ fun NumberPadSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (DesignSample.centredTitles) SampleCentredTitleRow(
+                title = "Hymn number",
+                fontSize = 26.sp,
+                closeDescription = stringResource(R.string.jump_close),
+                onClose = onDismiss,
+            ) else Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.jump_number_title),
                     fontSize = if (DesignSample.sharedSheets) 26.sp else 21.sp,
@@ -132,12 +137,7 @@ fun NumberPadSheet(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                StyledCircleIconButton(
-                    icon = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.jump_close),
-                    onClick = onDismiss,
-                    size = 40.dp,
-                )
+                SampleCloseButton(stringResource(R.string.jump_close), onDismiss)
             }
             Spacer(Modifier.height(12.dp))
             NumberPadContent(

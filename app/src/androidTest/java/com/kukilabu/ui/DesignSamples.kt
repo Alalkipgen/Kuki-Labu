@@ -26,6 +26,7 @@ import com.kukilabu.MainActivity
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.DesignSample
+import com.kukilabu.ui.components.DesignSample.CloseStyle
 import com.kukilabu.ui.components.DesignSample.Dialogs
 import com.kukilabu.ui.components.DesignSample.LargeText
 import com.kukilabu.ui.components.DesignSample.Selector
@@ -56,6 +57,8 @@ annotation class Sample(
     val sheets: Sheets = Sheets.TODAY,
     val dialogs: Dialogs = Dialogs.TODAY,
     val fontScale: Float = 1.0f,
+    val close: CloseStyle = CloseStyle.TODAY,
+    val centredTitles: Boolean = false,
 )
 
 /**
@@ -90,6 +93,8 @@ class DesignSamples {
                     DesignSample.largeText = sample.largeText
                     DesignSample.sheets = sample.sheets
                     DesignSample.dialogs = sample.dialogs
+                    DesignSample.closeStyle = sample.close
+                    DesignSample.centredTitles = sample.centredTitles
                 }
                 applyFontScale(sample?.fontScale ?: 1.0f)
                 runBlocking {
@@ -447,6 +452,33 @@ class DesignSamples {
 
     @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.FROSTED_PILL_BUTTONS, fontScale = 2.0f)
     fun q5x_C_frosted_pills_fs20() = dialogs("q5x_C_frosted_pills_fs2.0")
+
+    // ---- Every choice together: bar everywhere, 48 dp, short names, shared sheets
+    // without close-only buttons, pill dialogs, centred titles; two close buttons ----
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND)
+    fun fin_round_books_fs10() = bookSelectors("fin_round_books_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND, fontScale = 2.0f)
+    fun fin_round_books_fs20() = bookSelectors("fin_round_books_fs2.0", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND)
+    fun fin_round_sheets_fs10() = sheets("fin_round_sheets_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND, fontScale = 2.0f)
+    fun fin_round_sheets_fs20() = sheets("fin_round_sheets_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.CLOSE_CHIP)
+    fun fin_chip_sheets_fs10() = sheets("fin_chip_sheets_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.CLOSE_CHIP, fontScale = 2.0f)
+    fun fin_chip_sheets_fs20() = sheets("fin_chip_sheets_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND)
+    fun fin_round_dialogs_fs10() = dialogs("fin_round_dialogs_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, dialogs = Dialogs.FROSTED_PILL_BUTTONS, centredTitles = true, close = CloseStyle.STRONG_ROUND, fontScale = 2.0f)
+    fun fin_round_dialogs_fs20() = dialogs("fin_round_dialogs_fs2.0")
 
     private companion object {
         const val TOUR_DIR = "/data/local/tmp/kuki-tour"

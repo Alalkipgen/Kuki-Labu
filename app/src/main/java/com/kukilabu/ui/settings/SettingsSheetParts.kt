@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -67,6 +66,9 @@ import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.components.SampleCentredTitleRow
+import com.kukilabu.ui.components.SampleCloseButton
+import com.kukilabu.ui.components.DesignSample
 
 /*
  * The pieces every Settings sheet shares (D-49): the sheet itself
@@ -111,12 +113,7 @@ internal fun SettingsSheet(
         scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
     }
     val closeButton: @Composable () -> Unit = {
-        StyledCircleIconButton(
-            icon = Icons.Rounded.Close,
-            contentDescription = stringResource(R.string.settings_close),
-            onClick = onCloseRequest ?: close,
-            size = 40.dp,
-        )
+        SampleCloseButton(stringResource(R.string.settings_close), onCloseRequest ?: close)
     }
     ModalBottomSheet(
         onDismissRequest = { if (dismissAllowed) onDismiss() },
@@ -134,6 +131,14 @@ internal fun SettingsSheet(
                         .padding(end = 16.dp),
                 ) { closeButton() }
             }
+        } else if (DesignSample.centredTitles && header.onBack == null && header.icon == null) {
+            SampleCentredTitleRow(
+                title = header.title,
+                fontSize = 26.sp,
+                closeDescription = stringResource(R.string.settings_close),
+                onClose = onCloseRequest ?: close,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            )
         } else {
             Row(
                 modifier = Modifier

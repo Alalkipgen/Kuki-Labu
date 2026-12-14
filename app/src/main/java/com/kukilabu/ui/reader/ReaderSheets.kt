@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -73,7 +72,6 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
-import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.styleSheetColor
@@ -89,6 +87,8 @@ import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.components.SampleCentredTitleRow
+import com.kukilabu.ui.components.SampleCloseButton
 
 private val BackgroundNames = listOf(
     R.string.background_auto,
@@ -138,7 +138,15 @@ internal fun ReaderSheet(
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        if (title != null) {
+        if (title != null && DesignSample.centredTitles) {
+            SampleCentredTitleRow(
+                title = title,
+                fontSize = 26.sp,
+                closeDescription = stringResource(R.string.reader_close),
+                onClose = { close {} },
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            )
+        } else if (title != null) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -154,12 +162,7 @@ internal fun ReaderSheet(
                         .weight(1f)
                         .semantics { heading() },
                 )
-                StyledCircleIconButton(
-                    icon = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.reader_close),
-                    onClick = { close {} },
-                    size = 40.dp,
-                )
+                SampleCloseButton(stringResource(R.string.reader_close)) { close {} }
             }
         }
         content(close)
