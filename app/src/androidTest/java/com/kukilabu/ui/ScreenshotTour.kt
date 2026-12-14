@@ -328,10 +328,19 @@ class ScreenshotTour {
     @Test
     fun t10_readerAutoScroll() {
         openReader()
-        tapDescription("Start auto-scroll")
-        shot("10a_reader_auto_scroll")
-        tap(hasContentDescription("Pause auto-scroll"))
-        shot("10b_reader_auto_scroll_paused")
+        // A running page asks for every frame, so waiting for idle would
+        // play the whole run out first: hold the clock and step it by hand.
+        composeRule.mainClock.autoAdvance = false
+        try {
+            tapDescription("Start auto-scroll")
+            composeRule.mainClock.advanceTimeBy(RUN_MS)
+            shot("10a_reader_auto_scroll")
+            tapDescription("Pause auto-scroll")
+            composeRule.mainClock.advanceTimeBy(RUN_MS)
+            shot("10b_reader_auto_scroll_paused")
+        } finally {
+            composeRule.mainClock.autoAdvance = true
+        }
     }
 
     @Test
@@ -416,11 +425,12 @@ class ScreenshotTour {
         shot("16b_dialog_import_setlist")
         tapText("Cancel")
         tapText(SETLIST)
-        tapText("Rename")
+        // At large font scales these buttons sit under the dock.
+        scrollAndTap("Rename")
         await(hasText("Save"))
         shot("16c_dialog_rename_setlist")
         tapText("Cancel")
-        tapText("Delete")
+        scrollAndTap("Delete")
         await(hasText("The list goes away", substring = true))
         shot("16d_dialog_delete_setlist")
         tapText("Cancel")
@@ -534,6 +544,7 @@ class ScreenshotTour {
         const val AWAIT_MS = 5_000L
         const val UPDATE_MS = 10_000L
         const val SETTLE_MS = 400L
+        const val RUN_MS = 4_000L
         const val BOOK = "Houbungla"
         const val OTHER_BOOK = "Ladeilhen"
         const val FIRST_TITLE = "Leiset Chunga Cheng Mijousen" // Houbungla 1, in Title Case
