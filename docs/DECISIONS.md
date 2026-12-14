@@ -1028,6 +1028,40 @@ docs/PLAN.md §2.
   strings are gone and Theme is the style grid alone — the Settings
   row keeps the "Custom" pill that shows once something is changed.
   Test: `SettingsScreenTest` opens Theme and finds no Customize card.
+- **D-66 (2026-12-14)** The logo moves to a light sky. The owner saw
+  three mockups of the same book and note — (A) as it was, glowing on
+  navy `#00031F`; (B) flat on white; (C) the colourful pages kept,
+  the navy and the glow gone, a light sky behind (`#E4F0FF` →
+  `#F4EEFF` → `#FFF4F8`) and the note deep blue (`#2447B8` →
+  `#14286E`) so it still reads on the light ground — and chose C.
+  (1) `docs/brand/kuki-labu-logo.svg` and the 512 px PNG are the new
+  art; every launcher size is regenerated from it. (2) The adaptive
+  icon's background is now the sky gradient as a vector drawable and
+  the foreground is the book and note alone (it was the whole art,
+  navy included); the monochrome layer is unchanged. (3) The splash
+  colour is the sky as one flat colour, `#F2F0FF`, and the launch
+  theme asks for dark status and navigation bar icons on it (the
+  first edge-to-edge call too), since white icons vanish on a light
+  splash; once the first screen draws, the style sets its own bars as
+  before.
+- **D-67 (2026-12-14)** One keypad sheet, every book, a swipe between
+  them. The owner asked for three changes, seen in mockups first.
+  (1) The Library's Jump to sheet loses its "# Number | A Letter" row
+  and the A–Z grid (D-52's letter jump): the sheet is the number
+  keypad alone, titled "Go to hymn number" like the lyrics page's,
+  and the round button always reads "#". The 1–9 | A–Z order toggle
+  stays; an A–Z list is scrolled by hand. The row tint the letter
+  jump used and the `LetterJump` helper go with it. (2) The lyrics
+  page's keypad, which offered only the open book, gets the same
+  book chips, opening on the current book; the picked hymn of any
+  book opens in place of this one. (3) On either sheet a horizontal
+  swipe steps to the next or previous book, as tapping the
+  neighbouring chip would: 56 dp or a fling (600 dp/s) on release,
+  mirrored right-to-left, nothing past either end. The typed number
+  stays, so "3" then a swipe previews hymn 3 of the next book. The
+  number and its title lean with the finger (0.3 × the drag) and
+  ease back; with Remove animations on they hold still. A drag that
+  starts on a key does not type it.
 - **D-68 (2026-12-14)** The lyrics page follows the finger. A
   sideways swipe used to do nothing until release, then open the next
   or previous hymn past 96 dp. Now (the owner's item 3, seen in a

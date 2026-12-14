@@ -40,19 +40,18 @@ a setlist, prev/next follow the setlist's play order instead.
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
   at least 52 dp tall, inset dividers, no chevron (D-39). A round
-  56 dp **#** button (bottom right, 16 dp above the dock; **A** in
-  A–Z order; the glyph sized in dp so it never outgrows the circle;
-  a long press shows "Go to hymn number" / "Jump to a letter")
-  opens the **Jump to** sheet with two tabs. **# Number**: book
-  tabs, the typed number (42 sp), the title it will open with
-  "Houbungla · Hymn 93" (or "No hymn 600" in red), a 3 × 4 keypad
-  (blank · 0 · ⌫; long-press ⌫ clears) and a full-width Open, grey
-  until the number is a hymn (D-40). **A Letter** (the tab it opens
-  on in A–Z order): "Houbungla · titles A–Z" and an A–Z grid of six
-  columns; letters no title in the book starts with are grey and
-  disabled ("F, no titles"); a letter switches the list to A–Z,
-  brings its first title to the top and tints that row for a moment.
-  There is no fast-scroll rail: it covered the titles and the sort
+  56 dp **#** button (bottom right, 16 dp above the dock; "#" in
+  either order; the glyph sized in dp so it never outgrows the
+  circle; a long press shows "Go to hymn number") opens the **Go to
+  hymn number** sheet: book chips, the typed number (42 sp), the
+  title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
+  red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
+  full-width Open, grey until the number is a hymn (D-40). A swipe
+  left or right across the sheet steps to the next or previous book
+  (the number and title lean with the finger) and the typed number
+  stays (D-67). The A Letter tab and its A–Z grid are gone (D-67,
+  replacing D-52's); there is no fast-scroll rail either: it covered
+  the titles and the sort
   toggle (D-52, replacing D-41's rail). Each book × order keeps its
   own scroll position (D-41). Hymn of the day is off
   by default (Settings → Style → Home sections). Numbering gaps are
@@ -77,7 +76,8 @@ a setlist, prev/next follow the setlist's play order instead.
   style), and a reading-progress line that shows only while
   auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
-  keypad for this book only ("No hymn 600" when missing; TalkBack
+  same keypad sheet, on this book with every book a chip or a swipe
+  away (D-67; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
   all of it; sheets are opaque): text size A− / A+, line spacing
@@ -304,22 +304,26 @@ A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment
 once did.
 
-**Icon and splash.** The logo is the owner-supplied glowing open book
-with a music note on deep navy (`#00031F`); its source is
-`docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px PNG for
-store listings. The launcher icon is generated from that SVG: an
-adaptive icon whose foreground is the full artwork (glow included)
-scaled so the book and note sit inside the 66 dp safe zone, a flat
-monochrome silhouette for Android 13 themed icons, and square and
-round PNG fallbacks for Android 7.x. Regenerate every size from the
-SVG when the logo changes — never hand-edit the PNGs. Splash = icon on
-the theme background, no text. All artwork original or public-domain —
-no stock hymn art. *Status: icon done (D-38); splash done (D-58).*
+**Icon and splash.** The logo is the owner-supplied open book with a
+music note: colourful pages and a deep-blue note on a light sky
+(`#E4F0FF` → `#F4EEFF` → `#FFF4F8`, chosen by the owner from three
+mockups; it replaced the first glowing art on navy `#00031F`). Its
+source is `docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px
+PNG for store listings. The launcher icon is generated from that SVG:
+an adaptive icon whose background is the sky gradient (a vector
+drawable) and whose foreground is the book and note scaled into the
+safe zone, a flat monochrome silhouette for Android 13 themed icons,
+and square and round PNG fallbacks for Android 7.x. Regenerate every
+size from the SVG when the logo changes — never hand-edit the PNGs.
+Splash = icon on the theme background, no text. All artwork original
+or public-domain — no stock hymn art. *Status: icon done (D-38, light
+sky D-66); splash done (D-58).*
 The launch theme (`Theme.KukiLabu.Starting`) shows the icon centred
-on the icon's navy — Android 12+ draws it as the system splash, older
-phones as the window background. Nothing is composed until the saved
-settings are read (at most 1 s, then the defaults), so the splash
-shows through until the first screen draws in the chosen theme instead
+on the sky as one flat colour (`#F2F0FF`) with dark bar icons —
+Android 12+ draws it as the system splash, older phones as the window
+background. Nothing is composed until the saved settings are read (at
+most 1 s, then the defaults), so the splash shows through until the
+first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
 
 ## 5. Accessibility

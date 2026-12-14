@@ -46,7 +46,6 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,7 +66,6 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.DailyHymn
-import com.kukilabu.domain.LetterJump
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
@@ -162,10 +160,6 @@ fun LibraryScreen(
     var selectedBook by rememberSaveable { mutableStateOf<String?>(null) }
     var sortAlpha by rememberSaveable { mutableStateOf(false) }
     var showNumberPad by rememberSaveable { mutableStateOf(false) }
-    // A letter picked on the Jump to sheet, waiting for the A–Z list to scroll to it.
-    var pendingLetter by remember { mutableStateOf<String?>(null) }
-    // The row a letter jump landed on, tinted for a moment so the eye finds it.
-    var flashKey by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(requestedBookId, books) {
         val wanted = requestedBookId ?: return@LaunchedEffect
@@ -192,35 +186,13 @@ fun LibraryScreen(
         else list.sortedBy { it.number }
     }
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
-    val letters = remember(hymns) { LetterJump.lettersIn(hymns.orEmpty().map { it.title }) }
     val daily = dailyHymn.takeIf { variants.showHymnOfDay }
     val resume = continueHymn.takeIf { variants.showContinueCard }
-    // Items above the first hymn row: the hero card, Continue, the All hymns header.
-    val firstRowIndex = (if (daily != null) 1 else 0) + (if (resume != null) 1 else 0) + 1
 
     // Each book × order keeps its own scroll position (D-41), across
     // book switches, trips to the Reader and configuration changes.
     val listStates = rememberSaveable(saver = ListStatesSaver) { mutableMapOf() }
     val listState = listStates.getOrPut("$activeBookId:${if (sortAlpha) "az" else "num"}") { LazyListState() }
-
-    // A letter from the Jump to sheet: bring its first title to the top and tint it (D-52).
-    LaunchedEffect(pendingLetter, sorted) {
-        val letter = pendingLetter ?: return@LaunchedEffect
-        val list = sorted ?: return@LaunchedEffect
-        if (!sortAlpha) return@LaunchedEffect
-        val index = LetterJump.firstIndexOf(letter, list.map { it.title })
-        if (index >= 0) {
-            listState.scrollToItem(firstRowIndex + index)
-            flashKey = list[index].let { "${it.bookId}:${it.number}" }
-        }
-        pendingLetter = null
-    }
-    LaunchedEffect(flashKey) {
-        if (flashKey != null) {
-            delay(600)
-            flashKey = null
-        }
-    }
 
     val dock = LocalDockInset.current
     Box(Modifier.fillMaxSize()) {
@@ -298,7 +270,6 @@ fun LibraryScreen(
                             position = PanelPosition.of(index, sorted.size),
                             numberWidth = numberWidth,
                             onClick = { onOpenHymn(h.bookId, h.number) },
-                            highlighted = flashKey == "${h.bookId}:${h.number}",
                         )
                     }
                 }
@@ -307,7 +278,6 @@ fun LibraryScreen(
 
         if (books.isNotEmpty()) {
             NumberFab(
-                alpha = sortAlpha,
                 onClick = { showNumberPad = true },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -327,16 +297,6 @@ fun LibraryScreen(
                 showNumberPad = false
                 onOpenHymn(bookId, number)
             },
-            letterJump = LetterJumpOptions(
-                bookTitle = currentBook.title,
-                letters = letters,
-                startOnLetters = sortAlpha,
-                onLetter = { letter ->
-                    showNumberPad = false
-                    sortAlpha = true
-                    pendingLetter = letter
-                },
-            ),
         )
     }
 }
@@ -473,14 +433,14 @@ internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolea
 }
 
 /**
- * The round "#" button (D-52): opens the Jump to sheet. In A–Z order it
- * reads "A" and the sheet opens on its letters. The glyph is sized in dp
+ * The round "#" button: opens the Go to hymn number sheet, in either
+ * order (docs/DECISIONS.md). The glyph is sized in dp
  * like an icon, so a large font scale cannot push it out of the circle;
  * a long press shows what it does.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun NumberFab(alpha: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
     val shape = when (style.surfaceKind) {
         SurfaceKind.SWISS_GRID -> RoundedCornerShape(6.dp)
@@ -488,7 +448,7 @@ internal fun NumberFab(alpha: Boolean, onClick: () -> Unit, modifier: Modifier =
         SurfaceKind.CYBER_CUT -> CutCornerShape(12.dp)
         else -> CircleShape
     }
-    val label = stringResource(if (alpha) R.string.jump_letter_cd else R.string.jump_number_cd)
+    val label = stringResource(R.string.jump_number_cd)
     val glyph = with(LocalDensity.current) { 24.dp.toSp() }
     // The caller's modifier (its .align in the screen's Box) goes on this
     // outer Box: TooltipBox wraps its modifier in a Box of its own, where
@@ -525,7 +485,7 @@ internal fun NumberFab(alpha: Boolean, onClick: () -> Unit, modifier: Modifier =
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (alpha) "A" else "#",
+                        text = "#",
                         fontSize = glyph,
                         lineHeight = glyph,
                         fontWeight = FontWeight.Bold,
