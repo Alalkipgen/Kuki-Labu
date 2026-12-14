@@ -1,13 +1,17 @@
 package com.kukilabu.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -26,7 +31,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -51,6 +61,11 @@ fun StyledSlider(
      * writes the preferences file once instead of on every frame.
      */
     onValueChangeFinished: (() -> Unit)? = null,
+    /**
+     * Text for the value bubble shown above the thumb while the slider is
+     * dragged (D-59), e.g. "22 sp" or "4:30". Null shows no bubble.
+     */
+    valueLabel: ((Float) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
@@ -82,8 +97,11 @@ fun StyledSlider(
     val span = (valueRange.endInclusive - valueRange.start).coerceAtLeast(0.0001f)
     val fraction = ((value - valueRange.start) / span).coerceIn(0f, 1f)
 
+    // Same inset as drawStyledSlider, so a finger on the thumb maps to the
+    // value under it and the bubble sits over the thumb.
+    val padPx = with(LocalDensity.current) { SLIDER_PAD_X.toPx() }
+
     fun mapOffsetToValue(xPx: Float): Float {
-        val padPx = 28f
         val usable = (widthPx - padPx * 2f).coerceAtLeast(1f)
         val rawFraction = ((xPx - padPx) / usable).coerceIn(0f, 1f)
         val range = currentRange
@@ -140,8 +158,41 @@ fun StyledSlider(
                 isMini = false,
             )
         }
+        if (dragging && valueLabel != null) {
+            val bubbleGap = with(LocalDensity.current) { 6.dp.roundToPx() }
+            Text(
+                text = valueLabel(value),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimary,
+                maxLines = 1,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    // Placed outside the slider's own bounds, centred over
+                    // the thumb and kept inside the track's width.
+                    .layout { measurable, constraints ->
+                        val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+                        layout(0, 0) {
+                            val thumbX = padPx + (widthPx - padPx * 2f).coerceAtLeast(0f) * fraction
+                            val maxX = (widthPx.toInt() - placeable.width).coerceAtLeast(0)
+                            val x = (thumbX - placeable.width / 2f).roundToInt().coerceIn(0, maxX)
+                            placeable.place(x, -placeable.height - bubbleGap)
+                        }
+                    }
+                    // TalkBack already reads the value from the slider itself.
+                    .clearAndSetSemantics { testTag = SLIDER_VALUE_BUBBLE_TEST_TAG }
+                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(percent = 50))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            )
+        }
     }
 }
+
+/** The track's inset from each end; taps and drags map through the same inset. */
+internal val SLIDER_PAD_X = 12.dp
+
+/** Test tag of the value bubble shown while a slider is dragged. */
+const val SLIDER_VALUE_BUBBLE_TEST_TAG = "slider_value_bubble"
 
 /** Compact non-interactive visual sample of a [SliderStyleVariant] for Style Customizer cards. */
 @Composable
@@ -187,7 +238,7 @@ private fun DrawScope.drawStyledSlider(
     steps: Int,
     isMini: Boolean,
 ) {
-    val padX = if (isMini) 8.dp.toPx() else 12.dp.toPx()
+    val padX = if (isMini) 8.dp.toPx() else SLIDER_PAD_X.toPx()
     val startX = padX
     val endX = (size.width - padX).coerceAtLeast(startX + 1f)
     val trackW = endX - startX

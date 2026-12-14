@@ -148,11 +148,13 @@ internal fun TextSpacingSheet(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clearAndSetSemantics { },
                 )
+                val sizeBubble = stringResource(R.string.settings_text_size_value, sizeDraft)
                 StyledSlider(
                     value = sizeDraft.toFloat(),
                     onValueChange = { v -> sizeDraft = v.roundToInt().coerceIn(TextSizeRange.first, TextSizeRange.last) },
                     onValueChangeFinished = { save(sizeDraft) },
                     valueRange = TextSizeRange.first.toFloat()..TextSizeRange.last.toFloat(),
+                    valueLabel = { sizeBubble },
                     modifier = Modifier
                         .weight(1f)
                         .semantics { contentDescription = sizeLabel },
@@ -298,6 +300,7 @@ internal fun AutoScrollSheet(
                 onValueChange = { v -> draft = ((v / 10f).roundToInt() * 10).coerceIn(min, max) },
                 onValueChangeFinished = { save(draft) },
                 valueRange = min.toFloat()..max.toFloat(),
+                valueLabel = { AutoScrollMath.formatDuration(draft) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics { contentDescription = durationLabel },
