@@ -130,6 +130,25 @@ signer check (must not be `RELEASE_CERT_SHA256`; must be the variable
 `TEST_CERT_SHA256` when set) → upload `kuki-labu-test-apk-<run>` (7
 days). Pinned by commit SHA, `contents: read`.
 
+**screenshot-tour.yml** (manual *Run workflow* on any branch only;
+D-71): one API 36 emulator (`pixel_6` profile by default) runs
+`tool/screenshot_tour.sh`, which runs the `ScreenshotTour` instrumented
+class once per system font scale (default `1.0 1.3 2.0`; optional
+`style` input = a `UiStyle` name). The tour walks every screen, sheet
+and dialog — Library, keypad, lyrics page with its sheets, focus mode,
+auto-scroll and a setlist run, Search, Saved, every Settings sheet,
+Theme, Style Customizer, About and licences, app update, the dialogs
+and the undo snackbars — and saves a full-screen `screencap` PNG of
+each (status bar in demo mode). The first test shows a fresh
+install's empty states; the rest seed favourites, history, a setlist
+and recent searches. A step that cannot find what it must tap fails
+its own test only. Pictures and each scale's test results go to the
+`screenshot-tour` artifact, kept one day because the pictures show
+hymn texts whose rights are unsettled: download, then delete the
+artifact. Normal `ui-tests` runs skip the class (it needs the
+instrumentation argument `tour=true`). Locally, with one emulator
+connected: `FONT_SCALES="1.0 2.0" bash tool/screenshot_tour.sh`.
+
 Standing tasks: commit the CI-generated Room schemas under
 `app/schemas/` whenever the schema version changes; keep this
 document's status table honest in the same commit as any harness

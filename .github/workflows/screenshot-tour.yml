@@ -1,0 +1,70 @@
+name: Screenshot tour
+# Pictures of every screen, sheet and dialog of the real app at several
+# system font scales, for design reviews (docs/HARNESS.md). Run it from
+# Actions → Screenshot tour → Run workflow (any branch). Nothing runs it
+# automatically.
+#
+# The pictures show hymn texts whose rights are not settled. Artifacts
+# can be downloaded by anyone who can read this public repository, so
+# they are kept for one day only: download them, then delete the
+# artifact from the run page.
+on:
+  workflow_dispatch:
+    inputs:
+      font_scales:
+        description: System font scales, space-separated
+        default: "1.0 1.3 2.0"
+        required: false
+      style:
+        description: UiStyle name (empty = the default style), e.g. NEO_BRUTALISM
+        default: ""
+        required: false
+      profile:
+        description: Emulator device profile
+        default: pixel_6
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshot-tour-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    # About 6 min per font scale after the first build.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # Inputs reach the script as environment variables, never as
+          # shell text; the script checks their shape.
+          FONT_SCALES: ${{ inputs.font_scales || '1.0 1.3 2.0' }}
+          TOUR_STYLE: ${{ inputs.style }}
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: ${{ inputs.profile || 'pixel_6' }}
+          script: bash tool/screenshot_tour.sh
+      - name: Pictures
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: screenshot-tour
+          path: app/build/screenshot-tour
+          if-no-files-found: warn
+          retention-days: 1
