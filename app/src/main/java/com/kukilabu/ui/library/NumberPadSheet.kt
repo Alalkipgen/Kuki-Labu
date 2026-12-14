@@ -1,7 +1,10 @@
 package com.kukilabu.ui.library
 
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,23 +31,28 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -52,16 +60,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
-import com.kukilabu.domain.LetterJump
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.StyledCircleIconButton
-import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -69,33 +78,21 @@ import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.panelSegment
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
+const val NUMPAD_TEST_TAG = "numpad"
 const val NUMPAD_PREVIEW_TEST_TAG = "numpad_preview"
 const val NUMPAD_OPEN_TEST_TAG = "numpad_open"
 const val NUMPAD_BACKSPACE_TEST_TAG = "numpad_backspace"
 fun numpadKeyTestTag(digit: Int) = "numpad_key_$digit"
-fun jumpLetterTestTag(letter: String) = "jump_letter_$letter"
 
 /**
- * The Library's A Letter tab (D-52): the letters [letters] that the
- * current book's titles start with ([bookTitle]); tapping one calls
- * [onLetter]. [startOnLetters] opens the sheet on this tab (A–Z order).
- */
-class LetterJumpOptions(
-    val bookTitle: String,
-    val letters: Set<String>,
-    val startOnLetters: Boolean,
-    val onLetter: (String) -> Unit,
-)
-
-/**
- * The Jump to sheet (D-40, D-52). # Number: pick a book, tap the number,
- * see the title before opening, so a misheard number is caught before
- * the reader opens; a number the book doesn't have says so and Open
- * stays disabled. A Letter (Library only, [letterJump]): an A–Z grid
- * that jumps the list to the first title with that letter; letters no
- * title starts with are greyed out. Without [letterJump] (the Reader)
- * the sheet is the number keypad alone, titled "Go to hymn number".
+ * The Go to hymn number sheet, opened by the Library's round "#" button
+ * and by the hymn number on the lyrics page (docs/DECISIONS.md): pick a
+ * book — a chip, or a swipe left or right across the sheet — tap the
+ * number, see the title before opening, so a misheard number is caught
+ * before the reader opens; a number the book doesn't have says so and
+ * Open stays disabled. The typed number stays when the book changes.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,13 +102,11 @@ fun NumberPadSheet(
     hymnsInBook: (String) -> Flow<List<HymnSummary>>,
     onDismiss: () -> Unit,
     onOpen: (bookId: String, number: Int) -> Unit,
-    letterJump: LetterJumpOptions? = null,
 ) {
     val style = LocalAppStyle.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var bookId by rememberSaveable { mutableStateOf(initialBookId) }
     var input by rememberSaveable { mutableStateOf("") }
-    var letterTab by rememberSaveable { mutableStateOf(letterJump?.startOnLetters == true) }
     val book = books.firstOrNull { it.id == bookId } ?: books.first()
     val hymns by remember(book.id) { hymnsInBook(book.id) }.collectAsState(initial = null)
 
@@ -129,7 +124,7 @@ fun NumberPadSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = stringResource(if (letterJump != null) R.string.jump_title else R.string.jump_number_title),
+                    text = stringResource(R.string.jump_number_title),
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -143,39 +138,27 @@ fun NumberPadSheet(
                 )
             }
             Spacer(Modifier.height(12.dp))
-            if (letterJump != null) {
-                StyledSegmentedTrack(
-                    options = listOf(false, true),
-                    selected = letterTab,
-                    labelOf = { letters ->
-                        stringResource(if (letters) R.string.jump_tab_letter else R.string.jump_tab_number)
-                    },
-                    onSelect = { letterTab = it },
-                    large = true,
-                    verticalPadding = 9.dp,
-                )
-                Spacer(Modifier.height(12.dp))
-            }
-            if (letterJump != null && letterTab) {
-                LetterGrid(letterJump)
-            } else {
-                NumberPadContent(
-                    books = books,
-                    book = book,
-                    onSelectBook = { bookId = it.id },
-                    hymns = hymns,
-                    input = input,
-                    onInput = { input = it },
-                    onOpen = onOpen,
-                )
-            }
+            NumberPadContent(
+                books = books,
+                book = book,
+                onSelectBook = { bookId = it.id },
+                hymns = hymns,
+                input = input,
+                onInput = { input = it },
+                onOpen = onOpen,
+            )
         }
     }
 }
 
 internal fun numberPadSheetColor(style: AppStyleSpec): Color = styleSheetColor(style)
 
-/** The # Number tab: book tabs, the typed number, its title, the keypad, Open. [hymns] is null while loading. */
+/**
+ * Book chips, the typed number, its title, the keypad, Open. With more
+ * than one book a horizontal swipe anywhere on it steps to the next or
+ * previous book, like tapping the neighbouring chip; the number and its
+ * title lean with the finger. [hymns] is null while loading.
+ */
 @Composable
 internal fun NumberPadContent(
     books: List<BookInfo>,
@@ -196,8 +179,11 @@ internal fun NumberPadContent(
     // Smaller phones get a shorter keypad so the whole sheet fits.
     val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
     val keyHeight = if (windowHeight < 700.dp) 48.dp else 54.dp
+    // How far the finger has dragged, for the lean; it springs back on release.
+    var dragPx by remember { mutableFloatStateOf(0f) }
+    val swipe = rememberBookSwipe(books, book, onSelectBook) { dragPx = it }
 
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().then(swipe).testTag(NUMPAD_TEST_TAG)) {
         if (books.size > 1) {
             StyledSegmentedTrack(
                 options = books,
@@ -221,6 +207,7 @@ internal fun NumberPadContent(
             maxLines = 1,
             modifier = Modifier
                 .fillMaxWidth()
+                .graphicsLayer { translationX = dragPx }
                 .padding(top = 12.dp, bottom = 2.dp),
         )
 
@@ -229,6 +216,7 @@ internal fun NumberPadContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
+                .graphicsLayer { translationX = dragPx }
                 .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
                 .testTag(NUMPAD_PREVIEW_TEST_TAG),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -309,67 +297,76 @@ internal fun NumberPadContent(
     }
 }
 
-/** The A Letter tab: a 6-column A–Z grid; letters no title starts with are greyed out. */
+/**
+ * The sheet's book swipe: past [SWIPE_STEP] (or a quick fling) a drag
+ * to the left picks the next book in [books], to the right the previous
+ * one (mirrored right-to-left); at either end nothing happens. [onLean]
+ * gets a damped drag offset while the finger is down and eases it back
+ * to 0 after — always 0 with Remove animations on. A key under a drag
+ * is not pressed: the drag consumes the pointer, which cancels the tap.
+ */
 @Composable
-private fun LetterGrid(options: LetterJumpOptions) {
-    val style = LocalAppStyle.current
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val shape = keyShape(style.surfaceKind, 16.dp)
-    val radius = keyRadius(style.surfaceKind, 16.dp)
+private fun rememberBookSwipe(
+    books: List<BookInfo>,
+    book: BookInfo,
+    onSelectBook: (BookInfo) -> Unit,
+    onLean: (Float) -> Unit,
+): Modifier {
+    if (books.size < 2) return Modifier
     val haptics = rememberAppHaptics()
-    Column(Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(R.string.jump_letter_caption, options.bookTitle),
-            fontSize = 14.sp,
-            color = muted,
-            modifier = Modifier.padding(start = 2.dp, end = 2.dp, top = 2.dp, bottom = 10.dp),
-        )
-        LetterJump.ALPHABET.chunked(6).forEachIndexed { i, row ->
-            if (i > 0) Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { letter ->
-                    val enabled = letter in options.letters
-                    val none = stringResource(R.string.jump_letter_none, letter)
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(52.dp)
-                            .alpha(if (enabled) 1f else 0.35f)
-                            .panelSegment(style, PanelPosition.ONLY, radius)
-                            .clip(shape)
-                            .combinedClickable(
-                                enabled = enabled,
-                                role = Role.Button,
-                                onClick = {
-                                    haptics.key()
-                                    options.onLetter(letter)
-                                },
-                            )
-                            .then(if (enabled) Modifier else Modifier.semantics { contentDescription = none })
-                            .testTag(jumpLetterTestTag(letter)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = letter,
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (enabled) MaterialTheme.colorScheme.onSurface else muted,
-                            maxLines = 1,
-                        )
-                    }
-                }
-                // Pad the last row so its keys keep the grid's width.
-                repeat(6 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
+    val reduceMotion = rememberReduceMotion()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val scope = rememberCoroutineScope()
+    val currentBooks by rememberUpdatedState(books)
+    val currentBook by rememberUpdatedState(book)
+    val currentOnSelect by rememberUpdatedState(onSelectBook)
+    val currentOnLean by rememberUpdatedState(onLean)
+    return Modifier.pointerInput(rtl, reduceMotion) {
+        val step = SWIPE_STEP.toPx()
+        val fling = SWIPE_FLING.toPx()
+        var total = 0f
+        val velocity = VelocityTracker()
+        fun settle() {
+            val from = if (reduceMotion) 0f else total * LEAN
+            total = 0f
+            scope.launch { animate(from, 0f, animationSpec = tween(180)) { v, _ -> currentOnLean(v) } }
         }
-        Text(
-            text = stringResource(R.string.jump_letter_hint),
-            fontSize = 13.sp,
-            color = muted,
-            modifier = Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp),
+        detectHorizontalDragGestures(
+            onDragStart = {
+                total = 0f
+                velocity.resetTracking()
+            },
+            onDragEnd = {
+                val speed = velocity.calculateVelocity().x
+                val toward = when {
+                    total <= -step || (total < 0f && speed <= -fling) -> 1
+                    total >= step || (total > 0f && speed >= fling) -> -1
+                    else -> 0
+                }.let { if (rtl) -it else it }
+                val index = currentBooks.indexOfFirst { it.id == currentBook.id } + toward
+                if (toward != 0 && index in currentBooks.indices) {
+                    haptics.segment()
+                    currentOnSelect(currentBooks[index])
+                }
+                settle()
+            },
+            onDragCancel = { settle() },
+            onHorizontalDrag = { change, dx ->
+                change.consume()
+                velocity.addPosition(change.uptimeMillis, change.position)
+                total += dx
+                if (!reduceMotion) currentOnLean(total * LEAN)
+            },
         )
     }
 }
+
+/** A drag this long switches book on release; a shorter one needs a fling. */
+private val SWIPE_STEP = 56.dp
+private val SWIPE_FLING = 600.dp // per second
+
+/** How much of the drag the number and title follow. */
+private const val LEAN = 0.3f
 
 @Composable
 private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, onClick: () -> Unit) {

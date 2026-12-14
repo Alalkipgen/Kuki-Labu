@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -28,7 +29,8 @@ import org.junit.runner.RunWith
 
 /**
  * The lyrics page's top bar: the hymn number opens the go-to-number
- * keypad for this book, and Aa opens the reading sheet.
+ * keypad on this book, with every book a chip away, and Aa opens the
+ * reading sheet.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderTopBarTest {
@@ -77,6 +79,24 @@ class ReaderTopBarTest {
     }
 
     @Test
+    fun keypadOpensAHymnInAnotherBook() {
+        showReader()
+        composeRule.onNodeWithContentDescription(GO_TO_1).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Go to hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(isSelectable() and hasText(OTHER_BOOK), TIMEOUT_MS)
+        composeRule.onNode(isSelectable() and hasText(OTHER_BOOK)).performClick()
+        composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(3)), TIMEOUT_MS)
+        composeRule.onNodeWithTag(numpadKeyTestTag(3)).performClick()
+        composeRule.waitUntilExactlyOneExists(
+            hasTestTag(NUMPAD_PREVIEW_TEST_TAG) and hasText("$OTHER_BOOK · Hymn 3"),
+            TIMEOUT_MS,
+        )
+        composeRule.onNodeWithTag(NUMPAD_OPEN_TEST_TAG).assertIsEnabled().performClick()
+        composeRule.waitForIdle()
+        assertEquals("ladeilhen" to 3, jumpedTo)
+    }
+
+    @Test
     fun aaOpensTheReadingSheet() {
         showReader()
         composeRule.onNodeWithContentDescription("Reading settings").performClick()
@@ -88,6 +108,7 @@ class ReaderTopBarTest {
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val GO_TO_1 = "Hymn 1, go to number"
+        const val OTHER_BOOK = "Ladeilhen"
         const val HYMN_93_TITLE = "Jesu Seinan Ka Jai" // Houbungla 93, shown in Title Case
     }
 }

@@ -57,8 +57,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  * before the track scrolls; [compact] (the 1–9 | A–Z toggle) is 34 dp
  * with its label capped the same way (see docs/DECISIONS.md). [small]
  * is the quieter size of
- * the book tabs inside the Jump to sheet. [verticalPadding] overrides
- * the segment height (the sheet's # Number | A Letter tabs).
+ * the book tabs inside the Go to hymn number sheet.
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
  */
@@ -73,7 +72,6 @@ fun <T> StyledSegmentedTrack(
     large: Boolean = false,
     fillWidth: Boolean = true,
     small: Boolean = false,
-    verticalPadding: Dp? = null,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
@@ -89,7 +87,7 @@ fun <T> StyledSegmentedTrack(
         SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
         else -> RoundedCornerShape(50)
     }
-    val verticalPad = verticalPadding ?: when {
+    val verticalPad = when {
         large -> 7.dp
         small -> 6.dp
         compact -> 3.5.dp
@@ -104,7 +102,6 @@ fun <T> StyledSegmentedTrack(
     // The book tabs and the 1–9 | A–Z toggle have a fixed height: their
     // labels are capped, so a tight line height always fits.
     val fixedHeight: Dp? = when {
-        verticalPadding != null -> null
         large -> 40.dp
         compact -> 34.dp
         else -> null
