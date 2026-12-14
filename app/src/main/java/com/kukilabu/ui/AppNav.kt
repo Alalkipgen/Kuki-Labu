@@ -221,13 +221,12 @@ fun AppNav(
                             }
                         }
                         composable(Routes.UI_STYLE_STUDIO) {
-                            // Theme, with Customize inside it too (see docs/DECISIONS.md).
+                            // Theme: the style grid alone; Customize is a Settings row (see docs/DECISIONS.md).
                             ClearOfBars(top = statusBar, bottom = navBar) {
                                 UiStyleStudioScreen(
                                     container = container,
                                     settings = settings,
                                     onBack = { nav.popBackStack() },
-                                    onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
                                 )
                             }
                         }

@@ -122,8 +122,6 @@
     <string name="settings_custom_size_label">Size (%1$d–%2$d sp)</string>
     <string name="settings_apply">Apply</string>
     <string name="settings_close">Close</string>
-    <string name="settings_customize">Customize</string>
-    <string name="settings_customize_body">Cards, sliders, icons and the lyrics header for this theme</string>
     <string name="settings_custom_badge">Custom</string>
     <string name="settings_customize_theme">Customize theme</string>
     <string name="settings_about">About</string>

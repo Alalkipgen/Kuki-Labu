@@ -182,6 +182,16 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun themeScreenIsTheStyleGridWithoutACustomizeCard() {
+        openSettings()
+        composeRule.onNodeWithText(THEME).performScrollToAboveDock(composeRule).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(SECOND_STYLE), TIMEOUT_MS)
+        // Customize is reached from Settings only, never from inside Theme.
+        assertTrue(composeRule.onAllNodesWithText(OLD_CUSTOMIZE_CARD).fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithText(OLD_CUSTOMIZE_BODY).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
     fun hapticFeedbackSwitchEndsAppearanceAndSaves() {
         val before = settingsNow().hapticsEnabled
         try {
@@ -226,6 +236,9 @@ class SettingsScreenTest {
         const val RESET_ACTION = "Reset"
         const val THEME = "Theme"
         const val CUSTOMIZE_THEME = "Customize theme"
+        const val SECOND_STYLE = "Material 3 Expressive"
+        const val OLD_CUSTOMIZE_CARD = "Customize"
+        const val OLD_CUSTOMIZE_BODY = "Cards, sliders, icons and the lyrics header for this theme"
         const val FONT = "Font"
         const val HAPTICS = "Haptic feedback"
         const val READING_GROUP = "READING"

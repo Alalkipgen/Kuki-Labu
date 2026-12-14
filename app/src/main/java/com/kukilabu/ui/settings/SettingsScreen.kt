@@ -206,7 +206,7 @@ fun SettingsScreen(
                         leading = { IconTile(Icons.Rounded.Palette) },
                     )
                     RowDivider()
-                    // One tap from Settings; Theme keeps its Customize card too.
+                    // The one way into the Style Customizer (see docs/DECISIONS.md).
                     SettingsRow(
                         title = stringResource(R.string.settings_customize_theme),
                         onClick = onOpenCustomizer,
@@ -832,16 +832,14 @@ internal fun CustomTextSizeDialog(
     }
 }
 
-/** Theme: Customize at the top, then every style as a live preview card. */
+/** Theme: every style as a live preview card. Customize lives in Settings only. */
 @Composable
 fun UiStyleStudioScreen(
     container: AppContainer,
     settings: UserSettings,
     onBack: () -> Unit,
-    onOpenCustomizer: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
-    val icons = LocalAppIcons.current
 
     Column(
         modifier = Modifier
@@ -861,46 +859,6 @@ fun UiStyleStudioScreen(
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            StyledCard(onClick = onOpenCustomizer) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 62.dp)
-                        .padding(start = 14.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconTile(icons.tune)
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = stringResource(R.string.settings_customize),
-                                fontSize = 16.5.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            if (settings.variantOverrides.hasCustomizations()) {
-                                Spacer(Modifier.width(8.dp))
-                                StyledValuePill(stringResource(R.string.settings_custom_badge))
-                            }
-                        }
-                        Text(
-                            text = stringResource(R.string.settings_customize_body),
-                            fontSize = 13.5.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    Spacer(Modifier.width(6.dp))
-                    Icon(
-                        imageVector = icons.chevronRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-            }
             UiStyle.entries.chunked(2).forEach { pair ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
