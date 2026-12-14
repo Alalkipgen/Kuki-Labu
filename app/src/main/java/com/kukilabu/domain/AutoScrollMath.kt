@@ -13,6 +13,18 @@ object AutoScrollMath {
     val DELAY_OPTIONS_SEC = listOf(0, 5, 10, 15)
     val SPEED_PRESETS = listOf(0.75f, 1.0f, 1.25f, 1.5f)
 
+    /** With Remove animations on, auto-scroll moves this many lyric lines at a time (D-60). */
+    const val REDUCED_MOTION_JUMP_LINES = 3
+
+    /**
+     * Reduced-motion auto-scroll: the distance owed so far is held back and
+     * scrolled in one jump once it reaches [jumpPx] (about three lines), so
+     * the page steps instead of gliding but still ends on time. Returns the
+     * pixels to scroll now (0 or everything owed).
+     */
+    fun reducedMotionJump(owedPx: Float, jumpPx: Float): Float =
+        if (owedPx > 0f && owedPx >= jumpPx) owedPx else 0f
+
     fun clampDurationSec(seconds: Int): Int = seconds.coerceIn(MIN_DURATION_SEC, MAX_DURATION_SEC)
 
     fun clampDelaySec(seconds: Int): Int = seconds.coerceIn(0, 30)
