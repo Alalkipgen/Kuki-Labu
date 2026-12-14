@@ -106,6 +106,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.ChordPro
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.SolfaLine
@@ -512,6 +513,9 @@ fun ReaderScreen(
     val lineHeight = (effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
+    // Guitar chords (D-64): only when every chord line matches its lyric line.
+    val chordHymn = remember(e) { ChordPro.forHymn(e.text.verses, e.text.chords, e.text.chorus, e.text.chorusChords) }
+    val shownChords = if (settings.showChords) chordHymn else null
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
     LaunchedEffect(runState.next) {
         nextSummary = runState.next?.let { container.repository.summariesForKeys(listOf(it)).firstOrNull() }
@@ -952,7 +956,7 @@ fun ReaderScreen(
                                         color = lyricAccentColor,
                                         modifier = Modifier.width(34.dp),
                                     )
-                                    LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
+                                    LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
                                 }
                             } else if (readerLayout == ReaderLayoutVariant.CARDED) {
                                 // The default layout: a verse disc beside the first line.
@@ -967,7 +971,7 @@ fun ReaderScreen(
                                         VerseBadge(index + 1, lyricAccentColor)
                                     }
                                     Spacer(Modifier.width(VerseBadgeGap))
-                                    LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
+                                    LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
                                 }
                             } else {
                                 // Verse Number Badge (omitted in Minimal Zen for ultra-clean feel, shown in others)
@@ -1007,7 +1011,7 @@ fun ReaderScreen(
                                     )
                                     Spacer(Modifier.height(2.dp))
                                 }
-                                LyricLines(stanza, lyricText, centered = isCenteredReader, modifier = Modifier.fillMaxWidth())
+                                LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = isCenteredReader, modifier = Modifier.fillMaxWidth())
                             }
                             if (readerLayout == ReaderLayoutVariant.MANUSCRIPT) {
                                 Spacer(Modifier.height(8.dp))
@@ -1034,6 +1038,7 @@ fun ReaderScreen(
                                 ChorusCard(
                                     label = chorusLabel,
                                     lines = chorus,
+                                    chords = shownChords?.chorus,
                                     text = lyricText,
                                     accentColor = lyricAccentColor,
                                     centered = isCenteredReader,
@@ -1286,6 +1291,9 @@ fun ReaderScreen(
             onTheme = { theme -> scope.launch { container.settingsStore.selectPresetStyle(theme) } },
             onBackground = { index -> scope.launch { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
+            chordKey = if (chordHymn != null) e.text.key?.takeIf(ChordPro::isKey) else null,
+            hasChords = chordHymn != null,
+            onShowChords = { on -> scope.launch { container.settingsStore.setShowChords(on) } },
             onRepeatChorus = { on -> scope.launch { container.settingsStore.setRepeatChorusFull(on) } },
             durationSec = durationSec,
             onDuration = setDuration,

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -181,6 +182,11 @@ internal fun ReadingSheet(
     onBackground: (Int) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
     onRepeatChorus: (Boolean) -> Unit,
+    /** True when this hymn has chords that match its lyrics; only then the Show chords row. */
+    hasChords: Boolean,
+    /** The hymn's key, shown in the Show chords row when there is one. */
+    chordKey: String?,
+    onShowChords: (Boolean) -> Unit,
     onDuration: (Int) -> Unit,
     onResetDuration: () -> Unit,
     onDelay: (Int) -> Unit,
@@ -345,6 +351,18 @@ internal fun ReadingSheet(
                 checked = settings.showSolfa,
                 onChange = onShowSolfa,
             )
+            if (hasChords) {
+                ToggleRow(
+                    icon = Icons.Rounded.LibraryMusic,
+                    label = if (chordKey != null) {
+                        stringResource(R.string.reader_show_chords_key, chordKey)
+                    } else {
+                        stringResource(R.string.reader_show_chords)
+                    },
+                    checked = settings.showChords,
+                    onChange = onShowChords,
+                )
+            }
             ToggleRow(
                 icon = Icons.Rounded.Repeat,
                 label = stringResource(R.string.reader_repeat_chorus),

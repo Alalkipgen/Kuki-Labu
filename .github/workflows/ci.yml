@@ -20,6 +20,9 @@ jobs:
       # rule on a mixed fixture: settled kept, unsettled excluded.
       - name: Release rule (mixed settled/unsettled fixture)
         run: python3 tool/test_release_rule.py
+      # Optional ChordPro chords must strip back to their exact lyric lines.
+      - name: Chord rule (ChordPro fixture)
+        run: python3 tool/test_chord_rule.py
       # Every bundled font is subset to the Latin the app draws, has a
       # licence notice, and still has every letter the hymns and UI
       # strings use (see docs/HARNESS.md).
