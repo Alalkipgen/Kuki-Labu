@@ -129,6 +129,7 @@ import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -880,8 +881,13 @@ fun ReaderScreen(
             Modifier.fillMaxSize().testTag(READER_PAGE_TEST_TAG).pointerInput(bookId, number) {
                 val edgeFraction = 0.2f
                 val swipeThreshold = 96.dp.toPx()
+                // Compose starts this block on the page's first touch and hands
+                // that touch over as soon as the block suspends. Both detectors
+                // start undispatched so they are already listening by then; a
+                // plain launch began after it, and the first tap or swipe on a
+                // freshly opened hymn did nothing.
                 coroutineScope {
-                    launch {
+                    launch(start = CoroutineStart.UNDISPATCHED) {
                         detectTapGestures(
                             onDoubleTap = { focusMode = !focusMode },
                             onTap = { offset ->
@@ -896,7 +902,7 @@ fun ReaderScreen(
                             },
                         )
                     }
-                    launch {
+                    launch(start = CoroutineStart.UNDISPATCHED) {
                         // With Remove animations on, the page holds still and a
                         // long enough drag turns it on release, as it always did.
                         var totalDrag = 0f

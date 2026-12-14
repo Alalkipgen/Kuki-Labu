@@ -1080,3 +1080,10 @@ docs/PLAN.md §2.
   keypad and edge taps too): after a swipe the neighbour is already in
   place, and a long fade showed two pages at once. The drawn
   neighbour is only a picture — TalkBack and taps never reach it.
+  The first touch on a freshly opened hymn used to be lost — a tap
+  or a swipe did nothing until it was repeated: Compose starts the
+  page's gesture block on that touch and hands it over once the block
+  suspends, and the tap and drag detectors were launched after that.
+  Both now start undispatched, so they are listening in time. The
+  smoke test's system Back goes through UiAutomation, which the API 24
+  emulator does not refuse while a popup's window takes focus.

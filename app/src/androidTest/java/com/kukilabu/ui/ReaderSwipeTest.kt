@@ -1,12 +1,7 @@
 package com.kukilabu.ui
 
-import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -32,7 +27,8 @@ import org.junit.runner.RunWith
 /**
  * The lyrics page's sideways swipe (D-68): a long drag or a fling turns
  * to the next or previous hymn, a short slow drag springs back, and the
- * first hymn has nothing before it.
+ * first hymn has nothing before it. Each test's gesture is the first
+ * touch on a freshly opened page, which must count too.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderSwipeTest {
@@ -41,18 +37,10 @@ class ReaderSwipeTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     @Volatile private var opened: Pair<String, Int>? = null
-    private val log = mutableListOf<String>()
-
-    private fun diag(): String {
-        val ctx = ApplicationProvider.getApplicationContext<KukiLabuApp>()
-        val scale = Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
-        val n = runBlocking { ctx.container.repository.neighbours(BOOK, 2) }
-        return "scale=$scale nb=${n.first?.number}/${n.second?.number} events=" + synchronized(log) { log.joinToString(" ") }
-    }
 
     private fun awaitOpened(expected: Pair<String, Int>) {
-        runCatching { composeRule.waitUntil(5_000) { opened != null } }
-        assertEquals(diag(), expected, opened)
+        composeRule.waitUntil(TIMEOUT_MS) { opened != null }
+        assertEquals(expected, opened)
     }
 
     private fun showReader(number: Int) {
@@ -62,17 +50,6 @@ class ReaderSwipeTest {
         }
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
-              Box(Modifier.pointerInput(Unit) {
-                  awaitPointerEventScope {
-                      while (true) {
-                          val e = awaitPointerEvent(PointerEventPass.Main)
-                          val c = e.changes.firstOrNull() ?: continue
-                          synchronized(log) {
-                              if (log.size < 40) log.add("${e.type}@${c.position.x.toInt()},${c.position.y.toInt()}${if (c.isConsumed) "C" else ""}")
-                          }
-                      }
-                  }
-              }) {
                 ReaderScreen(
                     container = container,
                     settings = UserSettings(keepScreenOn = false),
@@ -81,7 +58,6 @@ class ReaderSwipeTest {
                     onBack = {},
                     onOpenHymn = { book, n -> opened = book to n },
                 )
-              }
             }
         }
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Hymn $number, go to number"), TIMEOUT_MS)
@@ -108,17 +84,11 @@ class ReaderSwipeTest {
         awaitOpened(BOOK to 1)
     }
 
+    /** The first touch on a freshly opened hymn counts: an edge tap turns the page. */
     @Test
-    fun diagEdgeTapOpensTheNextHymn() {
+    fun theFirstTapOnTheRightEdgeOpensTheNextHymn() {
         showReader(2)
         composeRule.onNodeWithTag(READER_PAGE_TEST_TAG).performTouchInput { click(Offset(width * 0.9f, centerY)) }
-        awaitOpened(BOOK to 3)
-    }
-
-    @Test
-    fun diagMidDragLeftOpensTheNextHymn() {
-        showReader(2)
-        drag(0.7f, 0.1f)
         awaitOpened(BOOK to 3)
     }
 
