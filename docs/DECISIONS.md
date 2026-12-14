@@ -902,3 +902,19 @@ docs/PLAN.md §2.
   Compose test clock that would load the settings only runs once it
   has. (3) `SplashTest` (instrumented) checks the launch theme and
   that the splash gives way to the style's canvas within 15 s.
+- **D-59 (2026-12-14)** Sliders show their value while dragged, and land
+  where the finger is. (1) `StyledSlider` takes an optional
+  `valueLabel`; while a drag is in progress a bubble with that text
+  sits 6 dp above the thumb, centred on it and clamped to the track's
+  width, drawn outside the slider's own 34 dp height so rows do not
+  grow. Text size ("22 sp"), auto-scroll duration ("4:30", in the
+  lyrics page's Aa sheet and Settings › Auto-scroll) and the Style
+  Customizer's glass blur use it. The bubble has no semantics of its
+  own (the slider already reports its value to TalkBack) apart from a
+  test tag. (2) Bug fix: a touch was mapped with a fixed 28 px inset
+  while the track is drawn 12 dp in, so on most phones (12 dp ≈ 31–48
+  px) the drawn ends were not the range's ends and a finger on the
+  thumb moved it. Both now use one `SLIDER_PAD_X`. (3)
+  `StyledSliderTest` (instrumented): taps on the track's ends give
+  the range's ends and the middle gives the middle; the bubble exists
+  only between finger down-and-drag and up.

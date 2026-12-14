@@ -225,6 +225,7 @@ internal fun ReadingSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                val sizeBubble = stringResource(R.string.settings_text_size_value, sizeDraft)
                 StepPill(
                     text = stringResource(R.string.reader_text_smaller_mark),
                     description = stringResource(R.string.reader_text_smaller),
@@ -238,6 +239,7 @@ internal fun ReadingSheet(
                     onValueChangeFinished = { saveSize(sizeDraft) },
                     valueRange = UserSettings.MIN_TEXT_SIZE_SP.toFloat()..UserSettings.MAX_TEXT_SIZE_SP.toFloat(),
                     modifier = Modifier.weight(1f),
+                    valueLabel = { sizeBubble },
                 )
                 StepPill(
                     text = stringResource(R.string.reader_text_larger_mark),
@@ -280,6 +282,7 @@ internal fun ReadingSheet(
                     onValueChange = { v -> durationDraft = AutoScrollMath.snapDurationSec(v.roundToInt()) },
                     onValueChangeFinished = { saveDuration(durationDraft) },
                     valueRange = minDuration.toFloat()..maxDuration.toFloat(),
+                    valueLabel = { durationText },
                     modifier = Modifier
                         .weight(1f)
                         .semantics {

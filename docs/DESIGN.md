@@ -211,6 +211,14 @@ a setlist, prev/next follow the setlist's play order instead.
   long-press buzz; switches give on / off feedback; another tab,
   filter chip or lyrics header picked gives a segment tick; a slider
   ticks at each step it passes (1 sp, 10 s, 2 dp). *The lyric-error link is a Phase 4 completion task.*
+- **Sliders (D-59):** every slider (text size, auto-scroll duration,
+  the Style Customizer's glass blur) shows its value in a pill-shaped
+  bubble over the thumb while it is dragged — "22 sp", "4:30",
+  "16dp" — in the theme's primary with onPrimary text, kept inside the
+  track's width and gone when the finger lifts; TalkBack reads the
+  value from the slider, not the bubble. Taps and drags map through
+  the same 12 dp inset the track is drawn with, so the drawn ends are
+  the range's ends on every screen density.
 - **Under the dock (all four tabs):** the tab screens run under the
   floating dock. Each list ends with the dock's height + 26 dp of
   room (the Library + 84 dp, for the # button), so its last row
