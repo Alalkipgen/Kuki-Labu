@@ -17,7 +17,19 @@ reused), work.title, language, title, firstLine, verses (array of
 stanzas, each an array of lines), source, proofread (0, 1 or 2).
 Optional: chorus (array of lines), chorusAfterEachVerse, solfa,
 work.tune, work.meter, work.scripture, work.topics, work.writer,
-work.composer, rights, status.
+work.composer, rights, status, and for musicians (D-64) key ("G",
+"Bb", "F#m"), chords and chorusChords:
+
+```jsonc
+"verses": [["Tonsot a Pathen", "Ka phat jing e"]],
+"chords": [["[G]Tonsot a [C]Pathen", "Ka [D/F#]phat jing [G]e"]],
+"chorus": ["Halleluiah"],
+"chorusChords": ["[Em]Hallelu[C]iah"]
+```
+
+`chords` has one list per stanza and one ChordPro line per lyric line;
+each line with its [chords] removed must be exactly its lyric line
+(`validate_data.py` fails it otherwise, and the app shows plain lyrics).
 
 `work.writer` and `work.composer` are **person objects**, never bare
 strings (docs/DECISIONS.md):

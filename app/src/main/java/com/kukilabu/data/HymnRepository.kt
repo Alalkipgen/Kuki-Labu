@@ -563,6 +563,9 @@ class HymnRepository(
                 source = song.source,
                 proofread = song.proofread,
                 status = song.status,
+                key = song.key,
+                chords = song.chords,
+                chorusChords = song.chorusChords,
             ),
         )
     }

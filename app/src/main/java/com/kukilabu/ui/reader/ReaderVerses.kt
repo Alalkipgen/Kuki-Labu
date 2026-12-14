@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.domain.ChordPro
 
 /** How the lyric text is set: size, line height, colour and weight. */
 internal data class LyricTextStyle(
@@ -74,7 +77,19 @@ internal fun LyricLines(
     text: LyricTextStyle,
     centered: Boolean,
     modifier: Modifier = Modifier,
+    /** The stanza's chords, line for line, when the reader shows chords (D-64). */
+    chords: List<ChordPro.Line>? = null,
+    chordColor: Color = text.color,
 ) {
+    if (chords != null && chords.size == lines.size) {
+        Column(
+            modifier = modifier,
+            horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
+        ) {
+            chords.forEach { line -> ChordLyricLine(line, text, chordColor, centered) }
+        }
+        return
+    }
     val indentStyle = LocalTextStyle.current.copy(
         textIndent = if (centered) TextIndent.None else TextIndent(restLine = 0.6.em),
     )
@@ -93,6 +108,54 @@ internal fun LyricLines(
                 style = indentStyle,
                 modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
             )
+        }
+    }
+}
+
+/** Chord names are drawn at this share of the lyric size, bold, in the accent. */
+private const val CHORD_SCALE = 0.72f
+
+/**
+ * One lyric line with its chords over the words (D-64): each word is a row
+ * of chord-over-syllable columns, and whole words wrap like text. A chord
+ * wider than its syllable widens that column, as in a printed chord sheet.
+ * TalkBack reads the lyric line only, never the chord names.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChordLyricLine(line: ChordPro.Line, text: LyricTextStyle, chordColor: Color, centered: Boolean) {
+    val words = remember(line) { ChordPro.words(line) }
+    val chordSize = text.fontSize * CHORD_SCALE
+    FlowRow(
+        modifier = Modifier
+            .then(if (centered) Modifier.fillMaxWidth() else Modifier)
+            .clearAndSetSemantics { contentDescription = line.text },
+        horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
+    ) {
+        words.forEach { word ->
+            Row {
+                word.forEach { piece ->
+                    Column {
+                        Text(
+                            // A no-break space keeps the chord row's height over unchorded words.
+                            text = piece.chord ?: "\u00A0",
+                            fontSize = chordSize,
+                            lineHeight = chordSize * 1.15f,
+                            fontWeight = FontWeight.Bold,
+                            color = chordColor,
+                            maxLines = 1,
+                            modifier = Modifier.padding(end = 4.dp),
+                        )
+                        Text(
+                            text = piece.text,
+                            fontSize = text.fontSize,
+                            lineHeight = text.lineHeight,
+                            color = text.color,
+                            fontWeight = text.fontWeight,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -209,6 +272,7 @@ internal fun ChorusCard(
     look: ChorusLook,
     onFold: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    chords: List<ChordPro.Line>? = null,
 ) {
     Row(
         modifier = modifier
@@ -270,7 +334,7 @@ internal fun ChorusCard(
                 }
             }
             Spacer(Modifier.height(2.dp))
-            LyricLines(lines = lines, text = text, centered = centered)
+            LyricLines(lines = lines, text = text, centered = centered, chords = chords, chordColor = accentColor)
         }
     }
 }

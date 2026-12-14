@@ -10,6 +10,7 @@ and — with --release — the release scope: unsettled books are excluded
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,59 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SETTLED = {"permission", "public-domain"}
 REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses", "source", "proofread"]
+
+# Guitar chords, the ChordPro way: "[G]Tonsot a [C]Pathen" (see
+# domain/ChordPro.kt — the same chord and key shapes).
+CHORD = re.compile(r"^[A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?\d*(?:(?:sus|add|maj)\d+)*(?:/[A-G][#b]?)?$")
+CHORD_KEY = re.compile(r"^[A-G][#b]?m?$")
+
+
+def strip_chords(line: str):
+    """The lyric text of a ChordPro line, or None if a bracket is broken or holds a non-chord."""
+    out, i = [], 0
+    while i < len(line):
+        c = line[i]
+        if c == "[":
+            close = line.find("]", i + 1)
+            if close < 0 or not CHORD.match(line[i + 1:close]):
+                return None
+            i = close + 1
+        elif c == "]":
+            return None
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def chord_problems(song: dict) -> list[str]:
+    """Optional 'chords' (parallel to verses) and 'chorusChords' (to chorus)
+    must strip to exactly their lyric lines — same stanzas, same lines,
+    same words — or the reader would put chords over the wrong words."""
+    problems = []
+    pairs = []
+    chords, chorus_chords = song.get("chords"), song.get("chorusChords")
+    if chords is not None:
+        verses = song.get("verses") or []
+        if not isinstance(chords, list) or len(chords) != len(verses):
+            return ["optional 'chords' must have one list of lines per stanza"]
+        pairs += [(f"chords[{i}]", st, ch) for i, (st, ch) in enumerate(zip(verses, chords))]
+    if chorus_chords is not None:
+        if song.get("chorus") is None:
+            return ["optional 'chorusChords' needs a chorus"]
+        pairs.append(("chorusChords", song["chorus"], chorus_chords))
+    for where, lyrics, chord_lines in pairs:
+        if not isinstance(chord_lines, list) or len(chord_lines) != len(lyrics):
+            problems.append(f"{where} must have one line per lyric line")
+            continue
+        for j, (lyric, chord_line) in enumerate(zip(lyrics, chord_lines)):
+            text = strip_chords(chord_line) if isinstance(chord_line, str) else None
+            if text is None:
+                problems.append(f"{where}[{j}] is not a ChordPro line ([G], [Em], [D/F#] … only)")
+            elif text != lyric:
+                problems.append(f"{where}[{j}] without its chords must equal the lyric line exactly")
+    return problems
+
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -111,15 +165,13 @@ def main() -> int:
                 errors.append(f"{rel}: firstLine is empty")
             # Optional worship metadata fields (Phase 4 future-proof schema)
             if "key" in song and song["key"] is not None:
-                if not isinstance(song["key"], str) or not song["key"].strip():
-                    errors.append(f"{rel}: optional 'key' must be a non-empty string")
+                if not isinstance(song["key"], str) or not CHORD_KEY.match(song["key"]):
+                    errors.append(f"{rel}: optional 'key' must be a key like G, Bb or F#m")
             if "defaultTempoBpm" in song and song["defaultTempoBpm"] is not None:
                 bpm = song["defaultTempoBpm"]
                 if not isinstance(bpm, int) or isinstance(bpm, bool) or not (30 <= bpm <= 240):
                     errors.append(f"{rel}: optional 'defaultTempoBpm' must be an integer between 30 and 240")
-            if "chords" in song and song["chords"] is not None:
-                if not isinstance(song["chords"], list):
-                    errors.append(f"{rel}: optional 'chords' must be a list")
+            errors.extend(f"{rel}: {problem}" for problem in chord_problems(song))
             for url_field in ("audioUrl", "youtubeUrl"):
                 if url_field in song and song[url_field] is not None:
                     val = song[url_field]

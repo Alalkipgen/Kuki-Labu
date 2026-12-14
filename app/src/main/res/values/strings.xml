@@ -305,6 +305,8 @@
     <string name="reader_background">Page colour</string>
     <string name="reader_look">Look</string>
     <string name="reader_show_solfa">Show sol-fa</string>
+    <string name="reader_show_chords">Show chords</string>
+    <string name="reader_show_chords_key">Show chords · Key of %1$s</string>
     <string name="reader_repeat_chorus">Repeat chorus in full</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>

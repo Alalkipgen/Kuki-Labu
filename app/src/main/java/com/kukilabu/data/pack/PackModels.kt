@@ -73,4 +73,10 @@ data class PackSong(
     val proofread: Int = 0,
     val rights: String? = null,
     val status: String = "active",
+    /** Optional song key for musicians, e.g. "G" (D-64). */
+    val key: String? = null,
+    /** Optional guitar chords: ChordPro lines parallel to [verses] (domain/ChordPro, D-64). */
+    val chords: List<List<String>>? = null,
+    /** Optional ChordPro lines parallel to [chorus]. */
+    val chorusChords: List<String>? = null,
 )

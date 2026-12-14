@@ -121,6 +121,8 @@ data class UserSettings(
      * auto-scroll running (D-62). Opt-in.
      */
     val setlistAutoAdvance: Boolean = false,
+    /** Draw chord names above the lyrics of hymns that have chords (D-64). Off by default. */
+    val showChords: Boolean = false,
     /** User-created collections / mood tags. */
     val collections: List<SongCollection> = emptyList(),
     /** Layer 2: User-customized UI variant overrides layered on top of [uiStyle]. */
@@ -166,6 +168,7 @@ class SettingsStore(private val context: Context) {
         val dataVersion = intPreferencesKey("imported_data_version")
         val packKey = stringPreferencesKey("imported_pack_key")
         val showSolfa = booleanPreferencesKey("show_solfa")
+        val showChords = booleanPreferencesKey("show_chords")
         val readerBackground = intPreferencesKey("reader_background")
         val repeatChorusFull = booleanPreferencesKey("repeat_chorus_full")
         val recentSearches = stringPreferencesKey("recent_searches")
@@ -192,6 +195,7 @@ class SettingsStore(private val context: Context) {
             haptics,
             lineHeightStep,
             showSolfa,
+            showChords,
             readerBackground,
             repeatChorusFull,
             autoScrollDurationSec,
@@ -230,6 +234,7 @@ class SettingsStore(private val context: Context) {
             autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 0),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
             setlistAutoAdvance = p[Keys.setlistAutoAdvance] ?: false,
+            showChords = p[Keys.showChords] ?: false,
             collections = CollectionsCodec.parse(p[Keys.collections]),
             variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
             savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),
@@ -372,6 +377,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setShowSolfa(on: Boolean) =
         context.dataStore.edit { it[Keys.showSolfa] = on }
+
+    suspend fun setShowChords(on: Boolean) =
+        context.dataStore.edit { it[Keys.showChords] = on }
 
     suspend fun setReaderBackground(index: Int) =
         context.dataStore.edit { it[Keys.readerBackground] = index.coerceIn(0, MAX_READER_BACKGROUND) }

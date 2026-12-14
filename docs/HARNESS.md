@@ -12,6 +12,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search, DailyHymn coverage + fixed picks (D-33), updater release parsing — strict asset URLs and rate-limit messages (D-34), contrast floors for every theme preset and lyrics-page background (`ContrastTest`, D-57) | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist writes are also covered against a real database by `SetlistTransactionsInstrumentedTest` (fault injection, D-31) |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases). |
+| Chord rule | Optional ChordPro chords must strip back to their exact lyric lines (same stanzas, lines and words), keys look like G, Bb or F#m; the reader draws chords over the right syllables and TalkBack reads only the lyrics (D-64) | `tool/test_chord_rule.py` (fixture, CI) + `validate_data.py` + `ChordProTest` (JVM) + `ReaderChordsTest` (instrumented) | **Armed** (2026-12-14) — no book has chords yet; the corpus stays valid |
 | Bundled fonts | Every font is subset to Latin (no letters of other scripts), has a notice in `res/raw/ofl_1_1.txt`, and has every Latin letter and punctuation mark the hymns and UI strings use; families with a Reserved Font Name stay as published (D-55) | `tool/subset_fonts.py --check` (CI) | **Armed** (2026-12-14) — the subset run itself also fails if a font loses a used character, a name record, or `tnum` / `kern` / `liga` |
 | Lint | Android lint, errors fail the build | CI `./gradlew lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `./gradlew test`, 43 queries against the real development corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Since D-30 it also checks that broad queries (`jesu`, `pakai`, `pathen`) are uncapped and that every book filter returns exactly that book's matches in the unfiltered order. Limits: the SQLite FTS step is emulated — see §2 |
@@ -90,7 +91,8 @@ only they reference.
 **ci.yml** (push to main + PRs):
 1. `validate_data.py`
 2. Release rule on a mixed fixture (`tool/test_release_rule.py`),
-   including the D-28 `packMode`/`contentHash` checks
+   including the D-28 `packMode`/`contentHash` checks, then the
+   chord rule fixture (`tool/test_chord_rule.py`, D-64)
 3. Bundled fonts: `tool/subset_fonts.py --check` (fontTools pinned,
    in a venv; D-55)
 4. `./gradlew lint test assembleDebug packReleaseHymns` (the wrapper,
