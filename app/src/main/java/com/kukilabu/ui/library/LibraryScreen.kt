@@ -203,7 +203,9 @@ fun LibraryScreen(
                     categories = bookIds,
                     selected = currentBook.id,
                     onSelect = { selectedBook = it },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag(LIBRARY_PAGER_TEST_TAG),
                 ) { bookId ->
                     LibraryBookPage(
                         container = container,
@@ -247,6 +249,13 @@ fun LibraryScreen(
 
 /** The tag on a book's hymn list in the Library (tests scroll it). */
 const val LIBRARY_LIST_TEST_TAG = "library_list"
+
+/**
+ * The tag on the pages around the books' lists (tests swipe on it). The
+ * pager may also hold the next book's list, laid out off screen, so a
+ * swipe goes to the pager rather than to [LIBRARY_LIST_TEST_TAG].
+ */
+const val LIBRARY_PAGER_TEST_TAG = "library_pager"
 
 /**
  * One book's page in the Library: Hymn of the day and Continue on top,

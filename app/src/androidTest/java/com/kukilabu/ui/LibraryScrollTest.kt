@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import com.kukilabu.ui.library.LIBRARY_LIST_TEST_TAG
+import com.kukilabu.ui.library.LIBRARY_PAGER_TEST_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -76,13 +77,13 @@ class LibraryScrollTest {
         composeRule.onNodeWithTag(LIBRARY_LIST_TEST_TAG).performScrollToKey(LAST_KEY)
         composeRule.waitUntilExactlyOneExists(hasText(LAST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
 
-        composeRule.onNodeWithTag(LIBRARY_LIST_TEST_TAG).performTouchInput { swipeLeft() }
+        composeRule.onNodeWithTag(LIBRARY_PAGER_TEST_TAG).performTouchInput { swipeLeft() }
         composeRule.waitUntilExactlyOneExists(isSelectable() and isSelected() and hasText(OTHER_BOOK), TIMEOUT_MS)
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodes(hasText(LAST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG)).fetchSemanticsNodes().isEmpty()
         }
 
-        composeRule.onNodeWithTag(LIBRARY_LIST_TEST_TAG).performTouchInput { swipeRight() }
+        composeRule.onNodeWithTag(LIBRARY_PAGER_TEST_TAG).performTouchInput { swipeRight() }
         composeRule.waitUntilExactlyOneExists(isSelectable() and isSelected() and hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText(LAST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG), TIMEOUT_MS)
     }
