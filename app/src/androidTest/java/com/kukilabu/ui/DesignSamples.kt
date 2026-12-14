@@ -410,6 +410,44 @@ class DesignSamples {
     @Test @Sample(dialogs = Dialogs.FROSTED_PILL_BUTTONS, fontScale = 2.0f)
     fun q5_C_frosted_pills_fs20() = dialogs("q5_C_frosted_pills_fs2.0")
 
+    // ---- Q4 and Q5 again with the chosen bar everywhere, 48 dp, grow + short names ----
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT)
+    fun q4x_0_today_fs10() = sheets("q4x_0_today_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_WITH_BUTTON)
+    fun q4x_A_shared_button_fs10() = sheets("q4x_A_shared_button_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON)
+    fun q4x_B_shared_no_close_fs10() = sheets("q4x_B_shared_no_close_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, fontScale = 2.0f)
+    fun q4x_0_today_fs20() = sheets("q4x_0_today_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_WITH_BUTTON, fontScale = 2.0f)
+    fun q4x_A_shared_button_fs20() = sheets("q4x_A_shared_button_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, sheets = Sheets.SHARED_NO_CLOSE_BUTTON, fontScale = 2.0f)
+    fun q4x_B_shared_no_close_fs20() = sheets("q4x_B_shared_no_close_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.PLAIN_M3)
+    fun q5x_A_plain_fs10() = dialogs("q5x_A_plain_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.FROSTED_TEXT_BUTTONS)
+    fun q5x_B_frosted_text_fs10() = dialogs("q5x_B_frosted_text_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.FROSTED_PILL_BUTTONS)
+    fun q5x_C_frosted_pills_fs10() = dialogs("q5x_C_frosted_pills_fs1.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.PLAIN_M3, fontScale = 2.0f)
+    fun q5x_A_plain_fs20() = dialogs("q5x_A_plain_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.FROSTED_TEXT_BUTTONS, fontScale = 2.0f)
+    fun q5x_B_frosted_text_fs20() = dialogs("q5x_B_frosted_text_fs2.0")
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, dialogs = Dialogs.FROSTED_PILL_BUTTONS, fontScale = 2.0f)
+    fun q5x_C_frosted_pills_fs20() = dialogs("q5x_C_frosted_pills_fs2.0")
+
     private companion object {
         const val TOUR_DIR = "/data/local/tmp/kuki-tour"
         const val TIMEOUT_MS = 15_000L
