@@ -68,6 +68,7 @@ import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.ReleaseVersion
 import com.kukilabu.domain.UpdateFormat
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.components.DesignSample
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
@@ -177,7 +178,7 @@ fun AppUpdateSheet(
     }
 
     SettingsSheet(
-        header = SheetHeader(title = null),
+        header = SheetHeader(title = if (DesignSample.sharedSheets) stringResource(R.string.update_title) else null),
         onDismiss = onDismiss,
         canDismiss = uiState !is UpdateUiState.Downloading,
     ) { close ->
@@ -227,8 +228,18 @@ internal class UpdateActions(
 /** The App updates sheet's content for one [state]: the hero, the state card and its buttons. */
 @Composable
 internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: UpdateActions) {
-    UpdateHeader(installed)
-    Spacer(Modifier.height(16.dp))
+    if (DesignSample.sharedSheets) {
+        Text(
+            text = stringResource(R.string.update_installed, installed),
+            fontSize = 15.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp),
+        )
+        Spacer(Modifier.height(12.dp))
+    } else {
+        UpdateHeader(installed)
+        Spacer(Modifier.height(16.dp))
+    }
         when (state) {
             UpdateUiState.Checking -> {
                 StateCard(
@@ -261,7 +272,15 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                     body = stringResource(R.string.update_up_to_date_body, installed),
                 )
                 InfoRow(GitHubIcon, stringResource(R.string.update_source))
-                SheetButtonRow(
+                if (!DesignSample.closeButtons) {
+                    SheetButton(
+                        text = stringResource(R.string.update_check_again),
+                        filled = false,
+                        icon = Icons.Rounded.Refresh,
+                        onClick = actions.recheck,
+                        modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
+                    )
+                } else SheetButtonRow(
                     secondary = { m ->
                         SheetButton(
                             text = stringResource(R.string.update_check_again),
@@ -644,6 +663,16 @@ private fun UpdateLink(text: String, onClick: () -> Unit) {
 /** Done | ↻ Try again. */
 @Composable
 private fun TryAgainRow(onDone: () -> Unit, onTryAgain: () -> Unit) {
+    if (!DesignSample.closeButtons) {
+        SheetButton(
+            text = stringResource(R.string.update_try_again),
+            filled = true,
+            icon = Icons.Rounded.Refresh,
+            onClick = onTryAgain,
+            modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
+        )
+        return
+    }
     SheetButtonRow(
         secondary = { m -> SheetButton(stringResource(R.string.settings_done), false, onDone, m) },
         primary = { m ->

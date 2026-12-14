@@ -302,28 +302,43 @@ fun <T> FitChipRow(
     modifier: Modifier = Modifier,
     soft: Boolean = false,
     groupLabel: String? = null,
+    rowInset: Dp = ChipRowInset,
 ) {
+    // SAMPLE: Search and Saved as the joined bar; Saved solid like Search.
+    if (DesignSample.selector == DesignSample.Selector.BAR_EVERYWHERE) {
+        StyledSegmentedTrack(
+            options = options,
+            selected = selected,
+            labelOf = { labelOf(it) },
+            onSelect = onSelect,
+            large = true,
+            modifier = modifier.padding(horizontal = 14.dp),
+        )
+        return
+    }
+    val softFill = soft && DesignSample.selector == DesignSample.Selector.TODAY
     val measurer = rememberTextMeasurer()
-    val fontSize = cappedFontSize(ChipTextStyle.fontSize)
+    val fontSize = if (DesignSample.growText) ChipTextStyle.fontSize else cappedFontSize(ChipTextStyle.fontSize)
     val textStyle = MaterialTheme.typography.labelLarge.merge(ChipTextStyle).copy(fontSize = fontSize)
     val density = LocalDensity.current
     val haptics = rememberAppHaptics()
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val labels = options.map(labelOf)
-        val textWidth = remember(labels, density, textStyle) {
-            with(density) {
-                labels.sumOf { measurer.measure(it, textStyle).size.width }.toDp()
-            }
+        val fullLabels = options.map(labelOf)
+        fun textWidthOf(labels: List<String>) = with(density) {
+            labels.sumOf { measurer.measure(it, textStyle).size.width }.toDp()
         }
-        // Half a dp less a side keeps rounding from pushing the last chip
-        // over the edge; SpaceBetween hands that back as gap.
-        val fitPadding = ChipFit.sidePadding(
-            available = (maxWidth - ChipRowInset * 2).value,
-            textSum = textWidth.value,
+        fun paddingFor(labels: List<String>) = ChipFit.sidePadding(
+            available = (maxWidth - rowInset * 2).value,
+            textSum = textWidthOf(labels).value,
             count = options.size,
             gap = ChipGap.value,
             minPadding = ChipMinPadding.value + 0.5f,
-        )?.let { (it - 0.5f).dp }
+        )
+        // SAMPLE: under GROW_SHORT, short names when the full ones do not fit.
+        val labels = DesignSample.labelsToDraw(fullLabels, options.indexOf(selected)) { paddingFor(it) != null }
+        // Half a dp less a side keeps rounding from pushing the last chip
+        // over the edge; SpaceBetween hands that back as gap.
+        val fitPadding = paddingFor(labels)?.let { (it - 0.5f).dp }
         val fits = fitPadding != null
         val scroll = rememberScrollState()
         Row(
@@ -337,16 +352,17 @@ fun <T> FitChipRow(
                 )
                 // 3 dp above and below keep the row 40 dp tall: room for the
                 // chips' touch targets to reach past their 34 dp.
-                .padding(horizontal = ChipRowInset, vertical = 3.dp)
+                .padding(horizontal = rowInset, vertical = 3.dp)
                 .then(if (groupLabel != null) Modifier.semantics { contentDescription = groupLabel } else Modifier),
             horizontalArrangement = if (fits) Arrangement.SpaceBetween else Arrangement.spacedBy(ChipGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            options.forEach { option ->
+            options.forEachIndexed { optionIndex, option ->
                 FilterChipPill(
-                    label = labelOf(option),
+                    label = labels[optionIndex],
+                    spokenLabel = fullLabels[optionIndex].takeIf { it != labels[optionIndex] },
                     selected = option == selected,
-                    soft = soft,
+                    soft = softFill,
                     horizontalPadding = fitPadding ?: ChipMinPadding,
                     fontSize = fontSize,
                     onClick = {
@@ -369,15 +385,20 @@ fun FilterChipPill(
     soft: Boolean = false,
     horizontalPadding: Dp = ChipDefaultPadding,
     fontSize: TextUnit = TextUnit.Unspecified,
+    spokenLabel: String? = null,
 ) {
     val style = LocalAppStyle.current
     val shape = styleChipShape(style)
     val accent = MaterialTheme.colorScheme.primary
     val selectedBg = if (soft) accent.copy(alpha = if (style.isDark) 0.30f else 0.20f) else style.pillActiveBg
     val selectedText = if (soft) (if (style.isDark) MaterialTheme.colorScheme.onSurface else accent) else style.pillActiveText
+    val chipHeight = DesignSample.chipHeightDp?.dp ?: ChipHeight
     Box(
         modifier = modifier
-            .height(ChipHeight)
+            .then(
+                if (DesignSample.growText) Modifier.heightIn(min = chipHeight).padding(vertical = 0.dp)
+                else Modifier.height(chipHeight),
+            )
             .clip(shape)
             .then(
                 if (selected) {
@@ -389,13 +410,16 @@ fun FilterChipPill(
                         fillColor = style.pillInactiveBg,
                         borderWidth = 1.dp,
                         borderColor = style.pillInactiveBorder,
-                        cornerRadiusForClay = ChipHeight / 2,
+                        cornerRadiusForClay = chipHeight / 2,
                     )
                 },
             )
-            .semantics { this.selected = selected }
+            .semantics {
+                this.selected = selected
+                if (spokenLabel != null) contentDescription = spokenLabel
+            }
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = horizontalPadding),
+            .padding(horizontal = horizontalPadding, vertical = if (DesignSample.growText) 5.dp else 0.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(

@@ -74,6 +74,8 @@ import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.components.DesignSample
+import com.kukilabu.ui.settings.SheetButton
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.panelSegment
@@ -125,7 +127,7 @@ fun NumberPadSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.jump_number_title),
-                    fontSize = 21.sp,
+                    fontSize = if (DesignSample.sharedSheets) 26.sp else 21.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
@@ -424,6 +426,16 @@ private fun PadKey(
 /** The full-width Open pill under the keypad; grey until the number is a hymn. */
 @Composable
 private fun OpenButton(enabled: Boolean, onClick: () -> Unit) {
+    if (DesignSample.sharedSheets) {
+        SheetButton(
+            text = stringResource(R.string.jump_open),
+            filled = true,
+            enabled = enabled,
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth().testTag(NUMPAD_OPEN_TEST_TAG),
+        )
+        return
+    }
     val style = LocalAppStyle.current
     val shape = keyShape(style.surfaceKind, 24.dp)
     val muted = MaterialTheme.colorScheme.onSurfaceVariant

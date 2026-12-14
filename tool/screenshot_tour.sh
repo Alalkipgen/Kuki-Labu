@@ -18,6 +18,7 @@ TOUR_STYLE="${TOUR_STYLE:-}"
 OUT="app/build/screenshot-tour"
 DEVICE_DIR="/data/local/tmp/kuki-tour"
 RUNNER="-Pandroid.testInstrumentationRunnerArguments"
+TOUR_CLASS="${TOUR_CLASS:-com.kukilabu.ui.ScreenshotTour}"
 
 if [[ -n "$TOUR_STYLE" && ! "$TOUR_STYLE" =~ ^[A-Z0-9_]+$ ]]; then
   echo "TOUR_STYLE must be a UiStyle name like NEO_BRUTALISM, got: $TOUR_STYLE" >&2
@@ -49,7 +50,7 @@ for scale in $FONT_SCALES; do
   label="fs$scale"
   echo "::group::Screenshot tour at font scale $scale"
   adb shell settings put system font_scale "$scale"
-  args=("$RUNNER.class=com.kukilabu.ui.ScreenshotTour" "$RUNNER.tour=true" "$RUNNER.tourLabel=$label")
+  args=("$RUNNER.class=$TOUR_CLASS" "$RUNNER.tour=true" "$RUNNER.tourLabel=$label")
   if [[ -n "$TOUR_STYLE" ]]; then args+=("$RUNNER.tourStyle=$TOUR_STYLE"); fi
   ./gradlew connectedDebugAndroidTest "${args[@]}" || status=1
   # The next run replaces the test results, so keep each scale's.

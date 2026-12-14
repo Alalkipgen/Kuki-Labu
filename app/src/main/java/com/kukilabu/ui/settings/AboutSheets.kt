@@ -60,6 +60,7 @@ import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.components.DesignSample
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -95,7 +96,7 @@ internal fun AboutSheet(
         open.add(books.first().id)
         seeded = true
     }
-    SettingsSheet(header = SheetHeader(title = null), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(title = if (DesignSample.sharedSheets) "About" else null), onDismiss = onDismiss) { close ->
         Column(
             Modifier
                 .fillMaxWidth()
@@ -197,7 +198,7 @@ internal fun AboutSheet(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 14.dp),
             )
-            SheetButton(
+            if (DesignSample.closeButtons) SheetButton(
                 text = stringResource(R.string.settings_close),
                 filled = true,
                 onClick = close,

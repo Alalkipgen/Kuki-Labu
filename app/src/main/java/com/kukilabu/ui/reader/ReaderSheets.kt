@@ -81,6 +81,8 @@ import com.kukilabu.ui.settings.DelayOptions
 import com.kukilabu.ui.settings.delayLabel
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.components.DesignSample
+import com.kukilabu.ui.settings.SheetButton
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
 import com.kukilabu.ui.theme.styleCardShape
@@ -131,7 +133,8 @@ internal fun ReaderSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+        shape = if (DesignSample.sharedSheets) RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        else RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
@@ -139,7 +142,7 @@ internal fun ReaderSheet(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 22.dp, end = 16.dp, bottom = 8.dp),
+                    .padding(start = 22.dp, end = 16.dp, bottom = if (DesignSample.sharedSheets) 12.dp else 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -416,6 +419,14 @@ internal fun ReadingSheet(
                     )
                 }
             }
+            if (DesignSample.sharedSheets && DesignSample.closeButtons) {
+                SheetButton(
+                    text = stringResource(R.string.settings_done),
+                    filled = true,
+                    onClick = { it {} },
+                    modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
+                )
+            }
         }
     }
 }
@@ -438,7 +449,7 @@ internal fun MoreSheet(
 ) {
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
-    ReaderSheet(title = null, onDismiss = onDismiss) { close ->
+    ReaderSheet(title = if (DesignSample.sharedSheets) "More options" else null, onDismiss = onDismiss) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -528,6 +539,16 @@ internal fun MoreSheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            if (DesignSample.sharedSheets) {
+                if (DesignSample.closeButtons) {
+                    SheetButton(
+                        text = stringResource(R.string.jump_cancel),
+                        filled = false,
+                        onClick = { close {} },
+                        modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    )
+                }
+            } else {
             Spacer(Modifier.height(16.dp))
             Box(
                 modifier = Modifier
@@ -544,6 +565,7 @@ internal fun MoreSheet(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
+            }
             }
         }
     }

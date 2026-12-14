@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +33,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
@@ -74,6 +78,28 @@ fun <T> StyledSegmentedTrack(
     small: Boolean = false,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
 ) {
+    // SAMPLE: the book tabs (Library = large, keypad = small) as pills,
+    // as one joined-bar size, with another height or growing text.
+    val bookTabs = large || small
+    if (bookTabs && DesignSample.selector == DesignSample.Selector.PILLS_EVERYWHERE) {
+        val pillLabels = options.map { labelOf(it) }
+        FitChipRow(
+            options = options,
+            selected = selected,
+            labelOf = { pillLabels[options.indexOf(it)] },
+            onSelect = onSelect,
+            modifier = modifier,
+            rowInset = 0.dp,
+        )
+        return
+    }
+    val oneBar = DesignSample.selector == DesignSample.Selector.BAR_EVERYWHERE ||
+        DesignSample.selector == DesignSample.Selector.BY_ROLE
+    val isLarge = large || (small && oneBar)
+    val isSmall = small && !isLarge
+    val grow = bookTabs && DesignSample.growText
+    val capKeypad = DesignSample.largeText == DesignSample.LargeText.CAPPED
+    val segmentHeight = DesignSample.chipHeightDp?.dp
     val style = LocalAppStyle.current
     val trackShape: Shape = when (style.surfaceKind) {
         SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
@@ -88,25 +114,32 @@ fun <T> StyledSegmentedTrack(
         else -> RoundedCornerShape(50)
     }
     val verticalPad = when {
-        large -> 7.dp
-        small -> 6.dp
+        isLarge -> 7.dp
+        isSmall -> 6.dp
         compact -> 3.5.dp
         else -> 5.dp
     }
     val labelSize = when {
-        large -> cappedFontSize(14.sp)
-        small -> 14.sp
+        isLarge -> if (grow) 14.sp else cappedFontSize(14.sp)
+        isSmall -> if (capKeypad) cappedFontSize(14.sp) else 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
     }
     // The book tabs and the 1–9 | A–Z toggle have a fixed height: their
     // labels are capped, so a tight line height always fits.
     val fixedHeight: Dp? = when {
-        large -> 40.dp
+        isLarge && !grow -> segmentHeight ?: 40.dp
+        isSmall && segmentHeight != null && !grow -> segmentHeight
         compact -> 34.dp
         else -> null
     }
-    val boldLabels = large || small
+    val minHeight: Dp = when {
+        !grow -> 0.dp
+        segmentHeight != null -> segmentHeight
+        isLarge -> 40.dp
+        else -> 0.dp
+    }
+    val boldLabels = isLarge || isSmall
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -114,8 +147,20 @@ fun <T> StyledSegmentedTrack(
     val selectedIndex = options.indexOf(selected)
     val haptics = rememberAppHaptics()
 
+    val fullLabels = options.map { labelOf(it) }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
         val viewport = constraints.maxWidth
+        // SAMPLE: under GROW_SHORT, short names when the full ones do not fit.
+        val drawn = if (!bookTabs || viewport == Constraints.Infinity) fullLabels else {
+            val measureStyle = TextStyle(fontSize = labelSize, fontWeight = FontWeight.Bold)
+            val available = with(density) { viewport - 4.dp.roundToPx() - 2.dp.roundToPx() * (options.size - 1) }
+            val minPad = with(density) { 12.dp.roundToPx() }
+            DesignSample.labelsToDraw(fullLabels, selectedIndex) { labels ->
+                labels.sumOf { measurer.measure(it, measureStyle).size.width } + minPad * labels.size <= available
+            }
+        }
         // The scroll container clips, so it bleeds past the track by
         // TrackBleed on every side to leave room for brutal/clay shadows.
         Box(
@@ -145,9 +190,10 @@ fun <T> StyledSegmentedTrack(
                     )
                     .padding(2.dp),
                 content = {
-                    options.forEach { option ->
+                    options.forEachIndexed { optionIndex, option ->
                         val isSelected = option == selected
                         val description = contentDescriptionOf?.invoke(option)
+                            ?: fullLabels[optionIndex].takeIf { it != drawn[optionIndex] }
                         Box(
                             modifier = Modifier
                                 .clip(itemShape)
@@ -166,7 +212,7 @@ fun <T> StyledSegmentedTrack(
                                 )
                                 .then(
                                     if (fixedHeight != null) Modifier.height(fixedHeight)
-                                    else Modifier.padding(vertical = verticalPad),
+                                    else Modifier.heightIn(min = minHeight).padding(vertical = verticalPad),
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -175,11 +221,11 @@ fun <T> StyledSegmentedTrack(
                                 horizontalArrangement = Arrangement.Center,
                             ) {
                                 Text(
-                                    text = labelOf(option),
+                                    text = drawn[optionIndex],
                                     fontSize = labelSize,
                                     lineHeight = if (fixedHeight != null) labelSize * 1.2f else TextUnit.Unspecified,
                                     fontWeight = when {
-                                        large -> FontWeight.SemiBold
+                                        isLarge -> FontWeight.SemiBold
                                         isSelected || boldLabels -> FontWeight.Bold
                                         else -> FontWeight.Medium
                                     },
@@ -210,10 +256,10 @@ fun <T> StyledSegmentedTrack(
                 else (viewport - chrome - gap * (n - 1)).coerceAtLeast(0)
                 // Side padding is added here, not by the segment, so it can
                 // shrink from 10 dp to 4 dp before the track has to scroll.
-                // The book tabs ([large]) keep at least 6 dp a side.
+                // The book tabs ([isLarge]) keep at least 6 dp a side.
                 val content = IntArray(n) { measurables[it].maxIntrinsicWidth(Constraints.Infinity) }
-                val roomy = (if (large) 24.dp else 20.dp).roundToPx()
-                val tight = (if (large || small) 12.dp else 8.dp).roundToPx()
+                val roomy = (if (isLarge) 24.dp else 20.dp).roundToPx()
+                val tight = (if (isLarge || isSmall) 12.dp else 8.dp).roundToPx()
                 val pad = if (content.sum() + roomy * n <= available) roomy else tight
                 val natural = IntArray(n) { content[it] + pad }
                 val widest = natural.max()

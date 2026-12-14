@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.ui.components.DesignSample
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
@@ -197,7 +198,7 @@ internal fun TextSpacingSheet(
                     .fillMaxWidth()
                     .padding(top = 18.dp, bottom = 14.dp),
             )
-            SheetButton(
+            if (DesignSample.closeButtons) SheetButton(
                 text = stringResource(R.string.settings_done),
                 filled = true,
                 onClick = close,
@@ -383,7 +384,7 @@ internal fun AutoScrollSheet(
                 stringResource(R.string.settings_setlist_auto_advance_caption),
                 Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 22.dp),
             )
-            SheetButton(
+            if (DesignSample.closeButtons) SheetButton(
                 text = stringResource(R.string.settings_done),
                 filled = true,
                 onClick = close,

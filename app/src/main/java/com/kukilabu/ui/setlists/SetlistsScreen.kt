@@ -77,6 +77,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kukilabu.app.R
+import com.kukilabu.ui.components.SampleDialog
+import com.kukilabu.ui.components.DesignSample
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.SetlistShare
@@ -174,7 +176,27 @@ fun SetlistsContent(
         }
     }
 
-    if (creating) {
+    if (creating && DesignSample.dialogs != DesignSample.Dialogs.TODAY) {
+        SampleDialog(
+            title = stringResource(R.string.setlists_new),
+            body = null,
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlists_create),
+            danger = false,
+            confirmEnabled = newName.isNotBlank(),
+            onDismiss = { creating = false },
+            onConfirm = { creating = false },
+            field = {
+                OutlinedTextField(
+                    value = newName,
+                    onValueChange = { newName = it },
+                    label = { Text(stringResource(R.string.setlists_name_label)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+        )
+    } else if (creating) {
         AlertDialog(
             onDismissRequest = { creating = false },
             title = { Text(stringResource(R.string.setlists_new)) },
@@ -643,7 +665,17 @@ fun SetlistDetailContent(
         )
     }
 
-    if (confirmingDelete) {
+    if (confirmingDelete && DesignSample.dialogs != DesignSample.Dialogs.TODAY) {
+        SampleDialog(
+            title = stringResource(R.string.setlist_delete),
+            body = stringResource(R.string.setlist_delete_confirm, setlist?.name.orEmpty()),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlist_delete),
+            danger = true,
+            onDismiss = { confirmingDelete = false },
+            onConfirm = { confirmingDelete = false },
+        )
+    } else if (confirmingDelete) {
         AlertDialog(
             onDismissRequest = { confirmingDelete = false },
             title = { Text(stringResource(R.string.setlist_delete)) },

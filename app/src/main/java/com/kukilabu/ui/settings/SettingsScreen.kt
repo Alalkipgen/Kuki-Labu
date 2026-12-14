@@ -98,6 +98,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kukilabu.app.R
+import com.kukilabu.ui.components.SampleDialog
+import com.kukilabu.ui.components.DesignSample
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
@@ -725,6 +727,18 @@ private fun FontSheet(
  */
 @Composable
 private fun ResetDialog(onReset: () -> Unit, onDismiss: () -> Unit) {
+    if (DesignSample.dialogs != DesignSample.Dialogs.TODAY) {
+        SampleDialog(
+            title = stringResource(R.string.settings_reset_confirm_title),
+            body = stringResource(R.string.settings_reset_confirm_body),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.settings_reset_action),
+            danger = true,
+            onDismiss = onDismiss,
+            onConfirm = onDismiss,
+        )
+        return
+    }
     StyledDialogSurface(onDismissRequest = onDismiss) {
         Text(
             text = stringResource(R.string.settings_reset_confirm_title),
@@ -785,6 +799,31 @@ internal fun CustomTextSizeDialog(
     val parsed = ReadingFormat.parseTextSize(input, TextSizeRange)
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
+    if (DesignSample.dialogs != DesignSample.Dialogs.TODAY) {
+        SampleDialog(
+            title = stringResource(R.string.settings_custom_size_title),
+            body = stringResource(R.string.settings_custom_size_body, TextSizeRange.first, TextSizeRange.last),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.settings_apply),
+            danger = false,
+            confirmEnabled = parsed != null,
+            onDismiss = onDismiss,
+            onConfirm = onDismiss,
+            field = {
+                OutlinedTextField(
+                    value = input,
+                    onValueChange = { next -> if (ReadingFormat.acceptsTextSizeInput(next)) input = next },
+                    label = { Text(stringResource(R.string.settings_custom_size_label, TextSizeRange.first, TextSizeRange.last)) },
+                    singleLine = true,
+                    shape = styleCardShape(style, 14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focus),
+                )
+            },
+        )
+        return
+    }
     StyledDialogSurface(onDismissRequest = onDismiss) {
         Text(
             text = stringResource(R.string.settings_custom_size_title),
