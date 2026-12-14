@@ -1062,3 +1062,20 @@ docs/PLAN.md §2.
   number and its title lean with the finger (0.3 × the drag) and
   ease back; with Remove animations on they hold still. A drag that
   starts on a key does not type it.
+- **D-69 (2026-12-14)** Swipe between books in the Library. The
+  owner asked that a sideways swipe change the category on the
+  Library, Search and Saved screens, with the chips still tappable
+  and always in agreement with the page. The Library goes first:
+  each book is a page of a `HorizontalPager` (`CategoryPager` in
+  `ui/components`, shared with the other two screens once they
+  follow), with its own hymn list and its own saved scroll position
+  (D-41). A tap on a book tab slides the pager there (jumps with
+  Remove animations on); a swipe that comes to rest on another page
+  selects that book. The selection follows the page only once the
+  pager rests, so a tap's slide past a middle book never selects it
+  on the way. Up and down stays the list's own scroll: the pager
+  only takes a mostly sideways drag. Only the page on screen is
+  composed, and its neighbour during a swipe. While the books are
+  still loading the Library stays blank instead of flashing "no
+  books". Test: `LibraryScrollTest` swipes to Ladeilhen and back,
+  the tab following, Houbungla still at its last hymn.
