@@ -9,9 +9,6 @@ name: Screenshot tour
 # they are kept for one day only: download them, then delete the
 # artifact from the run page.
 on:
-  # TEMPORARY: lets the branch run the tour before the workflow is on main.
-  push:
-    branches: [work/screenshot-tour]
   workflow_dispatch:
     inputs:
       font_scales:
