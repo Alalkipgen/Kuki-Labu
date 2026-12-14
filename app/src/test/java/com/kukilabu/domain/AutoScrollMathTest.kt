@@ -74,4 +74,14 @@ class AutoScrollMathTest {
         assertEquals(mapOf("houbungla:5" to 200), rest)
         assertEquals(saved, AutoScrollMath.withoutSong(saved, "ladeilhen:2"))
     }
+
+    @Test
+    fun reducedMotionHoldsBackUntilAJumpIsOwed() {
+        val jump = 180f
+        assertEquals(0f, AutoScrollMath.reducedMotionJump(0f, jump), 0f)
+        assertEquals(0f, AutoScrollMath.reducedMotionJump(179.9f, jump), 0f)
+        // Everything owed goes at once, so the page still ends on time.
+        assertEquals(180f, AutoScrollMath.reducedMotionJump(180f, jump), 0f)
+        assertEquals(203.5f, AutoScrollMath.reducedMotionJump(203.5f, jump), 0f)
+    }
 }

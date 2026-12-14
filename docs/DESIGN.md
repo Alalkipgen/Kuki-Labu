@@ -301,8 +301,9 @@ TalkBack semantics on every control (content descriptions in English;
 hymn content read as text); focus order follows reading order; no
 information by colour alone (the chorus is labelled, not just
 styled); every gesture has a button alternative (tap-edge paging ↔
-visible prev/next buttons); reduced-motion respected by auto-scroll
-(v1.1) start/stop.
+visible prev/next buttons); reduced motion respected by auto-scroll:
+with Android's Remove animations on, the lyrics move about three lines
+at a time instead of gliding, and still reach the end on time (D-60).
 
 ## 6. What this document is not
 
