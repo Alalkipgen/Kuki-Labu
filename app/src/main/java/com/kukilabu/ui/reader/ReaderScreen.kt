@@ -1067,7 +1067,8 @@ fun ReaderScreen(
 
                     // The lyrics end with the last verse: no source line (D-56);
                     // the book and number are in the top bar, the sources in About.
-                    item {
+                    // Keyed, so a test can jump straight to it.
+                    item(key = READER_END_TEST_TAG) {
                         Spacer(
                             Modifier
                                 .fillMaxWidth()

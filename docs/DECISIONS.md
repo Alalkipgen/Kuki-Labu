@@ -968,8 +968,10 @@ docs/PLAN.md §2.
   `SettingsScreenTest` (the switch saves both ways),
   `ReaderSetlistAdvanceTest` (instrumented: a run's end counts down,
   the next hymn opens and is auto-scrolling). The test jumps to the
-  end instead of playing 30 s of frames by hand — on the API 24
-  emulator that took long enough that the job sat for over half an
-  hour — and pauses the new run before handing the clock back. The
+  end (`performScrollToKey` on the end spacer, now keyed; not
+  animated, so it needs no frames while the test holds the clock)
+  instead of playing 30 s of frames by hand — on the API 24 emulator
+  that took long enough that the job sat for over half an hour — and
+  pauses the new run before it ends. The
   ui-tests jobs now stop after 30 min (`timeout-minutes`) instead of
   GitHub's 6 h default.

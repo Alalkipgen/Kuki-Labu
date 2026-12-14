@@ -9,12 +9,11 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
@@ -82,18 +81,19 @@ class ReaderSetlistAdvanceTest {
             composeRule.mainClock.autoAdvance = false
             composeRule.onNodeWithContentDescription(START).performClick()
             // Jump to the end rather than playing 30 s of frames (slow
-            // emulators took minutes); a jump is no finger, so the run goes on
-            // and ends at the bottom.
-            composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag(READER_END_TEST_TAG))
+            // emulators took minutes). The jump is not animated, so it needs
+            // no frames while the clock is held, and it is no finger, so the
+            // run goes on and ends at the bottom.
+            composeRule.onNode(hasScrollToIndexAction()).performScrollToKey(READER_END_TEST_TAG)
             pumpUntil { exists(COUNTDOWN) }
             composeRule.onNode(COUNTDOWN).performClick()
             pumpUntil { number == 2 && exists(hasContentDescription(PAUSE)) }
-            // Pause the new run, so nothing asks for frames once the clock
-            // runs by itself again.
+            // Pause the new run, so nothing asks for frames any more.
             composeRule.onNodeWithContentDescription(PAUSE).performClick()
             pumpUntil { !exists(hasContentDescription(PAUSE)) }
         } finally {
-            composeRule.mainClock.autoAdvance = true
+            // The clock stays held: a run still going (after a failure) would
+            // otherwise make the rule's teardown play it out frame by frame.
             runBlocking { container.repository.deleteSetlist(setlistId) }
         }
     }
