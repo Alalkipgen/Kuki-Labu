@@ -18,4 +18,25 @@ object SetlistOrder {
      * any gaps a removal left.
      */
     fun resequenced(count: Int): List<Int> = (0 until count).toList()
+
+    /** [list] with the item at [from] taken out and put back at [to] (a drag step, D-61). */
+    fun <T> moved(list: List<T>, from: Int, to: Int): List<T> {
+        if (from !in list.indices || to !in list.indices || from == to) return list
+        val out = list.toMutableList()
+        out.add(to, out.removeAt(from))
+        return out
+    }
+
+    /**
+     * The play order after a drag (D-61): [wanted] as far as it names
+     * entries still in [current], then any entries [wanted] missed (added
+     * while dragging) in their old order. Unknown or repeated keys are
+     * ignored, so a stale drag never adds or drops a hymn.
+     */
+    fun <T> reordered(current: List<T>, wanted: List<T>): List<T> {
+        val present = current.toSet()
+        val head = wanted.filter { it in present }.distinct()
+        val placed = head.toSet()
+        return head + current.filter { it !in placed }
+    }
 }

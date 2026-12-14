@@ -166,8 +166,12 @@ a setlist, prev/next follow the setlist's play order instead.
   "Houbungla · 10:31 PM" (or the date) under its title, so the title
   keeps the row's width; Clear history → Undo. Setlists: New setlist and Import,
   then cards (count, first two hymns, round Play); a setlist opens
-  in place with "← All setlists", Play, numbered hymns (handle →
-  Move up / Move down / Remove) and Share · Rename · Delete. Empty
+  in place with "← All setlists", Play, numbered hymns (drag the
+  handle to reorder: the row lifts with an accent outline, follows the
+  finger, neighbours slide past it, the list scrolls at its edges, and
+  the new order is saved once when let go, D-61; a tap on the handle
+  still opens Move up / Move down / Remove for TalkBack and Switch
+  Access) and Share · Rename · Delete. Empty
   states are an icon card with a title and one line on what to do
   (Favourites: Browse Library). Segment tracks never cut a label:
   equal widths when they fit, natural widths when not, and they

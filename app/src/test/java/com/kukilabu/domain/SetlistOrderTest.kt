@@ -20,4 +20,21 @@ class SetlistOrderTest {
         assertEquals(listOf(0, 1, 2), SetlistOrder.resequenced(3))
         assertEquals(emptyList<Int>(), SetlistOrder.resequenced(0))
     }
+
+    @Test fun movedTakesTheItemOutAndPutsItBack() {
+        assertEquals(listOf("b", "c", "a", "d"), SetlistOrder.moved(listOf("a", "b", "c", "d"), 0, 2))
+        assertEquals(listOf("a", "d", "b", "c"), SetlistOrder.moved(listOf("a", "b", "c", "d"), 3, 1))
+        // Out of range or no move: unchanged.
+        assertEquals(listOf("a", "b"), SetlistOrder.moved(listOf("a", "b"), 0, 5))
+        assertEquals(listOf("a", "b"), SetlistOrder.moved(listOf("a", "b"), 1, 1))
+    }
+
+    @Test fun reorderedKeepsEveryEntryExactlyOnce() {
+        val current = listOf("a", "b", "c", "d")
+        assertEquals(listOf("c", "a", "b", "d"), SetlistOrder.reordered(current, listOf("c", "a", "b", "d")))
+        // A key removed meanwhile is dropped, one added meanwhile goes last.
+        assertEquals(listOf("c", "a", "b", "d"), SetlistOrder.reordered(current, listOf("c", "x", "a", "b")))
+        // Repeats count once.
+        assertEquals(listOf("b", "a", "c", "d"), SetlistOrder.reordered(current, listOf("b", "b", "a")))
+    }
 }
