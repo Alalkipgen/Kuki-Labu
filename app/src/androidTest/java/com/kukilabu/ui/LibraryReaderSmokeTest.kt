@@ -1,5 +1,6 @@
 package com.kukilabu.ui
 
+import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
@@ -130,27 +131,24 @@ class LibraryReaderSmokeTest {
     private fun libraryRow(title: String) = hasText(title) and hasTestTag(HYMN_ROW_TEST_TAG)
 
     /**
-     * System Back. On the API 24 emulator the sheet's window can still be
-     * taking focus, and a key injected then is refused ("Injecting to
-     * another application requires INJECT_EVENTS permission"); try again
-     * shortly instead of failing the run.
+     * System Back, through UiAutomation. Instrumentation's own key
+     * injection is refused on the API 24 emulator while a popup's window
+     * (the More options menu) is taking focus ("Injecting to another
+     * application requires INJECT_EVENTS permission"); UiAutomation may
+     * inject into any window, the way UiDevice.pressBack() does.
      */
     private fun pressBack() {
-        repeat(BACK_ATTEMPTS) { attempt ->
-            try {
-                InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-                return
-            } catch (refused: SecurityException) {
-                if (attempt == BACK_ATTEMPTS - 1) throw refused
-                Thread.sleep(BACK_RETRY_MS)
-                composeRule.waitForIdle()
-            }
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val now = SystemClock.uptimeMillis()
+        val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK, 0)
+        val up = KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK, 0)
+        check(automation.injectInputEvent(down, true) && automation.injectInputEvent(up, true)) {
+            "Back was not injected"
         }
+        composeRule.waitForIdle()
     }
 
     private companion object {
-        const val BACK_ATTEMPTS = 10
-        const val BACK_RETRY_MS = 300L
         const val TIMEOUT_MS = 15_000L
         const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
