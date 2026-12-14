@@ -87,19 +87,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 
-/** The lyrics page backgrounds: index 0 follows the theme, then Sky, Lavender, Cream, Mint and Night. */
-internal val ReaderBackgrounds: List<Color?> = listOf(
-    null,
-    Color(0xFFE0F2FE),
-    Color(0xFFEDE9FE),
-    Color(0xFFFEF3C7),
-    Color(0xFFDCFCE7),
-    Color(0xFF0F172A),
-)
-
-/** The dark background (Night), on which the lyrics turn white. */
-internal const val NIGHT_BACKGROUND = 5
-
 private val BackgroundNames = listOf(
     R.string.background_auto,
     R.string.background_sky,

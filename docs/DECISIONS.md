@@ -857,3 +857,27 @@ docs/PLAN.md §2.
   (`READER_END_TEST_TAG`) keeps the setlist's next card apart and
   gives tests a place to scroll to; `domain/SourceLine.kt` and its
   test went with the line. The data keeps each text's source.
+- **D-57 (2026-12-14)** Every theme passes its contrast floor, checked
+  by a JVM test instead of by hand (DESIGN.md's open "re-run the
+  contrast table" item). `ContrastTest` measures every `UiStyle`
+  preset with the WCAG relative-luminance formula, laying translucent
+  tokens over what they sit on (card on canvas, dock on canvas, active
+  tab on dock) first: lyrics (`onSurface`) on the page and on cards
+  ≥ 7:1; secondary and accent text, `onPrimary` on `primary`, pill,
+  tab and badge labels ≥ 4.5:1; and the lyrics page's five chosen
+  backgrounds (Sky, Lavender, Cream, Mint, Night) with their lyric,
+  accent and meta colours, now named in `ui/reader/ReaderPageColors.kt`
+  instead of literals in the reader. Thirteen pairs in seven presets
+  were under 4.5:1 and are darkened or lightened just enough, keeping
+  each hue: Bento Vibrant's coral `#EA4C59` → `#CF3045` (primary,
+  active pill and tab; 3.50 → 4.77:1 on the canvas) and its active
+  tab gradient now starts from `navActiveTint`, so the white label
+  keeps 4.5:1 across it; Cyberpunk Synth's `onPrimary` white → ink
+  `#14061F` on its pink primary (3.67 → 5.32:1) and its active pill
+  `#EC4899` → `#D61F70` (3.53 → 4.90:1); the inactive tab label in
+  Linear Dark `#64748B` → `#708198` (3.86 → 4.62:1), Nordic Zen
+  `#64748B` → `#606F85` and Soft Clay `#7D7469` → `#776E64`; the
+  active tab label in Liquid Glass (Light) `#1D4ED8` → `#1C4CD4`,
+  Soft Clay `#A85438` → `#9B4D34` and Sakura Blush `#BE185D` →
+  `#B21757`. A new or changed token that misses a floor fails
+  `./gradlew test`.

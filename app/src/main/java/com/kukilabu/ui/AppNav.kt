@@ -380,8 +380,10 @@ private fun DockTabRow(
             val labelText = stringResource(tab.label)
             val activeBgMod = when {
                 !selected -> Modifier
+                // Starts from the deeper navActiveTint, not heroStart, so the
+                // white label keeps 4.5:1 across the gradient (D-57).
                 style.surfaceKind == SurfaceKind.BENTO -> Modifier.background(
-                    Brush.horizontalGradient(listOf(style.heroStart, style.heroEnd)),
+                    Brush.horizontalGradient(listOf(style.navActiveTint, style.heroEnd)),
                 )
                 style.dockKind == DockKind.BRUTAL_BOX -> Modifier
                     .background(style.navActiveBg)
