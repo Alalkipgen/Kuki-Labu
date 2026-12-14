@@ -1,8 +1,14 @@
 package com.kukilabu.ui.setlists
 
 import android.content.Intent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -43,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,6 +59,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,13 +72,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.kukilabu.ui.components.fadeBottom
-import com.kukilabu.ui.components.LocalDockInset
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.SetlistShare
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.EntryKey
@@ -78,15 +88,20 @@ import com.kukilabu.domain.model.Setlist
 import com.kukilabu.domain.model.SetlistImportResult
 import com.kukilabu.ui.components.ActionPill
 import com.kukilabu.ui.components.EmptyStateCard
+import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.PanelListRow
 import com.kukilabu.ui.components.PanelRowNumber
 import com.kukilabu.ui.components.PillKind
 import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.dangerColor
+import com.kukilabu.ui.components.fadeBottom
+import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
 /** The list's padding: the bottom clears the floating dock the list runs under (D-52). */
@@ -366,13 +381,92 @@ fun SetlistDetailContent(
         if (setlists != null && setlist == null) leave()
     }
 
+    // Drag to reorder (D-61): the handle lifts its row, which follows the
+    // finger; passing the middle of a neighbour swaps them in [rows], and
+    // letting go saves the new order once. The handle's tap still opens
+    // Move up / Move down / Remove, which TalkBack users rely on.
+    val listState = rememberLazyListState()
+    val haptics = rememberAppHaptics()
+    var draggedKey by remember(setlistId) { mutableStateOf<EntryKey?>(null) }
+    var dragStartTop by remember { mutableFloatStateOf(0f) }
+    var dragDelta by remember { mutableFloatStateOf(0f) }
+    val edgeScroll = remember { Channel<Float>(Channel.CONFLATED) }
+    LaunchedEffect(listState) { for (px in edgeScroll) listState.scrollBy(px) }
+
+    fun itemInfo(key: EntryKey) = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == entryItemKey(key) }
+
+    var settle by remember { mutableStateOf<Job?>(null) }
+
+    fun startDrag(key: EntryKey) {
+        settle?.cancel()
+        val info = itemInfo(key) ?: return
+        dragStartTop = info.offset.toFloat()
+        dragDelta = 0f
+        draggedKey = key
+        haptics.longPress()
+    }
+
+    fun dragBy(dy: Float) {
+        val key = draggedKey ?: return
+        val list = rows ?: return
+        val info = itemInfo(key) ?: return
+        dragDelta += dy
+        val top = dragStartTop + dragDelta
+        val middle = (top + info.size / 2f).toInt()
+        val entryKeys = list.map { entryItemKey(it.key) }
+        val draggedItemKey = entryItemKey(key)
+        val target = listState.layoutInfo.visibleItemsInfo.firstOrNull { item ->
+            val k = item.key
+            k is String && k != draggedItemKey && k in entryKeys && middle in item.offset..(item.offset + item.size)
+        }
+        if (target != null) {
+            // Keeps the list from jumping when the top visible row moves.
+            if (info.index == listState.firstVisibleItemIndex || target.index == listState.firstVisibleItemIndex) {
+                scope.launch { listState.scrollToItem(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) }
+            }
+            rows = SetlistOrder.moved(list, entryKeys.indexOf(draggedItemKey), entryKeys.indexOf(target.key as String))
+            haptics.segment()
+        } else {
+            val layout = listState.layoutInfo
+            val overshoot = when {
+                dragDelta > 0f -> (top + info.size - (layout.viewportEndOffset - layout.afterContentPadding)).coerceAtLeast(0f)
+                dragDelta < 0f -> (top - layout.viewportStartOffset).coerceAtMost(0f)
+                else -> 0f
+            }
+            if (overshoot != 0f) edgeScroll.trySend(overshoot)
+        }
+    }
+
+    fun endDrag() {
+        val key = draggedKey ?: return
+        val order = rows?.map { it.key }
+        if (order != null && order != keys) scope.launch { repository.reorderSetlist(setlistId, order) }
+        // The row glides into its new slot, then sets down.
+        settle = scope.launch {
+            itemInfo(key)?.let { info ->
+                animate(dragDelta, info.offset - dragStartTop, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { v, _ ->
+                    dragDelta = v
+                }
+            }
+            draggedKey = null
+            dragDelta = 0f
+        }
+    }
+
+    /** How far the lifted row is drawn from where the list has placed it. */
+    fun dragTranslation(key: EntryKey): Float =
+        itemInfo(key)?.let { dragStartTop + dragDelta - it.offset } ?: 0f
+
     val loaded = rows
     val firstPlayable = loaded?.firstOrNull { it.summary != null }?.summary
     val numberWidth = max(40.dp, rememberHymnNumberWidth(loaded?.maxOfOrNull { it.key.number } ?: 0))
     val accent = MaterialTheme.colorScheme.primary
+    // Opaque under the lifted row, so glass panels don't show rows through.
+    val liftedFill = LocalAppStyle.current.canvasBg
 
     LazyColumn(
         modifier = modifier.fadeBottom(LocalDockInset.current + 46.dp),
+        state = listState,
         contentPadding = listPadding(top = 4.dp),
     ) {
         item(key = "back") {
@@ -447,8 +541,32 @@ fun SetlistDetailContent(
             }
         }
         val entries = loaded.orEmpty()
-        itemsIndexed(entries, key = { _, row -> "${row.key.bookId}/${row.key.number}" }) { index, row ->
+        itemsIndexed(entries, key = { _, row -> entryItemKey(row.key) }) { index, row ->
+            val lifted = draggedKey == row.key
             SetlistEntryRow(
+                modifier = if (lifted) {
+                    Modifier
+                        .zIndex(1f)
+                        .graphicsLayer {
+                            translationY = dragTranslation(row.key)
+                            scaleX = 1.02f
+                            scaleY = 1.02f
+                        }
+                        .background(liftedFill, RoundedCornerShape(14.dp))
+                        .border(1.5.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+                } else {
+                    Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)
+                },
+                handleModifier = Modifier.pointerInput(row.key) {
+                    detectVerticalDragGestures(
+                        onDragStart = { startDrag(row.key) },
+                        onDragEnd = { endDrag() },
+                        onDragCancel = { endDrag() },
+                    ) { change, dy ->
+                        change.consume()
+                        dragBy(dy)
+                    }
+                },
                 index = index,
                 row = row,
                 bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
@@ -544,9 +662,14 @@ fun SetlistDetailContent(
     }
 }
 
+/** The LazyColumn key of a setlist row. */
+private fun entryItemKey(key: EntryKey): String = "${key.bookId}/${key.number}"
+
 /** One hymn of an open setlist: play-order badge, number, title and book, and the move/remove handle. */
 @Composable
 private fun SetlistEntryRow(
+    modifier: Modifier,
+    handleModifier: Modifier,
     index: Int,
     row: EntryRow,
     bookTitle: String,
@@ -562,7 +685,7 @@ private fun SetlistEntryRow(
     val title = remember(row.summary?.title) { row.summary?.title?.let { TitleCase.display(it) } }
     val name = title ?: stringResource(R.string.entry_withdrawn)
     var menuOpen by remember { mutableStateOf(false) }
-    PanelListRow(position = position, onClick = onPlay) {
+    PanelListRow(position = position, onClick = onPlay, modifier = modifier) {
         Box(
             modifier = Modifier
                 .size(28.dp)
@@ -593,7 +716,8 @@ private fun SetlistEntryRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Box {
+        // Drag the handle to reorder; tap it for the menu.
+        Box(handleModifier) {
             IconButton(onClick = { menuOpen = true }) {
                 Icon(
                     imageVector = Icons.Filled.DragHandle,

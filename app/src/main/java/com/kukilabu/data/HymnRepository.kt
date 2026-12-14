@@ -479,6 +479,21 @@ class HymnRepository(
         dao.addSetlistEntry(b.copy(position = a.position))
     }
 
+    /**
+     * The setlist in the order a drag left it (D-61): positions 0..n-1 in
+     * [order] (domain/SetlistOrder.reordered), written in one transaction.
+     */
+    suspend fun reorderSetlist(setlistId: Long, order: List<EntryKey>) = userTransaction {
+        val dao = userDb.user()
+        val entries = dao.setlistEntriesList(setlistId)
+        val byKey = entries.associateBy { EntryKey(it.bookId, it.number) }
+        SetlistOrder.reordered(entries.map { EntryKey(it.bookId, it.number) }, order)
+            .forEachIndexed { position, key ->
+                val entry = byKey.getValue(key)
+                if (entry.position != position) dao.addSetlistEntry(entry.copy(position = position))
+            }
+    }
+
     /** The setlist as shared JSON (domain/SetlistShare), or null if it is gone. */
     suspend fun exportSetlist(setlistId: Long): String? {
         val dao = userDb.user()

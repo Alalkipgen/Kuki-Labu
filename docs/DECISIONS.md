@@ -931,3 +931,21 @@ docs/PLAN.md §2.
   accessibility switch decides. `AutoScrollMathTest` covers the
   hold-back; the CI emulators run with animations off, so the
   instrumented auto-scroll tests run the stepping path.
+- **D-61 (2026-12-14)** Setlists reorder by dragging (the research
+  roadmap's "reorder controls in addition to drag", now the other way
+  round: the menu existed, drag did not). In an open setlist the row's
+  handle starts a drag: the row lifts (z above its neighbours, 2 %
+  larger, opaque canvas fill, accent outline) with a long-press buzz,
+  follows the finger, and swaps with a neighbour as soon as its middle
+  passes into it (a segment tick each time); dragging past the list's
+  top or bottom edge scrolls it. Letting go glides the row into its
+  slot and writes the whole order once, in one transaction
+  (`HymnRepository.reorderSetlist`), only if it changed. The order
+  written is `domain/SetlistOrder.reordered(current, wanted)`: the
+  dragged order as far as it names entries still there, then any
+  entry added meanwhile, so a stale drag never adds, drops or repeats
+  a hymn. A tap on the handle still opens Move up / Move down /
+  Remove, the path TalkBack and Switch Access use. Tests:
+  `SetlistOrderTest` (`moved`, `reordered`) and `SetlistReorderTest`
+  (instrumented: a drag of about one row moves the first hymn below
+  the second and saves it; a tap still opens the menu).
