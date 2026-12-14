@@ -1123,3 +1123,16 @@ docs/PLAN.md §2.
   rests. Test: `CategorySwipeTest` swipes Search from All to
   Houbungla and back, and Saved from Favourites to History and back,
   the chip or tab following each time, then taps one.
+- **D-71 (2026-12-14)** A screenshot tour for design reviews, step 1
+  of the owner's default-UI consistency plan. Before tokens, chip sizes
+  or sheet shapes change, the owner reviews pictures of the real app,
+  not mockups: the `ScreenshotTour` instrumented class walks every
+  screen, sheet and dialog in the default style and saves a PNG of
+  each, at system font scales 1.0, 1.3 and 2.0, so mismatched chips,
+  labels and sheets show side by side and a later change can be
+  compared before and after. It runs only from the manual Screenshot
+  tour workflow (any branch, optional other style), never in CI's
+  `ui-tests`, which skip it. It asserts nothing about behaviour beyond
+  being able to reach each screen. The artifact lives one day and is
+  deleted after download, since the pictures show unsettled hymn
+  texts.
