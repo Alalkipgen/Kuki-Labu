@@ -48,6 +48,9 @@ jobs:
       # builds come from test-apk.yml (test key, every book — D-50, D-51).
   ui-tests:
     runs-on: ubuntu-latest
+    # A full run takes about 5 min; a test stuck waiting for idle would
+    # otherwise hold the job for GitHub's 6 h default (D-62).
+    timeout-minutes: 30
     strategy:
       matrix:
         api-level: [24, 36]

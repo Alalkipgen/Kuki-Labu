@@ -102,7 +102,7 @@ only they reference.
 6. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
    `./gradlew connectedDebugAndroidTest` — runs the instrumented suite
    in §1 (armed 2026-12-02; before that the suite was empty and
-   these jobs passed vacuously)
+   these jobs passed vacuously); each job stops after 30 min (D-62)
 
 **release.yml** (tag `vMAJOR.MINOR.PATCH` only; D-29): tag → version
 name and code (MAJOR*10000 + MINOR*100 + PATCH) → top CHANGELOG

@@ -8,16 +8,20 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.ui.reader.READER_END_TEST_TAG
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
@@ -77,9 +81,17 @@ class ReaderSetlistAdvanceTest {
             // The running page asks for every frame: drive the clock by hand.
             composeRule.mainClock.autoAdvance = false
             composeRule.onNodeWithContentDescription(START).performClick()
+            // Jump to the end rather than playing 30 s of frames (slow
+            // emulators took minutes); a jump is no finger, so the run goes on
+            // and ends at the bottom.
+            composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag(READER_END_TEST_TAG))
             pumpUntil { exists(COUNTDOWN) }
             composeRule.onNode(COUNTDOWN).performClick()
             pumpUntil { number == 2 && exists(hasContentDescription(PAUSE)) }
+            // Pause the new run, so nothing asks for frames once the clock
+            // runs by itself again.
+            composeRule.onNodeWithContentDescription(PAUSE).performClick()
+            pumpUntil { !exists(hasContentDescription(PAUSE)) }
         } finally {
             composeRule.mainClock.autoAdvance = true
             runBlocking { container.repository.deleteSetlist(setlistId) }
@@ -100,7 +112,7 @@ class ReaderSetlistAdvanceTest {
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
-        const val PUMP_TIMEOUT_MS = 90_000L
+        const val PUMP_TIMEOUT_MS = 120_000L
         const val BOOK_ID = "houbungla"
         const val START = "Start auto-scroll"
         const val PAUSE = "Pause auto-scroll"
