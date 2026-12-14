@@ -216,11 +216,12 @@ fun AppNav(
                                         requestedBook = bookId
                                         selectTab(Routes.LIBRARY)
                                     },
+                                    onOpenCustomizer = { nav.navigate(Routes.STYLE_CUSTOMIZER) },
                                 )
                             }
                         }
                         composable(Routes.UI_STYLE_STUDIO) {
-                            // Theme, with Customize inside it (see docs/DECISIONS.md).
+                            // Theme, with Customize inside it too (see docs/DECISIONS.md).
                             ClearOfBars(top = statusBar, bottom = navBar) {
                                 UiStyleStudioScreen(
                                     container = container,

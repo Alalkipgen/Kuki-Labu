@@ -61,8 +61,10 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kukilabu.domain.ChipFit
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -262,20 +264,32 @@ fun styleChipShape(style: AppStyleSpec): Shape = when (style.surfaceKind) {
     else -> RoundedCornerShape(50)
 }
 
-private val ChipTextStyle = TextStyle(fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-private val ChipGap = 8.dp
-private val ChipMaxPadding = 16.dp
+private val ChipTextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+private val ChipGap = 6.dp
+private val ChipDefaultPadding = 14.dp
 private val ChipMinPadding = 8.dp
 private val ChipRowInset = 14.dp
+private val ChipHeight = 34.dp
+
+/** Chips and tabs grow with the phone's font size only up to this scale (see docs/DECISIONS.md). */
+internal const val ChipMaxFontScale = 1.15f
+
+/** [size] as the phone's font size draws it, but never larger than [ChipMaxFontScale] × [size] in dp. */
+@Composable
+internal fun cappedFontSize(size: TextUnit): TextUnit = with(LocalDensity.current) {
+    val capped = (size.value * ChipMaxFontScale).dp
+    if (size.toDp() <= capped) size else capped.toSp()
+}
 
 /**
- * A row of filter chips (All · Houbungla · Ladeilhen · Lachom) that fits
- * on one line: the chips' side padding shrinks from 16 dp to 8 dp so all
- * of them show on a 360 dp phone; only when even that does not fit (a
- * large font scale) does the row scroll, so no label is ever cut.
- * The row runs edge to edge of the screen (callers give it no side
- * padding; it keeps 14 dp inside its scroll) and fades out 44 dp at a
- * side it can still scroll towards (D-52).
+ * A row of filter chips (All · Houbungla · Ladeilhen · Lachom) as wide
+ * as the search bar and the cards: each chip keeps its text width and
+ * the spare room is shared out as equal side padding ([ChipFit]), so
+ * the first chip starts and the last one ends on the same 14 dp lines.
+ * Only when even 8 dp a side does not fit does the row scroll, so no
+ * label is ever cut; then it fades out 44 dp at a side it can still
+ * scroll towards. The text grows with the font size only up to
+ * [ChipMaxFontScale]. Callers give it no side padding.
  * [soft] = the quieter Saved style (soft accent fill, accent text)
  * instead of the solid accent fill.
  */
@@ -290,27 +304,41 @@ fun <T> FitChipRow(
     groupLabel: String? = null,
 ) {
     val measurer = rememberTextMeasurer()
-    val baseStyle = MaterialTheme.typography.labelLarge
+    val fontSize = cappedFontSize(ChipTextStyle.fontSize)
+    val textStyle = MaterialTheme.typography.labelLarge.merge(ChipTextStyle).copy(fontSize = fontSize)
     val density = LocalDensity.current
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val labels = options.map(labelOf)
-        val textWidth = remember(labels, density, baseStyle) {
+        val textWidth = remember(labels, density, textStyle) {
             with(density) {
-                labels.sumOf { measurer.measure(it, baseStyle.merge(ChipTextStyle)).size.width }.toDp()
+                labels.sumOf { measurer.measure(it, textStyle).size.width }.toDp()
             }
         }
-        val gaps = ChipGap * (options.size - 1).coerceAtLeast(0)
-        val spare = maxWidth - ChipRowInset * 2 - textWidth - gaps
-        val padding = if (options.isEmpty()) ChipMaxPadding else (spare / (2 * options.size)).coerceIn(ChipMinPadding, ChipMaxPadding)
+        // Half a dp less a side keeps rounding from pushing the last chip
+        // over the edge; SpaceBetween hands that back as gap.
+        val fitPadding = ChipFit.sidePadding(
+            available = (maxWidth - ChipRowInset * 2).value,
+            textSum = textWidth.value,
+            count = options.size,
+            gap = ChipGap.value,
+            minPadding = ChipMinPadding.value + 0.5f,
+        )?.let { (it - 0.5f).dp }
+        val fits = fitPadding != null
         val scroll = rememberScrollState()
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .fadeEdges(start = scroll.canScrollBackward, end = scroll.canScrollForward)
-                .horizontalScroll(scroll)
-                .padding(horizontal = ChipRowInset)
+                .then(
+                    if (fits) Modifier
+                    else Modifier
+                        .fadeEdges(start = scroll.canScrollBackward, end = scroll.canScrollForward)
+                        .horizontalScroll(scroll),
+                )
+                // 3 dp above and below keep the row 40 dp tall: room for the
+                // chips' touch targets to reach past their 34 dp.
+                .padding(horizontal = ChipRowInset, vertical = 3.dp)
                 .then(if (groupLabel != null) Modifier.semantics { contentDescription = groupLabel } else Modifier),
-            horizontalArrangement = Arrangement.spacedBy(ChipGap),
+            horizontalArrangement = if (fits) Arrangement.SpaceBetween else Arrangement.spacedBy(ChipGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             options.forEach { option ->
@@ -318,7 +346,8 @@ fun <T> FitChipRow(
                     label = labelOf(option),
                     selected = option == selected,
                     soft = soft,
-                    horizontalPadding = padding,
+                    horizontalPadding = fitPadding ?: ChipMinPadding,
+                    fontSize = fontSize,
                     onClick = { onSelect(option) },
                 )
             }
@@ -326,7 +355,7 @@ fun <T> FitChipRow(
     }
 }
 
-/** One 40 dp filter chip in the active style. */
+/** One 34 dp filter chip in the active style. */
 @Composable
 fun FilterChipPill(
     label: String,
@@ -334,7 +363,8 @@ fun FilterChipPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     soft: Boolean = false,
-    horizontalPadding: Dp = ChipMaxPadding,
+    horizontalPadding: Dp = ChipDefaultPadding,
+    fontSize: TextUnit = TextUnit.Unspecified,
 ) {
     val style = LocalAppStyle.current
     val shape = styleChipShape(style)
@@ -343,7 +373,7 @@ fun FilterChipPill(
     val selectedText = if (soft) (if (style.isDark) MaterialTheme.colorScheme.onSurface else accent) else style.pillActiveText
     Box(
         modifier = modifier
-            .height(40.dp)
+            .height(ChipHeight)
             .clip(shape)
             .then(
                 if (selected) {
@@ -355,7 +385,7 @@ fun FilterChipPill(
                         fillColor = style.pillInactiveBg,
                         borderWidth = 1.dp,
                         borderColor = style.pillInactiveBorder,
-                        cornerRadiusForClay = 20.dp,
+                        cornerRadiusForClay = ChipHeight / 2,
                     )
                 },
             )
@@ -367,6 +397,7 @@ fun FilterChipPill(
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge.merge(ChipTextStyle),
+            fontSize = fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = if (selected) selectedText else style.pillInactiveText,
             maxLines = 1,

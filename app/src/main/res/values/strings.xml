@@ -125,6 +125,7 @@
     <string name="settings_customize">Customize</string>
     <string name="settings_customize_body">Cards, sliders, icons and the lyrics header for this theme</string>
     <string name="settings_custom_badge">Custom</string>
+    <string name="settings_customize_theme">Customize theme</string>
     <string name="settings_about">About</string>
     <string name="settings_import_failed">Data import failed: %1$s</string>
     <string name="settings_credits">Credits</string>
