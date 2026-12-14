@@ -889,12 +889,16 @@ docs/PLAN.md §2.
   (`windowSplashScreenBackground` + `windowSplashScreenAnimatedIcon`,
   `values-v31`); Android 7–11 show the same as the window background
   (`drawable/splash.xml`). No new dependency: the platform attributes
-  do it, not `androidx.core:core-splashscreen`. (2) `onCreate` switches
-  to the plain `Theme.KukiLabu` before `super.onCreate`, and a
-  pre-draw listener holds the first frame until the saved settings
-  have been read; nothing is composed before then, so the first
-  screen starts in the saved theme, font and style instead of drawing
-  the defaults for a frame or two first. If the settings file is slow,
-  the defaults are used after 1 s rather than a long splash. (3)
-  `SplashTest` (instrumented) checks the launch theme and that the
-  first frame is drawn, in the running theme, within 15 s.
+  do it, not `androidx.core:core-splashscreen`. (2) Nothing is
+  composed until the saved settings have been read, so the splash
+  background shows through and the first screen starts in the saved
+  theme, font and style instead of drawing the defaults for a frame or
+  two first; then the window background becomes the style's canvas. If
+  the settings file is slow, the defaults are used after 1 s rather
+  than a long splash. No frame is held back: a first try kept the
+  first frame with a pre-draw listener, and CI showed every test that
+  launches MainActivity timing out — a cancelled draw schedules the
+  next one at once, so the main thread never goes idle, and the
+  Compose test clock that would load the settings only runs once it
+  has. (3) `SplashTest` (instrumented) checks the launch theme and
+  that the splash gives way to the style's canvas within 15 s.

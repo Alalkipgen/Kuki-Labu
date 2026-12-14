@@ -3,8 +3,9 @@
     <!-- The app's window theme once it is running; Compose draws every screen. -->
     <style name="Theme.KukiLabu" parent="@android:style/Theme.Material.NoActionBar" />
 
-    <!-- Launch theme (D-58): shown from the tap on the icon until the first
-         frame, then MainActivity switches to Theme.KukiLabu. -->
+    <!-- Launch theme (D-58): its window background is the splash, shown
+         from the tap on the icon until MainActivity composes its first
+         screen over it and gives the window the style's canvas. -->
     <style name="Theme.KukiLabu.Starting">
         <item name="android:windowBackground">@drawable/splash</item>
         <item name="android:statusBarColor">@color/ic_launcher_background</item>

@@ -282,9 +282,10 @@ the theme background, no text. All artwork original or public-domain —
 no stock hymn art. *Status: icon done (D-38); splash done (D-58).*
 The launch theme (`Theme.KukiLabu.Starting`) shows the icon centred
 on the icon's navy — Android 12+ draws it as the system splash, older
-phones as the window background — and the first frame waits only
-until the saved settings are read (at most 1 s, then the defaults), so
-the app opens in the chosen theme instead of flashing the default one.
+phones as the window background. Nothing is composed until the saved
+settings are read (at most 1 s, then the defaults), so the splash
+shows through until the first screen draws in the chosen theme instead
+of flashing the default one; then the window takes the style's canvas.
 
 ## 5. Accessibility
 
