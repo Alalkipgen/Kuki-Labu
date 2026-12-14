@@ -326,6 +326,30 @@ class DesignSamples {
     @Test @Sample(selector = Selector.BY_ROLE, chipHeight = 48f)
     fun q2_D_by_role_48dp() = bookSelectors("q2_D_by_role_48dp")
 
+    // Q1 = joined bar everywhere, all 48 dp.
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f)
+    fun q2_E_bar_48dp() = bookSelectors("q2_E_bar_48dp")
+
+    // ---- Q3 again with the chosen bar everywhere at 48 dp ----
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.CAPPED, fontScale = 1.3f)
+    fun q3x_A_capped_fs13() = bookSelectors("q3x_A_capped_fs1.3", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, fontScale = 1.3f)
+    fun q3x_B_short_fs13() = bookSelectors("q3x_B_grow_short_fs1.3", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SCROLL, fontScale = 1.3f)
+    fun q3x_C_scroll_fs13() = bookSelectors("q3x_C_grow_scroll_fs1.3", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.CAPPED, fontScale = 2.0f)
+    fun q3x_A_capped_fs20() = bookSelectors("q3x_A_capped_fs2.0", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SHORT, fontScale = 2.0f)
+    fun q3x_B_short_fs20() = bookSelectors("q3x_B_grow_short_fs2.0", ladeilhenToo = true)
+
+    @Test @Sample(selector = Selector.BAR_EVERYWHERE, chipHeight = 48f, largeText = LargeText.GROW_SCROLL, fontScale = 2.0f)
+    fun q3x_C_scroll_fs20() = bookSelectors("q3x_C_grow_scroll_fs2.0", ladeilhenToo = true)
+
     // ---- Q3: large text (today's components) ----
 
     @Test @Sample(largeText = LargeText.CAPPED, fontScale = 1.3f)

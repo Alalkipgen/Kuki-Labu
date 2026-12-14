@@ -60,7 +60,7 @@ jobs:
           FONT_SCALES: "1.0"
           TOUR_STYLE: ${{ inputs.style }}
           # SAMPLE BRANCH: the Step 2 design samples, font scales set per test.
-          TOUR_CLASS: "com.kukilabu.ui.DesignSamples#q2_C_by_role_40dp,com.kukilabu.ui.DesignSamples#q2_D_by_role_48dp"
+          TOUR_CLASS: "com.kukilabu.ui.DesignSamples#q2_E_bar_48dp,com.kukilabu.ui.DesignSamples#q3x_A_capped_fs13,com.kukilabu.ui.DesignSamples#q3x_B_short_fs13,com.kukilabu.ui.DesignSamples#q3x_C_scroll_fs13,com.kukilabu.ui.DesignSamples#q3x_A_capped_fs20,com.kukilabu.ui.DesignSamples#q3x_B_short_fs20,com.kukilabu.ui.DesignSamples#q3x_C_scroll_fs20"
         with:
           api-level: 36
           target: google_apis
