@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -76,6 +77,7 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.EntryRow
 import com.kukilabu.domain.model.HistoryItem
 import com.kukilabu.domain.model.HymnSummary
+import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.EmptyStateCard
 import com.kukilabu.ui.components.FitChipRow
 import com.kukilabu.ui.components.PanelListRow
@@ -182,6 +184,9 @@ enum class SavedSegment(@StringRes val label: Int) {
     HISTORY(R.string.history_title),
 }
 
+/** The pages under the Saved tabs, one per tab; UI tests swipe on it. */
+const val SAVED_PAGER_TEST_TAG = "saved_pager"
+
 /** A change the snackbar can still undo; [id] restarts its timer. */
 private sealed interface SavedUndo {
     val id: Long
@@ -232,57 +237,68 @@ fun FavouritesScreen(
                 },
                 modifier = Modifier.padding(horizontal = 14.dp),
             )
-            val content = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-            when (segment) {
-                SavedSegment.FAVOURITES -> FavouritesList(
-                    rows = favourites,
-                    books = books,
-                    selectedBook = favouritesBook,
-                    onSelectBook = { favouritesBook = it },
-                    onOpen = { onOpenHymn(it.bookId, it.number) },
-                    onRemove = { key ->
-                        haptics.toggle(false)
-                        vm.removeFavourite(key)
-                        undo = SavedUndo.Favourite(key)
-                    },
-                    onBrowseLibrary = onBrowseLibrary,
-                    showTip = tipDismissed == false,
-                    onDismissTip = vm::dismissTip,
-                    modifier = content,
-                )
+            // A sideways swipe on the list moves to the next tab and the
+            // tabs follow; each page keeps its own scroll.
+            CategoryPager(
+                categories = SavedSegment.entries,
+                selected = segment,
+                onSelect = { segment = it },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .testTag(SAVED_PAGER_TEST_TAG),
+                key = { it.name },
+            ) { page ->
+                val content = Modifier.fillMaxSize()
+                when (page) {
+                    SavedSegment.FAVOURITES -> FavouritesList(
+                        rows = favourites,
+                        books = books,
+                        selectedBook = favouritesBook,
+                        onSelectBook = { favouritesBook = it },
+                        onOpen = { onOpenHymn(it.bookId, it.number) },
+                        onRemove = { key ->
+                            haptics.toggle(false)
+                            vm.removeFavourite(key)
+                            undo = SavedUndo.Favourite(key)
+                        },
+                        onBrowseLibrary = onBrowseLibrary,
+                        showTip = tipDismissed == false,
+                        onDismissTip = vm::dismissTip,
+                        modifier = content,
+                    )
 
-                SavedSegment.SETLISTS -> {
-                    val id = openSetlistId
-                    if (id == null) {
-                        SetlistsContent(
-                            container = container,
-                            onOpenSetlist = { openSetlistId = it },
-                            onPlay = onPlaySetlist,
-                            modifier = content,
-                        )
-                    } else {
-                        SetlistDetailContent(
-                            container = container,
-                            setlistId = id,
-                            onBack = { openSetlistId = null },
-                            onPlayEntry = { b, n -> onPlaySetlist(b, n, id) },
-                            modifier = content,
-                        )
+                    SavedSegment.SETLISTS -> {
+                        val id = openSetlistId
+                        if (id == null) {
+                            SetlistsContent(
+                                container = container,
+                                onOpenSetlist = { openSetlistId = it },
+                                onPlay = onPlaySetlist,
+                                modifier = content,
+                            )
+                        } else {
+                            SetlistDetailContent(
+                                container = container,
+                                setlistId = id,
+                                onBack = { openSetlistId = null },
+                                onPlayEntry = { b, n -> onPlaySetlist(b, n, id) },
+                                modifier = content,
+                            )
+                        }
                     }
-                }
 
-                SavedSegment.HISTORY -> HistoryList(
-                    rows = history,
-                    books = books,
-                    selectedBook = historyBook,
-                    onSelectBook = { historyBook = it },
-                    onOpen = { onOpenHymn(it.bookId, it.number) },
-                    onRemoveWithdrawn = { vm.removeHistoryEntry(it) },
-                    onClear = { undo = SavedUndo.History(vm.clearHistory()) },
-                    modifier = content,
-                )
+                    SavedSegment.HISTORY -> HistoryList(
+                        rows = history,
+                        books = books,
+                        selectedBook = historyBook,
+                        onSelectBook = { historyBook = it },
+                        onOpen = { onOpenHymn(it.bookId, it.number) },
+                        onRemoveWithdrawn = { vm.removeHistoryEntry(it) },
+                        onClear = { undo = SavedUndo.History(vm.clearHistory()) },
+                        modifier = content,
+                    )
+                }
             }
         }
 
