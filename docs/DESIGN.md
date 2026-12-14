@@ -247,20 +247,27 @@ armed).
   primary `#7A4A21`
 
 **Contrast rules:** reader body ≥ 7:1 (stricter than WCAG AA —
-elders); other text and accents ≥ 4.5:1. Measured with the WCAG
-relative-luminance formula on the current tokens (2026-12-02):
+elders); other text and accents ≥ 4.5:1. `ContrastTest` (JVM, runs in
+CI with `./gradlew test`) measures every theme preset with the WCAG
+relative-luminance formula, translucent tokens composited over what
+they sit on (D-57). Lowest ratio of each pair across all 20 presets
+and the five lyrics-page backgrounds (2026-12-14):
 
-| Pair | Ratio | Rule | Pass |
-|------|-------|------|------|
-| Light reader body (ink on paper) | 16.91:1 | ≥ 7:1 | ✓ |
-| Dark reader body | 18.69:1 | ≥ 7:1 | ✓ |
-| Sepia reader body | 10.92:1 | ≥ 7:1 | ✓ |
-| Light/Dark/Sepia surface text | 15.50 / 16.67 / 9.73:1 | ≥ 4.5:1 | ✓ |
-| Primary on background | 7.57 / 10.37 / 6.30:1 | ≥ 4.5:1 | ✓ |
+| Pair | Lowest | Rule | Pass |
+|------|--------|------|------|
+| Lyrics on the page / on a card | 12.51 / 12.95:1 | ≥ 7:1 | ✓ |
+| Lyrics on a chosen page background | 15.04:1 | ≥ 7:1 | ✓ |
+| Secondary text on the page / on a card | 4.83 / 4.83:1 | ≥ 4.5:1 | ✓ |
+| Primary on the page / on a card | 4.67 / 4.68:1 | ≥ 4.5:1 | ✓ |
+| Label on primary (`onPrimary`) | 5.05:1 | ≥ 4.5:1 | ✓ |
+| Active / inactive pill label | 4.70 / 6.49:1 | ≥ 4.5:1 | ✓ |
+| Active / inactive tab label | 4.60 / 4.55:1 | ≥ 4.5:1 | ✓ |
+| Badge label | 4.68:1 | ≥ 4.5:1 | ✓ |
+| Accent / meta on a chosen page background | 5.57 / 4.70:1 | ≥ 4.5:1 | ✓ |
 
-Any token change re-runs this table (it is five minutes of arithmetic
-— there is no excuse for asserting contrast without measuring it, as
-the code comment previously did).
+A token change that misses a floor fails the build — there is no
+excuse for asserting contrast without measuring it, as a code comment
+once did.
 
 **Icon and splash.** The logo is the owner-supplied glowing open book
 with a music note on deep navy (`#00031F`); its source is
