@@ -81,6 +81,9 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 
 object Routes {
     const val LIBRARY = "library"
@@ -246,6 +249,14 @@ fun AppNav(
                                 navArgument("number") { type = NavType.IntType },
                                 navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
                             ),
+                            // Hymn to hymn (a swipe, ‹ ›, the keypad) the pages swap in a
+                            // short fade: a swipe has already slid the new one into place.
+                            enterTransition = {
+                                fadeIn(tween(if (initialState.destination.route == Routes.READER) READER_SWAP_MS else NAV_FADE_MS))
+                            },
+                            exitTransition = {
+                                fadeOut(tween(if (targetState.destination.route == Routes.READER) READER_SWAP_MS else NAV_FADE_MS))
+                            },
                         ) { backStack ->
                             val bookId = backStack.arguments?.getString("bookId") ?: return@composable
                             val number = backStack.arguments?.getInt("number") ?: return@composable
@@ -461,3 +472,9 @@ private fun DockTabRow(
 private fun ClearOfBars(top: Dp, bottom: Dp = 0.dp, content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize().padding(top = top, bottom = bottom)) { content() }
 }
+
+/** Navigation's own cross-fade between screens. */
+private const val NAV_FADE_MS = 700
+
+/** The cross-fade from one hymn's page to another's. */
+private const val READER_SWAP_MS = 200
