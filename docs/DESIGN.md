@@ -192,8 +192,9 @@ a setlist, prev/next follow the setlist's play order instead.
   scroll) and a live **Preview** of a hymn line in the chosen font,
   size and line spacing (with a "Sol-fa: …" line when Show sol-fa is
   on, and "Font · 16 sp · 1.5×" under it). Groups: Appearance (Theme
-  → style grid with Customize first · Customize theme → the Style
-  Customizer, with a "Custom" pill once something is changed (D-54) ·
+  → the style grid alone (D-65) · Customize theme → the Style
+  Customizer — its only entry — with a "Custom" pill once something
+  is changed (D-54, D-65) ·
   Font → font sheet · Haptic feedback switch, on by default, D-56),
   Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp

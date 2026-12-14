@@ -1021,3 +1021,10 @@ docs/PLAN.md §2.
   chord wider than its syllable widens that column, as on a printed
   chord sheet. TalkBack reads the lyric line, never "G" or "C".
   No book has chords yet; they arrive with the data.
+- **D-65 (2026-12-14)** Customize has one door: the Settings row
+  "Customize theme". The Theme screen opened with a Customize card
+  above the style grid, so the same Style Customizer sat behind two
+  entries a row apart; the owner asked for one. The card and its
+  strings are gone and Theme is the style grid alone — the Settings
+  row keeps the "Custom" pill that shows once something is changed.
+  Test: `SettingsScreenTest` opens Theme and finds no Customize card.
