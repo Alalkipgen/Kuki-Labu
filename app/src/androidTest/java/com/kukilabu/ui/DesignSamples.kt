@@ -89,8 +89,7 @@ class DesignSamples {
                     DesignSample.sheets = sample.sheets
                     DesignSample.dialogs = sample.dialogs
                 }
-                shell("settings put system font_scale ${sample?.fontScale ?: 1.0f}")
-                SystemClock.sleep(FONT_SCALE_SETTLE_MS)
+                applyFontScale(sample?.fontScale ?: 1.0f)
                 runBlocking {
                     container.settingsStore.setUiStyle(UiStyle.LIQUID_GLASS)
                     container.awaitStartupImport()
@@ -100,7 +99,7 @@ class DesignSamples {
                     base.evaluate()
                 } finally {
                     DesignSample.reset()
-                    shell("settings put system font_scale 1.0")
+                    applyFontScale(1.0f)
                 }
             }
         }
@@ -121,6 +120,23 @@ class DesignSamples {
     private fun shell(command: String) {
         val output = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
         ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() }
+    }
+
+    /** Sets the system font scale and waits until the app has really picked it up. */
+    private fun applyFontScale(scale: Float) {
+        val resources = ApplicationProvider.getApplicationContext<KukiLabuApp>().resources
+        repeat(3) {
+            shell("settings put system font_scale $scale")
+            val deadline = SystemClock.uptimeMillis() + FONT_SCALE_WAIT_MS
+            while (SystemClock.uptimeMillis() < deadline) {
+                if (kotlin.math.abs(resources.configuration.fontScale - scale) < 0.01f) {
+                    SystemClock.sleep(FONT_SCALE_SETTLE_MS)
+                    return
+                }
+                SystemClock.sleep(200)
+            }
+        }
+        android.util.Log.w("DesignSamples", "Font scale $scale did not apply")
     }
 
     private fun shot(name: String) {
@@ -169,6 +185,8 @@ class DesignSamples {
     private fun libraryReady() {
         composeRule.waitUntilAtLeastOneExists((hasText(BOOK) or hasContentDescription(BOOK)) and isSelectable(), TIMEOUT_MS)
         await(hasText(FIRST_TITLE) and hasTestTag(HYMN_ROW_TEST_TAG))
+        // The Continue card loads a moment later; wait so every picture has it.
+        await(hasText("Continue", substring = true))
     }
 
     private fun openTab(label: String) {
@@ -224,6 +242,7 @@ class DesignSamples {
         await(hasText("Line spacing"))
         shot("${prefix}_2_reading")
         scrollTo("Page colour")
+        composeRule.onAllNodes(hasContentDescription("Night")).onFirst().performScrollTo()
         if (DesignSample.sharedSheets && DesignSample.closeButtons) scrollTo("Done")
         shot("${prefix}_3_reading_end")
         back()
@@ -360,6 +379,7 @@ class DesignSamples {
         const val UPDATE_MS = 10_000L
         const val SETTLE_MS = 500L
         const val FONT_SCALE_SETTLE_MS = 1_500L
+        const val FONT_SCALE_WAIT_MS = 6_000L
         const val BOOK = "Houbungla"
         const val OTHER_BOOK = "Ladeilhen"
         const val FIRST_TITLE = "Leiset Chunga Cheng Mijousen"

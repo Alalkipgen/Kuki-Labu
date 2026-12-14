@@ -19,6 +19,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -154,7 +155,7 @@ fun <T> StyledSegmentedTrack(
         val viewport = constraints.maxWidth
         // SAMPLE: under GROW_SHORT, short names when the full ones do not fit.
         val drawn = if (!bookTabs || viewport == Constraints.Infinity) fullLabels else {
-            val measureStyle = TextStyle(fontSize = labelSize, fontWeight = FontWeight.Bold)
+            val measureStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelSize, fontWeight = FontWeight.Bold))
             val available = with(density) { viewport - 4.dp.roundToPx() - 2.dp.roundToPx() * (options.size - 1) }
             val minPad = with(density) { 12.dp.roundToPx() }
             DesignSample.labelsToDraw(fullLabels, selectedIndex) { labels ->

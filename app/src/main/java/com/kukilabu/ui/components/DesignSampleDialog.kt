@@ -1,10 +1,8 @@
 package com.kukilabu.ui.components
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,8 +18,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -56,7 +57,7 @@ fun SampleDialog(
                 field()
             }
             Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End)) {
+            DialogButtonPair(gap = 6.dp, equalWidths = false) {
                 SampleTextButton(dismissLabel, MaterialTheme.colorScheme.primary, true, onDismiss)
                 SampleTextButton(confirmLabel, confirmColour, confirmEnabled, onConfirm)
             }
@@ -77,14 +78,13 @@ fun SampleDialog(
                 field()
             }
             Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionPill(text = dismissLabel, onClick = onDismiss, modifier = Modifier.weight(1f))
+            DialogButtonPair(gap = 10.dp, equalWidths = true) {
+                ActionPill(text = dismissLabel, onClick = onDismiss)
                 ActionPill(
                     text = confirmLabel,
                     onClick = onConfirm,
                     kind = if (danger) PillKind.DANGER_FILLED else PillKind.PRIMARY,
                     enabled = confirmEnabled,
-                    modifier = Modifier.weight(1f),
                 )
             }
         }
@@ -127,5 +127,48 @@ private fun SampleTextButton(text: String, color: Color, enabled: Boolean, onCli
             color = if (enabled) color else color.copy(alpha = 0.4f),
             maxLines = 1,
         )
+    }
+}
+
+/**
+ * Cancel and the action side by side when both labels fit; stacked
+ * (action on top) when large text would cut either one. [equalWidths]:
+ * two equal halves side by side and full width stacked (pills); else
+ * natural widths at the end (text buttons).
+ */
+@Composable
+private fun DialogButtonPair(gap: Dp, equalWidths: Boolean, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = Modifier.fillMaxWidth()) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val space = gap.roundToPx()
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val sideBySide = if (equalWidths) natural.all { it <= (width - space) / 2 } else natural.sum() + space <= width
+        if (sideBySide) {
+            val placeables = measurables.mapIndexed { i, m ->
+                val w = if (equalWidths) (width - space) / 2 else natural[i]
+                m.measure(Constraints.fixedWidth(w))
+            }
+            val height = placeables.maxOf { it.height }
+            layout(width, height) {
+                var x = if (equalWidths) 0 else width - placeables.sumOf { it.width } - space
+                placeables.forEach { p ->
+                    p.placeRelative(x, (height - p.height) / 2)
+                    x += p.width + space
+                }
+            }
+        } else {
+            // Action first, then Cancel.
+            val ordered = measurables.reversed().map { m ->
+                m.measure(if (equalWidths) Constraints.fixedWidth(width) else Constraints(maxWidth = width))
+            }
+            val height = ordered.sumOf { it.height } + space * (ordered.size - 1)
+            layout(width, height) {
+                var y = 0
+                ordered.forEach { p ->
+                    p.placeRelative(width - p.width, y)
+                    y += p.height + space
+                }
+            }
+        }
     }
 }
