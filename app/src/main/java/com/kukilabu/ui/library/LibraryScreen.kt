@@ -70,6 +70,7 @@ import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
+import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.HymnPanelRow
@@ -84,8 +85,6 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import java.util.Calendar
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
@@ -127,8 +126,10 @@ fun LibraryScreen(
     requestedBookId: String? = null,
     onBookRequestHandled: () -> Unit = {},
 ) {
-    val rawBooks by container.repository.books().collectAsState(initial = emptyList())
-    val books = remember(rawBooks) { orderedBooks(rawBooks) }
+    // null = the books are still loading (no flash of "no books" then).
+    val rawBooks by container.repository.books().collectAsState(initial = null)
+    val books = remember(rawBooks) { orderedBooks(rawBooks.orEmpty()) }
+    val bookIds = remember(books) { books.map { it.id } }
     val variants = LocalUiVariants.current
 
     // Continue = the most recent history entry, in whichever book it is.
@@ -169,22 +170,6 @@ fun LibraryScreen(
     }
 
     val activeBookId = selectedBook ?: books.firstOrNull()?.id
-    // Each emission is tagged with its book. Right after a switch the
-    // collected state still holds the previous book's list; it must not
-    // reach the list, or the new book's saved scroll position would be
-    // clamped to the old list's length. null = not loaded yet (no flash
-    // of the empty state either).
-    val loaded by remember(activeBookId) {
-        if (activeBookId == null) flowOf(null to emptyList())
-        else container.repository.hymnsInBook(activeBookId).map { activeBookId to it }
-    }.collectAsState(initial = null)
-    val hymns = loaded?.takeIf { it.first == activeBookId }?.second
-
-    val sorted = remember(hymns, sortAlpha) {
-        val list = hymns ?: return@remember null
-        if (sortAlpha) list.sortedBy { it.title.lowercase() }
-        else list.sortedBy { it.number }
-    }
     val bookTitles = remember(books) { books.associate { it.id to it.title } }
     val daily = dailyHymn.takeIf { variants.showHymnOfDay }
     val resume = continueHymn.takeIf { variants.showContinueCard }
@@ -192,13 +177,19 @@ fun LibraryScreen(
     // Each book × order keeps its own scroll position (D-41), across
     // book switches, trips to the Reader and configuration changes.
     val listStates = rememberSaveable(saver = ListStatesSaver) { mutableMapOf() }
-    val listState = listStates.getOrPut("$activeBookId:${if (sortAlpha) "az" else "num"}") { LazyListState() }
 
     val dock = LocalDockInset.current
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            // Book tabs: names only; the count sits beside "All hymns" (D-52).
-            if (books.isNotEmpty()) {
+            if (rawBooks == null) {
+                Spacer(Modifier.fillMaxSize())
+            } else if (books.isEmpty()) {
+                Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+                    AppEmptyState(stringResource(R.string.library_no_books))
+                }
+            } else {
+                // Book tabs: names only; the count sits beside "All hymns" (D-52).
+                // A sideways swipe on the list turns to the next or previous book.
                 val currentBook = books.firstOrNull { it.id == activeBookId } ?: books.first()
                 StyledSegmentedTrack(
                     options = books,
@@ -208,70 +199,25 @@ fun LibraryScreen(
                     large = true,
                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
                 )
-            }
-
-            if (sorted == null) {
-                // Loading: keep the space quiet for the frame or two it takes.
-                Spacer(Modifier.fillMaxSize())
-            } else if (sorted.isEmpty()) {
-                Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-                    AppEmptyState(
-                        stringResource(if (books.isEmpty()) R.string.library_no_books else R.string.library_empty),
-                    )
-                }
-            } else {
-                val numberWidth = rememberHymnNumberWidth(sorted.maxOf { it.number })
-                LazyColumn(
-                    state = listState,
+                CategoryPager(
+                    categories = bookIds,
+                    selected = currentBook.id,
+                    onSelect = { selectedBook = it },
                     modifier = Modifier
                         .fillMaxSize()
-                        .fadeBottom(dock + 46.dp),
-                    // Bottom room so the last row clears the dock and the # button.
-                    contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = dock + 84.dp),
-                ) {
-                    if (daily != null) {
-                        item(key = "daily_hymn", contentType = "daily_hymn") {
-                            Box(Modifier.padding(bottom = 10.dp)) {
-                                DailyHymnHeroCard(
-                                    hymn = daily,
-                                    onClick = { onOpenHymn(daily.bookId, daily.number) },
-                                )
-                            }
-                        }
-                    }
-
-                    if (resume != null) {
-                        item(key = "continue", contentType = "continue") {
-                            ContinueCard(
-                                hymn = resume,
-                                bookTitle = bookTitles[resume.bookId].takeIf { resume.bookId != activeBookId },
-                                onClick = { onOpenHymn(resume.bookId, resume.number) },
-                                modifier = Modifier.padding(bottom = 6.dp),
-                            )
-                        }
-                    }
-
-                    item(key = "all_hymns_header", contentType = "header") {
-                        AllHymnsHeader(
-                            count = sorted.size,
-                            sortAlpha = sortAlpha,
-                            onSortAlpha = { sortAlpha = it },
-                        )
-                    }
-
-                    // One grouped panel: each row draws its slice (first/middle/last).
-                    itemsIndexed(
-                        sorted,
-                        key = { _, h -> "${h.bookId}:${h.number}" },
-                        contentType = { _, _ -> "hymn" },
-                    ) { index, h ->
-                        HymnPanelRow(
-                            hymn = h,
-                            position = PanelPosition.of(index, sorted.size),
-                            numberWidth = numberWidth,
-                            onClick = { onOpenHymn(h.bookId, h.number) },
-                        )
-                    }
+                        .testTag(LIBRARY_PAGER_TEST_TAG),
+                ) { bookId ->
+                    LibraryBookPage(
+                        container = container,
+                        bookId = bookId,
+                        sortAlpha = sortAlpha,
+                        onSortAlpha = { sortAlpha = it },
+                        daily = daily,
+                        resume = resume,
+                        resumeBookTitle = resume?.let { r -> bookTitles[r.bookId].takeIf { r.bookId != bookId } },
+                        listStates = listStates,
+                        onOpenHymn = onOpenHymn,
+                    )
                 }
             }
         }
@@ -298,6 +244,110 @@ fun LibraryScreen(
                 onOpenHymn(bookId, number)
             },
         )
+    }
+}
+
+/** The tag on a book's hymn list in the Library (tests scroll it). */
+const val LIBRARY_LIST_TEST_TAG = "library_list"
+
+/**
+ * The tag on the pages around the books' lists (tests swipe on it). The
+ * pager may also hold the next book's list, laid out off screen, so a
+ * swipe goes to the pager rather than to [LIBRARY_LIST_TEST_TAG].
+ */
+const val LIBRARY_PAGER_TEST_TAG = "library_pager"
+
+/**
+ * One book's page in the Library: Hymn of the day and Continue on top,
+ * then "All hymns" and the book's list, at the scroll position this
+ * book and order last had.
+ */
+@Composable
+private fun LibraryBookPage(
+    container: AppContainer,
+    bookId: String,
+    sortAlpha: Boolean,
+    onSortAlpha: (Boolean) -> Unit,
+    daily: HymnSummary?,
+    resume: HymnSummary?,
+    resumeBookTitle: String?,
+    listStates: MutableMap<String, LazyListState>,
+    onOpenHymn: (bookId: String, number: Int) -> Unit,
+) {
+    // null = not loaded yet (no flash of the empty state either). The
+    // page belongs to one book for good, so no other book's list can
+    // reach it and clamp its saved scroll position.
+    val hymns by remember(bookId) { container.repository.hymnsInBook(bookId) }.collectAsState(initial = null)
+    val sorted = remember(hymns, sortAlpha) {
+        val list = hymns ?: return@remember null
+        if (sortAlpha) list.sortedBy { it.title.lowercase() }
+        else list.sortedBy { it.number }
+    }
+    val listState = listStates.getOrPut("$bookId:${if (sortAlpha) "az" else "num"}") { LazyListState() }
+    val dock = LocalDockInset.current
+
+    if (sorted == null) {
+        // Loading: keep the space quiet for the frame or two it takes.
+        Spacer(Modifier.fillMaxSize())
+    } else if (sorted.isEmpty()) {
+        Box(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+            AppEmptyState(stringResource(R.string.library_empty))
+        }
+    } else {
+        val numberWidth = rememberHymnNumberWidth(sorted.maxOf { it.number })
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag(LIBRARY_LIST_TEST_TAG)
+                .fadeBottom(dock + 46.dp),
+            // Bottom room so the last row clears the dock and the # button.
+            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 6.dp, bottom = dock + 84.dp),
+        ) {
+            if (daily != null) {
+                item(key = "daily_hymn", contentType = "daily_hymn") {
+                    Box(Modifier.padding(bottom = 10.dp)) {
+                        DailyHymnHeroCard(
+                            hymn = daily,
+                            onClick = { onOpenHymn(daily.bookId, daily.number) },
+                        )
+                    }
+                }
+            }
+
+            if (resume != null) {
+                item(key = "continue", contentType = "continue") {
+                    ContinueCard(
+                        hymn = resume,
+                        bookTitle = resumeBookTitle,
+                        onClick = { onOpenHymn(resume.bookId, resume.number) },
+                        modifier = Modifier.padding(bottom = 6.dp),
+                    )
+                }
+            }
+
+            item(key = "all_hymns_header", contentType = "header") {
+                AllHymnsHeader(
+                    count = sorted.size,
+                    sortAlpha = sortAlpha,
+                    onSortAlpha = onSortAlpha,
+                )
+            }
+
+            // One grouped panel: each row draws its slice (first/middle/last).
+            itemsIndexed(
+                sorted,
+                key = { _, h -> "${h.bookId}:${h.number}" },
+                contentType = { _, _ -> "hymn" },
+            ) { index, h ->
+                HymnPanelRow(
+                    hymn = h,
+                    position = PanelPosition.of(index, sorted.size),
+                    numberWidth = numberWidth,
+                    onClick = { onOpenHymn(h.bookId, h.number) },
+                )
+            }
+        }
     }
 }
 
