@@ -60,7 +60,7 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Share hymn"), TIMEOUT_MS)
         composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        pressBack()
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithContentDescription("Share hymn").fetchSemanticsNodes().isEmpty()
         }
@@ -129,7 +129,28 @@ class LibraryReaderSmokeTest {
     /** A Library list row (not the Continue card or a recent chip) showing [title]. */
     private fun libraryRow(title: String) = hasText(title) and hasTestTag(HYMN_ROW_TEST_TAG)
 
+    /**
+     * System Back. On the API 24 emulator the sheet's window can still be
+     * taking focus, and a key injected then is refused ("Injecting to
+     * another application requires INJECT_EVENTS permission"); try again
+     * shortly instead of failing the run.
+     */
+    private fun pressBack() {
+        repeat(BACK_ATTEMPTS) { attempt ->
+            try {
+                InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+                return
+            } catch (refused: SecurityException) {
+                if (attempt == BACK_ATTEMPTS - 1) throw refused
+                Thread.sleep(BACK_RETRY_MS)
+                composeRule.waitForIdle()
+            }
+        }
+    }
+
     private companion object {
+        const val BACK_ATTEMPTS = 10
+        const val BACK_RETRY_MS = 300L
         const val TIMEOUT_MS = 15_000L
         const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
