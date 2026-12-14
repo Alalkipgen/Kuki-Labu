@@ -824,3 +824,36 @@ docs/PLAN.md §2.
   Chromebooks, which can no longer install a release APK. Debug
   builds keep every ABI for the x86_64 emulator tests. (5) 32 of the
   42 font files are subset: fonts 7.03 → 3.89 MB on disk.
+- **D-56 (2026-12-14)** Real UI Part 4 — Haptic feedback, a shorter
+  Reset to default row, and no source line under the lyrics (owner's
+  request; mockups agreed in chat). (1) **Settings › Appearance ›
+  Haptic feedback**, a switch row like Keep screen on, last in the
+  group, **on by default** (`haptics_enabled`; Reset to default puts
+  it back on and its dialog now names it). Off, the app never
+  vibrates; on, the phone's own Touch feedback setting still applies,
+  as the feedback goes through the view. `ui/components/Haptics.kt`:
+  `ProvideAppHaptics` at the root provides the setting as
+  `LocalHapticsEnabled` — a local of the app's own, because bottom
+  sheets and dialogs run in windows that provide `LocalHapticFeedback`
+  afresh — and swaps `LocalHapticFeedback` for a silent one in the
+  main window when off, which quiets the framework's own feedback
+  there (text handles). `rememberAppHaptics()` gives six kinds: key
+  (keypad digits, letters, ⌫), press (Open, auto-scroll ▶ / ❚❚ / × /
+  −10s / +10s, ‹ › to an existing previous or next hymn), toggle on /
+  off (switches; ♥ on the lyrics page; removing a favourite in Saved),
+  segment (another tab, filter chip or lyrics header picked), step
+  (a slider passing a step under the finger: callers snap to 1 sp,
+  10 s or 2 dp, so the value only changes at a step; a tap ticks once)
+  and long press (verse or chorus long press; ⌫'s long press, which
+  clears — its `combinedClickable` framework buzz is turned off so the
+  setting governs it). (2) **Reset to default** is the red tile and
+  title only: the caption "Theme, font and reading settings" is gone
+  (the confirm dialog says what is reset), the tile is 36 dp and the
+  row has 8 dp above and below, about 52 dp instead of 62–108 dp,
+  never under the 48 dp touch target. (3) The lyrics page no longer
+  ends with "Source: Houbungla, hymn 1" (D-46): it repeated on every
+  hymn, while the book and number are in the top bar and each book's
+  source is in Settings › About. A 16 dp end spacer
+  (`READER_END_TEST_TAG`) keeps the setlist's next card apart and
+  gives tests a place to scroll to; `domain/SourceLine.kt` and its
+  test went with the line. The data keeps each text's source.

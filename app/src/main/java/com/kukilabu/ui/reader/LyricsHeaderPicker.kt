@@ -37,6 +37,7 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.components.rememberAppHaptics
 
 /** The name and caption of a lyrics header style ("Compact", "Default"). */
 @Composable
@@ -68,12 +69,16 @@ fun LyricsHeaderPicker(
     onSelect: (LyricsHeaderStyle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = rememberAppHaptics()
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         LyricsHeaderStyle.entries.forEach { option ->
             HeaderStyleCard(
                 option = option,
                 selected = option == selected,
-                onClick = { onSelect(option) },
+                onClick = {
+                    if (option != selected) haptics.segment()
+                    onSelect(option)
+                },
             )
         }
     }

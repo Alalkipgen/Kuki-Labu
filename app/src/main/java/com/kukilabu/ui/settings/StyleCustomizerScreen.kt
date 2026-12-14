@@ -87,6 +87,7 @@ import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import com.kukilabu.ui.components.rememberAppHaptics
 
 private enum class CustomizerTab(val label: String) {
     SURFACE("Surface"),
@@ -798,6 +799,7 @@ private fun SlidersAndLayoutTabContent(
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
+    val haptics = rememberAppHaptics()
 
     // 1. Slider Bar Designs (5 Sleek Visual Options!)
     CustomizerCard(title = "Slider Bar Style") {
@@ -1035,7 +1037,10 @@ private fun SlidersAndLayoutTabContent(
             )
             Switch(
                 checked = overrides.showHymnOfDay,
-                onCheckedChange = { on -> onUpdate { it.copy(showHymnOfDay = on) } },
+                onCheckedChange = { on ->
+                    haptics.toggle(on)
+                    onUpdate { it.copy(showHymnOfDay = on) }
+                },
             )
         }
         HorizontalDivider(
@@ -1056,7 +1061,10 @@ private fun SlidersAndLayoutTabContent(
             )
             Switch(
                 checked = overrides.showContinueCard,
-                onCheckedChange = { on -> onUpdate { it.copy(showContinueCard = on) } },
+                onCheckedChange = { on ->
+                    haptics.toggle(on)
+                    onUpdate { it.copy(showContinueCard = on) }
+                },
             )
         }
     }

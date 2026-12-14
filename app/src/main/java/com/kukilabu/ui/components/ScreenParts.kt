@@ -307,6 +307,7 @@ fun <T> FitChipRow(
     val fontSize = cappedFontSize(ChipTextStyle.fontSize)
     val textStyle = MaterialTheme.typography.labelLarge.merge(ChipTextStyle).copy(fontSize = fontSize)
     val density = LocalDensity.current
+    val haptics = rememberAppHaptics()
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val labels = options.map(labelOf)
         val textWidth = remember(labels, density, textStyle) {
@@ -348,7 +349,10 @@ fun <T> FitChipRow(
                     soft = soft,
                     horizontalPadding = fitPadding ?: ChipMinPadding,
                     fontSize = fontSize,
-                    onClick = { onSelect(option) },
+                    onClick = {
+                        if (option != selected) haptics.segment()
+                        onSelect(option)
+                    },
                 )
             }
         }

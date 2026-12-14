@@ -94,6 +94,8 @@ data class UserSettings(
     /** Optional exact reader text size in sp (10..40) overriding [readerTextStep]. */
     val customTextSizeSp: Int? = null,
     val keepScreenOn: Boolean = true,
+    /** Settings › Haptic feedback: taps, switches and steps vibrate (D-56). */
+    val hapticsEnabled: Boolean = true,
     /** Index into the reader line-height steps, 0..2 (see docs/DESIGN.md, reader scale). */
     val readerLineHeightStep: Int = 1,
     val importedDataVersion: Int = 0,
@@ -153,6 +155,7 @@ class SettingsStore(private val context: Context) {
         val textStep = intPreferencesKey("reader_text_step")
         val customTextSizeSp = intPreferencesKey("reader_custom_text_size_sp")
         val keepOn = booleanPreferencesKey("keep_screen_on")
+        val haptics = booleanPreferencesKey("haptics_enabled")
         val lineHeightStep = intPreferencesKey("reader_line_height_step")
         val dataVersion = intPreferencesKey("imported_data_version")
         val packKey = stringPreferencesKey("imported_pack_key")
@@ -179,6 +182,7 @@ class SettingsStore(private val context: Context) {
             textStep,
             customTextSizeSp,
             keepOn,
+            haptics,
             lineHeightStep,
             showSolfa,
             readerBackground,
@@ -200,6 +204,7 @@ class SettingsStore(private val context: Context) {
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
             customTextSizeSp = p[Keys.customTextSizeSp]?.coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP),
             keepScreenOn = p[Keys.keepOn] ?: true,
+            hapticsEnabled = p[Keys.haptics] ?: true,
             readerLineHeightStep = (p[Keys.lineHeightStep] ?: 1).coerceIn(0, 2),
             importedDataVersion = p[Keys.dataVersion] ?: 0,
             importedPackKey = p[Keys.packKey],
@@ -339,6 +344,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setKeepScreenOn(on: Boolean) =
         context.dataStore.edit { it[Keys.keepOn] = on }
+
+    suspend fun setHapticsEnabled(on: Boolean) =
+        context.dataStore.edit { it[Keys.haptics] = on }
 
     suspend fun setLineHeightStep(step: Int) =
         context.dataStore.edit { it[Keys.lineHeightStep] = step.coerceIn(0, 2) }

@@ -60,6 +60,7 @@ import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.AppStyleSpec
@@ -315,6 +316,7 @@ private fun LetterGrid(options: LetterJumpOptions) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val shape = keyShape(style.surfaceKind, 16.dp)
     val radius = keyRadius(style.surfaceKind, 16.dp)
+    val haptics = rememberAppHaptics()
     Column(Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.jump_letter_caption, options.bookTitle),
@@ -338,7 +340,10 @@ private fun LetterGrid(options: LetterJumpOptions) {
                             .combinedClickable(
                                 enabled = enabled,
                                 role = Role.Button,
-                                onClick = { options.onLetter(letter) },
+                                onClick = {
+                                    haptics.key()
+                                    options.onLetter(letter)
+                                },
                             )
                             .then(if (enabled) Modifier else Modifier.semantics { contentDescription = none })
                             .testTag(jumpLetterTestTag(letter)),
@@ -393,12 +398,28 @@ private fun PadKey(
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
+    val haptics = rememberAppHaptics()
     Box(
         modifier = modifier
             .height(height)
             .panelSegment(style, PanelPosition.ONLY, keyRadius(style.surfaceKind, 18.dp))
             .clip(shape)
-            .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick),
+            // A light tick per key; the long press (⌫ clears) gives its own,
+            // through Settings › Haptic feedback rather than the framework's.
+            .combinedClickable(
+                role = Role.Button,
+                onClick = {
+                    haptics.key()
+                    onClick()
+                },
+                onLongClick = onLongClick?.let { longClick ->
+                    {
+                        haptics.longPress()
+                        longClick()
+                    }
+                },
+                hapticFeedbackEnabled = false,
+            ),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -409,13 +430,21 @@ private fun OpenButton(enabled: Boolean, onClick: () -> Unit) {
     val style = LocalAppStyle.current
     val shape = keyShape(style.surfaceKind, 24.dp)
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val haptics = rememberAppHaptics()
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clip(shape)
             .background(if (enabled) style.pillActiveBg else muted.copy(alpha = 0.22f))
-            .combinedClickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .combinedClickable(
+                enabled = enabled,
+                role = Role.Button,
+                onClick = {
+                    haptics.press()
+                    onClick()
+                },
+            )
             .testTag(NUMPAD_OPEN_TEST_TAG)
             .padding(horizontal = 22.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,

@@ -32,6 +32,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.StartupState
 import com.kukilabu.ui.AppNav
+import com.kukilabu.ui.components.ProvideAppHaptics
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.isDarkStyle
@@ -72,19 +73,21 @@ class MainActivity : ComponentActivity() {
                 fontPreset = settings.fontPreset,
                 variantOverrides = settings.variantOverrides,
             ) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = LocalAppStyle.current.canvasBg,
-                ) {
-                    if (startup is StartupState.Ready) {
-                        AppNav(
-                            container = container,
-                            settings = settings,
-                            deepLinkIntent = pendingDeepLink,
-                            onDeepLinkConsumed = { pendingDeepLink = null },
-                        )
-                    } else {
-                        StartupLoading()
+                ProvideAppHaptics(enabled = settings.hapticsEnabled) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = LocalAppStyle.current.canvasBg,
+                    ) {
+                        if (startup is StartupState.Ready) {
+                            AppNav(
+                                container = container,
+                                settings = settings,
+                                deepLinkIntent = pendingDeepLink,
+                                onDeepLinkConsumed = { pendingDeepLink = null },
+                            )
+                        } else {
+                            StartupLoading()
+                        }
                     }
                 }
             }

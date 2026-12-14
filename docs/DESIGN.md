@@ -99,8 +99,10 @@ a setlist, prev/next follow the setlist's play order instead.
   each verse, only the first is in full: the repeats fold to a 48 dp
   band "Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
   opens in place and folds back with ⌃; Aa › "Repeat chorus in
-  full" shows every repeat in full. The source line is centred
-  italic, "Source: Houbungla, hymn 2" (D-46). Bottom dock (72 dp,
+  full" shows every repeat in full. The lyrics end with the last
+  verse: no source line (D-56; it was "Source: Houbungla, hymn 2",
+  D-46); the book and number are in the top bar and each book's
+  source is in Settings › About. Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶;
   ‹ n / n › name the adjacent **existing** hymn (the setlist's
   neighbours during a run); swipe and edge taps page too. ♥ answers
@@ -176,7 +178,8 @@ a setlist, prev/next follow the setlist's play order instead.
   on, and "Font · 16 sp · 1.5×" under it). Groups: Appearance (Theme
   → style grid with Customize first · Customize theme → the Style
   Customizer, with a "Custom" pill once something is changed (D-54) ·
-  Font → font sheet), Reading
+  Font → font sheet · Haptic feedback switch, on by default, D-56),
+  Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
   1.5× · 1.8×; Auto-scroll → sheet: default duration −/m:ss/+ over a
@@ -192,11 +195,22 @@ a setlist, prev/next follow the setlist's play order instead.
   moves under the title (14 sp) and the title wraps at word breaks —
   never "Auto-sc | roll" at a large font size. The small title bar
   gets a 1 px hairline and a soft shadow once it shows (D-52).
-  **Reset to default** is a card row at the very bottom (red icon
-  tile, red title, caption "Theme, font and reading settings"); it
-  confirms in a dialog ("Your favourites, setlists and history
-  stay." · Cancel / Reset) and then offers **Undo** in a snackbar
-  (D-44, D-52). *The lyric-error link is a Phase 4 completion task.*
+  **Reset to default** is a card row at the very bottom: a 36 dp red
+  icon tile and the red title only, about 52 dp tall (D-56); it
+  confirms in a dialog that says what goes back ("Theme, font,
+  haptic feedback, reading and auto-scroll settings go back to
+  default. Your favourites, setlists and history stay." · Cancel /
+  Reset) and then offers **Undo** in a snackbar (D-44, D-52).
+- **Haptic feedback (D-56):** Settings › Appearance › Haptic
+  feedback, on by default; off, the app never vibrates. When on, the
+  phone's own Touch feedback setting still applies. Keypad digits,
+  letters and ⌫ give a light key tick and Open a firm tap; ♥ (lyrics
+  page, and removing a favourite in Saved), the auto-scroll ▶ / ❚❚ /
+  × / −10s / +10s and ‹ › to the previous or next hymn give a tap;
+  a long press on a verse or chorus (share) and on ⌫ (clear) gives a
+  long-press buzz; switches give on / off feedback; another tab,
+  filter chip or lyrics header picked gives a segment tick; a slider
+  ticks at each step it passes (1 sp, 10 s, 2 dp). *The lyric-error link is a Phase 4 completion task.*
 - **Under the dock (all four tabs):** the tab screens run under the
   floating dock. Each list ends with the dock's height + 26 dp of
   room (the Library + 84 dp, for the # button), so its last row

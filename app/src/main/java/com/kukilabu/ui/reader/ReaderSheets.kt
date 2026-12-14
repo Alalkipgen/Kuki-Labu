@@ -85,6 +85,7 @@ import com.kukilabu.ui.theme.ReaderTextSizes
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import com.kukilabu.ui.components.rememberAppHaptics
 
 /** The lyrics page backgrounds: index 0 follows the theme, then Sky, Lavender, Cream, Mint and Night. */
 internal val ReaderBackgrounds: List<Color?> = listOf(
@@ -543,11 +544,19 @@ internal fun MoreSheet(
 /** A switch row: icon, label and a switch; the whole row toggles. */
 @Composable
 private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    val haptics = rememberAppHaptics()
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = { on ->
+                    haptics.toggle(on)
+                    onChange(on)
+                },
+            )
             .heightIn(min = 52.dp)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,

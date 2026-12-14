@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.StayCurrentPortrait
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -116,6 +117,7 @@ import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.components.dangerColor
+import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -231,6 +233,13 @@ fun SettingsScreen(
                                 )
                             }
                         },
+                    )
+                    RowDivider()
+                    ToggleRow(
+                        icon = Icons.Rounded.Vibration,
+                        title = stringResource(R.string.settings_haptics),
+                        checked = settings.hapticsEnabled,
+                        onCheckedChange = { on -> scope.launch { store.setHapticsEnabled(on) } },
                     )
                 }
 
@@ -561,10 +570,18 @@ private fun ToggleRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
+    val haptics = rememberAppHaptics()
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = { on ->
+                    haptics.toggle(on)
+                    onCheckedChange(on)
+                },
+            )
             .heightIn(min = 62.dp)
             .padding(start = 14.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -596,7 +613,9 @@ private fun RowDivider() {
 
 /**
  * "Reset to default" as a card row at the very bottom (D-52): a red icon
- * tile, the red title and its caption; no chevron, it opens a confirm.
+ * tile and the red title; no chevron, it opens a confirm that says what
+ * is reset. The row hugs its one line (D-56): a 36 dp tile, 8 dp above
+ * and below, so about 52 dp, never under the 48 dp touch target.
  */
 @Composable
 private fun ResetRow(onClick: () -> Unit) {
@@ -606,13 +625,13 @@ private fun ResetRow(onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 62.dp)
-                .padding(start = 14.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
+                .heightIn(min = 48.dp)
+                .padding(start = 14.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(36.dp)
                     .clip(tileShape(LocalAppStyle.current.surfaceKind))
                     .background(danger.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center,
@@ -621,24 +640,17 @@ private fun ResetRow(onClick: () -> Unit) {
                     imageVector = Icons.Rounded.RestartAlt,
                     contentDescription = null,
                     tint = danger,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(20.dp),
                 )
             }
             Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_reset),
-                    fontSize = 16.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = danger,
-                )
-                Text(
-                    text = stringResource(R.string.settings_reset_caption),
-                    fontSize = 13.5.sp,
-                    lineHeight = 18.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(
+                text = stringResource(R.string.settings_reset),
+                fontSize = 16.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = danger,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
