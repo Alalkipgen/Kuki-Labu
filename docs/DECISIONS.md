@@ -794,3 +794,33 @@ docs/PLAN.md §2.
   lead the book label with the number in the accent colour:
   "2 · HOUBUNGLA" (Classic already shows it big). The normal page
   keeps the number in the top bar only.
+- **D-55 (2026-12-14)** A smaller APK: the bundled fonts are subset
+  to Latin and release builds carry phone ABIs only. (1)
+  `tool/subset_fonts.py` (fontTools, pinned in ci.yml; a build tool,
+  not shipped) keeps Basic Latin, Latin-1, Latin Extended-A, the
+  spacing accents, General Punctuation and € ™ −, plus any other
+  character used in data/, the UI strings, the Kotlin sources or
+  res/raw when the font has it. The hymns use ASCII plus ’ ‘ “ ” … ₗ
+  ♭ only, so nothing visible changes: shaping all 17,282 distinct
+  hymn and UI lines with HarfBuzz gives the same glyphs and positions
+  before and after, with and without `tnum`. Layout features,
+  hinting and every name record stay; file names, family names and
+  the font XML do not change. A character a font lacks is drawn by
+  the system font, as before (♭ is in none of the 21 families).
+  Latin Extended-A stays in every font (amends D-7's "no Latin
+  Extended"). (2) Families with an OFL Reserved Font Name stay as
+  published, because a modified copy may not use the reserved name
+  and the app keeps the names: IBM Plex Sans ("Plex"), Lora,
+  Merriweather, Playfair Display and Source Serif 4. The tool reads
+  reserved names from `res/raw/ofl_1_1.txt` and from each font's
+  copyright record; IBM Plex's notice there now names "Plex", as its
+  upstream OFL.txt does. (3) CI runs `subset_fonts.py --check`: a
+  font that is not subset, has no notice in ofl_1_1.txt, or lacks a
+  letter the hymns or UI strings use fails the build. A new or
+  replaced font goes through the tool before it is committed. (4)
+  Release builds (store and test APKs) carry arm64-v8a and
+  armeabi-v7a native code only. The bundled SQLite library is about
+  1.2 MB per ABI; x86 and x86_64 serve emulators and a few x86
+  Chromebooks, which can no longer install a release APK. Debug
+  builds keep every ABI for the x86_64 emulator tests. (5) 32 of the
+  42 font files are subset: fonts 7.03 → 3.89 MB on disk.

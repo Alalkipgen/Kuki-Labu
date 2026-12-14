@@ -211,7 +211,10 @@ in `docs/licenses/`). One family everywhere — the same letterforms on
 every device instead of each vendor's system font. Thadou text is
 basic Latin, which Noto Sans covers fully. The design owner may swap
 the two TTF files without code changes; `Theme.kt` references
-weights, not a brand.
+weights, not a brand. Every bundled font is subset to Latin by
+`tool/subset_fonts.py` (D-55): run it on a new or replaced font
+before committing, and add the family's copyright line to
+`res/raw/ofl_1_1.txt`. CI fails a font that skipped either step.
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings), line height selectable
