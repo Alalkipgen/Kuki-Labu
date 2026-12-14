@@ -40,19 +40,18 @@ a setlist, prev/next follow the setlist's play order instead.
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
   at least 52 dp tall, inset dividers, no chevron (D-39). A round
-  56 dp **#** button (bottom right, 16 dp above the dock; **A** in
-  A–Z order; the glyph sized in dp so it never outgrows the circle;
-  a long press shows "Go to hymn number" / "Jump to a letter")
-  opens the **Jump to** sheet with two tabs. **# Number**: book
-  tabs, the typed number (42 sp), the title it will open with
-  "Houbungla · Hymn 93" (or "No hymn 600" in red), a 3 × 4 keypad
-  (blank · 0 · ⌫; long-press ⌫ clears) and a full-width Open, grey
-  until the number is a hymn (D-40). **A Letter** (the tab it opens
-  on in A–Z order): "Houbungla · titles A–Z" and an A–Z grid of six
-  columns; letters no title in the book starts with are grey and
-  disabled ("F, no titles"); a letter switches the list to A–Z,
-  brings its first title to the top and tints that row for a moment.
-  There is no fast-scroll rail: it covered the titles and the sort
+  56 dp **#** button (bottom right, 16 dp above the dock; "#" in
+  either order; the glyph sized in dp so it never outgrows the
+  circle; a long press shows "Go to hymn number") opens the **Go to
+  hymn number** sheet: book chips, the typed number (42 sp), the
+  title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
+  red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
+  full-width Open, grey until the number is a hymn (D-40). A swipe
+  left or right across the sheet steps to the next or previous book
+  (the number and title lean with the finger) and the typed number
+  stays (D-67). The A Letter tab and its A–Z grid are gone (D-67,
+  replacing D-52's); there is no fast-scroll rail either: it covered
+  the titles and the sort
   toggle (D-52, replacing D-41's rail). Each book × order keeps its
   own scroll position (D-41). Hymn of the day is off
   by default (Settings → Style → Home sections). Numbering gaps are
@@ -77,7 +76,8 @@ a setlist, prev/next follow the setlist's play order instead.
   style), and a reading-progress line that shows only while
   auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
-  keypad for this book only ("No hymn 600" when missing; TalkBack
+  same keypad sheet, on this book with every book a chip or a swipe
+  away (D-67; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
   all of it; sheets are opaque): text size A− / A+, line spacing

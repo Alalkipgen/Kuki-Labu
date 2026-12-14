@@ -1317,11 +1317,12 @@ fun ReaderScreen(
     }
 
     if (numberPadOpen) {
-        // This book only: the keypad hides its book tabs for a single book.
+        // Every book, opening on this one: another book's hymn is a chip
+        // (or a swipe) away. Until the book list loads, just this book.
         val padBook = book ?: BookInfo(bookId, bookTitle ?: bookId, null, "", 0)
         NumberPadSheet(
-            books = listOf(padBook),
-            initialBookId = padBook.id,
+            books = books.takeIf { list -> list.any { it.id == bookId } } ?: listOf(padBook),
+            initialBookId = bookId,
             hymnsInBook = { id -> container.repository.hymnsInBook(id) },
             onDismiss = { numberPadOpen = false },
             onOpen = { pickedBook, picked ->

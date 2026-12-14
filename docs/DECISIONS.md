@@ -1044,3 +1044,21 @@ docs/PLAN.md §2.
   first edge-to-edge call too), since white icons vanish on a light
   splash; once the first screen draws, the style sets its own bars as
   before.
+- **D-67 (2026-12-14)** One keypad sheet, every book, a swipe between
+  them. The owner asked for three changes, seen in mockups first.
+  (1) The Library's Jump to sheet loses its "# Number | A Letter" row
+  and the A–Z grid (D-52's letter jump): the sheet is the number
+  keypad alone, titled "Go to hymn number" like the lyrics page's,
+  and the round button always reads "#". The 1–9 | A–Z order toggle
+  stays; an A–Z list is scrolled by hand. The row tint the letter
+  jump used and the `LetterJump` helper go with it. (2) The lyrics
+  page's keypad, which offered only the open book, gets the same
+  book chips, opening on the current book; the picked hymn of any
+  book opens in place of this one. (3) On either sheet a horizontal
+  swipe steps to the next or previous book, as tapping the
+  neighbouring chip would: 56 dp or a fling (600 dp/s) on release,
+  mirrored right-to-left, nothing past either end. The typed number
+  stays, so "3" then a swipe previews hymn 3 of the next book. The
+  number and its title lean with the finger (0.3 × the drag) and
+  ease back; with Remove animations on they hold still. A drag that
+  starts on a key does not type it.
