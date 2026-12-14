@@ -20,15 +20,8 @@
     <string name="library_all_hymns">All hymns</string>
     <string name="library_continue">Continue · #%1$d</string>
     <string name="library_continue_book">Continue · %1$s #%2$d</string>
-    <string name="jump_title">Jump to</string>
     <string name="jump_number_title">Go to hymn number</string>
-    <string name="jump_tab_number"># Number</string>
-    <string name="jump_tab_letter">A Letter</string>
     <string name="jump_number_cd">Go to hymn number</string>
-    <string name="jump_letter_cd">Jump to a letter</string>
-    <string name="jump_letter_caption">%1$s · titles A–Z</string>
-    <string name="jump_letter_hint">Grey = no title starts with that letter.</string>
-    <string name="jump_letter_none">%1$s, no titles</string>
     <string name="jump_open">Open</string>
     <string name="jump_hint">Type a hymn number</string>
     <string name="jump_preview_meta">%1$s · Hymn %2$d</string>
