@@ -115,7 +115,14 @@ a setlist, prev/next follow the setlist's play order instead.
   (D-64). Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶;
   ‹ n / n › name the adjacent **existing** hymn (the setlist's
-  neighbours during a run); swipe and edge taps page too. ♥ answers
+  neighbours during a run); swipe and edge taps page too. A sideways
+  drag moves the page with the finger and the neighbouring hymn
+  (header and first verses) comes in beside it, 16 dp apart; past
+  35 % of the width or on a fling the page slides on and that hymn
+  opens, otherwise it springs back; at the first or last hymn the
+  page stretches at most 12 % and springs back. With Remove
+  animations on, the page holds still and a 96 dp drag turns it on
+  release (D-68). ♥ answers
   with a snackbar "Added to favourites · Undo". While auto-scroll
   runs the top bar steps aside and the dock becomes −10s / faster ·
   ❚❚ 1:38 left · +10s / slower under "Auto-scroll · total 2:30"
