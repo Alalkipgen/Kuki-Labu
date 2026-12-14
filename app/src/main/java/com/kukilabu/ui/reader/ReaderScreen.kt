@@ -82,6 +82,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -91,9 +92,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -108,7 +107,6 @@ import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.SolfaLine
-import com.kukilabu.domain.SourceLine
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
@@ -116,6 +114,7 @@ import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.library.NumberPadSheet
 import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
@@ -138,6 +137,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+
+/** The end of the lyrics, under the last verse (tests scroll to it). */
+const val READER_END_TEST_TAG = "reader_end"
 
 /**
  * A soft accent wash behind the verse or chorus whose sheet is open,
@@ -403,6 +405,7 @@ fun ReaderScreen(
     }
 
     val scope = rememberCoroutineScope()
+    val haptics = rememberAppHaptics()
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val resources = LocalResources.current
@@ -509,6 +512,7 @@ fun ReaderScreen(
     val undoLabel = stringResource(R.string.undo)
     val toggleFavourite: () -> Unit = {
         val nowFavourite = !fav
+        haptics.toggle(nowFavourite)
         vm.setFavourite(nowFavourite)
         showMessage(if (nowFavourite) favAddedLabel else favRemovedLabel, undoLabel) { vm.setFavourite(!nowFavourite) }
     }
@@ -517,12 +521,18 @@ fun ReaderScreen(
         autoScrollRunning = false
         autoScrollActive = false
         countdownSec = 0
-        scope.launch { vm.neighbour(delta)?.let { onOpenHymn(it.bookId, it.number) } }
+        scope.launch {
+            vm.neighbour(delta)?.let {
+                haptics.press()
+                onOpenHymn(it.bookId, it.number)
+            }
+        }
     }
 
     // ▶ starts from here after the countdown (from the top when the end
     // is already in view); after a pause it resumes at once.
     val playAutoScroll: () -> Unit = {
+        haptics.press()
         if (autoScrollActive) {
             autoScrollRunning = true
         } else {
@@ -535,11 +545,13 @@ fun ReaderScreen(
         }
     }
     val pauseAutoScroll: () -> Unit = {
+        haptics.press()
         autoScrollRunning = false
         countdownSec = 0
     }
     // × on the paused dock: the run ends where it is and the dock is back to normal.
     val stopAutoScroll: () -> Unit = {
+        haptics.press()
         autoScrollRunning = false
         autoScrollActive = false
         countdownSec = 0
@@ -551,7 +563,10 @@ fun ReaderScreen(
         durationSec = updated
         scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, updated) }
     }
-    val adjustDuration: (Int) -> Unit = { deltaSec -> setDuration(durationSec + deltaSec) }
+    val adjustDuration: (Int) -> Unit = { deltaSec ->
+        haptics.press()
+        setDuration(durationSec + deltaSec)
+    }
     val resetDuration: () -> Unit = {
         durationSec = settings.autoScrollDurationSec
         scope.launch { container.settingsStore.clearSongAutoScrollSec(bookId, number) }
@@ -835,7 +850,12 @@ fun ReaderScreen(
                             Modifier
                                 .sectionHighlight(verseSection >= 0 && verseSheetFor == verseSection, lyricAccentColor)
                                 .then(verseWrapperMod)
-                                .sectionLongPress { if (verseSection >= 0) verseSheetFor = verseSection }
+                                .sectionLongPress {
+                                    if (verseSection >= 0) {
+                                        haptics.longPress()
+                                        verseSheetFor = verseSection
+                                    }
+                                }
                                 .semantics {
                                     customActions = listOf(
                                         CustomAccessibilityAction(shareSectionLabel) {
@@ -953,7 +973,12 @@ fun ReaderScreen(
                                     },
                                     modifier = Modifier
                                         .sectionHighlight(chorusSection >= 0 && verseSheetFor == chorusSection, lyricAccentColor)
-                                        .sectionLongPress { if (chorusSection >= 0) verseSheetFor = chorusSection }
+                                        .sectionLongPress {
+                                            if (chorusSection >= 0) {
+                                                haptics.longPress()
+                                                verseSheetFor = chorusSection
+                                            }
+                                        }
                                         .semantics {
                                             customActions = listOf(
                                                 CustomAccessibilityAction(shareSectionLabel) {
@@ -968,17 +993,15 @@ fun ReaderScreen(
                         Spacer(Modifier.height(verseGap))
                     }
 
+                    // The lyrics end with the last verse: no source line (D-56);
+                    // the book and number are in the top bar, the sources in About.
                     item {
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = stringResource(R.string.reader_source, SourceLine.display(e.text.source)),
-                            fontSize = 13.5.sp,
-                            fontStyle = FontStyle.Italic,
-                            color = lyricMetaColor,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
+                        Spacer(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(16.dp)
+                                .testTag(READER_END_TEST_TAG),
                         )
-                        Spacer(Modifier.height(24.dp))
                     }
 
                     // In a setlist run: the next hymn, or the end of the list.

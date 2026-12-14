@@ -115,6 +115,7 @@ fun <T> StyledSegmentedTrack(
     // the selected segment in view when the track scrolls.
     val offsets = remember(options.size) { IntArray(options.size) }
     val selectedIndex = options.indexOf(selected)
+    val haptics = rememberAppHaptics()
 
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
         val viewport = constraints.maxWidth
@@ -154,7 +155,14 @@ fun <T> StyledSegmentedTrack(
                             modifier = Modifier
                                 .clip(itemShape)
                                 .background(if (isSelected) style.pillActiveBg else Color.Transparent)
-                                .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(option) })
+                                .selectable(
+                                    selected = isSelected,
+                                    role = Role.Tab,
+                                    onClick = {
+                                        if (!isSelected) haptics.segment()
+                                        onSelect(option)
+                                    },
+                                )
                                 .then(
                                     if (description != null) Modifier.semantics { contentDescription = description }
                                     else Modifier,

@@ -107,14 +107,14 @@
     <string name="settings_line_spacing_value">%1$s×</string>
     <string name="settings_keep_screen_on">Keep screen on</string>
     <string name="settings_show_solfa">Show sol-fa</string>
+    <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_autoscroll_delay">Start delay</string>
     <string name="settings_delay_seconds">%1$ds</string>
     <string name="settings_delay_none">Off</string>
     <string name="settings_check_updates">Check for updates</string>
     <string name="settings_reset">Reset to default</string>
-    <string name="settings_reset_caption">Theme, font and reading settings</string>
     <string name="settings_reset_confirm_title">Reset to default?</string>
-    <string name="settings_reset_confirm_body">Theme, font, reading and auto-scroll settings go back to default. Your favourites, setlists and history stay.</string>
+    <string name="settings_reset_confirm_body">Theme, font, haptic feedback, reading and auto-scroll settings go back to default. Your favourites, setlists and history stay.</string>
     <string name="settings_reset_action">Reset</string>
     <string name="settings_reset_done">Settings reset</string>
     <string name="settings_custom_size_title">Custom text size</string>
@@ -264,7 +264,6 @@
     <string name="reader_setlist_next">Next</string>
     <string name="reader_setlist_finished">Setlist finished</string>
     <string name="reader_setlist_done">Done</string>
-    <string name="reader_source">Source: %1$s</string>
     <string name="reader_tune">Tune: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>

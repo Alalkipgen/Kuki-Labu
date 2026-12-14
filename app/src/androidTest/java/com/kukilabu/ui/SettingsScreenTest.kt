@@ -8,6 +8,8 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
@@ -159,6 +161,36 @@ class SettingsScreenTest {
         composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
     }
 
+    @Test
+    fun hapticFeedbackSwitchEndsAppearanceAndSaves() {
+        val before = settingsNow().hapticsEnabled
+        try {
+            openSettings()
+            val font = composeRule.onNodeWithText(FONT).fetchSemanticsNode().boundsInRoot
+            val haptics = composeRule.onNodeWithText(HAPTICS).fetchSemanticsNode().boundsInRoot
+            val reading = composeRule.onNodeWithText(READING_GROUP).fetchSemanticsNode().boundsInRoot
+            // Appearance ends Font → Haptic feedback, then the Reading group.
+            assertTrue(font.top < haptics.top && haptics.top < reading.top)
+
+            composeRule.onNodeWithText(HAPTICS).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().hapticsEnabled == !before }
+            composeRule.onNodeWithText(HAPTICS).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().hapticsEnabled == before }
+        } finally {
+            runBlocking { container.settingsStore.setHapticsEnabled(before) }
+        }
+    }
+
+    @Test
+    fun resetRowIsTheTitleAlone() {
+        openSettings()
+        val row = composeRule.onNodeWithText(RESET_BUTTON).performScrollToAboveDock(composeRule)
+        // One line: no caption, and the row hugs it (about 52 dp, D-56).
+        assertTrue(composeRule.onAllNodesWithText(OLD_RESET_CAPTION).fetchSemanticsNodes().isEmpty())
+        val height = row.getUnclippedBoundsInRoot().height
+        assertTrue("Reset row is $height tall", height in 48.dp..60.dp)
+    }
+
     private fun openSettings() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Settings").performClick()
@@ -175,6 +207,9 @@ class SettingsScreenTest {
         const val THEME = "Theme"
         const val CUSTOMIZE_THEME = "Customize theme"
         const val FONT = "Font"
+        const val HAPTICS = "Haptic feedback"
+        const val READING_GROUP = "READING"
+        const val OLD_RESET_CAPTION = "Theme, font and reading settings"
         const val CUSTOMIZER_TITLE = "Style Customizer"
         const val TEXT_SPACING = "Text & spacing"
         const val LINE_SPACING = "Line spacing"
