@@ -42,6 +42,15 @@ a setlist, prev/next follow the setlist's play order instead.
   a swipe down, a tap outside or Back: no Done, Close or Cancel button
   at the bottom (D-76). Buttons that do something — Open, Check
   again, Try again, Download — stay, full width when alone.
+- **Dialogs:** one style everywhere (D-77) — New setlist, Import,
+  the import result, Rename, Delete setlist, Reset to default and
+  Custom text size: the frosted card, the title centred, 21 sp Bold, a
+  heading, then the body and any text field (full width, corners
+  following the style), then 46 dp pill buttons: Cancel and the action
+  in two equal halves, the action filled in the accent, or red for
+  Delete and Reset; when large text would cut either label they stack
+  full width, the action on top. A dialog with one button (the import
+  result's OK) has it full width.
 
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp
