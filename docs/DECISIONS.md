@@ -1463,3 +1463,23 @@ docs/PLAN.md §2.
   the last tab tap is remembered to tell the two apart. With Remove
   animations on nothing moves; right-to-left mirrors the slides.
   Test: `NavMotionTest` checks which move each change of screen makes.
+- **D-88 (2026-12-16)** A border the owner picks is one they can see,
+  and the collapsed lyrics-page bar always reads on its page. Two
+  custom-theme fixes failed on glass themes. (1) Hairline and Bold
+  Frame kept the preset's own border colour, which on Liquid Glass is
+  white on a pale blue page (1.06:1), and glass cards drew their white
+  rim whatever the colour; the Customizer's Reset outline and the
+  accent-swatch ring used the same white. A chosen frame, the Reset
+  outline and the swatch ring now reach 3:1 (the WCAG non-text floor)
+  on the page and on the card, moving the preset's border colour toward
+  its ink only as far as needed, and glass draws a chosen frame (or the
+  search field's focus ring) in that colour instead of the rim. Without
+  a chosen weight the preset's border is unchanged. (2) The collapsed
+  bar's pill took a fill matched to the page text, but a glass surface
+  paints its frosted tint and ignores the fill, so on Night with Liquid
+  Glass the title sat at 1.03:1. When the page flips the text against
+  the theme, the pill is now a plain dark or light fill, not glass.
+  Test: `CustomThemeRegressionTest` measures each chosen frame on every
+  preset, card style and accent, the Reset and swatch outlines, and the
+  pill title on every page as it is painted (frosted tint and sheen on
+  glass).

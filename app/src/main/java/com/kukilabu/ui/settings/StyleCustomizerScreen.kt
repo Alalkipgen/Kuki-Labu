@@ -108,6 +108,7 @@ import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.applyVariantOverrides
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
+import com.kukilabu.ui.theme.visibleBoundaryColor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
@@ -255,11 +256,11 @@ fun StyleCustomizerScreen(
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            val resetBorder = if (style.cardBorder.alpha > 0f) {
-                style.cardBorder
-            } else {
-                MaterialTheme.colorScheme.outlineVariant
-            }
+            // The outline is what shows Reset is a button, so it must read on the canvas and its own fill.
+            val resetBorder = style.visibleBoundaryColor(
+                preferred = style.cardBorder,
+                fills = listOf(style.pillInactiveBg),
+            )
             Surface(
                 shape = btnShape,
                 color = style.pillInactiveBg,
@@ -706,6 +707,8 @@ private fun SurfaceTabContent(
     }
 
     // 4. Accent Color Override (9 Swatches)
+    // A pale swatch needs a ring that reads on the card, or its edge disappears.
+    val swatchRing = style.visibleBoundaryColor(preferred = MaterialTheme.colorScheme.outlineVariant)
     CustomizerCard(title = stringResource(R.string.customizer_accent_color)) {
         AccentColorVariant.entries.chunked(if (customizerColumns() == 1) 1 else 3).forEach { row ->
             Row(
@@ -735,7 +738,7 @@ private fun SurfaceTabContent(
                                 .background(color)
                                 .border(
                                     width = if (selected) 2.5.dp else 1.dp,
-                                    color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
+                                    color = if (selected) MaterialTheme.colorScheme.onSurface else swatchRing,
                                     shape = CircleShape,
                                 ),
                             contentAlignment = Alignment.Center,

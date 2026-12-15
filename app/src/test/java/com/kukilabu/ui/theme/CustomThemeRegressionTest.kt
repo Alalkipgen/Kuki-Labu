@@ -13,7 +13,8 @@ import com.kukilabu.ui.reader.NIGHT_BACKGROUND
 import com.kukilabu.ui.reader.ReaderBackgrounds
 import com.kukilabu.ui.reader.ReaderPageColors
 import com.kukilabu.ui.reader.readerTintChorusFill
-import com.kukilabu.ui.reader.resolveReaderTopBarPillColors
+import com.kukilabu.ui.reader.ReaderTopBarPill
+import com.kukilabu.ui.reader.resolveReaderTopBarPill
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -206,20 +207,88 @@ class CustomThemeRegressionTest {
         assertTrue("accent token contrast violations: ${failures.take(25).joinToString()}", failures.isEmpty())
     }
 
-    @Test fun nonZeroBorderWeightAlwaysProducesVisibleBorderColor() {
+    /** A chosen frame is drawn on the card fill (on glass, also the frosted tint) and must read there and on the canvas. */
+    @Test fun chosenBorderWeightReadsOnCanvasAndCard() {
+        val failures = mutableListOf<String>()
+        var lowest = Float.MAX_VALUE
         for (preset in UiStyle.entries) {
             for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
-                for (weight in CardBorderWeight.entries.filter { it != CardBorderWeight.NONE }) {
-                    val s = styleSpecFor(preset).applyVariantOverrides(
-                        UiVariantOverrides(cardStyle = cardStyle, cardBorderWeight = weight),
-                    )
-                    assertTrue(
-                        "$preset/$cardStyle/$weight produced invisible border alpha=${s.cardBorder.alpha}",
-                        s.cardBorder.alpha > 0f,
-                    )
+                for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries) {
+                    for (weight in CardBorderWeight.entries.filter { it != CardBorderWeight.NONE }) {
+                        val s = styleSpecFor(preset).applyVariantOverrides(
+                            UiVariantOverrides(cardStyle = cardStyle, accentColor = accent, cardBorderWeight = weight),
+                        )
+                        for (fill in s.cardFills()) {
+                            val surface = fill.compositeOver(s.canvasBg)
+                            val stroke = s.cardBorder.compositeOver(surface)
+                            val ratio = minOf(contrastRatio(stroke, surface), contrastRatio(stroke, s.canvasBg))
+                            lowest = minOf(lowest, ratio)
+                            if (ratio < BOUNDARY_CONTRAST) {
+                                failures.add("$preset/$cardStyle/$accent/$weight=%.2f".format(java.util.Locale.US, ratio))
+                            }
+                        }
+                    }
                 }
             }
         }
+        println("CHOSEN_BORDER lowest=%.2f".format(java.util.Locale.US, lowest))
+        assertTrue("chosen borders below 3:1: ${failures.take(25).joinToString()}", failures.isEmpty())
+    }
+
+    @Test fun borderlessWeightClearsTheBorder() {
+        for (preset in UiStyle.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(
+                UiVariantOverrides(cardStyle = cardStyle, cardBorderWeight = CardBorderWeight.NONE),
+            )
+            assertEquals("$preset/$cardStyle", Color.Transparent, s.cardBorder)
+            assertEquals("$preset/$cardStyle", 0f, s.cardBorderWidth.value, 0f)
+        }
+    }
+
+    @Test fun presetBorderIsUntouchedWithoutAChosenWeight() {
+        for (preset in UiStyle.entries) {
+            val base = styleSpecFor(preset)
+            val s = base.applyVariantOverrides(UiVariantOverrides(accentColor = AccentColorVariant.entries.first()))
+            assertEquals("$preset", base.cardBorder, s.cardBorder)
+            assertEquals("$preset", base.cardBorderWidth, s.cardBorderWidth)
+        }
+    }
+
+    /** Glass draws its decorative rim only until the owner picks a frame; then the border keeps its own colour. */
+    @Test fun glassDrawsTheChosenFrameInsteadOfTheRim() {
+        val glass = styleSpecFor(UiStyle.LIQUID_GLASS)
+        assertFalse(glassBorderIsChosen(UiVariantOverrides(), glass, glass.cardBorder))
+        val framed = glass.applyVariantOverrides(UiVariantOverrides(cardBorderWeight = CardBorderWeight.BOLD))
+        val variant = UiVariantOverrides(cardBorderWeight = CardBorderWeight.BOLD)
+        assertTrue(glassBorderIsChosen(variant, framed, framed.cardBorder))
+        // The dock and pills pass their own border; they keep the rim.
+        assertFalse(glassBorderIsChosen(variant, framed, Color(0x12345678)))
+    }
+
+    /** The Customizer's Reset outline and the accent-swatch ring must read on light glass too. */
+    @Test fun customizerBoundariesReadOnEveryPreset() {
+        var lowest = Float.MAX_VALUE
+        for (preset in UiStyle.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(cardStyle = cardStyle))
+            val resetFill = s.pillInactiveBg.compositeOver(s.canvasBg)
+            val reset = s.visibleBoundaryColor(preferred = s.cardBorder, fills = listOf(s.pillInactiveBg))
+                .compositeOver(resetFill)
+            lowest = minOf(lowest, contrastRatio(reset, resetFill), contrastRatio(reset, s.canvasBg))
+            assertTrue("$preset/$cardStyle reset on fill", contrastRatio(reset, resetFill) >= BOUNDARY_CONTRAST)
+            assertTrue("$preset/$cardStyle reset on canvas", contrastRatio(reset, s.canvasBg) >= BOUNDARY_CONTRAST)
+            val ring = s.visibleBoundaryColor(preferred = s.colors.outlineVariant)
+            for (fill in s.cardFills()) {
+                val card = fill.compositeOver(s.canvasBg)
+                lowest = minOf(lowest, contrastRatio(ring.compositeOver(card), card))
+                assertTrue("$preset/$cardStyle swatch ring", contrastRatio(ring.compositeOver(card), card) >= BOUNDARY_CONTRAST)
+            }
+        }
+        println("CUSTOMIZER_OUTLINES lowest=%.2f".format(java.util.Locale.US, lowest))
+    }
+
+    @Test fun visibleBoundaryKeepsAReadableColourAsIs() {
+        val swiss = styleSpecFor(UiStyle.NOTHING_SWISS)
+        assertEquals(swiss.cardBorder, swiss.visibleBoundaryColor())
     }
 
     @Test fun darkClayHighlightNeverPaintsOpaqueWhite() {
@@ -228,18 +297,53 @@ class CustomThemeRegressionTest {
         assertTrue(clayHighlightColor(isDark = false).alpha >= 0.7f)
     }
 
-    @Test fun readerTopBarCollapsedPillContrastsWithBothPagePolarities() {
+    /**
+     * The collapsed pill as it is painted: one that follows a glass theme
+     * shows the frosted tint over the canvas (the blur ignores the fill) and
+     * the sheen on top; any other pill shows its fill over the page.
+     */
+    private fun paintedPill(style: AppStyleSpec, pill: ReaderTopBarPill, page: Color): List<Color> =
+        if (pill.followsTheme && style.surfaceKind == SurfaceKind.GLASS) {
+            val frosted = style.glassTint.compositeOver(style.canvasBg)
+            listOf(frosted) + glassSheenColors(style.isDark).map { it.compositeOver(frosted) }
+        } else {
+            listOf(pill.fill.compositeOver(page))
+        }
+
+    @Test fun readerTopBarPillReadsOnEveryPageAndTheme() {
+        val failures = mutableListOf<String>()
+        var lowest = Float.MAX_VALUE
+        for (preset in UiStyle.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(cardStyle = cardStyle))
+            // (page, lyric text) pairs as ReaderScreen picks them.
+            val pages = buildList {
+                ReaderBackgrounds.forEachIndexed { index, bg ->
+                    if (bg != null) add(bg to if (index == NIGHT_BACKGROUND) ReaderPageColors.NightText else ReaderPageColors.TintText)
+                }
+                add(s.canvasBg to s.colors.onSurface)
+                add(Color(0xFF1E3A8A) to Color(0xFFF8FAFC)) // Spotify full, lightest stop
+                add(Color(0xFF070B12) to Color(0xFFF8FAFC)) // Stage Pro
+                add(Color(0xFFFAF3E3) to Color(0xFF2B2118)) // Manuscript paper
+            }
+            for ((page, text) in pages) {
+                val pill = resolveReaderTopBarPill(s, text)
+                for (surface in paintedPill(s, pill, page)) {
+                    val ratio = contrastRatio(text, surface)
+                    lowest = minOf(lowest, ratio)
+                    if (ratio < 4.5f) failures.add("$preset/$cardStyle page=$page followsTheme=${pill.followsTheme} %.2f".format(java.util.Locale.US, ratio))
+                }
+            }
+        }
+        println("READER_PILL lowest=%.2f".format(java.util.Locale.US, lowest))
+        assertTrue("reader pill below 4.5:1: ${failures.take(20).joinToString()}", failures.isEmpty())
+    }
+
+    @Test fun readerTopBarPillLeavesGlassWhenThePageFlipsPolarity() {
         for (preset in UiStyle.entries) {
             val s = styleSpecFor(preset)
-            for (textColor in listOf(ReaderPageColors.NightText, ReaderPageColors.TintText)) {
-                val (fill, _) = resolveReaderTopBarPillColors(s, textColor)
-                val composited = fill.compositeOver(if (textColor == ReaderPageColors.NightText) Color(0xFF0F172A) else Color(0xFFFFFFFF))
-                val ratio = contrastRatio(textColor, composited)
-                assertTrue(
-                    "$preset reader pill contrast=%.2f for text=$textColor".format(ratio),
-                    ratio >= 7.0f,
-                )
-            }
+            val flipped = if (s.isDark) ReaderPageColors.TintText else ReaderPageColors.NightText
+            assertFalse("$preset", resolveReaderTopBarPill(s, flipped).followsTheme)
+            assertTrue("$preset", resolveReaderTopBarPill(s, s.colors.onSurface).followsTheme)
         }
     }
 }
