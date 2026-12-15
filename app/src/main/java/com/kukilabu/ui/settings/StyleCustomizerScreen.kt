@@ -77,7 +77,6 @@ import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.reader.LyricsHeaderPicker
 import com.kukilabu.ui.reader.TopBarNumber
 import com.kukilabu.ui.theme.AppStyleSpec
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
@@ -137,8 +136,9 @@ fun StyleCustomizerScreen(
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Customize",
-                    style = AppType.title,
+                    text = "Style Customizer",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

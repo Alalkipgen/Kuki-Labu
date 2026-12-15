@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.AppStyleSpec
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
@@ -86,8 +85,10 @@ fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
     Text(
         text = text,
-        style = AppType.screenTitle,
-        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.SemiBold else null,
+        fontSize = 36.sp,
+        lineHeight = 41.sp,
+        letterSpacing = (-0.6).sp,
+        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -114,7 +115,10 @@ fun SectionHeader(
     ) {
         Text(
             text = title,
-            style = AppType.section,
+            fontSize = 20.sp,
+            lineHeight = 25.sp,
+            letterSpacing = (-0.2).sp,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .weight(1f)
@@ -131,7 +135,8 @@ fun SectionHeader(
             ) {
                 Text(
                     text = action,
-                    style = AppType.button,
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                 )
@@ -157,7 +162,6 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
         Text(
             text = label,
             fontSize = 15.5.sp,
-            fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -173,7 +177,7 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
             Text(
                 text = count.toString(),
                 fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = accent,
                 maxLines = 1,
             )
@@ -230,7 +234,7 @@ fun PanelListRow(
     )
 }
 
-private val PanelNumberStyle = TextStyle(fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
+private val PanelNumberStyle = TextStyle(fontSize = 16.5.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
 
 /** The hymn number column of a panel row, in the accent colour. */
 @Composable
@@ -287,7 +291,8 @@ fun ShowAllButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
         ) {
             Text(
                 text = text,
-                style = AppType.button,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
             )
@@ -351,7 +356,7 @@ fun UndoSnackbar(
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = actionLabel, style = AppType.button, color = actionColor)
+            Text(text = actionLabel, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = actionColor)
         }
     }
 }
@@ -453,7 +458,8 @@ fun ActionPill(
         }
         Text(
             text = text,
-            style = AppType.button,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
             color = content,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -494,7 +500,9 @@ fun EmptyStateCard(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = title,
-                style = AppType.title,
+                fontSize = 20.sp,
+                lineHeight = 25.sp,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() },
@@ -564,15 +572,16 @@ fun CollapsedTitleBar(text: String, visible: Boolean, modifier: Modifier = Modif
                 )
                 .heightIn(min = 52.dp)
                 .clearAndSetSemantics { },
-            contentAlignment = Alignment.CenterStart,
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = text,
-                style = AppType.title,
+                fontSize = 17.5.sp,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                modifier = Modifier.padding(horizontal = 56.dp, vertical = 14.dp),
             )
         }
     }

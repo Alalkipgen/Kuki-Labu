@@ -320,7 +320,7 @@ internal fun ReadingSheet(
                         AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
                     ),
                     fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = primary,
                 )
             }
@@ -360,7 +360,7 @@ internal fun ReadingSheet(
             Text(
                 text = stringResource(R.string.reader_look).uppercase(),
                 fontSize = 12.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 letterSpacing = 1.75.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -433,7 +433,7 @@ internal fun MoreSheet(
                     Text(
                         text = number.toString(),
                         fontSize = if (number >= 100) 20.sp else 24.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = Color.White,
                         maxLines = 1,
                     )
@@ -444,7 +444,7 @@ internal fun MoreSheet(
                         text = title,
                         fontSize = 18.sp,
                         lineHeight = 23.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -552,7 +552,7 @@ private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         fontSize = 17.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
         modifier = modifier,
     )
@@ -569,7 +569,7 @@ private fun ValueChip(text: String) {
             .padding(horizontal = 12.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -607,7 +607,7 @@ private fun StepPill(
         Text(
             text = text,
             fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -657,7 +657,7 @@ private fun ActionRow(icon: ImageVector, label: String, description: String, onC
         Text(
             text = label,
             fontSize = 16.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )

@@ -109,7 +109,7 @@ private fun RowScope.HeaderStyleCard(option: LyricsHeaderStyle, selected: Boolea
                 Text(
                     text = headerStyleName(option),
                     fontSize = if (narrow) 12.5.sp else 14.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -150,7 +150,7 @@ private fun HeaderSketch(option: LyricsHeaderStyle, modifier: Modifier) {
             Dot(faint)
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 if (option != LyricsHeaderStyle.CLASSIC) {
-                    Text("2", fontSize = 10.sp, lineHeight = 10.sp, fontWeight = FontWeight.SemiBold, color = primary)
+                    Text("2", fontSize = 10.sp, lineHeight = 10.sp, fontWeight = FontWeight.Bold, color = primary)
                 }
             }
             Dot(faint)
@@ -180,7 +180,7 @@ private fun HeaderSketch(option: LyricsHeaderStyle, modifier: Modifier) {
             }
             LyricsHeaderStyle.CLASSIC -> {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("2", fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, color = primary)
+                    Text("2", fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold, color = primary)
                     Spacer(Modifier.width(4.dp))
                     Bar(faint, 12.dp, 3.dp)
                 }

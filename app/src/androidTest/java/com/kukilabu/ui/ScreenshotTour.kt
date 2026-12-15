@@ -34,7 +34,6 @@ import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
 import com.kukilabu.ui.library.NUMPAD_BACKSPACE_TEST_TAG
 import com.kukilabu.ui.library.numpadKeyTestTag
 import com.kukilabu.ui.reader.READER_END_TEST_TAG
-import com.kukilabu.ui.theme.TextRoundSample
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
@@ -92,8 +91,6 @@ class ScreenshotTour {
         override fun apply(base: Statement, description: Description): Statement = object : Statement() {
             override fun evaluate() {
                 assumeTrue("Screenshot tour: run with -e tour true", arguments.getString("tour") == "true")
-                // SAMPLES ONLY (text round): which proposal the pictures show.
-                TextRoundSample.variant = arguments.getString("tourVariant")?.takeIf { it.isNotBlank() } ?: "A"
                 shell("mkdir -p $dir")
                 runBlocking {
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
@@ -424,7 +421,7 @@ class ScreenshotTour {
         shot("16a_dialog_new_setlist")
         tapText("Cancel")
         tapText("Import")
-        await(hasText("Import setlist"))
+        await(hasText("Import a setlist"))
         shot("16b_dialog_import_setlist")
         tapText("Cancel")
         tapText(SETLIST)
@@ -467,7 +464,7 @@ class ScreenshotTour {
         scrollTo("Also on the lyrics page › Aa")
         shot("19b_settings_text_spacing_sheet_end")
         tap(hasContentDescription("Type a size", substring = true))
-        await(hasText("Custom size"))
+        await(hasText("Custom text size"))
         shot("19c_dialog_custom_text_size")
     }
 
@@ -502,7 +499,7 @@ class ScreenshotTour {
     fun t23_styleCustomizer() {
         openSettings()
         scrollAndTap("Customize theme")
-        await(hasText("Customize"))
+        await(hasText("Style Customizer"))
         CUSTOMIZER_TABS.forEachIndexed { i, tab ->
             tap(hasText(tab) and isSelectable())
             shot("23${'a' + i}_style_customizer_${tab.lowercase()}")
@@ -535,7 +532,7 @@ class ScreenshotTour {
     fun t26_settingsReset() {
         openSettings()
         scrollAndTap("Reset to default")
-        await(hasText("Reset settings?"))
+        await(hasText("Reset to default?"))
         shot("26a_dialog_reset")
         tapText("Cancel")
     }

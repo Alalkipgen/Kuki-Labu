@@ -77,7 +77,6 @@ import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberHymnNumberWidth
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
@@ -401,7 +400,7 @@ internal fun ContinueCard(
             Text(
                 text = label,
                 fontSize = 13.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = accent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -410,7 +409,7 @@ internal fun ContinueCard(
                 text = remember(hymn.title) { TitleCase.display(hymn.title) },
                 fontSize = 18.5.sp,
                 lineHeight = 23.sp,
-                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
+                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -451,7 +450,9 @@ internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolea
         ) {
             Text(
                 text = stringResource(R.string.library_all_hymns),
-                style = AppType.section,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.2).sp,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -539,7 +540,7 @@ internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
                         text = "#",
                         fontSize = glyph,
                         lineHeight = glyph,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = style.pillActiveText,
                         maxLines = 1,
                         modifier = Modifier.clearAndSetSemantics { },
@@ -650,7 +651,7 @@ private fun DailyHymnHeroCard(
                             Text(
                                 text = microLabel,
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 letterSpacing = 0.9.sp,
                                 fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
                                 color = style.heroSubtitle,
@@ -661,7 +662,7 @@ private fun DailyHymnHeroCard(
                         Text(
                             text = TitleCase.display(hymn.title),
                             fontSize = 14.5.sp,
-                            fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
+                            fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.Bold,
                             color = style.heroTitle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,

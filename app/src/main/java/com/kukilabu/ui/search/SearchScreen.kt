@@ -518,7 +518,7 @@ private fun SearchPage(
                             Text(
                                 stringResource(R.string.search_did_you_mean, s),
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
@@ -734,13 +734,13 @@ private val ResultTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, l
 
 /** Matched letters in a title: accent and bold. */
 @Composable
-private fun titleHighlight() = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+private fun titleHighlight() = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 
 /** Matched words in a lyric line: a soft yellow marker with dark text in every style. */
 private val LyricHighlight = SpanStyle(
     background = Color(0x9EFFD54F),
     color = Color(0xFF0E1B4D),
-    fontWeight = FontWeight.SemiBold,
+    fontWeight = FontWeight.Bold,
 )
 
 /**

@@ -95,7 +95,6 @@ import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberHymnNumberWidth
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -292,7 +291,9 @@ private fun SetlistCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = setlist.name,
-                    style = AppType.rowTitleStrong,
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -474,7 +475,8 @@ fun SetlistDetailContent(
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.setlists_all),
-                    style = AppType.button,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
                     color = accent,
                 )
             }
@@ -489,7 +491,9 @@ fun SetlistDetailContent(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = setlist?.name.orEmpty(),
-                        style = AppType.title,
+                        fontSize = 26.sp,
+                        lineHeight = 31.sp,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -672,7 +676,7 @@ private fun SetlistEntryRow(
                 .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = (index + 1).toString(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = accent)
+            Text(text = (index + 1).toString(), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = accent)
         }
         Spacer(Modifier.width(10.dp))
         PanelRowNumber(row.key.number, numberWidth)

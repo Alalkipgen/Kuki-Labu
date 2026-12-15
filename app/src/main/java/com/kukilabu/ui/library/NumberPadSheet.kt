@@ -190,7 +190,7 @@ internal fun NumberPadContent(
             text = input.ifEmpty { "0" },
             fontSize = 42.sp,
             lineHeight = 48.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
             fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
             color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
@@ -224,7 +224,7 @@ internal fun NumberPadContent(
                     Text(
                         text = remember(match.title) { TitleCase.display(match.title) },
                         fontSize = 16.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
@@ -240,7 +240,7 @@ internal fun NumberPadContent(
                 loaded -> Text(
                     text = stringResource(R.string.jump_no_hymn, number),
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
                 )
@@ -370,7 +370,7 @@ private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, o
         Text(
             text = digit.toString(),
             fontSize = 23.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }

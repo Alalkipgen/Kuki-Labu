@@ -64,7 +64,6 @@ import com.kukilabu.domain.FoundUpdate
 import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.ReleaseVersion
 import com.kukilabu.domain.UpdateFormat
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -459,7 +458,7 @@ private fun StateCard(
                 Spacer(Modifier.width(14.dp))
             }
             Column(Modifier.weight(1f)) {
-                Text(title, style = AppType.section, color = MaterialTheme.colorScheme.onSurface)
+                Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = body,
@@ -488,13 +487,13 @@ private fun NewVersionCard(update: FoundUpdate) {
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(R.string.update_new), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                Text(stringResource(R.string.update_new), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
             }
             Text(
                 text = update.version.label,
                 fontSize = 40.sp,
                 lineHeight = 48.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 letterSpacing = (-1).sp,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = 6.dp),
@@ -517,7 +516,8 @@ private fun DownloadCard(update: FoundUpdate, percent: Int) {
         Column(Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(R.string.update_downloading, update.version.label),
-                style = AppType.section,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Box(
@@ -601,7 +601,7 @@ private fun UpdateLink(text: String, onClick: () -> Unit) {
     ) {
         Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, style = AppType.button, color = primary)
+        Text(text, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = primary)
     }
 }
 

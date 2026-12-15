@@ -126,7 +126,7 @@ fun HymnListRow(
                         Text(
                             text = "#${hymn.number}",
                             fontSize = 11.5.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                             color = style.badgeText,
                             maxLines = 1,
                         )
@@ -136,7 +136,7 @@ fun HymnListRow(
                     Text(
                         text = hymn.number.toString().padStart(2, '0'),
                         fontSize = 14.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = style.badgeText,
                         modifier = Modifier.width(32.dp),
                     )
@@ -254,7 +254,7 @@ fun rememberHymnNumberWidth(maxNumber: Int): Dp {
 
 private val HymnNumberTextStyle = TextStyle(
     fontSize = 16.5.sp,
-    fontWeight = FontWeight.SemiBold,
+    fontWeight = FontWeight.Bold,
     fontFeatureSettings = "tnum",
 )
 
@@ -335,7 +335,7 @@ fun HymnPanelRow(
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.SemiBold else FontWeight.Normal,
+                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Bold else FontWeight.Normal,
                 letterSpacing = (-0.1).sp,
             ),
             color = MaterialTheme.colorScheme.onSurface,
@@ -354,7 +354,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
             Text(
                 text = number.toString().padStart(2, '0'),
                 fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = style.badgeText,
                 modifier = Modifier.width(32.dp),
             )
@@ -372,7 +372,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = number.toString(),
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = style.badgeText,
                     maxLines = 1,
                 )
@@ -393,7 +393,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = number.toString(),
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = fg,
                     maxLines = 1,
                 )
@@ -436,7 +436,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = "[${number.toString().padStart(2, '0')}]",
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
                     color = style.badgeText,
                     maxLines = 1,
@@ -456,7 +456,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = number.toString(),
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = style.badgeText,
                     maxLines = 1,
                 )
@@ -477,7 +477,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = "[${number.toString().padStart(2, '0')}]",
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
                     color = style.badgeText,
                     maxLines = 1,
@@ -499,7 +499,7 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                 Text(
                     text = number.toString(),
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = style.badgeText,
                     maxLines = 1,
                 )
@@ -686,7 +686,7 @@ fun StyledValuePill(
         Text(
             text = text,
             fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
             color = style.badgeText,
             maxLines = 1,

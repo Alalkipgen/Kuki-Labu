@@ -27,9 +27,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 
@@ -54,12 +55,17 @@ fun SheetTitleBar(
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null && backDescription != null) {
             SheetIconButton(Icons.AutoMirrored.Rounded.ArrowBack, backDescription, onBack)
-            Spacer(Modifier.width(8.dp))
+        } else {
+            Spacer(Modifier.size(SheetIconTouchSize))
         }
+        Spacer(Modifier.width(8.dp))
         Text(
             text = title,
-            style = AppType.title,
+            fontSize = 26.sp,
+            lineHeight = 31.sp,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
             modifier = Modifier
                 .weight(1f)
                 .semantics { heading() },
