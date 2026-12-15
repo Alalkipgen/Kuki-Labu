@@ -20,7 +20,7 @@
     <string name="library_all_hymns">All hymns</string>
     <string name="library_continue">Continue · #%1$d</string>
     <string name="library_continue_book">Continue · %1$s #%2$d</string>
-    <string name="jump_number_title">Go to hymn number</string>
+    <string name="jump_number_title">Hymn number</string>
     <string name="jump_number_cd">Go to hymn number</string>
     <string name="jump_open">Open</string>
     <string name="jump_hint">Type a hymn number</string>

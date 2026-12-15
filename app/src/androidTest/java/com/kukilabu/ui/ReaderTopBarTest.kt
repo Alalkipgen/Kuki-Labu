@@ -65,7 +65,7 @@ class ReaderTopBarTest {
     fun numberOpensTheKeypadAndJumpsWithinTheBook() {
         showReader()
         composeRule.onNodeWithContentDescription(GO_TO_1).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Go to hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Hymn number"), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(9)), TIMEOUT_MS)
         composeRule.onNodeWithTag(numpadKeyTestTag(9)).performClick()
         composeRule.onNodeWithTag(numpadKeyTestTag(3)).performClick()
@@ -82,7 +82,7 @@ class ReaderTopBarTest {
     fun keypadOpensAHymnInAnotherBook() {
         showReader()
         composeRule.onNodeWithContentDescription(GO_TO_1).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Go to hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Hymn number"), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(isSelectable() and hasText(OTHER_BOOK), TIMEOUT_MS)
         composeRule.onNode(isSelectable() and hasText(OTHER_BOOK)).performClick()
         composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(3)), TIMEOUT_MS)

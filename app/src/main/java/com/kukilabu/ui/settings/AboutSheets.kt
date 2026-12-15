@@ -95,7 +95,7 @@ internal fun AboutSheet(
         open.add(books.first().id)
         seeded = true
     }
-    SettingsSheet(header = SheetHeader(title = null), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_about)), onDismiss = onDismiss) { close ->
         Column(
             Modifier
                 .fillMaxWidth()

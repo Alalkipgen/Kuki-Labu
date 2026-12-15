@@ -25,7 +25,6 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
@@ -52,8 +51,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -177,7 +174,7 @@ fun AppUpdateSheet(
     }
 
     SettingsSheet(
-        header = SheetHeader(title = null),
+        header = SheetHeader(stringResource(R.string.update_title)),
         onDismiss = onDismiss,
         canDismiss = uiState !is UpdateUiState.Downloading,
     ) { close ->
@@ -224,11 +221,16 @@ internal class UpdateActions(
     val openUrl: (String) -> Unit,
 )
 
-/** The App updates sheet's content for one [state]: the hero, the state card and its buttons. */
+/** The App updates sheet's content for one [state]: the installed version, the state card and its buttons. */
 @Composable
 internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: UpdateActions) {
-    UpdateHeader(installed)
-    Spacer(Modifier.height(16.dp))
+    Text(
+        text = stringResource(R.string.update_installed, installed),
+        fontSize = 15.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 4.dp),
+    )
+    Spacer(Modifier.height(12.dp))
         when (state) {
             UpdateUiState.Checking -> {
                 StateCard(
@@ -406,41 +408,6 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                 )
             }
         }
-}
-
-/** The sheet's hero: a 56 dp phone-download tile, "App updates" and "Installed v0.1.0". */
-@Composable
-private fun UpdateHeader(installed: String) {
-    val primary = MaterialTheme.colorScheme.primary
-    Row(
-        modifier = Modifier.padding(top = 2.dp, end = 56.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(primary.copy(alpha = 0.14f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = primary, modifier = Modifier.size(30.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column {
-            Text(
-                text = stringResource(R.string.update_title),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                text = stringResource(R.string.update_installed, installed),
-                fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
 }
 
 private val OkGreen = listOf(Color(0xFF22C55E), Color(0xFF16A34A))

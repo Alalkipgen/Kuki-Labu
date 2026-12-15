@@ -1186,3 +1186,25 @@ docs/PLAN.md §2.
   names), `BookBarLargeTextTest` (at double font size the bar fits a
   320 dp phone in every style without scrolling, every segment at
   least 48 dp and named in full; the labels grow with the font size).
+- **D-75 (2026-12-15)** One sheet header on every sheet, the first
+  half of the owner's fourth step 2 decision (the second, no
+  close-only buttons, is its own change). The sheets had three
+  headers: the keypad sheet a 21 sp title, the lyrics page's sheets
+  26 sp with no title on More options, and Settings' 26 sp, with an
+  icon on Auto-scroll and no title at all on About and App updates
+  (their × floated over a hero). Now one `SheetTitleBar` draws them
+  all: the title centred and 26 sp Bold, wrapping rather than cut, and
+  a stronger × — a 40 dp shape filled with the text colour at 10 %
+  around a 24 dp icon, 48 dp to touch, its shape following the style
+  — that the owner chose over a "✕ Close" chip, which would read
+  like Search's removable filter. An empty space as wide as the × on
+  the other side keeps the title truly centred; Open-source licences
+  puts its ← there. More options is titled "More options", About
+  "About" and App updates "App updates"; App updates' hero (tile,
+  title, installed version) becomes a line "Installed v…" under the
+  header, and no title carries an icon. The keypad sheet's title is
+  "Hymn number" — the # button's long-press and screen-reader label
+  stay "Go to hymn number". The lyrics page's sheets take Settings'
+  28 dp corners (were 32 dp). Test: `SheetTitleBarTest` (the title a
+  heading centred with and without ←, the × 48 dp in all 20 styles; a
+  long title at double font size wraps instead of being cut).
