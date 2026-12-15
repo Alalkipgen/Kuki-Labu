@@ -245,9 +245,8 @@ a setlist, prev/next follow the setlist's play order instead.
   equal widths when they fit, natural widths when not, and they
   scroll sideways as a last resort (D-40, D-43).
 - **Settings:** big "Settings" title (a small title bar fades in on
-  scroll) and a live **Preview** of a hymn line in the chosen font,
-  size and line spacing (with a "Sol-fa: …" line when Show sol-fa is
-  on, and "Font · 16 sp · 1.5×" under it). Groups: Appearance (Theme
+  scroll), then the groups straight away — no Preview card; the Text &
+  spacing sheet has its own (D-86). Groups: Appearance (Theme
   → the style grid alone (D-65) · Customize theme → the Style
   Customizer — its only entry — with a "Custom" pill once something
   is changed (D-54, D-65) ·
@@ -352,7 +351,7 @@ Long content — a hymn title, a setlist's name — may still end in …
 where its row has a fixed height.
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
-user-selectable, live preview in Settings), line height selectable
+user-selectable, live preview in Settings → Text & spacing), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
 control in Settings → Text & spacing), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
 respects system font scale up to 200% without clipping — verified by

@@ -88,7 +88,6 @@
     <string name="settings_preview">Preview</string>
     <!-- A real hymn's opening lines (Houbungla 7), shown in the chosen font, size and spacing. -->
     <string name="settings_preview_text" translatable="false">Kipah un Pathena nomun,\nLungthengsel Mithengte jouse;</string>
-    <string name="settings_preview_caption">%1$s · %2$d sp · %3$s</string>
     <string name="settings_group_appearance">Appearance</string>
     <string name="settings_group_reading">Reading</string>
     <string name="settings_group_app">App</string>
@@ -124,7 +123,6 @@
     <string name="rights_public_domain">Public domain</string>
     <string name="rights_permission">Used with permission</string>
     <!-- Settings sheets (D-49) -->
-    <string name="settings_preview_solfa">Sol-fa: %1$s</string>
     <string name="settings_preview_solfa_sample" translatable="false">Doh is B♭, sₗ</string>
     <string name="settings_text_spacing">Text &amp; spacing</string>
     <string name="settings_text_spacing_value">%1$d sp · %2$s</string>

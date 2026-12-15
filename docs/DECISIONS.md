@@ -1440,3 +1440,11 @@ docs/PLAN.md §2.
   unchanged. Test: `CategoryPagerTest` checks that the next page is
   picked while the finger is still down, and that a short drag hands
   the bar back.
+- **D-86 (2026-12-15)** Settings has no Preview card. The card at the
+  top of Settings (a hymn line in the chosen font, size and line
+  spacing, the sol-fa line, "Font · 16 sp · 1.5×") repeated the preview
+  the Text & spacing sheet already has, and the owner asked for it to
+  go. Settings now opens on its groups; the sheet keeps its preview.
+  The card's two strings are removed. Test: `SettingsScreenTest`
+  checks that the screen shows no Preview card; tests that waited for
+  "PREVIEW" to know Settings was open wait for "APPEARANCE".
