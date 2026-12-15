@@ -1336,3 +1336,26 @@ docs/PLAN.md §2.
   so the titles still line up. Sizes, weights and spacing are
   unchanged. Test: `PickedFontTest` checks that the numbers and the
   time are drawn in the picked font (Lora).
+- **D-81 (2026-12-15)** The text roles take the Material 3 type
+  scale's sizes and line heights, the owner's next step from the
+  text-size audit after D-80. D-78's proposal A had kept three sizes
+  the scale does not have and a shorter line: section 18 sp, spaced
+  capitals 12.5 sp, buttons 16/22 sp and a row's main line 16/22 sp.
+  From pictures of every screen, sheet and dialog at font sizes 1.0,
+  1.3 and 2.0 the owner chose C (Material 3's sizes with the app's
+  weights) over A (as D-78) and B (Material 3 exactly: Regular titles
+  and Material's letter spacing). Now section 16/24 sp SemiBold
+  (titleMedium's size), spaced capitals 12/16 sp SemiBold, still 1 sp
+  apart (labelMedium's size), buttons and Saved's tabs 14/20 sp Medium
+  (labelLarge), a row's main line 16/24 sp, Regular or Medium
+  (bodyLarge). Titles stay SemiBold, and no role but the spaced
+  capitals adds letter spacing: in B, Material's 0.5 sp on body text
+  wrapped more row titles onto two lines and at 200 % cut a setlist
+  entry's title with …. Seen in the pictures: at 200 % Saved's three
+  tabs fit without scrolling (they still scroll when too wide, D-79),
+  and the Continue card's title fits one line at 100 %. The sizes set
+  by hand outside the roles are the next step. The pictures' branch
+  `samples/type-scale` is kept, never merged. Test: `AppTypeTest`
+  checks every role's size and line height against the Material 3
+  type scale, its weight, its letter spacing and that it carries the
+  picked font.
