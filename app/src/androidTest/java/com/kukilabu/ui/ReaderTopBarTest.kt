@@ -23,14 +23,15 @@ import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
  * The lyrics page's top bar: the hymn number opens the go-to-number
- * keypad on this book, with every book a chip away, and Aa opens the
- * reading sheet.
+ * keypad on this book, with every book a chip away in the Library's
+ * order, and Aa opens the reading sheet.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderTopBarTest {
@@ -97,6 +98,18 @@ class ReaderTopBarTest {
     }
 
     @Test
+    fun keypadListsTheBooksInTheLibrarysOrder() {
+        showReader()
+        composeRule.onNodeWithContentDescription(GO_TO_1).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(isSelectable() and hasText(OTHER_BOOK), TIMEOUT_MS)
+        val starts = BOOK_ORDER.map { name ->
+            composeRule.onNode(isSelectable() and hasText(name)).fetchSemanticsNode().boundsInRoot.left
+        }
+        assertTrue("segments start at $starts", starts.zipWithNext().all { (a, b) -> a < b })
+    }
+
+    @Test
     fun aaOpensTheReadingSheet() {
         showReader()
         composeRule.onNodeWithContentDescription("Reading settings").performClick()
@@ -109,6 +122,8 @@ class ReaderTopBarTest {
         const val TIMEOUT_MS = 15_000L
         const val GO_TO_1 = "Hymn 1, go to number"
         const val OTHER_BOOK = "Ladeilhen"
+        /** The Library's order, which the bar keeps everywhere. */
+        val BOOK_ORDER = listOf("Houbungla", "Ladeilhen", "Lachom")
         const val HYMN_93_TITLE = "Jesu Seinan Ka Jai" // Houbungla 93, shown in Title Case
     }
 }
