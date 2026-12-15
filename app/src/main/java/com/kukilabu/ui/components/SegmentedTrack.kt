@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,6 +19,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,10 +31,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -40,6 +48,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kukilabu.domain.BarLabels
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -53,11 +62,14 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  *
  * [large] is the book bar, one size everywhere a book is chosen or
  * filtered (the Library's tabs, the Go to hymn number sheet, Search and
- * Saved): 48 dp segments (a 52 dp track) with 14 sp SemiBold labels
- * that grow with the font size only up to [ChipMaxFontScale], and at
- * least 6 dp each side of a label before the track scrolls; [compact]
- * (the 1–9 | A–Z toggle) is 34 dp with its label capped the same way
- * (see docs/DECISIONS.md).
+ * Saved): segments at least 48 dp tall (a 52 dp track) with 14 sp
+ * SemiBold labels that grow with the phone's font size, the segments
+ * growing taller with them, and at least 6 dp each side of a label.
+ * When the full names do not fit, [shortLabelOf] gives shorter ones:
+ * the selected segment keeps its full name and the rest go short, else
+ * all go short, and only then does the track scroll; a screen reader
+ * still hears the full name. [compact] (the 1–9 | A–Z toggle) is 34 dp
+ * with its label capped at [ChipMaxFontScale] (see docs/DECISIONS.md).
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
  */
@@ -72,6 +84,7 @@ fun <T> StyledSegmentedTrack(
     large: Boolean = false,
     fillWidth: Boolean = true,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
+    shortLabelOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
     val trackShape: Shape = when (style.surfaceKind) {
@@ -92,17 +105,15 @@ fun <T> StyledSegmentedTrack(
         else -> 5.dp
     }
     val labelSize = when {
-        large -> cappedFontSize(14.sp)
+        large -> 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
     }
-    // The book tabs and the 1–9 | A–Z toggle have a fixed height: their
-    // labels are capped, so a tight line height always fits.
-    val fixedHeight: Dp? = when {
-        large -> 48.dp
-        compact -> 34.dp
-        else -> null
-    }
+    // The 1–9 | A–Z toggle has a fixed height: its label is capped, so a
+    // tight line height always fits. The book bar is at least 48 dp and
+    // grows with its labels.
+    val fixedHeight: Dp? = if (compact) 34.dp else null
+    val minHeight: Dp = if (large) 48.dp else 0.dp
     val boldLabels = large
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
@@ -111,8 +122,28 @@ fun <T> StyledSegmentedTrack(
     val selectedIndex = options.indexOf(selected)
     val haptics = rememberAppHaptics()
 
+    val fullLabels = options.map { labelOf(it) }
+    val shortLabels = shortLabelOf?.let { short -> options.map { short(it) } }
+    val measurer = rememberTextMeasurer()
+    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelSize, fontWeight = FontWeight.SemiBold))
+    val density = LocalDensity.current
+
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
         val viewport = constraints.maxWidth
+        // Short names only when the full ones do not fit at the tightest
+        // padding the layout below allows.
+        val drawn = if (shortLabels == null || viewport == Constraints.Infinity) fullLabels else {
+            val n = options.size
+            val available = with(density) { viewport - 4.dp.roundToPx() - 2.dp.roundToPx() * (n - 1) }
+            val tight = with(density) { 12.dp.roundToPx() }
+            val dot = if (style.accentDot != null) with(density) { 9.dp.roundToPx() } else 0
+            BarLabels.choose(fullLabels, shortLabels, selectedIndex) { labels ->
+                labels.indices.sumOf { i ->
+                    measurer.measure(labels[i], labelStyle, maxLines = 1, softWrap = false).size.width +
+                        tight + if (i == selectedIndex) dot else 0
+                } <= available
+            }
+        }
         // The scroll container clips, so it bleeds past the track by
         // TrackBleed on every side to leave room for brutal/clay shadows.
         Box(
@@ -142,9 +173,11 @@ fun <T> StyledSegmentedTrack(
                     )
                     .padding(2.dp),
                 content = {
-                    options.forEach { option ->
+                    options.forEachIndexed { optionIndex, option ->
                         val isSelected = option == selected
                         val description = contentDescriptionOf?.invoke(option)
+                        val full = fullLabels[optionIndex]
+                        val label = drawn[optionIndex]
                         Box(
                             modifier = Modifier
                                 .clip(itemShape)
@@ -163,18 +196,21 @@ fun <T> StyledSegmentedTrack(
                                 )
                                 .then(
                                     if (fixedHeight != null) Modifier.height(fixedHeight)
-                                    else Modifier.padding(vertical = verticalPad),
+                                    else Modifier.heightIn(min = minHeight).padding(vertical = verticalPad),
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
                             Row(
+                                // A short name still reads as the full one.
+                                modifier = if (label == full) Modifier
+                                else Modifier.clearAndSetSemantics { text = AnnotatedString(full) },
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center,
                             ) {
                                 Text(
-                                    text = labelOf(option),
+                                    text = label,
                                     fontSize = labelSize,
-                                    lineHeight = if (fixedHeight != null) labelSize * 1.2f else TextUnit.Unspecified,
+                                    lineHeight = if (fixedHeight != null || large) labelSize * 1.2f else TextUnit.Unspecified,
                                     fontWeight = when {
                                         large -> FontWeight.SemiBold
                                         isSelected || boldLabels -> FontWeight.Bold

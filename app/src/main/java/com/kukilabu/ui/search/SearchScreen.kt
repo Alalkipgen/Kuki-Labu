@@ -69,6 +69,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.BookOrder
+import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.NumberJump
 import com.kukilabu.domain.SearchGroup
@@ -339,6 +340,7 @@ internal fun SearchContent(
                     labelOf = { id -> if (id == null) allLabel else bookTitles[id] ?: id },
                     onSelect = onSelectBook,
                     large = true,
+                    shortLabelOf = { id -> if (id == null) allLabel else BookShortName.of(id, bookTitles[id] ?: id) },
                     modifier = Modifier
                         .padding(start = 14.dp, end = 14.dp, top = 12.dp)
                         .semantics { contentDescription = filterLabel },
