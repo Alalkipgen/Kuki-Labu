@@ -172,13 +172,6 @@ fun SettingsScreen(
         ) {
             ScreenTitle(stringResource(R.string.settings_title))
             Column(Modifier.padding(horizontal = 14.dp)) {
-                PreviewCard(
-                    font = settings.fontPreset,
-                    sizeSp = sizeSp,
-                    lineStep = lineStep,
-                    showSolfa = settings.showSolfa,
-                )
-
                 GroupLabel(stringResource(R.string.settings_group_appearance))
                 StyledCard {
                     SettingsRow(
@@ -365,47 +358,6 @@ fun SettingsScreen(
             onDismiss = dismiss,
         )
         null -> Unit
-    }
-}
-
-/**
- * The Preview card: the sol-fa line (while Show sol-fa is on) and a real
- * hymn line in the chosen font, size and line spacing, then
- * "Inter · 16 sp · 1.5×".
- */
-@Composable
-private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa: Boolean) {
-    val lineHeight = ReaderLineHeights[lineStep]
-    StyledCard {
-        Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 14.dp)) {
-            Text(
-                text = stringResource(R.string.settings_preview).uppercase(),
-                style = AppType.caps,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (showSolfa) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = stringResource(R.string.settings_preview_solfa, previewSolfa()),
-                    style = AppType.label,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.settings_preview_text).substringBefore('\n'),
-                fontFamily = fontFamilyFor(font),
-                fontSize = sizeSp.sp,
-                lineHeight = (sizeSp * lineHeight).sp,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.settings_preview_caption, font.label, sizeSp, lineSpacingLabel(lineStep)),
-                style = AppType.supporting,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 }
 

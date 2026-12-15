@@ -32,7 +32,7 @@ import org.junit.runner.RunWith
  * Auto-scroll sheets change the setting at once and the Reading rows
  * show it, About opens the offline licence texts, and Reset to default
  * puts the reading settings back while favourites, setlists and history
- * stay. Rows are scrolled clear of the floating tab dock before a tap
+ * stay, and the screen has no Preview card. Rows are scrolled clear of the floating tab dock before a tap
  * (D-52). Settings and user.db persist on a reused emulator, so each test
  * restores what it changed. No sleeps — every step waits on semantics
  * or on the settings store.
@@ -227,16 +227,26 @@ class SettingsScreenTest {
         assertTrue("Reset row is $height tall", height in 48.dp..60.dp)
     }
 
+    @Test
+    fun settingsHasNoPreviewCard() {
+        openSettings()
+        // The Text & spacing sheet keeps its own preview; the screen has none.
+        composeRule.onAllNodesWithText("PREVIEW").assertCountEquals(0)
+        composeRule.onAllNodesWithText(PREVIEW_LINE, substring = true).assertCountEquals(0)
+    }
+
     private fun openSettings() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Settings").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("PREVIEW"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText(APPEARANCE), TIMEOUT_MS)
     }
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_ID = "houbungla"
         const val BOOK_TITLE = "Houbungla"
+        const val APPEARANCE = "APPEARANCE"
+        const val PREVIEW_LINE = "Kipah un Pathena nomun"
         const val RESET_BUTTON = "Reset to default"
         const val RESET_PROMISE = "Your favourites, setlists and history stay."
         const val RESET_ACTION = "Reset"
