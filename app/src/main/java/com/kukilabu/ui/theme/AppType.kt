@@ -66,6 +66,11 @@ object AppType {
         @Composable @ReadOnlyComposable
         get() = role(14f, 20f, FontWeight.Medium)
 
+    /** Small labels: the bottom bar's tabs, a pill's word, a theme card's name, a count in a badge. */
+    val smallLabel: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(12f, 16f, FontWeight.Medium)
+
     /** Small print: a footnote, the ends of a slider. */
     val caption: TextStyle
         @Composable @ReadOnlyComposable

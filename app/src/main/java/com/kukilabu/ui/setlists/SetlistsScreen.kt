@@ -65,7 +65,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -670,7 +669,7 @@ private fun SetlistEntryRow(
                 .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = (index + 1).toString(), style = AppType.caption.copy(fontWeight = FontWeight.Medium), color = accent)
+            Text(text = (index + 1).toString(), style = AppType.smallLabel, color = accent)
         }
         Spacer(Modifier.width(10.dp))
         PanelRowNumber(row.key.number, numberWidth)

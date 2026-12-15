@@ -1359,3 +1359,37 @@ docs/PLAN.md §2.
   checks every role's size and line height against the Material 3
   type scale, its weight, its letter spacing and that it carries the
   picked font.
+- **D-82 (2026-12-15)** The sizes still set by hand outside the
+  reader move onto the text roles, the owner's next step after D-81.
+  From pictures of the Library, keypad, Search, Settings, Font sheet,
+  Theme and Auto-scroll sheet at font sizes 1.0, 1.3 and 2.0 the owner
+  chose B, the nearest role, everywhere, and C for the theme cards'
+  names. A new role, small label 12/16 sp Medium (Material's
+  labelMedium size), serves the bottom bar's tabs, the "Custom" pill,
+  the theme cards' names and the counts in badges (Search's group
+  counts and a setlist entry's place, which drew the same before).
+  Now: the bottom bar's labels 12 sp Medium whether chosen or not (were
+  10 sp, SemiBold when chosen), growing with the font size only until
+  their letters are 20 dp tall — today's size at 200 % — so the four
+  labels still fit; the count by "All hymns" body 16/24 sp; a recent
+  search chip label 14/20 sp Medium like every chip (was 16 sp, and the
+  three chips now fit one line at 100 %); the theme cards' names small
+  label 12/16 sp (B, label 14 sp, wrapped "Liquid Glass" at 200 %) and
+  their second line caption 12/16 sp (was 11 sp); the keypad's hint
+  and the hymn's book and number supporting 14/20 sp, the matching
+  title 16/24 sp Medium (was 16.5 sp SemiBold), "No hymn …" supporting
+  14/20 sp (was SemiBold); Settings' rows on the row role 16/24 sp, so
+  the 0.5 sp letter spacing they inherited is gone and at 200 % "Theme
+  · Liquid Glass" stays on one line; the Font sheet's rows 16 sp (were
+  17 sp); the Font row's "Aa" fixed at 17 dp like an icon, so it no
+  longer overflows its tile at 200 %; the Auto-scroll slider's ends
+  caption 12/16 sp, as the role says; the # button's tooltip caption
+  (was 13 sp); a dialog's body supporting and the Library's empty
+  state body, without Material's letter spacing. The keypad's number,
+  its keys and the other big numbers are left for the next step. The
+  theme cards' second line still ends in … at 200 %, as before. The
+  pictures' branch `samples/hand-set-sizes` is kept, never merged.
+  Tests: `BottomBarLabelTest` checks the label's role and its 20 dp
+  limit; `TextRolesInUseTest` checks the bottom bar's labels, a
+  Settings row, the Font sheet's rows and a theme card's name in the
+  app.

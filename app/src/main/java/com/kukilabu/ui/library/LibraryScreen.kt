@@ -466,7 +466,7 @@ internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolea
             Spacer(Modifier.width(7.dp))
             Text(
                 text = count.toString(),
-                fontSize = 16.sp,
+                style = AppType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 softWrap = false,
@@ -513,7 +513,7 @@ internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier) {
         TooltipBox(
             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(label, fontSize = 13.sp) } },
+            tooltip = { PlainTooltip { Text(label, style = AppType.caption) } },
             state = rememberTooltipState(),
         ) {
             Box {

@@ -38,18 +38,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.ui.unit.em
 import com.kukilabu.ui.components.LocalDockInset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -71,6 +72,7 @@ import com.kukilabu.ui.settings.StyleCustomizerScreen
 import com.kukilabu.ui.settings.UiStyleStudioScreen
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.DockKind
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -444,8 +446,7 @@ private fun DockTabRow(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = labelText,
-                        fontSize = 10.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        style = navLabelStyle(),
                         color = activeTint,
                         maxLines = 1,
                         softWrap = false,
@@ -465,6 +466,22 @@ private fun DockTabRow(
             }
         }
     }
+}
+
+/** The bottom bar's labels grow with the font size only until their letters are this tall, so they still fit at 200 %. */
+internal val NavLabelMaxSize = 20.dp
+
+/**
+ * A bottom bar label: the small label role, Medium whether chosen or
+ * not so nothing shifts, at most [NavLabelMaxSize] at a large font size.
+ */
+@Composable
+internal fun navLabelStyle(): TextStyle {
+    val role = AppType.smallLabel
+    val size = with(LocalDensity.current) {
+        if (role.fontSize.toDp() <= NavLabelMaxSize) role.fontSize else NavLabelMaxSize.toSp()
+    }
+    return role.copy(fontSize = size, lineHeight = (role.lineHeight.value / role.fontSize.value).em)
 }
 
 /** A screen kept clear of the status bar and, when [bottom] is set, the navigation bar. */

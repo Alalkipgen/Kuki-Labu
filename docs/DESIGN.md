@@ -323,8 +323,12 @@ capitals 12/16 sp SemiBold, 1 sp apart · button 14/20 sp Medium
 Medium when it names something you open (a setlist, a link) · body 16/24 sp Regular (messages, empty
 states) · supporting 14/20 sp Regular (a row's second line, notes,
 tips, captions under a control) · label 14/20 sp Medium (chips, small
-buttons, value bubbles, counts) · caption 12/16 sp Regular (footnotes,
-slider ends) (D-79). Titles sit at the start, never centred.
+buttons, value bubbles, counts) · small label 12/16 sp Medium (the
+bottom bar's tabs, growing with the font size only to 20 dp; a pill's
+word; a theme card's name; a count in a badge) (D-82) · caption 12/16
+sp Regular (footnotes, slider ends) (D-79). Outside the reader, sizes
+are not set by hand any more (D-82); the Font row's "Aa" is fixed
+like an icon. Titles sit at the start, never centred.
 Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
 row names Medium; body Regular. No role adds letter spacing except
 the spaced capitals (D-81). Bold and heavier stay for the hymn
