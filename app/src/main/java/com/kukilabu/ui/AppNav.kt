@@ -3,7 +3,8 @@ package com.kukilabu.ui
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -330,6 +332,19 @@ private fun StyledBottomDock(
         return
     }
 
+    val dockOverride = LocalUiVariants.current.dockStyle
+    // Dock material is independent of the card architecture.
+    val dockSurface = when (dockOverride) {
+        DockStyleOverride.GLASS_PILL -> style.copy(
+            surfaceKind = SurfaceKind.GLASS,
+            glassTint = if (style.glassTint != Color.Transparent) style.glassTint
+                else if (style.isDark) Color(0x550B162C) else Color(0x78FFFFFF),
+        )
+        DockStyleOverride.STANDARD_PILL -> style.copy(surfaceKind = SurfaceKind.STANDARD)
+        else -> style
+    }
+    val dockShadow = if (dockOverride == null || dockOverride == DockStyleOverride.ICON_ONLY) style.brutalShadow else null
+
     val dockShape: Shape = when (style.dockKind) {
         DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
         DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
@@ -352,20 +367,20 @@ private fun StyledBottomDock(
             .navigationBarsPadding()
             .padding(horizontal = 24.dp, vertical = 5.dp),
     ) {
-        if (style.brutalShadow != null) {
+        if (dockShadow != null) {
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .offset(x = 3.5.dp, y = 3.5.dp)
                     .clip(dockShape)
-                    .background(style.brutalShadow),
+                    .background(dockShadow),
             )
         }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .applyGlassOrStyleSurface(
-                    style = style,
+                    style = dockSurface,
                     shape = dockShape,
                     hazeState = hazeState,
                     fillColor = style.navBg,
@@ -387,7 +402,9 @@ private fun DockTabRow(
     onSelectTab: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val iconOnly = LocalUiVariants.current.dockStyle == DockStyleOverride.ICON_ONLY
+    val variants = LocalUiVariants.current
+    val iconOnly = variants.dockStyle == DockStyleOverride.ICON_ONLY
+    val customAccent = variants.accentColor != null
     val activeItemShape: Shape = when (style.dockKind) {
         DockKind.SWISS_TECH -> RoundedCornerShape(2.dp)
         DockKind.BRUTAL_BOX -> RoundedCornerShape(6.dp)
@@ -397,7 +414,9 @@ private fun DockTabRow(
     }
 
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .selectableGroup(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -407,25 +426,38 @@ private fun DockTabRow(
             val activeBgMod = when {
                 !selected -> Modifier
                 // Starts from the deeper navActiveTint, not heroStart, so the
-                // white label keeps 4.5:1 across the gradient (D-57).
+                // white label keeps 4.5:1 across the gradient (D-57). When a
+                // custom accent is active, keep the gradient inside that accent.
                 style.surfaceKind == SurfaceKind.BENTO -> Modifier.background(
-                    Brush.horizontalGradient(listOf(style.navActiveTint, style.heroEnd)),
+                    if (customAccent) {
+                        val endShade = lerp(
+                            style.pillActiveBg,
+                            if (style.pillActiveText == Color.White) Color.Black else Color.White,
+                            0.12f,
+                        )
+                        Brush.horizontalGradient(listOf(style.pillActiveBg, endShade))
+                    } else {
+                        Brush.horizontalGradient(listOf(style.navActiveTint, style.heroEnd))
+                    },
                 )
                 style.dockKind == DockKind.BRUTAL_BOX -> Modifier
                     .background(style.navActiveBg)
                     .border(1.5.dp, style.cardBorder, activeItemShape)
                 else -> Modifier.background(style.navActiveBg)
             }
-            val activeTint = if (selected && style.surfaceKind == SurfaceKind.BENTO) Color.White
-            else if (selected) style.navActiveTint
-            else style.navInactiveTint
+            val activeTint = when {
+                selected && style.surfaceKind == SurfaceKind.BENTO ->
+                    if (customAccent) style.pillActiveText else Color.White
+                selected -> style.navActiveTint
+                else -> style.navInactiveTint
+            }
 
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .clip(activeItemShape)
                     .then(activeBgMod)
-                    .clickable(role = Role.Tab) { onSelectTab(tab.route) }
+                    .selectable(selected = selected, role = Role.Tab) { onSelectTab(tab.route) }
                     .padding(vertical = if (iconOnly) 8.dp else 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {

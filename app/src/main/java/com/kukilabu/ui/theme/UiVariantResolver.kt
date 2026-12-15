@@ -2,6 +2,8 @@ package com.kukilabu.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.domain.BadgeStyleOverride
 import com.kukilabu.domain.CardStyleOverride
@@ -14,6 +16,100 @@ import com.kukilabu.domain.UiVariantOverrides
  */
 fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleSpec {
     var spec = this
+
+    // Resolve the accent first: card, border and badge tokens may depend on it.
+    val requestedAccent = overrides.accentColor?.let { Color(it.hexArgb) }
+        ?: if (overrides.cardStyle != null) spec.colors.primary else null
+    requestedAccent?.let { originalAccent ->
+        val effectiveAccent = accessibleAccent(originalAccent, spec, overrides.cardStyle)
+        // Preserve all preset tokens unless the user chose an accent or contrast requires a shade adjustment.
+        if (overrides.accentColor != null || effectiveAccent != originalAccent) {
+            val onAccent = bestForeground(effectiveAccent)
+            val softContainer = softAccentContainer(effectiveAccent, spec.isDark)
+            val softBorder = effectiveAccent.copy(alpha = if (spec.isDark) 0.45f else 0.30f)
+            val adaptBrandHero = overrides.accentColor != null && isBrandColoredHero(spec)
+            val resolvedHeroStart = if (adaptBrandHero) {
+                effectiveAccent
+            } else {
+                spec.heroStart
+            }
+            val resolvedHeroEnd = if (adaptBrandHero) {
+                lerp(effectiveAccent, if (onAccent == Color.White) Color.Black else Color.White, 0.22f)
+            } else {
+                spec.heroEnd
+            }
+            val resolvedHeroTitle = if (adaptBrandHero) onAccent else spec.heroTitle
+            val heroStart = resolvedHeroStart.compositeOver(spec.canvasBg)
+            val heroEnd = resolvedHeroEnd.compositeOver(spec.canvasBg)
+            val heroSubtitle = accessibleAgainst(
+                if (adaptBrandHero) lerp(resolvedHeroTitle, effectiveAccent, 0.14f) else effectiveAccent,
+                heroStart,
+                heroEnd,
+                fallback = resolvedHeroTitle,
+            )
+            // Keep the hero action button visibly separated from the hero gradient with AA icon contrast.
+            val heroArrowBg = if (!adaptBrandHero && contrastRatio(effectiveAccent, heroEnd) >= 1.8f) {
+                effectiveAccent
+            } else {
+                val frosted = resolvedHeroTitle.copy(alpha = 0.20f)
+                val frostedStart = frosted.compositeOver(heroStart)
+                val frostedEnd = frosted.compositeOver(heroEnd)
+                val frostedTint = bestForeground(frostedEnd)
+                if (
+                    contrastRatio(frostedTint, frostedStart) >= 4.5f &&
+                    contrastRatio(frostedTint, frostedEnd) >= 4.5f
+                ) {
+                    frosted
+                } else {
+                    resolvedHeroTitle
+                }
+            }
+            val heroArrowTint = bestForeground(heroArrowBg.compositeOver(heroEnd))
+            val iconSurface = spec.iconButtonBg.compositeOver(spec.canvasBg)
+            val iconTint = if (spec.isDark) {
+                accessibleAgainst(effectiveAccent, iconSurface, iconSurface, fallback = spec.colors.onSurface)
+            } else {
+                spec.iconButtonTint
+            }
+            val navSurface = spec.navBg.compositeOver(spec.canvasBg)
+            val navActiveSurface = softContainer.compositeOver(navSurface)
+            val navActiveTint = accessibleAgainst(effectiveAccent, navActiveSurface, navSurface, fallback = spec.colors.onSurface)
+            val projectedCard = prospectiveCardFill(effectiveAccent, spec, overrides.cardStyle).compositeOver(spec.canvasBg)
+            val badgeSurface = if (spec.badgeBg == Color.Transparent) projectedCard else softContainer.compositeOver(projectedCard)
+            val badgeText = accessibleAgainst(effectiveAccent, badgeSurface, projectedCard, fallback = spec.colors.onSurface)
+            val onPrimaryContainer = accessibleAgainst(
+                if (spec.isDark) Color.White else effectiveAccent,
+                softContainer.compositeOver(projectedCard),
+                softContainer.compositeOver(spec.canvasBg),
+                fallback = spec.colors.onSurface,
+            )
+            spec = spec.copy(
+                colors = spec.colors.copy(
+                    primary = effectiveAccent,
+                    onPrimary = onAccent,
+                    primaryContainer = softContainer,
+                    onPrimaryContainer = onPrimaryContainer,
+                ),
+                pillActiveBg = effectiveAccent,
+                pillActiveText = onAccent,
+                heroStart = resolvedHeroStart,
+                heroEnd = resolvedHeroEnd,
+                heroTitle = resolvedHeroTitle,
+                heroArrowBg = heroArrowBg,
+                heroArrowTint = heroArrowTint,
+                heroSubtitle = heroSubtitle,
+                badgeBg = if (spec.badgeBg == Color.Transparent) Color.Transparent else softContainer,
+                badgeText = badgeText,
+                badgeBorder = if (spec.badgeBorder != null) softBorder else null,
+                navActiveBg = softContainer,
+                navActiveTint = navActiveTint,
+                chorusBarStart = effectiveAccent,
+                chorusBarEnd = effectiveAccent.copy(alpha = 0.72f),
+                chorusBorder = softBorder,
+                iconButtonTint = iconTint,
+            )
+        }
+    }
 
     // 1. Card surface engine override
     overrides.cardStyle?.let { cardOverride ->
@@ -77,11 +173,36 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
         }
     }
 
+    // Keep secondary labels and shared badges readable when a chosen card changes the surface brightness.
+    if (overrides.cardStyle != null) {
+        val canvas = spec.canvasBg
+        val card = spec.cardBg.compositeOver(canvas)
+        val secondary = spec.colors.onSurfaceVariant
+        if (contrastRatio(secondary, canvas) < 4.5f || contrastRatio(secondary, card) < 4.5f) {
+            val toward = if (canvas.luminance() < 0.35f) Color.White else Color.Black
+            val corrected = (0..100).asSequence().map { lerp(secondary, toward, it / 100f) }
+                .firstOrNull { contrastRatio(it, canvas) >= 4.5f && contrastRatio(it, card) >= 4.5f } ?: toward
+            spec = spec.copy(colors = spec.colors.copy(onSurfaceVariant = corrected))
+        }
+        val badgeSurface = spec.badgeBg.compositeOver(card)
+        if (contrastRatio(spec.badgeText, badgeSurface) < 4.5f) {
+            spec = spec.copy(
+                badgeText = accessibleAgainst(spec.badgeText, badgeSurface, badgeSurface, fallback = spec.colors.onSurface),
+            )
+        }
+    }
+
     // 1b. Card border thickness override
     overrides.cardBorderWeight?.let { bw ->
+        val visibleBorder = if (spec.cardBorder.alpha > 0f) {
+            spec.cardBorder
+        } else {
+            spec.colors.outlineVariant.takeIf { it.alpha > 0f }
+                ?: spec.colors.onSurface.copy(alpha = if (spec.isDark) 0.24f else 0.18f)
+        }
         spec = spec.copy(
             cardBorderWidth = bw.widthDp.dp,
-            cardBorder = if (bw.widthDp == 0f) Color.Transparent else spec.cardBorder,
+            cardBorder = if (bw.widthDp == 0f) Color.Transparent else visibleBorder,
         )
     }
 
@@ -100,80 +221,8 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
         spec = spec.copy(glassBlurRadius = blur.coerceIn(8, 32).dp)
     }
 
-    // 4. Accent color override (preserving contrast for both light & dark styles)
-    overrides.accentColor?.let { accent ->
-        val baseAccent = Color(accent.hexArgb)
-        val effectiveAccent = if (spec.isDark && baseAccent.luminance() < 0.14f) {
-            Color(0xFFE2E8F0)
-        } else {
-            baseAccent
-        }
-        val onAccent = if (effectiveAccent.luminance() > 0.52f) Color(0xFF0F172A) else Color.White
-        val softContainer = if (spec.isDark) effectiveAccent.copy(alpha = 0.22f) else effectiveAccent.copy(alpha = 0.14f)
-        val softBorder = effectiveAccent.copy(alpha = if (spec.isDark) 0.45f else 0.30f)
-
-        spec = spec.copy(
-            colors = spec.colors.copy(
-                primary = effectiveAccent,
-                onPrimary = onAccent,
-                primaryContainer = softContainer,
-                onPrimaryContainer = if (spec.isDark) Color.White else effectiveAccent,
-            ),
-            pillActiveBg = effectiveAccent,
-            pillActiveText = onAccent,
-            heroArrowBg = effectiveAccent,
-            heroArrowTint = onAccent,
-            heroSubtitle = effectiveAccent,
-            badgeBg = if (spec.badgeBg == Color.Transparent) Color.Transparent else softContainer,
-            badgeText = effectiveAccent,
-            badgeBorder = if (spec.badgeBorder != null) softBorder else null,
-            navActiveBg = softContainer,
-            navActiveTint = effectiveAccent,
-            chorusBarStart = effectiveAccent,
-            chorusBarEnd = effectiveAccent.copy(alpha = 0.72f),
-            chorusBorder = softBorder,
-            iconButtonTint = if (spec.isDark) effectiveAccent else spec.iconButtonTint,
-        )
-    }
-
-    // 5. Badge style override
-    overrides.badgeStyle?.let { badgeOverride ->
-        spec = when (badgeOverride) {
-            BadgeStyleOverride.PILL_FILLED -> spec.copy(
-                badgeKind = BadgeKind.PILL_FILLED,
-                badgeMonospace = false,
-                badgeBg = if (spec.badgeBg == Color.Transparent) {
-                    spec.colors.primary.copy(alpha = if (spec.isDark) 0.22f else 0.14f)
-                } else {
-                    spec.badgeBg
-                },
-                badgeRadius = 12.dp,
-            )
-            BadgeStyleOverride.OUTLINE_RING -> spec.copy(
-                badgeKind = BadgeKind.OUTLINE_RING,
-                badgeMonospace = false,
-                badgeBg = Color.Transparent,
-                badgeBorder = spec.colors.primary,
-            )
-            BadgeStyleOverride.MONOSPACE_TAG -> spec.copy(
-                badgeKind = BadgeKind.MONOSPACE_TAG,
-                badgeMonospace = true,
-                badgeBg = if (spec.badgeBg == Color.Transparent) {
-                    spec.colors.primary.copy(alpha = if (spec.isDark) 0.20f else 0.12f)
-                } else {
-                    spec.badgeBg
-                },
-                badgeBorder = spec.colors.primary.copy(alpha = 0.45f),
-                badgeRadius = 6.dp,
-            )
-            BadgeStyleOverride.TYPO_ONLY -> spec.copy(
-                badgeKind = BadgeKind.TYPO_ONLY,
-                badgeMonospace = false,
-                badgeBg = Color.Transparent,
-                badgeBorder = null,
-            )
-        }
-    }
+    // Number badge overrides do not rewrite the shared value-pill tokens.
+    overrides.badgeStyle?.let { spec = spec.copy(numberBadgeOverride = it) }
 
     // 6. Dock style override
     overrides.dockStyle?.let { dockOverride ->
@@ -186,4 +235,154 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
     }
 
     return spec
+}
+
+private fun softAccentContainer(accent: Color, isDark: Boolean): Color =
+    if (isDark) accent.copy(alpha = 0.22f) else accent.copy(alpha = 0.14f)
+
+private fun bestForeground(background: Color): Color =
+    if (contrastRatio(Color.Black, background) >= contrastRatio(Color.White, background)) Color.Black else Color.White
+
+private fun prospectiveCardFill(candidate: Color, spec: AppStyleSpec, override: CardStyleOverride?): Color =
+    when (override) {
+        CardStyleOverride.GLASS -> if (spec.isDark) Color(0x66122242) else Color(0x88FFFFFF)
+        CardStyleOverride.CLAY -> if (spec.isDark) Color(0xFF1A2233) else Color(0xFFEFF4FA)
+        CardStyleOverride.BRUTAL -> if (spec.isDark) Color(0xFF18181B) else Color.White
+        CardStyleOverride.GRADIENT_GLOW -> candidate.copy(alpha = if (spec.isDark) 0.16f else 0.08f)
+        CardStyleOverride.EDITORIAL_FLAT -> spec.canvasBg
+        CardStyleOverride.STANDARD -> if (spec.isDark) spec.colors.surfaceContainer else Color.White
+        CardStyleOverride.CYBER_CUT -> if (spec.isDark) Color(0xFF0A1210) else Color(0xFFF6FBF9)
+        null -> spec.cardBg
+    }
+
+/** Adjust [preferred] toward light or dark until it hits [minRatio] on both [surfaceA] and [surfaceB]. */
+internal fun accessibleAgainst(
+    preferred: Color,
+    surfaceA: Color,
+    surfaceB: Color,
+    fallback: Color,
+    minRatio: Float = 4.5f,
+): Color {
+    if (contrastRatio(preferred, surfaceA) >= minRatio && contrastRatio(preferred, surfaceB) >= minRatio) {
+        return preferred
+    }
+    val avgLum = (surfaceA.luminance() + surfaceB.luminance()) / 2f
+    val primaryDir = if (avgLum < 0.35f) Color.White else Color.Black
+    val altDir = if (primaryDir == Color.White) Color.Black else Color.White
+    for (toward in listOf(primaryDir, altDir)) {
+        for (step in 1..100) {
+            val candidate = lerp(preferred, toward, step / 100f)
+            if (contrastRatio(candidate, surfaceA) >= minRatio && contrastRatio(candidate, surfaceB) >= minRatio) {
+                return candidate
+            }
+        }
+    }
+    if (contrastRatio(fallback, surfaceA) >= minRatio && contrastRatio(fallback, surfaceB) >= minRatio) {
+        return fallback
+    }
+    val whiteMin = minOf(contrastRatio(Color.White, surfaceA), contrastRatio(Color.White, surfaceB))
+    val blackMin = minOf(contrastRatio(Color.Black, surfaceA), contrastRatio(Color.Black, surfaceB))
+    return if (blackMin >= whiteMin) Color.Black else Color.White
+}
+
+/** Keep the selected hue and adjust only as much as needed to read against the base surfaces and soft containers. */
+internal fun accessibleAccent(accent: Color, spec: AppStyleSpec, override: CardStyleOverride? = null): Color {
+    val canvas = spec.canvasBg
+    val navSurface = spec.navBg.compositeOver(canvas)
+    val chorusSurface = spec.chorusBg.compositeOver(canvas)
+    val toward = if (canvas.luminance() < 0.35f) Color.White else Color.Black
+    for (step in 0..100) {
+        val candidate = if (step == 0) accent else lerp(accent, toward, step / 100f)
+        // Some card fills depend on the accent itself, so evaluate the prospective fill at each step.
+        val fill = prospectiveCardFill(candidate, spec, override)
+        val card = fill.compositeOver(canvas)
+        val soft = softAccentContainer(candidate, spec.isDark)
+        val softCard = soft.compositeOver(card)
+        val softNav = soft.compositeOver(navSurface)
+        if (
+            contrastRatio(candidate, canvas) >= 4.5f &&
+            contrastRatio(candidate, card) >= 4.5f &&
+            contrastRatio(candidate, softCard) >= 4.5f &&
+            contrastRatio(candidate, softNav) >= 4.5f &&
+            contrastRatio(candidate, chorusSurface) >= 4.5f
+        ) return candidate
+    }
+    // Fallback: relax chorus/nav if a preset has an unusual surface, still guaranteeing canvas + card + softCard.
+    for (step in 0..100) {
+        val candidate = if (step == 0) accent else lerp(accent, toward, step / 100f)
+        val card = prospectiveCardFill(candidate, spec, override).compositeOver(canvas)
+        val softCard = softAccentContainer(candidate, spec.isDark).compositeOver(card)
+        if (
+            contrastRatio(candidate, canvas) >= 4.5f &&
+            contrastRatio(candidate, card) >= 4.5f &&
+            contrastRatio(candidate, softCard) >= 4.5f
+        ) return candidate
+    }
+    return toward
+}
+
+internal fun contrastRatio(a: Color, b: Color): Float {
+    val x = a.luminance()
+    val y = b.luminance()
+    return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+}
+
+/** Resolve number-badge tokens only at the hymn-number rendering site. */
+fun AppStyleSpec.numberBadgeStyle(): AppStyleSpec {
+    val base = this
+    val badgeOverride = numberBadgeOverride ?: return this
+    val card = base.cardBg.compositeOver(base.canvasBg)
+    val resolved = when (badgeOverride) {
+        BadgeStyleOverride.PILL_FILLED -> base.copy(
+            badgeKind = BadgeKind.PILL_FILLED,
+            badgeMonospace = false,
+            badgeBg = if (base.badgeBg == Color.Transparent) {
+                base.colors.primary.copy(alpha = if (base.isDark) 0.22f else 0.14f)
+            } else {
+                base.badgeBg
+            },
+            badgeRadius = 12.dp,
+        )
+        BadgeStyleOverride.OUTLINE_RING -> base.copy(
+            badgeKind = BadgeKind.OUTLINE_RING,
+            badgeMonospace = false,
+            badgeBg = Color.Transparent,
+            badgeBorder = base.colors.primary,
+        )
+        BadgeStyleOverride.MONOSPACE_TAG -> base.copy(
+            badgeKind = BadgeKind.MONOSPACE_TAG,
+            badgeMonospace = true,
+            badgeBg = if (base.badgeBg == Color.Transparent) {
+                base.colors.primary.copy(alpha = if (base.isDark) 0.20f else 0.12f)
+            } else {
+                base.badgeBg
+            },
+            badgeBorder = base.colors.primary.copy(alpha = 0.45f),
+            badgeRadius = 6.dp,
+        )
+        BadgeStyleOverride.TYPO_ONLY -> base.copy(
+            badgeKind = BadgeKind.TYPO_ONLY,
+            badgeMonospace = false,
+            badgeBg = Color.Transparent,
+            badgeBorder = null,
+        )
+    }
+    val effectiveBg = resolved.badgeBg.compositeOver(card)
+    val safeText = if (contrastRatio(resolved.badgeText, effectiveBg) >= 4.5f) {
+        resolved.badgeText
+    } else {
+        accessibleAgainst(base.colors.primary, effectiveBg, effectiveBg, fallback = base.colors.onSurface)
+    }
+    return if (safeText == resolved.badgeText) resolved else resolved.copy(badgeText = safeText)
+}
+
+/**
+ * True for presets whose Daily Hymn hero card uses a saturated brand-colored gradient
+ * (white text on an opaque colored fill rather than a neutral dark/light card surface).
+ */
+private fun isBrandColoredHero(spec: AppStyleSpec): Boolean {
+    if (spec.heroTitle != Color.White || spec.heroStart.alpha < 0.99f || spec.heroEnd.alpha < 0.99f) return false
+    val maxChannel = maxOf(spec.heroStart.red, spec.heroStart.green, spec.heroStart.blue)
+    val minChannel = minOf(spec.heroStart.red, spec.heroStart.green, spec.heroStart.blue)
+    return (maxChannel - minChannel) >= 0.18f
 }

@@ -140,7 +140,7 @@ internal fun SheetButton(
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(27.dp)
-    val tint = if (filled) Color.White else primary
+    val tint = if (filled) MaterialTheme.colorScheme.onPrimary else primary
     Row(
         modifier = modifier
             .heightIn(min = 54.dp)

@@ -6,6 +6,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UiVariantModelsTest {
+    @org.junit.Test
+    fun presetResetPreservesReadingAndHomePreferences() {
+        val original = UiVariantOverrides(
+            accentColor = AccentColorVariant.BLUE,
+            lyricsHeaderStyle = LyricsHeaderStyle.CLASSIC,
+            showHymnOfDay = true,
+            showContinueCard = false,
+        )
+        val reset = original.readerChoicesOnly()
+        org.junit.Assert.assertEquals(LyricsHeaderStyle.CLASSIC, reset.lyricsHeaderStyle)
+        org.junit.Assert.assertTrue(reset.showHymnOfDay)
+        org.junit.Assert.assertFalse(reset.showContinueCard)
+        org.junit.Assert.assertNull(reset.accentColor)
+        org.junit.Assert.assertFalse(reset.hasThemeCustomizations())
+        org.junit.Assert.assertTrue(original.hasThemeCustomizations())
+    }
+
     @Test
     fun overridesRoundTripAndDefaults() {
         val defaults = UiVariantOverrides()

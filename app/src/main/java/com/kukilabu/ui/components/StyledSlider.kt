@@ -34,6 +34,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -119,7 +123,22 @@ fun StyledSlider(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(34.dp)
+            .height(48.dp)
+            .semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(valueRange.start, valueRange.endInclusive), valueRange, steps)
+                setProgress { requested ->
+                    val range = currentRange
+                    val bounded = requested.coerceIn(range.start, range.endInclusive)
+                    val next = if (currentSteps > 0) {
+                        val segments = currentSteps + 1
+                        val fraction = (bounded - range.start) / (range.endInclusive - range.start).coerceAtLeast(0.0001f)
+                        range.start + (fraction * segments).roundToInt().toFloat() / segments * (range.endInclusive - range.start)
+                    } else bounded
+                    currentOnValueChange(next)
+                    currentOnFinished?.invoke()
+                    true
+                }
+            }
             .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
             .pointerInput(Unit) {
                 detectTapGestures { offset ->

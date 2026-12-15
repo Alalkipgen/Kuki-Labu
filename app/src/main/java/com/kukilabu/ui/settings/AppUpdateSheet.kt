@@ -485,7 +485,7 @@ private fun NewVersionCard(update: FoundUpdate) {
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(R.string.update_new), style = AppType.label, color = Color.White)
+                Text(stringResource(R.string.update_new), style = AppType.label, color = MaterialTheme.colorScheme.onPrimary)
             }
             Text(
                 text = update.version.label,

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.domain.BadgeStyleOverride
 import dev.chrisbanes.haze.HazeState
 
 /** Distinct structural rendering engines so every UI style feels architecturally unique. */
@@ -114,6 +115,8 @@ data class AppStyleSpec(
     val accentDot: Color? = null,
     val glassTint: Color = Color.Transparent,
     val glassBlurRadius: Dp = 22.dp,
+    /** Scoped to hymn number badges, not value pills or book tags. */
+    val numberBadgeOverride: BadgeStyleOverride? = null,
 )
 
 val LocalAppStyle = compositionLocalOf { styleSpecFor(UiStyle.LIQUID_GLASS) }
