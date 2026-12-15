@@ -28,6 +28,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.ui.theme.TypeScaleSample
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
@@ -93,6 +94,8 @@ class ScreenshotTour {
                 assumeTrue("Screenshot tour: run with -e tour true", arguments.getString("tour") == "true")
                 shell("mkdir -p $dir")
                 runBlocking {
+                    // SAMPLES ONLY (type scale): the proposal to show, A, B or C.
+                    TypeScaleSample.variant = arguments.getString("tourVariant")?.takeIf { it.isNotBlank() } ?: "A"
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
                     container.settingsStore.setUiStyle(style?.let { UiStyle.valueOf(it) } ?: UiStyle.LIQUID_GLASS)
                     container.awaitStartupImport()

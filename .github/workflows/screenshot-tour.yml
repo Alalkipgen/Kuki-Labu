@@ -34,6 +34,13 @@ concurrency:
 jobs:
   tour:
     runs-on: ubuntu-latest
+    # SAMPLES BRANCH (type scale, never merge): each proposal at each font
+    # scale in its own job, side by side.
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, B, C]
+        scale: ["1.0", "1.3", "2.0"]
     # About 6 min per font scale after the first build.
     timeout-minutes: 45
     steps:
@@ -52,7 +59,8 @@ jobs:
         env:
           # Inputs reach the script as environment variables, never as
           # shell text; the script checks their shape.
-          FONT_SCALES: ${{ inputs.font_scales || '1.0 1.3 2.0' }}
+          FONT_SCALES: ${{ matrix.scale }}
+          TOUR_VARIANT: ${{ matrix.variant }}
           TOUR_STYLE: ${{ inputs.style }}
         with:
           api-level: 36
@@ -64,7 +72,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: screenshot-tour
+          name: screenshot-tour-${{ matrix.variant }}-fs${{ matrix.scale }}
           path: app/build/screenshot-tour
           if-no-files-found: warn
           retention-days: 1
