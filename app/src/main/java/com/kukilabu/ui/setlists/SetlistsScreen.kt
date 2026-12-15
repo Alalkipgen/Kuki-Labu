@@ -38,15 +38,12 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -87,13 +84,14 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.domain.model.SetlistImportResult
 import com.kukilabu.ui.components.ActionPill
+import com.kukilabu.ui.components.AppDialog
+import com.kukilabu.ui.components.DialogTextField
 import com.kukilabu.ui.components.EmptyStateCard
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.PanelListRow
 import com.kukilabu.ui.components.PanelRowNumber
 import com.kukilabu.ui.components.PillKind
 import com.kukilabu.ui.components.StyledCard
-import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberHymnNumberWidth
@@ -175,33 +173,28 @@ fun SetlistsContent(
     }
 
     if (creating) {
-        AlertDialog(
-            onDismissRequest = { creating = false },
-            title = { Text(stringResource(R.string.setlists_new)) },
-            text = {
-                OutlinedTextField(
-                    value = newName,
-                    onValueChange = { newName = it },
-                    label = { Text(stringResource(R.string.setlists_name_label)) },
-                    singleLine = true,
-                )
+        AppDialog(
+            title = stringResource(R.string.setlists_new),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlists_create),
+            confirmEnabled = newName.isNotBlank(),
+            onConfirm = {
+                val name = newName.trim()
+                creating = false
+                newName = ""
+                scope.launch {
+                    val id = container.repository.createSetlist(name)
+                    onOpenSetlist(id)
+                }
             },
-            confirmButton = {
-                TextButton(
-                    enabled = newName.isNotBlank(),
-                    onClick = {
-                        val name = newName.trim()
-                        creating = false
-                        newName = ""
-                        scope.launch {
-                            val id = container.repository.createSetlist(name)
-                            onOpenSetlist(id)
-                        }
-                    },
-                ) { Text(stringResource(R.string.setlists_create)) }
-            },
-            dismissButton = { TextButton(onClick = { creating = false }) { Text(stringResource(R.string.jump_cancel)) } },
-        )
+            onDismiss = { creating = false },
+        ) {
+            DialogTextField(
+                value = newName,
+                onValueChange = { newName = it },
+                label = stringResource(R.string.setlists_name_label),
+            )
+        }
     }
 
     if (importing) {
@@ -213,50 +206,45 @@ fun SetlistsContent(
             SetlistShare.MAX_ENTRIES,
         )
         val importResultFormat = stringResource(R.string.setlist_import_result)
-        AlertDialog(
-            onDismissRequest = { importing = false },
-            title = { Text(stringResource(R.string.setlist_import_title)) },
-            text = {
-                OutlinedTextField(
-                    value = importText,
-                    onValueChange = { importText = it },
-                    label = { Text(stringResource(R.string.setlist_import_hint)) },
-                    minLines = 4,
-                )
+        AppDialog(
+            title = stringResource(R.string.setlist_import_title),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlists_import),
+            confirmEnabled = importText.isNotBlank(),
+            onConfirm = {
+                val pasted = importText
+                importing = false
+                importText = ""
+                scope.launch {
+                    importMessage = when (val result = container.repository.importSetlist(pasted)) {
+                        SetlistImportResult.NotASetlist -> importFailedMessage
+                        SetlistImportResult.TooLarge -> importTooLargeMessage
+                        is SetlistImportResult.Imported -> importResultFormat.format(
+                            result.import.name,
+                            result.import.added,
+                            result.import.unknown.size,
+                        )
+                    }
+                }
             },
-            confirmButton = {
-                TextButton(
-                    enabled = importText.isNotBlank(),
-                    onClick = {
-                        val pasted = importText
-                        importing = false
-                        importText = ""
-                        scope.launch {
-                            importMessage = when (val result = container.repository.importSetlist(pasted)) {
-                                SetlistImportResult.NotASetlist -> importFailedMessage
-                                SetlistImportResult.TooLarge -> importTooLargeMessage
-                                is SetlistImportResult.Imported -> importResultFormat.format(
-                                    result.import.name,
-                                    result.import.added,
-                                    result.import.unknown.size,
-                                )
-                            }
-                        }
-                    },
-                ) { Text(stringResource(R.string.setlists_import)) }
-            },
-            dismissButton = { TextButton(onClick = { importing = false }) { Text(stringResource(R.string.jump_cancel)) } },
-        )
+            onDismiss = { importing = false },
+        ) {
+            DialogTextField(
+                value = importText,
+                onValueChange = { importText = it },
+                label = stringResource(R.string.setlist_import_hint),
+                singleLine = false,
+            )
+        }
     }
 
     importMessage?.let { message ->
-        AlertDialog(
-            onDismissRequest = { importMessage = null },
-            title = { Text(stringResource(R.string.setlist_import_title)) },
-            text = { Text(message) },
-            confirmButton = {
-                TextButton(onClick = { importMessage = null }) { Text(stringResource(R.string.setlist_import_ok)) }
-            },
+        AppDialog(
+            title = stringResource(R.string.setlist_import_title),
+            body = message,
+            confirmLabel = stringResource(R.string.setlist_import_ok),
+            onConfirm = { importMessage = null },
+            onDismiss = { importMessage = null },
         )
     }
 }
@@ -618,46 +606,41 @@ fun SetlistDetailContent(
     }
 
     if (renaming) {
-        AlertDialog(
-            onDismissRequest = { renaming = false },
-            title = { Text(stringResource(R.string.setlist_rename)) },
-            text = {
-                OutlinedTextField(
-                    value = nameText,
-                    onValueChange = { nameText = it },
-                    label = { Text(stringResource(R.string.setlists_name_label)) },
-                    singleLine = true,
-                )
+        AppDialog(
+            title = stringResource(R.string.setlist_rename),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlist_save),
+            confirmEnabled = nameText.isNotBlank(),
+            onConfirm = {
+                val name = nameText.trim()
+                scope.launch { repository.renameSetlist(setlistId, name) }
+                renaming = false
             },
-            confirmButton = {
-                TextButton(
-                    enabled = nameText.isNotBlank(),
-                    onClick = {
-                        val name = nameText.trim()
-                        scope.launch { repository.renameSetlist(setlistId, name) }
-                        renaming = false
-                    },
-                ) { Text(stringResource(R.string.setlist_save)) }
-            },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.jump_cancel)) } },
-        )
+            onDismiss = { renaming = false },
+        ) {
+            DialogTextField(
+                value = nameText,
+                onValueChange = { nameText = it },
+                label = stringResource(R.string.setlists_name_label),
+            )
+        }
     }
 
     if (confirmingDelete) {
-        AlertDialog(
-            onDismissRequest = { confirmingDelete = false },
-            title = { Text(stringResource(R.string.setlist_delete)) },
-            text = { Text(stringResource(R.string.setlist_delete_confirm, setlist?.name.orEmpty())) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmingDelete = false
-                    scope.launch {
-                        repository.deleteSetlist(setlistId)
-                        leave()
-                    }
-                }) { Text(stringResource(R.string.setlist_delete), color = dangerColor()) }
+        AppDialog(
+            title = stringResource(R.string.setlist_delete),
+            body = stringResource(R.string.setlist_delete_confirm, setlist?.name.orEmpty()),
+            dismissLabel = stringResource(R.string.jump_cancel),
+            confirmLabel = stringResource(R.string.setlist_delete),
+            danger = true,
+            onConfirm = {
+                confirmingDelete = false
+                scope.launch {
+                    repository.deleteSetlist(setlistId)
+                    leave()
+                }
             },
-            dismissButton = { TextButton(onClick = { confirmingDelete = false }) { Text(stringResource(R.string.jump_cancel)) } },
+            onDismiss = { confirmingDelete = false },
         )
     }
 }

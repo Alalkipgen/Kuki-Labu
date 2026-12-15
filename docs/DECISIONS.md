@@ -1225,3 +1225,20 @@ docs/PLAN.md §2.
   × and checks there is no Done there and no Close on About;
   `LibraryReaderSmokeTest` checks More options has its heading and no
   Cancel.
+- **D-77 (2026-12-15)** One dialog style, the owner's fifth step 2
+  decision, after pictures of the same dialog in the three styles the
+  app had: the plain Material dialog with text buttons (the five
+  setlist dialogs), the frosted card with text buttons (Reset to
+  default) and the frosted card with pill buttons (Custom text size).
+  The owner chose the frosted card with pill buttons — big, easy to
+  hit, the action in the accent or red so it reads at once, and in
+  keeping with the 48 dp bars and the 54 dp sheet buttons — with the
+  title centred at 21 sp Bold like the sheets' centred titles. Now
+  `AppDialog` draws every dialog: the centred heading, an optional
+  body and text field (`DialogTextField`), and the buttons in two
+  equal halves when every label fits, else stacked full width with the
+  action on top, so no label is ever cut (the owner saw "Delete
+  setlist" stack even at 100%). The confirming Delete and Reset are
+  filled red. Test: `AppDialogTest` (side by side in equal halves;
+  stacked with the action on top at double font size; one button full
+  width; the title a heading and Cancel dismissing in all 20 styles).

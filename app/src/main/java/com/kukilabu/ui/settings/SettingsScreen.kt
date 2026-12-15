@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -32,38 +30,32 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.FormatLineSpacing
 import androidx.compose.material.icons.rounded.FormatSize
-import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.StayCurrentPortrait
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.data.prefs.SettingsSnapshot
@@ -84,16 +76,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -106,19 +95,13 @@ import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.domain.ReleaseVersion
-import com.kukilabu.ui.components.ActionPill
 import com.kukilabu.ui.components.CollapsedTitleBar
-import com.kukilabu.ui.components.PillKind
 import com.kukilabu.ui.components.ScreenTitle
 import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.StyledCircleIconButton
-import com.kukilabu.ui.components.StyledDialogSurface
-import com.kukilabu.ui.components.StyledSegmentedTrack
-import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.components.rememberAppHaptics
-import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
@@ -721,56 +704,19 @@ private fun FontSheet(
 
 /**
  * "Reset to default?" as a dialog (D-52): what goes back to default and
- * what stays, then Cancel · Reset. Reset comes with an Undo snackbar.
+ * what stays, then Cancel · Reset (red). Reset comes with an Undo snackbar.
  */
 @Composable
 private fun ResetDialog(onReset: () -> Unit, onDismiss: () -> Unit) {
-    StyledDialogSurface(onDismissRequest = onDismiss) {
-        Text(
-            text = stringResource(R.string.settings_reset_confirm_title),
-            fontSize = 21.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = stringResource(R.string.settings_reset_confirm_body),
-            fontSize = 15.sp,
-            lineHeight = 22.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(14.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        ) {
-            DialogTextButton(
-                text = stringResource(R.string.jump_cancel),
-                color = MaterialTheme.colorScheme.primary,
-                onClick = onDismiss,
-            )
-            DialogTextButton(
-                text = stringResource(R.string.settings_reset_action),
-                color = dangerColor(),
-                onClick = onReset,
-            )
-        }
-    }
-}
-
-@Composable
-private fun DialogTextButton(text: String, color: Color, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(22.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 44.dp)
-            .padding(horizontal = 16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = text, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1)
-    }
+    AppDialog(
+        title = stringResource(R.string.settings_reset_confirm_title),
+        body = stringResource(R.string.settings_reset_confirm_body),
+        dismissLabel = stringResource(R.string.jump_cancel),
+        confirmLabel = stringResource(R.string.settings_reset_action),
+        danger = true,
+        onConfirm = onReset,
+        onDismiss = onDismiss,
+    )
 }
 
 /** Type any reader text size inside the allowed range. */
@@ -785,20 +731,15 @@ internal fun CustomTextSizeDialog(
     val parsed = ReadingFormat.parseTextSize(input, TextSizeRange)
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    StyledDialogSurface(onDismissRequest = onDismiss) {
-        Text(
-            text = stringResource(R.string.settings_custom_size_title),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.settings_custom_size_body, TextSizeRange.first, TextSizeRange.last),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(12.dp))
+    AppDialog(
+        title = stringResource(R.string.settings_custom_size_title),
+        body = stringResource(R.string.settings_custom_size_body, TextSizeRange.first, TextSizeRange.last),
+        dismissLabel = stringResource(R.string.jump_cancel),
+        confirmLabel = stringResource(R.string.settings_apply),
+        confirmEnabled = parsed != null,
+        onConfirm = { parsed?.let(onApply) },
+        onDismiss = onDismiss,
+    ) {
         OutlinedTextField(
             value = input,
             onValueChange = { next -> if (ReadingFormat.acceptsTextSizeInput(next)) input = next },
@@ -811,24 +752,6 @@ internal fun CustomTextSizeDialog(
                 .fillMaxWidth()
                 .focusRequester(focus),
         )
-        Spacer(Modifier.height(14.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            ActionPill(
-                text = stringResource(R.string.jump_cancel),
-                onClick = onDismiss,
-                modifier = Modifier.weight(1f),
-            )
-            ActionPill(
-                text = stringResource(R.string.settings_apply),
-                onClick = { parsed?.let(onApply) },
-                kind = PillKind.PRIMARY,
-                enabled = parsed != null,
-                modifier = Modifier.weight(1f),
-            )
-        }
     }
 }
 

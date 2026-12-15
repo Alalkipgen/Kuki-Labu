@@ -598,7 +598,8 @@ fun StyledCircleButton(
 
 /**
  * Bespoke themed modal dialog container replacing generic AlertDialog so dialogs
- * match all 12 UI styles (Liquid Glass frosted rim, Neo-Brutal shadow, Cyber cut, etc.).
+ * match every UI style (Liquid Glass frosted rim, Neo-Brutal shadow, Cyber cut,
+ * etc.); [AppDialog] lays out every dialog inside it.
  */
 @Composable
 fun StyledDialogSurface(
