@@ -10,6 +10,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
 import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
@@ -23,7 +24,7 @@ import org.junit.runner.RunWith
  * One book bar everywhere a book is chosen or filtered: the Library's
  * book tabs, the Go to hymn number sheet's tabs and Search's book
  * filter are the same bar, so a book's segment is the same height on
- * each of them.
+ * each of them — 48 dp, the recommended touch size.
  */
 @RunWith(AndroidJUnit4::class)
 class BookBarTest {
@@ -36,6 +37,7 @@ class BookBarTest {
         val segment = isSelectable() and hasText(BOOK)
         composeRule.waitUntilExactlyOneExists(segment, TIMEOUT_MS)
         val library = heightOf(segment)
+        assertEquals(with(composeRule.density) { SEGMENT_HEIGHT.toPx() }, library, 0.5f)
 
         composeRule.onNodeWithTag(NUMBER_FAB_TEST_TAG).performClick()
         val inSheet = segment and hasAnyAncestor(hasTestTag(NUMPAD_TEST_TAG))
@@ -66,5 +68,6 @@ class BookBarTest {
         const val BOOK = "Ladeilhen"
         const val CLOSE = "Close"
         const val SEARCH = "Search"
+        val SEGMENT_HEIGHT = 48.dp
     }
 }

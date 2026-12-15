@@ -31,8 +31,9 @@ a setlist, prev/next follow the setlist's play order instead.
 ## 3. Screen specs (essentials)
 
 - **Library (Home):** book tabs on top, names only — the **book bar**,
-  one size everywhere a book is chosen or filtered (D-72): a 44 dp
-  track, 14 sp SemiBold growing with the font size only up to 1.15×;
+  one size everywhere a book is chosen or filtered (D-72): 48 dp
+  segments, the recommended touch size, in a 52 dp track (D-73),
+  14 sp SemiBold growing with the font size only up to 1.15×;
   at least 6 dp each side of a label, then the track scrolls sideways
   (D-54) — and pinned. Each book is a page: a sideways swipe on the
   list turns to the next or previous book and the tab follows; a tap
