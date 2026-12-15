@@ -411,7 +411,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
     }
 }
 
-/** A group label above a card ("APPEARANCE"): 12.5 sp bold, spaced capitals, muted. */
+/** A group label above a card ("APPEARANCE"): the spaced capitals role, muted. */
 @Composable
 private fun GroupLabel(text: String) {
     Text(
