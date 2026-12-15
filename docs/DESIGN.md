@@ -312,20 +312,22 @@ Font Name, which stay as published: run it on a new or replaced font
 before committing, and add the family's copyright line to
 `res/raw/ofl_1_1.txt`. CI fails a font that skipped either step.
 
-**Text roles** (`AppType`, D-78, the Material 3 sizes): screen title
+**Text roles** (`AppType`, D-78, D-81: the Material 3 type scale's
+sizes and line heights): screen title
 28/36 sp SemiBold (Search, Saved, Settings; Bold in Brutal) · title
 22/28 sp SemiBold (every sheet and dialog, Theme, Customize, an open
-setlist's name, the small title bar shown on scroll) · section 18/24
+setlist's name, the small title bar shown on scroll) · section 16/24
 sp SemiBold (section headers, a label over a control) · spaced
-capitals 12.5 sp SemiBold, 1 sp apart · button 16/22 sp Medium · a
-row's main line 16 sp Regular, Medium when it names something you
-open (a setlist, a link) · body 16/24 sp Regular (messages, empty
+capitals 12/16 sp SemiBold, 1 sp apart · button 14/20 sp Medium
+(buttons and Saved's tabs) · a row's main line 16/24 sp Regular,
+Medium when it names something you open (a setlist, a link) · body 16/24 sp Regular (messages, empty
 states) · supporting 14/20 sp Regular (a row's second line, notes,
 tips, captions under a control) · label 14/20 sp Medium (chips, small
 buttons, value bubbles, counts) · caption 12/16 sp Regular (footnotes,
 slider ends) (D-79). Titles sit at the start, never centred.
 Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
-row names Medium; body Regular. Bold and heavier stay for the hymn
+row names Medium; body Regular. No role adds letter spacing except
+the spaced capitals (D-81). Bold and heavier stay for the hymn
 text on the lyrics page, the hymn number in its top bar, the Brutal
 style and the Style Customizer's own previews. A title is worded to
 fit one line at 200 % font size (Licences, Import setlist, Reset
