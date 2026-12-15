@@ -93,6 +93,9 @@ class ScreenshotTour {
                 assumeTrue("Screenshot tour: run with -e tour true", arguments.getString("tour") == "true")
                 shell("mkdir -p $dir")
                 runBlocking {
+                    // SAMPLES ONLY (hand-set sizes): the proposal to show, A, B or C.
+                    com.kukilabu.ui.theme.HandSetSample.variant =
+                        arguments.getString("tourVariant")?.takeIf { it.isNotBlank() } ?: "A"
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
                     container.settingsStore.setUiStyle(style?.let { UiStyle.valueOf(it) } ?: UiStyle.LIQUID_GLASS)
                     container.awaitStartupImport()

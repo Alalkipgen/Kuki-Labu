@@ -672,7 +672,11 @@ private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) 
         ) {
             Text(
                 text = text,
-                fontSize = 16.sp,
+                style = when {
+                    com.kukilabu.ui.theme.HandSetSample.isB -> AppType.label
+                    com.kukilabu.ui.theme.HandSetSample.isC -> AppType.supporting
+                    else -> com.kukilabu.ui.theme.HandSetSample.now(16f)
+                },
                 color = style.pillInactiveText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -466,7 +466,11 @@ internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolea
             Spacer(Modifier.width(7.dp))
             Text(
                 text = count.toString(),
-                fontSize = 16.sp,
+                style = when {
+                    com.kukilabu.ui.theme.HandSetSample.isB -> AppType.body
+                    com.kukilabu.ui.theme.HandSetSample.isC -> AppType.supporting
+                    else -> com.kukilabu.ui.theme.HandSetSample.now(16f)
+                },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 softWrap = false,
@@ -513,7 +517,7 @@ internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier) {
         TooltipBox(
             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(label, fontSize = 13.sp) } },
+            tooltip = { PlainTooltip { Text(label, style = if (com.kukilabu.ui.theme.HandSetSample.isB) AppType.caption else if (com.kukilabu.ui.theme.HandSetSample.isC) AppType.supporting else com.kukilabu.ui.theme.HandSetSample.now(13f)) } },
             state = rememberTooltipState(),
         ) {
             Box {

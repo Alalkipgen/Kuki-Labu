@@ -444,8 +444,11 @@ private fun DockTabRow(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = labelText,
-                        fontSize = 10.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        style = when {
+                            com.kukilabu.ui.theme.HandSetSample.isB -> com.kukilabu.ui.theme.HandSetSample.navLabel(12f)
+                            com.kukilabu.ui.theme.HandSetSample.isC -> com.kukilabu.ui.theme.HandSetSample.navLabel(11f)
+                            else -> com.kukilabu.ui.theme.HandSetSample.now(10f, if (selected) FontWeight.SemiBold else FontWeight.Normal)
+                        },
                         color = activeTint,
                         maxLines = 1,
                         softWrap = false,

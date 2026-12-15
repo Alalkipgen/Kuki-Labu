@@ -211,7 +211,7 @@ fun SettingsScreen(
                                 Text(
                                     text = "Aa",
                                     fontFamily = fontFamilyFor(settings.fontPreset),
-                                    fontSize = 17.sp,
+                                    fontSize = if (com.kukilabu.ui.theme.HandSetSample.isA) 17.sp else with(LocalDensity.current) { 17.dp.toSp() },
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -507,12 +507,13 @@ private fun SettingsRowText(title: String, value: String?, modifier: Modifier = 
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val base = LocalTextStyle.current
-    val titleStyle = base.merge(RowTitleStyle)
+    val roles = !com.kukilabu.ui.theme.HandSetSample.isA
+    val titleStyle = if (roles) AppType.rowTitle else base.merge(RowTitleStyle)
     if (value == null) {
         Text(text = title, style = titleStyle, color = onSurface, modifier = modifier)
         return
     }
-    val valueStyle = base.merge(RowValueStyle)
+    val valueStyle = if (roles) AppType.rowTitle else base.merge(RowValueStyle)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
@@ -532,7 +533,7 @@ private fun SettingsRowText(title: String, value: String?, modifier: Modifier = 
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(text = title, style = titleStyle, color = onSurface)
-                Text(text = value, style = base.merge(RowStackedValueStyle), color = muted)
+                Text(text = value, style = if (roles) AppType.supporting else base.merge(RowStackedValueStyle), color = muted)
             }
         }
     }
@@ -675,7 +676,7 @@ private fun FontSheet(
                     Text(
                         text = preset.label,
                         fontFamily = fontFamilyFor(preset),
-                        fontSize = 17.sp,
+                        style = if (com.kukilabu.ui.theme.HandSetSample.isA) com.kukilabu.ui.theme.HandSetSample.now(17f) else AppType.rowTitle,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -915,9 +916,11 @@ private fun UiStylePreviewCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = preset.label,
-                        fontSize = 12.5.sp,
-                        lineHeight = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = when {
+                            com.kukilabu.ui.theme.HandSetSample.isB -> AppType.label
+                            com.kukilabu.ui.theme.HandSetSample.isC -> com.kukilabu.ui.theme.HandSetSample.smallLabel()
+                            else -> com.kukilabu.ui.theme.HandSetSample.now(12.5f, FontWeight.SemiBold).copy(lineHeight = 15.sp)
+                        },
                         color = preview.colors.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -925,7 +928,7 @@ private fun UiStylePreviewCard(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = preset.subtitle,
-                        fontSize = 11.sp,
+                        style = if (com.kukilabu.ui.theme.HandSetSample.isA) com.kukilabu.ui.theme.HandSetSample.now(11f) else AppType.caption,
                         color = preview.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

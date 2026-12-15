@@ -216,15 +216,18 @@ internal fun NumberPadContent(
             when {
                 number == null -> Text(
                     text = stringResource(R.string.jump_hint),
-                    fontSize = 14.sp,
+                    style = if (com.kukilabu.ui.theme.HandSetSample.isA) com.kukilabu.ui.theme.HandSetSample.now(14f) else com.kukilabu.ui.theme.AppType.supporting,
                     color = muted,
                     textAlign = TextAlign.Center,
                 )
                 match != null -> {
                     Text(
                         text = remember(match.title) { TitleCase.display(match.title) },
-                        fontSize = 16.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = when {
+                            com.kukilabu.ui.theme.HandSetSample.isB -> com.kukilabu.ui.theme.AppType.rowTitleStrong
+                            com.kukilabu.ui.theme.HandSetSample.isC -> com.kukilabu.ui.theme.AppType.section
+                            else -> com.kukilabu.ui.theme.HandSetSample.now(16.5f, FontWeight.SemiBold)
+                        },
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
@@ -232,15 +235,18 @@ internal fun NumberPadContent(
                     )
                     Text(
                         text = stringResource(R.string.jump_preview_meta, book.title, match.number),
-                        fontSize = 14.sp,
+                        style = if (com.kukilabu.ui.theme.HandSetSample.isA) com.kukilabu.ui.theme.HandSetSample.now(14f) else com.kukilabu.ui.theme.AppType.supporting,
                         color = muted,
                         textAlign = TextAlign.Center,
                     )
                 }
                 loaded -> Text(
                     text = stringResource(R.string.jump_no_hymn, number),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = when {
+                        com.kukilabu.ui.theme.HandSetSample.isB -> com.kukilabu.ui.theme.AppType.supporting
+                        com.kukilabu.ui.theme.HandSetSample.isC -> com.kukilabu.ui.theme.AppType.label
+                        else -> com.kukilabu.ui.theme.HandSetSample.now(14f, FontWeight.SemiBold)
+                    },
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
                 )
