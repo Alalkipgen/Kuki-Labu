@@ -1323,3 +1323,16 @@ docs/PLAN.md §2.
   `docs/licenses/NotoSans-OFL.txt`): the licences list 20 font
   families. The Style Customizer's texts are left for the round of
   the 19 styles.
+- **D-80 (2026-12-15)** The font picked in Settings reaches the list
+  numbers and the Auto-scroll time, the first fix the owner chose from
+  the text-size audit after D-79. Three texts set a bare text style,
+  which replaces the theme's and so drew the system font whatever font
+  was picked, against D-78's rule that a font picked in Settings
+  changes every text: a Library row's hymn number, the number column
+  of the Search, Saved and setlist panels (a second, identical private
+  style) and the big time in the Auto-scroll sheet. The two number
+  styles are now one that carries the picked font; the number column
+  is measured in that font, and measured again when the font changes,
+  so the titles still line up. Sizes, weights and spacing are
+  unchanged. Test: `PickedFontTest` checks that the numbers and the
+  time are drawn in the picked font (Lora).

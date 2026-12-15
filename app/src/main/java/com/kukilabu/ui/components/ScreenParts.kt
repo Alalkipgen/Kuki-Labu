@@ -50,14 +50,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -229,14 +227,12 @@ fun PanelListRow(
     )
 }
 
-private val PanelNumberStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
-
 /** The hymn number column of a panel row, in the accent colour. */
 @Composable
 fun PanelRowNumber(number: Int, width: Dp) {
     Text(
         text = number.toString(),
-        style = PanelNumberStyle,
+        style = HymnNumberTextStyle,
         color = MaterialTheme.colorScheme.primary,
         maxLines = 1,
         softWrap = false,
