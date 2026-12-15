@@ -1418,3 +1418,13 @@ docs/PLAN.md §2.
   `BigNumbersTest` checks the Auto-scroll time and More options'
   number at font sizes 1.0 and 2.0; `TextRolesInUseTest` checks the
   keypad's keys and typed number in the app.
+- **D-84 (2026-12-15)** One book order everywhere. The keypad opened
+  from the lyrics page listed Houbungla, Lachom, Ladeilhen — the
+  database's alphabetical order — while the Library, Search and Saved
+  each sorted their own copy into Houbungla, Ladeilhen, Lachom. The
+  owner asked for the Library's order there too. The repository now
+  hands the books out in that order (`domain/BookOrder.kt`), so every
+  book bar and the keypad from either place agree, and the screens'
+  own sorting (the Library kept a second copy of the rule) is gone.
+  Test: `ReaderTopBarTest` checks the order of the books in the keypad
+  opened from the lyrics page.

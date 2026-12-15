@@ -66,7 +66,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
-import com.kukilabu.domain.BookOrder
 import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.Normalize
 import com.kukilabu.domain.NumberJump
@@ -192,7 +191,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         val hits = repository.search(q, bookFilter).toMutableList()
         val jump = NumberJump.parse(q)
         if (jump != null) {
-            val books = BookOrder.sorted(repository.books().first())
+            val books = repository.books().first()
             val targets = when {
                 // A typed book code must name a book; an unknown code jumps
                 // nowhere instead of silently opening the first book.
@@ -244,8 +243,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
     val query by vm.query.collectAsStateWithLifecycle()
     val recents by vm.recents.collectAsStateWithLifecycle()
-    val rawBooks by vm.books.collectAsStateWithLifecycle()
-    val books = remember(rawBooks) { BookOrder.sorted(rawBooks) }
+    val books by vm.books.collectAsStateWithLifecycle()
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
     var undo by remember { mutableStateOf<UndoClear?>(null) }
 
