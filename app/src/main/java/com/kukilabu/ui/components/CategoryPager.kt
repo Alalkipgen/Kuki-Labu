@@ -14,9 +14,12 @@ import androidx.compose.ui.Modifier
  * One page per category — a book, a search filter, a Saved tab — that
  * follows a sideways swipe, kept in step with the chips or tabs above it
  * (see docs/DECISIONS.md). A tap on a chip changes [selected] and the
- * pager slides there (jumps, with Remove animations on); a swipe that
- * settles on another page reports it through [onSelect], so the chips
- * and the page always agree. Each page scrolls vertically on its own:
+ * pager slides there (jumps, with Remove animations on); a swipe reports
+ * the page it is heading for through [onSelect] as soon as the pager
+ * knows it — a short drag that way, or the fling on release — so the
+ * chips move with the finger instead of after the page comes to rest
+ * (a drag let go short of a page hands the chips back as the page
+ * springs back), and the chips and the page always agree. Each page scrolls vertically on its own:
  * the pager only takes a mostly-sideways drag. Only the page on screen
  * is composed, and its neighbour while a swipe is under way.
  */
@@ -41,11 +44,11 @@ fun <T> CategoryPager(
         if (selectedIndex < 0 || selectedIndex == pagerState.targetPage) return@LaunchedEffect
         if (reduceMotion) pagerState.scrollToPage(selectedIndex) else pagerState.animateScrollToPage(selectedIndex)
     }
-    // A swipe settled on a page: select it. The settled page changes only
-    // once the pager rests, so a tap's slide past a middle page never
-    // selects that page on the way.
+    // A swipe is heading for a page: select it now. During a tap's slide
+    // the target is the tapped page all the way, so a middle page passed
+    // on the way is never selected.
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.settledPage }.collect { index ->
+        snapshotFlow { pagerState.targetPage }.collect { index ->
             // Until the selection is among the pages (a saved book while the
             // books still load), the pager has nothing to report.
             if (currentSelected !in currentCategories || index !in currentCategories.indices) return@collect
