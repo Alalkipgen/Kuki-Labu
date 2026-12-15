@@ -77,7 +77,7 @@ a setlist, prev/next follow the setlist's play order instead.
   either order; the glyph sized in dp so it never outgrows the
   circle; a long press shows "Go to hymn number") opens the **Go to
   hymn number** sheet, titled "Hymn number": the book bar, the typed
-  number (42 sp), the
+  number (display, 45 sp), the
   title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
   red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
   full-width Open (the 54 dp sheet button, D-76), grey until the
@@ -107,7 +107,7 @@ a setlist, prev/next follow the setlist's play order instead.
   book beside it heads the page and the bar's middle stays empty.
   The top-bar number has four styles (Customize › Lyrics, Compact
   and Roomy only). Once the title scrolls under the bar it becomes a
-  glass pill: one row with a 19 sp number and the title (every
+  glass pill: one row with a 16 sp number and the title (every
   style), and a reading-progress line that shows only while
   auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
@@ -313,8 +313,13 @@ before committing, and add the family's copyright line to
 `res/raw/ofl_1_1.txt`. CI fails a font that skipped either step.
 
 **Text roles** (`AppType`, D-78, D-81: the Material 3 type scale's
-sizes and line heights): screen title
-28/36 sp SemiBold (Search, Saved, Settings; Bold in Brutal) · title
+sizes and line heights): display 45/52 sp SemiBold (the big
+numbers: the Auto-scroll time with even-width digits, the keypad's
+typed number, a new version) (D-83) · screen title
+28/36 sp SemiBold (Search, Saved, Settings; Bold in Brutal) ·
+headline 24/32 sp SemiBold (the keypad's keys; the number in More
+options' tile, held at 24 dp, 22 dp from three digits, whatever the
+font size) (D-83) · title
 22/28 sp SemiBold (every sheet and dialog, Theme, Customize, an open
 setlist's name, the small title bar shown on scroll) · section 16/24
 sp SemiBold (section headers, a label over a control) · spaced
@@ -327,8 +332,9 @@ buttons, value bubbles, counts) · small label 12/16 sp Medium (the
 bottom bar's tabs, growing with the font size only to 20 dp; a pill's
 word; a theme card's name; a count in a badge) (D-82) · caption 12/16
 sp Regular (footnotes, slider ends) (D-79). Outside the reader, sizes
-are not set by hand any more (D-82); the Font row's "Aa" is fixed
-like an icon. Titles sit at the start, never centred.
+are not set by hand any more (D-82, D-83); the Font row's "Aa" is fixed
+like an icon. The hymn number in the lyrics page's top bar is 28 sp,
+16 sp in the pill (D-83). Titles sit at the start, never centred.
 Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
 row names Medium; body Regular. No role adds letter spacing except
 the spaced capitals (D-81). Bold and heavier stay for the hymn

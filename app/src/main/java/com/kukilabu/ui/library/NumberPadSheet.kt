@@ -54,13 +54,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.TitleCase
@@ -189,10 +187,7 @@ internal fun NumberPadContent(
         // The typed number; a faded 0 until the first digit.
         Text(
             text = input.ifEmpty { "0" },
-            fontSize = 42.sp,
-            lineHeight = 48.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.sp,
+            style = AppType.display,
             fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
             color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -368,8 +363,7 @@ private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, o
     ) {
         Text(
             text = digit.toString(),
-            fontSize = 23.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.headline,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }

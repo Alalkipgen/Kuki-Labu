@@ -16,10 +16,20 @@ import androidx.compose.ui.unit.sp
  * Regular, Medium, SemiBold and Bold.
  */
 object AppType {
+    /** A big number that is the point of its screen: the Auto-scroll time, the typed hymn number, a new version. */
+    val display: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(45f, 52f, FontWeight.SemiBold)
+
     /** Search, Saved, Settings. */
     val screenTitle: TextStyle
         @Composable @ReadOnlyComposable
         get() = role(28f, 36f, FontWeight.SemiBold)
+
+    /** A large digit or short number on a key or a tile: the keypad's keys, the number in More options. */
+    val headline: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(24f, 32f, FontWeight.SemiBold)
 
     /** Sheets, dialogs and sub-screens (Theme, a setlist). */
     val title: TextStyle

@@ -191,7 +191,7 @@ internal fun ReaderTopBar(
                     TopBarNumber(
                         number = number,
                         numberStyle = numberStyle,
-                        sizeSp = 31f,
+                        sizeSp = 28f,
                         accentColor = accentColor,
                         textColor = textColor,
                     )
@@ -223,7 +223,7 @@ internal fun ReaderTopBar(
                 TopBarNumber(
                     number = number,
                     numberStyle = numberStyle,
-                    sizeSp = 19f,
+                    sizeSp = 16f,
                     accentColor = accentColor,
                     textColor = textColor,
                 )

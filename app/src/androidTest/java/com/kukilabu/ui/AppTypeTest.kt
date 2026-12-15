@@ -37,7 +37,9 @@ class AppTypeTest {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false, fontPreset = PICKED) {
                 read = mapOf(
+                    "display" to AppType.display,
                     "screenTitle" to AppType.screenTitle,
+                    "headline" to AppType.headline,
                     "title" to AppType.title,
                     "section" to AppType.section,
                     "caps" to AppType.caps,
@@ -60,7 +62,9 @@ class AppTypeTest {
     fun sizesAndLineHeightsAreMaterial3s() {
         val m3 = Typography()
         val expected = mapOf(
+            "display" to m3.displayMedium,
             "screenTitle" to m3.headlineMedium,
+            "headline" to m3.headlineSmall,
             "title" to m3.titleLarge,
             "section" to m3.titleMedium,
             "caps" to m3.labelMedium,
@@ -84,7 +88,9 @@ class AppTypeTest {
     @Test
     fun weightsAndSpacing() {
         val weights = mapOf(
+            "display" to FontWeight.SemiBold,
             "screenTitle" to FontWeight.SemiBold,
+            "headline" to FontWeight.SemiBold,
             "title" to FontWeight.SemiBold,
             "section" to FontWeight.SemiBold,
             "caps" to FontWeight.SemiBold,
