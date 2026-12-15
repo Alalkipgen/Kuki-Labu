@@ -491,10 +491,10 @@ private fun NewVersionCard(update: FoundUpdate) {
             }
             Text(
                 text = update.version.label,
-                fontSize = 40.sp,
-                lineHeight = 48.sp,
+                fontSize = com.kukilabu.ui.theme.BigNumberSample.pick(40f, 36f, 45f).sp,
+                lineHeight = com.kukilabu.ui.theme.BigNumberSample.pick(48f, 44f, 52f).sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-1).sp,
+                letterSpacing = com.kukilabu.ui.theme.BigNumberSample.pick(-1f, 0f, 0f).sp,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = 6.dp),
             )

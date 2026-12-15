@@ -191,7 +191,7 @@ internal fun ReaderTopBar(
                     TopBarNumber(
                         number = number,
                         numberStyle = numberStyle,
-                        sizeSp = 31f,
+                        sizeSp = com.kukilabu.ui.theme.BigNumberSample.pick(31f, 32f, 28f),
                         accentColor = accentColor,
                         textColor = textColor,
                     )
@@ -223,7 +223,7 @@ internal fun ReaderTopBar(
                 TopBarNumber(
                     number = number,
                     numberStyle = numberStyle,
-                    sizeSp = 19f,
+                    sizeSp = com.kukilabu.ui.theme.BigNumberSample.pick(19f, 22f, 16f),
                     accentColor = accentColor,
                     textColor = textColor,
                 )

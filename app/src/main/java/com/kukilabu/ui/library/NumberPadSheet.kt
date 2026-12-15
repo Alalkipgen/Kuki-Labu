@@ -189,10 +189,10 @@ internal fun NumberPadContent(
         // The typed number; a faded 0 until the first digit.
         Text(
             text = input.ifEmpty { "0" },
-            fontSize = 42.sp,
-            lineHeight = 48.sp,
+            fontSize = com.kukilabu.ui.theme.BigNumberSample.pick(42f, 45f, 45f).sp,
+            lineHeight = com.kukilabu.ui.theme.BigNumberSample.pick(48f, 52f, 52f).sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.sp,
+            letterSpacing = com.kukilabu.ui.theme.BigNumberSample.pick(1f, 0f, 0f).sp,
             fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
             color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -368,7 +368,8 @@ private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, o
     ) {
         Text(
             text = digit.toString(),
-            fontSize = 23.sp,
+            fontSize = com.kukilabu.ui.theme.BigNumberSample.pick(23f, 24f, 22f).sp,
+            lineHeight = if (com.kukilabu.ui.theme.BigNumberSample.isA) androidx.compose.ui.unit.TextUnit.Unspecified else com.kukilabu.ui.theme.BigNumberSample.pick(0f, 32f, 28f).sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
         )

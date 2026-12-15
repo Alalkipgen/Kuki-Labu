@@ -279,10 +279,10 @@ internal fun AutoScrollSheet(
                 )
                 Text(
                     text = AutoScrollMath.formatDuration(draft),
-                    fontSize = 56.sp,
-                    lineHeight = 64.sp,
+                    fontSize = com.kukilabu.ui.theme.BigNumberSample.pick(56f, 57f, 45f).sp,
+                    lineHeight = com.kukilabu.ui.theme.BigNumberSample.pick(64f, 64f, 52f).sp,
                     fontWeight = FontWeight.SemiBold,
-                    letterSpacing = (-1).sp,
+                    letterSpacing = com.kukilabu.ui.theme.BigNumberSample.pick(-1f, 0f, 0f).sp,
                     // A bare TextStyle would drop the font picked in Settings.
                     style = TextStyle(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily, fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurface,

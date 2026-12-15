@@ -431,7 +431,13 @@ internal fun MoreSheet(
                 ) {
                     Text(
                         text = number.toString(),
-                        fontSize = if (number >= 100) 20.sp else 24.sp,
+                        fontSize = if (com.kukilabu.ui.theme.BigNumberSample.isA) {
+                            if (number >= 100) 20.sp else 24.sp
+                        } else {
+                            with(androidx.compose.ui.platform.LocalDensity.current) {
+                                com.kukilabu.ui.theme.BigNumberSample.pick(0f, if (number >= 100) 22f else 24f, 22f).dp.toSp()
+                            }
+                        },
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White,
                         maxLines = 1,
