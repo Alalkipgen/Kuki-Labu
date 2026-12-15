@@ -1285,3 +1285,41 @@ docs/PLAN.md §2.
   is to become private, so the owner asked that nothing be deleted.
   Test: `SheetTitleBarTest` checks the title starts at the sheet's
   start, or just after the ←, in every style.
+- **D-79 (2026-12-15)** A page-by-page text check of Library, Lyrics,
+  Search, Saved and Settings against Material 3, at 100 %, 130 % and
+  200 % font size, the owner's step after D-78. Four more roles in
+  `AppType`: body 16/24 sp Regular (messages, empty states),
+  supporting 14/20 sp Regular (a row's second line, notes, tips,
+  captions under a control), label 14/20 sp Medium (chips, small
+  buttons, value bubbles, counts) and caption 12/16 sp Regular
+  (footnotes, slider ends); the five pages' hand-set sizes (10–18.5
+  sp, many SemiBold) now use the roles. Medium whether chosen or not
+  on the book bar, 1–9 | A–Z, line spacing, start delay and Saved's
+  tabs, so nothing shifts when the choice changes; list numbers 16 sp
+  Medium; Search's group headers in spaced capitals. At 200 % no
+  label on a control is cut with … any more. Shorter labels: Aa's
+  "Auto-scroll · this hymn" → "Auto-scroll", "Reset to default
+  (2:30)" → "Reset to 2:30", "Repeat chorus in full" → "Repeat
+  chorus", Settings' "Next setlist hymn automatically" → "Next hymn
+  automatically" (its caption shortened too), a setlist entry's
+  "Remove from setlist" → "Remove", the reset dialog's body and
+  About's footnote shortened. Where wording is not enough: the
+  Continue card falls back to the book's short name ("Continue · HBL
+  #1"); the setlist bar reads "1 of 3 · Sunday service", the place
+  first; the dock's ▶ pill drops its label, and a lyric card size
+  chip its name and then its outline, when they do not fit
+  (`FitRow`); the verse sheet's tiles take two lines; colour names
+  under the lyric card's dots get their full width; "Next in
+  setlist" puts Next › under the title from 150 %. The owner picked
+  from two proposals (pictures on the kept, never-merged branch
+  `samples/text-check`): the Search hint "Number, title or lyrics"
+  (B, over "Search hymns": it tells what can be searched and fits at
+  200 %), and Saved's tabs that keep the user's text size and scroll
+  sideways when too wide (A, Material's scrollable tabs, over
+  capping the labels at 150 %), and "Auto-scroll" (A, the dock's and
+  Settings' word, over "Scroll time"). Noto Sans, bundled by D-23
+  but drawn nowhere since Inter became the default, is removed with
+  the owner's leave (its font files, `noto_sans.xml` and
+  `docs/licenses/NotoSans-OFL.txt`): the licences list 20 font
+  families. The Style Customizer's texts are left for the round of
+  the 19 styles.

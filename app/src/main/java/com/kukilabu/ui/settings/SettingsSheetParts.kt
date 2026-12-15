@@ -252,8 +252,7 @@ internal fun SheetCaps(text: String, modifier: Modifier = Modifier, accent: Bool
 internal fun SheetCaption(text: String, modifier: Modifier = Modifier, center: Boolean = false) {
     Text(
         text = text,
-        fontSize = 14.5.sp,
-        lineHeight = 21.sp,
+        style = AppType.supporting,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = if (center) TextAlign.Center else TextAlign.Start,
         modifier = modifier,
@@ -372,7 +371,7 @@ internal fun ExpandableRow(
                     )
                     Text(
                         text = subtitle,
-                        fontSize = 13.5.sp,
+                        style = AppType.supporting,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -441,7 +440,7 @@ internal fun SheetLinkRow(icon: ImageVector, text: String, onClick: () -> Unit) 
         Spacer(Modifier.width(14.dp))
         Text(
             text = text,
-            fontSize = 16.sp,
+            style = AppType.rowTitle,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.weight(1f),
         )

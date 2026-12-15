@@ -29,7 +29,7 @@ import org.junit.runner.RunWith
 /**
  * Houbungla 2 repeats its chorus after every verse: the first is shown
  * in full, the repeats fold to a pill that opens (and folds again) in
- * place, and "Repeat chorus in full" shows every repeat in full. The
+ * place, and "Repeat chorus" shows every repeat in full. The
  * lyrics end with the last verse, with no source line (D-56).
  */
 @RunWith(AndroidJUnit4::class)

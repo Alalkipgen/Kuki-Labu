@@ -86,7 +86,7 @@ class ReaderSetlistAdvanceTest {
                 }
             }
             composeRule.waitUntilExactlyOneExists(hasContentDescription("Hymn 1, go to number"), TIMEOUT_MS)
-            composeRule.waitUntilAtLeastOneExists(hasText("$name · 1 of 2"), TIMEOUT_MS)
+            composeRule.waitUntilAtLeastOneExists(hasText("1 of 2 · $name"), TIMEOUT_MS)
 
             // The running page asks for every frame: drive the clock by hand.
             composeRule.mainClock.autoAdvance = false

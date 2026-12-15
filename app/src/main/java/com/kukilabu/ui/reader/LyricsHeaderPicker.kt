@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,12 +30,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.LyricsHeaderStyle
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.components.rememberAppHaptics
@@ -106,19 +107,21 @@ private fun RowScope.HeaderStyleCard(option: LyricsHeaderStyle, selected: Boolea
             // may take two lines at large font sizes rather than be cut.
             val narrow = maxWidth < 96.dp
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                // At large font sizes the name shrinks to fit the card
+                // rather than being cut ("Com…").
                 Text(
                     text = headerStyleName(option),
-                    fontSize = if (narrow) 12.5.sp else 14.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.label,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = if (narrow) 12.5.sp else 14.sp),
                 )
                 Text(
                     text = headerStyleCaption(option),
+                    style = AppType.caption,
                     fontSize = if (narrow) 11.sp else 12.sp,
                     lineHeight = if (narrow) 13.sp else 14.sp,
-                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 2,

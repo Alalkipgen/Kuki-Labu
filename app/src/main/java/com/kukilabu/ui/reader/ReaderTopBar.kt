@@ -51,6 +51,7 @@ import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.ui.components.StyledCircleButton
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -229,8 +230,7 @@ internal fun ReaderTopBar(
                 Spacer(Modifier.width(7.dp))
                 Text(
                     text = title,
-                    fontSize = 15.5.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.rowTitleStrong,
                     color = textColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

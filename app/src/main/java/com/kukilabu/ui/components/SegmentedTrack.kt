@@ -114,7 +114,6 @@ fun <T> StyledSegmentedTrack(
     // grows with its labels.
     val fixedHeight: Dp? = if (compact) 34.dp else null
     val minHeight: Dp = if (large) 48.dp else 0.dp
-    val boldLabels = large
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -125,7 +124,7 @@ fun <T> StyledSegmentedTrack(
     val fullLabels = options.map { labelOf(it) }
     val shortLabels = shortLabelOf?.let { short -> options.map { short(it) } }
     val measurer = rememberTextMeasurer()
-    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelSize, fontWeight = FontWeight.SemiBold))
+    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelSize, fontWeight = FontWeight.Medium))
     val density = LocalDensity.current
 
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
@@ -211,11 +210,9 @@ fun <T> StyledSegmentedTrack(
                                     text = label,
                                     fontSize = labelSize,
                                     lineHeight = if (fixedHeight != null || large) labelSize * 1.2f else TextUnit.Unspecified,
-                                    fontWeight = when {
-                                        large -> FontWeight.SemiBold
-                                        isSelected || boldLabels -> FontWeight.SemiBold
-                                        else -> FontWeight.Medium
-                                    },
+                                    // Medium whether selected or not (Material's segmented
+                                    // buttons): the pill shows the choice, nothing shifts.
+                                    fontWeight = FontWeight.Medium,
                                     color = if (isSelected) style.pillActiveText else style.pillInactiveText,
                                     maxLines = 1,
                                     softWrap = false,

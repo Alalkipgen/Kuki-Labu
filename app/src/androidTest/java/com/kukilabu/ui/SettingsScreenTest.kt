@@ -255,7 +255,7 @@ class SettingsScreenTest {
         const val AUTO_SCROLL = "Auto-scroll"
         const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"
         const val START_DELAY = "Start delay"
-        const val AUTO_ADVANCE = "Next setlist hymn automatically"
+        const val AUTO_ADVANCE = "Next hymn automatically"
         const val CLOSE = "Close"
         const val DONE = "Done"
         const val ABOUT = "About"

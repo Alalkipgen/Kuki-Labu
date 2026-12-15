@@ -134,9 +134,8 @@ internal fun AboutSheet(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.settings_import_failed, importError),
-                    fontSize = 13.5.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.error,
-                    textAlign = TextAlign.Center,
                 )
             }
 
@@ -167,8 +166,7 @@ internal fun AboutSheet(
                         ) {
                             Text(
                                 text = book.edition?.takeIf { it.isNotBlank() } ?: rightsLabel(book.rightsStatus),
-                                fontSize = 13.5.sp,
-                                lineHeight = 19.sp,
+                                style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -191,10 +189,8 @@ internal fun AboutSheet(
             }
             Text(
                 text = stringResource(R.string.about_footnote),
-                fontSize = 12.5.sp,
-                lineHeight = 18.sp,
+                style = AppType.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 12.dp),
             )
         }
@@ -231,8 +227,7 @@ private fun AboutChip(text: String, strong: Boolean = false, icon: ImageVector? 
         }
         Text(
             text = text,
-            fontSize = 14.sp,
-            fontWeight = if (strong) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (strong) AppType.label else AppType.supporting,
             color = if (strong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -266,12 +261,12 @@ private val LibraryCredits = listOf(
     ),
 )
 
-/** Every font family the app carries: Noto Sans (the app's own text) and the reading fonts. */
-internal val BundledFontFamilies: List<String> = listOf("Noto Sans") + FontPreset.entries.map { it.label }
+/** Every font family the app carries: the fonts of the font picker (Inter is the default). */
+internal val BundledFontFamilies: List<String> = FontPreset.entries.map { it.label }
 
 /**
  * Open-source licences (D-49), opened from About: the app (Apache 2.0),
- * the 21 font families (SIL OFL 1.1) and the libraries (Apache 2.0).
+ * the 20 font families (SIL OFL 1.1) and the libraries (Apache 2.0).
  * Read licence shows the full text from inside the app, so it works
  * offline; ← goes back to the list, or to About from the list.
  */
@@ -333,8 +328,7 @@ internal fun LicencesSheet(
                                 BundledFontFamilies.take(shown).joinToString(", "),
                                 BundledFontFamilies.size - shown,
                             ),
-                            fontSize = 13.5.sp,
-                            lineHeight = 19.sp,
+                            style = AppType.supporting,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(Modifier.height(10.dp))
@@ -359,8 +353,7 @@ internal fun LicencesSheet(
                         ) {
                             Text(
                                 text = lib.copyright + " " + stringResource(R.string.licences_apache_note),
-                                fontSize = 13.5.sp,
-                                lineHeight = 19.sp,
+                                style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Spacer(Modifier.height(10.dp))
@@ -400,8 +393,7 @@ private fun LicenceBody(licence: LicenceText) {
         } else {
             Text(
                 text = body.trim(),
-                fontSize = 13.sp,
-                lineHeight = 19.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(16.dp),
             )
@@ -422,7 +414,7 @@ private fun LicenceLinkRow(title: String, subtitle: String, onClick: () -> Unit)
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, style = AppType.rowTitleStrong, color = MaterialTheme.colorScheme.onSurface)
-            Text(subtitle, fontSize = 13.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(subtitle, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Icon(
             imageVector = LocalAppIcons.current.chevronRight,
