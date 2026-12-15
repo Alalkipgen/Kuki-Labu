@@ -130,7 +130,6 @@
     <string name="settings_text_spacing_value">%1$d sp · %2$s</string>
     <string name="settings_text_size_value">%1$d sp</string>
     <string name="settings_also_in_reader">Also on the lyrics page › Aa</string>
-    <string name="settings_done">Done</string>
     <string name="settings_back">Back</string>
     <string name="settings_expanded">Expanded</string>
     <string name="settings_collapsed">Collapsed</string>

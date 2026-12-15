@@ -95,7 +95,7 @@ internal fun AboutSheet(
         open.add(books.first().id)
         seeded = true
     }
-    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_about)), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_about)), onDismiss = onDismiss) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -195,13 +195,7 @@ internal fun AboutSheet(
                 lineHeight = 18.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 14.dp),
-            )
-            SheetButton(
-                text = stringResource(R.string.settings_close),
-                filled = true,
-                onClick = close,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 12.dp),
             )
         }
     }
@@ -299,7 +293,7 @@ internal fun LicencesSheet(
             backDescription = stringResource(R.string.licences_back_to_list),
         )
     }
-    SettingsSheet(header = header, onDismiss = onDismiss) { close ->
+    SettingsSheet(header = header, onDismiss = onDismiss) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -374,16 +368,7 @@ internal fun LicencesSheet(
                         }
                     }
                 }
-                Spacer(Modifier.height(18.dp))
             }
-            SheetButton(
-                text = stringResource(R.string.settings_done),
-                filled = true,
-                onClick = close,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = if (current != null) 18.dp else 0.dp),
-            )
         }
     }
 }

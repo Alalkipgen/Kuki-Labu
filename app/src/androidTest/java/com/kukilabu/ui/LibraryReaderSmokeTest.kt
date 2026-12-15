@@ -2,7 +2,10 @@ package com.kukilabu.ui
 
 import android.os.SystemClock
 import android.view.KeyEvent
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -62,6 +65,10 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasContentDescription("Share hymn"), TIMEOUT_MS)
         composeRule.onNodeWithContentDescription("Share hymn").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Add to setlist").assertIsDisplayed()
+        // The shared sheet header names the sheet; the × is its only close.
+        composeRule.onNode(hasText("More options") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+            .assertIsDisplayed()
+        composeRule.onAllNodes(hasText("Cancel") and hasClickAction()).assertCountEquals(0)
         closeMenuWithBack()
 
         // Favourite it. The app's user.db persists across runs on a

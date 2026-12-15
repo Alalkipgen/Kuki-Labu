@@ -2,7 +2,6 @@ package com.kukilabu.ui.library
 
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -72,6 +71,7 @@ import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.components.styleSheetColor
+import com.kukilabu.ui.settings.SheetButton
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -412,39 +412,22 @@ private fun PadKey(
     ) { content() }
 }
 
-/** The full-width Open pill under the keypad; grey until the number is a hymn. */
+/** Open: the same full-width sheet button as Settings' sheets, grey until the number is a hymn. */
 @Composable
 private fun OpenButton(enabled: Boolean, onClick: () -> Unit) {
-    val style = LocalAppStyle.current
-    val shape = keyShape(style.surfaceKind, 24.dp)
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val haptics = rememberAppHaptics()
-    Box(
+    SheetButton(
+        text = stringResource(R.string.jump_open),
+        filled = true,
+        enabled = enabled,
+        onClick = {
+            haptics.press()
+            onClick()
+        },
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clip(shape)
-            .background(if (enabled) style.pillActiveBg else muted.copy(alpha = 0.22f))
-            .combinedClickable(
-                enabled = enabled,
-                role = Role.Button,
-                onClick = {
-                    haptics.press()
-                    onClick()
-                },
-            )
-            .testTag(NUMPAD_OPEN_TEST_TAG)
-            .padding(horizontal = 22.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(R.string.jump_open),
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (enabled) style.pillActiveText else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-            maxLines = 1,
-        )
-    }
+            .testTag(NUMPAD_OPEN_TEST_TAG),
+    )
 }
 
 private fun keyRadius(kind: SurfaceKind, round: Dp) = when (kind) {

@@ -38,7 +38,10 @@ a setlist, prev/next follow the setlist's play order instead.
   square in Swiss, softly squared in Brutal, cut in Cyber); at the
   start a ← (Open-source licences) or an empty space as wide as the ×
   so the title stays centred. No title has an icon. Every sheet has
-  28 dp top corners.
+  28 dp top corners. The × is the only way to close a sheet besides
+  a swipe down, a tap outside or Back: no Done, Close or Cancel button
+  at the bottom (D-76). Buttons that do something — Open, Check
+  again, Try again, Download — stay, full width when alone.
 
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp
@@ -66,7 +69,8 @@ a setlist, prev/next follow the setlist's play order instead.
   number (42 sp), the
   title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
   red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
-  full-width Open, grey until the number is a hymn (D-40). A swipe
+  full-width Open (the 54 dp sheet button, D-76), grey until the
+  number is a hymn (D-40). A swipe
   left or right across the sheet steps to the next or previous book
   (the number and title lean with the finger) and the typed number
   stays (D-67). The A Letter tab and its A–Z grid are gone (D-67,

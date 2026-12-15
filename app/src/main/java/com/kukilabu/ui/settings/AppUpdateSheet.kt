@@ -263,17 +263,14 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                     body = stringResource(R.string.update_up_to_date_body, installed),
                 )
                 InfoRow(GitHubIcon, stringResource(R.string.update_source))
-                SheetButtonRow(
-                    secondary = { m ->
-                        SheetButton(
-                            text = stringResource(R.string.update_check_again),
-                            filled = false,
-                            icon = Icons.Rounded.Refresh,
-                            onClick = actions.recheck,
-                            modifier = m,
-                        )
-                    },
-                    primary = { m -> SheetButton(stringResource(R.string.settings_done), true, actions.close, m) },
+                SheetButton(
+                    text = stringResource(R.string.update_check_again),
+                    filled = false,
+                    icon = Icons.Rounded.Refresh,
+                    onClick = actions.recheck,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 18.dp),
                 )
             }
 
@@ -284,7 +281,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                     title = stringResource(R.string.update_offline),
                     body = stringResource(R.string.update_offline_body),
                 )
-                TryAgainRow(onDone = actions.close, onTryAgain = actions.recheck)
+                TryAgainButton(actions.recheck)
             }
 
             is UpdateUiState.Error -> {
@@ -297,7 +294,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                 UpdateLink(stringResource(R.string.update_open_releases)) {
                     actions.openUrl(GitHubReleaseParser.RELEASES_PAGE_URL)
                 }
-                TryAgainRow(onDone = actions.close, onTryAgain = actions.recheck)
+                TryAgainButton(actions.recheck)
             }
 
             is UpdateUiState.Available -> {
@@ -608,19 +605,16 @@ private fun UpdateLink(text: String, onClick: () -> Unit) {
     }
 }
 
-/** Done | ↻ Try again. */
+/** ↻ Try again, the full width (the × closes the sheet). */
 @Composable
-private fun TryAgainRow(onDone: () -> Unit, onTryAgain: () -> Unit) {
-    SheetButtonRow(
-        secondary = { m -> SheetButton(stringResource(R.string.settings_done), false, onDone, m) },
-        primary = { m ->
-            SheetButton(
-                text = stringResource(R.string.update_try_again),
-                filled = true,
-                icon = Icons.Rounded.Refresh,
-                onClick = onTryAgain,
-                modifier = m,
-            )
-        },
+private fun TryAgainButton(onTryAgain: () -> Unit) {
+    SheetButton(
+        text = stringResource(R.string.update_try_again),
+        filled = true,
+        icon = Icons.Rounded.Refresh,
+        onClick = onTryAgain,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 18.dp),
     )
 }

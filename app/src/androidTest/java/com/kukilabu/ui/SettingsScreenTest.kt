@@ -1,5 +1,8 @@
 package com.kukilabu.ui
 
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -51,6 +54,8 @@ class SettingsScreenTest {
             openSettings()
             composeRule.onNodeWithText(TEXT_SPACING).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(LINE_SPACING), TIMEOUT_MS)
+            // No close-only button: the header's × closes the sheet.
+            composeRule.onAllNodes(hasText(DONE) and hasClickAction()).assertCountEquals(0)
 
             composeRule.onNodeWithText("1.8×").performScrollTo().performClick()
             composeRule.waitUntil(TIMEOUT_MS) { settingsNow().readerLineHeightStep == 2 }
@@ -60,7 +65,7 @@ class SettingsScreenTest {
             composeRule.onNodeWithText("1.3×").performScrollTo().performClick()
             composeRule.waitUntil(TIMEOUT_MS) { settingsNow().readerLineHeightStep == 0 }
 
-            composeRule.onNodeWithText(DONE).performScrollTo().performClick()
+            composeRule.onNode(hasContentDescription(CLOSE) and hasClickAction()).performClick()
             composeRule.waitUntilDoesNotExist(hasText(LINE_SPACING), TIMEOUT_MS)
             // The Preview caption and the Text & spacing row.
             composeRule.waitUntilAtLeastOneExists(hasText(" sp · 1.3×", substring = true), TIMEOUT_MS)
@@ -83,7 +88,7 @@ class SettingsScreenTest {
             composeRule.onNodeWithText("10s").performScrollTo().performClick()
             composeRule.waitUntil(TIMEOUT_MS) { settingsNow().autoScrollDelaySec == 10 }
 
-            composeRule.onNodeWithText(DONE).performScrollTo().performClick()
+            composeRule.onNode(hasContentDescription(CLOSE) and hasClickAction()).performClick()
             composeRule.waitUntilDoesNotExist(hasText(START_DELAY), TIMEOUT_MS)
             composeRule.waitUntilExactlyOneExists(hasText(" · 10s delay", substring = true), TIMEOUT_MS)
         } finally {
@@ -115,6 +120,7 @@ class SettingsScreenTest {
         openSettings()
         composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(LICENCES), TIMEOUT_MS)
+        composeRule.onAllNodes(hasText(CLOSE) and hasClickAction()).assertCountEquals(0)
         composeRule.onNodeWithText(LICENCES).performScrollTo().performClick()
 
         // The fonts card starts open; its Read licence shows the OFL text.
@@ -250,6 +256,7 @@ class SettingsScreenTest {
         const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"
         const val START_DELAY = "Start delay"
         const val AUTO_ADVANCE = "Next setlist hymn automatically"
+        const val CLOSE = "Close"
         const val DONE = "Done"
         const val ABOUT = "About"
         const val LICENCES = "Open-source licences"
