@@ -283,7 +283,8 @@ internal fun AutoScrollSheet(
                     lineHeight = 64.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-1).sp,
-                    style = TextStyle(fontFeatureSettings = "tnum"),
+                    // A bare TextStyle would drop the font picked in Settings.
+                    style = TextStyle(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily, fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 RoundStepButton(

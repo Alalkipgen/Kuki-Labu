@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -247,17 +248,28 @@ fun rememberHymnNumberWidth(maxNumber: Int): Dp {
     val digits = maxOf(2, maxNumber.toString().length)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(digits, density) {
-        val px = measurer.measure("0".repeat(digits), HymnNumberTextStyle).size.width
+    val style = HymnNumberTextStyle
+    return remember(digits, density, style) {
+        val px = measurer.measure("0".repeat(digits), style).size.width
         with(density) { px.toDp() } + 8.dp
     }
 }
 
-private val HymnNumberTextStyle = TextStyle(
-    fontSize = 16.sp,
-    fontWeight = FontWeight.Medium,
-    fontFeatureSettings = "tnum",
-)
+/**
+ * A list's hymn number (Library, Search, Saved, a setlist): 16 sp Medium
+ * with tabular digits so the column lines up, in the font picked in
+ * Settings like every other text. A bare TextStyle would drop that font
+ * and draw the system one, so the family is copied in here.
+ */
+internal val HymnNumberTextStyle: TextStyle
+    @Composable
+    @ReadOnlyComposable
+    get() = TextStyle(
+        fontFamily = MaterialTheme.typography.bodyLarge.fontFamily,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
+        fontFeatureSettings = "tnum",
+    )
 
 /**
  * One hymn in the Library's grouped list panel: the number in the
