@@ -39,6 +39,13 @@ concurrency:
 jobs:
   tour:
     runs-on: ubuntu-latest
+    # SAMPLE BRANCH: each proposal at each font scale in its own job, side
+    # by side; variant 0 is main as it is (the "before" pictures).
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ["0", A, B]
+        scale: ["1.0", "1.3", "2.0"]
     # About 6 min per font scale after the first build.
     timeout-minutes: 60
     steps:
@@ -48,6 +55,19 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      # SAMPLE BRANCH: the extra Inter weights travel as text (base64).
+      - name: Inter Medium and SemiBold
+        run: |
+          for f in inter_medium inter_semibold; do
+            base64 -d "tool/samples-fonts/$f.ttf.b64" > "app/src/main/res/font/$f.ttf"
+          done
+          ls -la app/src/main/res/font/inter_*
+      - name: Before = main's app (variant 0)
+        if: matrix.variant == '0'
+        run: |
+          git fetch --depth=1 origin c178bd37a52496d53419d977d856d05a2a0a2e4c
+          git checkout FETCH_HEAD -- app/src
+          git status --short | head -20
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -57,7 +77,8 @@ jobs:
         env:
           # Inputs reach the script as environment variables, never as
           # shell text; the script checks their shape.
-          FONT_SCALES: ${{ inputs.font_scales || '1.0 1.3 2.0' }}
+          FONT_SCALES: ${{ matrix.scale }}
+          TOUR_VARIANT: ${{ matrix.variant }}
           TOUR_STYLE: ${{ inputs.style }}
         with:
           api-level: 36
@@ -70,6 +91,16 @@ jobs:
       - name: Encrypt pictures
         if: always()
         run: |
+          # JPEG keeps each bundle well under GitHub's 100 MB file limit.
+          python3 -m venv "$RUNNER_TEMP/pil"
+          "$RUNNER_TEMP/pil/bin/pip" install --quiet --disable-pip-version-check pillow
+          "$RUNNER_TEMP/pil/bin/python" - <<'EOF'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob("app/build/screenshot-tour/**/*.png", recursive=True):
+              Image.open(p).convert("RGB").save(p[:-4] + ".jpg", quality=90)
+              os.remove(p)
+          EOF
           tar czf samples.tgz -C app/build screenshot-tour
           openssl cms -encrypt -binary -aes256 -in samples.tgz -outform DER -out samples.tgz.p7m tool/samples-cert.pem
           rm samples.tgz
@@ -78,10 +109,13 @@ jobs:
         if: always()
         run: |
           mkdir -p samples-out
-          mv samples.tgz.p7m "samples-out/${GITHUB_SHA}.p7m"
+          split -b 90m -d samples.tgz.p7m "samples-out/${GITHUB_SHA}-${{ matrix.variant }}-fs${{ matrix.scale }}.p7m."
+          rm samples.tgz.p7m
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add samples-out
           git commit -m "SAMPLES ONLY: encrypted pictures for ${GITHUB_SHA}"
-          git pull --rebase origin samples/text-round || true
-          git push origin HEAD:samples/text-round
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin samples/text-round && git push origin HEAD:samples/text-round && break
+            sleep $((attempt * 7))
+          done
