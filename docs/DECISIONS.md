@@ -1448,3 +1448,18 @@ docs/PLAN.md §2.
   The card's two strings are removed. Test: `SettingsScreenTest`
   checks that the screen shows no Preview card; tests that waited for
   "PREVIEW" to know Settings was open wait for "APPEARANCE".
+- **D-87 (2026-12-15)** Screens slide instead of cross-fading. Every
+  move between screens used Navigation's default: a 700 ms cross-fade,
+  so on Back from the lyrics page or Settings both pages showed on top
+  of each other for most of a second, and the Back gesture shrank the
+  page to 70 % over the one behind — the "zoom" and lag the owner saw.
+  The owner asked for a left-right slide. Now opening a screen slides
+  it in from the right and the one before out to the left, side by
+  side, in 300 ms; Back (key, ← or gesture, which drags the same slide
+  with the finger) slides the other way, from any screen, a tab to the
+  Library too. A tap on a tab cross-fades in 150 ms — the owner agreed
+  to keep tabs a quick fade — and one hymn to the next keeps its
+  200 ms fade. A tap on Library pops back to it just as Back does, so
+  the last tab tap is remembered to tell the two apart. With Remove
+  animations on nothing moves; right-to-left mirrors the slides.
+  Test: `NavMotionTest` checks which move each change of screen makes.
