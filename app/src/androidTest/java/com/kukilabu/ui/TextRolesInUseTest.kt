@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
@@ -15,6 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.MainActivity
+import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
+import com.kukilabu.ui.library.NUMPAD_TEST_TAG
+import com.kukilabu.ui.library.numpadKeyTestTag
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -23,8 +27,9 @@ import org.junit.runner.RunWith
 /**
  * Texts that once set their own size now draw a text role: the bottom
  * bar's labels (Medium whether chosen or not), Settings' rows (16/24 sp,
- * no added letter spacing), the Font sheet's rows and the theme cards'
- * names. Run at the emulator's default font size.
+ * no added letter spacing), the Font sheet's rows, the theme cards'
+ * names, and the keypad's keys (headline) and typed number (display).
+ * Run at the emulator's default font size.
  */
 @RunWith(AndroidJUnit4::class)
 class TextRolesInUseTest {
@@ -63,6 +68,29 @@ class TextRolesInUseTest {
         val name = styleOf(hasText(SECOND_STYLE))
         assertEquals(12.sp, name.fontSize)
         assertEquals(FontWeight.Medium, name.fontWeight)
+    }
+
+    @Test
+    fun keypadKeysAreHeadlinesAndTheTypedNumberIsADisplay() {
+        composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasTestTag(NUMBER_FAB_TEST_TAG), TIMEOUT_MS)
+        composeRule.onNodeWithTag(NUMBER_FAB_TEST_TAG).performClick()
+        composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(1)), TIMEOUT_MS)
+
+        val key = styleOf(hasText("1") and hasAnyAncestor(hasTestTag(numpadKeyTestTag(1))))
+        assertEquals(24.sp, key.fontSize)
+        assertEquals(32.sp, key.lineHeight)
+        assertEquals(FontWeight.SemiBold, key.fontWeight)
+
+        composeRule.onNodeWithTag(numpadKeyTestTag(9)).performClick()
+        composeRule.onNodeWithTag(numpadKeyTestTag(3)).performClick()
+        val typedNumber = hasText("93") and hasAnyAncestor(hasTestTag(NUMPAD_TEST_TAG))
+        composeRule.waitUntilExactlyOneExists(typedNumber, TIMEOUT_MS)
+        val typed = styleOf(typedNumber)
+        assertEquals(45.sp, typed.fontSize)
+        assertEquals(52.sp, typed.lineHeight)
+        assertEquals(FontWeight.SemiBold, typed.fontWeight)
+        assertEquals(0.sp, typed.letterSpacing)
     }
 
     private fun openSettings() {

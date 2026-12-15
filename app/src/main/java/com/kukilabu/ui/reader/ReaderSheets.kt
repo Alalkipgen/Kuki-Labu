@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -62,11 +63,12 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UiStyle
@@ -431,8 +433,7 @@ internal fun MoreSheet(
                 ) {
                     Text(
                         text = number.toString(),
-                        fontSize = if (number >= 100) 20.sp else 24.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = moreTileNumberStyle(number),
                         color = Color.White,
                         maxLines = 1,
                     )
@@ -776,4 +777,25 @@ internal fun RowScope.ActionTile(icon: ImageVector, label: String, description: 
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+/** The number in More options' tile is this tall whatever the font size, so it stays inside its 56 dp tile… */
+internal val MoreTileNumberSize = 24.dp
+
+/** …and this tall from three digits on. */
+internal val MoreTileNumberSizeLong = 22.dp
+
+/**
+ * The number in More options' tile: the headline role, held at
+ * [MoreTileNumberSize] (or [MoreTileNumberSizeLong] for 100 and up)
+ * whatever the phone's font size.
+ */
+@Composable
+internal fun moreTileNumberStyle(number: Int): TextStyle {
+    val role = AppType.headline
+    val size = if (number >= 100) MoreTileNumberSizeLong else MoreTileNumberSize
+    return role.copy(
+        fontSize = with(LocalDensity.current) { size.toSp() },
+        lineHeight = (role.lineHeight.value / role.fontSize.value).em,
+    )
 }
