@@ -1428,3 +1428,15 @@ docs/PLAN.md §2.
   own sorting (the Library kept a second copy of the rule) is gone.
   Test: `ReaderTopBarTest` checks the order of the books in the keypad
   opened from the lyrics page.
+- **D-85 (2026-12-15)** The bar follows a swipe at once. On the
+  Library, Search and Saved a sideways swipe moved the page but the
+  book bar, filter bar or tabs changed only once the page had come to
+  rest, which the owner saw as a delay. The pager now hands the bar the
+  page it is heading for as soon as it knows it: during the drag, a
+  short way past the start, or from the fling on release. A drag let
+  go short of a page springs back and hands the bar back. A tap on a
+  chip still slides past the pages between without picking them. The
+  keypad's swipe between books already switched on release and is
+  unchanged. Test: `CategoryPagerTest` checks that the next page is
+  picked while the finger is still down, and that a short drag hands
+  the bar back.
