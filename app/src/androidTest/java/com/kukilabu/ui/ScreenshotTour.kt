@@ -421,7 +421,7 @@ class ScreenshotTour {
         shot("16a_dialog_new_setlist")
         tapText("Cancel")
         tapText("Import")
-        await(hasText("Import a setlist"))
+        await(hasText("Import setlist"))
         shot("16b_dialog_import_setlist")
         tapText("Cancel")
         tapText(SETLIST)
@@ -464,7 +464,7 @@ class ScreenshotTour {
         scrollTo("Also on the lyrics page › Aa")
         shot("19b_settings_text_spacing_sheet_end")
         tap(hasContentDescription("Type a size", substring = true))
-        await(hasText("Custom text size"))
+        await(hasText("Custom size"))
         shot("19c_dialog_custom_text_size")
     }
 
@@ -499,7 +499,7 @@ class ScreenshotTour {
     fun t23_styleCustomizer() {
         openSettings()
         scrollAndTap("Customize theme")
-        await(hasText("Style Customizer"))
+        await(hasText("Customize"))
         CUSTOMIZER_TABS.forEachIndexed { i, tab ->
             tap(hasText(tab) and isSelectable())
             shot("23${'a' + i}_style_customizer_${tab.lowercase()}")
@@ -532,7 +532,7 @@ class ScreenshotTour {
     fun t26_settingsReset() {
         openSettings()
         scrollAndTap("Reset to default")
-        await(hasText("Reset to default?"))
+        await(hasText("Reset settings?"))
         shot("26a_dialog_reset")
         tapText("Cancel")
     }

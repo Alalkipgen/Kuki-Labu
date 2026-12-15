@@ -102,6 +102,7 @@ import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
@@ -211,7 +212,7 @@ fun SettingsScreen(
                                     text = "Aa",
                                     fontFamily = fontFamilyFor(settings.fontPreset),
                                     fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             }
@@ -381,9 +382,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
         Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 14.dp)) {
             Text(
                 text = stringResource(R.string.settings_preview).uppercase(),
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
+                style = AppType.caps,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (showSolfa) {
@@ -391,7 +390,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
                 Text(
                     text = stringResource(R.string.settings_preview_solfa, previewSolfa()),
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -418,9 +417,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
 private fun GroupLabel(text: String) {
     Text(
         text = text.uppercase(),
-        fontSize = 12.5.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.sp,
+        style = AppType.caps,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
             .padding(start = 8.dp, top = 24.dp, bottom = 10.dp)
@@ -631,8 +628,7 @@ private fun ResetRow(onClick: () -> Unit) {
             Spacer(Modifier.width(14.dp))
             Text(
                 text = stringResource(R.string.settings_reset),
-                fontSize = 16.5.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppType.button,
                 color = danger,
                 modifier = Modifier.weight(1f),
             )
@@ -681,7 +677,7 @@ private fun FontSheet(
                         text = preset.label,
                         fontFamily = fontFamilyFor(preset),
                         fontSize = 17.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -829,8 +825,7 @@ private fun StudioTopBar(
         Spacer(Modifier.width(12.dp))
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            style = AppType.title,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -924,7 +919,7 @@ private fun UiStylePreviewCard(
                         text = preset.label,
                         fontSize = 12.5.sp,
                         lineHeight = 15.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = preview.colors.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

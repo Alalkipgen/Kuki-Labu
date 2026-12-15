@@ -34,8 +34,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The one sheet header: the title is a heading centred in the sheet,
- * with or without a ← before it, the × is a 48 dp touch target in every
+ * The one sheet header: the title is a heading at the start of the
+ * sheet, or just after the ← when there is one (D-78), the × is a 48 dp touch target in every
  * style, and a long title at double font size wraps instead of being cut.
  */
 @RunWith(AndroidJUnit4::class)
@@ -45,7 +45,7 @@ class SheetTitleBarTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun titleIsCentredAndTheCloseButtonIs48dpInEveryStyle() {
+    fun titleStartsAtTheStartAndTheCloseButtonIs48dpInEveryStyle() {
         var style by mutableStateOf(UiStyle.entries.first())
         var withBack by mutableStateOf(false)
         composeRule.setContent {
@@ -62,6 +62,7 @@ class SheetTitleBarTest {
             }
         }
         val touch = with(composeRule.density) { 48.dp.toPx() }
+        val gap = with(composeRule.density) { 8.dp.toPx() }
         for (each in UiStyle.entries) {
             for (back in listOf(false, true)) {
                 style = each
@@ -69,7 +70,8 @@ class SheetTitleBarTest {
                 composeRule.waitForIdle()
                 val bar = composeRule.onNodeWithTag(BAR).fetchSemanticsNode().boundsInRoot
                 val title = composeRule.onNode(hasText(TITLE)).fetchSemanticsNode()
-                assertEquals("$each, back $back: title off centre", bar.center.x, title.boundsInRoot.center.x, SLACK)
+                val start = bar.left + if (back) touch + gap else 0f
+                assertEquals("$each, back $back: title not at the start", start, title.boundsInRoot.left, SLACK)
                 assertTrue("$each: title is not a heading", title.config.contains(SemanticsProperties.Heading))
                 val close = composeRule.onNode(hasContentDescription(CLOSE) and hasClickAction()).fetchSemanticsNode()
                 assertEquals("$each: × width", touch, close.size.width.toFloat(), SLACK)

@@ -1242,3 +1242,46 @@ docs/PLAN.md §2.
   filled red. Test: `AppDialogTest` (side by side in equal halves;
   stacked with the action on top at double font size; one button full
   width; the title a heading and Cancel dismissing in all 20 styles).
+- **D-78 (2026-12-15)** One set of text roles with Material weights,
+  the owner's text round. The owner asked why Search, Saved and
+  Settings' titles look too big, wanted the sheet and dialog titles
+  back at the start (amends D-75 and D-77's centring), bold only where
+  Material uses it, and no title wrapping at large font sizes; then
+  chose, from pictures of every screen, sheet and dialog at font sizes
+  1.0, 1.3 and 2.0, proposal A (the Material 3 sizes) over B (a step
+  larger). Found before: 29 different fixed sizes, the Theme and Style
+  Customizer screens' titles (16 sp) smaller than the sheets' (26 sp),
+  Bold on 109 texts — titles, every button, tabs, numbers, row names —
+  and the bundled fonts carrying only Regular and Bold, so SemiBold
+  drew Bold and Medium drew Regular. Now the roles live in `AppType`:
+  screen title 28/36 sp SemiBold (Search, Saved, Settings; was 36 sp
+  Bold; Bold in Brutal, which had Black); title 22/28 sp SemiBold for
+  every sheet, dialog, sub-screen (Theme, Customize), an open
+  setlist's name, the small title bar shown on scroll and the empty
+  states (were 26, 21, 16, 26, 17.5 and 20 sp Bold); section 18/24 sp
+  SemiBold for section headers and labels over a control (were 17–20
+  sp Bold), also the app's name in About so it no longer competes with
+  the sheet's title; spaced capitals 12.5 sp SemiBold; buttons 16/22 sp
+  Medium; a row's main line 16 sp Regular, Medium when it names
+  something you open. Titles of sheets, dialogs and the small title bar
+  sit at the start, a ← before the title when there is one. Search's
+  group headers ("In titles 65") gain Medium. Bold stays for the hymn
+  text, the hymn number on the lyrics page, the Brutal style and the
+  Style Customizer's previews. Fonts: the owner chose all 20 families
+  with four weights over keeping the titles in Inter, because a font
+  picked in Settings must change the titles too, accepting a bigger
+  app (fonts 3.9 → 7.6 MB). Each family adds Medium and SemiBold from
+  the same Google Fonts files as its Regular and Bold (for the
+  reserved-name families the shipped Regular and Bold are
+  byte-identical to them); reserved-name families stay as published,
+  the rest are subset (D-55). Titles worded to fit one line at 200 %:
+  Licences (the About row keeps "Open-source licences"), Import
+  setlist, Reset settings?, Custom size, Customize, and the licence
+  texts SIL OFL 1.1 and Apache 2.0 (the rows keep the full names).
+  Still shortened with … at 200 % in every proposal, left for later:
+  the Favourites tab and the Search hint. An app-wide text size
+  setting comes after this round, on these roles. The pictures'
+  branch `samples/text-round` is kept, never merged; the repository
+  is to become private, so the owner asked that nothing be deleted.
+  Test: `SheetTitleBarTest` checks the title starts at the sheet's
+  start, or just after the ←, in every style.

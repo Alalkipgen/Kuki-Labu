@@ -249,7 +249,7 @@ class SettingsScreenTest {
         const val HAPTICS = "Haptic feedback"
         const val READING_GROUP = "READING"
         const val OLD_RESET_CAPTION = "Theme, font and reading settings"
-        const val CUSTOMIZER_TITLE = "Style Customizer"
+        const val CUSTOMIZER_TITLE = "Customize"
         const val TEXT_SPACING = "Text & spacing"
         const val LINE_SPACING = "Line spacing"
         const val AUTO_SCROLL = "Auto-scroll"
@@ -262,7 +262,7 @@ class SettingsScreenTest {
         const val LICENCES = "Open-source licences"
         const val READ_LICENCE = "Read licence"
         const val OFL_HEADING = "SIL OPEN FONT LICENSE Version 1.1"
-        const val BACK_TO_LIST = "Back to Open-source licences"
+        const val BACK_TO_LIST = "Back to Licences"
         const val BACK_TO_ABOUT = "Back to About"
         const val SOURCE_CODE = "Source code on GitHub"
     }

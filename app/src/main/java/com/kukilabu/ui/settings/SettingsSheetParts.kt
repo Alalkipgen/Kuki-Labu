@@ -51,7 +51,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -60,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.styleSheetColor
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
@@ -168,14 +168,10 @@ internal fun SheetButton(
         // instead of being cut off.
         BasicText(
             text = text,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = tint,
-            ),
+            style = AppType.button.copy(color = tint),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            autoSize = TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 17.sp, stepSize = 0.5.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 16.sp, stepSize = 0.5.sp),
         )
     }
 }
@@ -234,8 +230,7 @@ internal fun SheetCardDivider(start: Dp = 0.dp) {
 internal fun SheetLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 19.sp,
-        fontWeight = FontWeight.Bold,
+        style = AppType.section,
         color = MaterialTheme.colorScheme.onSurface,
         modifier = modifier.semantics { heading() },
     )
@@ -246,9 +241,7 @@ internal fun SheetLabel(text: String, modifier: Modifier = Modifier) {
 internal fun SheetCaps(text: String, modifier: Modifier = Modifier, accent: Boolean = false) {
     Text(
         text = text.uppercase(),
-        fontSize = 12.5.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.sp,
+        style = AppType.caps,
         color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.semantics { heading() },
     )
@@ -328,7 +321,7 @@ internal fun SoftPill(
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = text, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = primary, maxLines = 1)
+        Text(text = text, style = AppType.button, color = primary, maxLines = 1)
     }
 }
 
@@ -372,8 +365,7 @@ internal fun ExpandableRow(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        fontSize = 16.5.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = AppType.rowTitleStrong,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
