@@ -308,13 +308,13 @@ internal fun AutoScrollSheet(
             Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
                 Text(
                     AutoScrollMath.formatDuration(min),
-                    style = AppType.supporting,
+                    style = AppType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     AutoScrollMath.formatDuration(max),
-                    style = AppType.supporting,
+                    style = AppType.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

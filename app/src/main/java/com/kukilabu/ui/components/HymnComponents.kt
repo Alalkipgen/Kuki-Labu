@@ -695,8 +695,7 @@ fun StyledValuePill(
     ) {
         Text(
             text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.smallLabel,
             fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
             color = style.badgeText,
             maxLines = 1,
@@ -745,7 +744,7 @@ fun StyledBookTagChip(
 fun AppEmptyState(message: String, modifier: Modifier = Modifier) {
     Text(
         text = message,
-        style = MaterialTheme.typography.bodyLarge,
+        style = AppType.body,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.padding(top = 24.dp),
     )

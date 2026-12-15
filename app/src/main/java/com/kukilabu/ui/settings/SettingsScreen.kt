@@ -61,10 +61,8 @@ import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.data.prefs.SettingsSnapshot
 import com.kukilabu.ui.components.UndoSnackbar
 import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -211,7 +209,7 @@ fun SettingsScreen(
                                 Text(
                                     text = "Aa",
                                     fontFamily = fontFamilyFor(settings.fontPreset),
-                                    fontSize = 17.sp,
+                                    fontSize = with(LocalDensity.current) { AaTileGlyphSize.toSp() },
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -496,7 +494,7 @@ private fun SettingsRow(
 }
 
 /**
- * A row's title and value (D-52), measured rather than squeezed: when
+ * A row's title and value (see docs/DECISIONS.md), measured rather than squeezed: when
  * "title + 12 dp + value" fits the width they share one line, value at
  * the end; when not, the value moves under the title (14 sp) and the
  * title wraps at word breaks, so no word is ever cut in the middle
@@ -506,13 +504,12 @@ private fun SettingsRow(
 private fun SettingsRowText(title: String, value: String?, modifier: Modifier = Modifier) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val base = LocalTextStyle.current
-    val titleStyle = base.merge(RowTitleStyle)
+    val titleStyle = AppType.rowTitle
     if (value == null) {
         Text(text = title, style = titleStyle, color = onSurface, modifier = modifier)
         return
     }
-    val valueStyle = base.merge(RowValueStyle)
+    val valueStyle = AppType.rowTitle
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
@@ -532,16 +529,16 @@ private fun SettingsRowText(title: String, value: String?, modifier: Modifier = 
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(text = title, style = titleStyle, color = onSurface)
-                Text(text = value, style = base.merge(RowStackedValueStyle), color = muted)
+                Text(text = value, style = AppType.supporting, color = muted)
             }
         }
     }
 }
 
-private val RowTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp)
-private val RowValueStyle = TextStyle(fontSize = 16.sp)
-private val RowStackedValueStyle = TextStyle(fontSize = 14.sp, lineHeight = 20.sp)
 private val RowValueGap = 12.dp
+
+/** The Font row's "Aa": fixed like the other rows' icons, so it stays inside its tile at any font size. */
+private val AaTileGlyphSize = 17.dp
 
 /** A switch row; the whole row toggles, and TalkBack reads it as one switch. */
 @Composable
@@ -675,7 +672,7 @@ private fun FontSheet(
                     Text(
                         text = preset.label,
                         fontFamily = fontFamilyFor(preset),
-                        fontSize = 17.sp,
+                        style = AppType.rowTitle,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -915,9 +912,7 @@ private fun UiStylePreviewCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = preset.label,
-                        fontSize = 12.5.sp,
-                        lineHeight = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppType.smallLabel,
                         color = preview.colors.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -925,7 +920,7 @@ private fun UiStylePreviewCard(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = preset.subtitle,
-                        fontSize = 11.sp,
+                        style = AppType.caption,
                         color = preview.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
