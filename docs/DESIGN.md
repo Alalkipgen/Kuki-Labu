@@ -112,7 +112,7 @@ a setlist, prev/next follow the setlist's play order instead.
   auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
   same keypad sheet, on this book with every book a tab or a swipe
-  away (D-67; "No hymn 600" when missing; TalkBack
+  away, in the Library's order (D-67, D-84; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
   all of it; sheets are opaque): text size A− / A+, line spacing

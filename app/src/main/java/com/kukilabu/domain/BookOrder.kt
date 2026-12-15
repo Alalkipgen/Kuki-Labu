@@ -3,8 +3,10 @@ package com.kukilabu.domain
 import com.kukilabu.domain.model.BookInfo
 
 /**
- * The order the book bar uses on Search and Saved: Houbungla,
- * Ladeilhen, Lachom, then any other book by title.
+ * The books' order everywhere — the Library, the keypad (from the
+ * Library or the lyrics page), Search and Saved: Houbungla, Ladeilhen,
+ * Lachom, then any other book by title. The repository hands the books
+ * out in it.
  */
 object BookOrder {
     private val leading = listOf("houbung", "ladeilhen", "lachom")

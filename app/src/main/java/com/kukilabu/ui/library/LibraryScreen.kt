@@ -68,7 +68,6 @@ import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.DailyHymn
 import com.kukilabu.domain.TitleCase
-import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppEmptyState
 import com.kukilabu.ui.components.CategoryPager
@@ -90,20 +89,6 @@ import com.kukilabu.ui.theme.styleCardShape
 import java.util.Calendar
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
-
-private fun orderedBooks(books: List<BookInfo>): List<BookInfo> {
-    fun rank(b: BookInfo): Int {
-        val key = b.id.lowercase()
-        val title = b.title.lowercase()
-        return when {
-            key.startsWith("houbung") || title.startsWith("houbung") -> 0
-            key.startsWith("ladeilhen") || title.startsWith("ladeilhen") -> 1
-            key.startsWith("lachom") || title.startsWith("lachom") -> 2
-            else -> 3
-        }
-    }
-    return books.sortedWith(compareBy<BookInfo> { rank(it) }.thenBy { it.title.lowercase() })
-}
 
 
 /** Saves each book × order's scroll position as flat (key, index, offset) triples. */
@@ -130,7 +115,7 @@ fun LibraryScreen(
 ) {
     // null = the books are still loading (no flash of "no books" then).
     val rawBooks by container.repository.books().collectAsState(initial = null)
-    val books = remember(rawBooks) { orderedBooks(rawBooks.orEmpty()) }
+    val books = rawBooks.orEmpty()
     val bookIds = remember(books) { books.map { it.id } }
     val variants = LocalUiVariants.current
 

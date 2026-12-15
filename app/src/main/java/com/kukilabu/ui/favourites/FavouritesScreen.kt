@@ -73,7 +73,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
-import com.kukilabu.domain.BookOrder
 import com.kukilabu.domain.HistoryDay
 import com.kukilabu.domain.HistoryDays
 import com.kukilabu.domain.TitleCase
@@ -117,7 +116,6 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
 
     /** The books in chip order: Houbungla, Ladeilhen, Lachom, then the rest. */
     val books: StateFlow<List<BookInfo>> = container.repository.books()
-        .map { BookOrder.sorted(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
@@ -128,7 +126,7 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
     @OptIn(ExperimentalCoroutinesApi::class)
     val favourites: StateFlow<List<EntryRow>?> = combine(
         container.repository.favouriteKeys(),
-        container.repository.books().map { BookOrder.sorted(it) },
+        container.repository.books(),
     ) { keys, books ->
         val order = books.withIndex().associate { (i, book) -> book.id to i }
         keys.sortedWith(compareBy<EntryKey>({ order[it.bookId] ?: Int.MAX_VALUE }, { it.number }))

@@ -15,6 +15,7 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
+import com.kukilabu.domain.BookOrder
 import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.EntryRows
 import com.kukilabu.domain.NoSpaceSearch
@@ -124,8 +125,9 @@ class HymnRepository(
             "${contentHash ?: "v$dataVersion"}:$INDEX_FORMAT"
     }
 
+    /** Every book in the order every book bar shows them: Houbungla, Ladeilhen, Lachom, then the rest. */
     fun books(): Flow<List<BookInfo>> = hymnDb.hymns().books().map { list ->
-        list.map { BookInfo(it.id, it.title, it.edition, it.rightsStatus, it.hymnCount) }
+        BookOrder.sorted(list.map { BookInfo(it.id, it.title, it.edition, it.rightsStatus, it.hymnCount) })
     }
 
     fun hymnsInBook(bookId: String): Flow<List<HymnSummary>> =
