@@ -64,6 +64,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.BadgeKind
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
@@ -253,8 +254,8 @@ fun rememberHymnNumberWidth(maxNumber: Int): Dp {
 }
 
 private val HymnNumberTextStyle = TextStyle(
-    fontSize = 16.5.sp,
-    fontWeight = FontWeight.SemiBold,
+    fontSize = 16.sp,
+    fontWeight = FontWeight.Medium,
     fontFeatureSettings = "tnum",
 )
 
@@ -332,11 +333,8 @@ fun HymnPanelRow(
         }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
+            style = AppType.rowTitle.copy(
                 fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.SemiBold else FontWeight.Normal,
-                letterSpacing = (-0.1).sp,
             ),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = maxLines,
@@ -722,8 +720,8 @@ fun StyledBookTagChip(
     ) {
         Text(
             text = text,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
             color = if (style.badgeBg == Color.Transparent) MaterialTheme.colorScheme.onSurfaceVariant else style.badgeText,
             maxLines = 1,
         )

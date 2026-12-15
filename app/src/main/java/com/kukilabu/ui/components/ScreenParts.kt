@@ -156,9 +156,8 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = label,
-            fontSize = 15.5.sp,
-            fontWeight = FontWeight.Medium,
+            text = label.uppercase(),
+            style = AppType.caps,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -173,8 +172,7 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
         ) {
             Text(
                 text = count.toString(),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppType.caption.copy(fontWeight = FontWeight.Medium),
                 color = accent,
                 maxLines = 1,
             )
@@ -231,7 +229,7 @@ fun PanelListRow(
     )
 }
 
-private val PanelNumberStyle = TextStyle(fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
+private val PanelNumberStyle = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
 
 /** The hymn number column of a panel row, in the accent colour. */
 @Composable
@@ -340,7 +338,7 @@ fun UndoSnackbar(
     ) {
         Text(
             text = message,
-            fontSize = 15.sp,
+            style = AppType.supporting,
             color = fg,
             modifier = Modifier.weight(1f).padding(vertical = 8.dp),
         )
@@ -503,8 +501,7 @@ fun EmptyStateCard(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = body,
-                fontSize = 15.5.sp,
-                lineHeight = 22.sp,
+                style = AppType.body,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )

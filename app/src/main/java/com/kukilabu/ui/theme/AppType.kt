@@ -8,6 +8,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
+ * SAMPLES ONLY (text check, never merge): which proposal the pictures
+ * show — "A" (recommended) or "B" (the alternative where there is a
+ * choice). The screenshot tour sets it from the `tourVariant` argument.
+ */
+object TextCheckSample {
+    @Volatile
+    var variant: String = "A"
+    val b: Boolean get() = variant == "B"
+}
+
+/**
  * The app's text roles (D-78, Material 3 sizes and weights): titles
  * SemiBold, buttons Medium, body Regular. Every role carries the font
  * the user picked, so a font change reaches the titles too; every font
@@ -48,6 +59,26 @@ object AppType {
     val rowTitleStrong: TextStyle
         @Composable @ReadOnlyComposable
         get() = role(16f, 22f, FontWeight.Medium)
+
+    /** Paragraphs and messages: an empty state's text, "No matches…". */
+    val body: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(16f, 24f, FontWeight.Normal)
+
+    /** A row's second line, a note, a tip, a caption under a control. */
+    val supporting: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(14f, 20f, FontWeight.Normal)
+
+    /** Chips, small buttons, value bubbles, counts, a card's label. */
+    val label: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(14f, 20f, FontWeight.Medium)
+
+    /** Small print: a footnote, the ends of a slider. */
+    val caption: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(12f, 16f, FontWeight.Normal)
 
     @Composable
     @ReadOnlyComposable

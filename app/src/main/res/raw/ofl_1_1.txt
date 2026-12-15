@@ -1,10 +1,7 @@
 Fonts in Kuki Labu
 ==================
 
-Kuki Labu carries 21 font families. Each one is licensed under the SIL Open Font License, Version 1.1; the licence is copied in full below the list, and is also available with a FAQ at https://openfontlicense.org
-
-Noto Sans
-  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Kuki Labu carries 20 font families. Each one is licensed under the SIL Open Font License, Version 1.1; the licence is copied in full below the list, and is also available with a FAQ at https://openfontlicense.org
 
 DM Sans
   Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)

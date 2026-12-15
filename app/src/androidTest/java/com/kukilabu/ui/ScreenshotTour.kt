@@ -1,5 +1,6 @@
 package com.kukilabu.ui
 
+import com.kukilabu.ui.theme.TextCheckSample
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -93,6 +94,8 @@ class ScreenshotTour {
                 assumeTrue("Screenshot tour: run with -e tour true", arguments.getString("tour") == "true")
                 shell("mkdir -p $dir")
                 runBlocking {
+                    // SAMPLES ONLY (text check): the proposal to show, A or B.
+                    TextCheckSample.variant = arguments.getString("tourVariant")?.takeIf { it.isNotBlank() } ?: "A"
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
                     container.settingsStore.setUiStyle(style?.let { UiStyle.valueOf(it) } ?: UiStyle.LIQUID_GLASS)
                     container.awaitStartupImport()
@@ -361,13 +364,13 @@ class ScreenshotTour {
         await(hasText("Recently opened"))
         shot("12a_search_recent")
         search("pathen")
-        await(hasText("In lyrics", substring = true))
+        await(hasText("In lyrics", substring = true, ignoreCase = true))
         shot("12b_search_results")
         tap(hasText(OTHER_BOOK) and isSelectable())
         shot("12c_search_results_ladeilhen")
         tap(hasText("All") and isSelectable())
         search("93")
-        await(hasText("Hymn number", substring = true))
+        await(hasText("Hymn number", substring = true, ignoreCase = true))
         shot("12d_search_number")
         search("halelujah")
         await(hasText("Did you mean", substring = true))

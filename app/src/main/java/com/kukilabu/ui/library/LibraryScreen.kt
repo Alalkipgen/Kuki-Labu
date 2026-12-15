@@ -372,6 +372,12 @@ internal fun ContinueCard(
     } else {
         stringResource(R.string.library_continue, hymn.number)
     }
+    // When the book's name does not fit (large text), the book bar's short
+    // name stands in (HBL, LDL, LCM); TalkBack still reads the full label.
+    val shortLabel = bookTitle?.let {
+        stringResource(R.string.library_continue_book, BookShortName.of(hymn.bookId, it), hymn.number)
+    }
+    var useShort by remember(label) { mutableStateOf(false) }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -399,17 +405,17 @@ internal fun ContinueCard(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = label,
-                fontSize = 13.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = if (useShort && shortLabel != null) shortLabel else label,
+                style = AppType.label,
                 color = accent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (it.hasVisualOverflow && shortLabel != null) useShort = true },
+                modifier = Modifier.semantics { contentDescription = label },
             )
             Text(
                 text = remember(hymn.title) { TitleCase.display(hymn.title) },
-                fontSize = 18.5.sp,
-                lineHeight = 23.sp,
+                style = AppType.section,
                 fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
@@ -649,7 +655,7 @@ private fun DailyHymnHeroCard(
                             }
                             Text(
                                 text = microLabel,
-                                fontSize = 10.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 0.9.sp,
                                 fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,

@@ -63,6 +63,7 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.PlayButtonStyle
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -264,7 +265,7 @@ private fun DockCaption(template: Int, value: String) {
     }
     Text(
         text = annotated,
-        fontSize = 14.5.sp,
+        style = AppType.supporting,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -464,15 +465,15 @@ private fun StepButton(value: String, hint: String, description: String, enabled
             text = value,
             fontSize = 15.sp,
             lineHeight = 16.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
         Text(
             text = hint,
-            fontSize = 10.5.sp,
-            lineHeight = 11.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 11.sp,
+            lineHeight = 12.sp,
+            fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
@@ -506,8 +507,7 @@ private fun NeighbourButton(text: String, description: String, enabled: Boolean,
     ) {
         Text(
             text = text,
-            fontSize = 16.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.button,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -591,8 +591,7 @@ private fun PlayPill(
         Spacer(Modifier.width(6.dp))
         Text(
             text = label,
-            fontSize = 16.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.button,
             color = content,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

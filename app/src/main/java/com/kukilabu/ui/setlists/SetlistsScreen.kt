@@ -300,8 +300,7 @@ private fun SetlistCard(
                 Spacer(Modifier.size(2.dp))
                 Text(
                     text = if (firstTitles.isEmpty()) count else stringResource(R.string.setlist_card_summary, count, firstTitles),
-                    fontSize = 13.5.sp,
-                    lineHeight = 18.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -498,7 +497,7 @@ fun SetlistDetailContent(
                     val count = keys?.size ?: setlist?.entryCount ?: 0
                     Text(
                         text = pluralStringResource(R.plurals.setlist_hymn_count, count, count),
-                        fontSize = 15.sp,
+                        style = AppType.supporting,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -517,8 +516,7 @@ fun SetlistDetailContent(
             item(key = "empty") {
                 Text(
                     text = stringResource(R.string.setlist_entries_empty),
-                    fontSize = 15.5.sp,
-                    lineHeight = 22.sp,
+                    style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 8.dp),
                 )
@@ -672,7 +670,7 @@ private fun SetlistEntryRow(
                 .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = (index + 1).toString(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = accent)
+            Text(text = (index + 1).toString(), style = AppType.caption.copy(fontWeight = FontWeight.Medium), color = accent)
         }
         Spacer(Modifier.width(10.dp))
         PanelRowNumber(row.key.number, numberWidth)
@@ -680,16 +678,14 @@ private fun SetlistEntryRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = name,
-                fontSize = 16.sp,
-                lineHeight = 21.sp,
+                style = AppType.rowTitle,
                 color = if (title != null) MaterialTheme.colorScheme.onSurface else muted,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = bookTitle,
-                fontSize = 13.5.sp,
-                lineHeight = 18.sp,
+                style = AppType.supporting,
                 color = muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -3,6 +3,7 @@ package com.kukilabu.ui.reader
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,10 +79,12 @@ import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.settings.DelayOptions
 import com.kukilabu.ui.settings.delayLabel
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
+import com.kukilabu.ui.theme.TextCheckSample
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -249,7 +252,7 @@ internal fun ReadingSheet(
 
             // This hymn's own auto-scroll time: −10s / +10s or the slider
             // (saved when let go), and back to the Settings default.
-            val hymnTimeLabel = stringResource(R.string.reader_autoscroll_this_hymn)
+            val hymnTimeLabel = stringResource(if (TextCheckSample.b) R.string.reader_autoscroll_this_hymn_b else R.string.reader_autoscroll_this_hymn)
             val durationText = AutoScrollMath.formatDuration(durationDraft)
             Row(Modifier.padding(top = 22.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 SectionLabel(hymnTimeLabel, Modifier.weight(1f))
@@ -319,8 +322,7 @@ internal fun ReadingSheet(
                         R.string.reader_autoscroll_reset,
                         AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
                     ),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.button,
                     color = primary,
                 )
             }
@@ -359,9 +361,7 @@ internal fun ReadingSheet(
             )
             Text(
                 text = stringResource(R.string.reader_look).uppercase(),
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.75.sp,
+                style = AppType.caps,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .padding(top = 16.dp)
@@ -383,8 +383,7 @@ internal fun ReadingSheet(
                 SectionLabel(stringResource(R.string.reader_background), Modifier.weight(1f))
                 Text(
                     text = stringResource(BackgroundNames[bgIndex]),
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.rowTitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -442,9 +441,7 @@ internal fun MoreSheet(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        fontSize = 18.sp,
-                        lineHeight = 23.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppType.section,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -452,7 +449,7 @@ internal fun MoreSheet(
                     if (bookTitle != null) {
                         Text(
                             text = bookTitle,
-                            fontSize = 15.sp,
+                            style = AppType.supporting,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                         )
@@ -506,7 +503,7 @@ internal fun MoreSheet(
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = stringResource(R.string.reader_tip_long_press),
-                    fontSize = 14.5.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -538,8 +535,7 @@ private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChan
         Spacer(Modifier.width(12.dp))
         Text(
             text = label,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.rowTitle,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
@@ -551,8 +547,7 @@ private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChan
 private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 17.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = AppType.section,
         color = MaterialTheme.colorScheme.onSurface,
         modifier = modifier,
     )
@@ -569,7 +564,7 @@ private fun ValueChip(text: String) {
             .padding(horizontal = 12.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Text(text, style = AppType.button, color = MaterialTheme.colorScheme.primary, maxLines = 1)
     }
 }
 
@@ -606,8 +601,7 @@ private fun StepPill(
     ) {
         Text(
             text = text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.button,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -619,8 +613,7 @@ private fun StepPill(
 private fun HintText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 13.5.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = AppType.supporting,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,
     )
@@ -656,8 +649,7 @@ private fun ActionRow(icon: ImageVector, label: String, description: String, onC
         Spacer(Modifier.width(14.dp))
         Text(
             text = label,
-            fontSize = 16.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.rowTitleStrong,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
@@ -706,10 +698,13 @@ private fun RowScope.ThemeCard(theme: ReaderTheme, selected: Boolean, onClick: (
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(theme.label),
-            fontSize = 14.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.label,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
+            softWrap = false,
+            // A tile is a quarter of the sheet: at large font sizes the
+            // name shrinks to fit rather than being cut ("Sepi…").
+            autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp),
         )
     }
 }
@@ -774,8 +769,7 @@ internal fun RowScope.ActionTile(icon: ImageVector, label: String, description: 
         Spacer(Modifier.height(8.dp))
         Text(
             text = label,
-            fontSize = 13.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.label,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

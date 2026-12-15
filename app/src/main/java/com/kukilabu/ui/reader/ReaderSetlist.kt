@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.model.EntryKey
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 
 /**
@@ -65,8 +66,7 @@ internal fun SetlistBanner(
         Spacer(Modifier.width(10.dp))
         Text(
             text = stringResource(R.string.reader_setlist_position, name, position, total),
-            fontSize = 15.5.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppType.label,
             color = accentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -84,8 +84,7 @@ internal fun SetlistBanner(
         ) {
             Text(
                 text = stringResource(R.string.reader_setlist_exit),
-                fontSize = 14.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppType.label,
                 color = textColor,
             )
         }
@@ -144,9 +143,7 @@ internal fun SetlistNextCard(
             if (overline != null) {
                 Text(
                     text = overline.uppercase(),
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.2.sp,
+                    style = AppType.caps,
                     color = metaColor,
                 )
             }
@@ -154,23 +151,21 @@ internal fun SetlistNextCard(
                 if (number != null) {
                     Text(
                         text = number.toString(),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppType.section,
                         color = accentColor,
                     )
                     Spacer(Modifier.width(6.dp))
                 }
                 Text(
                     text = title,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.section,
                     color = textColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             if (meta.isNotEmpty()) {
-                Text(text = meta, fontSize = 14.sp, color = metaColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = meta, style = AppType.supporting, color = metaColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.width(10.dp))
@@ -183,7 +178,7 @@ internal fun SetlistNextCard(
                 .padding(start = 20.dp, end = if (showChevron) 12.dp else 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = action, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = onAccent)
+            Text(text = action, style = AppType.button, color = onAccent)
             if (showChevron) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,

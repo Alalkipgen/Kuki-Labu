@@ -100,7 +100,7 @@ internal fun AddToSetlistSheet(
             if (setlists.isEmpty()) {
                 Text(
                     text = stringResource(R.string.setlists_empty_title),
-                    fontSize = 15.5.sp,
+                    style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 12.dp),
                 )
@@ -141,13 +141,12 @@ internal fun AddToSetlistSheet(
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     text = setlist.name,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    style = AppType.rowTitleStrong,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
-                                Text(text = count, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = count, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Icon(
                                 imageVector = Icons.Outlined.AddCircleOutline,
@@ -207,8 +206,7 @@ internal fun VerseSheet(
             section.lines.forEach { line ->
                 Text(
                     text = line,
-                    fontSize = 16.sp,
-                    lineHeight = 23.sp,
+                    style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -301,8 +299,7 @@ internal fun LyricCardSheet(
                     ) { color ->
                         Text(
                             text = part.label,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            style = AppType.label,
                             color = color,
                             maxLines = 1,
                         )
@@ -339,9 +336,9 @@ internal fun LyricCardSheet(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             AspectGlyph(option, color)
                             Spacer(Modifier.width(6.dp))
-                            Text(option.shortLabel, fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
+                            Text(option.shortLabel, style = AppType.label, color = color, maxLines = 1)
                             Spacer(Modifier.width(4.dp))
-                            Text(name, fontSize = 13.sp, color = color.copy(alpha = 0.8f), maxLines = 1)
+                            Text(name, style = AppType.caption, color = color.copy(alpha = 0.8f), maxLines = 1)
                         }
                     }
                 }
@@ -438,10 +435,10 @@ private fun CardLabel(text: String, value: String? = null) {
         modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+        Text(text, style = AppType.section, color = MaterialTheme.colorScheme.onSurface)
         if (value != null) {
             Spacer(Modifier.width(8.dp))
-            Text(value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -510,8 +507,7 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
         Spacer(Modifier.height(4.dp))
         Text(
             text = option.label,
-            fontSize = 13.5.sp,
-            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+            style = AppType.label,
             color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )

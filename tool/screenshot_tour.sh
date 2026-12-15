@@ -51,6 +51,8 @@ for scale in $FONT_SCALES; do
   adb shell settings put system font_scale "$scale"
   args=("$RUNNER.class=com.kukilabu.ui.ScreenshotTour" "$RUNNER.tour=true" "$RUNNER.tourLabel=$label")
   if [[ -n "$TOUR_STYLE" ]]; then args+=("$RUNNER.tourStyle=$TOUR_STYLE"); fi
+  # SAMPLES ONLY (text check): the proposal to show (A or B).
+  if [[ "${TOUR_VARIANT:-}" =~ ^[A-Z]$ ]]; then args+=("$RUNNER.tourVariant=$TOUR_VARIANT"); fi
   ./gradlew connectedDebugAndroidTest "${args[@]}" || status=1
   # The next run replaces the test results, so keep each scale's.
   mkdir -p "$OUT/results-$label"

@@ -35,7 +35,9 @@
 
     <!-- Search -->
     <string name="search_title">Search</string>
-    <string name="search_hint">Number, title or lyric line</string>
+    <string name="search_hint">Search hymns</string>
+    <!-- SAMPLES ONLY: proposal B of the search hint. -->
+    <string name="search_hint_b">Number, title or lyrics</string>
     <string name="search_start_hint">Type a number, a title, or any lyric line to search.</string>
     <string name="search_no_matches">No matches. Check the spelling, or try a shorter phrase.</string>
     <string name="search_did_you_mean">Did you mean “%1$s”?</string>
@@ -107,7 +109,7 @@
     <string name="settings_check_updates">Check for updates</string>
     <string name="settings_reset">Reset to default</string>
     <string name="settings_reset_confirm_title">Reset settings?</string>
-    <string name="settings_reset_confirm_body">Theme, font, haptic feedback, reading and auto-scroll settings go back to default. Your favourites, setlists and history stay.</string>
+    <string name="settings_reset_confirm_body">Every setting goes back to its default. Your favourites, setlists and history stay.</string>
     <string name="settings_reset_action">Reset</string>
     <string name="settings_reset_done">Settings reset</string>
     <string name="settings_custom_size_title">Custom size</string>
@@ -141,15 +143,15 @@
     <string name="settings_duration_more">10 seconds more</string>
     <string name="settings_duration_caption">Time to scroll one whole hymn. You can change it per hymn on the lyrics page.</string>
     <string name="settings_delay_caption">Countdown before scrolling starts.</string>
-    <string name="settings_setlist_auto_advance">Next setlist hymn automatically</string>
-    <string name="settings_setlist_auto_advance_caption">In a setlist, when auto-scroll reaches the end, the next hymn opens once the last screen has had its time, and keeps scrolling. Touch the page to stay.</string>
+    <string name="settings_setlist_auto_advance">Next hymn automatically</string>
+    <string name="settings_setlist_auto_advance_caption">In a setlist, when auto-scroll reaches the end, the next hymn opens and keeps scrolling. Touch the page to stay.</string>
     <string name="about_data_version">Data v%1$d</string>
     <string name="about_free">Free</string>
     <string name="about_offline">Offline</string>
     <string name="about_see_book">See book</string>
     <string name="about_see_book_named">See %1$s in the Library</string>
     <string name="about_source_code">Source code on GitHub</string>
-    <string name="about_footnote">Hymn texts: see each book\'s rights in the Library · Typeface: Noto Sans (SIL OFL 1.1)</string>
+    <string name="about_footnote">Hymn texts: see each book\'s rights in the Library.</string>
     <string name="rights_unsettled">Not yet settled</string>
     <string name="licences_title">Open-source licences</string>
     <string name="licences_sheet_title">Licences</string>
@@ -282,8 +284,10 @@
     <string name="reader_autoscroll_slower_short">slower</string>
     <string name="reader_autoscroll_faster">%1$d seconds faster</string>
     <string name="reader_autoscroll_slower">%1$d seconds slower</string>
-    <string name="reader_autoscroll_this_hymn">Auto-scroll · this hymn</string>
-    <string name="reader_autoscroll_reset">Reset to default (%1$s)</string>
+    <string name="reader_autoscroll_this_hymn">Auto-scroll</string>
+    <!-- SAMPLES ONLY: proposal B. -->
+    <string name="reader_autoscroll_this_hymn_b">Scroll time</string>
+    <string name="reader_autoscroll_reset">Reset to %1$s</string>
     <string name="reader_all_hymns">all hymns</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
@@ -300,7 +304,7 @@
     <string name="reader_show_solfa">Show sol-fa</string>
     <string name="reader_show_chords">Show chords</string>
     <string name="reader_show_chords_key">Show chords · Key of %1$s</string>
-    <string name="reader_repeat_chorus">Repeat chorus in full</string>
+    <string name="reader_repeat_chorus">Repeat chorus</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>
     <string name="reader_chorus_fold">Fold chorus</string>
@@ -337,7 +341,7 @@
     <string name="header_roomier">More space</string>
     <string name="header_big_number">Big number</string>
     <string name="customizer_lyrics_header">Lyrics header</string>
-    <string name="customizer_lyrics_header_desc">Where the hymn number, book and sol-fa sit on the lyrics page. Also in the lyrics page › Aa.</string>
+    <string name="customizer_lyrics_header_desc">Where the hymn number, book and sol-fa sit on the lyrics page. Also on the lyrics page › Aa.</string>
     <plurals name="setlist_hymn_count">
         <item quantity="one">%1$d hymn</item>
         <item quantity="other">%1$d hymns</item>

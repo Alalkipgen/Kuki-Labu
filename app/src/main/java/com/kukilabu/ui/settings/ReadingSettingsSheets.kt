@@ -49,6 +49,7 @@ import com.kukilabu.domain.SolfaLine
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.fontFamilyFor
@@ -191,7 +192,6 @@ internal fun TextSpacingSheet(
 
             SheetCaption(
                 text = stringResource(R.string.settings_also_in_reader),
-                center = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 18.dp, bottom = 14.dp),
@@ -224,7 +224,7 @@ internal fun SolfaChip(text: String) {
     ) {
         Icon(LocalAppIcons.current.musicNote, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = primary)
+        Text(text, style = AppType.label, color = primary)
     }
 }
 
@@ -307,13 +307,13 @@ internal fun AutoScrollSheet(
             Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
                 Text(
                     AutoScrollMath.formatDuration(min),
-                    fontSize = 13.5.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     AutoScrollMath.formatDuration(max),
-                    fontSize = 13.5.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -363,8 +363,7 @@ internal fun AutoScrollSheet(
             ) {
                 Text(
                     text = stringResource(R.string.settings_setlist_auto_advance),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.rowTitle,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .weight(1f)

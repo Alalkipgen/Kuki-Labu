@@ -52,7 +52,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -93,10 +92,12 @@ import com.kukilabu.ui.components.ShowAllButton
 import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.components.styleChipShape
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.TextCheckSample
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -517,8 +518,7 @@ private fun SearchPage(
                         ) {
                             Text(
                                 stringResource(R.string.search_did_you_mean, s),
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                style = AppType.button,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
@@ -603,8 +603,8 @@ private fun SearchField(
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (query.isEmpty()) {
                     Text(
-                        text = stringResource(R.string.search_hint),
-                        fontSize = 17.sp,
+                        text = stringResource(if (TextCheckSample.b) R.string.search_hint_b else R.string.search_hint),
+                        style = AppType.rowTitle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -614,7 +614,7 @@ private fun SearchField(
                     value = query,
                     onValueChange = onQueryChange,
                     singleLine = true,
-                    textStyle = TextStyle(fontSize = 17.5.sp, color = MaterialTheme.colorScheme.onSurface),
+                    textStyle = AppType.rowTitle.copy(color = MaterialTheme.colorScheme.onSurface),
                     cursorBrush = SolidColor(accent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { onSearch() }),
@@ -713,15 +713,14 @@ private fun RecentlyOpenedRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = remember(hymn.title) { TitleCase.display(hymn.title) },
-                style = ResultTitleStyle,
+                style = AppType.rowTitle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = bookTitle,
-                fontSize = 13.5.sp,
-                lineHeight = 18.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -729,8 +728,6 @@ private fun RecentlyOpenedRow(
         }
     }
 }
-
-private val ResultTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, letterSpacing = (-0.15).sp)
 
 /** Matched letters in a title: accent and bold. */
 @Composable
@@ -787,15 +784,14 @@ private fun SearchResultRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = ResultTitleStyle,
+                style = AppType.rowTitle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = sub,
-                fontSize = 13.5.sp,
-                lineHeight = 18.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -828,8 +824,7 @@ private fun highlighted(text: String, spans: List<IntRange>, style: SpanStyle): 
 private fun SearchMessage(text: String) {
     Text(
         text = text,
-        fontSize = 15.5.sp,
-        lineHeight = 23.sp,
+        style = AppType.body,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 10.dp, vertical = 20.dp),
     )
@@ -858,7 +853,7 @@ private fun NoSpaceNote() {
         Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(R.string.search_no_space_note),
-            fontSize = 14.sp,
+            style = AppType.supporting,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
