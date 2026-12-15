@@ -170,7 +170,7 @@ fun GroupHeader(label: String, count: Int, spokenLabel: String, modifier: Modifi
         ) {
             Text(
                 text = count.toString(),
-                style = AppType.caption.copy(fontWeight = FontWeight.Medium),
+                style = AppType.smallLabel,
                 color = accent,
                 maxLines = 1,
             )

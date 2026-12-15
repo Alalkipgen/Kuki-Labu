@@ -47,6 +47,7 @@ class AppTypeTest {
                     "body" to AppType.body,
                     "supporting" to AppType.supporting,
                     "label" to AppType.label,
+                    "smallLabel" to AppType.smallLabel,
                     "caption" to AppType.caption,
                 )
             }
@@ -69,6 +70,7 @@ class AppTypeTest {
             "body" to m3.bodyLarge,
             "supporting" to m3.bodyMedium,
             "label" to m3.labelLarge,
+            "smallLabel" to m3.labelMedium,
             "caption" to m3.bodySmall,
         )
         assertEquals(expected.keys, roles.keys)
@@ -92,6 +94,7 @@ class AppTypeTest {
             "body" to FontWeight.Normal,
             "supporting" to FontWeight.Normal,
             "label" to FontWeight.Medium,
+            "smallLabel" to FontWeight.Medium,
             "caption" to FontWeight.Normal,
         )
         weights.forEach { (name, weight) ->
