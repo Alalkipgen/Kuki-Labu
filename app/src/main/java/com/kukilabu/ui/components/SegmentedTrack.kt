@@ -213,7 +213,7 @@ fun <T> StyledSegmentedTrack(
                                     lineHeight = if (fixedHeight != null || large) labelSize * 1.2f else TextUnit.Unspecified,
                                     fontWeight = when {
                                         large -> FontWeight.SemiBold
-                                        isSelected || boldLabels -> FontWeight.Bold
+                                        isSelected || boldLabels -> FontWeight.SemiBold
                                         else -> FontWeight.Medium
                                     },
                                     color = if (isSelected) style.pillActiveText else style.pillInactiveText,

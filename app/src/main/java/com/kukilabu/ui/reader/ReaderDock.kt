@@ -259,7 +259,7 @@ private fun DockCaption(template: Int, value: String) {
         buildAnnotatedString {
             append(text)
             val at = text.lastIndexOf(value)
-            if (at >= 0) addStyle(SpanStyle(color = strong, fontWeight = FontWeight.Bold), at, at + value.length)
+            if (at >= 0) addStyle(SpanStyle(color = strong, fontWeight = FontWeight.SemiBold), at, at + value.length)
         }
     }
     Text(
@@ -464,7 +464,7 @@ private fun StepButton(value: String, hint: String, description: String, enabled
             text = value,
             fontSize = 15.sp,
             lineHeight = 16.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -472,7 +472,7 @@ private fun StepButton(value: String, hint: String, description: String, enabled
             text = hint,
             fontSize = 10.5.sp,
             lineHeight = 11.5.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
@@ -507,7 +507,7 @@ private fun NeighbourButton(text: String, description: String, enabled: Boolean,
         Text(
             text = text,
             fontSize = 16.5.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -592,7 +592,7 @@ private fun PlayPill(
         Text(
             text = label,
             fontSize = 16.5.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = content,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

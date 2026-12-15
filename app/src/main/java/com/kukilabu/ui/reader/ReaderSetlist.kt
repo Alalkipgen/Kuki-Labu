@@ -66,7 +66,7 @@ internal fun SetlistBanner(
         Text(
             text = stringResource(R.string.reader_setlist_position, name, position, total),
             fontSize = 15.5.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = accentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -145,7 +145,7 @@ internal fun SetlistNextCard(
                 Text(
                     text = overline.uppercase(),
                     fontSize = 12.5.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.2.sp,
                     color = metaColor,
                 )
@@ -155,7 +155,7 @@ internal fun SetlistNextCard(
                     Text(
                         text = number.toString(),
                         fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = accentColor,
                     )
                     Spacer(Modifier.width(6.dp))
@@ -163,7 +163,7 @@ internal fun SetlistNextCard(
                 Text(
                     text = title,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = textColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -183,7 +183,7 @@ internal fun SetlistNextCard(
                 .padding(start = 20.dp, end = if (showChevron) 12.dp else 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = action, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = onAccent)
+            Text(text = action, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = onAccent)
             if (showChevron) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,

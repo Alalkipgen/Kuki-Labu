@@ -147,7 +147,7 @@ internal fun TextSpacingSheet(
                 Text(
                     "A",
                     fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clearAndSetSemantics { },
                 )
@@ -165,7 +165,7 @@ internal fun TextSpacingSheet(
                 Text(
                     "A",
                     fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clearAndSetSemantics { },
                 )
@@ -224,7 +224,7 @@ internal fun SolfaChip(text: String) {
     ) {
         Icon(LocalAppIcons.current.musicNote, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
-        Text(text, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = primary)
+        Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = primary)
     }
 }
 
@@ -281,7 +281,7 @@ internal fun AutoScrollSheet(
                     text = AutoScrollMath.formatDuration(draft),
                     fontSize = 56.sp,
                     lineHeight = 64.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-1).sp,
                     style = TextStyle(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurface,

@@ -355,7 +355,7 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
         val index = selected.ordinal
         val labelWidth = remember(labels[index], baseStyle, density) {
             with(density) {
-                measurer.measure(labels[index], baseStyle.merge(SavedTabStyle).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+                measurer.measure(labels[index], baseStyle.merge(SavedTabStyle).copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
                     .size.width.toDp()
             }
         }
@@ -390,7 +390,7 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
                     Text(
                         text = labels[i],
                         style = SavedTabStyle,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         color = if (isSelected) accent else muted,
                         maxLines = 1,
                         softWrap = false,

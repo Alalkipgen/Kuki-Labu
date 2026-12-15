@@ -32,7 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The one dialog style: a centred heading, then pill buttons — two equal
+ * The one dialog style: a heading, then pill buttons — two equal
  * halves side by side when the labels fit, stacked full width with the
  * action on top when large text would cut them, one button full width.
  */
@@ -124,7 +124,7 @@ class AppDialogTest {
     private fun px(dp: Dp): Float = with(composeRule.density) { dp.toPx() }
 
     private companion object {
-        const val TITLE = "Reset to default?"
+        const val TITLE = "Reset settings?"
         const val BODY = "Theme and font go back to default."
         const val CANCEL = "Cancel"
         const val RESET = "Reset"
