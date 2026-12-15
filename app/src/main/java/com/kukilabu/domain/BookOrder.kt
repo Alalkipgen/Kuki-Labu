@@ -3,7 +3,7 @@ package com.kukilabu.domain
 import com.kukilabu.domain.model.BookInfo
 
 /**
- * The order the book filter chips use on Search and Saved: Houbungla,
+ * The order the book bar uses on Search and Saved: Houbungla,
  * Ladeilhen, Lachom, then any other book by title.
  */
 object BookOrder {

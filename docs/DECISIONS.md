@@ -1165,3 +1165,24 @@ docs/PLAN.md §2.
   auto-scroll delay in the reading sheets — grow with it, so they
   still match the book bar. Test: `BookBarTest`
   also checks a book's segment is 48 dp tall at the default font size.
+- **D-74 (2026-12-15)** The book bar's labels grow with the phone's
+  font size and go short when they must, the owner's third step 2
+  decision after pictures at 100%, 130% and 200% of capped labels,
+  growing labels that scroll, and growing labels with short names.
+  The labels were capped at 1.15× (D-54) to keep the bar from
+  scrolling, which left them small for the readers who had asked for
+  large text.
+  Now they are 14 sp at any font size and the segments, at least
+  48 dp, grow taller with them. When the full names no longer fit,
+  the selected book keeps its full name and the others go to short
+  names — HBL, LDL, LCM — else every name goes short, and only then
+  does the bar scroll (`BarLabels`). The short names live in
+  `domain/BookShortName` beside `BookOrder`, which already knows the
+  three books; another book gets its title's first three letters
+  until the book data carries a short name of its own. A shortened
+  segment still tells a screen reader the full name. Line spacing and
+  the auto-scroll delay, which share the bar's size, grow the same way
+  without short names. Tests: `BarLabelsTest` (the choice and the
+  names), `BookBarLargeTextTest` (at double font size the bar fits a
+  320 dp phone in every style without scrolling, every segment at
+  least 48 dp and named in full; the labels grow with the font size).

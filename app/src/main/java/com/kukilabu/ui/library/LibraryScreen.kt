@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
+import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.DailyHymn
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
@@ -197,6 +198,7 @@ fun LibraryScreen(
                     labelOf = { it.title },
                     onSelect = { selectedBook = it.id },
                     large = true,
+                    shortLabelOf = { BookShortName.of(it.id, it.title) },
                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
                 )
                 CategoryPager(

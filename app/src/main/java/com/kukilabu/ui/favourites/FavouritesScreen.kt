@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import com.kukilabu.domain.BookShortName
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.theme.panelSegment
 import androidx.compose.foundation.layout.Arrangement
@@ -733,6 +734,7 @@ private fun BookBar(books: List<BookInfo>, selected: String?, onSelect: (String?
         labelOf = { id -> if (id == null) allLabel else titles[id] ?: id },
         onSelect = onSelect,
         large = true,
+        shortLabelOf = { id -> if (id == null) allLabel else BookShortName.of(id, titles[id] ?: id) },
         modifier = Modifier
             .padding(start = 14.dp, end = 14.dp, top = 12.dp)
             .semantics { contentDescription = filterLabel },

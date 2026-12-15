@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
@@ -191,6 +192,7 @@ internal fun NumberPadContent(
                 labelOf = { it.title },
                 onSelect = onSelectBook,
                 large = true,
+                shortLabelOf = { BookShortName.of(it.id, it.title) },
             )
         }
 
