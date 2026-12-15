@@ -55,7 +55,7 @@ a setlist, prev/next follow the setlist's play order instead.
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp
   segments, the recommended touch size, in a 52 dp track (D-73),
-  14 sp SemiBold growing with the font size, the segments growing
+  14 sp Medium growing with the font size, the segments growing
   taller with it; at least 6 dp each side of a label. When the full
   names do not fit, the selected book keeps its full name and the
   others go short (HBL, LDL, LCM), else all go short, and only then
@@ -65,7 +65,9 @@ a setlist, prev/next follow the setlist's play order instead.
   on a tab slides there (jumps, with Remove animations on), so the
   tab and the page always agree; up and down stays the list's own
   scroll (D-69). Then a Continue card ("Continue · #93"
-  + title) for the last hymn read; **"All hymns 517"** (18 sp
+  + title; from another book "Continue · Houbungla #93", and when
+  that does not fit the book's short name, "Continue · HBL #93", D-79)
+  for the last hymn read; **"All hymns 517"** (18 sp
   SemiBold, the section role, D-78; the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
   (label capped at 1.15×, D-54); the hymns
   in one grouped panel: each row is the number (accent colour, one
@@ -114,9 +116,9 @@ a setlist, prev/next follow the setlist's play order instead.
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
   all of it; sheets are opaque): text size A− / A+, line spacing
-  1.3× · 1.5× · 1.8×, **Auto-scroll · this hymn** (m:ss, −10s / +10s
+  1.3× · 1.5× · 1.8×, **Auto-scroll** (this hymn's m:ss, −10s / +10s
   and a 0:30–10:00 slider in 10 s steps, saved when released), Start
-  delay (all hymns), "Reset to default (m:ss)", the toggles (Show
+  delay (all hymns), "Reset to m:ss", the toggles (Show
   sol-fa, Show chords · Key of G — only on a hymn with chords, D-64,
   …), then **Look**: header, theme (Light · Dark · Sepia ·
   Aura, app-wide) and page colour (Auto · Sky · Lavender · Cream ·
@@ -132,8 +134,8 @@ a setlist, prev/next follow the setlist's play order instead.
   as well as colour; D-54). When the text repeats it after
   each verse, only the first is in full: the repeats fold to a 48 dp
   band "Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
-  opens in place and folds back with ⌃; Aa › "Repeat chorus in
-  full" shows every repeat in full. The lyrics end with the last
+  opens in place and folds back with ⌃; Aa › "Repeat chorus" shows
+  every repeat in full. The lyrics end with the last
   verse: no source line (D-56; it was "Source: Houbungla, hymn 2",
   D-46); the book and number are in the top bar and each book's
   source is in Settings › About. With Show chords on (off by
@@ -142,7 +144,8 @@ a setlist, prev/next follow the setlist's play order instead.
   the text size over the syllable it falls on; whole words wrap
   together, and TalkBack reads the lyric line, never the chord names
   (D-64). Bottom dock (72 dp,
-  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶;
+  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶ (when
+  large text leaves no room for "Auto", the pill shows ▶ alone, D-79);
   ‹ n / n › name the adjacent **existing** hymn (the setlist's
   neighbours during a run); swipe and edge taps page too. A sideways
   drag moves the page with the finger and the neighbouring hymn
@@ -164,21 +167,26 @@ a setlist, prev/next follow the setlist's play order instead.
   on any tap; the lyrics keep 80 dp clear under their last line, and
   with the top bar gone the book label leads with the number,
   "2 · HOUBUNGLA" (Compact and Roomy; D-54). A setlist run shows
-  "Sunday Service · 2 of 5 · Exit" above the header and, after the
-  source line, "Next in setlist · 7 Title · Houbungla · 3 of 5 ·
-  Next ›" (on the last hymn "Setlist finished · Done"). With
-  Settings › Auto-scroll › Next setlist hymn automatically on (off by
+  "2 of 5 · Sunday Service · Exit" above the header (the place first,
+  so a long name never hides it, D-79) and, after the lyrics, "Next
+  in setlist · 7 Title · 3 of 5 · Houbungla · Next ›" (on the last
+  hymn "Setlist finished · Done"; from 150 % font size Next › sits
+  under the title, which may take two lines). With
+  Settings › Auto-scroll › Next hymn automatically on (off by
   default, D-62), a run that reaches the end counts down on that card
   — "Next in 30 s", as long as one more screen takes at the run's
   pace, 5 s to 2 min — then opens the next hymn, which starts
   auto-scrolling by itself after the usual start delay; a tap on the
   card goes at once, a finger on the page stays. Long-press a
   verse or the chorus for a sheet with its lines and Lyric card ·
-  Share text · Copy. The lyric card sheet's preview is the image
+  Share text · Copy (labels up to two lines). The lyric card sheet's preview is the image
   that will be shared (same renderer, scaled into a 318 dp box);
   below it a chip per section, the eight colours (44 dp dots with
-  names, a 3 dp ring on the chosen one, scrolling sideways), the
-  sizes 4:5 Post · 9:16 Story · 1:1 Square, then Share image. It
+  names, at least 70 dp each and as wide as the name, a 3 dp ring on
+  the chosen one, scrolling sideways), the sizes 4:5 Post · 9:16
+  Story · 1:1 Square (with large text the name, then the outline,
+  steps aside; the chosen size's name is beside "Size"), then Share
+  image. It
   opens with the colour and size of the last shared card (default
   Ocean · 4:5). The card (1080 px wide): number badge 132 px, title
   54 px bold on up to two lines, "BOOK · SECTION" 30 px in the
@@ -186,7 +194,7 @@ a setlist, prev/next follow the setlist's play order instead.
   from 58, never below 34) beside a 9 px accent bar, then a divider,
   the sol-fa pill and a small "Kuki Labu" wordmark (D-47, D-48).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
-  or lyric line") with a round clear button; the book bar All ·
+  or lyrics", 16 sp, whole at 200 %, D-79) with a round clear button; the book bar All ·
   Houbungla · Ladeilhen · Lachom (the Library's, solid accent on the
   selected filter) exactly as wide as the field and the cards, on the
   same 14 dp lines (D-72). Each filter is a page: a sideways swipe
@@ -195,8 +203,9 @@ a setlist, prev/next follow the setlist's play order instead.
   always agree (D-70).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
   **Recently opened** (the last four hymns from History; the book
-  under each title, 13.5 sp muted). Results as
-  you type (debounced 120 ms), grouped under a header with a count —
+  under each title, 14 sp muted). Results as
+  you type (debounced 120 ms), grouped under a header in spaced
+  capitals with a count (D-79) —
   **Hymn number** (a bare number lists that number in every book),
   **In titles**, **In lyrics**, **Writer or composer** and
   **Ignoring spaces** — 25 rows per group, then "Show all N". Title
@@ -205,9 +214,13 @@ a setlist, prev/next follow the setlist's play order instead.
   a did-you-mean suggestion when a close vocabulary word exists
   (D-42).
 - **Saved:** big "Saved" title; underline tabs Favourites |
-  Setlists | History (three equal 50 dp tabs, the selected one
-  accent bold over a 3 dp bar under its label, on a faint divider —
-  D-52; collections were folded into setlists). Each tab is a page:
+  Setlists | History (50 dp tabs, labels 16 sp Medium whether chosen
+  or not, the chosen one in the accent over a 3 dp bar under its
+  label, on a faint divider — D-52; collections were folded into
+  setlists). The tabs share the width equally when the labels fit;
+  at large font sizes each takes its label's width, and when even
+  that is too wide the row scrolls sideways, Material's scrollable
+  tabs, the chosen tab brought into view — never "Favouri…" (D-79). Each tab is a page:
   a sideways swipe below the tabs moves to the next or previous tab
   and the bar follows; a tap still slides there (D-70). Favourites and
   History share the Search panel rows and the same book bar (All ·
@@ -306,13 +319,23 @@ setlist's name, the small title bar shown on scroll) · section 18/24
 sp SemiBold (section headers, a label over a control) · spaced
 capitals 12.5 sp SemiBold, 1 sp apart · button 16/22 sp Medium · a
 row's main line 16 sp Regular, Medium when it names something you
-open (a setlist, a link). Titles sit at the start, never centred.
+open (a setlist, a link) · body 16/24 sp Regular (messages, empty
+states) · supporting 14/20 sp Regular (a row's second line, notes,
+tips, captions under a control) · label 14/20 sp Medium (chips, small
+buttons, value bubbles, counts) · caption 12/16 sp Regular (footnotes,
+slider ends) (D-79). Titles sit at the start, never centred.
 Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
 row names Medium; body Regular. Bold and heavier stay for the hymn
 text on the lyrics page, the hymn number in its top bar, the Brutal
 style and the Style Customizer's own previews. A title is worded to
 fit one line at 200 % font size (Licences, Import setlist, Reset
-settings?, Custom size, Customize).
+settings?, Custom size, Customize). At 200 % no label on a control
+is cut with … (D-79): a label is worded short ("Auto-scroll",
+"Repeat chorus", "Remove", "Next hymn automatically"), a long name
+gives way to its short form (HBL), a tile's label takes two lines,
+an icon's label steps aside (`FitRow`), or a row of tabs scrolls.
+Long content — a hymn title, a setlist's name — may still end in …
+where its row has a fixed height.
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings), line height selectable

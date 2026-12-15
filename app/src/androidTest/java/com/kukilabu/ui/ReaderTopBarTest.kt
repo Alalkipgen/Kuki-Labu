@@ -102,7 +102,7 @@ class ReaderTopBarTest {
         composeRule.onNodeWithContentDescription("Reading settings").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("Text size"), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText("Line spacing"), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText("Auto-scroll · this hymn"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Auto-scroll"), TIMEOUT_MS)
     }
 
     private companion object {

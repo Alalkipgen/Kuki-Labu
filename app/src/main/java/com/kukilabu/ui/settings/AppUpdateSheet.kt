@@ -227,7 +227,7 @@ internal class UpdateActions(
 internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: UpdateActions) {
     Text(
         text = stringResource(R.string.update_installed, installed),
-        fontSize = 15.sp,
+        style = AppType.supporting,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 4.dp),
     )
@@ -463,8 +463,7 @@ private fun StateCard(
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = body,
-                    fontSize = 14.5.sp,
-                    lineHeight = 20.sp,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -488,7 +487,7 @@ private fun NewVersionCard(update: FoundUpdate) {
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(stringResource(R.string.update_new), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                Text(stringResource(R.string.update_new), style = AppType.label, color = Color.White)
             }
             Text(
                 text = update.version.label,
@@ -501,7 +500,7 @@ private fun NewVersionCard(update: FoundUpdate) {
             )
             Text(
                 text = if (date != null) stringResource(R.string.update_size_date, size, date) else size,
-                fontSize = 14.5.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -538,7 +537,7 @@ private fun DownloadCard(update: FoundUpdate, percent: Int) {
             }
             Text(
                 text = stringResource(R.string.update_progress, p, done, total),
-                fontSize = 14.5.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -560,7 +559,7 @@ private fun NoteLine(text: String) {
             Icon(Icons.Rounded.Check, contentDescription = null, tint = primary, modifier = Modifier.size(17.dp))
         }
         Spacer(Modifier.width(12.dp))
-        Text(text, fontSize = 16.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(text, style = AppType.rowTitle, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -581,7 +580,7 @@ private fun InfoRow(icon: ImageVector, text: String) {
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
-        Text(text, fontSize = 14.5.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
