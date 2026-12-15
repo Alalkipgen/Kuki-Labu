@@ -139,6 +139,7 @@ internal fun SettingsSheet(
                 onClose = onCloseRequest ?: close,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             )
+            content(close)
         } else {
             Row(
                 modifier = Modifier
