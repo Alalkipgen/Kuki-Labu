@@ -21,8 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -60,7 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
-import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.panelDividerColor
@@ -70,26 +68,23 @@ import kotlinx.coroutines.launch
 
 /*
  * The pieces every Settings sheet shares (D-49): the sheet itself
- * (28 dp top corners, a 40 dp close button), 54 dp sheet buttons, the
+ * (28 dp top corners, the shared sheet header), 54 dp sheet buttons, the
  * 22 dp inner cards, labels, the round −/+ buttons and the expandable
  * rows of About and Open-source licences.
  */
 
-/** How a Settings sheet's top reads: a plain title, a title with an icon, or no title (the hero sheets). */
+/** A Settings sheet's title, with a ← before it when [onBack] is set (Open-source licences → About). */
 internal data class SheetHeader(
-    val title: String?,
-    val icon: ImageVector? = null,
-    /** Shows a round ← before a centred title (Open-source licences → About). */
+    val title: String,
     val onBack: (() -> Unit)? = null,
     val backDescription: String? = null,
 )
 
 /**
- * A Settings bottom sheet. With a [SheetHeader.title] it has a title row
- * and a close button; without one (About, App updates) the close
- * button floats at the top end over the sheet's own hero header.
- * [content] gets a `close` that slides the sheet away before dismissing.
- * [canDismiss] = false keeps a swipe or a tap outside from closing it.
+ * A Settings bottom sheet with the shared sheet header (a centred
+ * title and a ×, see [SheetTitleBar]). [content] gets a `close` that
+ * slides the sheet away before dismissing. [canDismiss] = false keeps a
+ * swipe or a tap outside from closing it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -110,14 +105,6 @@ internal fun SettingsSheet(
     val close: () -> Unit = {
         scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
     }
-    val closeButton: @Composable () -> Unit = {
-        StyledCircleIconButton(
-            icon = Icons.Rounded.Close,
-            contentDescription = stringResource(R.string.settings_close),
-            onClick = onCloseRequest ?: close,
-            size = 40.dp,
-        )
-    }
     ModalBottomSheet(
         onDismissRequest = { if (dismissAllowed) onDismiss() },
         sheetState = sheetState,
@@ -125,57 +112,15 @@ internal fun SettingsSheet(
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        if (header.title == null) {
-            Box(Modifier.fillMaxWidth()) {
-                Column(Modifier.fillMaxWidth()) { content(close) }
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 16.dp),
-                ) { closeButton() }
-            }
-        } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = if (header.onBack != null) 16.dp else 22.dp, end = 16.dp, bottom = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (header.onBack != null) {
-                    StyledCircleIconButton(
-                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = header.backDescription ?: stringResource(R.string.settings_back),
-                        onClick = header.onBack,
-                        size = 40.dp,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                }
-                if (header.icon != null) {
-                    Icon(
-                        imageVector = header.icon,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(26.dp),
-                    )
-                    Spacer(Modifier.width(10.dp))
-                }
-                Text(
-                    text = header.title,
-                    fontSize = if (header.onBack != null) 22.sp else 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = if (header.onBack != null) TextAlign.Center else TextAlign.Start,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { heading() },
-                )
-                if (header.onBack != null) Spacer(Modifier.width(8.dp))
-                closeButton()
-            }
-            content(close)
-        }
+        SheetTitleBar(
+            title = header.title,
+            closeDescription = stringResource(R.string.settings_close),
+            onClose = onCloseRequest ?: close,
+            onBack = header.onBack,
+            backDescription = header.backDescription ?: stringResource(R.string.settings_back),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
+        content(close)
     }
 }
 

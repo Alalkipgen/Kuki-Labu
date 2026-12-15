@@ -76,7 +76,7 @@ class NumberPadTest {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasTestTag(NUMBER_FAB_TEST_TAG), TIMEOUT_MS)
         composeRule.onNodeWithTag(NUMBER_FAB_TEST_TAG).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Go to hymn number"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Hymn number"), TIMEOUT_MS)
         // The sheet's hymn list for the book arrives asynchronously.
         composeRule.waitUntilExactlyOneExists(hasTestTag(numpadKeyTestTag(1)), TIMEOUT_MS)
     }

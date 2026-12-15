@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -260,7 +259,7 @@ internal fun AutoScrollSheet(
     }
     val durationLabel = stringResource(R.string.settings_default_duration)
     SettingsSheet(
-        header = SheetHeader(stringResource(R.string.settings_autoscroll), icon = Icons.Rounded.Schedule),
+        header = SheetHeader(stringResource(R.string.settings_autoscroll)),
         onDismiss = onDismiss,
     ) { close ->
         Column(

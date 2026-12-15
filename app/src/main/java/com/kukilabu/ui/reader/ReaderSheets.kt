@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.LibraryMusic
@@ -73,7 +72,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
-import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.styleSheetColor
@@ -106,15 +105,16 @@ private enum class ReaderTheme(val label: Int, val uiStyle: UiStyle, val paper: 
 }
 
 /**
- * A reader bottom sheet: a big title and a round close button; [content]
- * gets a `close` that slides the sheet away and then runs its action.
+ * A reader bottom sheet with the shared sheet header (a centred title
+ * and a ×, see [SheetTitleBar]); [content] gets a `close` that slides
+ * the sheet away and then runs its action.
  * With [skipPartiallyExpanded] false a tall sheet opens at half height
  * (the lyrics stay in view) and drags up to full.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReaderSheet(
-    title: String?,
+    title: String,
     onDismiss: () -> Unit,
     skipPartiallyExpanded: Boolean = true,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
@@ -131,34 +131,16 @@ internal fun ReaderSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        if (title != null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 22.dp, end = 16.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = title,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { heading() },
-                )
-                StyledCircleIconButton(
-                    icon = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.reader_close),
-                    onClick = { close {} },
-                    size = 40.dp,
-                )
-            }
-        }
+        SheetTitleBar(
+            title = title,
+            closeDescription = stringResource(R.string.reader_close),
+            onClose = { close {} },
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
         content(close)
     }
 }
@@ -438,7 +420,7 @@ internal fun MoreSheet(
 ) {
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
-    ReaderSheet(title = null, onDismiss = onDismiss) { close ->
+    ReaderSheet(title = stringResource(R.string.reader_more_options), onDismiss = onDismiss) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
