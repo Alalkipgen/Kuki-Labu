@@ -58,6 +58,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import kotlinx.coroutines.Dispatchers
@@ -116,8 +117,7 @@ internal fun AboutSheet(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.app_name),
-                fontSize = 25.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppType.section,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(8.dp))
@@ -232,16 +232,20 @@ private fun AboutChip(text: String, strong: Boolean = false, icon: ImageVector? 
         Text(
             text = text,
             fontSize = 14.sp,
-            fontWeight = if (strong) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (strong) FontWeight.SemiBold else FontWeight.Normal,
             color = if (strong) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
         )
     }
 }
 
-/** A licence text bundled in the app (res/raw), so it reads offline. */
+/**
+ * A licence text bundled in the app (res/raw), so it reads offline. Its
+ * sheet title is the short name, so it fits one line at double font size
+ * (D-78); the rows that open it keep the full name.
+ */
 internal enum class LicenceText(@RawRes val raw: Int, @StringRes val title: Int) {
-    APACHE(R.raw.apache_2_0, R.string.licence_apache),
-    OFL(R.raw.ofl_1_1, R.string.licence_ofl),
+    APACHE(R.raw.apache_2_0, R.string.licence_apache_short),
+    OFL(R.raw.ofl_1_1, R.string.licence_ofl_short),
 }
 
 /** A library the app ships, its copyright line and its licence (all Apache 2.0 today). */
@@ -282,7 +286,7 @@ internal fun LicencesSheet(
     val current = reading
     val header = if (current == null) {
         SheetHeader(
-            title = stringResource(R.string.licences_title),
+            title = stringResource(R.string.licences_sheet_title),
             onBack = onBackToAbout,
             backDescription = stringResource(R.string.licences_back_to_about),
         )
@@ -417,7 +421,7 @@ private fun LicenceLinkRow(title: String, subtitle: String, onClick: () -> Unit)
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Text(title, style = AppType.rowTitleStrong, color = MaterialTheme.colorScheme.onSurface)
             Text(subtitle, fontSize = 13.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Icon(

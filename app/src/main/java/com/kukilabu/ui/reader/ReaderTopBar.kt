@@ -150,7 +150,7 @@ internal fun ReaderTopBar(
                 Text(
                     "Aa",
                     fontSize = with(LocalDensity.current) { AaGlyphSize.toSp() },
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = tint,
                     maxLines = 1,
                     softWrap = false,
@@ -230,7 +230,7 @@ internal fun ReaderTopBar(
                 Text(
                     text = title,
                     fontSize = 15.5.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = textColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -274,7 +274,7 @@ internal fun TopBarNumber(
                 text = number.toString(),
                 fontSize = sizeSp.sp,
                 lineHeight = (sizeSp * 1.1f).sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = accentColor,
                 maxLines = 1,
             )

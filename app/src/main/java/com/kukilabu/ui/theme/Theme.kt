@@ -20,101 +20,141 @@ import com.kukilabu.domain.UiVariantOverrides
 
 private val InterFontFamily = FontFamily(
     Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
     Font(R.font.inter_bold, FontWeight.Bold),
 )
 
 private val PlusJakartaSansFontFamily = FontFamily(
     Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_medium, FontWeight.Medium),
+    Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold),
     Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
 )
 
 private val DmSansFontFamily = FontFamily(
     Font(R.font.dm_sans_regular, FontWeight.Normal),
+    Font(R.font.dm_sans_medium, FontWeight.Medium),
+    Font(R.font.dm_sans_semibold, FontWeight.SemiBold),
     Font(R.font.dm_sans_bold, FontWeight.Bold),
 )
 
 private val RobotoFontFamily = FontFamily(
     Font(R.font.roboto_regular, FontWeight.Normal),
+    Font(R.font.roboto_medium, FontWeight.Medium),
+    Font(R.font.roboto_semibold, FontWeight.SemiBold),
     Font(R.font.roboto_bold, FontWeight.Bold),
 )
 
 private val PoppinsFontFamily = FontFamily(
     Font(R.font.poppins_regular, FontWeight.Normal),
+    Font(R.font.poppins_medium, FontWeight.Medium),
+    Font(R.font.poppins_semibold, FontWeight.SemiBold),
     Font(R.font.poppins_bold, FontWeight.Bold),
 )
 
 private val LoraFontFamily = FontFamily(
     Font(R.font.lora_regular, FontWeight.Normal),
+    Font(R.font.lora_medium, FontWeight.Medium),
+    Font(R.font.lora_semibold, FontWeight.SemiBold),
     Font(R.font.lora_bold, FontWeight.Bold),
 )
 
 private val MerriweatherFontFamily = FontFamily(
     Font(R.font.merriweather_regular, FontWeight.Normal),
+    Font(R.font.merriweather_medium, FontWeight.Medium),
+    Font(R.font.merriweather_semibold, FontWeight.SemiBold),
     Font(R.font.merriweather_bold, FontWeight.Bold),
 )
 
 private val PlayfairDisplayFontFamily = FontFamily(
     Font(R.font.playfair_display_regular, FontWeight.Normal),
+    Font(R.font.playfair_display_medium, FontWeight.Medium),
+    Font(R.font.playfair_display_semibold, FontWeight.SemiBold),
     Font(R.font.playfair_display_bold, FontWeight.Bold),
 )
 
 private val LexendFontFamily = FontFamily(
     Font(R.font.lexend_regular, FontWeight.Normal),
+    Font(R.font.lexend_medium, FontWeight.Medium),
+    Font(R.font.lexend_semibold, FontWeight.SemiBold),
     Font(R.font.lexend_bold, FontWeight.Bold),
 )
 
 private val JetBrainsMonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
+    Font(R.font.jetbrains_mono_medium, FontWeight.Medium),
+    Font(R.font.jetbrains_mono_semibold, FontWeight.SemiBold),
     Font(R.font.jetbrains_mono_bold, FontWeight.Bold),
 )
 
 private val ManropeFontFamily = FontFamily(
     Font(R.font.manrope_regular, FontWeight.Normal),
+    Font(R.font.manrope_medium, FontWeight.Medium),
+    Font(R.font.manrope_semibold, FontWeight.SemiBold),
     Font(R.font.manrope_bold, FontWeight.Bold),
 )
 
 private val SpaceGroteskFontFamily = FontFamily(
     Font(R.font.space_grotesk_regular, FontWeight.Normal),
+    Font(R.font.space_grotesk_medium, FontWeight.Medium),
+    Font(R.font.space_grotesk_semibold, FontWeight.SemiBold),
     Font(R.font.space_grotesk_bold, FontWeight.Bold),
 )
 
 private val OutfitFontFamily = FontFamily(
     Font(R.font.outfit_regular, FontWeight.Normal),
+    Font(R.font.outfit_medium, FontWeight.Medium),
+    Font(R.font.outfit_semibold, FontWeight.SemiBold),
     Font(R.font.outfit_bold, FontWeight.Bold),
 )
 
 private val NunitoFontFamily = FontFamily(
     Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_medium, FontWeight.Medium),
+    Font(R.font.nunito_semibold, FontWeight.SemiBold),
     Font(R.font.nunito_bold, FontWeight.Bold),
 )
 
 private val MontserratFontFamily = FontFamily(
     Font(R.font.montserrat_regular, FontWeight.Normal),
+    Font(R.font.montserrat_medium, FontWeight.Medium),
+    Font(R.font.montserrat_semibold, FontWeight.SemiBold),
     Font(R.font.montserrat_bold, FontWeight.Bold),
 )
 
 private val OpenSansFontFamily = FontFamily(
     Font(R.font.open_sans_regular, FontWeight.Normal),
+    Font(R.font.open_sans_medium, FontWeight.Medium),
+    Font(R.font.open_sans_semibold, FontWeight.SemiBold),
     Font(R.font.open_sans_bold, FontWeight.Bold),
 )
 
 private val SourceSerif4FontFamily = FontFamily(
     Font(R.font.source_serif_4_regular, FontWeight.Normal),
+    Font(R.font.source_serif_4_medium, FontWeight.Medium),
+    Font(R.font.source_serif_4_semibold, FontWeight.SemiBold),
     Font(R.font.source_serif_4_bold, FontWeight.Bold),
 )
 
 private val LibreBaskervilleFontFamily = FontFamily(
     Font(R.font.libre_baskerville_regular, FontWeight.Normal),
+    Font(R.font.libre_baskerville_medium, FontWeight.Medium),
+    Font(R.font.libre_baskerville_semibold, FontWeight.SemiBold),
     Font(R.font.libre_baskerville_bold, FontWeight.Bold),
 )
 
 private val FrauncesFontFamily = FontFamily(
     Font(R.font.fraunces_regular, FontWeight.Normal),
+    Font(R.font.fraunces_medium, FontWeight.Medium),
+    Font(R.font.fraunces_semibold, FontWeight.SemiBold),
     Font(R.font.fraunces_bold, FontWeight.Bold),
 )
 
 private val IbmPlexSansFontFamily = FontFamily(
     Font(R.font.ibm_plex_sans_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_medium, FontWeight.Medium),
+    Font(R.font.ibm_plex_sans_semibold, FontWeight.SemiBold),
     Font(R.font.ibm_plex_sans_bold, FontWeight.Bold),
 )
 

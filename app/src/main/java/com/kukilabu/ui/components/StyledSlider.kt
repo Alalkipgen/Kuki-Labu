@@ -163,7 +163,7 @@ fun StyledSlider(
             Text(
                 text = valueLabel(value),
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onPrimary,
                 maxLines = 1,
                 modifier = Modifier

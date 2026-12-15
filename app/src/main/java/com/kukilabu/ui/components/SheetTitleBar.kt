@@ -27,10 +27,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 
@@ -38,10 +37,10 @@ import com.kukilabu.ui.theme.SurfaceKind
 val SheetIconTouchSize = 48.dp
 
 /**
- * The one header every bottom sheet uses: the title centred in the
- * sheet, 26 sp Bold, wrapping onto more lines rather than being cut,
- * and a × at the end. The start holds a ← when [onBack] is set, else
- * an empty space as wide as the × so the title stays truly centred.
+ * The one header every bottom sheet uses: the title at the start in
+ * the title role ([AppType.title], 22 sp SemiBold, D-78), wrapping onto
+ * more lines rather than being cut, and a × at the end. A ← comes
+ * before the title when [onBack] is set.
  */
 @Composable
 fun SheetTitleBar(
@@ -55,17 +54,12 @@ fun SheetTitleBar(
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null && backDescription != null) {
             SheetIconButton(Icons.AutoMirrored.Rounded.ArrowBack, backDescription, onBack)
-        } else {
-            Spacer(Modifier.size(SheetIconTouchSize))
+            Spacer(Modifier.width(8.dp))
         }
-        Spacer(Modifier.width(8.dp))
         Text(
             text = title,
-            fontSize = 26.sp,
-            lineHeight = 31.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppType.title,
             color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
             modifier = Modifier
                 .weight(1f)
                 .semantics { heading() },

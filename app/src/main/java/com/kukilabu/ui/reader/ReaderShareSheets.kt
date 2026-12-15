@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import com.kukilabu.ui.theme.AppType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
@@ -141,7 +142,7 @@ internal fun AddToSetlistSheet(
                                 Text(
                                     text = setlist.name,
                                     fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -338,7 +339,7 @@ internal fun LyricCardSheet(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             AspectGlyph(option, color)
                             Spacer(Modifier.width(6.dp))
-                            Text(option.shortLabel, fontSize = 15.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1)
+                            Text(option.shortLabel, fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
                             Spacer(Modifier.width(4.dp))
                             Text(name, fontSize = 13.sp, color = color.copy(alpha = 0.8f), maxLines = 1)
                         }
@@ -437,7 +438,7 @@ private fun CardLabel(text: String, value: String? = null) {
         modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
         if (value != null) {
             Spacer(Modifier.width(8.dp))
             Text(value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -510,7 +511,7 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
         Text(
             text = option.label,
             fontSize = 13.5.sp,
-            fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
             color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
@@ -564,8 +565,7 @@ private fun SheetButton(
         }
         Text(
             text = text,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppType.button,
             color = if (filled) Color.White else MaterialTheme.colorScheme.onSurface,
         )
     }

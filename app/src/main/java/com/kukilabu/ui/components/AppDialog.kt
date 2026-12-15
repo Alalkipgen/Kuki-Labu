@@ -12,17 +12,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.styleCardShape
 
 /**
  * The one dialog style: the frosted card ([StyledDialogSurface]) with
- * the title centred, 21 sp Bold, an optional [body] and [content] (a
+ * the title at the start in the title role ([AppType.title], 22 sp
+ * SemiBold, D-78), an optional [body] and [content] (a
  * text field), then pill buttons — [dismissLabel] and the action side
  * by side in two equal halves, or stacked full width with the action on
  * top when large text would cut either label. Without a [dismissLabel]
@@ -44,11 +44,8 @@ fun AppDialog(
     StyledDialogSurface(onDismissRequest = onDismiss) {
         Text(
             text = title,
-            fontSize = 21.sp,
-            lineHeight = 27.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppType.title,
             color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { heading() },

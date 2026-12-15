@@ -32,20 +32,20 @@ a setlist, prev/next follow the setlist's play order instead.
 
 - **Sheets:** every bottom sheet — Go to hymn number, the lyrics
   page's sheets and Settings' — has the same header (D-75): the title
-  centred, 26 sp Bold, a heading that wraps onto more lines rather
-  than being cut; a × at the end, a 40 dp shape filled with the text
-  colour at 10 % around a 24 dp icon in a 48 dp touch target (round;
-  square in Swiss, softly squared in Brutal, cut in Cyber); at the
-  start a ← (Open-source licences) or an empty space as wide as the ×
-  so the title stays centred. No title has an icon. Every sheet has
+  at the start, 22 sp SemiBold (the title role, D-78), a heading that
+  wraps onto more lines rather than being cut; a × at the end, a 40 dp
+  shape filled with the text colour at 10 % around a 24 dp icon in a
+  48 dp touch target (round; square in Swiss, softly squared in
+  Brutal, cut in Cyber); a ← before the title when the sheet goes back
+  to another (Licences → About). No title has an icon. Every sheet has
   28 dp top corners. The × is the only way to close a sheet besides
   a swipe down, a tap outside or Back: no Done, Close or Cancel button
   at the bottom (D-76). Buttons that do something — Open, Check
   again, Try again, Download — stay, full width when alone.
 - **Dialogs:** one style everywhere (D-77) — New setlist, Import,
   the import result, Rename, Delete setlist, Reset to default and
-  Custom text size: the frosted card, the title centred, 21 sp Bold, a
-  heading, then the body and any text field (full width, corners
+  Custom size: the frosted card, the title at the start, 22 sp
+  SemiBold (the title role, D-78), a heading, then the body and any text field (full width, corners
   following the style), then 46 dp pill buttons: Cancel and the action
   in two equal halves, the action filled in the accent, or red for
   Delete and Reset; when large text would cut either label they stack
@@ -65,8 +65,8 @@ a setlist, prev/next follow the setlist's play order instead.
   on a tab slides there (jumps, with Remove animations on), so the
   tab and the page always agree; up and down stays the list's own
   scroll (D-69). Then a Continue card ("Continue · #93"
-  + title) for the last hymn read; **"All hymns 517"** (20 sp bold,
-  the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
+  + title) for the last hymn read; **"All hymns 517"** (18 sp
+  SemiBold, the section role, D-78; the count 16 sp muted) with a compact 38 dp 1–9 | A–Z toggle
   (label capped at 1.15×, D-54); the hymns
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
@@ -246,7 +246,8 @@ a setlist, prev/next follow the setlist's play order instead.
   on; Show sol-fa), App (Check for updates → App updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
   per-book credits with See book, Source code on GitHub,
-  Open-source licences → offline licence texts; import-failure
+  Open-source licences → the Licences sheet and offline licence
+  texts, titled SIL OFL 1.1 and Apache 2.0; import-failure
   message when present). Settings sheets share one style: 28 dp top
   corners, the shared sheet header, 54 dp buttons (two side by side
   at 1 : 1.45) (D-49). Rows measure instead of squeezing: when "title + 12 dp +
@@ -287,15 +288,31 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 4. Tokens
 
-**Type.** Bundled Noto Sans, Regular + Bold (D-23; OFL 1.1, license
-in `docs/licenses/`). One family everywhere — the same letterforms on
-every device instead of each vendor's system font. Thadou text is
-basic Latin, which Noto Sans covers fully. The design owner may swap
-the two TTF files without code changes; `Theme.kt` references
-weights, not a brand. Every bundled font is subset to Latin by
-`tool/subset_fonts.py` (D-55): run it on a new or replaced font
+**Type.** Inter by default; Settings → Font offers 20 bundled
+families, and the one picked draws the whole UI, titles included.
+Every family bundles Regular, Medium, SemiBold and Bold (D-78), so
+each weight draws as written — before, SemiBold drew Bold and Medium
+drew Regular. New weights come from the same Google Fonts files as
+the rest. Every bundled font is subset to Latin by
+`tool/subset_fonts.py` (D-55), except the families with a Reserved
+Font Name, which stay as published: run it on a new or replaced font
 before committing, and add the family's copyright line to
 `res/raw/ofl_1_1.txt`. CI fails a font that skipped either step.
+
+**Text roles** (`AppType`, D-78, the Material 3 sizes): screen title
+28/36 sp SemiBold (Search, Saved, Settings; Bold in Brutal) · title
+22/28 sp SemiBold (every sheet and dialog, Theme, Customize, an open
+setlist's name, the small title bar shown on scroll) · section 18/24
+sp SemiBold (section headers, a label over a control) · spaced
+capitals 12.5 sp SemiBold, 1 sp apart · button 16/22 sp Medium · a
+row's main line 16 sp Regular, Medium when it names something you
+open (a setlist, a link). Titles sit at the start, never centred.
+Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
+row names Medium; body Regular. Bold and heavier stay for the hymn
+text on the lyrics page, the hymn number in its top bar, the Brutal
+style and the Style Customizer's own previews. A title is worded to
+fit one line at 200 % font size (Licences, Import setlist, Reset
+settings?, Custom size, Customize).
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings), line height selectable

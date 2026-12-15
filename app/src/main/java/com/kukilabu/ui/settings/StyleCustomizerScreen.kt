@@ -77,6 +77,7 @@ import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.reader.LyricsHeaderPicker
 import com.kukilabu.ui.reader.TopBarNumber
 import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
@@ -136,9 +137,8 @@ fun StyleCustomizerScreen(
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Style Customizer",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    text = "Customize",
+                    style = AppType.title,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -237,7 +237,7 @@ fun StyleCustomizerScreen(
                 Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = "Reset",
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -262,7 +262,7 @@ fun StyleCustomizerScreen(
             ) {
                 Text(
                     text = "Apply",
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
                 )
             }
@@ -288,7 +288,7 @@ private fun LiveMiniPreviewCard(
         Text(
             text = "LIVE PREVIEW",
             fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.9.sp,
             color = previewSpec.colors.primary,
             modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
