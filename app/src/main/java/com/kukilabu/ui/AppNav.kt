@@ -86,6 +86,15 @@ import dev.chrisbanes.haze.rememberHazeState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.navigation.NavBackStackEntry
+import com.kukilabu.ui.components.rememberReduceMotion
 
 object Routes {
     const val LIBRARY = "library"
@@ -124,7 +133,9 @@ fun AppNav(
     val currentRoute = entry?.destination?.route
     val showTabs = currentRoute in tabs.map { it.route }
     // Switching tabs keeps each tab's own state (scroll, segment) for when it comes back.
+    val lastTabTap = remember { LastTabTap() }
     val selectTab: (String) -> Unit = { route ->
+        lastTabTap.fromTo = currentRoute to route
         nav.navigate(route) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -170,6 +181,10 @@ fun AppNav(
                 val statusBar = padding.calculateTopPadding()
                 val navBar = padding.calculateBottomPadding()
                 CompositionLocalProvider(LocalDockInset provides dockInset) {
+                    val motion = rememberNavTransitions()
+                    val moveOf: (NavBackStackEntry, NavBackStackEntry, Boolean) -> NavMove = { from, to, pop ->
+                        NavMotion.move(from.destination.route, to.destination.route, pop, lastTabTap.fromTo)
+                    }
                     NavHost(
                         navController = nav,
                         startDestination = Routes.LIBRARY,
@@ -177,6 +192,13 @@ fun AppNav(
                             start = padding.calculateStartPadding(layoutDirection),
                             end = padding.calculateEndPadding(layoutDirection),
                         ),
+                        enterTransition = { motion.enter(moveOf(initialState, targetState, false)) },
+                        exitTransition = { motion.exit(moveOf(initialState, targetState, false)) },
+                        popEnterTransition = { motion.enter(moveOf(initialState, targetState, true)) },
+                        popExitTransition = { motion.exit(moveOf(initialState, targetState, true)) },
+                        // The Back gesture drags the same slide along with the finger.
+                        predictivePopEnterTransition = { motion.enter(NavMove.BACK) },
+                        predictivePopExitTransition = { motion.exit(NavMove.BACK) },
                     ) {
                         composable(Routes.LIBRARY) {
                             ClearOfBars(top = statusBar) {
@@ -251,14 +273,6 @@ fun AppNav(
                                 navArgument("number") { type = NavType.IntType },
                                 navArgument("setlistId") { type = NavType.LongType; defaultValue = -1L },
                             ),
-                            // Hymn to hymn (a swipe, ‹ ›, the keypad) the pages swap in a
-                            // short fade: a swipe has already slid the new one into place.
-                            enterTransition = {
-                                fadeIn(tween(if (initialState.destination.route == Routes.READER) READER_SWAP_MS else NAV_FADE_MS))
-                            },
-                            exitTransition = {
-                                fadeOut(tween(if (targetState.destination.route == Routes.READER) READER_SWAP_MS else NAV_FADE_MS))
-                            },
                         ) { backStack ->
                             val bookId = backStack.arguments?.getString("bookId") ?: return@composable
                             val number = backStack.arguments?.getInt("number") ?: return@composable
@@ -490,8 +504,39 @@ private fun ClearOfBars(top: Dp, bottom: Dp = 0.dp, content: @Composable () -> U
     Box(Modifier.fillMaxSize().padding(top = top, bottom = bottom)) { content() }
 }
 
-/** Navigation's own cross-fade between screens. */
-private const val NAV_FADE_MS = 700
+/** The last tap on a bottom bar tab: the route it left and the one it chose. */
+private class LastTabTap {
+    var fromTo: Pair<String?, String?>? = null
+}
 
-/** The cross-fade from one hymn's page to another's. */
-private const val READER_SWAP_MS = 200
+/** The enter and exit animations for each [NavMove] (see [NavMotion]). */
+private class NavTransitions(private val reduceMotion: Boolean, private val rtl: Boolean) {
+    private val slide = tween<IntOffset>(NavMotion.SLIDE_MS, easing = FastOutSlowInEasing)
+
+    /** The end edge's side: +1 is the right, or the left in a right-to-left language. */
+    private val end: Int get() = if (rtl) -1 else 1
+
+    fun enter(move: NavMove): EnterTransition = when {
+        reduceMotion -> EnterTransition.None
+        move == NavMove.OPEN -> slideInHorizontally(slide) { width -> end * width }
+        move == NavMove.BACK -> slideInHorizontally(slide) { width -> -end * width }
+        move == NavMove.TAB -> fadeIn(tween(NavMotion.TAB_FADE_MS))
+        else -> fadeIn(tween(NavMotion.HYMN_FADE_MS))
+    }
+
+    fun exit(move: NavMove): ExitTransition = when {
+        reduceMotion -> ExitTransition.None
+        move == NavMove.OPEN -> slideOutHorizontally(slide) { width -> -end * width }
+        move == NavMove.BACK -> slideOutHorizontally(slide) { width -> end * width }
+        move == NavMove.TAB -> fadeOut(tween(NavMotion.TAB_FADE_MS))
+        else -> fadeOut(tween(NavMotion.HYMN_FADE_MS))
+    }
+}
+
+/** No movement with Remove animations on; the slides mirror in a right-to-left language. */
+@Composable
+private fun rememberNavTransitions(): NavTransitions {
+    val reduceMotion = rememberReduceMotion()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    return remember(reduceMotion, rtl) { NavTransitions(reduceMotion, rtl) }
+}

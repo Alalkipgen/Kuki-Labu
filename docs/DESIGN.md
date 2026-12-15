@@ -28,6 +28,17 @@ The reader is a pushed screen over any tab, addressed by entry key
 (bookId + number — D-19), with prev/next hymn controls; opened from
 a setlist, prev/next follow the setlist's play order instead.
 
+**Moving between screens (D-87).** Opening the lyrics page, Theme or
+Customize slides the new screen in from the right while the one
+before slides out to the left, side by side, so two screens never show
+on top of each other; Back — the key, the ← or the Back gesture, which
+drags the same slide with the finger — slides it out to the right and
+the one before back in, from any screen, a tab to the Library too.
+Both take 300 ms. A tap on a bottom bar tab cross-fades in 150 ms; one
+hymn's page to another's fades in 200 ms, a swipe having slid it into
+place already. With Remove animations on nothing moves; in a
+right-to-left language the slides mirror.
+
 ## 3. Screen specs (essentials)
 
 - **Sheets:** every bottom sheet — Go to hymn number, the lyrics
