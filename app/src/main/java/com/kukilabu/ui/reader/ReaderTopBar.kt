@@ -59,22 +59,29 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 
 /**
- * Resolves the collapsed Reader top-bar pill fill and border so they always
- * contrast with [textColor] even when a page tint (Night, Sepia, Sky) or
- * fixed-polarity layout (Spotify, Stage Pro, Manuscript) flips the page
- * polarity relative to the active app theme.
+ * How the collapsed top-bar pill is painted. [followsTheme] keeps the
+ * theme's own surface (glass, clay, …) because the page text already
+ * reads on it. When a page tint or a fixed-polarity layout flips the
+ * text against the theme (Night on a light theme; Sky, Lavender, Cream,
+ * Mint or Manuscript on a dark one), the pill is a plain [fill] instead:
+ * a glass surface paints its own tint and would ignore the fill.
  */
-internal fun resolveReaderTopBarPillColors(
+internal data class ReaderTopBarPill(
+    val fill: Color,
+    val border: Color,
+    val followsTheme: Boolean,
+)
+
+/** Picks the collapsed pill so the page text ([textColor]) always reads on it. */
+internal fun resolveReaderTopBarPill(
     style: AppStyleSpec,
     textColor: Color,
-): Pair<Color, Color> {
+): ReaderTopBarPill {
     val lightText = textColor.luminance() > 0.5f
-    return if (lightText == style.isDark) {
-        style.navBg to style.navBorder
-    } else if (lightText) {
-        Color(0xEB141824) to Color(0x38FFFFFF)
-    } else {
-        Color(0xEBFFFFFF) to Color(0x280F172A)
+    return when {
+        lightText == style.isDark -> ReaderTopBarPill(style.navBg, style.navBorder, followsTheme = true)
+        lightText -> ReaderTopBarPill(Color(0xEB141824), Color(0x38FFFFFF), followsTheme = false)
+        else -> ReaderTopBarPill(Color(0xEBFFFFFF), Color(0x280F172A), followsTheme = false)
     }
 }
 
@@ -134,18 +141,27 @@ internal fun ReaderTopBar(
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
     ) {
         if (pillAlpha > 0f) {
-            val (pillFill, pillBorder) = resolveReaderTopBarPillColors(style, textColor)
+            val pill = resolveReaderTopBarPill(style, textColor)
             Box(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer { alpha = pillAlpha }
-                    .applyGlassOrStyleSurface(
-                        style = style,
-                        shape = pillShape,
-                        fillColor = pillFill,
-                        borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-                        borderColor = pillBorder,
-                        cornerRadiusForClay = 31.dp,
+                    .then(
+                        if (pill.followsTheme) {
+                            Modifier.applyGlassOrStyleSurface(
+                                style = style,
+                                shape = pillShape,
+                                fillColor = pill.fill,
+                                borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
+                                borderColor = pill.border,
+                                cornerRadiusForClay = 31.dp,
+                            )
+                        } else {
+                            Modifier
+                                .clip(pillShape)
+                                .background(pill.fill)
+                                .border(1.dp, pill.border, pillShape)
+                        },
                     ),
             )
         }

@@ -192,17 +192,19 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
         }
     }
 
-    // 1b. Card border thickness override
+    // 1b. Card border thickness override. A frame the owner chose must be
+    // seen, so its colour reads at the non-text contrast floor on the
+    // canvas and on the card (a preset's own border is often decorative).
     overrides.cardBorderWeight?.let { bw ->
-        val visibleBorder = if (spec.cardBorder.alpha > 0f) {
-            spec.cardBorder
-        } else {
-            spec.colors.outlineVariant.takeIf { it.alpha > 0f }
-                ?: spec.colors.onSurface.copy(alpha = if (spec.isDark) 0.24f else 0.18f)
-        }
         spec = spec.copy(
             cardBorderWidth = bw.widthDp.dp,
-            cardBorder = if (bw.widthDp == 0f) Color.Transparent else visibleBorder,
+            cardBorder = if (bw.widthDp == 0f) {
+                Color.Transparent
+            } else {
+                spec.visibleBoundaryColor(
+                    preferred = spec.cardBorder.takeIf { it.alpha > 0f } ?: spec.colors.outlineVariant,
+                )
+            },
         )
     }
 
@@ -325,6 +327,40 @@ internal fun contrastRatio(a: Color, b: Color): Float {
     val x = a.luminance()
     val y = b.luminance()
     return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+}
+
+/** WCAG non-text contrast floor for a border or ring that has to be seen. */
+internal const val BOUNDARY_CONTRAST = 3f
+
+/** What a card can show behind its border: its fill, and on glass also the frosted tint a blurred card paints. */
+internal fun AppStyleSpec.cardFills(): List<Color> =
+    if (surfaceKind == SurfaceKind.GLASS) listOf(cardBg, glassTint) else listOf(cardBg)
+
+/**
+ * A border or ring colour that reads at [minRatio] against the canvas and
+ * against each of [fills] (every fill sits on the canvas; the stroke is drawn
+ * on the fill). [preferred] is kept when it already reads; otherwise it moves
+ * toward the theme's ink only as far as needed, so the preset's hue survives.
+ */
+internal fun AppStyleSpec.visibleBoundaryColor(
+    preferred: Color = cardBorder,
+    fills: List<Color> = cardFills(),
+    minRatio: Float = BOUNDARY_CONTRAST,
+): Color {
+    val canvas = canvasBg
+    val surfaces = fills.map { it.compositeOver(canvas) }
+    fun reads(color: Color): Boolean = surfaces.all { surface ->
+        val stroke = color.compositeOver(surface)
+        contrastRatio(stroke, surface) >= minRatio && contrastRatio(stroke, canvas) >= minRatio
+    }
+    if (reads(preferred)) return preferred
+    val ink = colors.onSurface.compositeOver(canvas)
+    val start = preferred.compositeOver(surfaces.first())
+    for (step in 1..100) {
+        val candidate = lerp(start, ink, step / 100f)
+        if (reads(candidate)) return candidate
+    }
+    return ink
 }
 
 /** Resolve number-badge tokens only at the hymn-number rendering site. */

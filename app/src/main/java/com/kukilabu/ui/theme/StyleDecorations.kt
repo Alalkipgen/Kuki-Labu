@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kukilabu.domain.UiVariantOverrides
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -348,6 +349,9 @@ fun Modifier.applyGlassOrStyleSurface(
     borderWidth: Dp = style.cardBorderWidth,
     borderColor: Color = style.cardBorder,
     cornerRadiusForClay: Dp = style.cardRadius,
+    // Glass paints a decorative light rim. A border with a job (a frame
+    // the owner chose, a focus ring) is drawn in its own colour instead.
+    solidBorder: Boolean = glassBorderIsChosen(LocalUiVariants.current, style, borderColor),
 ): Modifier {
     val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius, style.canvasBg) {
         HazeBlurStyle {
@@ -378,13 +382,7 @@ fun Modifier.applyGlassOrStyleSurface(
                     )
                 },
             )
-            val sheen = Brush.verticalGradient(
-                colors = if (style.isDark) {
-                    listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
-                } else {
-                    listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
-                },
-            )
+            val sheen = Brush.verticalGradient(colors = glassSheenColors(style.isDark))
             this
                 .clip(shape)
                 .then(
@@ -398,7 +396,13 @@ fun Modifier.applyGlassOrStyleSurface(
                     },
                 )
                 .background(sheen)
-                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(borderWidth, specularRim, shape) else Modifier)
+                .then(
+                    when {
+                        borderWidth <= 0.dp || borderColor == Color.Transparent -> Modifier
+                        solidBorder -> Modifier.border(borderWidth, borderColor, shape)
+                        else -> Modifier.border(borderWidth, specularRim, shape)
+                    },
+                )
         }
 
         SurfaceKind.CLAY -> {
@@ -456,6 +460,18 @@ fun Modifier.applyGlassOrStyleSurface(
         }
     }
 }
+
+/** The glass sheen, top to bottom, painted over the frosted fill. */
+internal fun glassSheenColors(isDark: Boolean): List<Color> =
+    if (isDark) {
+        listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
+    } else {
+        listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
+    }
+
+/** A glass card border is the owner's chosen frame when they picked a border weight. */
+internal fun glassBorderIsChosen(variant: UiVariantOverrides, style: AppStyleSpec, borderColor: Color): Boolean =
+    variant.cardBorderWeight != null && borderColor == style.cardBorder
 
 /** Cycling pastel colors for Bento Vibrant & Neo-Brutal Pop number tiles so lists feel dynamic. */
 fun bentoTileColors(index: Int): Pair<Color, Color> = when (index % 4) {
