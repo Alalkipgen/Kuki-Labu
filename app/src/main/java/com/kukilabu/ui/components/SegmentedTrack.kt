@@ -53,7 +53,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  *
  * [large] is the book bar, one size everywhere a book is chosen or
  * filtered (the Library's tabs, the Go to hymn number sheet, Search and
- * Saved): 40 dp segments (a 44 dp track) with 14 sp SemiBold labels
+ * Saved): 48 dp segments (a 52 dp track) with 14 sp SemiBold labels
  * that grow with the font size only up to [ChipMaxFontScale], and at
  * least 6 dp each side of a label before the track scrolls; [compact]
  * (the 1–9 | A–Z toggle) is 34 dp with its label capped the same way
@@ -99,7 +99,7 @@ fun <T> StyledSegmentedTrack(
     // The book tabs and the 1–9 | A–Z toggle have a fixed height: their
     // labels are capped, so a tight line height always fits.
     val fixedHeight: Dp? = when {
-        large -> 40.dp
+        large -> 48.dp
         compact -> 34.dp
         else -> null
     }

@@ -1154,3 +1154,14 @@ docs/PLAN.md §2.
   its width-sharing helper (`domain/ChipFit`) and the edge fade only
   it used are removed. Test: `BookBarTest` checks a book's segment is
   the same height on the Library, in the keypad sheet and on Search.
+- **D-73 (2026-12-15)** The book bar's segments are 48 dp tall, up
+  from 40 dp (the track 52 dp, up from 44 dp), the owner's second step 2
+  decision after pictures of 40 dp and 48 dp side by side. 48 dp is the
+  touch size Android recommends, so every book, filter and choice in
+  the bar is easy to hit; the cost is 8 dp less list under each bar,
+  which the owner accepted. The labels stay
+  14 sp SemiBold, so the extra height is free space around them. The
+  other choices that share the bar's size — line spacing and the
+  auto-scroll delay in the reading sheets — grow with it, so they
+  still match the book bar. Test: `BookBarTest`
+  also checks a book's segment is 48 dp tall at the default font size.
