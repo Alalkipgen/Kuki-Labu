@@ -30,10 +30,11 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
-- **Library (Home):** book tabs on top, names only (a 44 dp track,
-  14 sp SemiBold growing with the font size only up to 1.15×; at
-  least 6 dp each side of a label, then the track scrolls sideways —
-  D-54) and pinned. Each book is a page: a sideways swipe on the
+- **Library (Home):** book tabs on top, names only — the **book bar**,
+  one size everywhere a book is chosen or filtered (D-72): a 44 dp
+  track, 14 sp SemiBold growing with the font size only up to 1.15×;
+  at least 6 dp each side of a label, then the track scrolls sideways
+  (D-54) — and pinned. Each book is a page: a sideways swipe on the
   list turns to the next or previous book and the tab follows; a tap
   on a tab slides there (jumps, with Remove animations on), so the
   tab and the page always agree; up and down stays the list's own
@@ -47,7 +48,7 @@ a setlist, prev/next follow the setlist's play order instead.
   56 dp **#** button (bottom right, 16 dp above the dock; "#" in
   either order; the glyph sized in dp so it never outgrows the
   circle; a long press shows "Go to hymn number") opens the **Go to
-  hymn number** sheet: book chips, the typed number (42 sp), the
+  hymn number** sheet: the book bar, the typed number (42 sp), the
   title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
   red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
   full-width Open, grey until the number is a hymn (D-40). A swipe
@@ -80,7 +81,7 @@ a setlist, prev/next follow the setlist's play order instead.
   style), and a reading-progress line that shows only while
   auto-scroll is not active. The number
   (Classic: the big number and the pill) opens the go-to-number
-  same keypad sheet, on this book with every book a chip or a swipe
+  same keypad sheet, on this book with every book a tab or a swipe
   away (D-67; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
@@ -157,17 +158,13 @@ a setlist, prev/next follow the setlist's play order instead.
   from 58, never below 34) beside a 9 px accent bar, then a divider,
   the sol-fa pill and a small "Kuki Labu" wordmark (D-47, D-48).
 - **Search:** big "Search" title; one 56 dp field ("Number, title
-  or lyric line") with a round clear button; book chips All ·
-  Houbungla · Ladeilhen · Lachom (34 dp, 13.5 sp, 6 dp apart, text
-  growing only up to 1.15×) exactly as wide as the field and the
-  cards: each chip keeps its text width and the spare room is shared
-  out as equal side padding, so the row starts and ends on the same
-  14 dp lines (D-54). Only when 8 dp a side does not fit does the row
-  scroll, fading out over 44 dp on a side it can still scroll to
-  (D-52). Each chip is a page: a sideways swipe below the chips
-  moves to the next or previous filter and the chip follows; a tap
-  on a chip slides there, so the chip and the page always agree
-  (D-70).
+  or lyric line") with a round clear button; the book bar All ·
+  Houbungla · Ladeilhen · Lachom (the Library's, solid accent on the
+  selected filter) exactly as wide as the field and the cards, on the
+  same 14 dp lines (D-72). Each filter is a page: a sideways swipe
+  below the bar moves to the next or previous filter and the bar
+  follows; a tap on a filter slides there, so the bar and the page
+  always agree (D-70).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
   **Recently opened** (the last four hymns from History; the book
   under each title, 13.5 sp muted). Results as
@@ -185,8 +182,8 @@ a setlist, prev/next follow the setlist's play order instead.
   D-52; collections were folded into setlists). Each tab is a page:
   a sideways swipe below the tabs moves to the next or previous tab
   and the bar follows; a tap still slides there (D-70). Favourites and
-  History share the Search panel rows and soft book chips (All ·
-  Houbungla · Ladeilhen · Lachom); favourites in book + number
+  History share the Search panel rows and the same book bar (All ·
+  Houbungla · Ladeilhen · Lachom, D-72); favourites in book + number
   order, the heart removes with Undo, and a tip card ("♡ Tip: tap
   the heart on any hymn to save it here." with ×) sits below the
   list until closed once; it stays closed, even after Reset (D-52).

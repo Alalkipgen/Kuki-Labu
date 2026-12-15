@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /**
@@ -44,47 +43,3 @@ fun Modifier.fadeBottom(from: Dp): Modifier =
                 )
             }
     }
-
-/**
- * Fades the content out over [width] at the start and/or end edge: the
- * sides a horizontally scrolling row can still scroll towards, so a cut
- * chip reads as "more this way" rather than a broken label.
- */
-fun Modifier.fadeEdges(start: Boolean, end: Boolean, width: Dp = 44.dp): Modifier =
-    if (!start && !end) {
-        this
-    } else {
-        fadeEdgesLayer(start, end, width)
-    }
-
-private fun Modifier.fadeEdgesLayer(start: Boolean, end: Boolean, width: Dp): Modifier =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithContent {
-            drawContent()
-            val w = width.toPx().coerceAtMost(size.width / 2)
-            val rtl = layoutDirection == LayoutDirection.Rtl
-            val fadeLeft = if (rtl) end else start
-            val fadeRight = if (rtl) start else end
-            if (fadeRight) {
-                drawRect(
-                    brush = Brush.horizontalGradient(
-                        0f to Color.Black,
-                        1f to Color.Transparent,
-                        startX = size.width - w,
-                        endX = size.width,
-                    ),
-                    blendMode = BlendMode.DstIn,
-                )
-            }
-            if (fadeLeft) {
-                drawRect(
-                    brush = Brush.horizontalGradient(
-                        0f to Color.Transparent,
-                        1f to Color.Black,
-                        startX = 0f,
-                        endX = w,
-                    ),
-                    blendMode = BlendMode.DstIn,
-                )
-            }
-        }

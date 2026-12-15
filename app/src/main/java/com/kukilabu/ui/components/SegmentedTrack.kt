@@ -51,13 +51,13 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
  * sideways as a last resort (four segments on a small phone at a large
  * font scale).
  *
- * [large] is the size of the Library's book tabs: 40 dp segments (a
- * 44 dp track) with 14 sp SemiBold labels that grow with the font size
- * only up to [ChipMaxFontScale], and at least 6 dp each side of a label
- * before the track scrolls; [compact] (the 1–9 | A–Z toggle) is 34 dp
- * with its label capped the same way (see docs/DECISIONS.md). [small]
- * is the quieter size of
- * the book tabs inside the Go to hymn number sheet.
+ * [large] is the book bar, one size everywhere a book is chosen or
+ * filtered (the Library's tabs, the Go to hymn number sheet, Search and
+ * Saved): 40 dp segments (a 44 dp track) with 14 sp SemiBold labels
+ * that grow with the font size only up to [ChipMaxFontScale], and at
+ * least 6 dp each side of a label before the track scrolls; [compact]
+ * (the 1–9 | A–Z toggle) is 34 dp with its label capped the same way
+ * (see docs/DECISIONS.md).
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
  */
@@ -71,7 +71,6 @@ fun <T> StyledSegmentedTrack(
     compact: Boolean = false,
     large: Boolean = false,
     fillWidth: Boolean = true,
-    small: Boolean = false,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
@@ -89,13 +88,11 @@ fun <T> StyledSegmentedTrack(
     }
     val verticalPad = when {
         large -> 7.dp
-        small -> 6.dp
         compact -> 3.5.dp
         else -> 5.dp
     }
     val labelSize = when {
         large -> cappedFontSize(14.sp)
-        small -> 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
     }
@@ -106,7 +103,7 @@ fun <T> StyledSegmentedTrack(
         compact -> 34.dp
         else -> null
     }
-    val boldLabels = large || small
+    val boldLabels = large
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -213,7 +210,7 @@ fun <T> StyledSegmentedTrack(
                 // The book tabs ([large]) keep at least 6 dp a side.
                 val content = IntArray(n) { measurables[it].maxIntrinsicWidth(Constraints.Infinity) }
                 val roomy = (if (large) 24.dp else 20.dp).roundToPx()
-                val tight = (if (large || small) 12.dp else 8.dp).roundToPx()
+                val tight = (if (large) 12.dp else 8.dp).roundToPx()
                 val pad = if (content.sum() + roomy * n <= available) roomy else tight
                 val natural = IntArray(n) { content[it] + pad }
                 val widest = natural.max()

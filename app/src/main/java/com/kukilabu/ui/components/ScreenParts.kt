@@ -5,10 +5,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,18 +49,15 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kukilabu.domain.ChipFit
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -264,13 +257,6 @@ fun styleChipShape(style: AppStyleSpec): Shape = when (style.surfaceKind) {
     else -> RoundedCornerShape(50)
 }
 
-private val ChipTextStyle = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-private val ChipGap = 6.dp
-private val ChipDefaultPadding = 14.dp
-private val ChipMinPadding = 8.dp
-private val ChipRowInset = 14.dp
-private val ChipHeight = 34.dp
-
 /** Chips and tabs grow with the phone's font size only up to this scale (see docs/DECISIONS.md). */
 internal const val ChipMaxFontScale = 1.15f
 
@@ -279,135 +265,6 @@ internal const val ChipMaxFontScale = 1.15f
 internal fun cappedFontSize(size: TextUnit): TextUnit = with(LocalDensity.current) {
     val capped = (size.value * ChipMaxFontScale).dp
     if (size.toDp() <= capped) size else capped.toSp()
-}
-
-/**
- * A row of filter chips (All · Houbungla · Ladeilhen · Lachom) as wide
- * as the search bar and the cards: each chip keeps its text width and
- * the spare room is shared out as equal side padding ([ChipFit]), so
- * the first chip starts and the last one ends on the same 14 dp lines.
- * Only when even 8 dp a side does not fit does the row scroll, so no
- * label is ever cut; then it fades out 44 dp at a side it can still
- * scroll towards. The text grows with the font size only up to
- * [ChipMaxFontScale]. Callers give it no side padding.
- * [soft] = the quieter Saved style (soft accent fill, accent text)
- * instead of the solid accent fill.
- */
-@Composable
-fun <T> FitChipRow(
-    options: List<T>,
-    selected: T,
-    labelOf: (T) -> String,
-    onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier,
-    soft: Boolean = false,
-    groupLabel: String? = null,
-) {
-    val measurer = rememberTextMeasurer()
-    val fontSize = cappedFontSize(ChipTextStyle.fontSize)
-    val textStyle = MaterialTheme.typography.labelLarge.merge(ChipTextStyle).copy(fontSize = fontSize)
-    val density = LocalDensity.current
-    val haptics = rememberAppHaptics()
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val labels = options.map(labelOf)
-        val textWidth = remember(labels, density, textStyle) {
-            with(density) {
-                labels.sumOf { measurer.measure(it, textStyle).size.width }.toDp()
-            }
-        }
-        // Half a dp less a side keeps rounding from pushing the last chip
-        // over the edge; SpaceBetween hands that back as gap.
-        val fitPadding = ChipFit.sidePadding(
-            available = (maxWidth - ChipRowInset * 2).value,
-            textSum = textWidth.value,
-            count = options.size,
-            gap = ChipGap.value,
-            minPadding = ChipMinPadding.value + 0.5f,
-        )?.let { (it - 0.5f).dp }
-        val fits = fitPadding != null
-        val scroll = rememberScrollState()
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(
-                    if (fits) Modifier
-                    else Modifier
-                        .fadeEdges(start = scroll.canScrollBackward, end = scroll.canScrollForward)
-                        .horizontalScroll(scroll),
-                )
-                // 3 dp above and below keep the row 40 dp tall: room for the
-                // chips' touch targets to reach past their 34 dp.
-                .padding(horizontal = ChipRowInset, vertical = 3.dp)
-                .then(if (groupLabel != null) Modifier.semantics { contentDescription = groupLabel } else Modifier),
-            horizontalArrangement = if (fits) Arrangement.SpaceBetween else Arrangement.spacedBy(ChipGap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            options.forEach { option ->
-                FilterChipPill(
-                    label = labelOf(option),
-                    selected = option == selected,
-                    soft = soft,
-                    horizontalPadding = fitPadding ?: ChipMinPadding,
-                    fontSize = fontSize,
-                    onClick = {
-                        if (option != selected) haptics.segment()
-                        onSelect(option)
-                    },
-                )
-            }
-        }
-    }
-}
-
-/** One 34 dp filter chip in the active style. */
-@Composable
-fun FilterChipPill(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    soft: Boolean = false,
-    horizontalPadding: Dp = ChipDefaultPadding,
-    fontSize: TextUnit = TextUnit.Unspecified,
-) {
-    val style = LocalAppStyle.current
-    val shape = styleChipShape(style)
-    val accent = MaterialTheme.colorScheme.primary
-    val selectedBg = if (soft) accent.copy(alpha = if (style.isDark) 0.30f else 0.20f) else style.pillActiveBg
-    val selectedText = if (soft) (if (style.isDark) MaterialTheme.colorScheme.onSurface else accent) else style.pillActiveText
-    Box(
-        modifier = modifier
-            .height(ChipHeight)
-            .clip(shape)
-            .then(
-                if (selected) {
-                    Modifier.background(selectedBg, shape)
-                } else {
-                    Modifier.applyGlassOrStyleSurface(
-                        style = style,
-                        shape = shape,
-                        fillColor = style.pillInactiveBg,
-                        borderWidth = 1.dp,
-                        borderColor = style.pillInactiveBorder,
-                        cornerRadiusForClay = ChipHeight / 2,
-                    )
-                },
-            )
-            .semantics { this.selected = selected }
-            .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = horizontalPadding),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge.merge(ChipTextStyle),
-            fontSize = fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected) selectedText else style.pillInactiveText,
-            maxLines = 1,
-            softWrap = false,
-        )
-    }
 }
 
 /** "Show all 192" under a capped result group. */

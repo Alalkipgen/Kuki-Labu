@@ -48,6 +48,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -78,7 +80,7 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.ui.components.CategoryPager
-import com.kukilabu.ui.components.FitChipRow
+import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.GroupHeader
@@ -329,13 +331,17 @@ internal fun SearchContent(
             )
             if (books.isNotEmpty()) {
                 val allLabel = stringResource(R.string.search_book_all)
-                FitChipRow(
+                val filterLabel = stringResource(R.string.search_book_filter)
+                // The same book bar as the Library's tabs (see docs/DESIGN.md).
+                StyledSegmentedTrack(
                     options = listOf<String?>(null) + books.map { it.id },
                     selected = selectedBookFilter,
                     labelOf = { id -> if (id == null) allLabel else bookTitles[id] ?: id },
                     onSelect = onSelectBook,
-                    groupLabel = stringResource(R.string.search_book_filter),
-                    modifier = Modifier.padding(top = 12.dp),
+                    large = true,
+                    modifier = Modifier
+                        .padding(start = 14.dp, end = 14.dp, top = 12.dp)
+                        .semantics { contentDescription = filterLabel },
                 )
             }
 
