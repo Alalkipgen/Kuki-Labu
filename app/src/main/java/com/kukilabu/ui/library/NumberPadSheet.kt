@@ -73,6 +73,7 @@ import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.settings.SheetButton
 import com.kukilabu.ui.theme.AppStyleSpec
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
@@ -216,15 +217,14 @@ internal fun NumberPadContent(
             when {
                 number == null -> Text(
                     text = stringResource(R.string.jump_hint),
-                    fontSize = 14.sp,
+                    style = AppType.supporting,
                     color = muted,
                     textAlign = TextAlign.Center,
                 )
                 match != null -> {
                     Text(
                         text = remember(match.title) { TitleCase.display(match.title) },
-                        fontSize = 16.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppType.rowTitleStrong,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
@@ -232,15 +232,14 @@ internal fun NumberPadContent(
                     )
                     Text(
                         text = stringResource(R.string.jump_preview_meta, book.title, match.number),
-                        fontSize = 14.sp,
+                        style = AppType.supporting,
                         color = muted,
                         textAlign = TextAlign.Center,
                     )
                 }
                 loaded -> Text(
                     text = stringResource(R.string.jump_no_hymn, number),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
                 )

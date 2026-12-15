@@ -60,7 +60,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -672,7 +671,7 @@ private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) 
         ) {
             Text(
                 text = text,
-                fontSize = 16.sp,
+                style = AppType.label,
                 color = style.pillInactiveText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

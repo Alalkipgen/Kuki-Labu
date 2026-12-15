@@ -54,7 +54,7 @@ fun AppDialog(
             Spacer(Modifier.height(4.dp))
             Text(
                 text = body,
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
