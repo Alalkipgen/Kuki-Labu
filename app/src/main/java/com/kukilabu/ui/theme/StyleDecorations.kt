@@ -349,7 +349,7 @@ fun Modifier.applyGlassOrStyleSurface(
     borderColor: Color = style.cardBorder,
     cornerRadiusForClay: Dp = style.cardRadius,
 ): Modifier {
-    val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius) {
+    val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius, style.canvasBg) {
         HazeBlurStyle {
             blurRadius(style.glassBlurRadius)
             noiseFactor(0.06f)
@@ -357,6 +357,9 @@ fun Modifier.applyGlassOrStyleSurface(
             colorEffects(listOf(HazeColorEffect.tint(style.glassTint)))
         }
     }
+
+    val variant = LocalUiVariants.current
+    val customBorder = variant.cardStyle != null || variant.cardBorderWeight != null || variant.accentColor != null
 
     return when (style.surfaceKind) {
         SurfaceKind.GLASS -> {
@@ -395,7 +398,7 @@ fun Modifier.applyGlassOrStyleSurface(
                     },
                 )
                 .background(sheen)
-                .border(borderWidth, specularRim, shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(borderWidth, specularRim, shape) else Modifier)
         }
 
         SurfaceKind.CLAY -> {
@@ -405,14 +408,14 @@ fun Modifier.applyGlassOrStyleSurface(
                     val cr = CornerRadius(cornerRadiusForClay.toPx(), cornerRadiusForClay.toPx())
                     val offsetPx = 3.dp.toPx()
                     drawRoundRect(
-                        color = Color(0xD9FFFFFF),
+                        color = clayHighlightColor(style.isDark),
                         topLeft = Offset(-offsetPx, -offsetPx),
                         size = size,
                         cornerRadius = cr,
                         style = Fill,
                     )
                     drawRoundRect(
-                        color = Color(0x3664748B),
+                        color = clayShadowColor(style.isDark),
                         topLeft = Offset(offsetPx, offsetPx),
                         size = size,
                         cornerRadius = cr,
@@ -421,24 +424,28 @@ fun Modifier.applyGlassOrStyleSurface(
                 }
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, Color(0xCCFFFFFF), shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) {
+                    val defaultClayBorder = if (style.isDark) Color(0x33FFFFFF) else Color(0xCCFFFFFF)
+                    Modifier.border(if (customBorder) borderWidth else 1.dp, if (customBorder) borderColor else defaultClayBorder, shape)
+                } else Modifier)
         }
 
         SurfaceKind.LINEAR_SHEEN -> {
             val topSheenBorder = Brush.verticalGradient(
-                colors = listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
+                colors = if (customBorder) listOf(borderColor.copy(alpha = borderColor.alpha * 0.65f), borderColor, borderColor.copy(alpha = borderColor.alpha * 0.7f))
+                else listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
             )
             this
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, topSheenBorder, shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(if (customBorder) borderWidth else 1.dp, topSheenBorder, shape) else Modifier)
         }
 
         SurfaceKind.CYBER_CUT -> {
             this
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, borderColor, shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(borderWidth, borderColor, shape) else Modifier)
         }
 
         else -> {

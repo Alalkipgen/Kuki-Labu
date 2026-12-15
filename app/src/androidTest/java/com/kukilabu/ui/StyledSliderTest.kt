@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -70,6 +72,13 @@ class StyledSliderTest {
 
         composeRule.onNodeWithTag(SLIDER).performTouchInput { click(center) }
         composeRule.runOnIdle { assertEquals(50f, value, 0.5f) }
+    }
+
+    @Test
+    fun accessibilityCanSetSliderProgress() {
+        showSlider()
+        composeRule.onNodeWithTag(SLIDER).performSemanticsAction(SemanticsActions.SetProgress) { it(75f) }
+        composeRule.runOnIdle { assertEquals(75f, value, 0.01f) }
     }
 
     @Test

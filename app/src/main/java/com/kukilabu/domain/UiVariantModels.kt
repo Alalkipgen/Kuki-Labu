@@ -188,11 +188,22 @@ data class UiVariantOverrides(
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 
+    /** Reading and Home preferences are not theme changes. */
+    fun hasThemeCustomizations(): Boolean = copy(
+        lyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
+        showHymnOfDay = false,
+        showContinueCard = true,
+    ) != UiVariantOverrides()
+
     /**
      * What survives picking a preset theme: the reading choices made
      * from the lyrics page (its header), not the theme customizations.
      */
-    fun readerChoicesOnly(): UiVariantOverrides = UiVariantOverrides(lyricsHeaderStyle = lyricsHeaderStyle)
+    fun readerChoicesOnly(): UiVariantOverrides = UiVariantOverrides(
+        lyricsHeaderStyle = lyricsHeaderStyle,
+        showHymnOfDay = showHymnOfDay,
+        showContinueCard = showContinueCard,
+    )
 }
 
 @Serializable

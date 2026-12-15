@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -51,10 +52,31 @@ import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.ui.components.StyledCircleButton
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+
+/**
+ * Resolves the collapsed Reader top-bar pill fill and border so they always
+ * contrast with [textColor] even when a page tint (Night, Sepia, Sky) or
+ * fixed-polarity layout (Spotify, Stage Pro, Manuscript) flips the page
+ * polarity relative to the active app theme.
+ */
+internal fun resolveReaderTopBarPillColors(
+    style: AppStyleSpec,
+    textColor: Color,
+): Pair<Color, Color> {
+    val lightText = textColor.luminance() > 0.5f
+    return if (lightText == style.isDark) {
+        style.navBg to style.navBorder
+    } else if (lightText) {
+        Color(0xEB141824) to Color(0x38FFFFFF)
+    } else {
+        Color(0xEBFFFFFF) to Color(0x280F172A)
+    }
+}
 
 /** Height the lyrics list leaves free at its top for the floating bar. */
 internal val ReaderTopBarHeight = 74.dp
@@ -112,6 +134,7 @@ internal fun ReaderTopBar(
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
     ) {
         if (pillAlpha > 0f) {
+            val (pillFill, pillBorder) = resolveReaderTopBarPillColors(style, textColor)
             Box(
                 Modifier
                     .matchParentSize()
@@ -119,9 +142,9 @@ internal fun ReaderTopBar(
                     .applyGlassOrStyleSurface(
                         style = style,
                         shape = pillShape,
-                        fillColor = style.navBg,
+                        fillColor = pillFill,
                         borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-                        borderColor = style.navBorder,
+                        borderColor = pillBorder,
                         cornerRadiusForClay = 31.dp,
                     ),
             )
@@ -300,7 +323,7 @@ internal fun TopBarNumber(
         LyricsNumberStyle.SWISS_MONO -> Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(style.cardBg)
+                .background(accentColor.copy(alpha = 0.12f))
                 .border(1.25.dp, accentColor.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                 .padding(start = 6.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
