@@ -30,6 +30,16 @@ a setlist, prev/next follow the setlist's play order instead.
 
 ## 3. Screen specs (essentials)
 
+- **Sheets:** every bottom sheet — Go to hymn number, the lyrics
+  page's sheets and Settings' — has the same header (D-75): the title
+  centred, 26 sp Bold, a heading that wraps onto more lines rather
+  than being cut; a × at the end, a 40 dp shape filled with the text
+  colour at 10 % around a 24 dp icon in a 48 dp touch target (round;
+  square in Swiss, softly squared in Brutal, cut in Cyber); at the
+  start a ← (Open-source licences) or an empty space as wide as the ×
+  so the title stays centred. No title has an icon. Every sheet has
+  28 dp top corners.
+
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp
   segments, the recommended touch size, in a 52 dp track (D-73),
@@ -52,7 +62,8 @@ a setlist, prev/next follow the setlist's play order instead.
   56 dp **#** button (bottom right, 16 dp above the dock; "#" in
   either order; the glyph sized in dp so it never outgrows the
   circle; a long press shows "Go to hymn number") opens the **Go to
-  hymn number** sheet: the book bar, the typed number (42 sp), the
+  hymn number** sheet, titled "Hymn number": the book bar, the typed
+  number (42 sp), the
   title it will open with "Houbungla · Hymn 93" (or "No hymn 600" in
   red), a 3 × 4 keypad (blank · 0 · ⌫; long-press ⌫ clears) and a
   full-width Open, grey until the number is a hymn (D-40). A swipe
@@ -96,8 +107,8 @@ a setlist, prev/next follow the setlist's play order instead.
   sol-fa, Show chords · Key of G — only on a hymn with chords, D-64,
   …), then **Look**: header, theme (Light · Dark · Sepia ·
   Aura, app-wide) and page colour (Auto · Sky · Lavender · Cream ·
-  Mint · Night, kept when the theme changes). **⋮** opens a sheet:
-  the hymn's number and title (up to two lines), then list rows
+  Mint · Night, kept when the theme changes). **⋮** opens the More
+  options sheet: the hymn's number and title (up to two lines), then list rows
   Add to setlist · Lyric card · Share · Copy (40 dp icon tile, label,
   ›), and a tip about long-pressing a verse. Body at the user's text
   size; a line that wraps hangs 0.6 em in. In the default layout
@@ -224,8 +235,8 @@ a setlist, prev/next follow the setlist's play order instead.
   per-book credits with See book, Source code on GitHub,
   Open-source licences → offline licence texts; import-failure
   message when present). Settings sheets share one style: 28 dp top
-  corners, a 40 dp ✕, 54 dp buttons (two side by side at 1 : 1.45)
-  (D-49). Rows measure instead of squeezing: when "title + 12 dp +
+  corners, the shared sheet header, 54 dp buttons (two side by side
+  at 1 : 1.45) (D-49). Rows measure instead of squeezing: when "title + 12 dp +
   value" fits, the value sits at the end of the row; when not, it
   moves under the title (14 sp) and the title wraps at word breaks —
   never "Auto-sc | roll" at a large font size. The small title bar

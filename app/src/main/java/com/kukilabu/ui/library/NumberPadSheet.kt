@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -68,7 +67,7 @@ import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
-import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberReduceMotion
@@ -123,21 +122,11 @@ fun NumberPadSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(R.string.jump_number_title),
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                StyledCircleIconButton(
-                    icon = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.jump_close),
-                    onClick = onDismiss,
-                    size = 40.dp,
-                )
-            }
+            SheetTitleBar(
+                title = stringResource(R.string.jump_number_title),
+                closeDescription = stringResource(R.string.jump_close),
+                onClose = onDismiss,
+            )
             Spacer(Modifier.height(12.dp))
             NumberPadContent(
                 books = books,
