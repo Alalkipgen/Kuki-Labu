@@ -198,7 +198,7 @@ class ScreenshotTour {
     private fun openSettings() {
         libraryReady()
         openTab(SETTINGS)
-        composeRule.waitUntilAtLeastOneExists(hasText("PREVIEW"), TIMEOUT_MS)
+        composeRule.waitUntilAtLeastOneExists(hasText("APPEARANCE"), TIMEOUT_MS)
     }
 
     private fun search(query: String) {

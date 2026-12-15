@@ -96,7 +96,7 @@ class TextRolesInUseTest {
     private fun openSettings() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText(SETTINGS).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText(PREVIEW), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText(APPEARANCE), TIMEOUT_MS)
     }
 
     private fun styleOf(matcher: SemanticsMatcher): TextStyle {
@@ -112,7 +112,7 @@ class TextRolesInUseTest {
         const val BOOK_TITLE = "Houbungla"
         const val LIBRARY = "Library"
         const val SETTINGS = "Settings"
-        const val PREVIEW = "PREVIEW"
+        const val APPEARANCE = "APPEARANCE"
         const val THEME = "Theme"
         const val FONT = "Font"
         const val LORA = "Lora"
