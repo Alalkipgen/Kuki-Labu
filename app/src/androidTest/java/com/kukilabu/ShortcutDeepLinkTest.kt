@@ -37,7 +37,7 @@ class ShortcutDeepLinkTest {
         val launchIntent = rule.activity.intent
         rule.activity.startActivity(shortcutIntent("kukilabu://search"))
         try {
-            rule.waitUntilExactlyOneExists(hasText("Number, title or lyric line"), 15_000)
+            rule.waitUntilExactlyOneExists(hasText("Number, title or lyrics"), 15_000)
         } finally {
             rule.activity.setIntent(launchIntent)
         }

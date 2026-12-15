@@ -389,8 +389,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = stringResource(R.string.settings_preview_solfa, previewSolfa()),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppType.label,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -405,7 +404,7 @@ private fun PreviewCard(font: FontPreset, sizeSp: Int, lineStep: Int, showSolfa:
             Spacer(Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.settings_preview_caption, font.label, sizeSp, lineSpacingLabel(lineStep)),
-                fontSize = 14.sp,
+                style = AppType.supporting,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -539,9 +538,9 @@ private fun SettingsRowText(title: String, value: String?, modifier: Modifier = 
     }
 }
 
-private val RowTitleStyle = TextStyle(fontSize = 16.5.sp)
+private val RowTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp)
 private val RowValueStyle = TextStyle(fontSize = 16.sp)
-private val RowStackedValueStyle = TextStyle(fontSize = 14.sp)
+private val RowStackedValueStyle = TextStyle(fontSize = 14.sp, lineHeight = 20.sp)
 private val RowValueGap = 12.dp
 
 /** A switch row; the whole row toggles, and TalkBack reads it as one switch. */
@@ -572,7 +571,7 @@ private fun ToggleRow(
         Spacer(Modifier.width(14.dp))
         Text(
             text = title,
-            fontSize = 16.5.sp,
+            style = AppType.rowTitle,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .weight(1f)
@@ -677,7 +676,6 @@ private fun FontSheet(
                         text = preset.label,
                         fontFamily = fontFamilyFor(preset),
                         fontSize = 17.sp,
-                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -927,7 +925,7 @@ private fun UiStylePreviewCard(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = preset.subtitle,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         color = preview.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

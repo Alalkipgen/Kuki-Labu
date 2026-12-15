@@ -49,6 +49,26 @@ object AppType {
         @Composable @ReadOnlyComposable
         get() = role(16f, 22f, FontWeight.Medium)
 
+    /** Paragraphs and messages: an empty state's text, "No matches…". */
+    val body: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(16f, 24f, FontWeight.Normal)
+
+    /** A row's second line, a note, a tip, a caption under a control. */
+    val supporting: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(14f, 20f, FontWeight.Normal)
+
+    /** Chips, small buttons, value bubbles, counts, a card's label. */
+    val label: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(14f, 20f, FontWeight.Medium)
+
+    /** Small print: a footnote, the ends of a slider. */
+    val caption: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = role(12f, 16f, FontWeight.Normal)
+
     @Composable
     @ReadOnlyComposable
     private fun role(size: Float, line: Float, weight: FontWeight): TextStyle =

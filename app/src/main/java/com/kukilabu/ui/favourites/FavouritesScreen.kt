@@ -1,5 +1,9 @@
 package com.kukilabu.ui.favourites
 
+import com.kukilabu.ui.theme.AppType
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
@@ -15,7 +19,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -59,13 +62,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -336,9 +337,13 @@ fun FavouritesScreen(
 private fun listPadding() = PaddingValues(start = 14.dp, end = 14.dp, top = 12.dp, bottom = LocalDockInset.current + 26.dp)
 
 /**
- * Favourites · Setlists · History as underline tabs (D-52): three equal
- * tabs, the selected one in the accent colour with a 3 dp bar under its
- * label, on a faint full-width divider.
+ * Favourites · Setlists · History as underline tabs (D-52): the selected
+ * one in the accent colour with a 3 dp bar under its label, on a faint
+ * full-width divider. Labels are Medium whether selected or not, so
+ * nothing shifts when the tab changes. The tabs share the width equally
+ * when the labels fit; at large font sizes each tab takes its label's
+ * width, and when even that is too wide the row scrolls sideways
+ * (Material's scrollable tabs) instead of cutting a label short.
  */
 @Composable
 private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, modifier: Modifier = Modifier) {
@@ -347,73 +352,89 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
     val divider = muted.copy(alpha = 0.18f)
     val haptics = rememberAppHaptics()
     val measurer = rememberTextMeasurer()
-    val baseStyle = LocalTextStyle.current
     val density = LocalDensity.current
     val labels = SavedSegment.entries.map { stringResource(it.label) }
+    val tabStyle = AppType.button
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val tabWidth = maxWidth / labels.size
+        val full = maxWidth
+        val n = labels.size
+        val textWidths = remember(labels, tabStyle, density) {
+            labels.map { with(density) { measurer.measure(it, tabStyle, maxLines = 1).size.width.toDp() } }
+        }
+        val natural = textWidths.map { it + SavedTabPad * 2 }
+        val naturalSum = natural.fold(0.dp) { acc, w -> acc + w }
+        val equal = full / n
+        val widths = when {
+            natural.all { it <= equal } -> List(n) { equal }
+            naturalSum <= full -> natural.map { it + (full - naturalSum) / n }
+            else -> natural
+        }
+        val total = widths.fold(0.dp) { acc, w -> acc + w }
+        val scrolls = total > full
+        val starts = widths.runningFold(0.dp) { acc, w -> acc + w }
         val index = selected.ordinal
-        val labelWidth = remember(labels[index], baseStyle, density) {
-            with(density) {
-                measurer.measure(labels[index], baseStyle.merge(SavedTabStyle).copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
-                    .size.width.toDp()
+        val barWidth = (textWidths[index] + 12.dp).coerceAtMost(widths[index])
+        val barX by animateDpAsState(starts[index] + (widths[index] - barWidth) / 2, label = "tabBarX")
+        val barW by animateDpAsState(barWidth, label = "tabBarWidth")
+        val scroll = rememberScrollState()
+        LaunchedEffect(index, scrolls) {
+            if (scrolls) {
+                val target = starts[index] - (full - widths[index]) / 2
+                scroll.animateScrollTo(with(density) { target.coerceAtLeast(0.dp).roundToPx() })
             }
         }
-        val barWidth = (labelWidth + 12.dp).coerceAtMost(tabWidth)
-        val barX by animateDpAsState(tabWidth * index + (tabWidth - barWidth) / 2, label = "tabBarX")
-        val barW by animateDpAsState(barWidth, label = "tabBarWidth")
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .selectableGroup()
-                .drawBehind {
-                    val y = size.height - 0.5.dp.toPx()
-                    drawLine(divider, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx())
-                },
-        ) {
-            SavedSegment.entries.forEachIndexed { i, segment ->
-                val isSelected = segment == selected
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 50.dp)
-                        .selectable(
-                            selected = isSelected,
-                            role = Role.Tab,
-                            onClick = {
-                                if (!isSelected) haptics.segment()
-                                onSelect(segment)
-                            },
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = labels[i],
-                        style = SavedTabStyle,
-                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (isSelected) accent else muted,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
-                    )
+        Box(Modifier.fillMaxWidth().then(if (scrolls) Modifier.horizontalScroll(scroll) else Modifier)) {
+            Row(
+                modifier = Modifier
+                    .width(total)
+                    .selectableGroup()
+                    .drawBehind {
+                        val y = size.height - 0.5.dp.toPx()
+                        drawLine(divider, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx())
+                    },
+            ) {
+                SavedSegment.entries.forEachIndexed { i, segment ->
+                    val isSelected = segment == selected
+                    Box(
+                        modifier = Modifier
+                            .width(widths[i])
+                            .heightIn(min = 50.dp)
+                            .selectable(
+                                selected = isSelected,
+                                role = Role.Tab,
+                                onClick = {
+                                    if (!isSelected) haptics.segment()
+                                    onSelect(segment)
+                                },
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = labels[i],
+                            style = tabStyle,
+                            color = if (isSelected) accent else muted,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+                        )
+                    }
                 }
             }
+            Box(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .offset(x = barX)
+                    .width(barW)
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                    .background(accent),
+            )
         }
-        Box(
-            Modifier
-                .align(Alignment.BottomStart)
-                .offset(x = barX)
-                .width(barW)
-                .height(3.dp)
-                .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
-                .background(accent),
-        )
     }
 }
 
-private val SavedTabStyle = TextStyle(fontSize = 16.sp)
-private val RowTitleStyle = TextStyle(fontSize = 16.sp, lineHeight = 21.sp)
+private val SavedTabPad = 12.dp
 
 @Composable
 private fun FavouritesList(
@@ -527,15 +548,14 @@ private fun RowScope.EntryText(number: Int, title: String?, subtitle: String, nu
     Column(Modifier.weight(1f)) {
         Text(
             text = display ?: stringResource(R.string.entry_withdrawn),
-            style = RowTitleStyle,
+            style = AppType.rowTitle,
             color = if (display != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = subtitle,
-            fontSize = 13.5.sp,
-            lineHeight = 18.sp,
+            style = AppType.supporting,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -565,8 +585,7 @@ private fun FavouritesTip(onDismiss: () -> Unit) {
         Spacer(Modifier.width(10.dp))
         Text(
             text = stringResource(R.string.favourites_tip),
-            fontSize = 14.sp,
-            lineHeight = 19.5.sp,
+            style = AppType.supporting,
             color = muted,
             modifier = Modifier
                 .weight(1f)
@@ -745,8 +764,7 @@ private fun BookBar(books: List<BookInfo>, selected: String?, onSelect: (String?
 private fun SavedMessage(text: String) {
     Text(
         text = text,
-        fontSize = 15.5.sp,
-        lineHeight = 22.sp,
+        style = AppType.body,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier

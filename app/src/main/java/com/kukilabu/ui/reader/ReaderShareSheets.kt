@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import com.kukilabu.ui.components.FitRow
 import com.kukilabu.ui.theme.AppType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -100,7 +102,7 @@ internal fun AddToSetlistSheet(
             if (setlists.isEmpty()) {
                 Text(
                     text = stringResource(R.string.setlists_empty_title),
-                    fontSize = 15.5.sp,
+                    style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 12.dp),
                 )
@@ -141,13 +143,12 @@ internal fun AddToSetlistSheet(
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     text = setlist.name,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    style = AppType.rowTitleStrong,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
-                                Text(text = count, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = count, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Icon(
                                 imageVector = Icons.Outlined.AddCircleOutline,
@@ -207,8 +208,7 @@ internal fun VerseSheet(
             section.lines.forEach { line ->
                 Text(
                     text = line,
-                    fontSize = 16.sp,
-                    lineHeight = 23.sp,
+                    style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -301,8 +301,7 @@ internal fun LyricCardSheet(
                     ) { color ->
                         Text(
                             text = part.label,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            style = AppType.label,
                             color = color,
                             maxLines = 1,
                         )
@@ -321,7 +320,7 @@ internal fun LyricCardSheet(
                     ColourSwatch(option = option, on = option == style, onClick = { style = option })
                 }
             }
-            CardLabel(stringResource(R.string.lyric_card_size))
+            CardLabel(stringResource(R.string.lyric_card_size), value = stringResource(aspect.nameRes))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -333,15 +332,14 @@ internal fun LyricCardSheet(
                         onClick = { aspect = option },
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .heightIn(min = 48.dp)
                             .semantics { contentDescription = "${option.shortLabel} $name" },
                     ) { color ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Large text: the name goes first, then the outline; 4:5 always stays.
+                        FitRow(dropOrder = listOf(2, 0), gap = 5.dp, modifier = Modifier.padding(horizontal = 8.dp)) {
                             AspectGlyph(option, color)
-                            Spacer(Modifier.width(6.dp))
-                            Text(option.shortLabel, fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
-                            Spacer(Modifier.width(4.dp))
-                            Text(name, fontSize = 13.sp, color = color.copy(alpha = 0.8f), maxLines = 1)
+                            Text(option.shortLabel, style = AppType.label, color = color, maxLines = 1, softWrap = false)
+                            Text(name, style = AppType.caption, color = color.copy(alpha = 0.8f), maxLines = 1, softWrap = false)
                         }
                     }
                 }
@@ -438,10 +436,10 @@ private fun CardLabel(text: String, value: String? = null) {
         modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        Text(text, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+        Text(text, style = AppType.section, color = MaterialTheme.colorScheme.onSurface)
         if (value != null) {
             Spacer(Modifier.width(8.dp))
-            Text(value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -479,10 +477,10 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
     val primary = MaterialTheme.colorScheme.primary
     Column(
         modifier = Modifier
-            .width(70.dp)
+            .widthIn(min = 70.dp)
             .clip(RoundedCornerShape(16.dp))
             .selectable(selected = on, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 4.dp)
+            .padding(horizontal = 6.dp, vertical = 4.dp)
             .semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -510,8 +508,7 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
         Spacer(Modifier.height(4.dp))
         Text(
             text = option.label,
-            fontSize = 13.5.sp,
-            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+            style = AppType.label,
             color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )

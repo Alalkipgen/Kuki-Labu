@@ -70,9 +70,11 @@ sources — never extracted from another app.
 - [CHANGELOG.md](CHANGELOG.md) — release notes
 
 ## License
-The **code** is Apache-2.0 (see [LICENSE](LICENSE)). The bundled
-font (Noto Sans) is SIL OFL 1.1 (see
-[docs/licenses/](docs/licenses/)). The **hymn texts** are not
+The **code** is Apache-2.0 (see [LICENSE](LICENSE)). The 20 bundled
+font families are SIL OFL 1.1; their copyright lines and the licence
+text are in
+[app/src/main/res/raw/ofl_1_1.txt](app/src/main/res/raw/ofl_1_1.txt),
+also shown in the app under Settings › About › Licences. The **hymn texts** are not
 covered by the code license: each book carries its own rights
 status in its `book.json`, and books are bundled in releases only
 when their rights are settled.
