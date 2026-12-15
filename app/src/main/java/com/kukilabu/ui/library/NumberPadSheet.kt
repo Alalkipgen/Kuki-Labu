@@ -190,7 +190,7 @@ internal fun NumberPadContent(
                 selected = book,
                 labelOf = { it.title },
                 onSelect = onSelectBook,
-                small = true,
+                large = true,
             )
         }
 

@@ -21,8 +21,11 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.theme.panelSegment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +82,6 @@ import com.kukilabu.domain.model.HistoryItem
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.EmptyStateCard
-import com.kukilabu.ui.components.FitChipRow
 import com.kukilabu.ui.components.PanelListRow
 import com.kukilabu.ui.components.PanelRowNumber
 import com.kukilabu.ui.components.ScreenTitle
@@ -436,7 +438,7 @@ private fun FavouritesList(
     val numberWidth = max(40.dp, rememberHymnNumberWidth(visible.maxOfOrNull { it.key.number } ?: 0))
     Column(modifier) {
         if (rows.isNotEmpty() && books.size > 1) {
-            BookChips(books, selectedBook, onSelectBook)
+            BookBar(books, selectedBook, onSelectBook)
         }
         LazyColumn(
             modifier = Modifier
@@ -616,7 +618,7 @@ private fun HistoryList(
     val numberWidth = max(40.dp, rememberHymnNumberWidth(visible.maxOfOrNull { it.item.key.number } ?: 0))
     Column(modifier) {
         if (rows.isNotEmpty() && books.size > 1) {
-            BookChips(books, selectedBook, onSelectBook)
+            BookBar(books, selectedBook, onSelectBook)
         }
         LazyColumn(
             modifier = Modifier
@@ -719,19 +721,21 @@ private fun localMidnights(): Pair<Long, Long> {
     return today to calendar.timeInMillis
 }
 
-/** The All · Houbungla · Ladeilhen · Lachom chips, in the quieter Saved style. */
+/** All · Houbungla · Ladeilhen · Lachom: the same book bar as the Library's tabs and Search. */
 @Composable
-private fun BookChips(books: List<BookInfo>, selected: String?, onSelect: (String?) -> Unit) {
+private fun BookBar(books: List<BookInfo>, selected: String?, onSelect: (String?) -> Unit) {
     val allLabel = stringResource(R.string.search_book_all)
+    val filterLabel = stringResource(R.string.saved_book_filter)
     val titles = remember(books) { books.associate { it.id to it.title } }
-    FitChipRow(
+    StyledSegmentedTrack(
         options = listOf<String?>(null) + books.map { it.id },
         selected = selected,
         labelOf = { id -> if (id == null) allLabel else titles[id] ?: id },
         onSelect = onSelect,
-        soft = true,
-        groupLabel = stringResource(R.string.saved_book_filter),
-        modifier = Modifier.padding(top = 12.dp),
+        large = true,
+        modifier = Modifier
+            .padding(start = 14.dp, end = 14.dp, top = 12.dp)
+            .semantics { contentDescription = filterLabel },
     )
 }
 
