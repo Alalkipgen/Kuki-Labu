@@ -100,7 +100,7 @@ internal fun TextSpacingSheet(
     }
     val step = lineStep.coerceIn(0, ReaderLineHeights.lastIndex)
     val sizeLabel = stringResource(R.string.settings_text_size)
-    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_text_spacing)), onDismiss = onDismiss) { close ->
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_text_spacing)), onDismiss = onDismiss) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -196,12 +196,6 @@ internal fun TextSpacingSheet(
                     .fillMaxWidth()
                     .padding(top = 18.dp, bottom = 14.dp),
             )
-            SheetButton(
-                text = stringResource(R.string.settings_done),
-                filled = true,
-                onClick = close,
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
     }
     if (typing) {
@@ -261,7 +255,7 @@ internal fun AutoScrollSheet(
     SettingsSheet(
         header = SheetHeader(stringResource(R.string.settings_autoscroll)),
         onDismiss = onDismiss,
-    ) { close ->
+    ) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -381,12 +375,6 @@ internal fun AutoScrollSheet(
             SheetCaption(
                 stringResource(R.string.settings_setlist_auto_advance_caption),
                 Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 22.dp),
-            )
-            SheetButton(
-                text = stringResource(R.string.settings_done),
-                filled = true,
-                onClick = close,
-                modifier = Modifier.fillMaxWidth(),
             )
         }
     }

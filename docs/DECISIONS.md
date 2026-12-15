@@ -1208,3 +1208,20 @@ docs/PLAN.md §2.
   28 dp corners (were 32 dp). Test: `SheetTitleBarTest` (the title a
   heading centred with and without ←, the × 48 dp in all 20 styles; a
   long title at double font size wraps instead of being cut).
+- **D-76 (2026-12-15)** No close-only buttons in sheets, the second
+  half of the owner's fourth step 2 decision (the first is D-75).
+  With the stronger × in every sheet header, a Done, Close or Cancel at
+  the bottom only repeated it and pushed real content down, so they
+  are gone: Done on Text & spacing, Auto-scroll and Open-source
+  licences, Close on About, Cancel on More options, and Done beside
+  Check again (up to date) and Try again (offline, error) on App
+  updates. Buttons that act stay: Check again and Try again now take
+  the full width alone; Later beside Download stays, being the other
+  half of a choice, and so does Cancel while checking, which stops
+  the check. The keypad sheet's Open becomes the same 54 dp sheet
+  button as Settings' (it was its own 48 dp key-shaped pill), as in
+  the pictures the owner approved, and keeps its press haptic. Tests:
+  `SettingsScreenTest` closes Text & spacing and Auto-scroll with the
+  × and checks there is no Done there and no Close on About;
+  `LibraryReaderSmokeTest` checks More options has its heading and no
+  Cancel.

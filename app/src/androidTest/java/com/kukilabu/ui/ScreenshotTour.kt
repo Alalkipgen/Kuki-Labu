@@ -153,9 +153,9 @@ class ScreenshotTour {
     }
 
     /** Scrolls the sheet or screen until [text] is in view. */
-    private fun scrollTo(text: String) {
-        composeRule.waitUntilAtLeastOneExists(hasText(text), TIMEOUT_MS)
-        composeRule.onAllNodes(hasText(text)).onFirst().performScrollTo()
+    private fun scrollTo(text: String, substring: Boolean = false) {
+        composeRule.waitUntilAtLeastOneExists(hasText(text, substring = substring), TIMEOUT_MS)
+        composeRule.onAllNodes(hasText(text, substring = substring)).onFirst().performScrollTo()
     }
 
     /** Scrolls a sheet's [text] into view and taps it (a sheet covers the dock). */
@@ -461,7 +461,7 @@ class ScreenshotTour {
         scrollAndTap("Text & spacing")
         await(hasText("Line spacing"))
         shot("19a_settings_text_spacing_sheet")
-        scrollTo("Done")
+        scrollTo("Also on the lyrics page › Aa")
         shot("19b_settings_text_spacing_sheet_end")
         tap(hasContentDescription("Type a size", substring = true))
         await(hasText("Custom text size"))
@@ -474,7 +474,7 @@ class ScreenshotTour {
         scrollAndTap("Auto-scroll")
         await(hasText("Start delay"))
         shot("20a_settings_auto_scroll_sheet")
-        scrollTo("Done")
+        scrollTo(AUTO_ADVANCE_CAPTION, substring = true)
         shot("20b_settings_auto_scroll_sheet_end")
     }
 
@@ -538,6 +538,7 @@ class ScreenshotTour {
     }
 
     private companion object {
+        const val AUTO_ADVANCE_CAPTION = "In a setlist, when auto-scroll reaches the end"
         const val TOUR_DIR = "/data/local/tmp/kuki-tour"
         const val EMPTY_STATES_PREFIX = "t00"
         const val TIMEOUT_MS = 15_000L
