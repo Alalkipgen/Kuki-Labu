@@ -61,7 +61,9 @@ a setlist, prev/next follow the setlist's play order instead.
   others go short (HBL, LDL, LCM), else all go short, and only then
   does the track scroll sideways (D-54, D-74); a screen reader always
   hears the full name — and pinned. Each book is a page: a sideways swipe on the
-  list turns to the next or previous book and the tab follows; a tap
+  list turns to the next or previous book and the tab follows at
+  once, while the finger is still down, not after the page comes to
+  rest (D-85); a tap
   on a tab slides there (jumps, with Remove animations on), so the
   tab and the page always agree; up and down stays the list's own
   scroll (D-69). Then a Continue card ("Continue · #93"
@@ -199,7 +201,7 @@ a setlist, prev/next follow the setlist's play order instead.
   selected filter) exactly as wide as the field and the cards, on the
   same 14 dp lines (D-72). Each filter is a page: a sideways swipe
   below the bar moves to the next or previous filter and the bar
-  follows; a tap on a filter slides there, so the bar and the page
+  follows at once (D-85); a tap on a filter slides there, so the bar and the page
   always agree (D-70).
   Before typing: **Recent** query chips (✕ each; Clear → Undo) and
   **Recently opened** (the last four hymns from History; the book
@@ -222,7 +224,7 @@ a setlist, prev/next follow the setlist's play order instead.
   that is too wide the row scrolls sideways, Material's scrollable
   tabs, the chosen tab brought into view — never "Favouri…" (D-79). Each tab is a page:
   a sideways swipe below the tabs moves to the next or previous tab
-  and the bar follows; a tap still slides there (D-70). Favourites and
+  and the bar follows at once (D-85); a tap still slides there (D-70). Favourites and
   History share the Search panel rows and the same book bar (All ·
   Houbungla · Ladeilhen · Lachom, D-72); favourites in book + number
   order, the heart removes with Undo, and a tip card ("♡ Tip: tap
