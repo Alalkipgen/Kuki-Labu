@@ -1136,3 +1136,21 @@ docs/PLAN.md §2.
   being able to reach each screen. The artifact lives one day and is
   deleted after download, since the pictures show unsettled hymn
   texts.
+- **D-72 (2026-12-15)** One book bar everywhere, the first of the
+  owner's step 2 decisions from the screenshot tour (D-71). Choosing a
+  book and filtering by book used two components — the Library's
+  joined bar of tabs and Search's and Saved's separate chips, Saved's
+  in a softer fill, the keypad sheet's tabs a size smaller — so the
+  same four names looked different on every screen. Now they are one
+  component at one size: the Library's book bar (`StyledSegmentedTrack`
+  with `large`) on the Library, in the Go to hymn number sheet, and as
+  the All · Houbungla · Ladeilhen · Lachom filter on Search and on
+  Saved's Favourites and History, the selected one in the solid accent
+  everywhere. The owner chose this over chips everywhere and over bars
+  for choosing with chips for filtering, after pictures of each drawn
+  by the real app. The bar keeps its rules: equal widths when they
+  fit, natural widths when not, sideways scroll as a last resort, and
+  the selected segment kept in view. The separate filter chip row,
+  its width-sharing helper (`domain/ChipFit`) and the edge fade only
+  it used are removed. Test: `BookBarTest` checks a book's segment is
+  the same height on the Library, in the keypad sheet and on Search.
