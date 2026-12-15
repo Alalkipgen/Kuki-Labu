@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import com.kukilabu.ui.components.FitRow
 import com.kukilabu.ui.theme.AppType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -318,7 +320,7 @@ internal fun LyricCardSheet(
                     ColourSwatch(option = option, on = option == style, onClick = { style = option })
                 }
             }
-            CardLabel(stringResource(R.string.lyric_card_size))
+            CardLabel(stringResource(R.string.lyric_card_size), value = stringResource(aspect.nameRes))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -330,15 +332,14 @@ internal fun LyricCardSheet(
                         onClick = { aspect = option },
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .heightIn(min = 48.dp)
                             .semantics { contentDescription = "${option.shortLabel} $name" },
                     ) { color ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Large text: the name goes first, then the outline; 4:5 always stays.
+                        FitRow(dropOrder = listOf(2, 0), gap = 5.dp, modifier = Modifier.padding(horizontal = 8.dp)) {
                             AspectGlyph(option, color)
-                            Spacer(Modifier.width(6.dp))
-                            Text(option.shortLabel, style = AppType.label, color = color, maxLines = 1)
-                            Spacer(Modifier.width(4.dp))
-                            Text(name, style = AppType.caption, color = color.copy(alpha = 0.8f), maxLines = 1)
+                            Text(option.shortLabel, style = AppType.label, color = color, maxLines = 1, softWrap = false)
+                            Text(name, style = AppType.caption, color = color.copy(alpha = 0.8f), maxLines = 1, softWrap = false)
                         }
                     }
                 }
@@ -476,10 +477,10 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
     val primary = MaterialTheme.colorScheme.primary
     Column(
         modifier = Modifier
-            .width(70.dp)
+            .widthIn(min = 70.dp)
             .clip(RoundedCornerShape(16.dp))
             .selectable(selected = on, role = Role.RadioButton, onClick = onClick)
-            .padding(vertical = 4.dp)
+            .padding(horizontal = 6.dp, vertical = 4.dp)
             .semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -39,7 +41,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 
 /**
  * The strip above the header while a setlist runs:
- * "Sunday Service · 2 of 5" and Exit, which leaves the run on this hymn.
+ * "2 of 5 · Sunday Service" (the place first, so a long name never hides it) and Exit, which leaves the run on this hymn.
  */
 @Composable
 internal fun SetlistBanner(
@@ -130,16 +132,10 @@ internal fun SetlistNextCard(
     val shape = RoundedCornerShape(24.dp)
     // White on the usual blues; dark on a light accent (Stage's yellow, Night's pale blue).
     val onAccent = if (accentColor.luminance() > 0.5f) Color(0xFF0F172A) else Color.White
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(fillColor)
-            .border(1.dp, borderColor, shape)
-            .padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
+    // Large system text: Next › goes under the hymn so the title keeps the full width.
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val info: @Composable (Modifier) -> Unit = { infoModifier ->
+        Column(infoModifier.semantics(mergeDescendants = true) { heading() }) {
             if (overline != null) {
                 Text(
                     text = overline.uppercase(),
@@ -160,7 +156,7 @@ internal fun SetlistNextCard(
                     text = title,
                     style = AppType.section,
                     color = textColor,
-                    maxLines = 1,
+                    maxLines = if (stacked) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -168,7 +164,8 @@ internal fun SetlistNextCard(
                 Text(text = meta, style = AppType.supporting, color = metaColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Spacer(Modifier.width(10.dp))
+    }
+    val button: @Composable () -> Unit = {
         Row(
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -187,6 +184,24 @@ internal fun SetlistNextCard(
                     modifier = Modifier.size(22.dp),
                 )
             }
+        }
+    }
+    val cardModifier = modifier
+        .fillMaxWidth()
+        .clip(shape)
+        .background(fillColor)
+        .border(1.dp, borderColor, shape)
+        .padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 14.dp)
+    if (stacked) {
+        Column(cardModifier, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.End) {
+            info(Modifier.fillMaxWidth())
+            button()
+        }
+    } else {
+        Row(cardModifier, verticalAlignment = Alignment.CenterVertically) {
+            info(Modifier.weight(1f))
+            Spacer(Modifier.width(10.dp))
+            button()
         }
     }
 }

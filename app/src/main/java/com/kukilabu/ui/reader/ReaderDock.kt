@@ -63,6 +63,7 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.PlayButtonStyle
+import com.kukilabu.ui.components.FitRow
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -587,14 +588,10 @@ private fun PlayPill(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(
-            text = label,
-            style = AppType.button,
-            color = content,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // At large text the label steps aside rather than showing "▶ A…".
+        FitRow(dropOrder = listOf(1)) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(24.dp))
+            Text(text = label, style = AppType.button, color = content, maxLines = 1, softWrap = false)
+        }
     }
 }

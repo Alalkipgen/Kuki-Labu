@@ -115,7 +115,7 @@ class LibraryReaderSmokeTest {
         composeRule.waitUntilExactlyOneExists(hasText(SECOND_HYMN_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Play").performClick()
         composeRule.waitUntilExactlyOneExists(hasText("1. $HYMN_TITLE"), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText("$setlistName · 1 of 2"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("1 of 2 · $setlistName"), TIMEOUT_MS)
         composeRule.onNodeWithText("Exit").assertIsDisplayed()
 
         // After the lyrics: the next hymn's card with Next ›.

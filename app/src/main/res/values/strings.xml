@@ -226,7 +226,7 @@
     <string name="setlist_delete_short">Delete</string>
     <string name="setlist_delete_confirm">Delete “%1$s”? The list goes away; the hymns stay.</string>
     <string name="setlist_entries_empty">No hymns yet. Open a hymn and choose Add to setlist from its menu.</string>
-    <string name="setlist_remove_entry">Remove from setlist</string>
+    <string name="setlist_remove_entry">Remove</string>
     <string name="setlist_share">Share</string>
     <string name="setlist_move_up">Move up</string>
     <string name="setlist_move_down">Move down</string>
@@ -255,7 +255,7 @@
     <string name="reader_next">Next hymn</string>
     <string name="reader_prev_number">Previous hymn, %1$d</string>
     <string name="reader_next_number">Next hymn, %1$d</string>
-    <string name="reader_setlist_position">%1$s · %2$d of %3$d</string>
+    <string name="reader_setlist_position">%2$d of %3$d · %1$s</string>
     <string name="reader_setlist_exit">Exit</string>
     <string name="reader_next_in_setlist">Next in setlist</string>
     <string name="reader_setlist_next">Next</string>

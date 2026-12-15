@@ -351,7 +351,7 @@ class ScreenshotTour {
         openSavedTab(SETLISTS)
         tapText(SETLIST)
         tapText("Play")
-        await(hasText("$SETLIST · 1 of ${SETLIST_HYMNS.size}"))
+        await(hasText("1 of ${SETLIST_HYMNS.size} · $SETLIST"))
         shot("11a_reader_setlist_run")
         scrollReaderToEnd()
         shot("11b_reader_setlist_next")
