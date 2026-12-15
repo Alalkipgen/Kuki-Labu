@@ -33,9 +33,12 @@ a setlist, prev/next follow the setlist's play order instead.
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp
   segments, the recommended touch size, in a 52 dp track (D-73),
-  14 sp SemiBold growing with the font size only up to 1.15×;
-  at least 6 dp each side of a label, then the track scrolls sideways
-  (D-54) — and pinned. Each book is a page: a sideways swipe on the
+  14 sp SemiBold growing with the font size, the segments growing
+  taller with it; at least 6 dp each side of a label. When the full
+  names do not fit, the selected book keeps its full name and the
+  others go short (HBL, LDL, LCM), else all go short, and only then
+  does the track scroll sideways (D-54, D-74); a screen reader always
+  hears the full name — and pinned. Each book is a page: a sideways swipe on the
   list turns to the next or previous book and the tab follows; a tap
   on a tab slides there (jumps, with Remove animations on), so the
   tab and the page always agree; up and down stays the list's own
