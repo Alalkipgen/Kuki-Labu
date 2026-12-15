@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -279,12 +278,8 @@ internal fun AutoScrollSheet(
                 )
                 Text(
                     text = AutoScrollMath.formatDuration(draft),
-                    fontSize = 56.sp,
-                    lineHeight = 64.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = (-1).sp,
-                    // A bare TextStyle would drop the font picked in Settings.
-                    style = TextStyle(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily, fontFeatureSettings = "tnum"),
+                    // Even-width digits, so the time doesn't jiggle as it steps.
+                    style = AppType.display.copy(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 RoundStepButton(

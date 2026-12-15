@@ -1393,3 +1393,28 @@ docs/PLAN.md §2.
   limit; `TextRolesInUseTest` checks the bottom bar's labels, a
   Settings row, the Font sheet's rows and a theme card's name in the
   app.
+- **D-83 (2026-12-15)** The big numbers move onto text roles, the
+  step D-82 left for later. From pictures of the Auto-scroll sheet, the
+  keypad, the lyrics page and More options at font sizes 1.0, 1.3 and
+  2.0 (A as now, B the nearest Material 3 size each, C one display
+  size for the big three) the owner chose: the Auto-scroll time C, the
+  keypad's typed number 45 sp, its keys 24 sp, the lyrics page's top
+  bar number 28 sp and 16 sp in the pill, and More options' number B
+  held in dp; for a new version's number, asked for advice, the
+  recommended 45 sp, so the three big numbers share one size. Two new
+  roles: display 45/52 sp SemiBold (Material's displayMedium size) for
+  the Auto-scroll time (was 56/64 sp, −1 sp apart; it keeps its
+  even-width digits), the keypad's typed number (was 42/48 sp, +1 sp
+  apart; it keeps the monospace option) and a new version on the
+  update sheet (was 40/48 sp, −1 sp apart); headline 24/32 sp SemiBold
+  (headlineSmall's size) for the keypad's keys (were 23 sp) and the
+  number in More options' 56 dp tile, held at 24 dp, 22 dp from three
+  digits (were 24 sp and 20 sp, growing with the font size), so it
+  stays inside the tile at 200 %. No big number adds letter spacing
+  any more. The top bar's number drops from 31 sp to 28 sp, and from
+  19 sp to 16 sp in the pill shown on scroll; its boxed styles scale
+  from it as before. The pictures' branch `samples/big-numbers` is
+  kept, never merged. Tests: `AppTypeTest` checks the two roles;
+  `BigNumbersTest` checks the Auto-scroll time and More options'
+  number at font sizes 1.0 and 2.0; `TextRolesInUseTest` checks the
+  keypad's keys and typed number in the app.
