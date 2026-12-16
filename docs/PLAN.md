@@ -489,8 +489,8 @@ Owner decisions the custom-theme review (D-88 – D-94) could not make:
   Pro Teal, iOS Aura Pastel and Retro Y2K (4.14–4.49:1). The card is
   off by default. Retune those hero colours (each theme's hero changes
   slightly), or keep them? The custom accents already pass.
-* **Legacy Dynamic colour.** Settings saved while "Dynamic" was in the
-  theme picker still lay the wallpaper's colours over a preset, while
-  that preset's chorus band, badges and gradients keep their own
-  colours (untested mix). Move those users to System, which drops the
-  wallpaper colours, or keep Dynamic and test it like the presets?
+* ~~**Legacy Dynamic colour.**~~ Answered 2026-12-17: keep Dynamic; a
+  wallpaper palette of the other mode than the style brings its own
+  backdrop and glass, tested for every preset (D-122) — #156. The
+  preset's own chorus band, badges and gradients still keep their
+  colours (each pairs its own text, so it reads).
