@@ -230,7 +230,7 @@ tick). Items already routed here from Step 1 are named in brackets.
       fallback is safe because an empty table re-imports); `UserDb`
       migrations 1→2→3 against the exported schemas
       (`UserDbMigrationTest`); indices, FTS, transactions.
-- [ ] 2.3 Repository and import (`P`) — `HymnRepository` (caches,
+- [ ] 2.3 Repository and import (`I`) — `HymnRepository` (caches,
       `@Volatile` fields, transactions, the doubled KDoc above
       `isImported`), `data/pack/*` (pack validation, size limits,
       `PackImportSafetyTest`), the startup import and its error text
@@ -288,9 +288,9 @@ tick). Items already routed here from Step 1 are named in brackets.
 | F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
 | D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
 | B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
-| P1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
-| P2 | `data/pack/PackImporter.kt` | — | Bundled pack only (no outside import); one immediate transaction; FTS ensured first | No change |
-| P3 | `di/AppContainer.kt` startup import, `reader/ReaderScreen.kt` `ReaderLoad.Failed` [R7] | P3 | Raw exception text shown to the user (About, reader) | Noted: shown only on failure paths; map to plain messages in Step 3 strings sweep |
+| I1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
+| I2 | `data/pack/PackImporter.kt` | — | Bundled pack only (no outside import); one immediate transaction; FTS ensured first | No change |
+| I3 | `di/AppContainer.kt` startup import, `reader/ReaderScreen.kt` `ReaderLoad.Failed` [R7] | P3 | Raw exception text shown to the user (About, reader) | Noted: shown only on failure paths; map to plain messages in Step 3 strings sweep |
 | U1 | `data/update/AppUpdater.kt`, `domain/AppUpdateModels.kt` [G11] | P3 | Updater messages are English literals in data / domain code plus raw `e.message` | Noted (Step 3 strings sweep); `releasePageUrl` is already limited to this repo's releases page |
 | U2 | `data/update/AppUpdater.kt` (lint `InlinedApi`) | — | `ACTION_MANAGE_UNKNOWN_APP_SOURCES` exists from API 26 | No change: `canRequestPackageInstalls()` is true below API 26, so the intent is never sent there |
 | U3 | `data/update/AppUpdater.kt` | — | HTTPS only, host allowlist on every redirect hop, no credentials / odd ports, size cap, SHA-256 from `SHA256SUMS.txt`, then package + higher versionCode + shared signer; system installer only | No change (sound) |
