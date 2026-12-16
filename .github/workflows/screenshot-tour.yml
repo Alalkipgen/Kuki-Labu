@@ -19,6 +19,10 @@ on:
         description: UiStyle name (empty = the default style), e.g. NEO_BRUTALISM
         default: ""
         required: false
+      options:
+        description: Layout choices, space-separated (cards pills compact text90 text115 text130)
+        default: ""
+        required: false
       profile:
         description: Emulator device profile
         default: pixel_6
@@ -54,6 +58,7 @@ jobs:
           # shell text; the script checks their shape.
           FONT_SCALES: ${{ inputs.font_scales || '1.0 1.3 2.0' }}
           TOUR_STYLE: ${{ inputs.style }}
+          TOUR_OPTIONS: ${{ inputs.options }}
         with:
           api-level: 36
           target: google_apis
