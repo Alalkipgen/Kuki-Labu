@@ -86,6 +86,28 @@ class SettingsScreenTest {
         }
     }
 
+    /** Reading › App text size, just after Text & spacing: its sheet saves the step and the row shows it. */
+    @Test
+    fun appTextSizeSheetSavesTheStep() {
+        val before = settingsNow().appTextScalePercent
+        val store = container.settingsStore
+        try {
+            runBlocking { store.setAppTextScalePercent(100) }
+            openSettings()
+            val spacing = composeRule.onNodeWithText(TEXT_SPACING).fetchSemanticsNode().boundsInRoot
+            val appText = composeRule.onNodeWithText(APP_TEXT_SIZE).fetchSemanticsNode().boundsInRoot
+            assertTrue(spacing.top < appText.top)
+            composeRule.onNodeWithText(APP_TEXT_SIZE).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(APP_TEXT_LARGEST) and isSelectable(), TIMEOUT_MS)
+            composeRule.onNode(hasText(APP_TEXT_LARGEST) and isSelectable()).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().appTextScalePercent == 130 }
+            composeRule.onNode(hasContentDescription(CLOSE) and hasClickAction()).performClick()
+            composeRule.waitUntilAtLeastOneExists(hasText(APP_TEXT_LARGEST), TIMEOUT_MS)
+        } finally {
+            runBlocking { store.setAppTextScalePercent(before) }
+        }
+    }
+
     @Test
     fun startDelayInTheAutoScrollSheetUpdatesTheRow() {
         val before = settingsNow().autoScrollDelaySec
@@ -461,6 +483,8 @@ class SettingsScreenTest {
         const val KEEP_EDITING = "Keep editing"
         const val DISCARD = "Discard"
         const val TEXT_SPACING = "Text & spacing"
+        const val APP_TEXT_SIZE = "App text size"
+        const val APP_TEXT_LARGEST = "130%"
         const val LINE_SPACING = "Line spacing"
         const val AUTO_SCROLL = "Auto-scroll"
         const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"

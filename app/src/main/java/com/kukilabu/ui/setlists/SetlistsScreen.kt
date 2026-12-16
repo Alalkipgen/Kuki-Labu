@@ -101,6 +101,7 @@ import com.kukilabu.ui.theme.PanelPosition
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 /** The list's padding: the bottom clears the floating dock the list runs under (D-52). */
 @Composable
@@ -700,32 +701,35 @@ private fun SetlistEntryRow(
                 )
             }
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.setlist_move_up)) },
-                    leadingIcon = { Icon(Icons.Filled.KeyboardArrowUp, contentDescription = null) },
-                    enabled = index > 0,
-                    onClick = {
-                        menuOpen = false
-                        onMove(-1)
-                    },
-                )
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.setlist_move_down)) },
-                    leadingIcon = { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null) },
-                    enabled = !isLast,
-                    onClick = {
-                        menuOpen = false
-                        onMove(1)
-                    },
-                )
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.setlist_remove_entry)) },
-                    leadingIcon = { Icon(Icons.Filled.Close, contentDescription = null) },
-                    onClick = {
-                        menuOpen = false
-                        onRemove()
-                    },
-                )
+                // A menu is a window of its own: App text size applies again inside it.
+                ProvideAppTextScale {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.setlist_move_up)) },
+                        leadingIcon = { Icon(Icons.Filled.KeyboardArrowUp, contentDescription = null) },
+                        enabled = index > 0,
+                        onClick = {
+                            menuOpen = false
+                            onMove(-1)
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.setlist_move_down)) },
+                        leadingIcon = { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null) },
+                        enabled = !isLast,
+                        onClick = {
+                            menuOpen = false
+                            onMove(1)
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.setlist_remove_entry)) },
+                        leadingIcon = { Icon(Icons.Filled.Close, contentDescription = null) },
+                        onClick = {
+                            menuOpen = false
+                            onRemove()
+                        },
+                    )
+                }
             }
         }
     }

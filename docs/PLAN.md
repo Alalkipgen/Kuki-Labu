@@ -409,11 +409,12 @@ painted, never the box. One branch per step, in this order.
 
 ### Phase 3 — Owner layout options
 
-Layout choices the owner picks once; they stay when the theme preset
-changes, and Reset clears them. One branch per option.
+Layout and size choices the owner picks once; they stay when the
+theme preset changes, and Reset clears them. One branch per option.
 
 - [x] Hymn lists as one panel or separate cards (Customizer › Sliders)
 - [x] Book bar as one bar or pills, 48 dp or a compact 40 dp (Customizer › Sliders)
+- [x] App text size 90–130 % in Settings › Reading, the lyrics keeping their own size
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 

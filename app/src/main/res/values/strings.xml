@@ -128,6 +128,9 @@
     <string name="settings_preview_solfa_sample" translatable="false">Doh is B♭, sₗ</string>
     <string name="settings_text_spacing">Text &amp; spacing</string>
     <string name="settings_text_spacing_value">%1$d sp · %2$s</string>
+    <string name="settings_app_text_size">App text size</string>
+    <string name="settings_app_text_size_value">%1$d%%</string>
+    <string name="settings_app_text_size_caption">Menus, lists, buttons and titles, on top of your phone\'s font size. The lyrics keep their own size in Text &amp; spacing.</string>
     <string name="settings_text_size_value">%1$d sp</string>
     <string name="settings_also_in_reader">Also on the lyrics page › Aa</string>
     <string name="settings_back">Back</string>
