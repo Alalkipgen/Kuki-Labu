@@ -401,10 +401,10 @@ painted, never the box. One branch per step, in this order.
   - [x] Liquid Glass card style tint and backdrop; Glass Pill dock tint and sheen
   - [x] Linear aura and sheen on Royal Gold and Sunset
 - [x] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
-- [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
+- [x] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
   - [x] Switching preset keeps list density and offers Undo
   - [x] The Customizer's preview, labels and options match the app
-  - [ ] Theme thumbnails and Customizer tiles drawn from each theme's own colours and shapes
+  - [x] Theme thumbnails and Customizer tiles drawn from each theme's own colours and shapes
 - [x] Remove the shape tables the shared shape table replaced
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
