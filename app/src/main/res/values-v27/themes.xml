@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KukiLabu" parent="@android:style/Theme.Material.NoActionBar" />
+
+    <!-- Launch theme (D-58) from Android 8.1, which can draw dark
+         navigation buttons from a theme: both bars on the light sky,
+         with dark icons. -->
+    <style name="Theme.KukiLabu.Starting">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
