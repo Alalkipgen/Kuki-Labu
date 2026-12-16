@@ -10,7 +10,8 @@ small; Auto-Flow's multi-module split would be over-engineering
 (D-8). Layering is enforced by convention plus two mechanical checks:
 `domain/` contains no `import android.*` (grep-verifiable), and no
 file under `ui/` references a Room database or DAO (grep-verifiable)
-— `HymnRepository` is the only door to storage.
+— `HymnRepository` is the only door to storage. CI runs both checks
+(`ci.yml`, step "Layer rules").
 
 ```
 app/src/main/java/com/kukilabu/     source root (applicationId:
@@ -32,7 +33,7 @@ app/src/main/java/com/kukilabu/     source root (applicationId:
 repository. The databases are exposed for construction only; screens
 receive the container but call the repository and the settings store —
 the rule is one import away from being broken, so it is stated here
-and in AGENTS.md, and a future lint/check may tighten it.
+and in AGENTS.md, and CI's "Layer rules" step fails a PR that breaks it.
 
 ## 2. Data model: Work / Text / Entry
 

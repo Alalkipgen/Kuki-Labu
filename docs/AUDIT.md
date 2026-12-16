@@ -115,20 +115,25 @@ tick):
 - [x] 1.4 Library (L1–L4, #144) — `LibraryScreen.kt`, `NumberPadSheet.kt`
 - [x] 1.5 Search (Q1–Q4, #145) — `SearchScreen.kt`
 - [x] 1.6 Saved (V1–V8, #146) — `FavouritesScreen.kt`, `SetlistsScreen.kt`
-- [x] 1.7 Reader (R1–R16, #147; R17 audit-banner PR) — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
+- [x] 1.7 Reader (R1–R16, #147; R17 #151) — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
       `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
       `LyricsHeaderPicker`
 - [x] 1.8 Lyric cards (K1–K6, #148) — `ui/share/*`
-- [x] 1.9 Settings (G1–G15, #148; G16 audit-banner PR) — `SettingsScreen`, `SettingsSheetParts`,
+- [x] 1.9 Settings (G1–G15, #148; G16 #151) — `SettingsScreen`, `SettingsSheetParts`,
       `ReadingSettingsSheets`, `StyleCustomizerScreen`,
       `LayoutSketches`, `MiniPreview`, `PresetDefaults`,
       `AboutSheets`, `AppUpdateSheet`
 - [x] 1.10 Resources (X1–X5, #148; nothing to fix) — `strings.xml`, `themes.xml`, `colors.xml`,
       `res/xml`, launcher icons
-- [ ] 1.11 Verification — full CI, screenshot tour at fs 1.0 and 2.0
-      (default options and `cards pills compact text130`), pictures
-      checked by eye
+- [x] 1.11 Verification (#151) — full CI green on every PR (#142–#151);
+      screenshot tours on main at fs 1.0 and 2.0, default options (run
+      49888748224) and `cards pills compact text130` (run 49892826162),
+      268 pictures checked by eye. Found R17 and G16 (fixed in #151). At
+      fs 2.0 × App text 130 % (260 %) many labels truncate and the empty
+      Saved card's button sits under the dock: the open text-size
+      question. The `12c` picture is taken before the book filter's
+      first results arrive (blank in one run): a tour timing gap
 
 ### Step 1 findings
 
@@ -177,7 +182,7 @@ tick):
 | R14 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | One fixed file name: a second share within seconds overwrites the image the first target may still be reading | Noted |
 | R15 | `reader/ReaderScreen.kt` focus mode, open sheets | P3 | `remember` state: rotating leaves focus mode and closes a sheet | Noted (as V7) |
 | R16 | `reader/ReaderSheets.kt` | P3 | `rememberModalBottomSheetState` is deprecated in the current Material 3 | Step 2 build-warning sweep |
-| R17 | `reader/ReaderScreen.kt` setlist banner | P1 | Regression from R1 (#147, never in a release), found by the 1.11 tour (`11a_reader_setlist_run`): the setlist run loads after the first frame and keyed items keep the header in place, so the banner and its Exit button opened hidden under the top bar | At the top of the page the arriving banner is scrolled into view (`requestScrollToItem`); `ReaderFocusKeepsPlaceTest.setlistBannerOpensBelowTheTopBar` — audit-banner PR |
+| R17 | `reader/ReaderScreen.kt` setlist banner | P1 | Regression from R1 (#147, never in a release), found by the 1.11 tour (`11a_reader_setlist_run`): the setlist run loads after the first frame and keyed items keep the header in place, so the banner and its Exit button opened hidden under the top bar | At the top of the page the arriving banner is scrolled into view (`requestScrollToItem`); `ReaderFocusKeepsPlaceTest.setlistBannerOpensBelowTheTopBar` — #151 |
 | K1 | `share/LyricCardRenderer.kt` `LyricCardStyle` | P3 | The eight colour names ("Ocean" … "Neon") were English literals shown in the sheet, its preview description and TalkBack | `@StringRes nameRes` per colour (`lyric_card_colour_*`); `LyricCardLayoutTest`, `LyricCardSheetTest` — #148 |
 | K2 | `reader/ReaderShareSheets.kt` section chips | P2 | 40 dp tall custom `selectable` boxes (no Material minimum) | 48 dp; `LyricCardSheetTest.sectionChipsAreFullTouchTargets` — #148 |
 | K3 | `reader/ReaderShareSheets.kt` size chips | P3 | TalkBack label "4:5 Post" joined in code | `lyric_card_size_option` string — #148 |
@@ -199,7 +204,7 @@ tick):
 | G13 | `settings/AboutSheets.kt` `LicenceBody` | P3 | A failed read of a bundled licence leaves the spinner up | Noted (bundled raw resource) |
 | G14 | `settings/SettingsSheetParts.kt` `SoftPill` (34 dp) | P3 | Drawn under 48 dp (as C5) | Noted |
 | G15 | `settings/AboutSheets.kt` `openWebPage` | P3 | Fails silently when no browser can open the link | Noted |
-| G16 | `settings/StyleCustomizerScreen.kt` `CustomizerCard` title row | P1 | Found by the 1.11 tour (`fs2.0/23a_style_customizer_surface`): at a 200 % font the preset note ("Preset default · Liquid Glass") took the whole row and squeezed the card title to one letter a line | Title and note in a `FlowRow`: the note moves under the title when they do not fit; `CustomizerLargeTextTest` — audit-banner PR |
+| G16 | `settings/StyleCustomizerScreen.kt` `CustomizerCard` title row | P1 | Found by the 1.11 tour (`fs2.0/23a_style_customizer_surface`): at a 200 % font the preset note ("Preset default · Liquid Glass") took the whole row and squeezed the card title to one letter a line | Title and note in a `FlowRow`: the note moves under the title when they do not fit; `CustomizerLargeTextTest` — #151 |
 | X1 | `res/values*/themes.xml` launch theme | P3 | No night variant: on a phone in dark mode the launch screen flashes the light logo sky before a dark app | Owner question (below) |
 | X2 | `res/values/strings.xml` (lint `PluralsCandidate` ×6) | — | `%d` followed by words | No change: these counts are never 1 (font families, import cap, ±10 s steps) or need no plural ("and 2 more") |
 | X3 | `favourites/FavouritesScreen.kt` segment bar (lint `UseOfNonLambdaOffsetOverload`) | P3 | Animated `offset`/`width` read in composition: the row recomposes each frame of a 300 ms slide | Noted (Step 3 performance list) |
@@ -223,71 +228,72 @@ unit and instrumented test coverage.
 time, each: read → findings (prefix per area) → fix PR with tests →
 tick). Items already routed here from Step 1 are named in brackets.
 
-- [~] 2.1 Domain (`D`) — `domain/*`, `domain/model/*`: pure Kotlin (no
+- [x] 2.1 Domain (`D`; D1, #149) — `domain/*`, `domain/model/*`: pure Kotlin (no
       Android imports), edge cases (empty, huge, non-ASCII input),
       every file has a JVM test; user text kept out of domain code
       [G6, `UpdateArchiveCheck` / updater messages].
-- [~] 2.2 Databases (`B`) — `data/db/*`: `HymnDb` has no migration or
+- [x] 2.2 Databases (`B`; B1–B2, #149) — `data/db/*`: `HymnDb` has no migration or
       destructive fallback (its rows are rebuilt from the pack — a
       fallback is safe because an empty table re-imports); `UserDb`
       migrations 1→2→3 against the exported schemas
       (`UserDbMigrationTest`); indices, FTS, transactions.
-- [~] 2.3 Repository and import (`I`) — `HymnRepository` (caches,
+- [x] 2.3 Repository and import (`I`; I1–I3, #149) — `HymnRepository` (caches,
       `@Volatile` fields, transactions, the doubled KDoc above
       `isImported`), `data/pack/*` (pack validation, size limits,
       `PackImportSafetyTest`), the startup import and its error text
       (shown raw on About) [R7 reader `Failed` message].
-- [~] 2.4 Settings store and the write path (`W`) — DataStore has no
+- [x] 2.4 Settings store and the write path (`W`; W1–W2, #149) — DataStore has no
       `corruptionHandler` and its `data` flow no `catch`: a corrupt or
       unreadable `settings.preferences_pb` would crash every launch.
       UI writes run in composable scopes with no error handling
       [G7, V8]: move them to the container's process scope with one
       error path.
-- [~] 2.5 Updater (`U`) — `data/update/AppUpdater`: HTTPS + host
+- [x] 2.5 Updater (`U`; U1–U4, #149) — `data/update/AppUpdater`: HTTPS + host
       allowlist on every hop, size + SHA-256 + package/versionCode/
       signer checks (read: sound); user-facing messages are English
       literals and raw `e.message` [G11]; the download dies with the
       sheet [G10]; `ACTION_MANAGE_UNKNOWN_APP_SOURCES` on API 24–25
       (lint `InlinedApi`); progress written from the IO thread.
-- [~] 2.6 App shell and DI (`H`) — `KukiLabuApp`, `di/AppContainer`,
+- [x] 2.6 App shell and DI (`H`; H1, #149) — `KukiLabuApp`, `di/AppContainer`,
       `MainActivity` (deep links: the `kukilabu://` scheme is
       BROWSABLE, so any web page can open it — only `search` and
       `favourites` may do anything) [A3].
-- [~] 2.7 Manifest and platform security (`M`) — exported components,
+- [x] 2.7 Manifest and platform security (`M`; M1, #149) — exported components,
       permissions (`INTERNET`, `REQUEST_INSTALL_PACKAGES`), FileProvider
       paths (`shared_cards/`, `updates/`), backup and data-extraction
       rules (user.db with its WAL, the settings file), cleartext
       default, `enableOnBackInvokedCallback`.
-- [~] 2.8 Build (`Y`) — R8 keep rules (serialization, Room,
+- [x] 2.8 Build (`Y`; Y1–Y4, #149) — R8 keep rules (serialization, Room,
       bundled SQLite), signing configs and secrets, version code
       scheme, `targetSdk 36` vs `compileSdk 37` (lint `OldTargetApi`),
       release ABI filter (lint `ChromeOsAbiSupport`, D- note),
       deprecations (R16 `rememberModalBottomSheetState`), dependency
       updates lint lists (no new deps without a DECISIONS entry).
-- [~] 2.9 Tools (`O`) — `tool/*.py`, `tool/*.sh`: input validation,
+- [x] 2.9 Tools (`O`; O1, #149) — `tool/*.py`, `tool/*.sh`: input validation,
       exit codes, path handling, are their tests run in CI.
-- [~] 2.10 Workflows (`F`) — `ci.yml` has no `permissions:` block
+- [x] 2.10 Workflows (`F`; F1–F2, #149; F3 found in Step 3) — `ci.yml` has no `permissions:` block
       (default token scope) and runs twice per PR push (`push` on
       `work/**` + `pull_request`); action pinning (release / test-apk
       pin SHAs, ci / tour use tags); secrets only in release jobs;
       artifact retention; the hung API 24 run (open question).
-- [~] 2.11 Test coverage (`Z`) — map unit vs device tests per
+- [x] 2.11 Test coverage (`Z`; Z1, #149) — map unit vs device tests per
       area, list gaps, add tests where a Step 2 fix lands.
-- [~] 2.12 Verification — local `lint test assembleDebug`, CI green,
+- [x] 2.12 Verification (#149) — local `lint test assembleDebug`, CI green,
       findings table complete, Step 2 ticked.
 
 - [x] Step 2 plan pushed
-- [~] Step 2 audit and fixes (audit-core PR)
+- [x] Step 2 audit and fixes (#149)
 
 ### Step 2 findings
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
-| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — audit-core PR |
-| W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — audit-core PR |
-| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — audit-core PR |
-| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — audit-core PR |
+| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — #149 |
+| W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — #149 |
+| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — #149 |
+| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — #149 |
 | F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
+| F3 | `.github/workflows/test-release-build.yml` | P3 | Disabled in the repository settings and obsolete by its own comment, yet it reads the release keystore secrets with tag-pinned actions and no `permissions:` block | Report plan item 4: delete it (owner's repo setting; not changed here) — #150 |
 | D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
 | B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
 | I1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
@@ -314,8 +320,42 @@ design system, module boundaries, core, docs cleanup, code cleanup,
 test strategy, CI — with a prioritised plan and recommendations; a
 Burmese summary goes to the owner in chat.
 
-- [ ] Step 3 plan pushed
-- [ ] Report written and pushed
+**Plan** (written 2026-12-17, before the Step 3 work; the report is
+written from the Step 1 and 2 findings plus fresh measurements, every
+claim names its file or number so it can be checked):
+
+- [x] 3.1 Inventory — lines per layer (`ui`, `domain`, `data`, `di`),
+      the largest files, unit / device test counts, docs sizes, CI
+      job times (from the last green runs).
+- [x] 3.2 Architecture and module boundaries — one `app` module, manual
+      DI (`AppContainer`), `ui` → `HymnRepository` / `SettingsStore` →
+      Room / DataStore, Navigation Compose; is a module split worth it
+      now (build time, ownership) or later.
+- [x] 3.3 Design system — `UiStyleSpec` / variants / tokens, type
+      roles vs literal sizes [R10], user text in data / domain enums
+      [G6, U1], the open theme question [T1], `T2`.
+- [x] 3.4 Core — state ownership (ViewModel vs composable), saved state
+      [V7, R15, Q3], `SetlistAutoAdvance` singleton [R11], the write
+      path (W1, W2), error messages [I3, R7], A3.
+- [x] 3.5 Big files — split candidates (Customizer, Reader, UiStyleSpec,
+      Settings, Search, ReaderSheets) and how to split without
+      behaviour change.
+- [x] 3.6 Docs cleanup — what each doc is for, size of `DECISIONS.md`,
+      files outside `docs/`, duplicated or stale text [I1].
+- [x] 3.7 Code cleanup — dead code [C4], lint ignores, compiler
+      warnings [Y4, R16], small-target controls [C5, Q4, R9].
+- [x] 3.8 Tests and CI — coverage map and gaps [Z1], flake sources
+      (emulator image download, hung API 24 run), double runs [F2],
+      dependency update routine [Y3], targetSdk [Y2].
+- [x] 3.9 Security, performance, accessibility — one summary each
+      from Steps 1–2 (U3, M1, H1, W1; T2, X3, R12; 48 dp, R13).
+- [x] 3.10 Plan — Now / Next / Later with size and risk, plus the
+      owner questions; the report links back to the findings here.
+- [x] 3.11 Verification — `markdownlint-cli2` on the report, every
+      file path in it exists, PR CI green.
+
+- [x] Step 3 plan pushed
+- [x] Report written and pushed (`docs/REPO-QUALITY-REPORT.md`, #150)
 
 ## Open questions for the owner (not acted on until answered)
 
