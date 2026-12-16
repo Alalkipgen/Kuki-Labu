@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -77,6 +78,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -122,6 +124,7 @@ import com.kukilabu.ui.components.rememberReduceMotion
 import com.kukilabu.ui.library.NumberPadSheet
 import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
@@ -742,11 +745,9 @@ fun ReaderScreen(
     val readerCanvasModifier = if (readerBgOverride != null) {
         Modifier.background(readerBgOverride)
     } else when (readerLayout) {
-        ReaderLayoutVariant.SPOTIFY_FULL -> Modifier.background(
-            Brush.verticalGradient(listOf(Color(0xFF1E3A8A), Color(0xFF172554), Color(0xFF0F172A))),
-        )
-        ReaderLayoutVariant.STAGE_PRO -> Modifier.background(Color(0xFF070B12))
-        ReaderLayoutVariant.MANUSCRIPT -> Modifier.background(Color(0xFFFAF3E3))
+        ReaderLayoutVariant.SPOTIFY_FULL -> Modifier.background(Brush.verticalGradient(SpotifyPageStops))
+        ReaderLayoutVariant.STAGE_PRO -> Modifier.background(StagePage)
+        ReaderLayoutVariant.MANUSCRIPT -> Modifier.background(ManuscriptPaper)
         ReaderLayoutVariant.APPLE_GLOW -> Modifier.background(
             Brush.verticalGradient(
                 listOf(
@@ -782,6 +783,20 @@ fun ReaderScreen(
         readerLayout == ReaderLayoutVariant.MANUSCRIPT -> Color(0xFF6B5A47)
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
+    // What the verse badges sit on: the page (a split card's fill in the
+    // split layouts), so their colours read on the page actually shown.
+    val lyricPage = when {
+        readerBgOverride != null -> readerBgOverride
+        readerLayout == ReaderLayoutVariant.SPOTIFY_FULL -> SpotifyPageStops[1]
+        readerLayout == ReaderLayoutVariant.STAGE_PRO -> StagePage
+        readerLayout == ReaderLayoutVariant.MANUSCRIPT -> ManuscriptPaper
+        else -> style.canvasBg
+    }
+    val splitCardFill = if (readerBgOverride != null) readerTintCardFill(readerBgOverride, lyricTextColor) else style.cardBg
+    val verseBadgeBackdrop = if (isSplitCards) splitCardFill.compositeOver(lyricPage) else lyricPage
+    val (verseBadgeFill, verseBadgeInk) = readerVerseBadgeColors(verseBadgeBackdrop, lyricAccentColor, lyricTextColor, lyricsOnDark)
+    // The theme's badge outline belongs on the theme's own page only.
+    val verseBadgeBorder = style.badgeBorder.takeIf { lyricPage == style.canvasBg }
     val lyricFontWeight = when (readerLayout) {
         ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> FontWeight.Bold
         else -> FontWeight.Normal
@@ -1030,7 +1045,7 @@ fun ReaderScreen(
                                 .applyGlassOrStyleSurface(
                                     style = if (readerBgOverride != null) style.copy(surfaceKind = SurfaceKind.STANDARD) else style,
                                     shape = headerCardShape,
-                                    fillColor = readerBgOverride ?: style.cardBg,
+                                    fillColor = splitCardFill,
                                     borderWidth = style.cardBorderWidth,
                                     borderColor = style.cardBorder,
                                 )
@@ -1095,30 +1110,28 @@ fun ReaderScreen(
                             } else {
                                 // Verse Number Badge (omitted in Minimal Zen for ultra-clean feel, shown in others)
                                 if (readerLayout != ReaderLayoutVariant.MINIMAL_ZEN) {
+                                    // Grows with the font size from 24 dp; colours from the page (D-93).
                                     Box(
                                         modifier = Modifier
-                                            .size(24.dp)
+                                            .sizeIn(minWidth = 24.dp, minHeight = 24.dp)
                                             .clearAndSetSemantics { contentDescription = verseNumberLabel }
                                             .clip(verseBadgeShape)
-                                            .background(
-                                                if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
-                                                    lyricAccentColor.copy(alpha = 0.20f)
-                                                } else {
-                                                    style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg
-                                                },
-                                            )
+                                            .background(verseBadgeFill)
                                             .then(
-                                                if (style.badgeBorder != null) Modifier.border(1.dp, style.badgeBorder, verseBadgeShape)
+                                                if (verseBadgeBorder != null) Modifier.border(1.dp, verseBadgeBorder, verseBadgeShape)
                                                 else Modifier,
                                             ),
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Text(
                                             text = "${index + 1}",
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                                            color = if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) lyricAccentColor else style.badgeText,
+                                            style = if (style.badgeMonospace) {
+                                                AppType.smallLabel.copy(fontFamily = FontFamily.Monospace)
+                                            } else {
+                                                AppType.smallLabel
+                                            },
+                                            color = verseBadgeInk,
+                                            modifier = Modifier.padding(horizontal = 4.dp),
                                         )
                                     }
                                     Spacer(Modifier.height(4.dp))
