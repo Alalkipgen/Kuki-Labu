@@ -61,6 +61,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.panelDividerColor
@@ -93,7 +94,12 @@ fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 16.dp)
+            .padding(
+                start = StyleMetrics.screenTitleStart,
+                end = StyleMetrics.screenTitleEnd,
+                top = StyleMetrics.screenTitleTop,
+                bottom = StyleMetrics.screenTitleBottom,
+            )
             .semantics { heading() },
     )
 }
@@ -190,7 +196,7 @@ fun PanelListRow(
     position: PanelPosition,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    minHeight: Dp = 56.dp,
+    minHeight: Dp = StyleMetrics.listRowMinHeight,
     content: @Composable RowScope.() -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -225,10 +231,10 @@ fun PanelListRow(
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = minHeight)
             .padding(
-                start = if (panel) 14.dp else 6.dp,
-                end = if (panel) 12.dp else 6.dp,
-                top = 9.dp + densityPad,
-                bottom = 9.dp + densityPad,
+                start = if (panel) StyleMetrics.rowInset else 6.dp,
+                end = if (panel) StyleMetrics.listRowEndInset else 6.dp,
+                top = StyleMetrics.listRowVertical + densityPad,
+                bottom = StyleMetrics.listRowVertical + densityPad,
             ),
         verticalAlignment = Alignment.CenterVertically,
         content = content,

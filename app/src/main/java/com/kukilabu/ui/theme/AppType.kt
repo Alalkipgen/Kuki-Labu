@@ -86,6 +86,33 @@ object AppType {
         @Composable @ReadOnlyComposable
         get() = role(12f, 16f, FontWeight.Normal)
 
+    /** The Hymn of the Day card's spaced label over the title ("HYMN OF THE DAY · 12"). */
+    val heroLabel: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = heroLabelOf(MaterialTheme.typography.bodyLarge)
+
+    /** The Hymn of the Day card's title. */
+    val heroTitle: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = heroTitleOf(MaterialTheme.typography.bodyLarge)
+
+    /** A hymn's small book tag. */
+    val tagLabel: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = tagLabelOf(MaterialTheme.typography.bodyLarge)
+
+    // The three small roles above keep the sizes they were drawn at by
+    // hand, over the body style's line height and tracking: Liquid Glass
+    // does not move. [base] is the body style with the chosen font.
+    internal fun heroLabelOf(base: TextStyle): TextStyle =
+        base.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.9.sp)
+
+    internal fun heroTitleOf(base: TextStyle): TextStyle =
+        base.copy(fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
+
+    internal fun tagLabelOf(base: TextStyle): TextStyle =
+        base.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium)
+
     @Composable
     @ReadOnlyComposable
     private fun role(size: Float, line: Float, weight: FontWeight): TextStyle =

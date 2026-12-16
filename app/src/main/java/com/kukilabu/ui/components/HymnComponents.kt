@@ -14,6 +14,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
@@ -353,7 +354,7 @@ fun HymnPanelRow(
     val title = remember(hymn.title) { TitleCase.display(hymn.title) }
     val panel = style.usesListPanel()
     val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
-    val verticalPad = 12.dp + variants.listDensity.rowPaddingDelta()
+    val verticalPad = StyleMetrics.hymnRowVertical + variants.listDensity.rowPaddingDelta()
     val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
@@ -382,12 +383,12 @@ fun HymnPanelRow(
             )
             .testTag(HYMN_ROW_TEST_TAG)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .heightIn(min = 52.dp)
-            .padding(horizontal = if (panel) 14.dp else 6.dp, vertical = verticalPad),
+            .heightIn(min = StyleMetrics.hymnRowMinHeight)
+            .padding(horizontal = if (panel) StyleMetrics.rowInset else 6.dp, vertical = verticalPad),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PanelRowNumber(hymn.number, numberWidth)
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(StyleMetrics.rowNumberGap))
         Text(
             text = title,
             style = AppType.rowTitle.copy(
@@ -697,8 +698,7 @@ fun StyledBookTagChip(
     ) {
         Text(
             text = text,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppType.tagLabel,
             color = if (style.badgeBg == Color.Transparent) MaterialTheme.colorScheme.onSurfaceVariant else style.badgeText,
             maxLines = 1,
         )

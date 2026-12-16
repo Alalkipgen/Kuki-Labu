@@ -81,6 +81,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.heroInk
@@ -371,13 +372,13 @@ internal fun ContinueCard(
             .panelSegment(style, PanelPosition.ONLY, radius)
             .clip(shape)
             .clickable(onClick = onClick)
-            .heightIn(min = 64.dp)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .heightIn(min = StyleMetrics.continueMinHeight)
+            .padding(horizontal = StyleMetrics.continueHorizontal, vertical = StyleMetrics.continueVertical),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(StyleMetrics.continueButton)
                 .clip(CircleShape)
                 .background(accent.copy(alpha = 0.10f)),
             contentAlignment = Alignment.Center,
@@ -386,10 +387,10 @@ internal fun ContinueCard(
                 imageVector = icons.history,
                 contentDescription = null,
                 tint = accent,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(StyleMetrics.continueIcon),
             )
         }
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(StyleMetrics.continueGap))
         Column(Modifier.weight(1f)) {
             Text(
                 text = if (useShort && shortLabel != null) shortLabel else label,
@@ -409,10 +410,10 @@ internal fun ContinueCard(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(StyleMetrics.continueEndGap))
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(StyleMetrics.continueButton)
                 .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(8.dp) else CircleShape)
                 .background(style.pillActiveBg),
             contentAlignment = Alignment.Center,
@@ -421,7 +422,7 @@ internal fun ContinueCard(
                 imageVector = icons.arrowForward,
                 contentDescription = null,
                 tint = style.pillActiveText,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(StyleMetrics.continuePlayIcon),
             )
         }
     }
@@ -628,7 +629,7 @@ private fun DailyHymnHeroCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 13.dp, vertical = 8.dp),
+                        .padding(horizontal = StyleMetrics.heroHorizontal, vertical = StyleMetrics.heroVertical),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -644,28 +645,26 @@ private fun DailyHymnHeroCard(
                             }
                             Text(
                                 text = microLabel,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                letterSpacing = 0.9.sp,
+                                style = AppType.heroLabel,
                                 fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
                                 color = ink.subtitle,
                                 maxLines = 1,
                             )
                         }
-                        Spacer(Modifier.height(3.dp))
+                        Spacer(Modifier.height(StyleMetrics.heroLabelGap))
                         Text(
                             text = TitleCase.display(hymn.title),
-                            fontSize = 14.5.sp,
-                            fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
+                            style = AppType.heroTitle,
+                            fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else null,
                             color = ink.title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Spacer(Modifier.width(12.dp))
+                    Spacer(Modifier.width(StyleMetrics.heroButtonGap))
                     Box(
                         modifier = Modifier
-                            .size(28.dp)
+                            .size(StyleMetrics.heroButton)
                             .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(6.dp) else CircleShape)
                             .background(ink.arrowBg),
                         contentAlignment = Alignment.Center,
@@ -674,7 +673,7 @@ private fun DailyHymnHeroCard(
                             imageVector = LocalAppIcons.current.arrowForward,
                             contentDescription = null,
                             tint = ink.arrowTint,
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.size(StyleMetrics.heroButtonIcon),
                         )
                     }
                 }
