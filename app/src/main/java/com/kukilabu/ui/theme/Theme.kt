@@ -253,6 +253,8 @@ fun baseStyleFor(uiStyle: UiStyle, choice: ThemeChoice, systemDark: Boolean = an
         val dynColors = if (systemDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         baseSpec.copy(
             isDark = systemDark,
+            // Dynamic colour replaces the palette, so decorations use the standard set for the system mode.
+            decor = DecorColors.standard(systemDark),
             colors = dynColors,
             canvasBg = dynColors.background,
             cardBg = dynColors.surfaceContainerLowest,

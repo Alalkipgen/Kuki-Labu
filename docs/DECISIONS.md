@@ -1730,3 +1730,14 @@ docs/PLAN.md §2.
   duplicate is left for a later clean-up.
   Test: `StyleShapesCharacterizationTest` checks every shape for every
   surface and dock kind against a frozen copy of the old tables.
+- **D-104 (2026-12-16)** Glass and decoration colours are tokens.
+  The fixed colours drawn besides the palette (glass sheet and dialog
+  fills and rims, the glass card rim, the Linear sheen border, the
+  collapsed title bar's line and shadow, the Liquid mesh backdrop) move
+  from literals at each screen into one `DecorColors` set on the style.
+  Every theme uses the standard light or dark set, so nothing changes;
+  themes can now get their own set from their palette. Dynamic colour
+  takes the standard set for the system's light or dark mode, as the
+  literals did.
+  Test: `DecorColorsTest` checks the standard sets against the old
+  literals and that every preset under every Card style uses them.
