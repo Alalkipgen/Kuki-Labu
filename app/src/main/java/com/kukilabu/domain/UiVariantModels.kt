@@ -193,6 +193,9 @@ data class UiVariantOverrides(
         lyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
         showHymnOfDay = false,
         showContinueCard = true,
+        // No longer read, so an old saved value changes nothing on screen.
+        lyricsTitleStyle = LyricsTitleStyle.EDITORIAL_CLEAN,
+        lyricsSolfaStyle = LyricsSolfaStyle.RIGHT_WHISPER,
     ) != UiVariantOverrides()
 
     /**

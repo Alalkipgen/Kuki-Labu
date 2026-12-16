@@ -18,6 +18,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -187,6 +188,46 @@ class SettingsScreenTest {
         composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
     }
 
+    /**
+     * Customizer tiles only select (a second tap keeps the choice); the
+     * card's "Use preset default" clears it; Back with unapplied changes
+     * asks first, and Discard leaves without saving (D-89).
+     */
+    @Test
+    fun customizerTilesSelectAndBackAsksBeforeDiscarding() {
+        val before = settingsNow().variantOverrides
+        try {
+            runBlocking { container.settingsStore.setVariantOverrides(UiVariantOverrides()) }
+            openSettings()
+            composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+
+            composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
+            // Tapping the chosen tile again keeps it chosen.
+            composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
+            composeRule.onNodeWithText(USE_PRESET_DEFAULT).performScrollTo().performClick()
+            composeRule.waitUntilDoesNotExist(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
+
+            composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
+            composeRule.onAllNodes(hasContentDescription(BACK) and hasClickAction()).onFirst().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(DISCARD_TITLE), TIMEOUT_MS)
+            composeRule.onNodeWithText(KEEP_EDITING).performClick()
+            composeRule.waitUntilDoesNotExist(hasText(DISCARD_TITLE), TIMEOUT_MS)
+            composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+
+            composeRule.onAllNodes(hasContentDescription(BACK) and hasClickAction()).onFirst().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(DISCARD_TITLE), TIMEOUT_MS)
+            composeRule.onNodeWithText(DISCARD).performClick()
+            composeRule.waitUntilDoesNotExist(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+            assertEquals(UiVariantOverrides(), settingsNow().variantOverrides)
+        } finally {
+            runBlocking { container.settingsStore.setVariantOverrides(before) }
+        }
+    }
+
     @Test
     fun themeScreenIsTheStyleGridWithoutACustomizeCard() {
         openSettings()
@@ -260,6 +301,12 @@ class SettingsScreenTest {
         const val READING_GROUP = "READING"
         const val OLD_RESET_CAPTION = "Theme, font and reading settings"
         const val CUSTOMIZER_TITLE = "Customize"
+        const val SHARP_CORNERS = "Sharp"
+        const val USE_PRESET_DEFAULT = "Use preset default"
+        const val BACK = "Back"
+        const val DISCARD_TITLE = "Discard theme changes?"
+        const val KEEP_EDITING = "Keep editing"
+        const val DISCARD = "Discard"
         const val TEXT_SPACING = "Text & spacing"
         const val LINE_SPACING = "Line spacing"
         const val AUTO_SCROLL = "Auto-scroll"
