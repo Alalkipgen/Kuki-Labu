@@ -115,6 +115,8 @@ data class AppStyleSpec(
     val accentDot: Color? = null,
     val glassTint: Color = Color.Transparent,
     val glassBlurRadius: Dp = 22.dp,
+    /** Fixed glass and decoration colours besides the palette. */
+    val decor: DecorColors = DecorColors.standard(isDark),
     /** Scoped to hymn number badges, not value pills or book tags. */
     val numberBadgeOverride: BadgeStyleOverride? = null,
 )

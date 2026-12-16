@@ -528,11 +528,8 @@ fun EmptyStateCard(
  * sheet on glass, so lyrics and lists never show through it; the style's
  * raised surface otherwise.
  */
-fun styleSheetColor(style: AppStyleSpec): Color = when {
-    style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xFF0D1B35)
-    style.surfaceKind == SurfaceKind.GLASS -> Color(0xFFF4F7FF)
-    else -> style.colors.surfaceContainerHigh
-}
+fun styleSheetColor(style: AppStyleSpec): Color =
+    if (style.surfaceKind == SurfaceKind.GLASS) style.decor.sheetBg else style.colors.surfaceContainerHigh
 
 /**
  * The small title bar that fades in at the top once the big
@@ -543,8 +540,8 @@ fun styleSheetColor(style: AppStyleSpec): Color = when {
 @Composable
 fun CollapsedTitleBar(text: String, visible: Boolean, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
-    val hairline = if (style.isDark) Color.White.copy(alpha = 0.12f) else Color(0x29465AAA)
-    val shadow = if (style.isDark) Color.Black.copy(alpha = 0.30f) else Color(0x1A14204F)
+    val hairline = style.decor.collapsedHairline
+    val shadow = style.decor.collapsedShadow
     AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {
         Box(
             modifier = Modifier

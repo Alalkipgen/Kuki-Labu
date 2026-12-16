@@ -576,20 +576,9 @@ fun StyledDialogSurface(
 ) {
     val style = LocalAppStyle.current
     val shape = styleCardShape(style, style.heroRadius)
-    val dialogFill = when {
-        style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Color(0xEB0D1B35)
-        style.surfaceKind == SurfaceKind.GLASS -> Color(0xF0F4F8FF)
-        else -> style.colors.surfaceContainerHigh
-    }
-    val dialogBorder = when {
-        style.surfaceKind == SurfaceKind.GLASS && style.isDark -> Brush.linearGradient(
-            listOf(Color(0xCCBAE6FD), Color(0x447DD3FC), Color(0x88A855F7)),
-        )
-        style.surfaceKind == SurfaceKind.GLASS -> Brush.linearGradient(
-            listOf(Color(0xFFFFFFFF), Color(0x88DBEAFE), Color(0xEEFFFFFF)),
-        )
-        else -> null
-    }
+    val glass = style.surfaceKind == SurfaceKind.GLASS
+    val dialogFill = if (glass) style.decor.dialogBg else style.colors.surfaceContainerHigh
+    val dialogBorder = if (glass) Brush.linearGradient(style.decor.dialogRim) else null
 
     Dialog(
         onDismissRequest = onDismissRequest,
