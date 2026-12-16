@@ -80,6 +80,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalHazeState
 import com.kukilabu.ui.theme.LocalUiVariants
+import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.bentoActiveTab
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -366,7 +367,7 @@ private fun StyledBottomDock(
             .testTag(TAB_DOCK_TEST_TAG)
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp, vertical = 5.dp),
+            .padding(horizontal = StyleMetrics.dockSideMargin, vertical = StyleMetrics.dockVerticalMargin),
     ) {
         if (dockShadow != null) {
             Box(
@@ -390,7 +391,13 @@ private fun StyledBottomDock(
                     cornerRadiusForClay = dockRadius,
                 ),
         ) {
-            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 6.dp, vertical = 3.5.dp))
+            DockTabRow(
+                style,
+                tabs,
+                currentRoute,
+                onSelectTab,
+                Modifier.padding(horizontal = StyleMetrics.dockInnerHorizontal, vertical = StyleMetrics.dockInnerVertical),
+            )
         }
     }
 }
@@ -451,8 +458,8 @@ private fun DockTabRow(
                     .then(activeBgMod)
                     .selectable(selected = selected, role = Role.Tab) { onSelectTab(tab.route) }
                     // A full 48 dp target, labelled or icon-only.
-                    .heightIn(min = 48.dp)
-                    .padding(vertical = if (iconOnly) 8.dp else 4.dp),
+                    .heightIn(min = StyleMetrics.dockItemMinHeight)
+                    .padding(vertical = if (iconOnly) StyleMetrics.dockItemVerticalIconOnly else StyleMetrics.dockItemVertical),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -473,7 +480,7 @@ private fun DockTabRow(
                         // The label below names the tab; the icon names it only when alone.
                         contentDescription = if (iconOnly) labelText else null,
                         tint = activeTint,
-                        modifier = Modifier.size(if (iconOnly) 20.dp else 18.dp),
+                        modifier = Modifier.size(if (iconOnly) StyleMetrics.dockIconIconOnly else StyleMetrics.dockIcon),
                     )
                     if (selected && style.accentDot != null) {
                         Box(
@@ -485,7 +492,7 @@ private fun DockTabRow(
                     }
                 }
                 if (!iconOnly) {
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(StyleMetrics.dockIconLabelGap))
                     Text(
                         text = labelText,
                         style = navLabelStyle(),

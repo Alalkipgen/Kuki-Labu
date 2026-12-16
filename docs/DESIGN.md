@@ -343,9 +343,11 @@ tips, captions under a control) · label 14/20 sp Medium (chips, small
 buttons, value bubbles, counts) · small label 12/16 sp Medium (the
 bottom bar's tabs, growing with the font size only to 20 dp; a pill's
 word; a theme card's name; a count in a badge) (D-82) · caption 12/16
-sp Regular (footnotes, slider ends) (D-79). Outside the reader, sizes
-are not set by hand any more (D-82, D-83); the Font row's "Aa" is fixed
-like an icon. The hymn number in the lyrics page's top bar is 28 sp,
+sp Regular (footnotes, slider ends) (D-79) · Hymn of the Day label
+11 sp SemiBold, 0.9 sp apart, and title 14.5 sp SemiBold, and a book
+tag 11 sp Medium, over the body line height (the sizes they were drawn
+at by hand, now roles). Outside the reader, sizes are not set by hand
+any more (D-82, D-83); the Font row's "Aa" is fixed like an icon. The hymn number in the lyrics page's top bar is 28 sp,
 16 sp in the pill (D-83). Titles sit at the start, never centred.
 Weights follow Material 3: titles SemiBold; buttons, tabs, chips and
 row names Medium; body Regular. No role adds letter spacing except
@@ -442,6 +444,19 @@ background. Nothing is composed until the saved settings are read (at
 most 1 s, then the defaults), so the splash shows through until the
 first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
+
+**Standard layer and signature.** A theme is a palette plus a
+signature. The standard layer is shared by all 20 presets and equals
+Liquid Glass: the sizes, positions, insets, spacing and touch targets
+in `StyleMetrics` (screen title, list rows, dock, Hymn of the Day and
+Continue cards, verse disc) and the text roles in `AppType`. The
+signature is each theme's own: shapes and radii, borders, the surface
+material (glass, clay, brutal, sheen, flat), shadows, decorations,
+accent behaviour, font character and display weights. A signature may
+change how a box is painted, never the box: decorations are drawn
+behind or over it, or in its existing padding, and never take layout
+space. `StyleMetricsBaselineTest` holds the shared values at Liquid
+Glass's.
 
 ## 5. Accessibility
 

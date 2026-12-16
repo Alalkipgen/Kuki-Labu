@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPro
+import com.kukilabu.ui.theme.StyleMetrics
 
 /** How the lyric text is set: size, line height, colour and weight. */
 internal data class LyricTextStyle(
@@ -161,7 +162,7 @@ private fun ChordLyricLine(line: ChordPro.Line, text: LyricTextStyle, chordColor
 }
 
 /** The verse number's disc, and the gap between it and the verse. */
-internal val VerseBadgeSize = 24.dp
+internal val VerseBadgeSize = StyleMetrics.verseBadge
 internal val VerseBadgeGap = 8.dp
 
 /** Where the chorus band's text starts: in line with the verse text (badge column + gap). */
@@ -179,7 +180,7 @@ private val ChorusBleed = 6.dp
 @Composable
 internal fun VerseBadge(number: Int, accentColor: Color, ink: Color, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.reader_verse, number)
-    val digitSize = with(LocalDensity.current) { 13.dp.toSp() }
+    val digitSize = with(LocalDensity.current) { StyleMetrics.verseBadgeDigits.toSp() }
     Box(
         modifier = modifier
             .size(VerseBadgeSize)
