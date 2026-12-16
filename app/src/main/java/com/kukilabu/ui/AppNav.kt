@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.ui.unit.em
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.kukilabu.ui.components.LocalDockInset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -207,10 +209,11 @@ fun AppNav(
                         predictivePopExitTransition = { motion.exit(NavMove.BACK) },
                     ) {
                         composable(Routes.LIBRARY) {
+                            val whenResumed = rememberWhenResumed()
                             ClearOfBars(top = statusBar) {
                                 LibraryScreen(
                                     container,
-                                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
+                                    onOpenHymn = { b, n -> whenResumed { nav.navigate(Routes.reader(b, n)) } },
                                     requestedBookId = requestedBook,
                                     onBookRequestHandled = { requestedBook = null },
                                 )
@@ -220,8 +223,9 @@ fun AppNav(
                             Routes.SEARCH,
                             deepLinks = listOf(navDeepLink { uriPattern = "kukilabu://search" }),
                         ) {
+                            val whenResumed = rememberWhenResumed()
                             ClearOfBars(top = statusBar) {
-                                SearchScreen(container, onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) })
+                                SearchScreen(container, onOpenHymn = { b, n -> whenResumed { nav.navigate(Routes.reader(b, n)) } })
                             }
                         }
                         composable(
@@ -230,11 +234,12 @@ fun AppNav(
                         ) {
                             // The Saved tab: Favourites · Setlists · History; an open
                             // setlist shows inside it (see docs/DECISIONS.md).
+                            val whenResumed = rememberWhenResumed()
                             ClearOfBars(top = statusBar) {
                                 FavouritesScreen(
                                     container,
-                                    onOpenHymn = { b, n -> nav.navigate(Routes.reader(b, n)) },
-                                    onPlaySetlist = { b, n, id -> nav.navigate(Routes.reader(b, n, id)) },
+                                    onOpenHymn = { b, n -> whenResumed { nav.navigate(Routes.reader(b, n)) } },
+                                    onPlaySetlist = { b, n, id -> whenResumed { nav.navigate(Routes.reader(b, n, id)) } },
                                     onBrowseLibrary = { selectTab(Routes.LIBRARY) },
                                 )
                             }
@@ -254,21 +259,23 @@ fun AppNav(
                             }
                         }
                         composable(Routes.UI_STYLE_STUDIO) {
+                            val whenResumed = rememberWhenResumed()
                             // Theme: the style grid alone; Customize is a Settings row (see docs/DECISIONS.md).
                             ClearOfBars(top = statusBar, bottom = navBar) {
                                 UiStyleStudioScreen(
                                     container = container,
                                     settings = settings,
-                                    onBack = { nav.popBackStack() },
+                                    onBack = { whenResumed { nav.popBackStack() } },
                                 )
                             }
                         }
                         composable(Routes.STYLE_CUSTOMIZER) {
+                            val whenResumed = rememberWhenResumed()
                             ClearOfBars(top = statusBar, bottom = navBar) {
                                 StyleCustomizerScreen(
                                     container = container,
                                     settings = settings,
-                                    onBack = { nav.popBackStack() },
+                                    onBack = { whenResumed { nav.popBackStack() } },
                                 )
                             }
                         }
@@ -283,6 +290,7 @@ fun AppNav(
                             val bookId = backStack.arguments?.getString("bookId") ?: return@composable
                             val number = backStack.arguments?.getInt("number") ?: return@composable
                             val setlistId = backStack.arguments?.getLong("setlistId") ?: -1L
+                            val whenResumed = rememberWhenResumed()
                             // Edge to edge: the lyrics page pads its own bars.
                             ReaderScreen(
                                 container,
@@ -290,7 +298,7 @@ fun AppNav(
                                 bookId,
                                 number,
                                 setlistId = setlistId,
-                                onBack = { nav.popBackStack() },
+                                onBack = { whenResumed { nav.popBackStack() } },
                                 onOpenHymn = { b, n ->
                                     nav.navigate(Routes.reader(b, n, setlistId.takeIf { it > 0 })) {
                                         popUpTo(Routes.READER) { inclusive = true }
@@ -307,6 +315,20 @@ fun AppNav(
                 }
             }
         }
+    }
+}
+
+/**
+ * Runs a navigation only while this destination is resumed. During the
+ * slide to another screen it no longer is, so a second tap is dropped: a
+ * quick double tap on a hymn opened it twice, and a double tap on ← popped
+ * the start screen too and left a blank window.
+ */
+@Composable
+private fun rememberWhenResumed(): (() -> Unit) -> Unit {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    return remember(lifecycle) {
+        { action -> if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) action() }
     }
 }
 

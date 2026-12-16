@@ -255,6 +255,8 @@
     <string name="reader_load_failed">Could not open this hymn: %1$s</string>
     <string name="reader_chorus">Chorus</string>
     <string name="reader_verse">Verse %1$d</string>
+    <string name="reader_setlist_finished_meta">%1$s · %2$s</string>
+    <string name="reader_card_failed">Couldn’t make the image. Try again.</string>
     <string name="reader_share_section">Share this section</string>
     <string name="reader_prev">Previous hymn</string>
     <string name="reader_next">Next hymn</string>
