@@ -19,6 +19,7 @@ import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -391,9 +392,8 @@ fun HymnPanelRow(
         Spacer(Modifier.width(StyleMetrics.rowNumberGap))
         Text(
             text = title,
-            style = AppType.rowTitle.copy(
-                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.SemiBold else FontWeight.Normal,
-            ),
+            style = AppType.rowTitle,
+            fontWeight = style.styleType.rowTitleWeight,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
@@ -663,7 +663,7 @@ fun StyledValuePill(
         Text(
             text = text,
             style = AppType.smallLabel,
-            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+            fontFamily = style.styleType.numberFamily,
             color = style.badgeText,
             maxLines = 1,
         )

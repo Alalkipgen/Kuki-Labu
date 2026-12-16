@@ -95,7 +95,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -131,6 +130,7 @@ import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.theme.styleType
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -1128,11 +1128,8 @@ fun ReaderScreen(
                                     ) {
                                         Text(
                                             text = "${index + 1}",
-                                            style = if (style.badgeMonospace) {
-                                                AppType.smallLabel.copy(fontFamily = FontFamily.Monospace)
-                                            } else {
-                                                AppType.smallLabel
-                                            },
+                                            style = AppType.smallLabel,
+                                            fontFamily = style.styleType.numberFamily,
                                             color = verseBadgeInk,
                                             modifier = Modifier.padding(horizontal = 4.dp),
                                         )

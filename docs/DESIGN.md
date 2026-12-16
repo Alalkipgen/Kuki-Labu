@@ -452,11 +452,13 @@ in `StyleMetrics` (screen title, list rows, dock, Hymn of the Day and
 Continue cards, verse disc) and the text roles in `AppType`. The
 signature is each theme's own: shapes and radii, borders, the surface
 material (glass, clay, brutal, sheen, flat), shadows, decorations,
-accent behaviour, font character and display weights. A signature may
-change how a box is painted, never the box: decorations are drawn
-behind or over it, or in its existing padding, and never take layout
-space. `StyleMetricsBaselineTest` holds the shared values at Liquid
-Glass's.
+accent behaviour, and its typography character in `StyleType`: the
+number font and heavier weights on display titles (screen, Hymn of the
+Day and Continue titles; Neo-Brutal's heavier panel row title is the
+one row exception still to go). A signature may change how a box is
+painted, never the box: decorations are drawn behind or over it, or in
+its existing padding, and never take layout space. `StyleMetricsBaselineTest` holds the shared values at Liquid
+Glass's; `StyleTypeTest` holds each theme's typography character.
 
 ## 5. Accessibility
 
