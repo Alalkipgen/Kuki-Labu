@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -186,6 +187,9 @@ class SettingsScreenTest {
 
         composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+        // The title and each card's title are headings for TalkBack (D-92).
+        composeRule.onNode(hasText(CUSTOMIZER_TITLE) and isHeading()).assertExists()
+        assertTrue(composeRule.onAllNodes(isHeading()).fetchSemanticsNodes().size > 1)
     }
 
     /**
