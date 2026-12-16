@@ -288,7 +288,7 @@ tick). Items already routed here from Step 1 are named in brackets.
 | B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — #149 |
 | F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — #149 |
 | F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
-| F3 | `.github/workflows/test-release-build.yml` | P3 | Disabled in the repository settings and obsolete by its own comment, yet it reads the release keystore secrets with tag-pinned actions and no `permissions:` block | Step 3 plan: delete it (owner's repo setting; not changed here) |
+| F3 | `.github/workflows/test-release-build.yml` | P3 | Disabled in the repository settings and obsolete by its own comment, yet it reads the release keystore secrets with tag-pinned actions and no `permissions:` block | Report plan item 4: delete it (owner's repo setting; not changed here) — #150 |
 | D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
 | B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
 | I1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
@@ -319,38 +319,38 @@ Burmese summary goes to the owner in chat.
 written from the Step 1 and 2 findings plus fresh measurements, every
 claim names its file or number so it can be checked):
 
-- [ ] 3.1 Inventory — lines per layer (`ui`, `domain`, `data`, `di`),
+- [x] 3.1 Inventory — lines per layer (`ui`, `domain`, `data`, `di`),
       the largest files, unit / device test counts, docs sizes, CI
       job times (from the last green runs).
-- [ ] 3.2 Architecture and module boundaries — one `app` module, manual
+- [x] 3.2 Architecture and module boundaries — one `app` module, manual
       DI (`AppContainer`), `ui` → `HymnRepository` / `SettingsStore` →
       Room / DataStore, Navigation Compose; is a module split worth it
       now (build time, ownership) or later.
-- [ ] 3.3 Design system — `UiStyleSpec` / variants / tokens, type
+- [x] 3.3 Design system — `UiStyleSpec` / variants / tokens, type
       roles vs literal sizes [R10], user text in data / domain enums
       [G6, U1], the open theme question [T1], `T2`.
-- [ ] 3.4 Core — state ownership (ViewModel vs composable), saved state
+- [x] 3.4 Core — state ownership (ViewModel vs composable), saved state
       [V7, R15, Q3], `SetlistAutoAdvance` singleton [R11], the write
       path (W1, W2), error messages [I3, R7], A3.
-- [ ] 3.5 Big files — split candidates (Customizer, Reader, UiStyleSpec,
+- [x] 3.5 Big files — split candidates (Customizer, Reader, UiStyleSpec,
       Settings, Search, ReaderSheets) and how to split without
       behaviour change.
-- [ ] 3.6 Docs cleanup — what each doc is for, size of `DECISIONS.md`,
+- [x] 3.6 Docs cleanup — what each doc is for, size of `DECISIONS.md`,
       files outside `docs/`, duplicated or stale text [I1].
-- [ ] 3.7 Code cleanup — dead code [C4], lint ignores, compiler
+- [x] 3.7 Code cleanup — dead code [C4], lint ignores, compiler
       warnings [Y4, R16], small-target controls [C5, Q4, R9].
-- [ ] 3.8 Tests and CI — coverage map and gaps [Z1], flake sources
+- [x] 3.8 Tests and CI — coverage map and gaps [Z1], flake sources
       (emulator image download, hung API 24 run), double runs [F2],
       dependency update routine [Y3], targetSdk [Y2].
-- [ ] 3.9 Security, performance, accessibility — one summary each
+- [x] 3.9 Security, performance, accessibility — one summary each
       from Steps 1–2 (U3, M1, H1, W1; T2, X3, R12; 48 dp, R13).
-- [ ] 3.10 Plan — Now / Next / Later with size and risk, plus the
+- [x] 3.10 Plan — Now / Next / Later with size and risk, plus the
       owner questions; the report links back to the findings here.
-- [ ] 3.11 Verification — `markdownlint-cli2` on the report, every
+- [x] 3.11 Verification — `markdownlint-cli2` on the report, every
       file path in it exists, PR CI green.
 
 - [x] Step 3 plan pushed
-- [ ] Report written and pushed
+- [x] Report written and pushed (`docs/REPO-QUALITY-REPORT.md`, #150)
 
 ## Open questions for the owner (not acted on until answered)
 

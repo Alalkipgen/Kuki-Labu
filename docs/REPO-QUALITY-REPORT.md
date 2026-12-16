@@ -60,7 +60,7 @@ next year of changes will be.
 | #147 | Reader | Focus mode no longer jumps a verse (R1); double taps no longer open two readers or pop the Library (R2); a failed lyric card no longer crashes (R3); R4–R6 |
 | #148 | Cards, Settings, Resources | Colour names in strings, 48 dp chips, failed compress caught (K1–K4); typed text size replaces the old one (G1); G2–G4 |
 | #149 | Core, data, CI | A damaged settings file no longer crashes every launch (W1); all 41 fire-and-forget writes outlive their screen and log errors (W2); book DB fallback (B1); read-only CI token and run cancellation (F1) |
-| This PR | Report | CI "Layer rules" step (§4.3) |
+| #150 | Report | CI "Layer rules" step (§4.3) |
 
 The findings tables hold 92 rows. By severity: P0 0 · P1 6 (all
 fixed) · P2 15 (14 fixed; T1 waits on the owner) · P3 59 (16 fixed;
@@ -154,7 +154,7 @@ with the screen's existing device tests as the safety net.
 `ARCHITECTURE.md` §1 and `PLAN.md` §3.2 state two mechanical checks:
 `domain/` has no Android imports, and `ui/` never touches Room or
 `data.db`. `PLAN.md` said they were "enforced in CI", but `ci.yml`
-did not run them. Both hold today. **This PR adds them** as the CI step
+did not run them. Both hold today. **#150 adds them** as the CI step
 "Layer rules", so a PR that breaks either rule fails.
 
 ### 4.4 Modules: keep one, know when to split
@@ -268,7 +268,7 @@ harness explains every CI lesson. Their weakness is weight and drift.
 | Doc | Keep as | Action |
 | --- | --- | --- |
 | `README.md`, `AGENTS.md`, `CHANGELOG.md` | Entry points | Keep; rename `## [Unreleased]` to the release version when tagging (the release workflow requires it) |
-| `docs/ARCHITECTURE.md`, `DATA.md`, `DESIGN.md`, `HARNESS.md`, `GLOSSARY.md` | Current truth | Keep; update with the code (this PR updates ARCHITECTURE §1 for the CI check) |
+| `docs/ARCHITECTURE.md`, `DATA.md`, `DESIGN.md`, `HARNESS.md`, `GLOSSARY.md` | Current truth | Keep; update with the code (#150 updated ARCHITECTURE §1 for the CI check) |
 | `docs/DECISIONS.md` (117 entries, 1,965 lines) | Append-only log | Keep append-only, and add a one-page index at the top (ID, title, status: active / superseded by D-n) so readers do not scan 2 k lines |
 | `docs/PLAN.md` | Plan | Stale: it mixes Burmese and English; it describes `web-pwa/` (dropped, D-37) and "22 branches"; it claimed CI guardrails that did not exist. Rewrite it as a short "what is next" list that links here, or mark the old sections as history |
 | `REFERENCE-RESEARCH-ROADMAP.md` (repo root) | Research history | Move to `docs/research/` with its own note that the PWA parts are history (D-37) |
