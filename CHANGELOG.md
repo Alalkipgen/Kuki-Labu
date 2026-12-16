@@ -18,6 +18,9 @@ workflow refuses any other top section.
   The choice stays when you switch theme presets.
 
 ### Fixed
+- **Saved book bar:** choosing a book, or going back to All, in Saved ›
+  Favourites or History shows the list from its first row. It used to
+  stay on the row that was first in view, hiding the rows above it.
 - **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets
   and dialogs take their own lilac and pink tint instead of Liquid
   Glass's blue-white, and the Liquid Glass card style takes the colours
