@@ -2,6 +2,7 @@ package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -19,6 +20,7 @@ import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,7 +28,9 @@ import org.junit.runner.RunWith
 /**
  * In a setlist the reader shows a banner above the lyrics; focus mode
  * takes it out. The verse being read must stay on screen — with unkeyed
- * items the list kept its index and jumped one verse ahead.
+ * items the list kept its index and jumped one verse ahead. The banner
+ * itself arrives after the first frame and must still open in view,
+ * below the top bar.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderFocusKeepsPlaceTest {
@@ -76,6 +80,45 @@ class ReaderFocusKeepsPlaceTest {
         }
     }
 
+    @Test
+    fun setlistBannerOpensBelowTheTopBar() {
+        val container = ApplicationProvider.getApplicationContext<KukiLabuApp>().container
+        runBlocking {
+            assertNull("startup import failed", container.awaitStartupImport().importError)
+        }
+        val name = "Banner ${System.currentTimeMillis()}"
+        val setlistId = runBlocking {
+            val id = container.repository.createSetlist(name)
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, 1))
+            container.repository.addToSetlist(id, EntryKey(BOOK_ID, LONG_HYMN))
+            id
+        }
+        try {
+            composeRule.setContent {
+                KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+                    ReaderScreen(
+                        container = container,
+                        settings = UserSettings(keepScreenOn = false),
+                        bookId = BOOK_ID,
+                        number = 1,
+                        setlistId = setlistId,
+                        onBack = {},
+                        onOpenHymn = { _, _ -> },
+                    )
+                }
+            }
+            val banner = hasText("1 of 2 · $name")
+            composeRule.waitUntilAtLeastOneExists(banner, TIMEOUT_MS)
+            composeRule.waitForIdle()
+
+            val bannerTop = composeRule.onNode(banner).getUnclippedBoundsInRoot().top
+            val barBottom = composeRule.onNodeWithContentDescription(BACK).getUnclippedBoundsInRoot().bottom
+            assertTrue("banner top $bannerTop is under the top bar (ends at $barBottom)", bannerTop >= barBottom)
+        } finally {
+            runBlocking { container.repository.deleteSetlist(setlistId) }
+        }
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_ID = "houbungla"
@@ -83,5 +126,6 @@ class ReaderFocusKeepsPlaceTest {
         const val VERSE_3 = "Verse 3"
         const val FOCUS_ENTER = "Focus mode"
         const val FOCUS_EXIT = "Exit focus mode"
+        const val BACK = "Back"
     }
 }

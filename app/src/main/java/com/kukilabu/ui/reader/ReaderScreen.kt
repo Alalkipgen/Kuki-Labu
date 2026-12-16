@@ -51,6 +51,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -870,6 +871,19 @@ fun ReaderScreen(
     val numberGoToLabel = stringResource(R.string.reader_number_go_to, e.number)
     val openNumberPad: () -> Unit = { numberPadOpen = true }
     val showSetlistBanner = !focusMode && runState.current != null
+    // The setlist run loads after the first frame, and leaving focus mode
+    // brings the banner back. Keyed items keep the header in place when the
+    // banner arrives above it, which hid the banner under the top bar; at the
+    // top of the page, the banner is scrolled into view instead.
+    val bannerWasShown = remember(listState) { booleanArrayOf(false) }
+    SideEffect {
+        if (showSetlistBanner && !bannerWasShown[0] &&
+            listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
+        ) {
+            listState.requestScrollToItem(0)
+        }
+        bannerWasShown[0] = showSetlistBanner
+    }
     // The bar turns into its pill once the title has scrolled under it.
     var titleBottomPx by remember(bookId, number) { mutableIntStateOf(Int.MAX_VALUE) }
     val headerIndex = if (showSetlistBanner) 1 else 0

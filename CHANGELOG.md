@@ -25,6 +25,9 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Customizer with large text:** at a large phone font size each card's
+  title no longer shrinks to one letter a line; the preset note moves
+  under the title instead.
 - **Custom text size:** the size in the box is now selected when it
   opens, so typing a new size replaces it. Before, the first digit was
   silently ignored because the cursor sat in front of the old size.
