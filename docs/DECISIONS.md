@@ -1558,3 +1558,20 @@ docs/PLAN.md §2.
   label.
   Test: `DockTabTargetTest` (device) checks each tab's height and
   single name; `SettingsScreenTest` checks the Customizer headings.
+- **D-93 (2026-12-16)** The lyrics layouts' verse badges and split
+  cards follow the page they are on. In the layouts other than the
+  default (Centered, Hymnbook Page, Split Cards, Glow, Full-Bleed,
+  Stage, Manuscript) the verse badge is the lyric accent's tint over
+  the page (or the split card) behind it, with the accent on it while
+  that reads 4.5:1, else the lyric text colour. It used the theme's
+  hymn-list badge colours, which stayed the theme's on a chosen page
+  tint or the Manuscript paper. The theme's badge outline shows only
+  on the theme's own page. The badge's number uses the small label
+  role and the badge grows with the font size from 24 dp (it was a
+  fixed 24 dp box with a 12 sp number, cut at large sizes). On a page
+  tint a split card is the page moved 6% toward the lyric text, so the
+  card shows (it was the page's own colour). The Full-Bleed, Stage and
+  Manuscript page colours are named once in `ReaderPageColors.kt`.
+  Test: `ReaderLayoutColorsTest` checks the badge number on every
+  preset, accent, card style, layout and page, and the split card on
+  every page tint.
