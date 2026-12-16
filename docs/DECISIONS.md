@@ -1780,3 +1780,31 @@ docs/PLAN.md §2.
   Test: `LinearSheenTest` checks Linear Dark unchanged, Royal Gold's and
   Sunset's sheen and Royal Gold's aura from their palettes, and body and
   secondary text at 7:1 and 4.5:1 where the aura is strongest.
+- **D-108 (2026-12-16)** Themes share the Liquid Glass standard layer;
+  signatures stay per theme. A theme's look may change how a box is
+  painted, never the box: its size, position, inset, touch target, text
+  size or line height. Decorations are drawn behind or over a box, or in
+  its existing padding. Nine places broke this and now follow it: the
+  editorial flat rows start their text at the panel rows' 14 dp (the
+  hairline keeps its 6 dp inset); the full-width editorial dock keeps its
+  background and hairline but puts its tabs where the floating dock puts
+  them (30 dp sides, 65 dp tall, as decided by the owner); the Linear tab
+  indicator and the Cyber underline are drawn over the chosen tab instead
+  of pushing its icon 2.5 dp down or 2 dp up; the Swiss and Retro accent
+  dots are drawn at the selected segment label's top end (or centred
+  below it when the end padding is too narrow) and in the Hymn of the
+  Day card's start padding, so the label is centred and starts where it
+  does elsewhere; the editorial hero bar is drawn in the card's padding;
+  Neo-Brutal's panel row title takes the row role's Normal weight (only
+  the screen, Hymn of the Day and Continue titles stay heavier, and drop
+  to the role's weight if the heavier one would be cut short); and the
+  Hymn of the Day label reads "HYMN OF THE DAY · 7" from the string
+  resources on every theme instead of "007 · DAILY HYMN" on the five
+  monospace themes, which keep their monospace numbers. Numbers drawn
+  as text (that label, the value pill, the keypad display, the verse
+  number) use tabular figures.
+  Test: `StyleTypeRulesTest` checks a theme can only choose display
+  weights and the number font; `StyleMetricsBaselineTest` the flat dock's
+  sizes; `PresetMetricsParityTest` (device) all 20 themes and the
+  Editorial Book, Neo-Brutal and Cyber Cut card styles and the Flat Bar
+  dock against Liquid Glass within 0.5 dp at font scale 1 and 2.

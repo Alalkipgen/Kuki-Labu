@@ -6,11 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -48,10 +46,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -60,6 +61,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.di.AppContainer
@@ -85,6 +87,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.heroInk
 import com.kukilabu.ui.theme.heroInkOnGlass
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.rememberDisplayWeight
 import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
@@ -400,13 +403,16 @@ internal fun ContinueCard(
                 onTextLayout = { if (it.hasVisualOverflow && shortLabel != null) useShort = true },
                 modifier = Modifier.semantics { contentDescription = label },
             )
+            val title = remember(hymn.title) { TitleCase.display(hymn.title) }
+            val titleWeight = rememberDisplayWeight(style.styleType.continueTitleWeight, title)
             Text(
-                text = remember(hymn.title) { TitleCase.display(hymn.title) },
+                text = title,
                 style = AppType.section,
-                fontWeight = style.styleType.continueTitleWeight,
+                fontWeight = titleWeight.current,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                onTextLayout = titleWeight::onLayout,
             )
         }
         Spacer(Modifier.width(StyleMetrics.continueEndGap))
@@ -547,11 +553,8 @@ private fun DailyHymnHeroCard(
     val shape = styleCardShape(style, style.heroRadius)
     // On glass the blur hides the hero gradient; its text keeps a colour that reads on the frosted tint.
     val ink = remember(style) { if (style.surfaceKind == SurfaceKind.GLASS) style.heroInkOnGlass() else style.heroInk() }
-    val microLabel = if (style.badgeMonospace) {
-        "${hymn.number.toString().padStart(3, '0')} · DAILY HYMN"
-    } else {
-        "${stringResource(R.string.library_hymn_of_day).uppercase()} · ${hymn.number}"
-    }
+    // The same words and order on every theme; a monospace theme keeps its number font.
+    val microLabel = "${stringResource(R.string.library_hymn_of_day).uppercase()} · ${hymn.number}"
 
     Box(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         if (style.brutalShadow != null) {
@@ -606,72 +609,69 @@ private fun DailyHymnHeroCard(
                 }
             }
 
+            // The editorial accent bar and the accent dot are drawn in the
+            // card's start padding: the text starts where every theme starts it.
+            val bar = if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) style.chorusBarStart else null
+            val dot = style.accentDot
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(IntrinsicSize.Min),
+                    .then(if (bar != null) Modifier.drawBehind { drawStartBar(bar) } else Modifier)
+                    .padding(horizontal = StyleMetrics.heroHorizontal, vertical = StyleMetrics.heroVertical),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
-                    Box(
-                        modifier = Modifier
-                            .width(4.dp)
-                            .fillMaxHeight()
-                            .background(style.chorusBarStart),
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = microLabel,
+                        style = AppType.heroLabel.copy(fontFeatureSettings = "tnum"),
+                        fontFamily = style.styleType.numberFamily,
+                        color = ink.subtitle,
+                        maxLines = 1,
+                        modifier = if (dot != null) Modifier.drawBehind { drawHeroDot(dot) } else Modifier,
+                    )
+                    Spacer(Modifier.height(StyleMetrics.heroLabelGap))
+                    val title = TitleCase.display(hymn.title)
+                    val titleWeight = rememberDisplayWeight(style.styleType.heroTitleWeight, title)
+                    Text(
+                        text = title,
+                        style = AppType.heroTitle,
+                        fontWeight = titleWeight.current,
+                        color = ink.title,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = titleWeight::onLayout,
                     )
                 }
-                Row(
+                Spacer(Modifier.width(StyleMetrics.heroButtonGap))
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = StyleMetrics.heroHorizontal, vertical = StyleMetrics.heroVertical),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .size(StyleMetrics.heroButton)
+                        .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(6.dp) else CircleShape)
+                        .background(ink.arrowBg),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (style.accentDot != null) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(style.accentDot),
-                                )
-                                Spacer(Modifier.width(6.dp))
-                            }
-                            Text(
-                                text = microLabel,
-                                style = AppType.heroLabel,
-                                fontFamily = style.styleType.numberFamily,
-                                color = ink.subtitle,
-                                maxLines = 1,
-                            )
-                        }
-                        Spacer(Modifier.height(StyleMetrics.heroLabelGap))
-                        Text(
-                            text = TitleCase.display(hymn.title),
-                            style = AppType.heroTitle,
-                            fontWeight = style.styleType.heroTitleWeight,
-                            color = ink.title,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    Spacer(Modifier.width(StyleMetrics.heroButtonGap))
-                    Box(
-                        modifier = Modifier
-                            .size(StyleMetrics.heroButton)
-                            .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(6.dp) else CircleShape)
-                            .background(ink.arrowBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = LocalAppIcons.current.arrowForward,
-                            contentDescription = null,
-                            tint = ink.arrowTint,
-                            modifier = Modifier.size(StyleMetrics.heroButtonIcon),
-                        )
-                    }
+                    Icon(
+                        imageVector = LocalAppIcons.current.arrowForward,
+                        contentDescription = null,
+                        tint = ink.arrowTint,
+                        modifier = Modifier.size(StyleMetrics.heroButtonIcon),
+                    )
                 }
             }
         }
     }
+}
+
+/** The editorial accent bar along the start edge, inside the start padding. */
+private fun DrawScope.drawStartBar(color: Color) {
+    val w = StyleMetrics.heroBar.toPx()
+    val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
+    drawRect(color, topLeft = Offset(x, 0f), size = Size(w, size.height))
+}
+
+/** The accent dot before the hero label, in the card's start padding, centred on the label's line. */
+private fun DrawScope.drawHeroDot(color: Color) {
+    val back = (StyleMetrics.heroHorizontal - StyleMetrics.heroDotCentreX).toPx()
+    val x = if (layoutDirection == LayoutDirection.Rtl) size.width + back else -back
+    drawCircle(color, radius = StyleMetrics.heroDot.toPx() / 2f, center = Offset(x, size.height / 2f))
 }
