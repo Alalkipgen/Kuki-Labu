@@ -76,7 +76,9 @@ jobs:
           # (CI run #5); google_apis x86_64 exists for both 24 and 36.
           target: google_apis
           arch: x86_64
-          script: ./gradlew connectedDebugAndroidTest
+          # Repeats the run once only when the emulator crashed or went
+          # offline mid-run, never for a failing test (docs/HARNESS.md).
+          script: tool/connected_tests.sh
       # A red ui-tests job must say which test failed and why: the
       # Gradle log alone only reports "there were failing tests".
       # The annotations show on the run's summary page without
