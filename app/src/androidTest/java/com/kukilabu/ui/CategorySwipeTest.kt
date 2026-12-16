@@ -3,7 +3,6 @@ package com.kukilabu.ui
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -70,7 +69,7 @@ class CategorySwipeTest {
 
     /** Taps the floating dock's [label] tab, once the app has started. */
     private fun openTab(label: String) {
-        val tab = hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasContentDescription(label)
+        val tab = hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasText(label)
         composeRule.waitUntilExactlyOneExists(tab, TIMEOUT_MS)
         composeRule.onNode(tab).performClick()
     }
