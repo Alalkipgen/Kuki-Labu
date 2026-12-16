@@ -24,9 +24,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
@@ -49,7 +53,10 @@ import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.domain.BarLabels
+import com.kukilabu.domain.BookBarStyle
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.shapes
@@ -61,7 +68,7 @@ import com.kukilabu.ui.theme.shapes
  * sideways as a last resort (four segments on a small phone at a large
  * font scale).
  *
- * [large] is the book bar, one size everywhere a book is chosen or
+ * [large] is the book bar's size, one size everywhere a book is chosen or
  * filtered (the Library's tabs, the Go to hymn number sheet, Search and
  * Saved): segments at least 48 dp tall (a 52 dp track) with 14 sp
  * SemiBold labels that grow with the phone's font size, the segments
@@ -73,6 +80,10 @@ import com.kukilabu.ui.theme.shapes
  * with its label capped at [ChipMaxFontScale] (see docs/DECISIONS.md).
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
+ *
+ * [bookBar] marks the book bar itself (it implies [large]): it follows
+ * the Customizer's book bar choices, one track or a pill per book, and
+ * segments 48 dp or 40 dp tall. Other large tracks stay 48 dp bars.
  */
 @Composable
 fun <T> StyledSegmentedTrack(
@@ -86,17 +97,22 @@ fun <T> StyledSegmentedTrack(
     fillWidth: Boolean = true,
     contentDescriptionOf: (@Composable (T) -> String)? = null,
     shortLabelOf: (@Composable (T) -> String)? = null,
+    bookBar: Boolean = false,
 ) {
     val style = LocalAppStyle.current
+    val variants = LocalUiVariants.current
+    val tall = large || bookBar
+    // Pills: no track behind the books, each one its own pill with a gap.
+    val pills = bookBar && variants.bookBarStyle == BookBarStyle.PILLS
     val trackShape = style.shapes.track()
     val itemShape = style.shapes.segment()
     val verticalPad = when {
-        large -> 7.dp
+        tall -> 7.dp
         compact -> 3.5.dp
         else -> 5.dp
     }
     val labelFontSize = when {
-        large -> 14.sp
+        tall -> 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
     }
@@ -104,7 +120,15 @@ fun <T> StyledSegmentedTrack(
     // tight line height always fits. The book bar is at least 48 dp and
     // grows with its labels.
     val fixedHeight: Dp? = if (compact) 34.dp else null
-    val minHeight: Dp = if (large) 48.dp else 0.dp
+    val minHeight: Dp = when {
+        bookBar -> variants.bookBarHeight.heightDp.dp
+        tall -> 48.dp
+        else -> 0.dp
+    }
+    // The track's own frame (2 dp padding a side) and the space between
+    // segments; pills have no frame and stand further apart.
+    val trackChrome: Dp = if (pills) 0.dp else 4.dp
+    val segmentGap: Dp = if (pills) StyleMetrics.bookPillGap else 2.dp
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -124,7 +148,7 @@ fun <T> StyledSegmentedTrack(
         // padding the layout below allows.
         val drawn = if (shortLabels == null || viewport == Constraints.Infinity) fullLabels else {
             val n = options.size
-            val available = with(density) { viewport - 4.dp.roundToPx() - 2.dp.roundToPx() * (n - 1) }
+            val available = with(density) { viewport - trackChrome.roundToPx() - segmentGap.roundToPx() * (n - 1) }
             val tight = with(density) { 12.dp.roundToPx() }
             BarLabels.choose(fullLabels, shortLabels, selectedIndex) { labels ->
                 labels.indices.sumOf { i ->
@@ -140,7 +164,7 @@ fun <T> StyledSegmentedTrack(
                 .horizontalScroll(scroll)
                 .padding(TrackBleed),
         ) {
-            if (style.brutalShadow != null) {
+            if (style.brutalShadow != null && !pills) {
                 Box(
                     modifier = Modifier
                         .matchParentSize()
@@ -152,15 +176,10 @@ fun <T> StyledSegmentedTrack(
             Layout(
                 modifier = Modifier
                     .selectableGroup()
-                    .applyGlassOrStyleSurface(
-                        style = style,
-                        shape = trackShape,
-                        fillColor = style.pillInactiveBg,
-                        borderWidth = style.cardBorderWidth,
-                        borderColor = style.pillInactiveBorder,
-                        cornerRadiusForClay = 24.dp,
-                    )
-                    .padding(2.dp),
+                    .then(
+                        if (pills) Modifier
+                        else Modifier.trackSurface(style, trackShape).padding(trackChrome / 2),
+                    ),
                 content = {
                     options.forEachIndexed { optionIndex, option ->
                         val isSelected = option == selected
@@ -172,7 +191,8 @@ fun <T> StyledSegmentedTrack(
                         val labelBox = remember { mutableStateOf(IntSize.Zero) }
                         Box(
                             modifier = Modifier
-                                .clip(itemShape)
+                                .then(if (pills) Modifier.bookPill(style, trackShape) else Modifier)
+                                .clip(if (pills) trackShape else itemShape)
                                 .background(if (isSelected) style.pillActiveBg else Color.Transparent)
                                 .then(if (dotColor != null) Modifier.segmentDot(dotColor, labelBox) else Modifier)
                                 .selectable(
@@ -203,7 +223,7 @@ fun <T> StyledSegmentedTrack(
                                 Text(
                                     text = label,
                                     fontSize = labelFontSize,
-                                    lineHeight = if (fixedHeight != null || large) labelFontSize * 1.2f else TextUnit.Unspecified,
+                                    lineHeight = if (fixedHeight != null || tall) labelFontSize * 1.2f else TextUnit.Unspecified,
                                     // Medium whether selected or not (Material's segmented
                                     // buttons): the pill shows the choice, nothing shifts.
                                     fontWeight = FontWeight.Medium,
@@ -220,16 +240,16 @@ fun <T> StyledSegmentedTrack(
             ) { measurables, _ ->
                 val n = measurables.size
                 if (n == 0) return@Layout layout(0, 0) {}
-                val gap = 2.dp.roundToPx()
-                val chrome = 4.dp.roundToPx()
+                val gap = segmentGap.roundToPx()
+                val chrome = trackChrome.roundToPx()
                 val available = if (viewport == Constraints.Infinity) Int.MAX_VALUE
                 else (viewport - chrome - gap * (n - 1)).coerceAtLeast(0)
                 // Side padding is added here, not by the segment, so it can
                 // shrink from 10 dp to 4 dp before the track has to scroll.
                 // The book tabs ([large]) keep at least 6 dp a side.
                 val content = IntArray(n) { measurables[it].maxIntrinsicWidth(Constraints.Infinity) }
-                val roomy = (if (large) 24.dp else 20.dp).roundToPx()
-                val tight = (if (large) 12.dp else 8.dp).roundToPx()
+                val roomy = (if (tall) 24.dp else 20.dp).roundToPx()
+                val tight = (if (tall) 12.dp else 8.dp).roundToPx()
                 val pad = if (content.sum() + roomy * n <= available) roomy else tight
                 val natural = IntArray(n) { content[it] + pad }
                 val widest = natural.max()
@@ -275,6 +295,34 @@ fun <T> StyledSegmentedTrack(
 }
 
 private val TrackBleed = 8.dp
+
+/** The track's surface behind its segments, in the theme's pill colours. */
+@Composable
+private fun Modifier.trackSurface(style: AppStyleSpec, shape: Shape): Modifier = applyGlassOrStyleSurface(
+    style = style,
+    shape = shape,
+    fillColor = style.pillInactiveBg,
+    borderWidth = style.cardBorderWidth,
+    borderColor = style.pillInactiveBorder,
+    cornerRadiusForClay = 24.dp,
+)
+
+/**
+ * One book as a pill of its own: the track's surface and shape around a
+ * single segment, with the theme's hard shadow under each pill.
+ */
+@Composable
+private fun Modifier.bookPill(style: AppStyleSpec, shape: Shape): Modifier {
+    val shadow = style.brutalShadow
+    return then(
+        if (shadow == null) Modifier
+        else Modifier.drawBehind {
+            translate(3.dp.toPx(), 3.dp.toPx()) {
+                drawOutline(shape.createOutline(size, layoutDirection, this), shadow)
+            }
+        },
+    ).trackSurface(style, shape)
+}
 
 /** Measures [all] wider/taller on each side than it reports, drawing into that margin. */
 private fun Modifier.bleed(all: Dp): Modifier = layout { measurable, constraints ->

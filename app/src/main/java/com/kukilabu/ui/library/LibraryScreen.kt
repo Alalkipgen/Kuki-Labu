@@ -188,7 +188,7 @@ fun LibraryScreen(
                     selected = currentBook,
                     labelOf = { it.title },
                     onSelect = { selectedBook = it.id },
-                    large = true,
+                    bookBar = true,
                     shortLabelOf = { BookShortName.of(it.id, it.title) },
                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 6.dp),
                 )

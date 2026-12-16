@@ -88,6 +88,28 @@ enum class HymnListLayout {
     SEPARATE_CARDS,
 }
 
+/**
+ * The book bar's look (the Library's tabs, Go to hymn number, Search and
+ * Saved): one track holding every book (the default), or a pill per book
+ * with a gap between them.
+ */
+@Serializable
+enum class BookBarStyle {
+    BAR,
+    PILLS,
+}
+
+/**
+ * The book bar's segment height. 48 dp is the recommended touch size;
+ * 40 dp is the owner's compact choice, shorter than that on purpose.
+ * Labels still grow with the phone's font size and the bar with them.
+ */
+@Serializable
+enum class BookBarHeight(val heightDp: Int) {
+    REGULAR(48),
+    COMPACT(40),
+}
+
 @Serializable
 enum class DockStyleOverride(val label: String) {
     GLASS_PILL("Glass Pill"),
@@ -197,6 +219,8 @@ data class UiVariantOverrides(
     @SerialName("showRecentlyViewed")
     val showContinueCard: Boolean = true,
     val hymnListLayout: HymnListLayout = HymnListLayout.ONE_PANEL,
+    val bookBarStyle: BookBarStyle = BookBarStyle.BAR,
+    val bookBarHeight: BookBarHeight = BookBarHeight.REGULAR,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 
@@ -222,12 +246,14 @@ data class UiVariantOverrides(
 
     /**
      * What survives picking another preset: the reading choices, the list
-     * density and the hymn list layout, sizes and layouts the user chose
-     * rather than a theme look.
+     * density, the hymn list layout and the book bar's design and height,
+     * sizes and layouts the user chose rather than a theme look.
      */
     fun keptAcrossPresets(): UiVariantOverrides = readerChoicesOnly().copy(
         listDensity = listDensity,
         hymnListLayout = hymnListLayout,
+        bookBarStyle = bookBarStyle,
+        bookBarHeight = bookBarHeight,
     )
 }
 

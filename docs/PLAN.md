@@ -413,6 +413,7 @@ Layout choices the owner picks once; they stay when the theme preset
 changes, and Reset clears them. One branch per option.
 
 - [x] Hymn lists as one panel or separate cards (Customizer › Sliders)
+- [x] Book bar as one bar or pills, 48 dp or a compact 40 dp (Customizer › Sliders)
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 
