@@ -1,0 +1,92 @@
+package com.kukilabu.ui.theme
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+
+/**
+ * Settings › App text size, as a factor (1.0 = 100 %). It multiplies the
+ * phone's own font size for every label, title and button; the lyrics
+ * keep the size chosen in Text & spacing (see [lyricsSp]).
+ */
+val LocalAppTextScale = staticCompositionLocalOf { 1f }
+
+/**
+ * Draws [content] as if the phone's font size were [LocalAppTextScale]
+ * times larger, along the same curve the phone uses for a large font
+ * size (Android 14's non-linear scaling: small text grows by the full
+ * step, big text less). A window of its own (a dialog, a sheet, a menu)
+ * starts from the phone's density again, so each one calls this inside
+ * it; calling it twice never scales twice. The density is always
+ * provided, even at 100 %, so changing the size keeps every screen,
+ * sheet and scroll position where it is.
+ */
+@Composable
+fun ProvideAppTextScale(content: @Composable () -> Unit) {
+    val scale = LocalAppTextScale.current
+    val current = LocalDensity.current
+    val density = remember(current, scale) {
+        if (scale == 1f || current is AppTextDensity) current else AppTextDensity(current, scale)
+    }
+    CompositionLocalProvider(LocalDensity provides density, content = content)
+}
+
+/**
+ * A lyric size in sp that ignores App text size: the lyrics page and
+ * its preview keep the size the reader chose in Text & spacing, still
+ * following the phone's own font size. It is the size that draws, at
+ * the app's text size, as large as [sp] draws at the phone's.
+ */
+@Composable
+@ReadOnlyComposable
+fun lyricsSp(sp: Float): TextUnit {
+    val density = LocalDensity.current
+    if (density !is AppTextDensity) return sp.sp
+    val drawn = with(density.phone) { sp.sp.toDp() }
+    return with(density) { drawn.toSp() }
+}
+
+/**
+ * A lyric line height, [multiplier] times its [lyricsSp] font size. Where
+ * the font size scales non-linearly (Android 14's curve, and App text
+ * size above 100 %), Compose sets an sp line height in proportion to the
+ * font size it was written for, so a [lyricsSp] line height would open
+ * up as App text size grows. In em it is the same proportion of the
+ * lyric size whatever the scale: exactly what the sp line height draws
+ * at 100 %.
+ */
+fun lyricsLineHeight(multiplier: Float): TextUnit = multiplier.em
+
+/**
+ * The [phone]'s density with its font size [scale] times larger: what
+ * the phone would give at that font size, conversions included.
+ */
+internal class AppTextDensity(val phone: Density, val scale: Float) : Density {
+    private val scaled: Density = Density(phone.density, phone.fontScale * scale)
+
+    override val density: Float get() = scaled.density
+    override val fontScale: Float get() = scaled.fontScale
+
+    override fun TextUnit.toDp(): Dp {
+        val unit = this
+        return with(scaled) { unit.toDp() }
+    }
+
+    override fun Dp.toSp(): TextUnit {
+        val dp = this
+        return with(scaled) { dp.toSp() }
+    }
+
+    override fun equals(other: Any?): Boolean =
+        other is AppTextDensity && other.phone == phone && other.scale == scale
+
+    override fun hashCode(): Int = 31 * phone.hashCode() + scale.hashCode()
+}

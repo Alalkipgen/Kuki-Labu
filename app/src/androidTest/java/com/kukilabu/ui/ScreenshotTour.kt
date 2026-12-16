@@ -6,6 +6,7 @@ import android.view.KeyEvent
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -28,6 +30,10 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
+import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
@@ -62,7 +68,10 @@ import org.junit.runners.model.Statement
  * `screencap` through UiAutomation, so sheets, dialogs, menus and the
  * system bars are in the picture exactly as on a phone); the script
  * pulls them after the run. `tourStyle` (a UiStyle name) tours another
- * style; without it the tour shows the default style.
+ * style; without it the tour shows the default style. `tourOptions`
+ * (comma-separated, see [TOUR_OPTIONS]) tours the owner's layout choices:
+ * `cards` (hymn lists as separate cards), `pills` and `compact` (the book
+ * bar), `text90` / `text115` / `text130` (Settings › App text size).
  *
  * The tests run in name order: the first shows the empty states of a
  * fresh install, the rest seed favourites, history, a setlist and recent
@@ -95,12 +104,31 @@ class ScreenshotTour {
                 runBlocking {
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
                     container.settingsStore.setUiStyle(style?.let { UiStyle.valueOf(it) } ?: UiStyle.LIQUID_GLASS)
+                    applyOptions()
                     container.awaitStartupImport()
                     if (!description.methodName.startsWith(EMPTY_STATES_PREFIX)) seed()
                 }
                 base.evaluate()
             }
         }
+    }
+
+    /** The `tourOptions` choices; every test sets them all, so a test that changed one cannot leak it. */
+    private suspend fun applyOptions() {
+        val options = arguments.getString("tourOptions").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        val unknown = options - TOUR_OPTIONS.toSet()
+        require(unknown.isEmpty()) { "Unknown tourOptions $unknown; known: $TOUR_OPTIONS" }
+        val store = container.settingsStore
+        val overrides = store.settings.first().variantOverrides
+        store.setVariantOverrides(
+            overrides.copy(
+                hymnListLayout = if ("cards" in options) HymnListLayout.SEPARATE_CARDS else HymnListLayout.ONE_PANEL,
+                bookBarStyle = if ("pills" in options) BookBarStyle.PILLS else BookBarStyle.BAR,
+                bookBarHeight = if ("compact" in options) BookBarHeight.COMPACT else BookBarHeight.REGULAR,
+            ),
+        )
+        val textStep = options.firstOrNull { it.startsWith(TEXT_OPTION) }?.removePrefix(TEXT_OPTION)?.toInt()
+        store.setAppTextScalePercent(textStep ?: UserSettings.DEFAULT_APP_TEXT_SCALE)
     }
 
     private suspend fun seed() {
@@ -151,6 +179,24 @@ class ScreenshotTour {
         composeRule.waitUntilAtLeastOneExists(hasText(text), TIMEOUT_MS)
         composeRule.onAllNodes(hasText(text)).onFirst().performScrollToAboveDock(composeRule).performClick()
     }
+
+    /**
+     * Scrolls the innermost lazy list showing [listShowing] to its [text]
+     * item — at the largest text sizes that item is not composed until
+     * then — and taps it clear of the dock.
+     */
+    private fun scrollListAndTap(text: String, listShowing: String) {
+        val list = hasScrollToNodeAction() and hasAnyDescendant(hasText(listShowing))
+        composeRule.waitUntil(TIMEOUT_MS) { exists(hasText(text)) || exists(list) }
+        if (!exists(hasText(text))) {
+            // Held by its id: [listShowing] scrolls out of the list on the way.
+            val id = composeRule.onAllNodes(list).onLast().fetchSemanticsNode().id
+            composeRule.onNode(SemanticsMatcher("list #$id") { it.id == id }).performScrollToNode(hasText(text))
+        }
+        scrollAndTap(text)
+    }
+
+    private fun exists(matcher: SemanticsMatcher) = composeRule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
 
     /** Scrolls the sheet or screen until [text] is in view. */
     private fun scrollTo(text: String, substring: Boolean = false) {
@@ -425,12 +471,12 @@ class ScreenshotTour {
         shot("16b_dialog_import_setlist")
         tapText("Cancel")
         tapText(SETLIST)
-        // At large font scales these buttons sit under the dock.
-        scrollAndTap("Rename")
+        // At large font scales these buttons sit under the dock, or further down the list.
+        scrollListAndTap("Rename", listShowing = "All setlists")
         await(hasText("Save"))
         shot("16c_dialog_rename_setlist")
         tapText("Cancel")
-        scrollAndTap("Delete")
+        scrollListAndTap("Delete", listShowing = "All setlists")
         await(hasText("The list goes away", substring = true))
         shot("16d_dialog_delete_setlist")
         tapText("Cancel")
@@ -453,6 +499,14 @@ class ScreenshotTour {
         shot("18a_settings")
         scrollTo("Reset to default")
         shot("18b_settings_end")
+    }
+
+    @Test
+    fun t18c_settingsAppTextSize() {
+        openSettings()
+        scrollAndTap("App text size")
+        await(hasText("130%") and isSelectable())
+        shot("18c_settings_app_text_size_sheet")
     }
 
     @Test
@@ -504,6 +558,9 @@ class ScreenshotTour {
             tap(hasText(tab) and isSelectable())
             shot("23${'a' + i}_style_customizer_${tab.lowercase()}")
         }
+        tap(hasText("Sliders") and isSelectable())
+        scrollTo("BOOK BAR HEIGHT") // Customizer card titles are in capitals
+        shot("23e_style_customizer_sliders_layout")
     }
 
     @Test
@@ -579,5 +636,7 @@ class ScreenshotTour {
         )
         val RECENT_SEARCHES = listOf("Calvary", "Hallelujah", "Pathen")
         val CUSTOMIZER_TABS = listOf("Surface", "Sliders", "Icons", "Lyrics")
+        const val TEXT_OPTION = "text"
+        val TOUR_OPTIONS = listOf("cards", "pills", "compact") + UserSettings.APP_TEXT_SCALES.map { "$TEXT_OPTION$it" }
     }
 }

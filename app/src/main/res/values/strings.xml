@@ -128,6 +128,9 @@
     <string name="settings_preview_solfa_sample" translatable="false">Doh is B♭, sₗ</string>
     <string name="settings_text_spacing">Text &amp; spacing</string>
     <string name="settings_text_spacing_value">%1$d sp · %2$s</string>
+    <string name="settings_app_text_size">App text size</string>
+    <string name="settings_app_text_size_value">%1$d%%</string>
+    <string name="settings_app_text_size_caption">Menus, lists, buttons and titles, on top of your phone\'s font size. The lyrics keep their own size in Text &amp; spacing.</string>
     <string name="settings_text_size_value">%1$d sp</string>
     <string name="settings_also_in_reader">Also on the lyrics page › Aa</string>
     <string name="settings_back">Back</string>
@@ -384,6 +387,12 @@
     <string name="customizer_hymn_list">Hymn list</string>
     <string name="customizer_hymn_list_one_panel">One panel</string>
     <string name="customizer_hymn_list_separate_cards">Separate cards</string>
+    <string name="customizer_book_bar_design">Book bar design</string>
+    <string name="customizer_book_bar_scope">The book bar on Library, Go to hymn number, Search and Saved</string>
+    <string name="customizer_book_bar_bar">Bar</string>
+    <string name="customizer_book_bar_pills">Pills</string>
+    <string name="customizer_book_bar_height">Book bar height</string>
+    <string name="customizer_book_bar_height_value">%1$d dp</string>
     <string name="customizer_navigation_dock">Navigation dock</string>
     <string name="customizer_home_sections">Home sections</string>
     <string name="customizer_icon_pack">Icon pack</string>
