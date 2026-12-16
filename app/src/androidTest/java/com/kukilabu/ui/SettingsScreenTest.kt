@@ -18,12 +18,18 @@ import androidx.compose.ui.unit.height
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
+import com.kukilabu.data.prefs.ThemeChoice
+import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.ListDensityVariant
+import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -245,6 +251,57 @@ class SettingsScreenTest {
         assertTrue(composeRule.onAllNodesWithText(OLD_CUSTOMIZE_BODY).fetchSemanticsNodes().isEmpty())
     }
 
+    /**
+     * In the theme grid, the theme in use changes nothing when tapped
+     * again; another theme resets the customizations but keeps the list
+     * density and the reading choices, and its snackbar's Undo brings
+     * the old theme and customizations back.
+     */
+    @Test
+    fun pickingAnotherThemeResetsCustomizationsWithUndo() {
+        val before = settingsNow()
+        val store = container.settingsStore
+        val custom = UiVariantOverrides(
+            accentColor = AccentColorVariant.CORAL,
+            listDensity = ListDensityVariant.COMPACT,
+            lyricsHeaderStyle = LyricsHeaderStyle.CLASSIC,
+        )
+        try {
+            runBlocking {
+                store.setTheme(ThemeChoice.SYSTEM)
+                store.setUiStyle(UiStyle.SOFT_CLAY)
+                store.setVariantOverrides(custom)
+            }
+            openSettings()
+            composeRule.onNodeWithText(THEME).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(SECOND_STYLE), TIMEOUT_MS)
+
+            composeRule.onNodeWithText(UiStyle.SOFT_CLAY.label).performScrollTo().performClick()
+            composeRule.waitForIdle()
+            composeRule.onAllNodesWithText(CUSTOMIZATIONS_RESET).assertCountEquals(0)
+            assertEquals(custom, settingsNow().variantOverrides)
+
+            composeRule.onNodeWithText(UiStyle.NORDIC_ZEN.label).performScrollTo().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZATIONS_RESET), TIMEOUT_MS)
+            val after = settingsNow()
+            assertEquals(UiStyle.NORDIC_ZEN, after.uiStyle)
+            assertEquals(ListDensityVariant.COMPACT, after.variantOverrides.listDensity)
+            assertEquals(LyricsHeaderStyle.CLASSIC, after.variantOverrides.lyricsHeaderStyle)
+            assertNull(after.variantOverrides.accentColor)
+
+            composeRule.onNodeWithText(UNDO).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().uiStyle == UiStyle.SOFT_CLAY }
+            assertEquals(custom, settingsNow().variantOverrides)
+            composeRule.waitUntilDoesNotExist(hasText(CUSTOMIZATIONS_RESET), TIMEOUT_MS)
+        } finally {
+            runBlocking {
+                store.setUiStyle(before.uiStyle)
+                store.setVariantOverrides(before.variantOverrides)
+                store.setTheme(before.theme)
+            }
+        }
+    }
+
     @Test
     fun hapticFeedbackSwitchEndsAppearanceAndSaves() {
         val before = settingsNow().hapticsEnabled
@@ -301,6 +358,8 @@ class SettingsScreenTest {
         const val THEME = "Theme"
         const val CUSTOMIZE_THEME = "Customize theme"
         const val SECOND_STYLE = "Material 3 Expressive"
+        const val CUSTOMIZATIONS_RESET = "Customizations reset"
+        const val UNDO = "Undo"
         const val OLD_CUSTOMIZE_CARD = "Customize"
         const val OLD_CUSTOMIZE_BODY = "Cards, sliders, icons and the lyrics header for this theme"
         const val FONT = "Font"

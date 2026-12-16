@@ -207,6 +207,12 @@ data class UiVariantOverrides(
         showHymnOfDay = showHymnOfDay,
         showContinueCard = showContinueCard,
     )
+
+    /**
+     * What survives picking another preset: the reading choices and the
+     * list density, a size the user chose rather than a theme look.
+     */
+    fun keptAcrossPresets(): UiVariantOverrides = readerChoicesOnly().copy(listDensity = listDensity)
 }
 
 @Serializable
