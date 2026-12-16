@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-97). Rename this section to the next
+Custom-theme fixes (D-88 – D-98). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -37,6 +37,9 @@ section.
 - **Lyrics dock:** the Neo-Brutal dock is solid (its shadow showed
   through on glass themes), and the ‹ n / n › and −10s / +10s buttons
   have a visible edge on light docks.
+- **Glass on Android 7–11:** glass cards, docks and pills show a solid
+  frosted colour where the phone does not blur, instead of being
+  partly see-through.
 
 ### Changed
 - Customizer text uses the app's text roles and no longer cuts option

@@ -274,6 +274,20 @@ class CustomThemeRegressionTest {
     }
 
     /** Glass draws its decorative rim only until the owner picks a frame; then the border keeps its own colour. */
+    @Test fun glassScrimIsSolidWhereTheBlurIsOff() {
+        // Glass tints are see-through: without a solid scrim, glass on
+        // Android 7–11 (no blur) showed what scrolled under it.
+        assertTrue(UiStyle.entries.all { styleSpecFor(it).glassTint.alpha < 1f })
+        for (preset in UiStyle.entries) for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries)
+            for (card in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+                val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(accentColor = accent, cardStyle = card))
+                val scrim = s.glassFrostedColor()
+                assertEquals("$preset/$accent/$card scrim alpha", 1f, scrim.alpha, 0.001f)
+                // The contrast tests measure glass on this same colour.
+                assertEquals("$preset/$accent/$card", scrim, s.frostedGlassColors().first())
+            }
+    }
+
     @Test fun glassDrawsTheChosenFrameInsteadOfTheRim() {
         val glass = styleSpecFor(UiStyle.LIQUID_GLASS)
         assertFalse(glassBorderIsChosen(UiVariantOverrides(), glass, glass.cardBorder))
