@@ -25,6 +25,10 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Search field:** with TalkBack, the empty field is read with its
+  hint ("Number, title or lyrics") as its label. The field also takes
+  each keystroke straight away, as Android's guidance for text fields
+  asks, instead of a frame later.
 - **Hymn number keypad with large text:** at the largest font sizes the
   digits were cut off at the bottom of their keys; they now stay whole.
   With TalkBack, holding ⌫ is announced as "Clear number".
