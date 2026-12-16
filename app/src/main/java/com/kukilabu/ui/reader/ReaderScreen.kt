@@ -101,6 +101,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
+import com.kukilabu.data.prefs.PresetUndo
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
@@ -424,6 +425,8 @@ fun ReaderScreen(
     val snackbar = remember { SnackbarHostState() }
     var moreSheetOpen by remember { mutableStateOf(false) }
     var readingSheetOpen by remember { mutableStateOf(false) }
+    // What a theme picked in the Aa sheet reset, while its Undo shows there.
+    var themeUndo by remember { mutableStateOf<Pair<PresetUndo, Long>?>(null) }
     var numberPadOpen by remember { mutableStateOf(false) }
     val readerBgOverride = ReaderBackgrounds.getOrNull(settings.readerBackground)
 
@@ -1508,7 +1511,17 @@ fun ReaderScreen(
             onHeaderStyle = { chosen ->
                 scope.launch { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
             },
-            onTheme = { theme -> scope.launch { container.settingsStore.selectPresetStyle(theme) } },
+            onTheme = { theme ->
+                scope.launch {
+                    container.settingsStore.selectPresetStyle(theme)?.let { themeUndo = it to System.nanoTime() }
+                }
+            },
+            themeResetKey = themeUndo?.second,
+            onUndoThemeReset = {
+                themeUndo?.first?.let { undo -> scope.launch { container.settingsStore.undoPresetPick(undo) } }
+                themeUndo = null
+            },
+            onThemeResetTimeout = { themeUndo = null },
             onBackground = { index -> scope.launch { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
             chordKey = if (chordHymn != null) e.text.key?.takeIf(ChordPro::isKey) else null,
@@ -1519,7 +1532,10 @@ fun ReaderScreen(
             onDuration = setDuration,
             onResetDuration = resetDuration,
             onDelay = { sec -> scope.launch { container.settingsStore.setAutoScrollDelaySec(sec) } },
-            onDismiss = { readingSheetOpen = false },
+            onDismiss = {
+                readingSheetOpen = false
+                themeUndo = null
+            },
         )
     }
 
