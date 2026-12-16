@@ -53,7 +53,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -76,6 +75,7 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.styleType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -188,7 +188,7 @@ internal fun NumberPadContent(
         Text(
             text = input.ifEmpty { "0" },
             style = AppType.display,
-            fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+            fontFamily = style.styleType.numberFamily,
             color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             maxLines = 1,

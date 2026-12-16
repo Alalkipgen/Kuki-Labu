@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -69,6 +68,7 @@ import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
 import kotlinx.coroutines.delay
 
@@ -87,8 +87,7 @@ fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = AppType.screenTitle,
-        // Brutal keeps its heavier titles: Bold, as its Black drew before (D-78).
-        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Bold else null,
+        fontWeight = style.styleType.screenTitleWeight,
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
