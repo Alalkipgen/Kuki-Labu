@@ -8,12 +8,12 @@
 # repeated, once, after the emulator is back (booted again if it does
 # not return by itself). A test that fails on its own is never retried.
 #
-# A run can also go silent: a test waits for an idle app or emulator
-# that never comes, and the job sits until its timeout with nothing to
-# say. The run therefore has a time limit (about three times a normal
-# run). When it runs out, the run is stopped, the test it was on is
-# named, and the run is repeated once; a second hang is red and names
-# the test again.
+# A run can also go silent (on API 24, even before the first test
+# starts), and the job sits until its timeout with nothing to say. The
+# run therefore has a time limit (about three times a normal run). When
+# it runs out, the run is stopped, the test it was on is named, what the
+# emulator was doing goes to the log, and the run is repeated once on a
+# freshly booted emulator; a second hang is red and says where again.
 set -uo pipefail
 
 log="${RUNNER_TEMP:-/tmp}/connected-tests.log"
@@ -31,11 +31,24 @@ hung() {
   [ "$1" -eq 124 ] || [ "$1" -eq 137 ]
 }
 
-# The test the instrumentation runner last started, from the emulator log.
-last_test_started() {
+# Where a hung run stopped: the test the instrumentation runner last
+# started, from the emulator log, or before the first one.
+hang_point() {
   local name
   name="$(timeout 20 adb logcat -d -s TestRunner:I 2>/dev/null | grep -o 'started: .*' | tail -1 | sed 's/^started: //' | tr -d '\r')"
-  echo "${name:-unknown (no test start in the emulator log)}"
+  if [ -n "$name" ]; then
+    echo "while running $name"
+  else
+    echo "before the first test started (installing the app or starting the test runner)"
+  fi
+}
+
+# What the emulator was doing when the run hung, folded in the log.
+show_hung_state() {
+  echo "::group::Emulator state when the run hung"
+  timeout 20 adb shell ps 2>/dev/null | tr -d '\r' | grep -E 'instrument|kukilabu|dex2oat|installd|pm ' || true
+  timeout 20 adb logcat -d -t 60 2>/dev/null | tr -d '\r' || true
+  echo "::endgroup::"
 }
 
 # Stops what a hung run left behind: the Gradle daemon still waiting on
@@ -47,8 +60,8 @@ stop_hung_run() {
 # True once the emulator answers adb with a fully booted system.
 emulator_ready() {
   [ "$(adb get-state 2>/dev/null)" = "device" ] || return 1
-  booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
-  [ "$booted" = "1" ] && adb shell pm path android >/dev/null 2>&1
+  booted="$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+  [ "$booted" = "1" ] && timeout 10 adb shell pm path android >/dev/null 2>&1
 }
 
 wait_until_ready() {
@@ -62,11 +75,13 @@ wait_until_ready() {
 
 # An emulator that dropped off adb rarely comes back on its own (CI run
 # for bc946ce waited 5 minutes for nothing), so after a minute it is
-# stopped and booted again from the same AVD the runner created.
+# stopped and booted again from the same AVD the runner created. A run
+# that hung is repeated on a fresh boot too: on the same emulator the
+# repeat hung at the same point (run for 81a4b3a).
 restart_emulator() {
-  echo "The emulator did not come back; booting it again."
+  echo "$1; booting it again."
   sudo -n dmesg 2>/dev/null | grep -iE "out of memory|killed process" | tail -3 || true
-  adb emu kill >/dev/null 2>&1 || true
+  timeout 20 adb emu kill >/dev/null 2>&1 || true
   sleep 5
   pkill -9 -f qemu-system >/dev/null 2>&1 || true
   adb kill-server >/dev/null 2>&1 || true
@@ -78,25 +93,29 @@ restart_emulator() {
     >"${RUNNER_TEMP:-/tmp}/emulator-restart.log" 2>&1 &
 }
 
+# Gets the emulator ready for the repeat, booting it again first when
+# asked ("reboot") or when it does not answer within a minute.
 bring_emulator_back() {
-  adb reconnect offline >/dev/null 2>&1 || true
-  if ! wait_until_ready 60; then
-    restart_emulator
-    if ! wait_until_ready 300; then
-      echo "The emulator did not come back within 6 minutes." >&2
-      tail -20 "${RUNNER_TEMP:-/tmp}/emulator-restart.log" >&2 || true
-      return 1
-    fi
+  if [ "${1:-}" = "reboot" ]; then
+    restart_emulator "The run hung"
+  else
+    adb reconnect offline >/dev/null 2>&1 || true
+    wait_until_ready 60 || restart_emulator "The emulator did not come back"
   fi
-  adb shell input keyevent 82 >/dev/null 2>&1 || true
+  if ! wait_until_ready 300; then
+    echo "The emulator did not come back within 5 minutes." >&2
+    tail -20 "${RUNNER_TEMP:-/tmp}/emulator-restart.log" >&2 || true
+    return 1
+  fi
+  timeout 20 adb shell input keyevent 82 >/dev/null 2>&1 || true
   for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
-    adb shell settings put global "$scale" 0.0 >/dev/null 2>&1 || true
+    timeout 20 adb shell settings put global "$scale" 0.0 >/dev/null 2>&1 || true
   done
   # Gradle could not uninstall the app from an offline emulator, and a
   # reinstall keeps its data: the repeat must start from a fresh install
   # like the first run (CI run for b3f6564 failed on favourites left over).
-  for package in $(adb shell pm list packages com.kukilabu 2>/dev/null | tr -d '\r' | sed 's/^package://'); do
-    adb uninstall "$package" >/dev/null 2>&1 || true
+  for package in $(timeout 20 adb shell pm list packages com.kukilabu 2>/dev/null | tr -d '\r' | sed 's/^package://'); do
+    timeout 60 adb uninstall "$package" >/dev/null 2>&1 || true
   done
 }
 
@@ -107,10 +126,11 @@ if [ "$status" -eq 0 ]; then
 fi
 
 if hung "$status"; then
-  test_name="$(last_test_started)"
-  echo "::warning title=Instrumented run hung::No result within $run_limit; the last test started was $test_name. Running the instrumented tests once more."
+  where="$(hang_point)"
+  echo "::warning title=Instrumented run hung::No result within $run_limit, $where. Running the instrumented tests once more on a freshly booted emulator."
+  show_hung_state
   stop_hung_run
-  bring_emulator_back || exit "$status"
+  bring_emulator_back reboot || exit "$status"
 elif grep -Eq "$system_crash" "$log"; then
   host_cpu="$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed 's/^ *//')"
   echo "::warning title=Emulator system crash::The emulator crashed or went offline mid-run (host CPU: ${host_cpu:-unknown}); running the instrumented tests once more."
@@ -122,9 +142,10 @@ fi
 run_tests
 status=$?
 if hung "$status"; then
-  test_name="$(last_test_started)"
+  where="$(hang_point)"
+  show_hung_state
   stop_hung_run
-  echo "::error title=Instrumented run hung again::No result within $run_limit on the repeat either; the last test started was $test_name."
+  echo "::error title=Instrumented run hung again::No result within $run_limit on the repeat either, $where."
   exit 1
 fi
 exit "$status"

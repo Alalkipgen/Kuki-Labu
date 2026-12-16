@@ -1979,8 +1979,11 @@ docs/PLAN.md §2.
   the PR red). In the `ui-tests` jobs, `tool/connected_tests.sh` gives
   the Gradle run 20 minutes (about three times a normal run); when it
   runs out, the run is stopped, the last test the emulator log says
-  started is named in a warning, and the run is repeated once after
-  the emulator is back. A second hang is red and names the test again.
+  started is named in a warning (or that none had started), the
+  emulator's processes and last log lines go to the job log, and the
+  run is repeated once on a freshly booted emulator (on the same one
+  the repeat hung at the same point, before the first test). A second
+  hang is red and says where again.
   A failing test is still never repeated, and a run lost to an
   emulator crash keeps its one repeat. The job's own limit rises from
   30 to 60 minutes so two limited runs and a reboot fit. The rules are
