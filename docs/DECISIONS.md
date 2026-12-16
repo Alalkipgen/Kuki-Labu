@@ -2002,3 +2002,19 @@ docs/PLAN.md §2.
   `AppTextScaleTest` (device: at 180 % and 200 % the app's text at
   130 % is as tall as the phone's 200 %). Production audit owner
   question.
+- **D-121 (2026-12-17)** The launch screen follows the phone's dark mode.
+  On a phone in dark mode (`values-night`, `values-night-v31`,
+  `drawable-night/splash.xml`) it is night blue `#14172A`, from the
+  logo's own navy, with light bar icons; MainActivity starts with light
+  bar icons to match until the first screen picks the style's own.
+  The logo is unchanged: its navy note would vanish on a dark ground,
+  so it sits on its own light sky as a round disc (Android 12+ draws it
+  from `windowSplashScreenIconBackgroundColor`, older phones from the
+  layer list), like the round launcher icon. Android picks the launch
+  theme before the app runs, so it can follow only the phone's mode,
+  not the chosen style (which decides the app's light or dark, D-58):
+  on a dark phone with a light style the dark launch gives way to the
+  light app, one change of brightness where a dark style used to get
+  two. Test: `LaunchThemeBarsTest` (night bars, splash background and
+  icon disc, night splash layers, the bar-icon rule). Production audit
+  X1.
