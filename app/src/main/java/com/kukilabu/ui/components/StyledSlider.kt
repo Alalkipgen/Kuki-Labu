@@ -28,6 +28,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
+import com.kukilabu.ui.theme.contrastRatio
 import kotlin.math.roundToInt
 
 /**
@@ -307,7 +309,8 @@ private fun DrawScope.drawStyledSlider(
             )
             val dotR = h * 0.28f
             val dotX = (startX + fillW - h / 2f).coerceIn(startX + h / 2f, endX - h / 2f)
-            drawCircle(color = Color.White, radius = dotR, center = Offset(dotX, centerY))
+            val fillAtDot = lerp(primary, secondary, ((dotX - startX) / (endX - startX)).coerceIn(0f, 1f))
+            drawCircle(color = sliderDotColor(fillAtDot), radius = dotR, center = Offset(dotX, centerY))
         }
 
         SliderStyleVariant.STEPPED_TICKS -> {
@@ -347,7 +350,7 @@ private fun DrawScope.drawStyledSlider(
                 size = Size(pillW, pillH),
                 cornerRadius = CornerRadius(pillW / 2f, pillW / 2f),
             )
-            drawCircle(color = Color.White, radius = 2.dp.toPx(), center = Offset(thumbX, centerY))
+            drawCircle(color = sliderDotColor(primary), radius = 2.dp.toPx(), center = Offset(thumbX, centerY))
         }
 
         SliderStyleVariant.NEON_GLOW -> {
@@ -382,7 +385,7 @@ private fun DrawScope.drawStyledSlider(
             val r = if (isMini) 6.dp.toPx() else 8.dp.toPx()
             drawCircle(color = Color(0xFF38BDF8).copy(alpha = 0.32f), radius = r + 4.dp.toPx(), center = Offset(thumbX, centerY))
             drawCircle(color = primary, radius = r, center = Offset(thumbX, centerY))
-            drawCircle(color = Color.White, radius = r * 0.48f, center = Offset(thumbX, centerY))
+            drawCircle(color = sliderDotColor(primary), radius = r * 0.48f, center = Offset(thumbX, centerY))
         }
 
         SliderStyleVariant.CHUNKY_RETRO -> {
@@ -427,3 +430,10 @@ private fun DrawScope.drawStyledSlider(
         }
     }
 }
+
+/**
+ * The dot drawn on an accent-filled thumb or fill: white, unless a pale
+ * accent would hide it (below the 3:1 non-text floor), then black.
+ */
+internal fun sliderDotColor(fill: Color): Color =
+    if (contrastRatio(Color.White, fill) >= 3f) Color.White else Color.Black
