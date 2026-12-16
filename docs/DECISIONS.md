@@ -1638,3 +1638,18 @@ docs/PLAN.md §2.
   the Swiss Mono number open and collapsed on every layout and page,
   and the Glass Orb on every dock style, for every preset, accent and
   card style.
+- **D-97 (2026-12-16)** The lyrics page dock's own surfaces show on
+  every theme. The Neo-Brutal dock painted the card colour, which is
+  see-through on glass themes and with the Liquid Glass card style, so
+  its offset black shadow showed through the dock; it now paints the
+  card colour made solid over the page. The side buttons (‹ n, n ›,
+  −10s, +10s) are white at 85% on light docks, which on a white dock
+  is 1.0:1, so the button vanished and only its text showed. On light
+  docks they get a 1 dp edge in the dock's text colour at the lightest
+  strength that stands 3:1 from the dock and from the button's fill,
+  on every colour the dock shows (glass as painted). Dark docks keep
+  their 10% white fill without an edge. Sizes and positions do not
+  change.
+  Test: `ReaderDockColorsTest` checks the solid Neo-Brutal fill and the
+  side-button edge on every dock style, preset, accent and card style,
+  and that the edge is the lightest one that reads.
