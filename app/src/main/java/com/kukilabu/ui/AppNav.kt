@@ -114,7 +114,7 @@ object Routes {
         if (setlistId != null) "reader/$bookId/$number?setlistId=$setlistId" else "reader/$bookId/$number"
 }
 
-private data class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector)
+internal data class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector)
 
 @Composable
 fun AppNav(
@@ -313,8 +313,11 @@ fun AppNav(
 /** The floating tab dock; UI tests lift rows clear of it (D-52). */
 const val TAB_DOCK_TEST_TAG = "tab_dock"
 
+/** Each tab's icon in the dock; UI tests check chosen and other icons sit level. */
+const val DOCK_ICON_TEST_TAG = "dock_icon"
+
 @Composable
-private fun StyledBottomDock(
+internal fun StyledBottomDock(
     style: AppStyleSpec,
     hazeState: HazeState,
     tabs: List<Tab>,
@@ -490,6 +493,7 @@ private fun DockTabRow(
                         contentDescription = if (iconOnly) labelText else null,
                         tint = activeTint,
                         modifier = Modifier
+                            .testTag(DOCK_ICON_TEST_TAG)
                             .size(if (iconOnly) StyleMetrics.dockIconIconOnly else StyleMetrics.dockIcon),
                     )
                     if (selected && style.accentDot != null) {
