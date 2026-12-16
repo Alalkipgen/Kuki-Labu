@@ -1706,3 +1706,15 @@ docs/PLAN.md §2.
   painted, never the box.
   Test: `StyleMetricsBaselineTest` checks every shared size and that
   the new roles give the style the hand-set sizes drew.
+- **D-102 (2026-12-16)** Theme typography character in one place.
+  The few type choices a theme still makes (Neo-Brutal's heavier screen,
+  Hymn of the Day, Continue and panel row titles; the monospace number
+  font on Linear Dark, Nothing Swiss, AMOLED Mint, Cyberpunk Synth and
+  Retro Y2K, or under a monospace number badge) are read from one
+  `StyleType` per theme instead of checks spread over the screens. Size
+  and line height always come from the text role; a theme may only pick
+  a display weight or the number font. Values are today's, so nothing
+  changes; the Neo-Brutal row weight moves to the role weight when the
+  themes are brought onto the shared sizes.
+  Test: `StyleTypeTest` checks every preset under every Card style
+  against the old per-screen rules.

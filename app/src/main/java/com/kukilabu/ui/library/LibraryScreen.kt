@@ -58,7 +58,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -89,6 +88,7 @@ import com.kukilabu.ui.theme.heroInkOnGlass
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.theme.styleType
 import java.util.Calendar
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
@@ -404,7 +404,7 @@ internal fun ContinueCard(
             Text(
                 text = remember(hymn.title) { TitleCase.display(hymn.title) },
                 style = AppType.section,
-                fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
+                fontWeight = style.styleType.continueTitleWeight,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -646,7 +646,7 @@ private fun DailyHymnHeroCard(
                             Text(
                                 text = microLabel,
                                 style = AppType.heroLabel,
-                                fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
+                                fontFamily = style.styleType.numberFamily,
                                 color = ink.subtitle,
                                 maxLines = 1,
                             )
@@ -655,7 +655,7 @@ private fun DailyHymnHeroCard(
                         Text(
                             text = TitleCase.display(hymn.title),
                             style = AppType.heroTitle,
-                            fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else null,
+                            fontWeight = style.styleType.heroTitleWeight,
                             color = ink.title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
