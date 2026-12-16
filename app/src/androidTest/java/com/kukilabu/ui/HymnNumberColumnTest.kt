@@ -64,7 +64,9 @@ class HymnNumberColumnTest {
             }
         }
         composeRule.waitForIdle()
-        val badges = composeRule.onAllNodesWithText(LONG.toString(), useUnmergedTree = true).fetchSemanticsNodes()
+        // The merged tree, as TalkBack reads it: a badge clears its inner
+        // text, which the unmerged tree still lists (6 nodes, not 4).
+        val badges = composeRule.onAllNodesWithText(LONG.toString()).fetchSemanticsNodes()
         assertEquals(BadgeStyleOverride.entries.size, badges.size)
         BadgeStyleOverride.entries.forEachIndexed { i, badge ->
             val short = composeRule.onNodeWithText(title(badge, SHORT)).fetchSemanticsNode().positionInRoot.x
@@ -73,7 +75,7 @@ class HymnNumberColumnTest {
             val badgeRight = badges[i].positionInRoot.x + badges[i].size.width
             assertTrue("$badge badge runs into its title", badgeRight <= long + 1f)
         }
-        val raw = composeRule.onAllNodesWithText("[$LONG]", useUnmergedTree = true).fetchSemanticsNodes()
+        val raw = composeRule.onAllNodesWithText("[$LONG]").fetchSemanticsNodes()
         assertTrue("TalkBack hears the tag's brackets", raw.isEmpty())
     }
 
