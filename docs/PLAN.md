@@ -396,10 +396,10 @@ painted, never the box. One branch per step, in this order.
   - [x] Typography character per theme (display weights, number font) in one place
   - [x] One shape table per theme
   - [x] Glass colour tokens
-- [ ] Glass colours follow each theme's palette (sheets, dialogs, rim, Liquid Glass card style, Glass Pill dock, Linear aura and sheen)
+- [x] Glass colours follow each theme's palette (sheets, dialogs, rim, Liquid Glass card style, Glass Pill dock, Linear aura and sheen)
   - [x] Sheets, dialogs and rims on iOS Aura Pastel, Sakura Blush and the Liquid Glass card style
   - [x] Liquid Glass card style tint and backdrop; Glass Pill dock tint and sheen
-  - [ ] Linear aura and sheen on Royal Gold and Sunset
+  - [x] Linear aura and sheen on Royal Gold and Sunset
 - [ ] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
 - [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
 - [x] Remove the shape tables the shared shape table replaced

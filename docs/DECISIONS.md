@@ -1769,3 +1769,14 @@ docs/PLAN.md §2.
   Test: `PaletteGlassTest` checks glass themes unchanged, the card
   style's tint and mesh from the theme, text over every part of the
   mesh, and both tab colours on the Glass Pill dock of every theme.
+- **D-107 (2026-12-16)** The Linear aura and sheen follow the palette.
+  The Linear aura backdrop always painted Linear Dark's near-black and
+  indigo glow, so Royal Gold sat on an indigo haze, and Royal Gold's and
+  Sunset Ember's cards drew Linear's indigo top-edge sheen. Now the aura
+  paints the theme's canvas with a glow in its accent, and the sheen's
+  top edge is the accent, faint, with sides tinted a little from the
+  card toward the accent. Linear Dark keeps its colours exactly; the
+  Liquid Glass card style keeps the theme's own aura.
+  Test: `LinearSheenTest` checks Linear Dark unchanged, Royal Gold's and
+  Sunset's sheen and Royal Gold's aura from their palettes, and body and
+  secondary text at 7:1 and 4.5:1 where the aura is strongest.
