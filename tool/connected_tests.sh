@@ -65,6 +65,12 @@ bring_emulator_back() {
   for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
     adb shell settings put global "$scale" 0.0 >/dev/null 2>&1 || true
   done
+  # Gradle could not uninstall the app from an offline emulator, and a
+  # reinstall keeps its data: the repeat must start from a fresh install
+  # like the first run (CI run for b3f6564 failed on favourites left over).
+  for package in $(adb shell pm list packages com.kukilabu 2>/dev/null | tr -d '\r' | sed 's/^package://'); do
+    adb uninstall "$package" >/dev/null 2>&1 || true
+  done
 }
 
 run_tests
@@ -77,6 +83,7 @@ if ! grep -Eq "$system_crash" "$log"; then
   exit "$status"
 fi
 
-echo "::warning title=Emulator system crash::The emulator crashed or went offline mid-run; running the instrumented tests once more."
+host_cpu="$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed 's/^ *//')"
+echo "::warning title=Emulator system crash::The emulator crashed or went offline mid-run (host CPU: ${host_cpu:-unknown}); running the instrumented tests once more."
 bring_emulator_back || exit "$status"
 run_tests
