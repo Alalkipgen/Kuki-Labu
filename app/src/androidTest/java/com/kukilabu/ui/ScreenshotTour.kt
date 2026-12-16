@@ -186,11 +186,17 @@ class ScreenshotTour {
      * then — and taps it clear of the dock.
      */
     private fun scrollListAndTap(text: String, listShowing: String) {
-        composeRule.onAllNodes(hasScrollToNodeAction() and hasAnyDescendant(hasText(listShowing)))
-            .onLast()
-            .performScrollToNode(hasText(text))
+        val list = hasScrollToNodeAction() and hasAnyDescendant(hasText(listShowing))
+        composeRule.waitUntil(TIMEOUT_MS) { exists(hasText(text)) || exists(list) }
+        if (!exists(hasText(text))) {
+            // Held by its id: [listShowing] scrolls out of the list on the way.
+            val id = composeRule.onAllNodes(list).onLast().fetchSemanticsNode().id
+            composeRule.onNode(SemanticsMatcher("list #$id") { it.id == id }).performScrollToNode(hasText(text))
+        }
         scrollAndTap(text)
     }
+
+    private fun exists(matcher: SemanticsMatcher) = composeRule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
 
     /** Scrolls the sheet or screen until [text] is in view. */
     private fun scrollTo(text: String, substring: Boolean = false) {
