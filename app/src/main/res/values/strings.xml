@@ -346,6 +346,12 @@
     <string name="customizer_base">Base: %1$s</string>
     <string name="customizer_reset">Reset</string>
     <string name="customizer_preset_default">Preset default</string>
+    <!-- A card on its preset default, naming the preset's own choice, e.g. "Preset default · Soft". -->
+    <string name="customizer_preset_default_value">Preset default · %1$s</string>
+    <!-- A size in dp when no option matches the preset's own, e.g. "22 dp". -->
+    <string name="customizer_size_value">%1$s dp</string>
+    <!-- What hymn lists show without a chosen number badge. -->
+    <string name="customizer_badge_plain_number">Plain number</string>
     <string name="customizer_use_preset_default">Use preset default</string>
     <string name="customizer_discard_title">Discard theme changes?</string>
     <string name="customizer_discard_body">Your changes are not applied yet.</string>

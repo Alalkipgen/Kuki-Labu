@@ -403,7 +403,7 @@ painted, never the box. One branch per step, in this order.
 - [x] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
 - [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
   - [x] Switching preset keeps list density and offers Undo
-  - [ ] The Customizer's preview, labels and options match the app
+  - [x] The Customizer's preview, labels and options match the app
   - [ ] Theme thumbnails and Customizer tiles drawn from each theme's own colours and shapes
 - [x] Remove the shape tables the shared shape table replaced
 

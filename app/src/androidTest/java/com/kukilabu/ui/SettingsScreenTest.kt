@@ -241,6 +241,29 @@ class SettingsScreenTest {
         }
     }
 
+    /** A card on its preset default names the preset's own choice; a flat theme has no blur slider. */
+    @Test
+    fun customizerPresetDefaultNamesThePresetsChoice() {
+        val before = settingsNow()
+        val store = container.settingsStore
+        try {
+            runBlocking {
+                store.setUiStyle(UiStyle.NORDIC_ZEN)
+                store.setVariantOverrides(UiVariantOverrides())
+            }
+            openSettings()
+            composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+            composeRule.onNodeWithText(NORDIC_CARD_DEFAULT).assertExists()
+            composeRule.onAllNodesWithText(GLASS_BLUR, ignoreCase = true).assertCountEquals(0)
+        } finally {
+            runBlocking {
+                store.setUiStyle(before.uiStyle)
+                store.setVariantOverrides(before.variantOverrides)
+            }
+        }
+    }
+
     @Test
     fun themeScreenIsTheStyleGridWithoutACustomizeCard() {
         openSettings()
@@ -359,6 +382,8 @@ class SettingsScreenTest {
         const val CUSTOMIZE_THEME = "Customize theme"
         const val SECOND_STYLE = "Material 3 Expressive"
         const val CUSTOMIZATIONS_RESET = "Customizations reset"
+        const val NORDIC_CARD_DEFAULT = "Preset default · Editorial Book"
+        const val GLASS_BLUR = "Glass blur intensity"
         const val UNDO = "Undo"
         const val OLD_CUSTOMIZE_CARD = "Customize"
         const val OLD_CUSTOMIZE_BODY = "Cards, sliders, icons and the lyrics header for this theme"
