@@ -359,10 +359,9 @@ claim names its file or number so it can be checked):
 
 ## Open questions for the owner (not acted on until answered)
 
-- **App text size above Android's 200 %.** Phone font 200 % × App text
-  size 130 % = 260 %; Compose scales linearly above 200 %, so a 32 sp
-  heading draws at ~83 dp. Cap the product at 200 %, or keep it
-  uncapped?
+- ~~**App text size above Android's 200 %.**~~ Answered 2026-12-17: cap
+  the product at 200 %; App text size never lowers the phone's own size
+  (D-120) — #154.
 - ~~**A hung instrumented run.**~~ Answered 2026-12-17: stop the run
   after a time limit (20 min), name the last test started, run once
   more; red with the test's name if it hangs again (D-119) — #153.

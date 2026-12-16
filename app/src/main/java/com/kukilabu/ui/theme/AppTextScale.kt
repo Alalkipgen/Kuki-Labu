@@ -20,12 +20,31 @@ import androidx.compose.ui.unit.sp
 val LocalAppTextScale = staticCompositionLocalOf { 1f }
 
 /**
+ * The largest font size App text size takes the app to, as a factor of
+ * the standard size: Android's own largest font size. Above it Compose
+ * grows text in a straight line, so a heading would fill the screen.
+ */
+internal const val MAX_TEXT_SCALE = 2f
+
+/**
+ * The App text size factor actually applied on a phone whose own font
+ * size is [phoneFontScale]: [scale], lowered so the two together stay
+ * within [MAX_TEXT_SCALE] (never below 100 %, so a phone already above
+ * 200 % keeps its own size). Sizes below 100 % always apply.
+ */
+internal fun cappedAppTextScale(phoneFontScale: Float, scale: Float): Float {
+    if (scale <= 1f || phoneFontScale <= 0f) return scale
+    return minOf(scale, maxOf(1f, MAX_TEXT_SCALE / phoneFontScale))
+}
+
+/**
  * Draws [content] as if the phone's font size were [LocalAppTextScale]
  * times larger, along the same curve the phone uses for a large font
  * size (Android 14's non-linear scaling: small text grows by the full
- * step, big text less). A window of its own (a dialog, a sheet, a menu)
- * starts from the phone's density again, so each one calls this inside
- * it; calling it twice never scales twice. The density is always
+ * step, big text less), up to twice the standard size in all (see
+ * [cappedAppTextScale]). A window of its own (a dialog, a sheet, a
+ * menu) starts from the phone's density again, so each one calls this
+ * inside it; calling it twice never scales twice. The density is always
  * provided, even at 100 %, so changing the size keeps every screen,
  * sheet and scroll position where it is.
  */
@@ -34,7 +53,8 @@ fun ProvideAppTextScale(content: @Composable () -> Unit) {
     val scale = LocalAppTextScale.current
     val current = LocalDensity.current
     val density = remember(current, scale) {
-        if (scale == 1f || current is AppTextDensity) current else AppTextDensity(current, scale)
+        val applied = cappedAppTextScale(current.fontScale, scale)
+        if (applied == 1f || current is AppTextDensity) current else AppTextDensity(current, applied)
     }
     CompositionLocalProvider(LocalDensity provides density, content = content)
 }

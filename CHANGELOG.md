@@ -22,7 +22,9 @@ workflow refuses any other top section.
   stay when you switch theme presets.
 - **App text size:** Settings › Reading › App text size makes menus,
   lists, buttons and titles 90 %, 100 % (as before), 115 % or 130 % of
-  your phone's font size. The lyrics keep their Text & spacing size.
+  your phone's font size, up to twice the standard size in all (a phone
+  already at 200 % keeps its own size). The lyrics keep their Text &
+  spacing size.
 
 ### Fixed
 - **Customizer with large text:** at a large phone font size each card's
