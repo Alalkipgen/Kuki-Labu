@@ -131,26 +131,44 @@ class CustomThemeRegressionTest {
         }
     }
 
-    @Test fun heroCardContrastHoldsForEveryPresetAndCustomAccent() {
+    /**
+     * The Hymn of the Day card as LibraryScreen paints it. On glass the blur
+     * shows the frosted tint, not the hero gradient, so its text is measured
+     * there on every preset, accent and card style (a chosen card style can
+     * turn any theme into glass). The gradient keeps its custom-accent check.
+     */
+    @Test fun heroCardContrastHoldsForEveryPresetAccentAndCardStyle() {
         val failures = mutableListOf<String>()
+        val inkChanged = mutableSetOf<String>()
         for (preset in UiStyle.entries) {
             val base = styleSpecFor(preset)
-            for (accent in AccentColorVariant.entries) {
-                val s = base.applyVariantOverrides(UiVariantOverrides(accentColor = accent))
-                val startBg = s.heroStart.compositeOver(s.canvasBg)
-                val endBg = s.heroEnd.compositeOver(s.canvasBg)
-                listOf("heroStart" to startBg, "heroEnd" to endBg).forEach { (endName, bg) ->
-                    val titleRatio = contrastRatio(s.heroTitle.compositeOver(bg), bg)
-                    val subtitleRatio = contrastRatio(s.heroSubtitle.compositeOver(bg), bg)
-                    val arrowBg = s.heroArrowBg.compositeOver(bg)
-                    val arrowRatio = contrastRatio(s.heroArrowTint.compositeOver(arrowBg), arrowBg)
-                    if (titleRatio < 4.5f) failures.add("$preset/$accent/$endName/title=%.2f".format(titleRatio))
-                    if (subtitleRatio < 4.5f) failures.add("$preset/$accent/$endName/sub=%.2f".format(subtitleRatio))
-                    if (arrowRatio < 4.5f) failures.add("$preset/$accent/$endName/arrow=%.2f".format(arrowRatio))
+            for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+                val s = base.applyVariantOverrides(UiVariantOverrides(accentColor = accent, cardStyle = cardStyle))
+                val glass = s.surfaceKind == SurfaceKind.GLASS
+                if (!glass && accent == null) continue
+                val ink = if (glass) s.heroInkOnGlass() else s.heroInk()
+                if (glass && ink != s.heroInk()) inkChanged.add("$preset/$cardStyle")
+                val surfaces = if (glass) paintedSurface(s, s.heroStart) else listOf(s.heroStart, s.heroEnd).map { it.compositeOver(s.canvasBg) }
+                surfaces.forEachIndexed { i, bg ->
+                    val titleRatio = contrastRatio(ink.title.compositeOver(bg), bg)
+                    val subtitleRatio = contrastRatio(ink.subtitle.compositeOver(bg), bg)
+                    val arrowBg = ink.arrowBg.compositeOver(bg)
+                    val arrowRatio = contrastRatio(ink.arrowTint.compositeOver(arrowBg), arrowBg)
+                    val where = "$preset/$accent/$cardStyle/${if (glass) "glass" else "gradient"}$i"
+                    if (titleRatio < 4.5f) failures.add("$where/title=%.2f".format(java.util.Locale.US, titleRatio))
+                    if (subtitleRatio < 4.5f) failures.add("$where/sub=%.2f".format(java.util.Locale.US, subtitleRatio))
+                    if (arrowRatio < 4.5f) failures.add("$where/arrow=%.2f".format(java.util.Locale.US, arrowRatio))
                 }
             }
         }
+        println("HERO_INK_ON_GLASS changed for ${inkChanged.sorted().joinToString()}")
         assertTrue("hero contrast violations: ${failures.take(25).joinToString()}", failures.isEmpty())
+    }
+
+    /** The fallback must not touch the default look: Liquid Glass's hero keeps its own colours. */
+    @Test fun liquidGlassHeroKeepsItsOwnColours() {
+        val lg = styleSpecFor(UiStyle.LIQUID_GLASS)
+        assertEquals(lg.heroInk(), lg.heroInkOnGlass())
     }
 
     @Test fun numberBadgeAndSharedBadgesMeetAaAcrossAllOverrides() {
@@ -414,12 +432,7 @@ class CustomThemeRegressionTest {
      * the sheen on top; any other pill shows its fill over the page.
      */
     private fun paintedPill(style: AppStyleSpec, pill: ReaderTopBarPill, page: Color): List<Color> =
-        if (pill.followsTheme && style.surfaceKind == SurfaceKind.GLASS) {
-            val frosted = style.glassTint.compositeOver(style.canvasBg)
-            listOf(frosted) + glassSheenColors(style.isDark).map { it.compositeOver(frosted) }
-        } else {
-            listOf(pill.fill.compositeOver(page))
-        }
+        paintedSurface(style, pill.fill, under = page, glass = pill.followsTheme && style.surfaceKind == SurfaceKind.GLASS)
 
     @Test fun readerTopBarPillReadsOnEveryPageAndTheme() {
         val failures = mutableListOf<String>()

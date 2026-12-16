@@ -46,16 +46,18 @@ class ContrastTest {
     fun pillsTabsAndBadgesReachAa() {
         forEachStyle { name, s ->
             val card = s.cardBg over s.canvasBg
-            val dock = s.navBg over s.canvasBg
             check(name, "active pill", s.pillActiveText, s.pillActiveBg over s.canvasBg, AA)
             check(name, "inactive pill", s.pillInactiveText, s.pillInactiveBg over s.canvasBg, AA)
-            check(name, "inactive tab", s.navInactiveTint, dock, AA)
-            if (s.surfaceKind == SurfaceKind.BENTO) {
-                // Bento's active tab is white on a navActiveTint → heroEnd gradient.
-                check(name, "active tab start", Color.White, s.navActiveTint, AA)
-                check(name, "active tab end", Color.White, s.heroEnd, AA)
-            } else {
-                check(name, "active tab", s.navActiveTint, s.navActiveBg over dock, AA)
+            // The dock as painted: a glass dock shows the frosted tint and sheen, not navBg.
+            paintedSurface(s, s.navBg).forEachIndexed { i, dock ->
+                check(name, "inactive tab on dock $i", s.navInactiveTint, dock, AA)
+                if (s.surfaceKind == SurfaceKind.BENTO) {
+                    // Bento's active tab is white on a navActiveTint → heroEnd gradient.
+                    check(name, "active tab start", Color.White, s.navActiveTint, AA)
+                    check(name, "active tab end", Color.White, s.heroEnd, AA)
+                } else {
+                    check(name, "active tab on dock $i", s.navActiveTint, s.navActiveBg over dock, AA)
+                }
             }
             check(name, "badge", s.badgeText, s.badgeBg over card, AA)
         }
