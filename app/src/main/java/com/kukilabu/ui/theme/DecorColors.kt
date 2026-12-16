@@ -2,13 +2,16 @@ package com.kukilabu.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 
 /**
  * The fixed colours a theme's surfaces and decorations draw with besides
  * its palette: glass sheet and dialog fills and rims, the glass card rim,
  * the Linear sheen border, the collapsed title bar's line and shadow, and
- * the Liquid mesh backdrop. Every theme uses the standard light or dark
- * set for now. See docs/DESIGN.md.
+ * the Liquid mesh backdrop. Liquid Glass and Spatial Glass keep the
+ * standard set; other glass looks take theirs from the palette
+ * ([fromPalette]). See docs/DESIGN.md.
  */
 @Immutable
 data class DecorColors(
@@ -34,6 +37,35 @@ data class DecorColors(
     companion object {
         /** The standard set for a light or dark palette. */
         fun standard(isDark: Boolean): DecorColors = if (isDark) StandardDark else StandardLight
+
+        /**
+         * Glass sheets, dialogs and rims in a palette's own colours, built
+         * the way the standard set is: a light sheet is the canvas lifted
+         * halfway to white, a dark one lifted a little; dialogs are the
+         * sheet, nearly opaque; rims are white on light palettes and the
+         * accent, lightened, on dark ones.
+         */
+        fun fromPalette(isDark: Boolean, canvas: Color, accent: Color): DecorColors {
+            val base = standard(isDark)
+            val ground = canvas.copy(alpha = 1f)
+            return if (isDark) {
+                val sheet = lerp(ground, Color.White, 0.08f)
+                val light = lerp(accent, Color.White, 0.6f).compositeOver(ground)
+                base.copy(
+                    sheetBg = sheet,
+                    dialogBg = sheet.copy(alpha = 0.92f),
+                    dialogRim = listOf(light.copy(alpha = 0.8f), accent.copy(alpha = 0.27f), accent.copy(alpha = 0.53f)),
+                    specularRim = listOf(light.copy(alpha = 0.8f), accent.copy(alpha = 0.13f), accent.copy(alpha = 0.47f)),
+                )
+            } else {
+                val sheet = lerp(ground, Color.White, 0.5f)
+                base.copy(
+                    sheetBg = sheet,
+                    dialogBg = sheet.copy(alpha = 0.94f),
+                    dialogRim = listOf(Color.White, lerp(accent, Color.White, 0.85f).copy(alpha = 0.53f), Color.White.copy(alpha = 0.93f)),
+                )
+            }
+        }
 
         private val sheen = listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28))
         private val meshBase = listOf(Color(0xFFDCEBFF), Color(0xFFEAF3FF), Color(0xFFF3EBFF), Color(0xFFE3F4FF))
@@ -64,3 +96,7 @@ data class DecorColors(
         )
     }
 }
+
+/** This spec with glass sheets, dialogs and rims taken from its own palette. */
+fun AppStyleSpec.withPaletteDecor(): AppStyleSpec =
+    copy(decor = DecorColors.fromPalette(isDark, canvasBg, colors.primary))
