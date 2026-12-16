@@ -25,6 +25,9 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Saved book bar:** choosing a book, or going back to All, in Saved ›
+  Favourites or History shows the list from its first row. It used to
+  stay on the row that was first in view, hiding the rows above it.
 - **Lyrics page sheets with large text:** the verse, Add to setlist and
   More sheets scroll when large text makes them taller than the screen,
   so every action stays reachable.

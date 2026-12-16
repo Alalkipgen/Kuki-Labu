@@ -53,6 +53,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -435,7 +436,7 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
 private val SavedTabPad = 12.dp
 
 @Composable
-private fun FavouritesList(
+internal fun FavouritesList(
     rows: List<EntryRow>?,
     books: List<BookInfo>,
     selectedBook: String?,
@@ -460,42 +461,45 @@ private fun FavouritesList(
         if (rows.isNotEmpty() && books.size > 1) {
             BookBar(books, selectedBook, onSelectBook)
         }
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .fadeBottom(LocalDockInset.current + 46.dp),
-            contentPadding = listPadding(),
-        ) {
-            when {
-                rows.isEmpty() -> item(key = "empty") {
-                    EmptyStateCard(
-                        icon = LocalAppIcons.current.favouriteBorder,
-                        title = stringResource(R.string.favourites_empty_title),
-                        body = stringResource(R.string.favourites_hint),
-                        action = stringResource(R.string.browse_library),
-                        onAction = onBrowseLibrary,
-                    )
-                }
-
-                visible.isEmpty() -> item(key = "none_in_book") {
-                    SavedMessage(
-                        stringResource(R.string.favourites_none_in_book, bookTitles[selectedBook] ?: selectedBook.orEmpty()),
-                    )
-                }
-
-                else -> {
-                    itemsIndexed(visible, key = { _, row -> "fav/${row.key.bookId}/${row.key.number}" }) { i, row ->
-                        FavouriteRow(
-                            row = row,
-                            bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
-                            position = PanelPosition.of(i, visible.size),
-                            numberWidth = numberWidth,
-                            onOpen = onOpen,
-                            onRemove = onRemove,
+        // One list per book, so each starts at its first row (see BookBar).
+        key(selectedBook) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .fadeBottom(LocalDockInset.current + 46.dp),
+                contentPadding = listPadding(),
+            ) {
+                when {
+                    rows.isEmpty() -> item(key = "empty") {
+                        EmptyStateCard(
+                            icon = LocalAppIcons.current.favouriteBorder,
+                            title = stringResource(R.string.favourites_empty_title),
+                            body = stringResource(R.string.favourites_hint),
+                            action = stringResource(R.string.browse_library),
+                            onAction = onBrowseLibrary,
                         )
                     }
-                    if (showTip) item(key = "tip") { FavouritesTip(onDismiss = onDismissTip) }
+
+                    visible.isEmpty() -> item(key = "none_in_book") {
+                        SavedMessage(
+                            stringResource(R.string.favourites_none_in_book, bookTitles[selectedBook] ?: selectedBook.orEmpty()),
+                        )
+                    }
+
+                    else -> {
+                        itemsIndexed(visible, key = { _, row -> "fav/${row.key.bookId}/${row.key.number}" }) { i, row ->
+                            FavouriteRow(
+                                row = row,
+                                bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
+                                position = PanelPosition.of(i, visible.size),
+                                numberWidth = numberWidth,
+                                onOpen = onOpen,
+                                onRemove = onRemove,
+                            )
+                        }
+                        if (showTip) item(key = "tip") { FavouritesTip(onDismiss = onDismissTip) }
+                    }
                 }
             }
         }
@@ -638,56 +642,59 @@ private fun HistoryList(
         if (rows.isNotEmpty() && books.size > 1) {
             BookBar(books, selectedBook, onSelectBook)
         }
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .fadeBottom(LocalDockInset.current + 46.dp),
-            contentPadding = listPadding(),
-        ) {
-            when {
-                rows.isEmpty() -> item(key = "empty") {
-                    EmptyStateCard(
-                        icon = LocalAppIcons.current.history,
-                        title = stringResource(R.string.history_empty_title),
-                        body = stringResource(R.string.history_empty_body),
-                    )
-                }
-
-                visible.isEmpty() -> item(key = "none_in_book") {
-                    SavedMessage(
-                        stringResource(R.string.history_none_in_book, bookTitles[selectedBook] ?: selectedBook.orEmpty()),
-                    )
-                }
-
-                else -> groups.forEachIndexed { g, (day, dayRows) ->
-                    item(key = "day/$day") {
-                        // Clear history sits on the first group, and only when every book is shown.
-                        val clearable = g == 0 && selectedBook == null
-                        SectionHeader(
-                            title = stringResource(day.label()),
-                            action = if (clearable) stringResource(R.string.history_clear) else null,
-                            onAction = if (clearable) onClear else null,
+        // One list per book, so each starts at its first row (see BookBar).
+        key(selectedBook) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .fadeBottom(LocalDockInset.current + 46.dp),
+                contentPadding = listPadding(),
+            ) {
+                when {
+                    rows.isEmpty() -> item(key = "empty") {
+                        EmptyStateCard(
+                            icon = LocalAppIcons.current.history,
+                            title = stringResource(R.string.history_empty_title),
+                            body = stringResource(R.string.history_empty_body),
                         )
                     }
-                    itemsIndexed(dayRows, key = { _, row -> "hist/${row.item.key.bookId}/${row.item.key.number}" }) { i, row ->
-                        val time = if (day == HistoryDay.EARLIER) {
-                            DateUtils.formatDateTime(
-                                context,
-                                row.item.viewedAt,
-                                DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
-                            )
-                        } else {
-                            timeFormat.format(Date(row.item.viewedAt))
-                        }
-                        HistoryEntryRow(
-                            row = row,
-                            subtitle = "${bookTitles[row.item.key.bookId] ?: row.item.key.bookId} · $time",
-                            position = PanelPosition.of(i, dayRows.size),
-                            numberWidth = numberWidth,
-                            onOpen = onOpen,
-                            onRemoveWithdrawn = onRemoveWithdrawn,
+
+                    visible.isEmpty() -> item(key = "none_in_book") {
+                        SavedMessage(
+                            stringResource(R.string.history_none_in_book, bookTitles[selectedBook] ?: selectedBook.orEmpty()),
                         )
+                    }
+
+                    else -> groups.forEachIndexed { g, (day, dayRows) ->
+                        item(key = "day/$day") {
+                            // Clear history sits on the first group, and only when every book is shown.
+                            val clearable = g == 0 && selectedBook == null
+                            SectionHeader(
+                                title = stringResource(day.label()),
+                                action = if (clearable) stringResource(R.string.history_clear) else null,
+                                onAction = if (clearable) onClear else null,
+                            )
+                        }
+                        itemsIndexed(dayRows, key = { _, row -> "hist/${row.item.key.bookId}/${row.item.key.number}" }) { i, row ->
+                            val time = if (day == HistoryDay.EARLIER) {
+                                DateUtils.formatDateTime(
+                                    context,
+                                    row.item.viewedAt,
+                                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
+                                )
+                            } else {
+                                timeFormat.format(Date(row.item.viewedAt))
+                            }
+                            HistoryEntryRow(
+                                row = row,
+                                subtitle = "${bookTitles[row.item.key.bookId] ?: row.item.key.bookId} · $time",
+                                position = PanelPosition.of(i, dayRows.size),
+                                numberWidth = numberWidth,
+                                onOpen = onOpen,
+                                onRemoveWithdrawn = onRemoveWithdrawn,
+                            )
+                        }
                     }
                 }
             }
@@ -739,7 +746,12 @@ private fun localMidnights(): Pair<Long, Long> {
     return today to calendar.timeInMillis
 }
 
-/** All · Houbungla · Ladeilhen · Lachom: the same book bar as the Library's tabs and Search. */
+/**
+ * All · Houbungla · Ladeilhen · Lachom: the same book bar as the Library's
+ * tabs and Search. Each choice gets a list of its own that starts at its
+ * first row: one shared list kept the row that was first in view, so
+ * going back to All left the rows above it scrolled out of sight.
+ */
 @Composable
 private fun BookBar(books: List<BookInfo>, selected: String?, onSelect: (String?) -> Unit) {
     val allLabel = stringResource(R.string.search_book_all)
