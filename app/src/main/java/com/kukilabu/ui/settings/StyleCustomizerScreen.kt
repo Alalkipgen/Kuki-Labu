@@ -697,6 +697,7 @@ private fun SurfaceTabContent(
         }
         Spacer(Modifier.height(4.dp))
         val blurDescription = stringResource(R.string.customizer_backdrop_blur_radius)
+        val blurValue = stringResource(R.string.customizer_blur_value, currentBlur)
         StyledSlider(
             value = currentBlur.toFloat(),
             onValueChange = { v ->
@@ -707,7 +708,7 @@ private fun SurfaceTabContent(
             steps = 11,
             sliderStyle = overrides.sliderStyle,
             modifier = Modifier.semantics { contentDescription = blurDescription },
-            valueLabel = { "${currentBlur}dp" },
+            valueLabel = { blurValue },
         )
     }
 
