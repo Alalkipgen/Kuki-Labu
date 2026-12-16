@@ -18,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -51,8 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.domain.BarLabels
 import com.kukilabu.ui.theme.LocalAppStyle
-import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.shapes
 
 /**
  * Segmented pill track that adapts to every UI style and never cuts a
@@ -88,18 +85,8 @@ fun <T> StyledSegmentedTrack(
     shortLabelOf: (@Composable (T) -> String)? = null,
 ) {
     val style = LocalAppStyle.current
-    val trackShape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-        else -> RoundedCornerShape(50)
-    }
-    val itemShape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(2.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-        else -> RoundedCornerShape(50)
-    }
+    val trackShape = style.shapes.track()
+    val itemShape = style.shapes.segment()
     val verticalPad = when {
         large -> 7.dp
         compact -> 3.5.dp

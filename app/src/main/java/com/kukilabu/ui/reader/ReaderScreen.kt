@@ -38,8 +38,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -77,7 +75,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -129,6 +126,7 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
 import kotlin.coroutines.cancellation.CancellationException
@@ -807,12 +805,7 @@ fun ReaderScreen(
 
     val headerCardShape = styleCardShape(style, style.cardRadius)
     val chorusShape = styleCardShape(style, style.cardRadius)
-    val verseBadgeShape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(3.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(5.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(5.dp)
-        else -> CircleShape
-    }
+    val verseBadgeShape = style.shapes.verseBadge()
 
     val lyricText = LyricTextStyle(textSize, lineHeight, lyricTextColor, lyricFontWeight)
     val firstLineHeight = with(LocalDensity.current) { lineHeight.toDp() }

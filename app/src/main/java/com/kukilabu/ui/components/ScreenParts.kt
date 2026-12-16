@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +38,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
@@ -66,7 +64,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
-import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
@@ -200,7 +198,7 @@ fun PanelListRow(
 ) {
     val style = LocalAppStyle.current
     val panel = style.usesListPanel()
-    val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
+    val shape = if (panel) style.shapes.panelSegment(position, style.cardRadius) else RectangleShape
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
     val dividerInset = if (panel) 14.dp else 6.dp
@@ -264,14 +262,6 @@ fun PanelRowNumber(number: Int, width: Dp) {
     }
 }
 
-/** The chip shape of the active style (square-ish for grid, brutal and cyber styles). */
-fun styleChipShape(style: AppStyleSpec): Shape = when (style.surfaceKind) {
-    SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-    SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-    SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-    else -> RoundedCornerShape(50)
-}
-
 /** Chips and tabs grow with the phone's font size only up to this scale (see docs/DECISIONS.md). */
 internal const val ChipMaxFontScale = 1.15f
 
@@ -286,7 +276,7 @@ internal fun cappedFontSize(size: TextUnit): TextUnit = with(LocalDensity.curren
 @Composable
 fun ShowAllButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
-    val shape = styleChipShape(style)
+    val shape = style.shapes.chip()
     Box(modifier.fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.Center) {
         Box(
             modifier = Modifier
@@ -433,7 +423,7 @@ fun ActionPill(
     enabled: Boolean = true,
 ) {
     val style = LocalAppStyle.current
-    val shape = styleChipShape(style)
+    val shape = style.shapes.chip()
     val danger = dangerColor()
     val content = when (kind) {
         PillKind.PRIMARY -> style.pillActiveText

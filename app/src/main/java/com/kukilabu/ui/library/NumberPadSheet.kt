@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
@@ -73,8 +71,8 @@ import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
-import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -243,7 +241,7 @@ internal fun NumberPadContent(
         Spacer(Modifier.height(12.dp))
 
         // 3 × 4 keypad: 1–9, then a blank · 0 · delete.
-        val keyShape = keyShape(style.surfaceKind, 18.dp)
+        val keyShape = style.shapes.key(18.dp)
         fun type(d: Int) {
             if (input.isEmpty() && d == 0) return
             if (input.length < maxDigits) onInput(input + d)
@@ -383,7 +381,7 @@ private fun PadKey(
     Box(
         modifier = modifier
             .height(height)
-            .panelSegment(style, PanelPosition.ONLY, keyRadius(style.surfaceKind, 18.dp))
+            .panelSegment(style, PanelPosition.ONLY, style.shapes.keyRadius(18.dp))
             .clip(shape)
             // A light tick per key; the long press (⌫ clears) gives its own,
             // through Settings › Haptic feedback rather than the framework's.
@@ -423,14 +421,3 @@ private fun OpenButton(enabled: Boolean, onClick: () -> Unit) {
     )
 }
 
-private fun keyRadius(kind: SurfaceKind, round: Dp) = when (kind) {
-    SurfaceKind.SWISS_GRID -> 6.dp
-    SurfaceKind.BRUTAL -> 10.dp
-    SurfaceKind.CYBER_CUT -> 10.dp
-    else -> round
-}
-
-private fun keyShape(kind: SurfaceKind, round: Dp): Shape = when (kind) {
-    SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-    else -> RoundedCornerShape(keyRadius(kind, round))
-}
