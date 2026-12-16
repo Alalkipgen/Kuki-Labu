@@ -1653,3 +1653,18 @@ docs/PLAN.md §2.
   Test: `ReaderDockColorsTest` checks the solid Neo-Brutal fill and the
   side-button edge on every dock style, preset, accent and card style,
   and that the edge is the lightest one that reads.
+- **D-98 (2026-12-16)** Glass paints a solid frosted scrim where the
+  blur is off. The blur library blurs only on Android 12 and later; on
+  Android 7–11 it paints a fallback colour instead, by default the
+  glass tint made a little stronger: 45–66% for the four glass presets
+  and the Liquid Glass card style. So glass docks, pills and cards were
+  partly see-through there, whatever scrolled underneath showed
+  through, and their text was not on the colour the contrast tests
+  measure. Glass now gives the library a
+  fallback of its frosted colour, the glass tint over the canvas: the
+  colour the blur shows behind the sheen on newer phones and the one
+  the contrast tests measure glass on, so glass looks and reads the
+  same on every supported Android version.
+  Test: `CustomThemeRegressionTest` checks that the scrim is solid and
+  is the colour the contrast tests use, on every preset, accent and
+  card style.
