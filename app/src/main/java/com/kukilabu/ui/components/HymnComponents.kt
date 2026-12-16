@@ -18,6 +18,7 @@ import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.separateHymnCards
 import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
@@ -354,18 +355,22 @@ fun HymnPanelRow(
     val variants = LocalUiVariants.current
     val title = remember(hymn.title) { TitleCase.display(hymn.title) }
     val panel = style.usesListPanel()
-    val shape = if (panel) style.shapes.panelSegment(position, style.cardRadius) else RectangleShape
+    // Separate cards: every row is a whole card, with a gap below all but the last.
+    val separate = style.separateHymnCards(variants.hymnListLayout)
+    val drawn = if (separate) PanelPosition.ONLY else position
+    val shape = if (panel) style.shapes.panelSegment(drawn, style.cardRadius) else RectangleShape
     val verticalPad = StyleMetrics.hymnRowVertical + variants.listDensity.rowPaddingDelta()
     val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
     val dividerInset = if (panel) StyleMetrics.rowInset else StyleMetrics.flatDividerInset
-    val showDivider = !position.roundsBottom
+    val showDivider = !drawn.roundsBottom
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (panel) Modifier.panelSegment(style, position) else Modifier)
+            .then(if (separate && !position.roundsBottom) Modifier.padding(bottom = StyleMetrics.separateCardGap) else Modifier)
+            .then(if (panel) Modifier.panelSegment(style, drawn) else Modifier)
             .clip(shape)
             .then(
                 if (showDivider) {

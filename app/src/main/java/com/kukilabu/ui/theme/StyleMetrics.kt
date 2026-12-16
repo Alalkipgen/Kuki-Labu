@@ -28,6 +28,9 @@ object StyleMetrics {
     /** Where a flat (no panel) list's hairline starts and ends; only the line, never the row's text. */
     val flatDividerInset: Dp = 6.dp
 
+    /** The space between hymn cards when a hymn list shows each hymn on a card of its own. */
+    val separateCardGap: Dp = 8.dp
+
     // The floating tab dock.
     val dockSideMargin: Dp = 24.dp
     val dockVerticalMargin: Dp = 5.dp

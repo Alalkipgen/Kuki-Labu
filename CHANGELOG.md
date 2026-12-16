@@ -8,9 +8,14 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-111). Rename this section to the next
-version before tagging; the release workflow refuses any other top
-section.
+Custom-theme fixes (D-88 – D-111) and layout options (D-112 –).
+Rename this section to the next version before tagging; the release
+workflow refuses any other top section.
+
+### Added
+- **Hymn list layout:** Customizer › Sliders › Hymn list shows every
+  hymn list as one panel (as before) or each hymn on a card of its own.
+  The choice stays when you switch theme presets.
 
 ### Fixed
 - **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets
