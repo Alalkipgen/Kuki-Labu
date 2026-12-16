@@ -35,10 +35,12 @@ class DecorColorsTest {
         assertEquals(Color.Black.copy(alpha = 0.30f), d.collapsedShadow)
     }
 
-    @Test fun sheenAndMeshAreTheOldLiteralsInBothModes() {
+    @Test fun sheenAuraAndMeshAreTheOldLiteralsInBothModes() {
         for (dark in listOf(false, true)) {
             val d = DecorColors.standard(dark)
             assertEquals(listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)), d.sheenRim)
+            assertEquals(Color(0x405E6AD2), d.auraGlow)
+            assertEquals(Color(0x005E6AD2), d.auraGlow.copy(alpha = 0f))
             assertEquals(listOf(Color(0xFFDCEBFF), Color(0xFFEAF3FF), Color(0xFFF3EBFF), Color(0xFFE3F4FF)), d.meshBase)
             assertEquals(listOf(Color(0x9938BDF8), Color(0x88818CF8), Color(0x8022D3EE), Color(0x77C084FC)), d.meshOrbs)
             // Each orb fades to its clear end exactly as the old literal did.
@@ -51,7 +53,7 @@ class DecorColorsTest {
 
     /** Themes without glass of their own keep the standard set unless the Liquid Glass card style is picked. */
     @Test fun otherThemesUseTheStandardSet() {
-        val ownPalette = setOf(UiStyle.IOS_AURA_PASTEL, UiStyle.SAKURA_BLUSH)
+        val ownPalette = setOf(UiStyle.IOS_AURA_PASTEL, UiStyle.SAKURA_BLUSH, UiStyle.ROYAL_GOLD_VELVET, UiStyle.SUNSET_EMBER)
         for (preset in UiStyle.entries - ownPalette) {
             for (card in listOf<CardStyleOverride?>(null) + (CardStyleOverride.entries - CardStyleOverride.GLASS)) {
                 val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(cardStyle = card))

@@ -1152,7 +1152,7 @@ fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
         chorusBarStart = Color(0xFFE5C07B),
         chorusBarEnd = Color(0xFFC084FC),
         heartColor = Color(0xFFE5C07B),
-    )
+    ).withPaletteSheen()
 
     UiStyle.SUNSET_EMBER -> AppStyleSpec(
         style = style,
@@ -1217,7 +1217,7 @@ fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
         chorusBarStart = Color(0xFFFB923C),
         chorusBarEnd = Color(0xFFF43F5E),
         heartColor = Color(0xFFF43F5E),
-    )
+    ).withPaletteSheen()
 
     UiStyle.KINDLE_EINK -> AppStyleSpec(
         style = style,

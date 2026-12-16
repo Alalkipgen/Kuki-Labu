@@ -8,10 +8,12 @@ import androidx.compose.ui.graphics.lerp
 /**
  * The fixed colours a theme's surfaces and decorations draw with besides
  * its palette: glass sheet and dialog fills and rims, the glass card rim
- * and sheen, the Linear sheen border, the collapsed title bar's line and shadow, and
- * the Liquid mesh backdrop. Liquid Glass and Spatial Glass keep the
- * standard set; other glass looks take theirs from the palette
- * ([fromPalette]). See docs/DESIGN.md.
+ * and sheen, the Linear sheen border and aura glow, the collapsed title
+ * bar's line and shadow, and the Liquid mesh backdrop. Liquid Glass,
+ * Spatial Glass and Linear Dark keep the standard set; other glass looks
+ * take theirs from the palette ([fromPalette]), and so do Royal Gold's
+ * and Sunset Ember's sheen and aura ([withPaletteSheen]). See
+ * docs/DESIGN.md.
  */
 @Immutable
 data class DecorColors(
@@ -27,6 +29,8 @@ data class DecorColors(
     val sheen: List<Color>,
     /** The Linear sheen border, top to bottom, when no accent colour is picked. */
     val sheenRim: List<Color>,
+    /** The Linear aura's glow at the top of the screen, fading to clear. */
+    val auraGlow: Color,
     /** The line under the collapsed title bar. */
     val collapsedHairline: Color,
     /** The soft shadow under the collapsed title bar. */
@@ -36,6 +40,17 @@ data class DecorColors(
     /** The Liquid mesh backdrop's four glowing orbs, each fading to clear. */
     val meshOrbs: List<Color>,
 ) {
+    /**
+     * This set with the Linear sheen border and aura in a palette's
+     * colours: the border's top edge is the accent, faint, its sides and
+     * bottom the card tinted a little toward the accent, and the aura
+     * glows in the accent.
+     */
+    fun withPaletteSheen(card: Color, accent: Color): DecorColors = copy(
+        sheenRim = listOf(accent.copy(alpha = 0.4f), lerp(card, accent, 0.15f), lerp(card, accent, 0.06f)),
+        auraGlow = accent.copy(alpha = 0.25f),
+    )
+
     companion object {
         /** The standard set for a light or dark palette. */
         fun standard(isDark: Boolean): DecorColors = if (isDark) StandardDark else StandardLight
@@ -91,6 +106,7 @@ data class DecorColors(
         }
 
         private val sheen = listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28))
+        private val auraGlow = Color(0x405E6AD2)
         private val meshBase = listOf(Color(0xFFDCEBFF), Color(0xFFEAF3FF), Color(0xFFF3EBFF), Color(0xFFE3F4FF))
         private val meshOrbs = listOf(Color(0x9938BDF8), Color(0x88818CF8), Color(0x8022D3EE), Color(0x77C084FC))
 
@@ -101,6 +117,7 @@ data class DecorColors(
             specularRim = listOf(Color(0xF5FFFFFF), Color(0x33FFFFFF), Color(0xAAFFFFFF)),
             sheen = listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF)),
             sheenRim = sheen,
+            auraGlow = auraGlow,
             collapsedHairline = Color(0x29465AAA),
             collapsedShadow = Color(0x1A14204F),
             meshBase = meshBase,
@@ -114,6 +131,7 @@ data class DecorColors(
             specularRim = listOf(Color(0xCCBAE6FD), Color(0x227DD3FC), Color(0x77A855F7)),
             sheen = listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000)),
             sheenRim = sheen,
+            auraGlow = auraGlow,
             collapsedHairline = Color.White.copy(alpha = 0.12f),
             collapsedShadow = Color.Black.copy(alpha = 0.30f),
             meshBase = meshBase,
@@ -125,3 +143,7 @@ data class DecorColors(
 /** This spec with glass sheets, dialogs and rims taken from its own palette. */
 fun AppStyleSpec.withPaletteDecor(): AppStyleSpec =
     copy(decor = DecorColors.fromPalette(isDark, canvasBg, colors.primary))
+
+/** This spec with the Linear sheen border and aura glow taken from its own palette. */
+fun AppStyleSpec.withPaletteSheen(): AppStyleSpec =
+    copy(decor = decor.withPaletteSheen(cardBg.compositeOver(canvasBg), colors.primary))

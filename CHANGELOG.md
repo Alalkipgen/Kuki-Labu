@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-106). Rename this section to the next
+Custom-theme fixes (D-88 – D-107). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -23,6 +23,9 @@ section.
   navy, plain backdrops become a soft mesh in the theme's colours, and
   the dock's tabs read at 4.5:1 or better on every theme (some were
   2.90–3.85:1).
+- **Royal Gold and Sunset Ember:** Royal Gold's backdrop glows gold on
+  its own plum instead of Linear Dark's indigo, and both themes' card
+  edges shine in their own accent instead of indigo.
 - **Hymn of the Day on glass:** the card's text keeps a colour that
   reads on the frosted glass (Sakura Blush and the Liquid Glass card
   style on light themes showed white text at 1.00–1.05:1). Sakura
