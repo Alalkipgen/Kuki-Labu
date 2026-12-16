@@ -1,0 +1,166 @@
+# Production audit (2026-12)
+
+The owner asked for a senior-engineer audit before v1.0: read every
+line, fix what is wrong, test it, and report on the repo. This file is
+the plan and the running log, so the work can be picked up by anyone
+(or any agent) at the point where it stopped. **Each step's plan is
+pushed before that step starts; each fix lands as its own PR.**
+
+Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
+(with the PR that did it).
+
+## How to resume
+
+1. Read this file top to bottom; the first unchecked item is next.
+2. Findings go in the step's *Findings* table as they are found
+   (ID, file:line, severity, what, fix/PR). Severity: **P0** crash,
+   data loss, security · **P1** wrong behaviour a user meets ·
+   **P2** standard/accessibility/performance gap · **P3** polish,
+   cleanup.
+3. Fixes follow AGENTS.md: branch `work/audit-<area>`, commit
+   `phase3(<area>): …`, ≤ ~400 changed lines, tests with every fix,
+   CHANGELOG under Unreleased when a user would notice, DECISIONS
+   entry when a rule changes.
+4. Tests: local checks first (below), then CI (`ci.yml`: lint, unit
+   tests, debug build, ui-tests on API 24 and 36). Merge only when the
+   PR's own checks are green. Rerun only clear infrastructure flakes.
+5. After merging, tick the item here (with the PR number) and push.
+
+### What runs where
+
+| Check | Local (this sandbox) | CI |
+| --- | --- | --- |
+| `tool/validate_data.py`, `test_release_rule.py`, `test_chord_rule.py`, `subset_fonts.py --check` | yes (Python 3 + fontTools) | yes |
+| Static scans (grep rules below, shellcheck, workflow lint) | yes | — |
+| `./gradlew lint test assembleDebug` | no Android SDK here (installing it means accepting the Android SDK licence for the owner — asked, not assumed) | yes |
+| Instrumented tests (API 24, 36) | no | yes (`tool/connected_tests.sh`) |
+| Screenshot tour (fs 1.0 / 1.3 / 2.0, options) | no | on demand (`screenshot-tour.yml`) |
+
+## Step 1 — UI audit (every UI file, every line)
+
+**Scope:** `app/src/main/java/com/kukilabu/ui/**` (52 files, ~21.5k
+lines), `MainActivity.kt` (window, insets, intents into the UI),
+`res/values*/` (strings, themes, colours), `res/xml`, `res/drawable`,
+and the UI tests that guard them.
+
+**What every file is read for** (the checklist per file):
+
+- **Bugs & state:** wrong state ownership, state lost on rotation /
+  process death (`remember` vs `rememberSaveable`), stale lambdas,
+  effects keyed wrongly (`LaunchedEffect(Unit)` that should restart),
+  `.value` read in composition, flows not collected with lifecycle,
+  races between snackbars/undo and navigation, back handling, empty /
+  error / loading states, withdrawn hymns, very long titles.
+- **Accessibility:** content descriptions (icons that act have one,
+  decorative ones have null), roles and state descriptions on custom
+  controls, 48 dp touch targets, focus order and headings, TalkBack
+  labels that make sense alone, contrast (4.5:1 text, 3:1 UI),
+  200 % font size and App text size 130 % (nothing clipped, nothing
+  unreachable), reduced motion respected.
+- **UI standard:** Material 3 / Android guidance — edge-to-edge
+  insets (status, navigation, IME, display cutout), predictive back,
+  sheet and dialog behaviour, dark theme, consistent spacing / type
+  roles from the theme instead of literals, strings only in
+  `strings.xml`, plurals where counts vary, no truncated labels.
+- **Performance & smoothness:** work in composition that belongs in
+  `remember`/ViewModel, missing keys in lazy lists, unstable
+  parameters causing recomposition, `derivedStateOf` where state
+  changes every frame (scroll), heavy blur/shadow layers, bitmap work
+  on the main thread, animation specs and frame drops.
+- **User trust & UX:** destructive actions have confirm or Undo,
+  messages are clear, nothing surprising happens (no data change
+  without the user asking), the update check is user-started only.
+
+**Automated scans run first** (results logged below, then each hit
+read in context):
+
+1. Hard-coded UI text: `Text("…")`, `contentDescription = "…"`.
+2. `.value` reads in composable bodies; `collectAsState(` without
+   lifecycle.
+3. Icon buttons / clickables without a content description or role.
+4. Fixed `height(`/`size(` under 48 dp on clickables.
+5. `LaunchedEffect(Unit|true)`, `remember {` capturing parameters
+   without keys, `GlobalScope`, `runBlocking`, `Thread.sleep`.
+6. Lazy `items(` without `key =`.
+7. Literal colours / text sizes outside `ui/theme`.
+8. Unused strings / resources (Android lint `UnusedResources` in CI).
+
+**Order** (one area at a time; each area: read → findings → fix PR →
+tick):
+
+- [ ] 1.1 Theme system — `ui/theme/*` (Theme, AppType, AppTextScale,
+      UiStyleSpec, UiVariantResolver, StyleDecorations, PanelSurface,
+      StyleShapes, StyleMetrics, StyleType, DecorColors, AppIcons)
+- [ ] 1.2 Shared components — `ui/components/*` (HymnComponents,
+      ScreenParts, SegmentedTrack, StyledSlider, AppDialog,
+      SheetTitleBar, CategoryPager, FitRow, DockInset, Haptics,
+      ReduceMotion)
+- [ ] 1.3 App shell — `MainActivity.kt`, `AppNav.kt`, `NavMotion.kt`
+- [ ] 1.4 Library — `LibraryScreen.kt`, `NumberPadSheet.kt`
+- [ ] 1.5 Search — `SearchScreen.kt`
+- [ ] 1.6 Saved — `FavouritesScreen.kt`, `SetlistsScreen.kt`
+- [ ] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
+      `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
+      `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
+      `LyricsHeaderPicker`
+- [ ] 1.8 Lyric cards — `ui/share/*`
+- [ ] 1.9 Settings — `SettingsScreen`, `SettingsSheetParts`,
+      `ReadingSettingsSheets`, `StyleCustomizerScreen`,
+      `LayoutSketches`, `MiniPreview`, `PresetDefaults`,
+      `AboutSheets`, `AppUpdateSheet`
+- [ ] 1.10 Resources — `strings.xml`, `themes.xml`, `colors.xml`,
+      `res/xml`, launcher icons
+- [ ] 1.11 Verification — full CI, screenshot tour at fs 1.0 and 2.0
+      (default options and `cards pills compact text130`), pictures
+      checked by eye
+
+### Step 1 findings
+
+| ID | Where | Sev | Finding | Fix |
+| --- | --- | --- | --- | --- |
+
+## Step 2 — Everything else (core, data, security, build)
+
+The detailed plan is written and pushed here before Step 2 starts.
+Outline: `domain/*` (pure logic and its tests), `data/*` (Room
+databases and migrations, `HymnRepository`, DataStore settings, pack
+import), `data/update/AppUpdater` (network, integrity of what is
+downloaded, what the user is asked), `di/`, `KukiLabuApp`,
+`AndroidManifest.xml` (exported components, permissions, backup and
+data-extraction rules, network security), Gradle build (R8/minify,
+signing, versions), `tool/*.py` and shell scripts, GitHub workflows
+(permissions, action pinning, secrets, artifacts and the data rules),
+unit and instrumented test coverage.
+
+- [ ] Step 2 plan pushed
+- [ ] Step 2 audit and fixes
+
+### Step 2 findings
+
+| ID | Where | Sev | Finding | Fix |
+| --- | --- | --- | --- | --- |
+
+## Step 3 — Repo quality report
+
+The detailed plan is written and pushed here before Step 3 starts.
+Outcome: `docs/REPO-QUALITY-REPORT.md` (English) — architecture,
+design system, module boundaries, core, docs cleanup, code cleanup,
+test strategy, CI — with a prioritised plan and recommendations; a
+Burmese summary goes to the owner in chat.
+
+- [ ] Step 3 plan pushed
+- [ ] Report written and pushed
+
+## Open questions for the owner (not acted on until answered)
+
+- **App text size above Android's 200 %.** Phone font 200 % × App text
+  size 130 % = 260 %; Compose scales linearly above 200 %, so a 32 sp
+  heading draws at ~83 dp. Cap the product at 200 %, or keep it
+  uncapped?
+- **A hung instrumented run.** API 24 runs sometimes stop producing
+  output until the job's 30-minute timeout (seen with both renderers).
+  Stop a run after a time limit, name the last test started, and run
+  once more — or only name the test and stay red?
+- **Local Android SDK.** Installing it here means accepting the Android
+  SDK licence on the owner's behalf; until the owner says so, CI is the
+  Gradle check.
