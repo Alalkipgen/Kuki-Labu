@@ -1951,3 +1951,15 @@ docs/PLAN.md §2.
   (unapplied Customizer changes, an open setlist in Saved) keep working
   through the same dispatcher.
   Test: `PredictiveBackManifestTest` (unit: the manifest opts in).
+- **D-117 (2026-12-16)** The Go to hymn number keypad's digits grow
+  with the font size only until their letters are **28 dp** tall
+  (`KeypadDigitMaxSize`), their line height kept in proportion, so a
+  digit always fits its 48 / 54 dp key (production audit: at a 200 %
+  phone font size the tour showed every digit cut off at the bottom of
+  its key). The keys keep their height, so the sheet does not grow.
+  Like the bottom bar labels, the cap is on the drawn size, so App text
+  size cannot push past it either. TalkBack: the faded 0 shown before
+  the first digit is no longer read (the hint below is), and holding ⌫
+  is announced as "Clear number".
+  Test: `KeypadLargeTextTest` (device: at 200 % × 130 % no digit
+  overflows its key).
