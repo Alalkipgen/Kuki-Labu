@@ -71,7 +71,11 @@ right-to-left language the slides mirror.
   names do not fit, the selected book keeps its full name and the
   others go short (HBL, LDL, LCM), else all go short, and only then
   does the track scroll sideways (D-54, D-74); a screen reader always
-  hears the full name — and pinned. Each book is a page: a sideways swipe on the
+  hears the full name — and pinned. Customizer › Book bar design
+  can show each book as a pill of its own, 8 dp apart, and Book bar
+  height can make the segments a compact 40 dp — below the 48 dp
+  touch size of principle 3, an owner's choice; 48 dp stays the
+  default (D-113). Each book is a page: a sideways swipe on the
   list turns to the next or previous book and the tab follows at
   once, while the finger is still down, not after the page comes to
   rest (D-85); a tap

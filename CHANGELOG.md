@@ -16,6 +16,10 @@ workflow refuses any other top section.
 - **Hymn list layout:** Customizer › Sliders › Hymn list shows every
   hymn list as one panel (as before) or each hymn on a card of its own.
   The choice stays when you switch theme presets.
+- **Book bar design and height:** Customizer › Sliders shows the book
+  bar (Library, Go to hymn number, Search, Saved) as one bar or a pill
+  per book, with segments 48 dp (as before) or a compact 40 dp. Both
+  stay when you switch theme presets.
 
 ### Fixed
 - **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets

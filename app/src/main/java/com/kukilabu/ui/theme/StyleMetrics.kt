@@ -31,6 +31,9 @@ object StyleMetrics {
     /** The space between hymn cards when a hymn list shows each hymn on a card of its own. */
     val separateCardGap: Dp = 8.dp
 
+    /** The space between the book bar's pills when it shows a pill per book. */
+    val bookPillGap: Dp = 8.dp
+
     // The floating tab dock.
     val dockSideMargin: Dp = 24.dp
     val dockVerticalMargin: Dp = 5.dp

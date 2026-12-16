@@ -1,6 +1,8 @@
 package com.kukilabu.data.prefs
 
 import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
@@ -12,7 +14,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Picking a theme preset: the one in use keeps its customizations, another keeps the reading choices, density and list layout. */
+/** Picking a theme preset: the one in use keeps its customizations, another keeps the reading choices, density, list layout and book bar. */
 class PresetPickTest {
     private val custom = UiVariantOverrides(
         accentColor = AccentColorVariant.CORAL,
@@ -22,6 +24,8 @@ class PresetPickTest {
         cornerRadius = CornerRadiusVariant.SHARP,
         dockStyle = DockStyleOverride.ICON_ONLY,
         hymnListLayout = HymnListLayout.SEPARATE_CARDS,
+        bookBarStyle = BookBarStyle.PILLS,
+        bookBarHeight = BookBarHeight.COMPACT,
     )
 
     @Test fun pickingTheThemeInUseChangesNothing() {
@@ -33,8 +37,15 @@ class PresetPickTest {
         assertEquals(LyricsHeaderStyle.CLASSIC, kept.lyricsHeaderStyle)
         assertEquals(ListDensityVariant.COMPACT, kept.listDensity)
         assertEquals(HymnListLayout.SEPARATE_CARDS, kept.hymnListLayout)
+        assertEquals(BookBarStyle.PILLS, kept.bookBarStyle)
+        assertEquals(BookBarHeight.COMPACT, kept.bookBarHeight)
         assertEquals(
-            custom.readerChoicesOnly().copy(listDensity = ListDensityVariant.COMPACT, hymnListLayout = HymnListLayout.SEPARATE_CARDS),
+            custom.readerChoicesOnly().copy(
+                listDensity = ListDensityVariant.COMPACT,
+                hymnListLayout = HymnListLayout.SEPARATE_CARDS,
+                bookBarStyle = BookBarStyle.PILLS,
+                bookBarHeight = BookBarHeight.COMPACT,
+            ),
             kept,
         )
     }

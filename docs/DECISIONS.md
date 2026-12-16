@@ -1877,3 +1877,22 @@ docs/PLAN.md §2.
   (kept across presets), `HymnListLayoutTest` (device: no gap with one
   panel, 8 dp with separate cards, flat on editorial),
   `SettingsScreenTest` (device: Apply saves the choice).
+- **D-113 (2026-12-16)** The Customizer's Sliders tab has **Book bar
+  design** — **Bar** (the default: every book a segment of one track,
+  2 dp apart) or **Pills** (no track; each book a pill in the track's
+  surface, shape and border, 8 dp apart, Neo-Brutal's hard shadow under
+  each) — and **Book bar height** — **48 dp** (the default) or **40 dp**.
+  They apply to the book bar only (the Library's tabs, Go to hymn
+  number, Search and Saved's book filter): the other large choice
+  tracks (Reader and Settings sheets, the Customizer's own tabs) stay
+  48 dp bars. 40 dp is below the 48 dp recommended touch size
+  (DESIGN.md principle 3, D-72/D-73); it is the owner's explicit
+  choice, never a default, and the segments still grow with the
+  phone's font size. Like list density, both survive picking another
+  preset and Reset clears them.
+  Test: `UiVariantModelsTest` (defaults, round trip), `PresetPickTest`
+  (kept across presets), `BookBarOptionsTest` (device: 48 dp and 2 dp
+  by default; 40 dp and 8 dp in every style with Pills and 40 dp;
+  other large tracks stay 48 dp bars), `SettingsScreenTest` (device:
+  Apply saves both); `BookBarTest` still checks the default 48 dp on
+  every screen.
