@@ -77,10 +77,10 @@ feature names.
   it repeats the run once only when the emulator itself crashed or
   dropped off adb ("System has crashed", "adb: device offline"),
   booting the emulator again when it does not return within a minute.
-  The emulator draws with `-gpu lavapipe` (EMULATOR_OPTIONS in
-  ci.yml): on SwiftShader the API 36 emulator kept segfaulting on
-  blurred glass, with or without Vulkan. The repeat starts from a fresh
-  install.
+  Each API level has its own renderer (`matrix.gpu` in ci.yml): API 36
+  draws with `lavapipe` (on SwiftShader it kept segfaulting on blurred
+  glass), API 24 with `swiftshader_indirect` (on lavapipe it hung until
+  the job timed out). The repeat starts from a fresh install.
   Keep it that narrow — a failing test must stay red.
 - Manifest class names are fully qualified because the namespace
   (com.kukilabu.app) differs from the source root (com.kukilabu).
