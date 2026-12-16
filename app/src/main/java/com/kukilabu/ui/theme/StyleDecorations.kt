@@ -138,10 +138,10 @@ fun AmbientStyleBackdrop(
             BackdropKind.LINEAR_AURA -> {
                 Canvas(Modifier.fillMaxSize()) {
                     val w = size.width
-                    drawRect(Color(0xFF0A0B0F))
+                    drawRect(style.canvasBg)
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color(0x405E6AD2), Color(0x005E6AD2)),
+                            colors = listOf(style.decor.auraGlow, style.decor.auraGlow.copy(alpha = 0f)),
                             center = Offset(w * 0.5f, 0f),
                             radius = w * 0.95f,
                         ),

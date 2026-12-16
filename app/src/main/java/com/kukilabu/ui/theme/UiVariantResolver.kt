@@ -133,7 +133,8 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
                 spec.copy(cardBorderWidth = 1.25.dp, brutalShadow = null)
             } else {
                 // Other themes get glass in their own colours: tinted with their card colour,
-                // over their own canvas with soft accent glows where it was plain.
+                // over their own canvas with soft accent glows where it was plain. A backdrop
+                // the theme keeps keeps its own aura glow.
                 spec.copy(
                     surfaceKind = SurfaceKind.GLASS,
                     cardBg = if (spec.isDark) spec.cardBg.copy(alpha = 0.4f) else Color(0x88FFFFFF),
@@ -141,7 +142,8 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
                     cardBorderWidth = 1.25.dp,
                     brutalShadow = null,
                     glassTint = spec.cardBg.copy(alpha = spec.cardBg.alpha.coerceIn(GLASS_TINT_MIN, GLASS_TINT_MAX)),
-                    decor = DecorColors.fromPalette(spec.isDark, spec.canvasBg, spec.colors.primary),
+                    decor = DecorColors.fromPalette(spec.isDark, spec.canvasBg, spec.colors.primary)
+                        .copy(auraGlow = spec.decor.auraGlow),
                     backdropKind = if (spec.backdropKind == BackdropKind.SOLID) BackdropKind.LIQUID_MESH else spec.backdropKind,
                 ).withReadableMesh()
             }
