@@ -1693,3 +1693,16 @@ docs/PLAN.md §2.
   Test: `UiVariantModelsTest` checks an unknown value in a nullable and
   a defaulted option, a null required option, and a saved theme with
   an unknown value.
+- **D-101 (2026-12-16)** The standard layer's sizes have one source.
+  The sizes every theme shares (the screen title's padding, list rows,
+  the floating dock, the Hymn of the Day and Continue cards, the verse
+  disc) are read from `StyleMetrics` instead of literals spread over
+  the screens, and the three sizes still set by hand (the Hymn of the
+  Day label and title, the book tag) are text roles. Every value is the
+  one Liquid Glass was drawn with, so nothing moves; the few places
+  where a theme still changes a size keep their own value until the
+  themes are brought onto the shared sizes. DESIGN.md gains "Standard
+  layer and signature": a theme's look may change how a box is
+  painted, never the box.
+  Test: `StyleMetricsBaselineTest` checks every shared size and that
+  the new roles give the style the hand-set sizes drew.
