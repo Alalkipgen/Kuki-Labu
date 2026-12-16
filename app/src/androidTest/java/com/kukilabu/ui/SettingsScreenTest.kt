@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -22,6 +23,7 @@ import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.UiVariantOverrides
@@ -363,6 +365,37 @@ class SettingsScreenTest {
         composeRule.onAllNodesWithText(PREVIEW_LINE, substring = true).assertCountEquals(0)
     }
 
+    /** Customizer › Sliders › Hymn list: Separate cards is saved by Apply, on a theme with cards. */
+    @Test
+    fun customizerHymnListChoiceIsSavedByApply() {
+        val before = settingsNow()
+        val store = container.settingsStore
+        try {
+            runBlocking {
+                store.setUiStyle(UiStyle.LIQUID_GLASS)
+                store.setVariantOverrides(UiVariantOverrides())
+            }
+            openCustomizerTab(SLIDERS_TAB)
+            composeRule.onNodeWithText(SEPARATE_CARDS).performScrollTo().performClick()
+            composeRule.onNode(hasText(APPLY) and hasClickAction()).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) {
+                settingsNow().variantOverrides.hymnListLayout == HymnListLayout.SEPARATE_CARDS
+            }
+        } finally {
+            runBlocking {
+                store.setUiStyle(before.uiStyle)
+                store.setVariantOverrides(before.variantOverrides)
+            }
+        }
+    }
+
+    private fun openCustomizerTab(tab: String) {
+        openSettings()
+        composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+        composeRule.onNode(hasText(tab) and isSelectable()).performClick()
+    }
+
     private fun openSettings() {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.onNodeWithText("Settings").performClick()
@@ -392,6 +425,9 @@ class SettingsScreenTest {
         const val READING_GROUP = "READING"
         const val OLD_RESET_CAPTION = "Theme, font and reading settings"
         const val CUSTOMIZER_TITLE = "Customize"
+        const val SLIDERS_TAB = "Sliders"
+        const val SEPARATE_CARDS = "Separate cards"
+        const val APPLY = "Apply"
         const val SHARP_CORNERS = "Sharp"
         const val USE_PRESET_DEFAULT = "Use preset default"
         const val CUSTOM_PILL = "Custom"

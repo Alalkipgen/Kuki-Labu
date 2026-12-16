@@ -81,6 +81,20 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun hymnListLayoutIsOnePanelUntilChosen() {
+        // Saved before the choice existed: the list stays one panel.
+        val older = VariantCodec.parseOverrides("""{"listDensity":"COZY"}""")
+        assertEquals(HymnListLayout.ONE_PANEL, older.hymnListLayout)
+        assertEquals(ListDensityVariant.COZY, older.listDensity)
+
+        val cards = UiVariantOverrides(hymnListLayout = HymnListLayout.SEPARATE_CARDS)
+        assertTrue(cards.hasThemeCustomizations())
+        assertEquals(cards, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(cards)))
+        val newer = VariantCodec.serializeOverrides(cards).replace("\"SEPARATE_CARDS\"", "\"FROM_THE_FUTURE\"")
+        assertEquals(UiVariantOverrides(), VariantCodec.parseOverrides(newer))
+    }
+
+    @Test
     fun savedThemesSurviveOneUnknownOptionValue() {
         val themes = VariantCodec.addTheme(
             existing = emptyList(),

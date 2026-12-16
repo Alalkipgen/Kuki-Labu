@@ -407,6 +407,13 @@ painted, never the box. One branch per step, in this order.
   - [x] Theme thumbnails and Customizer tiles drawn from each theme's own colours and shapes
 - [x] Remove the shape tables the shared shape table replaced
 
+### Phase 3 — Owner layout options
+
+Layout choices the owner picks once; they stay when the theme preset
+changes, and Reset clears them. One branch per option.
+
+- [x] Hymn lists as one panel or separate cards (Customizer › Sliders)
+
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 
 | Task | Acceptance Gate | 

@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kukilabu.domain.HymnListLayout
 
 /**
  * Where a row sits in a grouped list panel. A long list (517 hymns) is
@@ -44,6 +45,14 @@ enum class PanelPosition {
 
 /** Editorial (cardless) styles keep flat rows with hairlines; every other style groups lists in a panel. */
 fun AppStyleSpec.usesListPanel(): Boolean = surfaceKind != SurfaceKind.EDITORIAL_FLAT
+
+/**
+ * Whether a hymn list draws each row as a card of its own (Customizer ›
+ * Hymn list › Separate cards) rather than as a slice of one panel.
+ * Editorial styles have no cards, so their rows stay flat.
+ */
+fun AppStyleSpec.separateHymnCards(layout: HymnListLayout): Boolean =
+    usesListPanel() && layout == HymnListLayout.SEPARATE_CARDS
 
 /** Hairline between rows inside a panel, strong enough to read on the style's card colour. */
 fun AppStyleSpec.panelDividerColor(): Color = when (surfaceKind) {
