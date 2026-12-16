@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -449,8 +450,11 @@ private fun DockTabRow(
                     .clip(activeItemShape)
                     .then(activeBgMod)
                     .selectable(selected = selected, role = Role.Tab) { onSelectTab(tab.route) }
+                    // A full 48 dp target, labelled or icon-only.
+                    .heightIn(min = 48.dp)
                     .padding(vertical = if (iconOnly) 8.dp else 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
             ) {
                 // Linear Dark top glowing indicator line
                 if (selected && style.dockKind == DockKind.LINEAR_SLIM) {
@@ -466,7 +470,8 @@ private fun DockTabRow(
                 Box(contentAlignment = Alignment.TopEnd) {
                     Icon(
                         imageVector = tab.icon,
-                        contentDescription = labelText,
+                        // The label below names the tab; the icon names it only when alone.
+                        contentDescription = if (iconOnly) labelText else null,
                         tint = activeTint,
                         modifier = Modifier.size(if (iconOnly) 20.dp else 18.dp),
                     )

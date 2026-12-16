@@ -180,7 +180,7 @@ class ScreenshotTour {
 
     /** Taps the floating dock's [label] tab. */
     private fun openTab(label: String) {
-        tap(hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasContentDescription(label))
+        tap(hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasText(label))
     }
 
     private fun openSavedTab(tab: String) {

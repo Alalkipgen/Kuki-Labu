@@ -58,7 +58,7 @@ class BookBarTest {
 
     /** Taps the floating dock's [label] tab. */
     private fun openTab(label: String) {
-        val tab = hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasContentDescription(label)
+        val tab = hasAnyAncestor(hasTestTag(TAB_DOCK_TEST_TAG)) and hasClickAction() and hasText(label)
         composeRule.waitUntilExactlyOneExists(tab, TIMEOUT_MS)
         composeRule.onNode(tab).performClick()
     }

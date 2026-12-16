@@ -58,12 +58,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
@@ -201,15 +201,12 @@ fun StyleCustomizerScreen(
                     text = stringResource(R.string.customizer_title),
                     style = AppType.title,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() },
                 )
                 Text(
                     text = stringResource(R.string.customizer_base, settings.uiStyle.label),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppType.supporting,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
             if (draft.hasThemeCustomizations()) {
@@ -552,8 +549,6 @@ private fun SurfaceTabContent(
                                     text = option.label,
                                     style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
                                     Icon(
@@ -611,7 +606,7 @@ private fun SurfaceTabContent(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(30.dp)
+                                .heightIn(min = 30.dp)
                                 .clip(demoShape)
                                 .background(
                                     if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
@@ -626,8 +621,7 @@ private fun SurfaceTabContent(
                         ) {
                             Text(
                                 text = "${corner.radiusDp}dp",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
+                                style = AppType.smallLabel,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -636,7 +630,6 @@ private fun SurfaceTabContent(
                             text = corner.label,
                             style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
                         )
                     }
                 }
@@ -683,7 +676,7 @@ private fun SurfaceTabContent(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(30.dp)
+                                .heightIn(min = 30.dp)
                                 .clip(demoShape)
                                 .background(
                                     if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
@@ -702,8 +695,7 @@ private fun SurfaceTabContent(
                         ) {
                             Text(
                                 text = if (weight == CardBorderWeight.NONE) "0dp" else "${weight.widthDp}dp",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
+                                style = AppType.smallLabel,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
                         }
@@ -712,8 +704,6 @@ private fun SurfaceTabContent(
                             text = weight.label,
                             style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -737,8 +727,9 @@ private fun SurfaceTabContent(
         ) {
             Text(
                 text = stringResource(R.string.customizer_backdrop_blur_radius),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppType.body,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
             )
             StyledValuePill("${currentBlur}dp")
         }
@@ -812,8 +803,6 @@ private fun SurfaceTabContent(
                             text = swatch.label,
                             style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -944,7 +933,6 @@ private fun SlidersAndLayoutTabContent(
                             text = density.label,
                             style = AppType.label,
                             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
                         )
                     }
                 }
@@ -1043,8 +1031,6 @@ private fun SlidersAndLayoutTabContent(
                                     text = dock.label,
                                     style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
                                     Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
@@ -1192,8 +1178,6 @@ private fun IconsTabContent(
                                 text = pack.subtitle,
                                 style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -1259,8 +1243,6 @@ private fun IconsTabContent(
                                     text = badge.label,
                                     style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
                                     Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
@@ -1288,7 +1270,7 @@ private fun LyricsTabContent(
     CustomizerCard(title = stringResource(R.string.customizer_lyrics_header)) {
         Text(
             text = stringResource(R.string.customizer_lyrics_header_desc),
-            style = MaterialTheme.typography.bodySmall,
+            style = AppType.supporting,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(10.dp))
@@ -1557,8 +1539,6 @@ private fun LyricsTabContent(
                                     text = layout.label,
                                     style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
                                 if (selected) {
@@ -1569,8 +1549,6 @@ private fun LyricsTabContent(
                                 text = layout.subtitle,
                                 style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -1792,7 +1770,9 @@ private fun CustomizerCard(
                         text = title.uppercase(),
                         style = AppType.caps,
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .semantics { heading() },
                     )
                     if (presetChoice != null) PresetChoiceAction(presetChoice)
                 }
@@ -1880,8 +1860,6 @@ private fun LyricsOptionTile(
                     text = label,
                     style = AppType.label,
                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
                 if (selected) {
