@@ -1963,3 +1963,11 @@ docs/PLAN.md §2.
   is announced as "Clear number".
   Test: `KeypadLargeTextTest` (device: at 200 % × 130 % no digit
   overflows its key).
+- **D-118 (2026-12-17)** `test-release-build.yml` is removed. It was
+  already disabled in the repository settings and, since the
+  per-variant pack (D-27), could no longer build the full-corpus APK it
+  was made for; yet it still read the release keystore secrets through
+  tag-pinned actions with the default token scope, so re-enabling it
+  would have handed the release key to whatever those tags point at.
+  The release key is now read only by `release.yml`; test APKs keep
+  their separate key (`test-apk.yml`). Production audit F3.
