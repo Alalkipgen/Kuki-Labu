@@ -119,12 +119,12 @@ tick):
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
       `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
       `LyricsHeaderPicker`
-- [~] 1.8 Lyric cards (K1–K6) — `ui/share/*`
-- [~] 1.9 Settings (G1–G15) — `SettingsScreen`, `SettingsSheetParts`,
+- [x] 1.8 Lyric cards (K1–K6, #148) — `ui/share/*`
+- [x] 1.9 Settings (G1–G15, #148) — `SettingsScreen`, `SettingsSheetParts`,
       `ReadingSettingsSheets`, `StyleCustomizerScreen`,
       `LayoutSketches`, `MiniPreview`, `PresetDefaults`,
       `AboutSheets`, `AppUpdateSheet`
-- [~] 1.10 Resources (X1–X5; nothing to fix) — `strings.xml`, `themes.xml`, `colors.xml`,
+- [x] 1.10 Resources (X1–X5, #148; nothing to fix) — `strings.xml`, `themes.xml`, `colors.xml`,
       `res/xml`, launcher icons
 - [ ] 1.11 Verification — full CI, screenshot tour at fs 1.0 and 2.0
       (default options and `cards pills compact text130`), pictures
@@ -177,16 +177,16 @@ tick):
 | R14 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | One fixed file name: a second share within seconds overwrites the image the first target may still be reading | Noted |
 | R15 | `reader/ReaderScreen.kt` focus mode, open sheets | P3 | `remember` state: rotating leaves focus mode and closes a sheet | Noted (as V7) |
 | R16 | `reader/ReaderSheets.kt` | P3 | `rememberModalBottomSheetState` is deprecated in the current Material 3 | Step 2 build-warning sweep |
-| K1 | `share/LyricCardRenderer.kt` `LyricCardStyle` | P3 | The eight colour names ("Ocean" … "Neon") were English literals shown in the sheet, its preview description and TalkBack | `@StringRes nameRes` per colour (`lyric_card_colour_*`); `LyricCardLayoutTest`, `LyricCardSheetTest` — audit-cards PR |
-| K2 | `reader/ReaderShareSheets.kt` section chips | P2 | 40 dp tall custom `selectable` boxes (no Material minimum) | 48 dp; `LyricCardSheetTest.sectionChipsAreFullTouchTargets` — audit-cards PR |
-| K3 | `reader/ReaderShareSheets.kt` size chips | P3 | TalkBack label "4:5 Post" joined in code | `lyric_card_size_option` string — audit-cards PR |
-| K4 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | `Bitmap.compress` returning false was ignored, so a broken file could be shared | Throws `IOException` → the R3 message — audit-cards PR |
+| K1 | `share/LyricCardRenderer.kt` `LyricCardStyle` | P3 | The eight colour names ("Ocean" … "Neon") were English literals shown in the sheet, its preview description and TalkBack | `@StringRes nameRes` per colour (`lyric_card_colour_*`); `LyricCardLayoutTest`, `LyricCardSheetTest` — #148 |
+| K2 | `reader/ReaderShareSheets.kt` section chips | P2 | 40 dp tall custom `selectable` boxes (no Material minimum) | 48 dp; `LyricCardSheetTest.sectionChipsAreFullTouchTargets` — #148 |
+| K3 | `reader/ReaderShareSheets.kt` size chips | P3 | TalkBack label "4:5 Post" joined in code | `lyric_card_size_option` string — #148 |
+| K4 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | `Bitmap.compress` returning false was ignored, so a broken file could be shared | Throws `IOException` → the R3 message — #148 |
 | K5 | `share/LyricCardRenderer.kt` wordmark | P3 | "Kuki Labu" drawn from a literal | Noted: the brand name, the same in every language |
 | K6 | `reader/ReaderShareSheets.kt` `LyricCardPreview` | P3 | A failed preview render (out of memory on `Dispatchers.Default`) is not caught | Noted: the preview bitmap is small (scaled to the 318 dp box) |
-| G1 | `settings/SettingsScreen.kt` `CustomTextSizeDialog` (Settings and the reader) | P2 | The field opened with the cursor before "22": a first digit made three digits and was silently ignored (the field takes two) | Size selected on open, so typing replaces it; `rememberSaveable` keeps the typing on rotation; `CustomTextSizeDialogTest` — audit-cards PR |
-| G2 | `settings/SettingsScreen.kt` About | P3 | `books()` (a new Room flow) was called on every recomposition | Flow remembered (as L2) — audit-cards PR |
-| G3 | `settings/StyleCustomizerScreen.kt` corner tiles | P3 | "12dp" built in code | `customizer_corner_value` string — audit-cards PR |
-| G4 | `settings/AppUpdateSheet.kt` `UpdateLink` | P3 | 44 dp tall custom clickable | 48 dp — audit-cards PR |
+| G1 | `settings/SettingsScreen.kt` `CustomTextSizeDialog` (Settings and the reader) | P2 | The field opened with the cursor before "22": a first digit made three digits and was silently ignored (the field takes two) | Size selected on open, so typing replaces it; `rememberSaveable` keeps the typing on rotation; `CustomTextSizeDialogTest` — #148 |
+| G2 | `settings/SettingsScreen.kt` About | P3 | `books()` (a new Room flow) was called on every recomposition | Flow remembered (as L2) — #148 |
+| G3 | `settings/StyleCustomizerScreen.kt` corner tiles | P3 | "12dp" built in code | `customizer_corner_value` string — #148 |
+| G4 | `settings/AppUpdateSheet.kt` `UpdateLink` | P3 | 44 dp tall custom clickable | 48 dp — #148 |
 | G5 | `settings/SettingsScreen.kt` dialog focus (scan S3) | — | `LaunchedEffect(Unit) { focus.requestFocus() }` | No change: right for a dialog that opens once |
 | G6 | `data/prefs/SettingsStore.kt` `UiStyle`, `FontPreset`; `domain/UiVariantModels.kt` option enums | P3 | About 80 option names and subtitles shown in Settings, Theme and the Customizer are English literals in data / domain code (against "every UI string in strings.xml") | Step 3: map each enum to `@StringRes` in `ui/` (font family names stay literal) |
 | G7 | `settings/*` writes | P2 | Every settings write is `scope.launch { store.setX() }` in a composable scope with no error handling: a DataStore `IOException` crashes the app, and leaving the screen can cancel a write | Step 2 (settings write path, with V8) |
@@ -217,13 +217,92 @@ signing, versions), `tool/*.py` and shell scripts, GitHub workflows
 (permissions, action pinning, secrets, artifacts and the data rules),
 unit and instrumented test coverage.
 
-- [ ] Step 2 plan pushed
-- [ ] Step 2 audit and fixes
+**Plan** (written 2026-12-17, before the Step 2 work; one area at a
+time, each: read → findings (prefix per area) → fix PR with tests →
+tick). Items already routed here from Step 1 are named in brackets.
+
+- [~] 2.1 Domain (`D`) — `domain/*`, `domain/model/*`: pure Kotlin (no
+      Android imports), edge cases (empty, huge, non-ASCII input),
+      every file has a JVM test; user text kept out of domain code
+      [G6, `UpdateArchiveCheck` / updater messages].
+- [~] 2.2 Databases (`B`) — `data/db/*`: `HymnDb` has no migration or
+      destructive fallback (its rows are rebuilt from the pack — a
+      fallback is safe because an empty table re-imports); `UserDb`
+      migrations 1→2→3 against the exported schemas
+      (`UserDbMigrationTest`); indices, FTS, transactions.
+- [~] 2.3 Repository and import (`I`) — `HymnRepository` (caches,
+      `@Volatile` fields, transactions, the doubled KDoc above
+      `isImported`), `data/pack/*` (pack validation, size limits,
+      `PackImportSafetyTest`), the startup import and its error text
+      (shown raw on About) [R7 reader `Failed` message].
+- [~] 2.4 Settings store and the write path (`W`) — DataStore has no
+      `corruptionHandler` and its `data` flow no `catch`: a corrupt or
+      unreadable `settings.preferences_pb` would crash every launch.
+      UI writes run in composable scopes with no error handling
+      [G7, V8]: move them to the container's process scope with one
+      error path.
+- [~] 2.5 Updater (`U`) — `data/update/AppUpdater`: HTTPS + host
+      allowlist on every hop, size + SHA-256 + package/versionCode/
+      signer checks (read: sound); user-facing messages are English
+      literals and raw `e.message` [G11]; the download dies with the
+      sheet [G10]; `ACTION_MANAGE_UNKNOWN_APP_SOURCES` on API 24–25
+      (lint `InlinedApi`); progress written from the IO thread.
+- [~] 2.6 App shell and DI (`H`) — `KukiLabuApp`, `di/AppContainer`,
+      `MainActivity` (deep links: the `kukilabu://` scheme is
+      BROWSABLE, so any web page can open it — only `search` and
+      `favourites` may do anything) [A3].
+- [~] 2.7 Manifest and platform security (`M`) — exported components,
+      permissions (`INTERNET`, `REQUEST_INSTALL_PACKAGES`), FileProvider
+      paths (`shared_cards/`, `updates/`), backup and data-extraction
+      rules (user.db with its WAL, the settings file), cleartext
+      default, `enableOnBackInvokedCallback`.
+- [~] 2.8 Build (`Y`) — R8 keep rules (serialization, Room,
+      bundled SQLite), signing configs and secrets, version code
+      scheme, `targetSdk 36` vs `compileSdk 37` (lint `OldTargetApi`),
+      release ABI filter (lint `ChromeOsAbiSupport`, D- note),
+      deprecations (R16 `rememberModalBottomSheetState`), dependency
+      updates lint lists (no new deps without a DECISIONS entry).
+- [~] 2.9 Tools (`O`) — `tool/*.py`, `tool/*.sh`: input validation,
+      exit codes, path handling, are their tests run in CI.
+- [~] 2.10 Workflows (`F`) — `ci.yml` has no `permissions:` block
+      (default token scope) and runs twice per PR push (`push` on
+      `work/**` + `pull_request`); action pinning (release / test-apk
+      pin SHAs, ci / tour use tags); secrets only in release jobs;
+      artifact retention; the hung API 24 run (open question).
+- [~] 2.11 Test coverage (`Z`) — map unit vs device tests per
+      area, list gaps, add tests where a Step 2 fix lands.
+- [~] 2.12 Verification — local `lint test assembleDebug`, CI green,
+      findings table complete, Step 2 ticked.
+
+- [x] Step 2 plan pushed
+- [~] Step 2 audit and fixes (audit-core PR)
 
 ### Step 2 findings
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
+| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — audit-core PR |
+| W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — audit-core PR |
+| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — audit-core PR |
+| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — audit-core PR |
+| F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
+| D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
+| B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
+| I1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
+| I2 | `data/pack/PackImporter.kt` | — | Bundled pack only (no outside import); one immediate transaction; FTS ensured first | No change |
+| I3 | `di/AppContainer.kt` startup import, `reader/ReaderScreen.kt` `ReaderLoad.Failed` [R7] | P3 | Raw exception text shown to the user (About, reader) | Noted: shown only on failure paths; map to plain messages in Step 3 strings sweep |
+| U1 | `data/update/AppUpdater.kt`, `domain/AppUpdateModels.kt` [G11] | P3 | Updater messages are English literals in data / domain code plus raw `e.message` | Noted (Step 3 strings sweep); `releasePageUrl` is already limited to this repo's releases page |
+| U2 | `data/update/AppUpdater.kt` (lint `InlinedApi`) | — | `ACTION_MANAGE_UNKNOWN_APP_SOURCES` exists from API 26 | No change: `canRequestPackageInstalls()` is true below API 26, so the intent is never sent there |
+| U3 | `data/update/AppUpdater.kt` | — | HTTPS only, host allowlist on every redirect hop, no credentials / odd ports, size cap, SHA-256 from `SHA256SUMS.txt`, then package + higher versionCode + shared signer; system installer only | No change (sound) |
+| U4 | `settings/AppUpdateSheet.kt` download [G10] | P3 | The download lives and dies with the sheet | Noted: a download that outlives the screen needs a foreground service or WorkManager (a new dependency → DECISIONS entry first) |
+| H1 | `MainActivity.kt`, `AppNav.kt` deep links | — | The `kukilabu://` scheme is BROWSABLE; `handleDeepLink` acts only on the two declared links (search, favourites) | No change |
+| M1 | `AndroidManifest.xml`, `res/xml/*` | — | One exported activity (launcher + deep links); FileProvider not exported, two cache paths; cleartext off by default (target ≥ 28); backup = user.db + settings only | No change. Check a real restore once with `bmgr` (user.db in WAL mode) — owner device task |
+| Y1 | `app/build.gradle.kts`, `proguard-rules.pro` | — | Release: R8 + resource shrinking, keep rules for serialization / Room / bundled SQLite; signing from env or `keystore.properties`; version code from `appVersionName` | No change |
+| Y2 | `app/build.gradle.kts` (lint `OldTargetApi`) | P3 | `targetSdk 36` while `compileSdk 37` | Owner decision: move to 37 after a device pass on Android 17 |
+| Y3 | lint `NewerVersionAvailable`, `GradleDependency`, `AndroidGradlePluginVersion` | P3 | Kotlin 2.5.0, Compose BOM 2026.12.00, Haze 2.3.0, Gradle 9.9.4 are out | One update PR per dependency, each with CI (Step 3 plan) |
+| Y4 | Kotlin compiler warnings [R16] | P3 | The value-based `BasicTextField` (Search field) and `rememberModalBottomSheetState` are deprecated in the current Compose; one always-false condition (`SearchScreen`), one needless `!!` (`LyricCardRenderer`) | Step 3 plan: move the Search field to `TextFieldState` with `SearchFieldTest` guarding Q1; the rest in a warning sweep |
+| O1 | `tool/*` | — | `validate_data`, `test_release_rule`, `test_chord_rule`, `subset_fonts --check`, `check_release_pack` run in CI; `pack_data` runs in the Gradle build; `ocr_import.py` is an offline helper without a test | Noted (P3) |
+| Z1 | tests | P3 | JVM tests cover every domain file and the codecs; device tests cover FTS, pack import safety / re-import, user.db migrations, setlist transactions and about 60 UI flows. Gaps: the updater's network path (no fake server), the startup import failure path | Noted for Step 3 test plan |
 
 ## Step 3 — Repo quality report
 
@@ -254,3 +333,8 @@ Burmese summary goes to the owner in chat.
   before a dark style appears. Add a dark launch background in
   `values-night` (and `values-night-v31` for the system splash), or
   keep the brand sky everywhere?
+- **CI runs twice per PR push (F2).** `ci.yml` runs on `push` to
+  `work/**` and on `pull_request`, so each push to an open PR runs the
+  full job (two emulators) twice; a flaky emulator download in either
+  copy turns the PR red. Drop `work/**` from `push` (PRs still run, and
+  main still runs on push), or keep both?

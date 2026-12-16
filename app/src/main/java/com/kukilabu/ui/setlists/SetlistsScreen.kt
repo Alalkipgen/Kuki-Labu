@@ -428,7 +428,7 @@ fun SetlistDetailContent(
     fun endDrag() {
         val key = draggedKey ?: return
         val order = rows?.map { it.key }
-        if (order != null && order != keys) scope.launch { repository.reorderSetlist(setlistId, order) }
+        if (order != null && order != keys) container.write { repository.reorderSetlist(setlistId, order) }
         // The row glides into its new slot, then sets down.
         settle = scope.launch {
             itemInfo(key)?.let { info ->
@@ -559,10 +559,10 @@ fun SetlistDetailContent(
                     numberWidth = numberWidth,
                     isLast = index == entries.lastIndex,
                     onPlay = row.summary?.let { hymn -> { onPlayEntry(hymn.bookId, hymn.number) } },
-                    onMove = { delta -> scope.launch { repository.moveInSetlist(setlistId, row.key, delta) } },
+                    onMove = { delta -> container.write { repository.moveInSetlist(setlistId, row.key, delta) } },
                     onRemove = {
                         removed = RemovedEntry(row.key, index)
-                        scope.launch { repository.removeFromSetlist(setlistId, row.key) }
+                        container.write { repository.removeFromSetlist(setlistId, row.key) }
                     },
                 )
             }
@@ -610,7 +610,7 @@ fun SetlistDetailContent(
                 message = stringResource(R.string.setlist_entry_removed),
                 actionLabel = stringResource(R.string.undo),
                 onAction = {
-                    scope.launch { repository.restoreToSetlist(setlistId, pending.key, pending.index) }
+                    container.write { repository.restoreToSetlist(setlistId, pending.key, pending.index) }
                     removed = null
                 },
                 onTimeout = { removed = null },
@@ -630,7 +630,7 @@ fun SetlistDetailContent(
             confirmEnabled = nameText.isNotBlank(),
             onConfirm = {
                 val name = nameText.trim()
-                scope.launch { repository.renameSetlist(setlistId, name) }
+                container.write { repository.renameSetlist(setlistId, name) }
                 renaming = false
             },
             onDismiss = { renaming = false },

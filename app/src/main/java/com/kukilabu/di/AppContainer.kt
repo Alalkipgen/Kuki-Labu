@@ -1,6 +1,7 @@
 package com.kukilabu.di
 
 import android.content.Context
+import android.util.Log
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.kukilabu.data.HymnRepository
@@ -27,6 +28,8 @@ import java.io.FileNotFoundException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
 
+private const val LOG_TAG = "KukiLabu"
+
 /** Where the one-per-process startup import stands (see docs/DECISIONS.md). */
 sealed interface StartupState {
     data object Importing : StartupState
@@ -44,10 +47,7 @@ class AppContainer(context: Context) {
     // ignoreUnknownKeys.
     val json: Json = Json { ignoreUnknownKeys = true }
 
-    val hymnDb: HymnDb = Room.databaseBuilder(appContext, HymnDb::class.java, "hymns.db")
-        .setDriver(BundledSQLiteDriver())
-        .setQueryCoroutineContext(Dispatchers.IO)
-        .build()
+    val hymnDb: HymnDb = HymnDb.open(appContext)
 
     val userDb: UserDb = Room.databaseBuilder(appContext, UserDb::class.java, "user.db")
         .setDriver(BundledSQLiteDriver())
@@ -152,6 +152,32 @@ class AppContainer(context: Context) {
             throw e
         } catch (_: Exception) {
             // Kept for the next start; the stored collections are untouched.
+        }
+    }
+
+    /**
+     * Writes the user asked for (a setting, a setlist change) run here, not
+     * in a screen's scope: leaving the screen the instant after a tap no
+     * longer cancels the write. On the main thread, so writes reach the
+     * stores in the order they were made (Room and DataStore move their
+     * own work off it).
+     */
+    private val writeScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    /**
+     * Runs one user write. A storage error (a full disk) is logged instead
+     * of crashing the app; the screens read their state back from the
+     * stores, so a write that failed just leaves the old value showing.
+     */
+    fun write(block: suspend () -> Unit) {
+        writeScope.launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(LOG_TAG, "A write failed", e)
+            }
         }
     }
 

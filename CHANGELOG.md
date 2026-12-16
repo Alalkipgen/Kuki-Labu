@@ -32,6 +32,12 @@ workflow refuses any other top section.
   touch targets.
 - **App updates:** the "View release on GitHub" links are full 48 dp
   touch targets.
+- **Settings file damaged:** if the settings file cannot be read (for
+  example after a bad restore), the app now starts with the default
+  settings instead of closing at every launch.
+- **Saving a change:** a setting, favourite, History or setlist change
+  is no longer lost when you leave the screen right after the tap, and
+  a full phone storage no longer closes the app.
 - **Focus mode in a setlist:** turning focus mode on no longer jumps
   the lyrics one verse ahead; the verse you are reading stays put.
 - **Quick double taps:** tapping ← twice no longer leaves a blank
