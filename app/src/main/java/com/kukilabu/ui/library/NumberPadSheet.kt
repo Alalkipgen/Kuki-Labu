@@ -381,16 +381,19 @@ private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, o
 internal val KeypadDigitMaxSize = 28.dp
 
 /**
- * A keypad digit: the headline role, at most [KeypadDigitMaxSize] at a
- * large font size, its line height kept in proportion so it fits the key.
+ * A keypad digit: the headline role as it is, or at a large font size
+ * held at [KeypadDigitMaxSize], its line height kept in proportion (in
+ * em) so it fits the key.
  */
 @Composable
 internal fun keypadDigitStyle(): TextStyle {
     val role = AppType.headline
-    val size = with(LocalDensity.current) {
-        if (role.fontSize.toDp() <= KeypadDigitMaxSize) role.fontSize else KeypadDigitMaxSize.toSp()
-    }
-    return role.copy(fontSize = size, lineHeight = (role.lineHeight.value / role.fontSize.value).em)
+    val density = LocalDensity.current
+    if (with(density) { role.fontSize.toDp() } <= KeypadDigitMaxSize) return role
+    return role.copy(
+        fontSize = with(density) { KeypadDigitMaxSize.toSp() },
+        lineHeight = (role.lineHeight.value / role.fontSize.value).em,
+    )
 }
 
 @Composable
