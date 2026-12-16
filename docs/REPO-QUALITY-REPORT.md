@@ -6,7 +6,7 @@ standard, and gives a plan. It draws on four sources: a read of every
 Kotlin, resource, build, tool and workflow file; the audit's findings
 tables (IDs such as `R2` or `W1` refer to rows there); local Gradle
 runs (lint, unit tests, builds); and the CI history. Numbers are taken
-from `main` on 2026-12-17 with the Step 2 PR (#149) applied.
+from `main` on 2026-12-17, after #149 and #151.
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ Kuki-Labu is ready for a v1.0 offline release. The code is small for
 what it does: 26 k lines of Kotlin, layered the way
 `docs/ARCHITECTURE.md` describes. For a one-person project, its tests
 and release rules are unusually careful. The audit found **no P0**
-(crash at start, data loss, security hole). All **6 P1s** (wrong
+(crash at start, data loss, security hole). All **8 P1s** (wrong
 behaviour a user meets) are fixed, and so are **14 of the 15 P2s**.
 Each fix came with a test. The last P2 (T1) waits on an owner
 decision.
@@ -36,7 +36,7 @@ next year of changes will be.
 | Architecture | A− | Clear `ui` → `HymnRepository` / `SettingsStore` → Room / DataStore layering; manual DI a reader can follow; layer rules now checked in CI. Screen state is held three different ways (§4) |
 | Data and storage | A | Rebuildable book data and user data in separate databases; strict `user.db` migrations against exported schemas; pack import in one transaction; settings file and write path now fail safe (W1, W2, B1) |
 | Security | A | One exported activity, no cleartext traffic, FileProvider not exported. The updater checks HTTPS host on every hop, size, SHA-256, package, versionCode and signer (U3). CI token is now read-only (F1) |
-| UI correctness | A− | 6 P1s fixed (A1, L1, V1, R1, R2, W1). State lost on rotation or process death remains (V7, R15, G9, Q3) |
+| UI correctness | A− | 8 P1s fixed (A1, L1, V1, R1, R2, R17, G16, W1). Two screenshot tours at fs 1.0 and 2.0 pass. State lost on rotation or process death remains (V7, R15, G9, Q3) |
 | Accessibility | B+ | Slider values, labels and 48 dp custom controls fixed (C1, C2, K2, V6, G4). Several controls are drawn under 48 dp and rely on Compose's touch-target padding (C5, Q4, R9, G14). R13 needs a TalkBack check on a device |
 | Design system | B | A rich style spec, but 29 literal `sp` sizes and ~70 literal colours outside `ui/theme`, and ~80 user-visible names live in data / domain enums (G6) |
 | Performance | A− | Lazy lists keyed, Room flows remembered (L2, G2), disk and bitmap work off the main thread. Small per-frame costs noted (T2, X3, R12) |
@@ -61,8 +61,9 @@ next year of changes will be.
 | #148 | Cards, Settings, Resources | Colour names in strings, 48 dp chips, failed compress caught (K1–K4); typed text size replaces the old one (G1); G2–G4 |
 | #149 | Core, data, CI | A damaged settings file no longer crashes every launch (W1); all 41 fire-and-forget writes outlive their screen and log errors (W2); book DB fallback (B1); read-only CI token and run cancellation (F1) |
 | #150 | Report | CI "Layer rules" step (§4.3) |
+| #151 | Reader, Customizer | Found by the verification tour: the setlist banner opened under the top bar (R17, a regression from R1 that never shipped); Customizer card titles one letter per line at 200 % (G16) |
 
-The findings tables hold 92 rows. By severity: P0 0 · P1 6 (all
+The findings tables hold 94 rows. By severity: P0 0 · P1 8 (all
 fixed) · P2 15 (14 fixed; T1 waits on the owner) · P3 59 (16 fixed;
 the rest are noted, and most are planned in §12) · 12 rows read with
 nothing to change.
@@ -307,6 +308,14 @@ tests cover FTS, pack import safety and re-import, `user.db`
 migrations, setlist transactions, the write path, and about 60 UI
 flows. Python covers data validation, the release and chord rules, and
 font subsets.
+
+**Screenshot tours.** Two runs on `main` (default options, and
+`cards pills compact text130`) at fs 1.0 and 2.0 gave 268 pictures.
+They found R17 and G16, both fixed in #151. A tour catches what unit
+and device tests do not, so run one before each release, and after
+any layout change, at fs 1.0 and 2.0. One timing gap: the `12c`
+picture is taken before a book filter's first results arrive. Wait for
+a result row there.
 
 **Gaps (Z1):**
 
