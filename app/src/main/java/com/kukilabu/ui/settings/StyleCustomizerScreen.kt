@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -123,12 +124,17 @@ private enum class CustomizerTab(val labelRes: Int) {
     LYRICS(R.string.customizer_tab_lyrics),
 }
 
-/** Use full-width choices when text is large or the window is very narrow. */
+/**
+ * Use full-width choices when text is large or the window is very narrow.
+ * The window's width can read 0 before the first layout; that counts as
+ * wide, so the tiles do not start in one column and jump to two.
+ */
 @Composable
 private fun customizerColumns(): Int {
     val density = LocalDensity.current
-    val widthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
-    return if (density.fontScale >= 1.5f || widthDp < 320.dp) 1 else 2
+    val widthPx = LocalWindowInfo.current.containerSize.width
+    val narrow = widthPx > 0 && with(density) { widthPx.toDp() } < 320.dp
+    return if (density.fontScale >= 1.5f || narrow) 1 else 2
 }
 
 @Composable
@@ -210,7 +216,7 @@ fun StyleCustomizerScreen(
                 )
             }
             if (draft.hasThemeCustomizations()) {
-                StyledValuePill(stringResource(R.string.customizer_modified))
+                StyledValuePill(stringResource(R.string.settings_custom_badge))
             }
         }
 
@@ -353,11 +359,15 @@ private fun LiveMiniPreviewCard(
     val title = stringResource(R.string.customizer_example_hymn)
     val hymn = remember(title) { HymnSummary("preview", "preview", 1, title, "") }
     Column(modifier = modifier.fillMaxWidth()) {
+        // Sentence case in strings.xml, capitals on screen, the word for TalkBack (like GroupHeader).
+        val previewLabel = stringResource(R.string.customizer_preview)
         Text(
-            text = stringResource(R.string.customizer_preview),
+            text = previewLabel.uppercase(),
             style = AppType.caps,
             color = previewSpec.colors.primary,
-            modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
+            modifier = Modifier
+                .padding(start = 2.dp, bottom = 5.dp)
+                .semantics { contentDescription = previewLabel },
         )
         CompositionLocalProvider(
             LocalAppStyle provides previewSpec,
@@ -731,10 +741,10 @@ private fun SurfaceTabContent(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
-            StyledValuePill("${currentBlur}dp")
+            StyledValuePill(stringResource(R.string.customizer_blur_value, currentBlur))
         }
         Spacer(Modifier.height(4.dp))
-        val blurDescription = stringResource(R.string.customizer_blur_description)
+        val blurDescription = stringResource(R.string.customizer_backdrop_blur_radius)
         StyledSlider(
             value = currentBlur.toFloat(),
             onValueChange = { v ->
@@ -1502,7 +1512,7 @@ private fun LyricsTabContent(
     }
 
     // 6. Full-Page Lyrics Layouts (10 Designs)
-    CustomizerCard(title = stringResource(R.string.customizer_lyrics_page_layout, ReaderLayoutVariant.entries.size)) {
+    CustomizerCard(title = pluralStringResource(R.plurals.customizer_lyrics_page_layout, ReaderLayoutVariant.entries.size, ReaderLayoutVariant.entries.size)) {
         ReaderLayoutVariant.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),

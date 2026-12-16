@@ -364,7 +364,7 @@ where its row has a fixed height.
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings → Text & spacing), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
-control in Settings → Text & spacing), verse spacing 0.75 em. UI text follows the Material 3 type scale. The app
+control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale. The app
 respects system font scale up to 200% without clipping — verified by
 `ReaderFontScaleTest` (docs/HARNESS.md): at the 40 sp maximum with
 the font scale at 200%, every lyric line wraps inside the screen at
@@ -384,7 +384,10 @@ elders); other text and accents ≥ 4.5:1. `ContrastTest` (JVM, runs in
 CI with `./gradlew test`) measures every theme preset with the WCAG
 relative-luminance formula, translucent tokens composited over what
 they sit on (D-57). Lowest ratio of each pair across all 20 presets
-and the five lyrics-page backgrounds (2026-12-14):
+and the five lyrics-page backgrounds; the rows from "Chosen card
+border" down are the Customizer's choices, measured on every preset,
+accent, card style and badge style by `CustomThemeRegressionTest` and
+`ReaderLayoutColorsTest` (re-run 2026-12-16):
 
 | Pair | Lowest | Rule | Pass |
 |------|--------|------|------|
@@ -399,6 +402,12 @@ and the five lyrics-page backgrounds (2026-12-14):
 | Accent / meta on a chosen page background | 5.57 / 4.70:1 | ≥ 4.5:1 | ✓ |
 | Collapsed lyrics-bar title on its pill, every page | 9.64:1 | ≥ 4.5:1 | ✓ |
 | Chosen card border, Reset outline, swatch ring | 3.00:1 | ≥ 3:1 | ✓ |
+| Unselected Customizer tile outline | 3.00:1 | ≥ 3:1 | ✓ |
+| Primary with a chosen accent or card style, page / card | 5.04 / 5.48:1 | ≥ 4.5:1 | ✓ |
+| Lyrics / primary on a chosen accent's chorus band | 7.01 / 4.50:1 | ≥ 7 / 4.5:1 | ✓ |
+| Hymn number badge, every badge style and accent | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Verse badge number, every lyrics layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Slider thumb dot on its track | 3.01:1 | ≥ 3:1 | ✓ |
 
 A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment

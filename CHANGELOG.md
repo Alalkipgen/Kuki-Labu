@@ -6,6 +6,34 @@ the hymn corpus has its own `dataVersion` in `data/manifest.json`.
 The release workflow takes its notes from the top section of this
 file, so keep the newest release first.
 
+## [Unreleased]
+
+Custom-theme fixes (D-88 – D-94). Rename this section to the next
+version before tagging; the release workflow refuses any other top
+section.
+
+### Fixed
+- **Glass themes:** a chosen card border, the Customizer's Reset
+  outline and accent ring, and the collapsed lyrics bar on a page tint
+  now read at 3:1 or better (some were 1.03–1.06:1).
+- **Customizer:** option tiles only select; "Use preset default"
+  clears a choice; Back asks before discarding unapplied changes;
+  Apply saves once; unselected tiles keep a visible outline; the blur
+  slider shows only for glass themes.
+- **Accent colour:** a chosen accent also tints the chorus band, the
+  slider's second colour and accent-coloured icons; slider dots turn
+  black where white would not show.
+- **Every hymn list** (Search, Saved, History, setlists) follows the
+  chosen number badge and list density, not only the Library.
+- **Lyrics layouts:** verse badges and split cards follow the page
+  tint they sit on.
+
+### Changed
+- Customizer text uses the app's text roles and no longer cuts option
+  names at large font sizes; bottom-bar tabs are at least 48 dp tall.
+- Customizer wording is in sentence case; "Modified" is "Custom", as
+  in Settings.
+
 ## [0.2.0] - 2026-12-12
 
 Dual-Audience Youth & Worship upgrade + Production Hardening on top of
