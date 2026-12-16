@@ -539,7 +539,7 @@ class ScreenshotTour {
             shot("23${'a' + i}_style_customizer_${tab.lowercase()}")
         }
         tap(hasText("Sliders") and isSelectable())
-        scrollTo("Book bar height")
+        scrollTo("BOOK BAR HEIGHT") // Customizer card titles are in capitals
         shot("23e_style_customizer_sliders_layout")
     }
 
