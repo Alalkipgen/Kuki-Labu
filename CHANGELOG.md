@@ -29,7 +29,10 @@ workflow refuses any other top section.
 ### Fixed
 - **Launch screen in dark mode:** on a phone in dark mode the app now
   opens on a dark night-blue screen, the logo on its light sky in a
-  round disc, instead of flashing the light sky.
+  round disc, instead of flashing the light sky. From Android 13 the
+  launch screen follows your chosen style instead: dark for a dark
+  style, light for a light one, whatever the phone's mode (from the
+  second start after a change).
 - **Dynamic colour in dark mode:** settings kept from the old Dynamic
   theme no longer put light text on Liquid Glass's light background
   when the phone is dark; the background and glass take the

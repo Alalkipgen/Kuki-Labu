@@ -12,4 +12,28 @@
         <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
     </style>
+
+    <!-- The launch screens Android 13+ is asked for by the chosen style
+         (setSplashScreenTheme, see LaunchLook), whatever the phone's dark
+         mode: the same as this file's launch theme and values-night-v31's. -->
+    <style name="Theme.KukiLabu.SplashDay">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+
+    <style name="Theme.KukiLabu.SplashNight">
+        <item name="android:windowBackground">@color/launch_night</item>
+        <item name="android:statusBarColor">@color/launch_night</item>
+        <item name="android:navigationBarColor">@color/launch_night</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_night</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+    </style>
 </resources>

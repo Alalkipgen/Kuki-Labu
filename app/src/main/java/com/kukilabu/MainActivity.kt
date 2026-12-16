@@ -3,6 +3,7 @@ package com.kukilabu
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -61,10 +62,17 @@ class MainActivity : ComponentActivity() {
         // composes over it. No frame is held back, so the app is idle as
         // soon as it has drawn (instrumentation waits for that).
         super.onCreate(savedInstanceState)
-        // Bar icons that show on the splash (dark on the light sky, light on
-        // the night splash of a phone in dark mode) until AppRoot picks the
-        // style's own.
-        if (splashIsNight(resources.configuration.uiMode)) {
+        val uiMode = resources.configuration.uiMode
+        val launchNight = launchIsNight(Build.VERSION.SDK_INT, LaunchLook.last(this), uiMode)
+        if (launchNight != splashIsNight(uiMode)) {
+            // Android 13+ showed the style's launch screen, not the phone's
+            // one: the window behind it takes the same colour.
+            val launch = if (launchNight) R.color.launch_night else R.color.ic_launcher_background
+            window.setBackgroundDrawable(ColorDrawable(getColor(launch)))
+        }
+        // Bar icons that show on the launch screen (dark on the light sky,
+        // light on the night one) until AppRoot picks the style's own.
+        if (launchNight) {
             val night = SystemBarStyle.dark(Color.TRANSPARENT)
             enableEdgeToEdge(statusBarStyle = night, navigationBarStyle = night)
         } else {
@@ -98,6 +106,11 @@ class MainActivity : ComponentActivity() {
         val systemDark = isSystemInDarkTheme()
         val darkTheme = isDarkStyle(settings.uiStyle, settings.theme, systemDark)
         val startup by container.startup.collectAsStateWithLifecycle()
+
+        // From Android 13 the next launch screen follows the style too.
+        LaunchedEffect(darkTheme, settings.theme) {
+            LaunchLook.ask(this@MainActivity, nextLaunchLook(settings.theme, darkTheme))
+        }
 
         LaunchedEffect(darkTheme) {
             if (darkTheme) {
