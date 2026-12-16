@@ -90,6 +90,7 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.HymnNumberBadge
 import com.kukilabu.ui.components.HymnPanelRow
+import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.components.MiniSliderPreview
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
@@ -104,7 +105,6 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.baseStyleFor
-import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.appIconSetFor
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.contrastRatio
@@ -265,6 +265,7 @@ fun StyleCustomizerScreen(
                             onUpdate = ::updateDraft,
                         )
                         CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
+                            baseSpec = basePresetSpec,
                             overrides = draft,
                             onUpdate = ::updateDraft,
                         )
@@ -346,6 +347,9 @@ fun StyleCustomizerScreen(
     }
 }
 
+/** The Library's biggest books run to hundreds of hymns: three digits. */
+private const val PREVIEW_BOOK_SIZE = 999
+
 @Composable
 private fun LiveMiniPreviewCard(
     previewSpec: AppStyleSpec,
@@ -371,7 +375,9 @@ private fun LiveMiniPreviewCard(
             LocalAppIcons provides appIconSetFor(overrides.iconPack),
         ) {
             MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
-                HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = 32.dp, onClick = null)
+                // The number column the Library gives a book of hundreds of hymns.
+                val numberWidth = rememberHymnNumberWidth(PREVIEW_BOOK_SIZE)
+                HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = numberWidth, onClick = null)
             }
         }
     }
@@ -385,11 +391,15 @@ private fun SurfaceTabContent(
 ) {
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
+    // What these choices draw now; with a card on its preset default, the preset's own.
+    val draftSpec = remember(baseSpec, overrides) { baseSpec.applyVariantOverrides(overrides) }
 
     // 1. Card Architecture (7 Dramatic Designs with Visual Mini-Samples)
     CustomizerCard(
         title = stringResource(R.string.customizer_card_architecture),
-        presetChoice = PresetChoice(overrides.cardStyle == null) { onUpdate { it.copy(cardStyle = null) } },
+        presetChoice = PresetChoice(overrides.cardStyle == null, PresetDefaults.cardStyle(draftSpec)?.label) {
+            onUpdate { it.copy(cardStyle = null) }
+        },
     ) {
         CardStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
@@ -481,14 +491,6 @@ private fun SurfaceTabContent(
                                                     .clip(miniShape)
                                                     .background(sampleSpec.brutalShadow),
                                             )
-                                        } else if (option == CardStyleOverride.STANDARD) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .matchParentSize()
-                                                    .offset(y = 3.dp)
-                                                    .clip(miniShape)
-                                                    .background(Color.Black.copy(alpha = if (style.isDark) 0.42f else 0.14f)),
-                                            )
                                         }
                                         val borderMod = if (option == CardStyleOverride.GRADIENT_GLOW) {
                                             Modifier.border(
@@ -577,7 +579,11 @@ private fun SurfaceTabContent(
     // 2. Corner Radius
     CustomizerCard(
         title = stringResource(R.string.customizer_corner_radius),
-        presetChoice = PresetChoice(overrides.cornerRadius == null) { onUpdate { it.copy(cornerRadius = null) } },
+        presetChoice = PresetChoice(
+            overrides.cornerRadius == null,
+            PresetDefaults.cornerRadius(draftSpec)?.label
+                ?: stringResource(R.string.customizer_size_value, PresetDefaults.formatDp(draftSpec.cardRadius)),
+        ) { onUpdate { it.copy(cornerRadius = null) } },
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -647,7 +653,11 @@ private fun SurfaceTabContent(
     CustomizerCard(
         title = stringResource(R.string.customizer_card_border_weight),
         caption = stringResource(R.string.customizer_card_border_weight_scope),
-        presetChoice = PresetChoice(overrides.cardBorderWeight == null) { onUpdate { it.copy(cardBorderWeight = null) } },
+        presetChoice = PresetChoice(
+            overrides.cardBorderWeight == null,
+            PresetDefaults.borderWeight(draftSpec)?.label
+                ?: stringResource(R.string.customizer_size_value, PresetDefaults.formatDp(draftSpec.cardBorderWidth)),
+        ) { onUpdate { it.copy(cardBorderWeight = null) } },
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -717,9 +727,8 @@ private fun SurfaceTabContent(
         }
     }
 
-    // 3. Glass Blur Intensity: only glass surfaces blur, so the slider shows only for one.
-    val draftSpec = remember(baseSpec, overrides) { baseSpec.applyVariantOverrides(overrides) }
-    if (draftSpec.surfaceKind == SurfaceKind.GLASS) CustomizerCard(
+    // 3. Glass Blur Intensity: only glass blurs, so the slider shows for glass cards or the Glass Pill dock.
+    if (glassBlurShows(draftSpec, overrides)) CustomizerCard(
         title = stringResource(R.string.customizer_glass_blur_intensity),
         selectableGroup = false,
         presetChoice = PresetChoice(overrides.glassBlurDp == null) { onUpdate { it.copy(glassBlurDp = null) } },
@@ -760,7 +769,9 @@ private fun SurfaceTabContent(
     val swatchRing = style.visibleBoundaryColor(preferred = MaterialTheme.colorScheme.outlineVariant)
     CustomizerCard(
         title = stringResource(R.string.customizer_accent_color),
-        presetChoice = PresetChoice(overrides.accentColor == null) { onUpdate { it.copy(accentColor = null) } },
+        presetChoice = PresetChoice(overrides.accentColor == null, PresetDefaults.accent(draftSpec)?.label) {
+            onUpdate { it.copy(accentColor = null) }
+        },
     ) {
         AccentColorVariant.entries.chunked(if (customizerColumns() == 1) 1 else 3).forEach { row ->
             Row(
@@ -820,9 +831,11 @@ private fun SurfaceTabContent(
 
 @Composable
 private fun SlidersAndLayoutTabContent(
+    baseSpec: AppStyleSpec,
     overrides: UiVariantOverrides,
     onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
 ) {
+    val draftSpec = remember(baseSpec, overrides) { baseSpec.applyVariantOverrides(overrides) }
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val haptics = rememberAppHaptics()
@@ -949,7 +962,9 @@ private fun SlidersAndLayoutTabContent(
     // 3. Navigation Dock
     CustomizerCard(
         title = stringResource(R.string.customizer_navigation_dock),
-        presetChoice = PresetChoice(overrides.dockStyle == null) { onUpdate { it.copy(dockStyle = null) } },
+        presetChoice = PresetChoice(overrides.dockStyle == null, PresetDefaults.dockStyle(draftSpec)?.label) {
+            onUpdate { it.copy(dockStyle = null) }
+        },
     ) {
         DockStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
@@ -1196,7 +1211,10 @@ private fun IconsTabContent(
     CustomizerCard(
         title = stringResource(R.string.customizer_number_badge_style),
         caption = stringResource(R.string.customizer_hymn_lists_scope),
-        presetChoice = PresetChoice(overrides.badgeStyle == null) { onUpdate { it.copy(badgeStyle = null) } },
+        // Without a chosen badge, hymn lists show the plain number.
+        presetChoice = PresetChoice(overrides.badgeStyle == null, stringResource(R.string.customizer_badge_plain_number)) {
+            onUpdate { it.copy(badgeStyle = null) }
+        },
     ) {
         BadgeStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
@@ -1799,19 +1817,24 @@ private fun CustomizerCard(
 }
 
 
-/** A choice that falls back to the preset's own when nothing is picked ([usingPreset]). */
-private class PresetChoice(val usingPreset: Boolean, val usePreset: () -> Unit)
+/**
+ * A choice that falls back to the preset's own when nothing is picked
+ * ([usingPreset]); [presetValue] names that choice when an option matches it.
+ */
+private class PresetChoice(val usingPreset: Boolean, val presetValue: String? = null, val usePreset: () -> Unit)
 
 /**
- * The card's way back to the preset: a plain "Preset default" while the
- * preset's own choice is in use, otherwise a "Use preset default" button.
+ * The card's way back to the preset: a plain "Preset default · Soft"
+ * (the preset's own choice, when an option matches it) while it is in
+ * use, otherwise a "Use preset default" button.
  * The tiles below only select, like any radio group.
  */
 @Composable
 private fun PresetChoiceAction(choice: PresetChoice) {
     if (choice.usingPreset) {
         Text(
-            text = stringResource(R.string.customizer_preset_default),
+            text = choice.presetValue?.let { stringResource(R.string.customizer_preset_default_value, it) }
+                ?: stringResource(R.string.customizer_preset_default),
             style = AppType.label,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

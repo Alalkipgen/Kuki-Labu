@@ -6,7 +6,7 @@
 # also works against any one connected emulator or phone with adb.
 #
 #   FONT_SCALES  space-separated system font scales (default "1.0 1.3 2.0")
-#   TOUR_STYLE   a UiStyle name, e.g. NEO_BRUTALISM (default: the app's default style)
+#   TOUR_STYLE   a UiStyle name, e.g. NEO_BRUTAL (default: the app's default style)
 #
 # Each Gradle run installs the app fresh and uninstalls it afterwards,
 # so every font scale starts from the same first launch. One failing
@@ -20,7 +20,7 @@ DEVICE_DIR="/data/local/tmp/kuki-tour"
 RUNNER="-Pandroid.testInstrumentationRunnerArguments"
 
 if [[ -n "$TOUR_STYLE" && ! "$TOUR_STYLE" =~ ^[A-Z0-9_]+$ ]]; then
-  echo "TOUR_STYLE must be a UiStyle name like NEO_BRUTALISM, got: $TOUR_STYLE" >&2
+  echo "TOUR_STYLE must be a UiStyle name like NEO_BRUTAL, got: $TOUR_STYLE" >&2
   exit 2
 fi
 for scale in $FONT_SCALES; do

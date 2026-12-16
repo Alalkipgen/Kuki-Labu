@@ -13,7 +13,7 @@ enum class CardStyleOverride(val label: String) {
     GRADIENT_GLOW("Gradient Glow"),
     EDITORIAL_FLAT("Editorial Book"),
     CYBER_CUT("Cyber Cut"),
-    STANDARD("Shadow Float"),
+    STANDARD("Classic Card"),
 }
 
 @Serializable
