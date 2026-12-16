@@ -108,7 +108,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -144,22 +143,22 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
     fun recordCurrentQuery() {
         val q = query
         if (q.isBlank()) return
-        viewModelScope.launch { container.settingsStore.recordRecentSearch(q) }
+        container.write { container.settingsStore.recordRecentSearch(q) }
     }
 
     fun removeRecent(recent: String) {
-        viewModelScope.launch { container.settingsStore.removeRecentSearch(recent) }
+        container.write { container.settingsStore.removeRecentSearch(recent) }
     }
 
     /** Clears the recent searches and returns them, for Undo. */
     fun clearRecents(): List<String> {
         val previous = recents.value
-        viewModelScope.launch { container.settingsStore.clearRecentSearches() }
+        container.write { container.settingsStore.clearRecentSearches() }
         return previous
     }
 
     fun restoreRecents(previous: List<String>) {
-        viewModelScope.launch { container.settingsStore.restoreRecentSearches(previous) }
+        container.write { container.settingsStore.restoreRecentSearches(previous) }
     }
 
     private val resultsByBook = HashMap<String?, StateFlow<SearchOutcome>>()

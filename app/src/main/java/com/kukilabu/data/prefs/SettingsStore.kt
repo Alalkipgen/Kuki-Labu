@@ -2,9 +2,11 @@ package com.kukilabu.data.prefs
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -14,7 +16,9 @@ import com.kukilabu.domain.SavedCustomTheme
 import com.kukilabu.domain.SongCollection
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
+import java.io.IOException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -161,7 +165,18 @@ data class UserSettings(
     }
 }
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+/**
+ * A settings file that cannot be parsed (a torn write, a bad restore) is
+ * replaced by empty settings — the defaults — instead of failing every
+ * read, which would crash the app at each launch.
+ */
+internal fun settingsCorruptionHandler(): ReplaceFileCorruptionHandler<Preferences> =
+    ReplaceFileCorruptionHandler { emptyPreferences() }
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = settingsCorruptionHandler(),
+)
 
 /** The settings Reset to default took away, so its Undo can put them back (D-52). */
 class SettingsSnapshot internal constructor(internal val values: Map<Preferences.Key<*>, Any>)
@@ -224,7 +239,13 @@ class SettingsStore(private val context: Context) {
         )
     }
 
-    val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
+    // A read that fails with an I/O error gives the defaults instead of
+    // crashing whoever collects the settings.
+    private val prefs: Flow<Preferences> = context.dataStore.data.catch { e ->
+        if (e is IOException) emit(emptyPreferences()) else throw e
+    }
+
+    val settings: Flow<UserSettings> = prefs.map { p ->
         UserSettings(
             uiStyle = parseUiStyle(p[Keys.uiStyle]),
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
@@ -470,7 +491,7 @@ class SettingsStore(private val context: Context) {
      * collections themselves are never deleted.
      */
     suspend fun collectionsToMove(): List<SongCollection> {
-        val p = context.dataStore.data.first()
+        val p = prefs.first()
         return if (p[Keys.collectionsMoved] == true) emptyList() else CollectionsCodec.parse(p[Keys.collections])
     }
 

@@ -220,7 +220,7 @@ fun SettingsScreen(
                         icon = Icons.Rounded.Vibration,
                         title = stringResource(R.string.settings_haptics),
                         checked = settings.hapticsEnabled,
-                        onCheckedChange = { on -> scope.launch { store.setHapticsEnabled(on) } },
+                        onCheckedChange = { on -> container.write { store.setHapticsEnabled(on) } },
                     )
                 }
 
@@ -262,14 +262,14 @@ fun SettingsScreen(
                         icon = Icons.Rounded.StayCurrentPortrait,
                         title = stringResource(R.string.settings_keep_screen_on),
                         checked = settings.keepScreenOn,
-                        onCheckedChange = { on -> scope.launch { store.setKeepScreenOn(on) } },
+                        onCheckedChange = { on -> container.write { store.setKeepScreenOn(on) } },
                     )
                     RowDivider()
                     ToggleRow(
                         icon = icons.musicNote,
                         title = stringResource(R.string.settings_show_solfa),
                         checked = settings.showSolfa,
-                        onCheckedChange = { on -> scope.launch { store.setShowSolfa(on) } },
+                        onCheckedChange = { on -> container.write { store.setShowSolfa(on) } },
                     )
                 }
 
@@ -302,7 +302,7 @@ fun SettingsScreen(
                 message = stringResource(R.string.settings_reset_done),
                 actionLabel = stringResource(R.string.undo),
                 onAction = {
-                    scope.launch { store.restoreSettings(snapshot) }
+                    container.write { store.restoreSettings(snapshot) }
                     resetUndo = null
                 },
                 onTimeout = { resetUndo = null },
@@ -318,7 +318,7 @@ fun SettingsScreen(
     when (popup) {
         SettingsPopup.FONT -> FontSheet(
             selected = settings.fontPreset,
-            onSelect = { preset -> scope.launch { store.setFontPreset(preset) } },
+            onSelect = { preset -> container.write { store.setFontPreset(preset) } },
             onDismiss = dismiss,
         )
         SettingsPopup.TEXT_SPACING -> TextSpacingSheet(
@@ -326,22 +326,22 @@ fun SettingsScreen(
             sizeSp = sizeSp,
             lineStep = lineStep,
             showSolfa = settings.showSolfa,
-            onSize = { sp -> scope.launch { store.setCustomTextSizeSp(sp) } },
-            onLineStep = { step -> scope.launch { store.setLineHeightStep(step) } },
+            onSize = { sp -> container.write { store.setCustomTextSizeSp(sp) } },
+            onLineStep = { step -> container.write { store.setLineHeightStep(step) } },
             onDismiss = dismiss,
         )
         SettingsPopup.APP_TEXT_SIZE -> AppTextSizeSheet(
             percent = settings.appTextScalePercent,
-            onSelect = { percent -> scope.launch { store.setAppTextScalePercent(percent) } },
+            onSelect = { percent -> container.write { store.setAppTextScalePercent(percent) } },
             onDismiss = dismiss,
         )
         SettingsPopup.AUTO_SCROLL -> AutoScrollSheet(
             durationSec = settings.autoScrollDurationSec,
             delaySec = delaySec,
             setlistAutoAdvance = settings.setlistAutoAdvance,
-            onDuration = { sec -> scope.launch { store.setAutoScrollDurationSec(sec) } },
-            onDelay = { sec -> scope.launch { store.setAutoScrollDelaySec(sec) } },
-            onSetlistAutoAdvance = { on -> scope.launch { store.setSetlistAutoAdvance(on) } },
+            onDuration = { sec -> container.write { store.setAutoScrollDurationSec(sec) } },
+            onDelay = { sec -> container.write { store.setAutoScrollDelaySec(sec) } },
+            onSetlistAutoAdvance = { on -> container.write { store.setSetlistAutoAdvance(on) } },
             onDismiss = dismiss,
         )
         SettingsPopup.UPDATES -> AppUpdateSheet(

@@ -370,15 +370,15 @@ class ReaderViewModel(
     }
 
     fun setFavourite(favourite: Boolean) {
-        viewModelScope.launch { container.repository.setFavourite(key, favourite) }
+        container.write { container.repository.setFavourite(key, favourite) }
     }
 
     fun addToSetlist(setlistId: Long) {
-        viewModelScope.launch { container.repository.addToSetlist(setlistId, key) }
+        container.write { container.repository.addToSetlist(setlistId, key) }
     }
 
     fun createSetlistAndAdd(name: String) {
-        viewModelScope.launch {
+        container.write {
             val id = container.repository.createSetlist(name)
             container.repository.addToSetlist(id, key)
         }
@@ -721,7 +721,7 @@ fun ReaderScreen(
     val setDuration: (Int) -> Unit = { sec ->
         val updated = AutoScrollMath.clampDurationSec(sec)
         durationSec = updated
-        scope.launch { container.settingsStore.setSongAutoScrollSec(bookId, number, updated) }
+        container.write { container.settingsStore.setSongAutoScrollSec(bookId, number, updated) }
     }
     val adjustDuration: (Int) -> Unit = { deltaSec ->
         haptics.press()
@@ -729,7 +729,7 @@ fun ReaderScreen(
     }
     val resetDuration: () -> Unit = {
         durationSec = settings.autoScrollDurationSec
-        scope.launch { container.settingsStore.clearSongAutoScrollSec(bookId, number) }
+        container.write { container.settingsStore.clearSongAutoScrollSec(bookId, number) }
     }
 
     val style = LocalAppStyle.current
@@ -1497,10 +1497,8 @@ fun ReaderScreen(
             initialStyle = LyricCardLayout.storedStyle(settings.lyricCardStyle),
             initialAspect = LyricCardLayout.storedAspect(settings.lyricCardAspect),
             onShare = { section, cardStyle, cardAspect ->
-                scope.launch {
-                    // Only a shared card sets the next card's colour and size (D-48).
-                    container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name)
-                }
+                // Only a shared card sets the next card's colour and size (D-48).
+                container.write { container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name) }
                 scope.launch {
                     // A full disk or too little memory for the bitmap ends in a
                     // message, not a crash.
@@ -1535,10 +1533,10 @@ fun ReaderScreen(
         ReadingSheet(
             settings = settings,
             headerStyle = headerStyle,
-            onTextSize = { sp -> scope.launch { container.settingsStore.setCustomTextSizeSp(sp) } },
-            onLineStep = { step -> scope.launch { container.settingsStore.setLineHeightStep(step) } },
+            onTextSize = { sp -> container.write { container.settingsStore.setCustomTextSizeSp(sp) } },
+            onLineStep = { step -> container.write { container.settingsStore.setLineHeightStep(step) } },
             onHeaderStyle = { chosen ->
-                scope.launch { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
+                container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
             },
             onTheme = { theme ->
                 scope.launch {
@@ -1547,20 +1545,20 @@ fun ReaderScreen(
             },
             themeResetKey = themeUndo?.second,
             onUndoThemeReset = {
-                themeUndo?.first?.let { undo -> scope.launch { container.settingsStore.undoPresetPick(undo) } }
+                themeUndo?.first?.let { undo -> container.write { container.settingsStore.undoPresetPick(undo) } }
                 themeUndo = null
             },
             onThemeResetTimeout = { themeUndo = null },
-            onBackground = { index -> scope.launch { container.settingsStore.setReaderBackground(index) } },
-            onShowSolfa = { on -> scope.launch { container.settingsStore.setShowSolfa(on) } },
+            onBackground = { index -> container.write { container.settingsStore.setReaderBackground(index) } },
+            onShowSolfa = { on -> container.write { container.settingsStore.setShowSolfa(on) } },
             chordKey = if (chordHymn != null) e.text.key?.takeIf(ChordPro::isKey) else null,
             hasChords = chordHymn != null,
-            onShowChords = { on -> scope.launch { container.settingsStore.setShowChords(on) } },
-            onRepeatChorus = { on -> scope.launch { container.settingsStore.setRepeatChorusFull(on) } },
+            onShowChords = { on -> container.write { container.settingsStore.setShowChords(on) } },
+            onRepeatChorus = { on -> container.write { container.settingsStore.setRepeatChorusFull(on) } },
             durationSec = durationSec,
             onDuration = setDuration,
             onResetDuration = resetDuration,
-            onDelay = { sec -> scope.launch { container.settingsStore.setAutoScrollDelaySec(sec) } },
+            onDelay = { sec -> container.write { container.settingsStore.setAutoScrollDelaySec(sec) } },
             onDismiss = {
                 readingSheetOpen = false
                 themeUndo = null
