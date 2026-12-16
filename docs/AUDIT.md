@@ -217,7 +217,64 @@ signing, versions), `tool/*.py` and shell scripts, GitHub workflows
 (permissions, action pinning, secrets, artifacts and the data rules),
 unit and instrumented test coverage.
 
-- [ ] Step 2 plan pushed
+**Plan** (written 2026-12-17, before the Step 2 work; one area at a
+time, each: read → findings (prefix per area) → fix PR with tests →
+tick). Items already routed here from Step 1 are named in brackets.
+
+- [ ] 2.1 Domain (`D`) — `domain/*`, `domain/model/*`: pure Kotlin (no
+      Android imports), edge cases (empty, huge, non-ASCII input),
+      every file has a JVM test; user text kept out of domain code
+      [G6, `UpdateArchiveCheck` / updater messages].
+- [ ] 2.2 Databases (`B`) — `data/db/*`: `HymnDb` has no migration or
+      destructive fallback (its rows are rebuilt from the pack — a
+      fallback is safe because an empty table re-imports); `UserDb`
+      migrations 1→2→3 against the exported schemas
+      (`UserDbMigrationTest`); indices, FTS, transactions.
+- [ ] 2.3 Repository and import (`P`) — `HymnRepository` (caches,
+      `@Volatile` fields, transactions, the doubled KDoc above
+      `isImported`), `data/pack/*` (pack validation, size limits,
+      `PackImportSafetyTest`), the startup import and its error text
+      (shown raw on About) [R7 reader `Failed` message].
+- [ ] 2.4 Settings store and the write path (`W`) — DataStore has no
+      `corruptionHandler` and its `data` flow no `catch`: a corrupt or
+      unreadable `settings.preferences_pb` would crash every launch.
+      UI writes run in composable scopes with no error handling
+      [G7, V8]: move them to the container's process scope with one
+      error path.
+- [ ] 2.5 Updater (`U`) — `data/update/AppUpdater`: HTTPS + host
+      allowlist on every hop, size + SHA-256 + package/versionCode/
+      signer checks (read: sound); user-facing messages are English
+      literals and raw `e.message` [G11]; the download dies with the
+      sheet [G10]; `ACTION_MANAGE_UNKNOWN_APP_SOURCES` on API 24–25
+      (lint `InlinedApi`); progress written from the IO thread.
+- [ ] 2.6 App shell and DI (`H`) — `KukiLabuApp`, `di/AppContainer`,
+      `MainActivity` (deep links: the `kukilabu://` scheme is
+      BROWSABLE, so any web page can open it — only `search` and
+      `favourites` may do anything) [A3].
+- [ ] 2.7 Manifest and platform security (`M`) — exported components,
+      permissions (`INTERNET`, `REQUEST_INSTALL_PACKAGES`), FileProvider
+      paths (`shared_cards/`, `updates/`), backup and data-extraction
+      rules (user.db with its WAL, the settings file), cleartext
+      default, `enableOnBackInvokedCallback`.
+- [ ] 2.8 Build (`G`→`Y`) — R8 keep rules (serialization, Room,
+      bundled SQLite), signing configs and secrets, version code
+      scheme, `targetSdk 36` vs `compileSdk 37` (lint `OldTargetApi`),
+      release ABI filter (lint `ChromeOsAbiSupport`, D- note),
+      deprecations (R16 `rememberModalBottomSheetState`), dependency
+      updates lint lists (no new deps without a DECISIONS entry).
+- [ ] 2.9 Tools (`O`) — `tool/*.py`, `tool/*.sh`: input validation,
+      exit codes, path handling, are their tests run in CI.
+- [ ] 2.10 Workflows (`F`) — `ci.yml` has no `permissions:` block
+      (default token scope) and runs twice per PR push (`push` on
+      `work/**` + `pull_request`); action pinning (release / test-apk
+      pin SHAs, ci / tour use tags); secrets only in release jobs;
+      artifact retention; the hung API 24 run (open question).
+- [ ] 2.11 Test coverage (`T`→`Z`) — map unit vs device tests per
+      area, list gaps, add tests where a Step 2 fix lands.
+- [ ] 2.12 Verification — local `lint test assembleDebug`, CI green,
+      findings table complete, Step 2 ticked.
+
+- [x] Step 2 plan pushed
 - [ ] Step 2 audit and fixes
 
 ### Step 2 findings
