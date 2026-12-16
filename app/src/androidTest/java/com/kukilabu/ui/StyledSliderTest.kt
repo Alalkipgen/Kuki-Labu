@@ -9,6 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -80,6 +83,16 @@ class StyledSliderTest {
         composeRule.onNodeWithTag(SLIDER).performSemanticsAction(SemanticsActions.SetProgress) { it(75f) }
         composeRule.runOnIdle { assertEquals(75f, value, 0.01f) }
     }
+
+    @Test
+    fun aScreenReaderHearsTheValueAsTheBubbleShowsIt() {
+        showSlider()
+        composeRule.onNodeWithTag(SLIDER).assert(stateIs("50"))
+        composeRule.onNodeWithTag(SLIDER).performSemanticsAction(SemanticsActions.SetProgress) { it(75f) }
+        composeRule.onNodeWithTag(SLIDER).assert(stateIs("75"))
+    }
+
+    private fun stateIs(text: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, text)
 
     @Test
     fun theValueBubbleShowsOnlyWhileDragging() {

@@ -218,8 +218,9 @@ internal fun ReadingSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
         ) {
+            val textSizeLabel = stringResource(R.string.settings_text_size)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel(stringResource(R.string.settings_text_size), Modifier.weight(1f))
+                SectionLabel(textSizeLabel, Modifier.weight(1f))
                 ValueChip(sizeDraft.toString())
             }
             Row(
@@ -240,7 +241,9 @@ internal fun ReadingSheet(
                     },
                     onValueChangeFinished = { saveSize(sizeDraft) },
                     valueRange = UserSettings.MIN_TEXT_SIZE_SP.toFloat()..UserSettings.MAX_TEXT_SIZE_SP.toFloat(),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { contentDescription = textSizeLabel },
                     valueLabel = { sizeBubble },
                 )
                 StepPill(

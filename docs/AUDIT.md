@@ -85,13 +85,25 @@ read in context):
 7. Literal colours / text sizes outside `ui/theme`.
 8. Unused strings / resources (Android lint `UnusedResources` in CI).
 
+**Scan results** (each hit is read in context in its area):
+
+- S1 Hard-coded text: `share/LyricCardRenderer.kt` background labels
+  ("Ocean", "Midnight", …) — check in 1.8 whether a user sees them.
+- S2 `collectAsState` without lifecycle: `LibraryScreen.kt` (books,
+  history keys, one more), `NumberPadSheet.kt` — 1.4.
+- S3 `LaunchedEffect(Unit)`: `SettingsScreen.kt` dialog focus — 1.9.
+- S4 Lazy lists without `key`: only `ReaderScreen.kt` verses (a fixed
+  list per hymn, so the default index key is right — no change). The
+  Search and Library lists have keys.
+- No `GlobalScope`, `runBlocking` or `Thread.sleep` in `ui/`.
+
 **Order** (one area at a time; each area: read → findings → fix PR →
 tick):
 
-- [ ] 1.1 Theme system — `ui/theme/*` (Theme, AppType, AppTextScale,
+- [x] 1.1 Theme system (read; T1 waits on the owner, T2 noted) — `ui/theme/*` (Theme, AppType, AppTextScale,
       UiStyleSpec, UiVariantResolver, StyleDecorations, PanelSurface,
       StyleShapes, StyleMetrics, StyleType, DecorColors, AppIcons)
-- [ ] 1.2 Shared components — `ui/components/*` (HymnComponents,
+- [~] 1.2 Shared components (C1–C5; fixes in the `audit-components` PR, ticked when merged) — `ui/components/*` (HymnComponents,
       ScreenParts, SegmentedTrack, StyledSlider, AppDialog,
       SheetTitleBar, CategoryPager, FitRow, DockInset, Haptics,
       ReduceMotion)
@@ -118,6 +130,13 @@ tick):
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
+| T1 | `theme/Theme.kt` `baseStyleFor`, `theme/DecorColors.kt` `StandardDark` | P2 | Legacy Dynamic colour keeps the style's backdrop (Liquid's light mesh) while the palette turns dark, so dark-mode text can sit on a light mesh | Owner question (PLAN, "Legacy Dynamic colour"); not changed |
+| T2 | `theme/StyleDecorations.kt` `AmbientStyleBackdrop`, `applyGlassOrStyleSurface` | P3 | A `Brush` is built on every draw / composition | Left: small; revisit only if a frame trace shows it (Step 3) |
+| C1 | `components/StyledSlider.kt` semantics | P2 | TalkBack read a bare percentage, not the value the bubble shows ("22 sp", "4:30") | `stateDescription` from `valueLabel`; `StyledSliderTest` — audit-components PR |
+| C2 | `reader/ReaderSheets.kt` text-size slider | P2 | No label for TalkBack (the other sliders have one) | `contentDescription` = "Text size" — audit-components PR |
+| C3 | `settings/StyleCustomizerScreen.kt` blur slider | P3 | Bubble text built as `"…dp"` in code | `customizer_blur_value` string — audit-components PR |
+| C4 | `components/HymnComponents.kt` `HymnListRow`, `StyledBookTagChip` | P3 | Dead code (no callers since the card rows) | Removed — audit-components PR. `AppType.tagLabel` and `StyleShapes.bookTag` are now used only by tests → Step 3 cleanup |
+| C5 | `components/HymnComponents.kt` `StyledCircleButton` (34 dp), reader top bar (46 dp) | P3 | Drawn under 48 dp; relies on Compose's minimum touch target | Noted; checked again in 1.7 |
 
 ## Step 2 — Everything else (core, data, security, build)
 

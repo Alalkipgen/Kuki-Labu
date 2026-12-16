@@ -25,6 +25,10 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Sliders with TalkBack:** the text size, auto-scroll time and blur
+  sliders are read out with their value as shown ("22 sp", "4:30")
+  instead of a percentage, and the lyrics page's text size slider now
+  says what it changes.
 - **Saved book bar:** choosing a book, or going back to All, in Saved ›
   Favourites or History shows the list from its first row. It used to
   stay on the row that was first in view, hiding the rows above it.
