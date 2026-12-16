@@ -1718,3 +1718,15 @@ docs/PLAN.md §2.
   themes are brought onto the shared sizes.
   Test: `StyleTypeTest` checks every preset under every Card style
   against the old per-screen rules.
+- **D-103 (2026-12-16)** One shape table per theme.
+  Each theme's control shapes (chips, segmented track and segment, sheet
+  and round icon buttons, value pill, book tag, number button, search
+  field, number pad keys, settings tiles, Customizer buttons, verse disc,
+  tab dock and its selected tab, panel slices) are read from one
+  `StyleShapes` table instead of a table at each screen. Shapes stay per
+  theme (Swiss squares, Neo-Brutal blocks, Cyber chamfers, round ends
+  elsewhere); every value is today's, so nothing changes. Each old
+  table lived at its one call site, so routing the site removed it: no
+  duplicate is left for a later clean-up.
+  Test: `StyleShapesCharacterizationTest` checks every shape for every
+  surface and dock kind against a frozen copy of the old tables.

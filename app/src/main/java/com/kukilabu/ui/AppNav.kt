@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -38,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -84,6 +81,7 @@ import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.bentoActiveTab
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.shapes
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -347,20 +345,8 @@ private fun StyledBottomDock(
     }
     val dockShadow = if (dockOverride == null || dockOverride == DockStyleOverride.ICON_ONLY) style.brutalShadow else null
 
-    val dockShape: Shape = when (style.dockKind) {
-        DockKind.SWISS_TECH -> RoundedCornerShape(4.dp)
-        DockKind.BRUTAL_BOX -> RoundedCornerShape(8.dp)
-        DockKind.CYBER_CHAMFER -> CutCornerShape(12.dp)
-        DockKind.LINEAR_SLIM -> RoundedCornerShape(14.dp)
-        else -> RoundedCornerShape(28.dp)
-    }
-    val dockRadius = when (style.dockKind) {
-        DockKind.SWISS_TECH -> 4.dp
-        DockKind.BRUTAL_BOX -> 8.dp
-        DockKind.CYBER_CHAMFER -> 12.dp
-        DockKind.LINEAR_SLIM -> 14.dp
-        else -> 28.dp
-    }
+    val dockShape = style.shapes.dock()
+    val dockRadius = style.shapes.dockRadius()
 
     Box(
         modifier = Modifier
@@ -413,13 +399,7 @@ private fun DockTabRow(
     val variants = LocalUiVariants.current
     val iconOnly = variants.dockStyle == DockStyleOverride.ICON_ONLY
     val customAccent = variants.accentColor != null
-    val activeItemShape: Shape = when (style.dockKind) {
-        DockKind.SWISS_TECH -> RoundedCornerShape(2.dp)
-        DockKind.BRUTAL_BOX -> RoundedCornerShape(6.dp)
-        DockKind.CYBER_CHAMFER -> CutCornerShape(8.dp)
-        DockKind.LINEAR_SLIM -> RoundedCornerShape(10.dp)
-        else -> RoundedCornerShape(22.dp)
-    }
+    val activeItemShape = style.shapes.dockItem()
 
     Row(
         modifier = modifier

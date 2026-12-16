@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -89,15 +88,14 @@ import com.kukilabu.ui.components.SectionHeader
 import com.kukilabu.ui.components.ShowAllButton
 import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.rememberHymnNumberWidth
-import com.kukilabu.ui.components.styleChipShape
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
-import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.glassBorderIsChosen
+import com.kukilabu.ui.theme.shapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -559,12 +557,7 @@ private fun SearchField(
 ) {
     val style = LocalAppStyle.current
     val accent = MaterialTheme.colorScheme.primary
-    val shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-        else -> RoundedCornerShape(50)
-    }
+    val shape = style.shapes.searchField()
     var focused by remember { mutableStateOf(false) }
     Box(modifier = modifier.fillMaxWidth()) {
         if (style.brutalShadow != null) {
@@ -649,7 +642,7 @@ private fun SearchField(
 @Composable
 private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) {
     val style = LocalAppStyle.current
-    val shape = styleChipShape(style)
+    val shape = style.shapes.chip()
     Row(
         modifier = Modifier
             .height(40.dp)

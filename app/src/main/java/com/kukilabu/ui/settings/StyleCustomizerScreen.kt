@@ -109,6 +109,7 @@ import com.kukilabu.ui.theme.appIconSetFor
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.applyVariantOverrides
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
 import com.kukilabu.ui.theme.optionTileBorder
@@ -283,12 +284,7 @@ fun StyleCustomizerScreen(
         }
 
         // Clean 2-Button Bottom Bar: Reset + Apply (no Save Theme popup!)
-        val btnShape = when (style.surfaceKind) {
-            SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-            SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-            SurfaceKind.CYBER_CUT -> CutCornerShape(10.dp)
-            else -> RoundedCornerShape(50)
-        }
+        val btnShape = style.shapes.actionButton()
         Row(
             modifier = Modifier
                 .fillMaxWidth()

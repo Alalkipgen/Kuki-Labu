@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +85,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.heroInk
 import com.kukilabu.ui.theme.heroInkOnGlass
 import com.kukilabu.ui.theme.panelSegment
-import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
 import java.util.Calendar
@@ -353,7 +352,7 @@ internal fun ContinueCard(
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val radius = minOf(style.heroRadius, 26.dp)
-    val shape = panelSegmentShape(style, PanelPosition.ONLY, radius)
+    val shape = style.shapes.panelSegment(PanelPosition.ONLY, radius)
     val accent = MaterialTheme.colorScheme.primary
     val label = if (bookTitle != null) {
         stringResource(R.string.library_continue_book, bookTitle, hymn.number)
@@ -487,12 +486,7 @@ internal fun AllHymnsHeader(count: Int, sortAlpha: Boolean, onSortAlpha: (Boolea
 @Composable
 internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
-    val shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(6.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(10.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(12.dp)
-        else -> CircleShape
-    }
+    val shape = style.shapes.fab()
     val label = stringResource(R.string.jump_number_cd)
     val glyph = with(LocalDensity.current) { 24.dp.toSp() }
     // The caller's modifier (its .align in the screen's Box) goes on this
