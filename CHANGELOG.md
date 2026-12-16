@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-107). Rename this section to the next
+Custom-theme fixes (D-88 – D-108). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -60,6 +60,15 @@ section.
   falls back to its default.
 
 ### Changed
+- **Every theme shares Liquid Glass's sizes and positions** and keeps
+  its own look: Nordic Zen's and Kindle's rows start their text where
+  the other themes do and their bottom bar's tabs sit where the
+  floating dock's do (the bar is 9 dp taller); a chosen tab's icon on
+  Linear Dark, Royal Gold, AMOLED Mint and Cyberpunk is level with the
+  others; the accent dots of Nothing Swiss and Retro Y2K no longer push
+  labels aside; Neo-Brutal's hymn rows use the regular row weight; the
+  Hymn of the Day label reads "HYMN OF THE DAY · 7" on every theme
+  (it was "007 · DAILY HYMN" on the five monospace themes).
 - Customizer text uses the app's text roles and no longer cuts option
   names at large font sizes; bottom-bar tabs are at least 48 dp tall.
 - Customizer wording is in sentence case; "Modified" is "Custom", as

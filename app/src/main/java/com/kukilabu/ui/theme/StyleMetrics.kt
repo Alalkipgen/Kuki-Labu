@@ -25,6 +25,9 @@ object StyleMetrics {
     val listRowVertical: Dp = 9.dp
     val rowNumberGap: Dp = 6.dp
 
+    /** Where a flat (no panel) list's hairline starts and ends; only the line, never the row's text. */
+    val flatDividerInset: Dp = 6.dp
+
     // The floating tab dock.
     val dockSideMargin: Dp = 24.dp
     val dockVerticalMargin: Dp = 5.dp
@@ -40,6 +43,23 @@ object StyleMetrics {
     /** How tall the dock stands above the navigation bar. */
     val dockFootprint: Dp = dockVerticalMargin * 2 + dockInnerVertical * 2 + dockItemMinHeight
 
+    // The full-width flat bar keeps its background and top hairline, and
+    // puts its tabs exactly where the floating dock puts them: the same
+    // item rects and the same footprint.
+    val flatDockHairline: Dp = 0.75.dp
+    val flatDockHorizontal: Dp = dockSideMargin + dockInnerHorizontal
+    val flatDockTop: Dp = dockVerticalMargin + dockInnerVertical - flatDockHairline
+    val flatDockBottom: Dp = dockVerticalMargin + dockInnerVertical
+
+    // Marks drawn over a selected tab, inside its padding (they take no room).
+    val dockIndicatorWidth: Dp = 20.dp
+    val dockUnderlineWidth: Dp = 18.dp
+    val dockMarkThickness: Dp = 2.dp
+    /** The slim indicator's top edge: 3 dp above the icon, as when it was a layout row. */
+    val dockIndicatorTop: Dp = 1.dp
+    /** The underline's bottom edge above the item's bottom: 2 dp below the label, as when it was a layout row. */
+    val dockUnderlineBottom: Dp = 2.dp
+
     // The Hymn of the Day card.
     val heroHorizontal: Dp = 13.dp
     val heroVertical: Dp = 8.dp
@@ -47,6 +67,16 @@ object StyleMetrics {
     val heroButtonGap: Dp = 12.dp
     val heroButton: Dp = 28.dp
     val heroButtonIcon: Dp = 18.dp
+    /** The accent dot sits in the start padding, clear of the 4 dp editorial bar, centred on the label. */
+    val heroDot: Dp = 6.dp
+    val heroDotCentreX: Dp = 8.5.dp
+    /** The editorial accent bar along the card's start edge, drawn in the padding. */
+    val heroBar: Dp = 4.dp
+
+    // The accent dot of a selected segment: drawn at the label's top end,
+    // or centred below the label when the end padding is too narrow.
+    val segmentDot: Dp = 5.dp
+    val segmentDotGap: Dp = 1.dp
 
     // The Continue card.
     val continueMinHeight: Dp = 64.dp

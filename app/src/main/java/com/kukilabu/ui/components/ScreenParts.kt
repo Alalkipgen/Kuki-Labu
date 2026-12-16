@@ -64,6 +64,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.rememberDisplayWeight
 import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
@@ -82,13 +83,15 @@ import kotlinx.coroutines.delay
 @Composable
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
     val style = LocalAppStyle.current
+    val weight = rememberDisplayWeight(style.styleType.screenTitleWeight, text)
     Text(
         text = text,
         style = AppType.screenTitle,
-        fontWeight = style.styleType.screenTitleWeight,
+        fontWeight = weight.current,
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        onTextLayout = weight::onLayout,
         modifier = modifier
             .fillMaxWidth()
             .padding(
@@ -201,7 +204,7 @@ fun PanelListRow(
     val shape = if (panel) style.shapes.panelSegment(position, style.cardRadius) else RectangleShape
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
-    val dividerInset = if (panel) 14.dp else 6.dp
+    val dividerInset = if (panel) StyleMetrics.rowInset else StyleMetrics.flatDividerInset
     val showDivider = !position.roundsBottom
     // Hymn rows follow the Customizer's list density, as Library's do.
     val densityPad = LocalUiVariants.current.listDensity.rowPaddingDelta()
@@ -227,9 +230,10 @@ fun PanelListRow(
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = minHeight)
+            // Flat rows keep their content where a panel row puts it; only the hairline is wider.
             .padding(
-                start = if (panel) StyleMetrics.rowInset else 6.dp,
-                end = if (panel) StyleMetrics.listRowEndInset else 6.dp,
+                start = StyleMetrics.rowInset,
+                end = StyleMetrics.listRowEndInset,
                 top = StyleMetrics.listRowVertical + densityPad,
                 bottom = StyleMetrics.listRowVertical + densityPad,
             ),

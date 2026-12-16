@@ -1121,7 +1121,7 @@ fun ReaderScreen(
                                     ) {
                                         Text(
                                             text = "${index + 1}",
-                                            style = AppType.smallLabel,
+                                            style = AppType.smallLabel.copy(fontFeatureSettings = "tnum"),
                                             fontFamily = style.styleType.numberFamily,
                                             color = verseBadgeInk,
                                             modifier = Modifier.padding(horizontal = 4.dp),

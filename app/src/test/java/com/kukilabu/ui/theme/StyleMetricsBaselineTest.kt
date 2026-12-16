@@ -23,6 +23,11 @@ class StyleMetricsBaselineTest {
             listOf(m.dockSideMargin, m.dockVerticalMargin, m.dockInnerHorizontal, m.dockInnerVertical, m.dockItemMinHeight, m.dockItemVertical, m.dockItemVerticalIconOnly, m.dockIcon, m.dockIconIconOnly, m.dockIconLabelGap),
         )
         assertEquals(65.dp, m.dockFootprint)
+        // The flat bar: hairline + padding + item = the floating dock's footprint, tabs at the floating dock's x.
+        assertEquals(m.dockFootprint, m.flatDockHairline + m.flatDockTop + m.dockItemMinHeight + m.flatDockBottom)
+        assertEquals(listOf(0.75.dp, 30.dp, 7.75.dp, 8.5.dp), listOf(m.flatDockHairline, m.flatDockHorizontal, m.flatDockTop, m.flatDockBottom))
+        assertEquals(m.dockSideMargin + m.dockInnerHorizontal, m.flatDockHorizontal)
+        assertEquals(m.dockVerticalMargin + m.dockInnerVertical, m.flatDockBottom)
         assertEquals(listOf(13.dp, 8.dp, 3.dp, 12.dp, 28.dp, 18.dp), listOf(m.heroHorizontal, m.heroVertical, m.heroLabelGap, m.heroButtonGap, m.heroButton, m.heroButtonIcon))
         assertEquals(
             listOf(64.dp, 12.dp, 10.dp, 44.dp, 24.dp, 22.dp, 12.dp, 10.dp),
