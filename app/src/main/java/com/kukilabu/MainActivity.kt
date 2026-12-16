@@ -62,8 +62,7 @@ class MainActivity : ComponentActivity() {
         // soon as it has drawn (instrumentation waits for that).
         super.onCreate(savedInstanceState)
         // Dark bar icons over the light splash until AppRoot picks the style's own.
-        val splashBars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = splashBars, navigationBarStyle = splashBars)
+        enableEdgeToEdge(statusBarStyle = LightStatusBar, navigationBarStyle = LightNavigationBar)
         val container = (application as KukiLabuApp).container
         // Once per process, in the app scope (see docs/DECISIONS.md): a rotation mid-import
         // neither cancels it nor starts it again.
@@ -94,12 +93,12 @@ class MainActivity : ComponentActivity() {
         val startup by container.startup.collectAsStateWithLifecycle()
 
         LaunchedEffect(darkTheme) {
-            val barStyle = if (darkTheme) {
-                SystemBarStyle.dark(Color.TRANSPARENT)
+            if (darkTheme) {
+                val dark = SystemBarStyle.dark(Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = dark, navigationBarStyle = dark)
             } else {
-                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = LightStatusBar, navigationBarStyle = LightNavigationBar)
             }
-            enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         }
 
         KukiLabuTheme(
@@ -147,6 +146,19 @@ class MainActivity : ComponentActivity() {
 }
 
 private const val SETTINGS_WAIT_MS = 1_000L
+
+/** Dark status bar icons over a light style (every supported version can draw them). */
+private val LightStatusBar = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+
+/**
+ * Dark navigation buttons over a light style. Android 7.x (API 24–25)
+ * can only draw white navigation buttons, so there the bar gets
+ * AndroidX's default dark scrim behind them; transparent, they would
+ * vanish on a light page. Android 8 and later draw dark buttons on a
+ * clear bar.
+ */
+internal val NAV_BAR_SCRIM_BEFORE_API_26 = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+private val LightNavigationBar = SystemBarStyle.light(Color.TRANSPARENT, NAV_BAR_SCRIM_BEFORE_API_26)
 
 /** Shown only while the bundled-pack import runs at startup. */
 @Composable
