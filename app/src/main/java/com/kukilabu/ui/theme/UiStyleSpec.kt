@@ -953,7 +953,7 @@ fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
         heartColor = Color(0xFFEC4899),
         glassTint = Color(0x80FFFFFF),
         glassBlurRadius = 22.dp,
-    )
+    ).withPaletteDecor()
 
     UiStyle.SAKURA_BLUSH -> AppStyleSpec(
         style = style,
@@ -1021,7 +1021,7 @@ fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
         heartColor = Color(0xFFE11D48),
         glassTint = Color(0x70FFF0F5),
         glassBlurRadius = 24.dp,
-    )
+    ).withPaletteDecor()
 
     UiStyle.FOREST_BOTANICAL -> AppStyleSpec(
         style = style,

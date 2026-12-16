@@ -524,9 +524,9 @@ fun EmptyStateCard(
 }
 
 /**
- * The fill of a bottom sheet in the active style: a solid pale (or navy)
- * sheet on glass, so lyrics and lists never show through it; the style's
- * raised surface otherwise.
+ * The fill of a bottom sheet in the active style: on glass a solid sheet
+ * in the theme's own tint, so lyrics and lists never show through it; the
+ * style's raised surface otherwise.
  */
 fun styleSheetColor(style: AppStyleSpec): Color =
     if (style.surfaceKind == SurfaceKind.GLASS) style.decor.sheetBg else style.colors.surfaceContainerHigh

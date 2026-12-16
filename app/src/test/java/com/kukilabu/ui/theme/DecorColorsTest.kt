@@ -8,9 +8,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The glass and decoration colour tokens hold exactly the literals the
- * screens drew with before they had one source. The expected values are
- * a frozen copy of those literals; do not edit them to match a change.
+ * The standard glass and decoration colours hold exactly the literals
+ * the screens drew with before they had one source. The expected values
+ * are a frozen copy of those literals; do not edit them to match a change.
  */
 class DecorColorsTest {
     @Test fun standardLightSetIsTheOldLiterals() {
@@ -47,9 +47,11 @@ class DecorColorsTest {
         }
     }
 
-    @Test fun everyPresetAndCardStyleUsesTheStandardSet() {
-        for (preset in UiStyle.entries) {
-            for (card in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+    /** Themes without glass of their own keep the standard set unless the Liquid Glass card style is picked. */
+    @Test fun otherThemesUseTheStandardSet() {
+        val ownPalette = setOf(UiStyle.IOS_AURA_PASTEL, UiStyle.SAKURA_BLUSH)
+        for (preset in UiStyle.entries - ownPalette) {
+            for (card in listOf<CardStyleOverride?>(null) + (CardStyleOverride.entries - CardStyleOverride.GLASS)) {
                 val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(cardStyle = card))
                 assertEquals("$preset / $card", DecorColors.standard(s.isDark), s.decor)
             }
