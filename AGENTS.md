@@ -73,6 +73,15 @@ feature names.
   removed on purpose — do not re-add it.
 - Emulator CI uses target `google_apis` + arch `x86_64` (there is no
   `default;x86_64` image for API 36).
+- The ui-tests job runs `tool/connected_tests.sh`, not Gradle directly:
+  it repeats the run once only when the emulator itself crashed or
+  dropped off adb ("System has crashed", "adb: device offline"),
+  booting the emulator again when it does not return within a minute.
+  The emulator draws with `-gpu lavapipe` (EMULATOR_OPTIONS in
+  ci.yml): on SwiftShader the API 36 emulator kept segfaulting on
+  blurred glass, with or without Vulkan. The repeat starts from a fresh
+  install.
+  Keep it that narrow — a failing test must stay red.
 - Manifest class names are fully qualified because the namespace
   (com.kukilabu.app) differs from the source root (com.kukilabu).
   Same split, second consequence: the generated R class lives in the
