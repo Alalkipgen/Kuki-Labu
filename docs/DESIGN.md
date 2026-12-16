@@ -451,16 +451,19 @@ Liquid Glass: the sizes, positions, insets, spacing and touch targets
 in `StyleMetrics` (screen title, list rows, dock, Hymn of the Day and
 Continue cards, verse disc) and the text roles in `AppType`. The
 signature is each theme's own: control shapes and radii (one table,
-`StyleShapes`), borders, the surface
-material (glass, clay, brutal, sheen, flat), shadows, decorations,
-accent behaviour, and its typography character in `StyleType`: the
-number font and heavier weights on display titles (screen, Hymn of the
-Day and Continue titles; Neo-Brutal's heavier panel row title is the
-one row exception still to go). A signature may change how a box is
-painted, never the box: decorations are drawn behind or over it, or in
-its existing padding, and never take layout space. `StyleMetricsBaselineTest` holds the shared values at Liquid
-Glass's; `StyleTypeTest` holds each theme's typography character and
-`StyleShapesCharacterizationTest` each theme's shapes.
+`StyleShapes`), borders, the surface material (glass, clay, brutal,
+sheen, flat), shadows, decorations and their fixed colours
+(`DecorColors`: glass sheet, dialog and rim, Linear sheen, collapsed
+title bar, Liquid mesh), accent behaviour, and its typography
+character in `StyleType`: the number font and heavier weights on
+display titles (screen, Hymn of the Day and Continue titles;
+Neo-Brutal's heavier panel row title is the one row exception still to
+go). A signature may change how a box is painted, never the box:
+decorations are drawn behind or over it, or in its existing padding,
+and never take layout space. `StyleMetricsBaselineTest` holds the
+shared values at Liquid Glass's, `StyleTypeTest` each theme's
+typography character, `StyleShapesCharacterizationTest` its shapes and
+`DecorColorsTest` its decoration colours.
 
 ## 5. Accessibility
 
