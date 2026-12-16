@@ -1728,13 +1728,19 @@ private fun CustomizerCard(
                     .padding(14.dp)
                     .then(if (selectableGroup) Modifier.selectableGroup() else Modifier),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                // A flow, not a row: with large text the preset note moves
+                // under the title instead of squeezing it to a letter a line.
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
                         text = title.uppercase(),
                         style = AppType.caps,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
-                            .weight(1f)
+                            .padding(end = 12.dp)
                             .semantics { heading() },
                     )
                     if (presetChoice != null) PresetChoiceAction(presetChoice)
