@@ -750,7 +750,7 @@ private fun BookBar(books: List<BookInfo>, selected: String?, onSelect: (String?
         selected = selected,
         labelOf = { id -> if (id == null) allLabel else titles[id] ?: id },
         onSelect = onSelect,
-        large = true,
+        bookBar = true,
         shortLabelOf = { id -> if (id == null) allLabel else BookShortName.of(id, titles[id] ?: id) },
         modifier = Modifier
             .padding(start = 14.dp, end = 14.dp, top = 12.dp)

@@ -23,6 +23,8 @@ import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
 import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
@@ -389,6 +391,26 @@ class SettingsScreenTest {
         }
     }
 
+    /** Customizer › Sliders › Book bar design and height: Pills and 40 dp are saved by Apply. */
+    @Test
+    fun customizerBookBarChoicesAreSavedByApply() {
+        val before = settingsNow()
+        val store = container.settingsStore
+        try {
+            runBlocking { store.setVariantOverrides(UiVariantOverrides()) }
+            openCustomizerTab(SLIDERS_TAB)
+            composeRule.onNodeWithText(PILLS).performScrollTo().performClick()
+            composeRule.onNodeWithText(COMPACT_BAR).performScrollTo().performClick()
+            composeRule.onNode(hasText(APPLY) and hasClickAction()).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) {
+                val saved = settingsNow().variantOverrides
+                saved.bookBarStyle == BookBarStyle.PILLS && saved.bookBarHeight == BookBarHeight.COMPACT
+            }
+        } finally {
+            runBlocking { store.setVariantOverrides(before.variantOverrides) }
+        }
+    }
+
     private fun openCustomizerTab(tab: String) {
         openSettings()
         composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
@@ -427,6 +449,8 @@ class SettingsScreenTest {
         const val CUSTOMIZER_TITLE = "Customize"
         const val SLIDERS_TAB = "Sliders"
         const val SEPARATE_CARDS = "Separate cards"
+        const val PILLS = "Pills"
+        const val COMPACT_BAR = "40 dp"
         const val APPLY = "Apply"
         const val SHARP_CORNERS = "Sharp"
         const val USE_PRESET_DEFAULT = "Use preset default"

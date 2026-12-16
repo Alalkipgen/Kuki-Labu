@@ -72,6 +72,8 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.BadgeStyleOverride
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
 import com.kukilabu.domain.CardBorderWeight
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.CornerRadiusVariant
@@ -925,6 +927,46 @@ private fun SlidersAndLayoutTabContent(
                         modifier = Modifier.weight(1f),
                     ) { selected -> HymnListSketch(layout, selected) }
                 }
+            }
+        }
+    }
+
+    // Book bar: one track or a pill per book, 48 dp or a compact 40 dp.
+    CustomizerCard(
+        title = stringResource(R.string.customizer_book_bar_design),
+        caption = stringResource(R.string.customizer_book_bar_scope),
+    ) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = if (customizerColumns() == 1) 1 else 2,
+        ) {
+            BookBarStyle.entries.forEach { barStyle ->
+                SketchOptionTile(
+                    label = stringResource(bookBarStyleLabel(barStyle)),
+                    selected = overrides.bookBarStyle == barStyle,
+                    onSelect = { onUpdate { it.copy(bookBarStyle = barStyle) } },
+                    modifier = Modifier.weight(1f),
+                ) { selected -> BookBarSketch(barStyle, selected) }
+            }
+        }
+    }
+
+    CustomizerCard(title = stringResource(R.string.customizer_book_bar_height)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = if (customizerColumns() == 1) 1 else 2,
+        ) {
+            BookBarHeight.entries.forEach { barHeight ->
+                SketchOptionTile(
+                    label = stringResource(R.string.customizer_book_bar_height_value, barHeight.heightDp),
+                    selected = overrides.bookBarHeight == barHeight,
+                    onSelect = { onUpdate { it.copy(bookBarHeight = barHeight) } },
+                    modifier = Modifier.weight(1f),
+                ) { selected -> BookBarHeightSketch(barHeight, overrides.bookBarStyle, selected) }
             }
         }
     }
