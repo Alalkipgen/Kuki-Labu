@@ -28,7 +28,6 @@ class StyleTypeTest {
                 screenTitleWeight = if (brutal) FontWeight.Bold else null,
                 heroTitleWeight = if (brutal) FontWeight.Black else null,
                 continueTitleWeight = if (brutal) FontWeight.Black else null,
-                rowTitleWeight = if (brutal) FontWeight.SemiBold else null,
                 numberFamily = if (preset in monospacePresets) FontFamily.Monospace else null,
             )
             assertEquals(preset.name, expected, styleSpecFor(preset).styleType)
@@ -47,8 +46,6 @@ class StyleTypeTest {
                 assertEquals(where, if (brutal) FontWeight.Black else null, type.heroTitleWeight)
                 // The Continue title drew SemiBold by hand, which is its role's weight.
                 assertEquals(where, if (brutal) FontWeight.Black else FontWeight.SemiBold, type.continueTitleWeight ?: FontWeight.SemiBold)
-                // The panel row title drew Normal by hand, which is its role's weight.
-                assertEquals(where, if (brutal) FontWeight.SemiBold else FontWeight.Normal, type.rowTitleWeight ?: FontWeight.Normal)
                 assertEquals(where, if (s.badgeMonospace) FontFamily.Monospace else null, type.numberFamily)
             }
         }

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -34,6 +33,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -319,7 +322,8 @@ private fun StyledBottomDock(
     onSelectTab: (String) -> Unit,
 ) {
     if (style.dockKind == DockKind.FLAT_EDITORIAL) {
-        // Nordic Zen: serene full-width editorial bottom bar with top hairline
+        // Full-width editorial bar with a top hairline; its tabs sit where
+        // the floating dock puts them, at the same height above the bar.
         Column(
             modifier = Modifier
                 .testTag(TAB_DOCK_TEST_TAG)
@@ -327,8 +331,19 @@ private fun StyledBottomDock(
                 .background(style.navBg)
                 .navigationBarsPadding(),
         ) {
-            HorizontalDivider(thickness = 0.75.dp, color = style.navBorder)
-            DockTabRow(style, tabs, currentRoute, onSelectTab, Modifier.padding(horizontal = 6.dp, vertical = 3.5.dp))
+            HorizontalDivider(thickness = StyleMetrics.flatDockHairline, color = style.navBorder)
+            DockTabRow(
+                style,
+                tabs,
+                currentRoute,
+                onSelectTab,
+                Modifier.padding(
+                    start = StyleMetrics.flatDockHorizontal,
+                    end = StyleMetrics.flatDockHorizontal,
+                    top = StyleMetrics.flatDockTop,
+                    bottom = StyleMetrics.flatDockBottom,
+                ),
+            )
         }
         return
     }
@@ -428,11 +443,39 @@ private fun DockTabRow(
                 else -> style.navInactiveTint
             }
 
+            // The slim indicator and the underline are drawn over the item's
+            // padding: they take no room, so a chosen tab's icon and label
+            // stay level with the others.
+            val markMod = when {
+                !selected -> Modifier
+                style.dockKind == DockKind.LINEAR_SLIM -> Modifier.drawBehind {
+                    val w = StyleMetrics.dockIndicatorWidth.toPx()
+                    val h = StyleMetrics.dockMarkThickness.toPx()
+                    drawRoundRect(
+                        color = style.navActiveTint,
+                        topLeft = Offset((size.width - w) / 2f, StyleMetrics.dockIndicatorTop.toPx()),
+                        size = Size(w, h),
+                        cornerRadius = CornerRadius(h / 2f),
+                    )
+                }
+                style.dockKind == DockKind.CYBER_CHAMFER -> Modifier.drawBehind {
+                    val w = StyleMetrics.dockUnderlineWidth.toPx()
+                    val h = StyleMetrics.dockMarkThickness.toPx()
+                    drawRect(
+                        color = style.navActiveTint,
+                        topLeft = Offset((size.width - w) / 2f, size.height - StyleMetrics.dockUnderlineBottom.toPx() - h),
+                        size = Size(w, h),
+                    )
+                }
+                else -> Modifier
+            }
+
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .clip(activeItemShape)
                     .then(activeBgMod)
+                    .then(markMod)
                     .selectable(selected = selected, role = Role.Tab) { onSelectTab(tab.route) }
                     // A full 48 dp target, labelled or icon-only.
                     .heightIn(min = StyleMetrics.dockItemMinHeight)
@@ -440,24 +483,14 @@ private fun DockTabRow(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                // Linear Dark top glowing indicator line
-                if (selected && style.dockKind == DockKind.LINEAR_SLIM) {
-                    Box(
-                        modifier = Modifier
-                            .width(20.dp)
-                            .height(2.dp)
-                            .clip(CircleShape)
-                            .background(style.navActiveTint),
-                    )
-                    Spacer(Modifier.height(3.dp))
-                }
                 Box(contentAlignment = Alignment.TopEnd) {
                     Icon(
                         imageVector = tab.icon,
                         // The label below names the tab; the icon names it only when alone.
                         contentDescription = if (iconOnly) labelText else null,
                         tint = activeTint,
-                        modifier = Modifier.size(if (iconOnly) StyleMetrics.dockIconIconOnly else StyleMetrics.dockIcon),
+                        modifier = Modifier
+                            .size(if (iconOnly) StyleMetrics.dockIconIconOnly else StyleMetrics.dockIcon),
                     )
                     if (selected && style.accentDot != null) {
                         Box(
@@ -477,16 +510,6 @@ private fun DockTabRow(
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                // AMOLED Cyber-Mint neon underline
-                if (selected && style.dockKind == DockKind.CYBER_CHAMFER) {
-                    Spacer(Modifier.height(2.dp))
-                    Box(
-                        modifier = Modifier
-                            .width(18.dp)
-                            .height(2.dp)
-                            .background(style.navActiveTint),
                     )
                 }
             }

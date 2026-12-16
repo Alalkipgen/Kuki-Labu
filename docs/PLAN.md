@@ -400,7 +400,7 @@ painted, never the box. One branch per step, in this order.
   - [x] Sheets, dialogs and rims on iOS Aura Pastel, Sakura Blush and the Liquid Glass card style
   - [x] Liquid Glass card style tint and backdrop; Glass Pill dock tint and sheen
   - [x] Linear aura and sheen on Royal Gold and Sunset
-- [ ] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
+- [x] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
 - [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
 - [x] Remove the shape tables the shared shape table replaced
 

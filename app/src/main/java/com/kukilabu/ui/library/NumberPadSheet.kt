@@ -185,7 +185,7 @@ internal fun NumberPadContent(
         // The typed number; a faded 0 until the first digit.
         Text(
             text = input.ifEmpty { "0" },
-            style = AppType.display,
+            style = AppType.display.copy(fontFeatureSettings = "tnum"),
             fontFamily = style.styleType.numberFamily,
             color = if (input.isEmpty()) muted.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,

@@ -6,29 +6,30 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -42,12 +43,14 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.domain.BarLabels
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.shapes
 
@@ -92,7 +95,7 @@ fun <T> StyledSegmentedTrack(
         compact -> 3.5.dp
         else -> 5.dp
     }
-    val labelSize = when {
+    val labelFontSize = when {
         large -> 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
@@ -112,7 +115,7 @@ fun <T> StyledSegmentedTrack(
     val fullLabels = options.map { labelOf(it) }
     val shortLabels = shortLabelOf?.let { short -> options.map { short(it) } }
     val measurer = rememberTextMeasurer()
-    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelSize, fontWeight = FontWeight.Medium))
+    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelFontSize, fontWeight = FontWeight.Medium))
     val density = LocalDensity.current
 
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
@@ -123,11 +126,9 @@ fun <T> StyledSegmentedTrack(
             val n = options.size
             val available = with(density) { viewport - 4.dp.roundToPx() - 2.dp.roundToPx() * (n - 1) }
             val tight = with(density) { 12.dp.roundToPx() }
-            val dot = if (style.accentDot != null) with(density) { 9.dp.roundToPx() } else 0
             BarLabels.choose(fullLabels, shortLabels, selectedIndex) { labels ->
                 labels.indices.sumOf { i ->
-                    measurer.measure(labels[i], labelStyle, maxLines = 1, softWrap = false).size.width +
-                        tight + if (i == selectedIndex) dot else 0
+                    measurer.measure(labels[i], labelStyle, maxLines = 1, softWrap = false).size.width + tight
                 } <= available
             }
         }
@@ -166,10 +167,14 @@ fun <T> StyledSegmentedTrack(
                         val description = contentDescriptionOf?.invoke(option)
                         val full = fullLabels[optionIndex]
                         val label = drawn[optionIndex]
+                        val dotColor = if (isSelected) style.accentDot else null
+                        // The label's size, read only while drawing the accent dot.
+                        val labelBox = remember { mutableStateOf(IntSize.Zero) }
                         Box(
                             modifier = Modifier
                                 .clip(itemShape)
                                 .background(if (isSelected) style.pillActiveBg else Color.Transparent)
+                                .then(if (dotColor != null) Modifier.segmentDot(dotColor, labelBox) else Modifier)
                                 .selectable(
                                     selected = isSelected,
                                     role = Role.Tab,
@@ -197,8 +202,8 @@ fun <T> StyledSegmentedTrack(
                             ) {
                                 Text(
                                     text = label,
-                                    fontSize = labelSize,
-                                    lineHeight = if (fixedHeight != null || large) labelSize * 1.2f else TextUnit.Unspecified,
+                                    fontSize = labelFontSize,
+                                    lineHeight = if (fixedHeight != null || large) labelFontSize * 1.2f else TextUnit.Unspecified,
                                     // Medium whether selected or not (Material's segmented
                                     // buttons): the pill shows the choice, nothing shifts.
                                     fontWeight = FontWeight.Medium,
@@ -206,16 +211,8 @@ fun <T> StyledSegmentedTrack(
                                     maxLines = 1,
                                     softWrap = false,
                                     textAlign = TextAlign.Center,
+                                    modifier = if (dotColor == null) Modifier else Modifier.onSizeChanged { labelBox.value = it },
                                 )
-                                if (isSelected && style.accentDot != null) {
-                                    Spacer(Modifier.width(4.dp))
-                                    Box(
-                                        modifier = Modifier
-                                            .size(5.dp)
-                                            .clip(CircleShape)
-                                            .background(style.accentDot),
-                                    )
-                                }
                             }
                         }
                     }
@@ -286,4 +283,25 @@ private fun Modifier.bleed(all: Dp): Modifier = layout { measurable, constraints
     layout((placeable.width - 2 * e).coerceAtLeast(0), (placeable.height - 2 * e).coerceAtLeast(0)) {
         placeable.place(-e, -e)
     }
+}
+
+/**
+ * A selected segment's accent dot, drawn over the segment so it takes no
+ * room: at the label's top end when the end padding has room for it,
+ * else centred below the label. [label] is the centred label's size.
+ */
+private fun Modifier.segmentDot(color: Color, label: State<IntSize>): Modifier = drawWithContent {
+    drawContent()
+    val (w, h) = label.value
+    val d = StyleMetrics.segmentDot.toPx()
+    val gap = StyleMetrics.segmentDotGap.toPx()
+    val left = (size.width - w) / 2f
+    val top = (size.height - h) / 2f
+    val endRoom = size.width - (left + w)
+    val centre = if (endRoom >= gap + d) {
+        Offset(left + w + gap + d / 2f, top + d / 2f)
+    } else {
+        Offset(size.width / 2f, (top + h + gap + d / 2f).coerceAtMost(size.height - d / 2f))
+    }
+    drawCircle(color, radius = d / 2f, center = centre)
 }
