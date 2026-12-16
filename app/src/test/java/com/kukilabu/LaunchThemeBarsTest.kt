@@ -1,5 +1,7 @@
 package com.kukilabu
 
+import android.content.res.Configuration
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -10,6 +12,8 @@ import java.io.File
  * can ask for dark navigation buttons only from Android 8.1 (API 27), so
  * the base theme (Android 7.0–8.0, white buttons) must not put the bar
  * on the light splash sky; values-v27 and later do, with dark buttons.
+ * A phone in dark mode gets the night launch screen: night blue with
+ * light bar icons, the logo on its own light sky in a round disc.
  * Checked as text, like the backup rules.
  */
 class LaunchThemeBarsTest {
@@ -27,6 +31,47 @@ class LaunchThemeBarsTest {
         val f = File(repoRoot(), "app/src/main/res/$values/themes.xml")
         assertTrue("missing ${f.path}", f.isFile)
         return f.readText().substringAfter("<style name=\"Theme.KukiLabu.Starting\"").substringBefore("</style>")
+    }
+
+    private fun item(theme: String, name: String): String? =
+        Regex("<item name=\"android:$name\">([^<]*)</item>").find(theme)?.groupValues?.get(1)
+
+    @Test
+    fun inDarkModeTheLaunchScreenIsNightBlueWithLightBarIcons() {
+        for (values in listOf("values-night", "values-night-v31")) {
+            val theme = startingTheme(values)
+            assertEquals("$values status bar", "@color/launch_night", item(theme, "statusBarColor"))
+            assertEquals("$values navigation bar", "@color/launch_night", item(theme, "navigationBarColor"))
+            assertEquals("$values status bar icons", "false", item(theme, "windowLightStatusBar"))
+            assertFalse("$values asks for dark navigation buttons", item(theme, "windowLightNavigationBar") == "true")
+        }
+        val system = startingTheme("values-night-v31")
+        assertEquals("@color/launch_night", item(system, "windowBackground"))
+        assertEquals("@color/launch_night", item(system, "windowSplashScreenBackground"))
+        assertEquals("@drawable/ic_launcher_foreground", item(system, "windowSplashScreenAnimatedIcon"))
+        assertEquals(
+            "the logo keeps its light sky behind it on Android 12+",
+            "@color/ic_launcher_background",
+            item(system, "windowSplashScreenIconBackgroundColor"),
+        )
+    }
+
+    @Test
+    fun beforeAndroid12TheNightSplashKeepsTheLogoOnItsSky() {
+        assertEquals("@drawable/splash", item(startingTheme("values-night"), "windowBackground"))
+        val splash = File(repoRoot(), "app/src/main/res/drawable-night/splash.xml").readText()
+        val night = splash.indexOf("@color/launch_night")
+        val sky = splash.indexOf("@color/ic_launcher_background")
+        val logo = splash.indexOf("@drawable/ic_launcher_foreground")
+        assertTrue("night blue first, then the sky disc, then the logo", night in 0 until sky && sky < logo)
+        assertTrue("the sky disc is round", splash.contains("android:shape=\"oval\""))
+    }
+
+    @Test
+    fun theSplashBarIconsFollowDarkMode() {
+        assertTrue(splashIsNight(Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL))
+        assertFalse(splashIsNight(Configuration.UI_MODE_NIGHT_NO or Configuration.UI_MODE_TYPE_NORMAL))
+        assertFalse(splashIsNight(Configuration.UI_MODE_NIGHT_UNDEFINED))
     }
 
     @Test

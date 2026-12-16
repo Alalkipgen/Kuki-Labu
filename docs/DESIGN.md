@@ -452,6 +452,11 @@ background. Nothing is composed until the saved settings are read (at
 most 1 s, then the defaults), so the splash shows through until the
 first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
+On a phone in dark mode the launch screen is night blue (`#14172A`,
+from the logo's navy) with light bar icons, and the icon keeps its sky
+as a round disc behind it so the navy note still shows (D-121). It
+follows the phone's dark mode, which Android reads before the app
+starts; the app's own light or dark comes from the chosen style.
 
 **Standard layer and signature.** A theme is a palette plus a
 signature. The standard layer is shared by all 20 presets and equals
