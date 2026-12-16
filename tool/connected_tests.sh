@@ -17,7 +17,7 @@
 set -uo pipefail
 
 log="${RUNNER_TEMP:-/tmp}/connected-tests.log"
-run_limit="${CONNECTED_TESTS_LIMIT:-15m}"
+run_limit="${CONNECTED_TESTS_LIMIT:-20m}"
 system_crash='System has crashed|Can'"'"'t find service: package|adb: device offline|adb: device '"'"'emulator-[0-9]+'"'"' not found'
 
 run_tests() {

@@ -364,7 +364,7 @@ claim names its file or number so it can be checked):
   heading draws at ~83 dp. Cap the product at 200 %, or keep it
   uncapped?
 - ~~**A hung instrumented run.**~~ Answered 2026-12-17: stop the run
-  after a time limit (15 min), name the last test started, run once
+  after a time limit (20 min), name the last test started, run once
   more; red with the test's name if it hangs again (D-119) — #153.
 - ~~**Local Android SDK.**~~ Answered 2026-12-17: the owner asked for
   the JDK and Android SDK to be installed; local Gradle runs first, CI

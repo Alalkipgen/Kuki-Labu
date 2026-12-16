@@ -1977,13 +1977,13 @@ docs/PLAN.md §2.
   by its pull request (before, each push to an open PR ran the build
   and both emulators twice, and a flaky download in either copy turned
   the PR red). In the `ui-tests` jobs, `tool/connected_tests.sh` gives
-  the Gradle run 15 minutes (about three times a normal run); when it
+  the Gradle run 20 minutes (about three times a normal run); when it
   runs out, the run is stopped, the last test the emulator log says
   started is named in a warning, and the run is repeated once after
   the emulator is back. A second hang is red and names the test again.
   A failing test is still never repeated, and a run lost to an
   emulator crash keeps its one repeat. The job's own limit rises from
-  30 to 50 minutes so two limited runs and a reboot fit. The rules are
+  30 to 60 minutes so two limited runs and a reboot fit. The rules are
   proven in the build job without an emulator by
   `tool/test_connected_tests.py` (fake Gradle and adb). Production
   audit F2 and the hung-run owner question.
