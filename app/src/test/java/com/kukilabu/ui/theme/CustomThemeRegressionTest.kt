@@ -9,6 +9,7 @@ import com.kukilabu.domain.BadgeStyleOverride
 import com.kukilabu.domain.CardBorderWeight
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.UiVariantOverrides
+import com.kukilabu.ui.components.sliderDotColor
 import com.kukilabu.ui.reader.NIGHT_BACKGROUND
 import com.kukilabu.ui.reader.ReaderBackgrounds
 import com.kukilabu.ui.reader.ReaderPageColors
@@ -304,6 +305,96 @@ class CustomThemeRegressionTest {
             }
         }
         println("CUSTOMIZER_TILE_OUTLINE lowest=%.2f".format(java.util.Locale.US, lowest))
+    }
+
+    /** A chosen accent tints the chorus band and the companion colours; text and the accent still read on the chorus. */
+    @Test fun chosenAccentReachesChorusAndCompanionColours() {
+        var lowestBody = Float.MAX_VALUE
+        var lowestAccent = Float.MAX_VALUE
+        var untinted = 0
+        for (preset in UiStyle.entries) for (accent in AccentColorVariant.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+            val base = styleSpecFor(preset)
+            val s = base.applyVariantOverrides(UiVariantOverrides(accentColor = accent, cardStyle = cardStyle))
+            val card = s.cardBg.compositeOver(s.canvasBg)
+            val label = "$preset/$accent/$cardStyle"
+            // On the lyrics page, and as a chosen tile on a Customizer card.
+            for (backdrop in listOf(s.canvasBg, card)) {
+                val chorus = s.chorusBg.compositeOver(backdrop)
+                val body = contrastRatio(s.colors.onSurface, chorus)
+                val onChorus = contrastRatio(s.colors.primary, chorus)
+                lowestBody = minOf(lowestBody, body)
+                lowestAccent = minOf(lowestAccent, onChorus)
+                assertTrue("$label chorus body %.2f".format(java.util.Locale.US, body), body >= 7f)
+                assertTrue("$label chorus accent %.2f".format(java.util.Locale.US, onChorus), onChorus >= 4.5f)
+            }
+            if (s.chorusBg.compositeOver(s.canvasBg) == card) untinted++
+            assertEquals("$label surfaceTint", s.colors.primary, s.colors.surfaceTint)
+            assertNotEquals("$label secondary", base.colors.secondary, s.colors.secondary)
+            assertTrue("$label inversePrimary", contrastRatio(s.colors.inversePrimary, s.colors.inverseSurface) >= 4.5f)
+        }
+        println("ACCENT_CHORUS lowestBody=%.2f lowestAccent=%.2f untinted=%d".format(java.util.Locale.US, lowestBody, lowestAccent, untinted))
+    }
+
+    @Test fun presetChorusAndSecondaryStayWithoutAChosenAccent() {
+        for (preset in UiStyle.entries) for (cardStyle in CardStyleOverride.entries) {
+            val base = styleSpecFor(preset)
+            val s = base.applyVariantOverrides(UiVariantOverrides(cardStyle = cardStyle))
+            assertEquals("$preset/$cardStyle", base.chorusBg, s.chorusBg)
+            assertEquals("$preset/$cardStyle", base.colors.secondary, s.colors.secondary)
+        }
+    }
+
+    /** Light presets whose icons wear the accent follow a new accent; ink-drawn icons stay ink. */
+    @Test fun accentColouredIconsFollowTheChosenAccent() {
+        for (accent in AccentColorVariant.entries) {
+            val clay = styleSpecFor(UiStyle.SOFT_CLAY)
+            val s = clay.applyVariantOverrides(UiVariantOverrides(accentColor = accent))
+            val surface = s.iconButtonBg.compositeOver(s.canvasBg)
+            if (Color(accent.hexArgb) != clay.colors.primary) assertNotEquals("$accent", clay.iconButtonTint, s.iconButtonTint)
+            assertTrue("$accent icon", contrastRatio(s.iconButtonTint, surface) >= 4.5f)
+            for (ink in listOf(UiStyle.NEO_BRUTAL, UiStyle.MINIMAL_MONO, UiStyle.KINDLE_EINK)) {
+                val base = styleSpecFor(ink)
+                assertEquals("$ink/$accent", base.iconButtonTint, base.applyVariantOverrides(UiVariantOverrides(accentColor = accent)).iconButtonTint)
+            }
+        }
+    }
+
+    /** Choosing only an accent keeps the clay and linear-sheen rims; the sheen's top light takes the accent. */
+    @Test fun anAccentAloneKeepsThePresetFrame() {
+        val accentOnly = UiVariantOverrides(accentColor = AccentColorVariant.entries.first())
+        assertFalse(cardFrameIsChosen(accentOnly))
+        assertTrue(cardFrameIsChosen(UiVariantOverrides(cardStyle = CardStyleOverride.entries.first())))
+        assertTrue(cardFrameIsChosen(UiVariantOverrides(cardBorderWeight = CardBorderWeight.BOLD)))
+        val linear = styleSpecFor(UiStyle.LINEAR_DARK)
+        assertEquals(Color(0x66818CF8), linearSheenTop(linear, UiVariantOverrides()))
+        val tinted = linear.applyVariantOverrides(accentOnly)
+        assertEquals(tinted.colors.primary.copy(alpha = 0.4f), linearSheenTop(tinted, accentOnly))
+    }
+
+    /** The slider's thumb and fill dots read (3:1) on every preset's and accent's fill. */
+    @Test fun sliderDotsReadOnEveryAccent() {
+        for (preset in UiStyle.entries) for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(accentColor = accent))
+            for (t in listOf(0f, 0.5f, 1f)) {
+                val fill = androidx.compose.ui.graphics.lerp(s.colors.primary, s.colors.secondary, t)
+                assertTrue("$preset/$accent/$t", contrastRatio(sliderDotColor(fill), fill) >= 3f)
+            }
+        }
+    }
+
+    /** Bento's selected tab label reads on its whole gradient, also when a card style shades the accent. */
+    @Test fun bentoSelectedTabReadsWithEveryCardStyleAndAccent() {
+        val bento = UiStyle.entries.filter { styleSpecFor(it).surfaceKind == SurfaceKind.BENTO }
+        assertTrue(bento.isNotEmpty())
+        for (preset in bento) for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(accentColor = accent, cardStyle = cardStyle))
+            val dock = s.navBg.compositeOver(s.canvasBg)
+            val (colors, label) = bentoActiveTab(s, customAccent = accent != null)
+            for (c in colors) {
+                val ratio = contrastRatio(label, c.compositeOver(dock))
+                assertTrue("$preset/$accent/$cardStyle %.2f".format(java.util.Locale.US, ratio), ratio >= 4.5f)
+            }
+        }
     }
 
     @Test fun visibleBoundaryKeepsAReadableColourAsIs() {
