@@ -38,7 +38,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -81,6 +80,7 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalHazeState
 import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.bentoActiveTab
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -426,19 +426,11 @@ private fun DockTabRow(
             val activeBgMod = when {
                 !selected -> Modifier
                 // Starts from the deeper navActiveTint, not heroStart, so the
-                // white label keeps 4.5:1 across the gradient (D-57). When a
-                // custom accent is active, keep the gradient inside that accent.
+                // white label keeps 4.5:1 across the gradient (D-57). With a
+                // custom accent, or an accent a card style had to shade, the
+                // gradient stays inside that accent.
                 style.surfaceKind == SurfaceKind.BENTO -> Modifier.background(
-                    if (customAccent) {
-                        val endShade = lerp(
-                            style.pillActiveBg,
-                            if (style.pillActiveText == Color.White) Color.Black else Color.White,
-                            0.12f,
-                        )
-                        Brush.horizontalGradient(listOf(style.pillActiveBg, endShade))
-                    } else {
-                        Brush.horizontalGradient(listOf(style.navActiveTint, style.heroEnd))
-                    },
+                    Brush.horizontalGradient(bentoActiveTab(style, customAccent).first),
                 )
                 style.dockKind == DockKind.BRUTAL_BOX -> Modifier
                     .background(style.navActiveBg)
@@ -446,8 +438,7 @@ private fun DockTabRow(
                 else -> Modifier.background(style.navActiveBg)
             }
             val activeTint = when {
-                selected && style.surfaceKind == SurfaceKind.BENTO ->
-                    if (customAccent) style.pillActiveText else Color.White
+                selected && style.surfaceKind == SurfaceKind.BENTO -> bentoActiveTab(style, customAccent).second
                 selected -> style.navActiveTint
                 else -> style.navInactiveTint
             }
