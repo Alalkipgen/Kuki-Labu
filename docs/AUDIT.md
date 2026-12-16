@@ -314,7 +314,41 @@ design system, module boundaries, core, docs cleanup, code cleanup,
 test strategy, CI — with a prioritised plan and recommendations; a
 Burmese summary goes to the owner in chat.
 
-- [ ] Step 3 plan pushed
+**Plan** (written 2026-12-17, before the Step 3 work; the report is
+written from the Step 1 and 2 findings plus fresh measurements, every
+claim names its file or number so it can be checked):
+
+- [ ] 3.1 Inventory — lines per layer (`ui`, `domain`, `data`, `di`),
+      the largest files, unit / device test counts, docs sizes, CI
+      job times (from the last green runs).
+- [ ] 3.2 Architecture and module boundaries — one `app` module, manual
+      DI (`AppContainer`), `ui` → `HymnRepository` / `SettingsStore` →
+      Room / DataStore, Navigation Compose; is a module split worth it
+      now (build time, ownership) or later.
+- [ ] 3.3 Design system — `UiStyleSpec` / variants / tokens, type
+      roles vs literal sizes [R10], user text in data / domain enums
+      [G6, U1], the open theme question [T1], `T2`.
+- [ ] 3.4 Core — state ownership (ViewModel vs composable), saved state
+      [V7, R15, Q3], `SetlistAutoAdvance` singleton [R11], the write
+      path (W1, W2), error messages [I3, R7], A3.
+- [ ] 3.5 Big files — split candidates (Customizer, Reader, UiStyleSpec,
+      Settings, Search, ReaderSheets) and how to split without
+      behaviour change.
+- [ ] 3.6 Docs cleanup — what each doc is for, size of `DECISIONS.md`,
+      files outside `docs/`, duplicated or stale text [I1].
+- [ ] 3.7 Code cleanup — dead code [C4], lint ignores, compiler
+      warnings [Y4, R16], small-target controls [C5, Q4, R9].
+- [ ] 3.8 Tests and CI — coverage map and gaps [Z1], flake sources
+      (emulator image download, hung API 24 run), double runs [F2],
+      dependency update routine [Y3], targetSdk [Y2].
+- [ ] 3.9 Security, performance, accessibility — one summary each
+      from Steps 1–2 (U3, M1, H1, W1; T2, X3, R12; 48 dp, R13).
+- [ ] 3.10 Plan — Now / Next / Later with size and risk, plus the
+      owner questions; the report links back to the findings here.
+- [ ] 3.11 Verification — `markdownlint-cli2` on the report, every
+      file path in it exists, PR CI green.
+
+- [x] Step 3 plan pushed
 - [ ] Report written and pushed
 
 ## Open questions for the owner (not acted on until answered)
