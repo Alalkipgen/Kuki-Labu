@@ -7,8 +7,8 @@ import androidx.compose.ui.graphics.lerp
 
 /**
  * The fixed colours a theme's surfaces and decorations draw with besides
- * its palette: glass sheet and dialog fills and rims, the glass card rim,
- * the Linear sheen border, the collapsed title bar's line and shadow, and
+ * its palette: glass sheet and dialog fills and rims, the glass card rim
+ * and sheen, the Linear sheen border, the collapsed title bar's line and shadow, and
  * the Liquid mesh backdrop. Liquid Glass and Spatial Glass keep the
  * standard set; other glass looks take theirs from the palette
  * ([fromPalette]). See docs/DESIGN.md.
@@ -23,6 +23,8 @@ data class DecorColors(
     val dialogRim: List<Color>,
     /** A glass card's rim, a diagonal gradient. */
     val specularRim: List<Color>,
+    /** The glass sheen, top to bottom, painted over the frosted fill. */
+    val sheen: List<Color>,
     /** The Linear sheen border, top to bottom, when no accent colour is picked. */
     val sheenRim: List<Color>,
     /** The line under the collapsed title bar. */
@@ -39,11 +41,13 @@ data class DecorColors(
         fun standard(isDark: Boolean): DecorColors = if (isDark) StandardDark else StandardLight
 
         /**
-         * Glass sheets, dialogs and rims in a palette's own colours, built
-         * the way the standard set is: a light sheet is the canvas lifted
-         * halfway to white, a dark one lifted a little; dialogs are the
-         * sheet, nearly opaque; rims are white on light palettes and the
-         * accent, lightened, on dark ones.
+         * Glass sheets, dialogs, rims and mesh in a palette's own colours,
+         * built the way the standard set is: a light sheet is the canvas
+         * lifted halfway to white, a dark one lifted a little; dialogs are
+         * the sheet, nearly opaque; rims are white on light palettes and
+         * the accent, lightened, on dark ones; the mesh is the canvas,
+         * never darker on light palettes nor lighter on dark ones, with
+         * accent glows (see [withReadableMesh] for how strong they may be).
          */
         fun fromPalette(isDark: Boolean, canvas: Color, accent: Color): DecorColors {
             val base = standard(isDark)
@@ -56,6 +60,13 @@ data class DecorColors(
                     dialogBg = sheet.copy(alpha = 0.92f),
                     dialogRim = listOf(light.copy(alpha = 0.8f), accent.copy(alpha = 0.27f), accent.copy(alpha = 0.53f)),
                     specularRim = listOf(light.copy(alpha = 0.8f), accent.copy(alpha = 0.13f), accent.copy(alpha = 0.47f)),
+                    meshBase = listOf(ground, lerp(ground, Color.Black, 0.15f), ground, lerp(ground, Color.Black, 0.1f)),
+                    meshOrbs = listOf(
+                        accent.copy(alpha = 0.35f),
+                        lerp(accent, Color.White, 0.2f).copy(alpha = 0.25f),
+                        accent.copy(alpha = 0.2f),
+                        lerp(accent, ground, 0.3f).copy(alpha = 0.3f),
+                    ),
                 )
             } else {
                 val sheet = lerp(ground, Color.White, 0.5f)
@@ -63,6 +74,18 @@ data class DecorColors(
                     sheetBg = sheet,
                     dialogBg = sheet.copy(alpha = 0.94f),
                     dialogRim = listOf(Color.White, lerp(accent, Color.White, 0.85f).copy(alpha = 0.53f), Color.White.copy(alpha = 0.93f)),
+                    meshBase = listOf(
+                        lerp(ground, Color.White, 0.3f),
+                        lerp(ground, Color.White, 0.5f),
+                        lerp(ground, Color.White, 0.15f),
+                        ground,
+                    ),
+                    meshOrbs = listOf(
+                        lerp(accent, Color.White, 0.35f).copy(alpha = 0.6f),
+                        accent.copy(alpha = 0.4f),
+                        lerp(accent, Color.White, 0.55f).copy(alpha = 0.5f),
+                        lerp(accent, Color.White, 0.2f).copy(alpha = 0.35f),
+                    ),
                 )
             }
         }
@@ -76,6 +99,7 @@ data class DecorColors(
             dialogBg = Color(0xF0F4F8FF),
             dialogRim = listOf(Color(0xFFFFFFFF), Color(0x88DBEAFE), Color(0xEEFFFFFF)),
             specularRim = listOf(Color(0xF5FFFFFF), Color(0x33FFFFFF), Color(0xAAFFFFFF)),
+            sheen = listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF)),
             sheenRim = sheen,
             collapsedHairline = Color(0x29465AAA),
             collapsedShadow = Color(0x1A14204F),
@@ -88,6 +112,7 @@ data class DecorColors(
             dialogBg = Color(0xEB0D1B35),
             dialogRim = listOf(Color(0xCCBAE6FD), Color(0x447DD3FC), Color(0x88A855F7)),
             specularRim = listOf(Color(0xCCBAE6FD), Color(0x227DD3FC), Color(0x77A855F7)),
+            sheen = listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000)),
             sheenRim = sheen,
             collapsedHairline = Color.White.copy(alpha = 0.12f),
             collapsedShadow = Color.Black.copy(alpha = 0.30f),

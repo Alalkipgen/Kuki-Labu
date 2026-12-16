@@ -19,6 +19,7 @@ class DecorColorsTest {
         assertEquals(Color(0xF0F4F8FF), d.dialogBg)
         assertEquals(listOf(Color(0xFFFFFFFF), Color(0x88DBEAFE), Color(0xEEFFFFFF)), d.dialogRim)
         assertEquals(listOf(Color(0xF5FFFFFF), Color(0x33FFFFFF), Color(0xAAFFFFFF)), d.specularRim)
+        assertEquals(listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF)), d.sheen)
         assertEquals(Color(0x29465AAA), d.collapsedHairline)
         assertEquals(Color(0x1A14204F), d.collapsedShadow)
     }
@@ -29,6 +30,7 @@ class DecorColorsTest {
         assertEquals(Color(0xEB0D1B35), d.dialogBg)
         assertEquals(listOf(Color(0xCCBAE6FD), Color(0x447DD3FC), Color(0x88A855F7)), d.dialogRim)
         assertEquals(listOf(Color(0xCCBAE6FD), Color(0x227DD3FC), Color(0x77A855F7)), d.specularRim)
+        assertEquals(listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000)), d.sheen)
         assertEquals(Color.White.copy(alpha = 0.12f), d.collapsedHairline)
         assertEquals(Color.Black.copy(alpha = 0.30f), d.collapsedShadow)
     }
