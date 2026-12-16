@@ -205,7 +205,7 @@ tick):
 | G14 | `settings/SettingsSheetParts.kt` `SoftPill` (34 dp) | P3 | Drawn under 48 dp (as C5) | Noted |
 | G15 | `settings/AboutSheets.kt` `openWebPage` | P3 | Fails silently when no browser can open the link | Noted |
 | G16 | `settings/StyleCustomizerScreen.kt` `CustomizerCard` title row | P1 | Found by the 1.11 tour (`fs2.0/23a_style_customizer_surface`): at a 200 % font the preset note ("Preset default · Liquid Glass") took the whole row and squeezed the card title to one letter a line | Title and note in a `FlowRow`: the note moves under the title when they do not fit; `CustomizerLargeTextTest` — #151 |
-| X1 | `res/values*/themes.xml` launch theme | P3 | No night variant: on a phone in dark mode the launch screen flashes the light logo sky before a dark app | Night launch theme and splash, logo on its sky disc (D-121) — #155 |
+| X1 | `res/values*/themes.xml` launch theme | P3 | No night variant: on a phone in dark mode the launch screen flashes the light logo sky before a dark app | Night launch theme and splash, logo on its sky disc (D-121) — #155; from Android 13 it follows the chosen style (D-123) — #157 |
 | X2 | `res/values/strings.xml` (lint `PluralsCandidate` ×6) | — | `%d` followed by words | No change: these counts are never 1 (font families, import cap, ±10 s steps) or need no plural ("and 2 more") |
 | X3 | `favourites/FavouritesScreen.kt` segment bar (lint `UseOfNonLambdaOffsetOverload`) | P3 | Animated `offset`/`width` read in composition: the row recomposes each frame of a 300 ms slide | Noted (Step 3 performance list) |
 | X4 | lint `UseKtx` ×6, `ModifierFactoryExtensionFunction` (`NumberPadSheet.kt`) | P3 | Style warnings | Step 3 code cleanup |

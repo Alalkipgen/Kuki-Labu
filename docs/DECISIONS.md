@@ -2036,3 +2036,20 @@ docs/PLAN.md §2.
   `LegacyDynamicTest` (every preset in a palette of each mode: text at
   7:1 on canvas, mesh and glass; own-mode palettes unchanged).
   Production audit T1 and the PLAN owner question.
+- **D-123 (2026-12-17)** From Android 13 the launch screen follows the
+  chosen style. D-121 could follow only the phone's dark mode, so a
+  dark phone with a light style (the default) opened dark and turned
+  light. Android 13 lets an app ask for its next launch screen
+  (`setSplashScreenTheme`, kept by Android): whenever the style's light
+  or dark is known, the app asks for `Theme.KukiLabu.SplashDay` or
+  `SplashNight` (the same items as the values-v31 and
+  values-night-v31 launch themes), and keeps the same answer in a
+  small preferences file (`launch_look`), read at start so the window
+  behind the splash and the bar icons match it from the first frame.
+  Legacy Dynamic colour follows the phone, so it asks for the phone's
+  own again. Neither the answer nor Android's copy is backed up, so
+  they cannot part on a new phone. A change shows from the next start;
+  before Android 13 nothing changes. Tests: `LaunchThemeBarsTest`
+  (the two styles match the launch themes; which look shows and which
+  is asked for), `LaunchLookTest` (device, API 33+: dark style, light
+  style, Dynamic). Owner request after D-121.
