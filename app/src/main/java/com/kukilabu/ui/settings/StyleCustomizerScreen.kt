@@ -647,6 +647,7 @@ private fun SurfaceTabContent(
     // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
     CustomizerCard(
         title = stringResource(R.string.customizer_card_border_weight),
+        caption = stringResource(R.string.customizer_card_border_weight_scope),
         presetChoice = PresetChoice(overrides.cardBorderWeight == null) { onUpdate { it.copy(cardBorderWeight = null) } },
     ) {
         FlowRow(
@@ -885,7 +886,10 @@ private fun SlidersAndLayoutTabContent(
     }
 
     // 2. List Density
-    CustomizerCard(title = stringResource(R.string.customizer_list_density)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_list_density),
+        caption = stringResource(R.string.customizer_hymn_lists_scope),
+    ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1201,6 +1205,7 @@ private fun IconsTabContent(
 
     CustomizerCard(
         title = stringResource(R.string.customizer_number_badge_style),
+        caption = stringResource(R.string.customizer_hymn_lists_scope),
         presetChoice = PresetChoice(overrides.badgeStyle == null) { onUpdate { it.copy(badgeStyle = null) } },
     ) {
         BadgeStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
@@ -1751,6 +1756,7 @@ private fun CustomizerCard(
     title: String,
     selectableGroup: Boolean = true,
     presetChoice: PresetChoice? = null,
+    caption: String? = null,
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -1789,6 +1795,14 @@ private fun CustomizerCard(
                         modifier = Modifier.weight(1f),
                     )
                     if (presetChoice != null) PresetChoiceAction(presetChoice)
+                }
+                // Where the choice shows, when that is more than the cards.
+                if (caption != null) {
+                    Text(
+                        text = caption,
+                        style = AppType.supporting,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 Spacer(Modifier.height(10.dp))
                 content()
