@@ -32,7 +32,8 @@ import org.junit.runner.RunWith
  * Settings › App text size: at 130 % the app's text is as tall as it
  * would be with the phone's font size 1.3 times larger — also in a
  * dialog, a window of its own, and never twice where it is applied
- * twice — while the lyrics (sized with lyricsSp) keep their size.
+ * twice — while the lyrics (sized with lyricsSp) keep their size; with
+ * the phone's own font size it stops at twice the standard size.
  */
 @RunWith(AndroidJUnit4::class)
 class AppTextScaleTest {
@@ -81,6 +82,33 @@ class AppTextScaleTest {
         assertEquals(lyrics, height(LYRICS), 0.5f)
     }
 
+    /**
+     * On a phone already at 180 % or 200 %, App text size 130 % takes the
+     * app's text only as far as the phone's largest size (200 %).
+     */
+    @Test
+    fun appTextStopsAtTwiceTheStandardSize() {
+        composeRule.setContent {
+            val phone = LocalDensity.current
+            Column {
+                CompositionLocalProvider(LocalDensity provides Density(phone.density, 2f)) {
+                    Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(PHONE_200))
+                }
+                for ((tag, fontScale) in listOf(APP_180 to 1.8f, APP_200 to 2f)) {
+                    CompositionLocalProvider(LocalDensity provides Density(phone.density, fontScale)) {
+                        KukiLabuTheme(uiStyle = UiStyle.LIQUID_GLASS, choice = ThemeChoice.LIGHT, systemDark = false, appTextScale = 1.3f) {
+                            Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(tag))
+                        }
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        val phone200 = height(PHONE_200)
+        assertEquals(phone200, height(APP_180), 0.5f)
+        assertEquals(phone200, height(APP_200), 0.5f)
+    }
+
     /** A text's height in dp. */
     private fun height(tag: String): Float {
         val px = composeRule.onNodeWithTag(tag).fetchSemanticsNode().size.height
@@ -94,5 +122,8 @@ class AppTextScaleTest {
         const val NESTED = "nested"
         const val DIALOG = "dialog"
         const val PHONE_130 = "phone130"
+        const val PHONE_200 = "phone200"
+        const val APP_180 = "app180"
+        const val APP_200 = "app200"
     }
 }

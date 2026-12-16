@@ -1990,3 +1990,15 @@ docs/PLAN.md §2.
   proven in the build job without an emulator by
   `tool/test_connected_tests.py` (fake Gradle and adb). Production
   audit F2 and the hung-run owner question.
+- **D-120 (2026-12-17)** App text size stops at twice the standard
+  size. On top of the phone's own font size it is lowered so the two
+  together stay within 200 % (Android's largest font size; above it
+  Compose grows text in a straight line, so at 200 % × 130 % a 32 sp
+  heading drew about 83 dp tall). It never goes below 100 %, so a phone
+  already at 200 % or more keeps its own size, and 90 % always applies.
+  The cap lives in the one place the size is applied
+  (`ProvideAppTextScale`); the lyrics are unaffected. The Settings
+  caption says so. Tests: `AppTextScaleCapTest` (JVM), and
+  `AppTextScaleTest` (device: at 180 % and 200 % the app's text at
+  130 % is as tall as the phone's 200 %). Production audit owner
+  question.
