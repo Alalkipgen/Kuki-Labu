@@ -25,6 +25,12 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Navigation buttons on Android 7:** with a light style the back,
+  home and recent buttons were white on a light page and hard to see;
+  the bar now keeps a dark shade behind them, on the splash too.
+- **Predictive back on Android 13–15:** the Back gesture now shows where
+  it goes — the screen before slides back with your finger, as on
+  Android 16.
 - **Sliders with TalkBack:** the text size, auto-scroll time and blur
   sliders are read out with their value as shown ("22 sp", "4:30")
   instead of a percentage, and the lyrics page's text size slider now

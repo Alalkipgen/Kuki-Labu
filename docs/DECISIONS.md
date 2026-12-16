@@ -1929,3 +1929,25 @@ docs/PLAN.md §2.
   spacing, and its sheet staying open while it saves 130 %),
   `ReaderSheetsLargeTextTest` (device: at twice the text size the
   verse sheet's and More sheet's Copy can be scrolled to and used).
+- **D-115 (2026-12-16)** Navigation buttons stay readable on Android
+  7.x (production audit). Android 7.0–7.1 (API 24–25) can only draw
+  white navigation buttons; the app's light styles passed a transparent
+  scrim for that case, so the 3-button bar was white on a light page.
+  Over a light style the bar now keeps AndroidX's default dark scrim
+  (`#801B1B1B`) on API 24–25; Android 8 and later still get a clear bar
+  with dark buttons, and dark styles are unchanged. The launch theme
+  follows: before API 27 (where a theme cannot ask for dark navigation
+  buttons) its navigation bar is black, and `values-v27` puts it on the
+  sky with dark buttons as before (D-66's splash, otherwise unchanged).
+  Test: `SystemBarsTest` (device, runs on API 24 and 36: the scrim, or
+  dark buttons, over a light style), `LaunchThemeBarsTest` (unit).
+- **D-116 (2026-12-16)** Predictive back on Android 13–15 as well
+  (production audit): the manifest sets
+  `android:enableOnBackInvokedCallback="true"`. Android 16 already does
+  this for an app targeting it, which is where the NavHost's predictive
+  transitions ran until now: the Back gesture drags the lyrics page,
+  Theme or Customize back with the finger, and Back from the Library
+  previews the home screen. Back handlers that must catch Back first
+  (unapplied Customizer changes, an open setlist in Saved) keep working
+  through the same dispatcher.
+  Test: `PredictiveBackManifestTest` (unit: the manifest opts in).

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- The app's window theme once it is running; Compose draws every screen. -->
     <style name="Theme.KukiLabu" parent="@android:style/Theme.Material.NoActionBar" />
 
@@ -9,9 +9,11 @@
     <style name="Theme.KukiLabu.Starting">
         <item name="android:windowBackground">@drawable/splash</item>
         <item name="android:statusBarColor">@color/ic_launcher_background</item>
-        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
-        <!-- Dark bar icons on the light splash. -->
+        <!-- Android 7.0–8.0 cannot draw dark navigation buttons from a
+             theme, so the bar stays black behind their white ones here;
+             values-v27 puts it on the sky with dark buttons. -->
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <!-- Dark status bar icons on the light splash. -->
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>
 </resources>

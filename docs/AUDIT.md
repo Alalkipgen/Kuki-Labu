@@ -137,6 +137,10 @@ tick):
 | C3 | `settings/StyleCustomizerScreen.kt` blur slider | P3 | Bubble text built as `"…dp"` in code | `customizer_blur_value` string — #142 |
 | C4 | `components/HymnComponents.kt` `HymnListRow`, `StyledBookTagChip` | P3 | Dead code (no callers since the card rows) | Removed — #142. `AppType.tagLabel` and `StyleShapes.bookTag` are now used only by tests → Step 3 cleanup |
 | C5 | `components/HymnComponents.kt` `StyledCircleButton` (34 dp), reader top bar (46 dp) | P3 | Drawn under 48 dp; relies on Compose's minimum touch target | Noted; checked again in 1.7 |
+| A1 | `MainActivity.kt` `enableEdgeToEdge` (light styles), `res/values/themes.xml` launch theme | P1 | On Android 7.x (API 24–25) the 3-button navigation bar was transparent with white buttons over light styles, and the launch theme put white buttons on the light sky before API 27 | Dark scrim before API 26, black launch bar before API 27 (`values-v27` keeps the sky); `SystemBarsTest` (device), `LaunchThemeBarsTest`; D-115 — audit-shell PR |
+| A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — audit-shell PR |
+| A3 | `MainActivity.kt` `pendingDeepLink` | P3 | A shortcut's deep link is lost if the activity is recreated before the first-launch import finishes (the intent is replaced so it is not handled twice) | Noted: rare (shortcut + rotation during the first import) |
+| A4 | `AppNav.kt` `DockTabRow` | P3 | Tapping the tab you are on does nothing (many apps scroll that list to the top) | Noted for the Step 3 UX list |
 
 ## Step 2 — Everything else (core, data, security, build)
 
