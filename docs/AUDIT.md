@@ -88,10 +88,13 @@ read in context):
 **Scan results** (each hit is read in context in its area):
 
 - S1 Hard-coded text: `share/LyricCardRenderer.kt` background labels
-  ("Ocean", "Midnight", …) — check in 1.8 whether a user sees them.
+  ("Ocean", "Midnight", …) — a user sees them; moved to strings in 1.8
+  (K1). 1.9 found the same in the theme, font and Customizer option
+  names (G6).
 - S2 `collectAsState` without lifecycle: `LibraryScreen.kt` (books,
   history keys, one more), `NumberPadSheet.kt` — 1.4.
-- S3 `LaunchedEffect(Unit)`: `SettingsScreen.kt` dialog focus — 1.9.
+- S3 `LaunchedEffect(Unit)`: `SettingsScreen.kt` dialog focus — 1.9: the
+  right pattern for a dialog that opens once (G5).
 - S4 Lazy lists without `key`: only `ReaderScreen.kt` (banner, header,
   verses). First read as harmless (a fixed list per hymn), but focus
   mode removes the setlist banner above the verses — keyed in 1.7 (R1).
@@ -112,16 +115,16 @@ tick):
 - [x] 1.4 Library (L1–L4, #144) — `LibraryScreen.kt`, `NumberPadSheet.kt`
 - [x] 1.5 Search (Q1–Q4, #145) — `SearchScreen.kt`
 - [x] 1.6 Saved (V1–V8, #146) — `FavouritesScreen.kt`, `SetlistsScreen.kt`
-- [~] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
+- [x] 1.7 Reader (R1–R16, #147) — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
       `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
       `LyricsHeaderPicker`
-- [ ] 1.8 Lyric cards — `ui/share/*`
-- [ ] 1.9 Settings — `SettingsScreen`, `SettingsSheetParts`,
+- [~] 1.8 Lyric cards (K1–K6) — `ui/share/*`
+- [~] 1.9 Settings (G1–G15) — `SettingsScreen`, `SettingsSheetParts`,
       `ReadingSettingsSheets`, `StyleCustomizerScreen`,
       `LayoutSketches`, `MiniPreview`, `PresetDefaults`,
       `AboutSheets`, `AppUpdateSheet`
-- [ ] 1.10 Resources — `strings.xml`, `themes.xml`, `colors.xml`,
+- [~] 1.10 Resources (X1–X5; nothing to fix) — `strings.xml`, `themes.xml`, `colors.xml`,
       `res/xml`, launcher icons
 - [ ] 1.11 Verification — full CI, screenshot tour at fs 1.0 and 2.0
       (default options and `cards pills compact text130`), pictures
@@ -158,12 +161,12 @@ tick):
 | V6 | `favourites/FavouritesScreen.kt` `FavouritesTip` close | P2 | A plain `clickable` Box of 40 dp (not a Material button, so no 48 dp minimum) | 48 dp — #146 |
 | V7 | `favourites/FavouritesScreen.kt`, `setlists/SetlistsScreen.kt` Undo | P3 | The Undo snackbar is `remember` state: rotating during its 4 s drops the offer (the change itself is kept) | Noted (same as Library / Reader) |
 | V8 | `setlists/SetlistsScreen.kt` writes | P3 | Writes run in the composable's scope: leaving the setlist the instant after a tap could cancel the write | Noted for Step 2 (move setlist writes behind a ViewModel / app scope) |
-| R1 | `reader/ReaderScreen.kt` lyrics `LazyColumn` | P1 | Items had index keys: in a setlist, focus mode removes the banner above the lyrics and the list kept its index, so the page jumped one verse ahead | Every item keyed (`setlist_banner`, `header`, `verse/n`, `setlist_next`); `ReaderFocusKeepsPlaceTest` — audit-reader PR |
-| R2 | `AppNav.kt` hymn taps, ← on the reader, Theme and Customizer | P1 | A quick double tap on ← popped the Library too (blank window); a double tap on a hymn opened two readers | `rememberWhenResumed`: a navigation runs only while its screen is resumed (reader → next hymn in a setlist is left as is); `NavDoubleTapTest` — audit-reader PR |
-| R3 | `reader/ReaderScreen.kt` lyric card Share image | P2 | A full disk or out-of-memory while drawing the 1080 px card crashed the app | Caught (cancellation rethrown) → "Couldn't make the image. Try again." snackbar — audit-reader PR |
-| R4 | `reader/ReaderScreen.kt` finished-setlist card | P3 | "Name · n hymns" joined in code | `reader_setlist_finished_meta` string — audit-reader PR |
-| R5 | `reader/ReaderSheets.kt` `ReaderSheet` close | P3 | A double tap on Share / Copy in the verse sheet ran the action twice while the sheet was closing | `closing` flag: the first tap wins — audit-reader PR |
-| R6 | `reader/ReaderScreen.kt` `ReaderUnavailable` | P3 | "Loading…" flashed for a frame as each hymn slid in | Shown only after 400 ms — audit-reader PR |
+| R1 | `reader/ReaderScreen.kt` lyrics `LazyColumn` | P1 | Items had index keys: in a setlist, focus mode removes the banner above the lyrics and the list kept its index, so the page jumped one verse ahead | Every item keyed (`setlist_banner`, `header`, `verse/n`, `setlist_next`); `ReaderFocusKeepsPlaceTest` — #147 |
+| R2 | `AppNav.kt` hymn taps, ← on the reader, Theme and Customizer | P1 | A quick double tap on ← popped the Library too (blank window); a double tap on a hymn opened two readers | `rememberWhenResumed`: a navigation runs only while its screen is resumed (reader → next hymn in a setlist is left as is); `NavDoubleTapTest` — #147 |
+| R3 | `reader/ReaderScreen.kt` lyric card Share image | P2 | A full disk or out-of-memory while drawing the 1080 px card crashed the app | Caught (cancellation rethrown) → "Couldn't make the image. Try again." snackbar — #147 |
+| R4 | `reader/ReaderScreen.kt` finished-setlist card | P3 | "Name · n hymns" joined in code | `reader_setlist_finished_meta` string — #147 |
+| R5 | `reader/ReaderSheets.kt` `ReaderSheet` close | P3 | A double tap on Share / Copy in the verse sheet ran the action twice while the sheet was closing | `closing` flag: the first tap wins — #147 |
+| R6 | `reader/ReaderScreen.kt` `ReaderUnavailable` | P3 | "Loading…" flashed for a frame as each hymn slid in | Shown only after 400 ms — #147 |
 | R7 | `reader/ReaderScreen.kt` `ReaderLoad.Failed` | P3 | Shows the raw exception message to the user | Noted for Step 2 (map to a plain message, log the detail) |
 | R8 | `reader/ReaderShareSheets.kt` Add to setlist | P3 | Says "Added" even when the hymn is already in that setlist | Noted (the repository keeps one copy, so no data harm) |
 | R9 | `reader/ReaderDock.kt` `DockCircleButton` (44 dp), `StepPill` (38 dp), setlist banner Exit (36 dp), chorus fold (44 dp) | P3 | Drawn under 48 dp (as C5); Compose widens pointer targets where there is room | Noted |
@@ -174,6 +177,32 @@ tick):
 | R14 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | One fixed file name: a second share within seconds overwrites the image the first target may still be reading | Noted |
 | R15 | `reader/ReaderScreen.kt` focus mode, open sheets | P3 | `remember` state: rotating leaves focus mode and closes a sheet | Noted (as V7) |
 | R16 | `reader/ReaderSheets.kt` | P3 | `rememberModalBottomSheetState` is deprecated in the current Material 3 | Step 2 build-warning sweep |
+| K1 | `share/LyricCardRenderer.kt` `LyricCardStyle` | P3 | The eight colour names ("Ocean" … "Neon") were English literals shown in the sheet, its preview description and TalkBack | `@StringRes nameRes` per colour (`lyric_card_colour_*`); `LyricCardLayoutTest`, `LyricCardSheetTest` — audit-cards PR |
+| K2 | `reader/ReaderShareSheets.kt` section chips | P2 | 40 dp tall custom `selectable` boxes (no Material minimum) | 48 dp; `LyricCardSheetTest.sectionChipsAreFullTouchTargets` — audit-cards PR |
+| K3 | `reader/ReaderShareSheets.kt` size chips | P3 | TalkBack label "4:5 Post" joined in code | `lyric_card_size_option` string — audit-cards PR |
+| K4 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | `Bitmap.compress` returning false was ignored, so a broken file could be shared | Throws `IOException` → the R3 message — audit-cards PR |
+| K5 | `share/LyricCardRenderer.kt` wordmark | P3 | "Kuki Labu" drawn from a literal | Noted: the brand name, the same in every language |
+| K6 | `reader/ReaderShareSheets.kt` `LyricCardPreview` | P3 | A failed preview render (out of memory on `Dispatchers.Default`) is not caught | Noted: the preview bitmap is small (scaled to the 318 dp box) |
+| G1 | `settings/SettingsScreen.kt` `CustomTextSizeDialog` (Settings and the reader) | P2 | The field opened with the cursor before "22": a first digit made three digits and was silently ignored (the field takes two) | Size selected on open, so typing replaces it; `rememberSaveable` keeps the typing on rotation; `CustomTextSizeDialogTest` — audit-cards PR |
+| G2 | `settings/SettingsScreen.kt` About | P3 | `books()` (a new Room flow) was called on every recomposition | Flow remembered (as L2) — audit-cards PR |
+| G3 | `settings/StyleCustomizerScreen.kt` corner tiles | P3 | "12dp" built in code | `customizer_corner_value` string — audit-cards PR |
+| G4 | `settings/AppUpdateSheet.kt` `UpdateLink` | P3 | 44 dp tall custom clickable | 48 dp — audit-cards PR |
+| G5 | `settings/SettingsScreen.kt` dialog focus (scan S3) | — | `LaunchedEffect(Unit) { focus.requestFocus() }` | No change: right for a dialog that opens once |
+| G6 | `data/prefs/SettingsStore.kt` `UiStyle`, `FontPreset`; `domain/UiVariantModels.kt` option enums | P3 | About 80 option names and subtitles shown in Settings, Theme and the Customizer are English literals in data / domain code (against "every UI string in strings.xml") | Step 3: map each enum to `@StringRes` in `ui/` (font family names stay literal) |
+| G7 | `settings/*` writes | P2 | Every settings write is `scope.launch { store.setX() }` in a composable scope with no error handling: a DataStore `IOException` crashes the app, and leaving the screen can cancel a write | Step 2 (settings write path, with V8) |
+| G8 | `settings/SettingsScreen.kt` version | P3 | The "unknown" version fallback is an English literal | Noted (Step 3 strings sweep) |
+| G9 | `settings/*` popups, Customizer discard dialog | P3 | `remember` state: rotating closes an open sheet or dialog | Noted (as R15) |
+| G10 | `settings/AppUpdateSheet.kt` download | P3 | The download lives in the sheet's scope: rotating or leaving Settings cancels it without a word | Step 2 (`AppUpdater`) |
+| G11 | `settings/AppUpdateSheet.kt` errors and links | P3 | Shows `Error.message` / `Failed.message` from the updater as is, and opens `releasePageUrl` taken from the network | Step 2: check the messages are user text and the URL is on github.com |
+| G12 | `settings/AboutSheets.kt` `AboutSheet` | P3 | Seeds the first open book by writing state during composition | Noted: one extra recomposition, guarded by `seeded` |
+| G13 | `settings/AboutSheets.kt` `LicenceBody` | P3 | A failed read of a bundled licence leaves the spinner up | Noted (bundled raw resource) |
+| G14 | `settings/SettingsSheetParts.kt` `SoftPill` (34 dp) | P3 | Drawn under 48 dp (as C5) | Noted |
+| G15 | `settings/AboutSheets.kt` `openWebPage` | P3 | Fails silently when no browser can open the link | Noted |
+| X1 | `res/values*/themes.xml` launch theme | P3 | No night variant: on a phone in dark mode the launch screen flashes the light logo sky before a dark app | Owner question (below) |
+| X2 | `res/values/strings.xml` (lint `PluralsCandidate` ×6) | — | `%d` followed by words | No change: these counts are never 1 (font families, import cap, ±10 s steps) or need no plural ("and 2 more") |
+| X3 | `favourites/FavouritesScreen.kt` segment bar (lint `UseOfNonLambdaOffsetOverload`) | P3 | Animated `offset`/`width` read in composition: the row recomposes each frame of a 300 ms slide | Noted (Step 3 performance list) |
+| X4 | lint `UseKtx` ×6, `ModifierFactoryExtensionFunction` (`NumberPadSheet.kt`) | P3 | Style warnings | Step 3 code cleanup |
+| X5 | lint `OldTargetApi`, `InlinedApi` (`AppUpdater`), `ChromeOsAbiSupport`, version updates | — | Build-level warnings | Step 2 |
 
 ## Step 2 — Everything else (core, data, security, build)
 
@@ -220,3 +249,8 @@ Burmese summary goes to the owner in chat.
 - ~~**Local Android SDK.**~~ Answered 2026-12-17: the owner asked for
   the JDK and Android SDK to be installed; local Gradle runs first, CI
   stays the merge gate.
+- **Launch screen in dark mode (X1).** The launch theme always shows
+  the light logo sky (#F2F0FF), so a phone in dark mode flashes light
+  before a dark style appears. Add a dark launch background in
+  `values-night` (and `values-night-v31` for the system splash), or
+  keep the brand sky everywhere?

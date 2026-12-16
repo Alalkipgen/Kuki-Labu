@@ -56,10 +56,8 @@ class LyricCardLayoutTest {
     }
 
     @Test
-    fun `all eight colours are offered`() {
-        assertEquals(
-            listOf("Ocean", "Midnight", "Emerald", "Sunset", "Rose", "Velvet", "Parchment", "Neon"),
-            LyricCardStyle.entries.map { it.label },
-        )
+    fun `all eight colours are offered, each with its own name`() {
+        assertEquals(8, LyricCardStyle.entries.size)
+        assertEquals(8, LyricCardStyle.entries.map { it.nameRes }.distinct().size)
     }
 }

@@ -25,6 +25,13 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Custom text size:** the size in the box is now selected when it
+  opens, so typing a new size replaces it. Before, the first digit was
+  silently ignored because the cursor sat in front of the old size.
+- **Lyric card:** the section chips (Verse 1, Chorus …) are full 48 dp
+  touch targets.
+- **App updates:** the "View release on GitHub" links are full 48 dp
+  touch targets.
 - **Focus mode in a setlist:** turning focus mode on no longer jumps
   the lyrics one verse ahead; the verse you are reading stays put.
 - **Quick double taps:** tapping ← twice no longer leaves a blank

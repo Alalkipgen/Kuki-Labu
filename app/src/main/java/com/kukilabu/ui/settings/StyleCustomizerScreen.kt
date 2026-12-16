@@ -579,7 +579,7 @@ private fun SurfaceTabContent(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "${corner.radiusDp}dp",
+                                text = stringResource(R.string.customizer_corner_value, corner.radiusDp),
                                 style = AppType.smallLabel,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
