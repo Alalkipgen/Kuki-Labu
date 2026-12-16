@@ -367,7 +367,7 @@ fun Modifier.applyGlassOrStyleSurface(
     return when (style.surfaceKind) {
         SurfaceKind.GLASS -> {
             val specularRim = Brush.linearGradient(colors = style.decor.specularRim)
-            val sheen = Brush.verticalGradient(colors = glassSheenColors(style.isDark))
+            val sheen = Brush.verticalGradient(colors = style.decor.sheen)
             this
                 .clip(shape)
                 .then(
@@ -446,14 +446,6 @@ fun Modifier.applyGlassOrStyleSurface(
     }
 }
 
-/** The glass sheen, top to bottom, painted over the frosted fill. */
-internal fun glassSheenColors(isDark: Boolean): List<Color> =
-    if (isDark) {
-        listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
-    } else {
-        listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
-    }
-
 /**
  * Glass's frosted colour, the tint over the canvas: what the blur shows
  * behind the sheen, and the solid scrim glass paints where the blur is
@@ -468,8 +460,56 @@ internal fun AppStyleSpec.glassFrostedColor(): Color = glassTint.compositeOver(c
  */
 internal fun AppStyleSpec.frostedGlassColors(): List<Color> {
     val frosted = glassFrostedColor()
-    return listOf(frosted) + glassSheenColors(isDark).map { it.compositeOver(frosted) }
+    return listOf(frosted) + decor.sheen.map { it.compositeOver(frosted) }
 }
+
+/**
+ * The Glass Pill dock style on this theme. A glass theme keeps its own
+ * tint; any other dock is tinted with its own nav colour (as opaque as
+ * Liquid Glass's range allows), and each sheen stop is kept faint enough
+ * that both tab colours still read at 4.5:1 on it.
+ */
+internal fun AppStyleSpec.glassPillDock(): AppStyleSpec {
+    val tint = if (glassTint != Color.Transparent) glassTint else navBg.copy(alpha = navBg.alpha.coerceIn(GLASS_TINT_MIN, GLASS_TINT_MAX))
+    val glass = copy(surfaceKind = SurfaceKind.GLASS, glassTint = tint)
+    val frosted = glass.glassFrostedColor()
+    // Bento's selected tab is drawn on its own gradient, not on the dock.
+    val checkActive = surfaceKind != SurfaceKind.BENTO
+    fun reads(dock: Color): Boolean {
+        if (contrastRatio(navInactiveTint.compositeOver(dock), dock) < 4.5f) return false
+        if (!checkActive) return true
+        val pill = navActiveBg.compositeOver(dock)
+        return contrastRatio(navActiveTint.compositeOver(pill), pill) >= 4.5f
+    }
+    val sheen = decor.sheen.map { stop -> fadeUntil(stop) { reads(it.compositeOver(frosted)) } }
+    return glass.copy(decor = decor.copy(sheen = sheen))
+}
+
+/**
+ * This glass spec with each glow of its mesh faded just enough that text
+ * on glass still reads over it: with the blur on, glass shows the mesh
+ * under its tint, so body text must keep 7:1 and secondary text 4.5:1 on
+ * every colour the glass shows over every part of the mesh.
+ */
+internal fun AppStyleSpec.withReadableMesh(): AppStyleSpec {
+    fun reads(under: Color) = copy(canvasBg = under).frostedGlassColors().all { glass ->
+        contrastRatio(colors.onSurface.compositeOver(glass), glass) >= 7f &&
+            contrastRatio(colors.onSurfaceVariant.compositeOver(glass), glass) >= 4.5f
+    }
+    val orbs = decor.meshOrbs.map { orb -> fadeUntil(orb) { glow -> decor.meshBase.all { reads(glow.compositeOver(it)) } } }
+    return copy(decor = decor.copy(meshOrbs = orbs))
+}
+
+/** [color] made more transparent, one step at a time, until [ok] holds (or it is clear). */
+private fun fadeUntil(color: Color, ok: (Color) -> Boolean): Color {
+    var alpha = color.alpha
+    while (alpha > 0f && !ok(color.copy(alpha = alpha))) alpha = (alpha - 1f / 255f).coerceAtLeast(0f)
+    return color.copy(alpha = alpha)
+}
+
+/** The opacity range of Liquid Glass's tints, used when a tint is taken from a theme's own colour. */
+internal const val GLASS_TINT_MIN = 0.47f
+internal const val GLASS_TINT_MAX = 0.80f
 
 /** The Hymn of the Day card's text and arrow colours. */
 internal data class HeroInk(val title: Color, val subtitle: Color, val arrowBg: Color, val arrowTint: Color)

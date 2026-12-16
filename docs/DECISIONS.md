@@ -1753,3 +1753,19 @@ docs/PLAN.md §2.
   and Sakura sheets closer to their canvas, the card style taking each
   theme's palette, and sheet and dialog text at 4.5:1 or better on
   every glass look.
+- **D-106 (2026-12-16)** The Liquid Glass card style and the Glass Pill dock take the theme's colours.
+  The card style tinted every theme's glass with Liquid Glass's white or
+  Spatial's navy, drew a sky-blue border on dark themes, and swapped a
+  plain backdrop for the blue Liquid mesh (or the Spatial aurora). Now
+  glass themes keep their own glass; on other themes the tint is the
+  theme's card colour at Liquid Glass's 47–80% opacity, the dark border
+  is the accent, and a plain backdrop becomes a mesh of the theme's
+  canvas with accent glows, each glow faded just enough that body text
+  keeps 7:1 and secondary text 4.5:1 through the glass. The Glass Pill
+  dock is tinted with the theme's own nav colour (glass themes keep
+  theirs), and each sheen stop is faded just enough that both tab
+  colours keep 4.5:1. A Customizer tile outline now also reads on a
+  glass card's frosted tint.
+  Test: `PaletteGlassTest` checks glass themes unchanged, the card
+  style's tint and mesh from the theme, text over every part of the
+  mesh, and both tab colours on the Glass Pill dock of every theme.
