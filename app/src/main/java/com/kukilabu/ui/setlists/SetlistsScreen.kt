@@ -1,5 +1,8 @@
 package com.kukilabu.ui.setlists
 
+import androidx.compose.foundation.layout.fillMaxSize
+import com.kukilabu.ui.components.UndoSnackbar
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Intent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
@@ -124,11 +127,12 @@ fun SetlistsContent(
     val setlists by remember(container) { container.repository.setlists() }
         .collectAsStateWithLifecycle<List<Setlist>?>(initialValue = null)
     val scope = rememberCoroutineScope()
-    var creating by remember { mutableStateOf(false) }
-    var newName by remember { mutableStateOf("") }
-    var importing by remember { mutableStateOf(false) }
-    var importText by remember { mutableStateOf("") }
-    var importMessage by remember { mutableStateOf<String?>(null) }
+    // Dialogs and what is typed in them survive rotation.
+    var creating by rememberSaveable { mutableStateOf(false) }
+    var newName by rememberSaveable { mutableStateOf("") }
+    var importing by rememberSaveable { mutableStateOf(false) }
+    var importText by rememberSaveable { mutableStateOf("") }
+    var importResult by remember { mutableStateOf<SetlistImportResult?>(null) }
 
     LazyColumn(
         modifier = modifier.fadeBottom(LocalDockInset.current + 46.dp),
@@ -199,14 +203,6 @@ fun SetlistsContent(
     }
 
     if (importing) {
-        // Hoisted as resources, not read off the context in the click
-        // handler: stringResource follows the current configuration.
-        val importFailedMessage = stringResource(R.string.setlist_import_failed)
-        val importTooLargeMessage = stringResource(
-            R.string.setlist_import_too_large,
-            SetlistShare.MAX_ENTRIES,
-        )
-        val importResultFormat = stringResource(R.string.setlist_import_result)
         AppDialog(
             title = stringResource(R.string.setlist_import_title),
             dismissLabel = stringResource(R.string.jump_cancel),
@@ -216,17 +212,7 @@ fun SetlistsContent(
                 val pasted = importText
                 importing = false
                 importText = ""
-                scope.launch {
-                    importMessage = when (val result = container.repository.importSetlist(pasted)) {
-                        SetlistImportResult.NotASetlist -> importFailedMessage
-                        SetlistImportResult.TooLarge -> importTooLargeMessage
-                        is SetlistImportResult.Imported -> importResultFormat.format(
-                            result.import.name,
-                            result.import.added,
-                            result.import.unknown.size,
-                        )
-                    }
-                }
+                scope.launch { importResult = container.repository.importSetlist(pasted) }
             },
             onDismiss = { importing = false },
         ) {
@@ -239,13 +225,27 @@ fun SetlistsContent(
         }
     }
 
-    importMessage?.let { message ->
+    importResult?.let { result ->
+        // Formatted here, not in the click handler, so the counts get their plural forms.
+        val message = when (result) {
+            SetlistImportResult.NotASetlist -> stringResource(R.string.setlist_import_failed)
+            SetlistImportResult.TooLarge -> stringResource(R.string.setlist_import_too_large, SetlistShare.MAX_ENTRIES)
+            is SetlistImportResult.Imported -> {
+                val added = pluralStringResource(R.plurals.setlist_import_added, result.import.added, result.import.added)
+                val unknown = result.import.unknown.size
+                if (unknown == 0) {
+                    stringResource(R.string.setlist_import_result, result.import.name, added)
+                } else {
+                    stringResource(R.string.setlist_import_result_unknown, result.import.name, added, unknown)
+                }
+            }
+        }
         AppDialog(
             title = stringResource(R.string.setlist_import_title),
             body = message,
             confirmLabel = stringResource(R.string.setlist_import_ok),
-            onConfirm = { importMessage = null },
-            onDismiss = { importMessage = null },
+            onConfirm = { importResult = null },
+            onDismiss = { importResult = null },
         )
     }
 }
@@ -357,9 +357,11 @@ fun SetlistDetailContent(
     var rows by remember(setlistId) { mutableStateOf<List<EntryRow>?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var renaming by remember { mutableStateOf(false) }
-    var nameText by remember { mutableStateOf("") }
-    var confirmingDelete by remember { mutableStateOf(false) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
+    var nameText by rememberSaveable { mutableStateOf("") }
+    var confirmingDelete by rememberSaveable { mutableStateOf(false) }
+    // The last hymn taken out, for Undo: it goes back where it was.
+    var removed by remember(setlistId) { mutableStateOf<RemovedEntry?>(null) }
     val leave by rememberUpdatedState(onBack)
 
     LaunchedEffect(keys) { keys?.let { rows = repository.entryRows(it) } }
@@ -450,152 +452,173 @@ fun SetlistDetailContent(
     // Opaque under the lifted row, so glass panels don't show rows through.
     val liftedFill = LocalAppStyle.current.canvasBg
 
-    LazyColumn(
-        modifier = modifier.fadeBottom(LocalDockInset.current + 46.dp),
-        state = listState,
-        contentPadding = listPadding(top = 4.dp),
-    ) {
-        item(key = "back") {
-            Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Button, onClick = onBack)
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = LocalAppIcons.current.arrowBack,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.setlists_all),
-                    style = AppType.button,
-                    color = accent,
-                )
-            }
-        }
-        item(key = "head") {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 6.dp, top = 8.dp, bottom = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = setlist?.name.orEmpty(),
-                        style = AppType.title,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.semantics { heading() },
+    Box(modifier) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().fadeBottom(LocalDockInset.current + 46.dp),
+            state = listState,
+            contentPadding = listPadding(top = 4.dp),
+        ) {
+            item(key = "back") {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(role = Role.Button, onClick = onBack)
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = LocalAppIcons.current.arrowBack,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(20.dp),
                     )
-                    val count = keys?.size ?: setlist?.entryCount ?: 0
+                    Spacer(Modifier.width(6.dp))
                     Text(
-                        text = pluralStringResource(R.plurals.setlist_hymn_count, count, count),
-                        style = AppType.supporting,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                if (firstPlayable != null) {
-                    Spacer(Modifier.width(12.dp))
-                    ActionPill(
-                        text = stringResource(R.string.setlist_play),
-                        onClick = { onPlayEntry(firstPlayable.bookId, firstPlayable.number) },
-                        icon = Icons.Filled.PlayArrow,
-                        kind = PillKind.PRIMARY,
+                        text = stringResource(R.string.setlists_all),
+                        style = AppType.button,
+                        color = accent,
                     )
                 }
             }
-        }
-        if (loaded != null && loaded.isEmpty()) {
-            item(key = "empty") {
-                Text(
-                    text = stringResource(R.string.setlist_entries_empty),
-                    style = AppType.body,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 8.dp),
-                )
-            }
-        }
-        val entries = loaded.orEmpty()
-        itemsIndexed(entries, key = { _, row -> entryItemKey(row.key) }) { index, row ->
-            val lifted = draggedKey == row.key
-            SetlistEntryRow(
-                modifier = if (lifted) {
-                    Modifier
-                        .zIndex(1f)
-                        .graphicsLayer {
-                            translationY = dragTranslation(row.key)
-                            scaleX = 1.02f
-                            scaleY = 1.02f
-                        }
-                        .background(liftedFill, RoundedCornerShape(14.dp))
-                        .border(1.5.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
-                } else {
-                    Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)
-                },
-                handleModifier = Modifier.pointerInput(row.key) {
-                    detectVerticalDragGestures(
-                        onDragStart = { startDrag(row.key) },
-                        onDragEnd = { endDrag() },
-                        onDragCancel = { endDrag() },
-                    ) { change, dy ->
-                        change.consume()
-                        dragBy(dy)
+            item(key = "head") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 6.dp, top = 8.dp, bottom = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = setlist?.name.orEmpty(),
+                            style = AppType.title,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        val count = keys?.size ?: setlist?.entryCount ?: 0
+                        Text(
+                            text = pluralStringResource(R.plurals.setlist_hymn_count, count, count),
+                            style = AppType.supporting,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                },
-                index = index,
-                row = row,
-                bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
-                position = PanelPosition.of(index, entries.size),
-                numberWidth = numberWidth,
-                isLast = index == entries.lastIndex,
-                onPlay = row.summary?.let { hymn -> { onPlayEntry(hymn.bookId, hymn.number) } },
-                onMove = { delta -> scope.launch { repository.moveInSetlist(setlistId, row.key, delta) } },
-                onRemove = { scope.launch { repository.removeFromSetlist(setlistId, row.key) } },
-            )
-        }
-        item(key = "actions") {
-            FlowRow(
-                modifier = Modifier.padding(top = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                ActionPill(
-                    text = stringResource(R.string.setlist_share),
-                    icon = LocalAppIcons.current.share,
-                    enabled = firstPlayable != null,
-                    onClick = {
-                        scope.launch {
-                            val text = repository.exportSetlist(setlistId) ?: return@launch
-                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, text)
+                    if (firstPlayable != null) {
+                        Spacer(Modifier.width(12.dp))
+                        ActionPill(
+                            text = stringResource(R.string.setlist_play),
+                            onClick = { onPlayEntry(firstPlayable.bookId, firstPlayable.number) },
+                            icon = Icons.Filled.PlayArrow,
+                            kind = PillKind.PRIMARY,
+                        )
+                    }
+                }
+            }
+            if (loaded != null && loaded.isEmpty()) {
+                item(key = "empty") {
+                    Text(
+                        text = stringResource(R.string.setlist_entries_empty),
+                        style = AppType.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 8.dp),
+                    )
+                }
+            }
+            val entries = loaded.orEmpty()
+            itemsIndexed(entries, key = { _, row -> entryItemKey(row.key) }) { index, row ->
+                val lifted = draggedKey == row.key
+                SetlistEntryRow(
+                    modifier = if (lifted) {
+                        Modifier
+                            .zIndex(1f)
+                            .graphicsLayer {
+                                translationY = dragTranslation(row.key)
+                                scaleX = 1.02f
+                                scaleY = 1.02f
                             }
-                            context.startActivity(Intent.createChooser(intent, null))
+                            .background(liftedFill, RoundedCornerShape(14.dp))
+                            .border(1.5.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+                    } else {
+                        Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)
+                    },
+                    handleModifier = Modifier.pointerInput(row.key) {
+                        detectVerticalDragGestures(
+                            onDragStart = { startDrag(row.key) },
+                            onDragEnd = { endDrag() },
+                            onDragCancel = { endDrag() },
+                        ) { change, dy ->
+                            change.consume()
+                            dragBy(dy)
                         }
                     },
-                )
-                ActionPill(
-                    text = stringResource(R.string.setlist_rename),
-                    icon = Icons.Filled.Edit,
-                    onClick = {
-                        nameText = setlist?.name.orEmpty()
-                        renaming = true
+                    index = index,
+                    row = row,
+                    bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
+                    position = PanelPosition.of(index, entries.size),
+                    numberWidth = numberWidth,
+                    isLast = index == entries.lastIndex,
+                    onPlay = row.summary?.let { hymn -> { onPlayEntry(hymn.bookId, hymn.number) } },
+                    onMove = { delta -> scope.launch { repository.moveInSetlist(setlistId, row.key, delta) } },
+                    onRemove = {
+                        removed = RemovedEntry(row.key, index)
+                        scope.launch { repository.removeFromSetlist(setlistId, row.key) }
                     },
                 )
-                ActionPill(
-                    text = stringResource(R.string.setlist_delete_short),
-                    icon = Icons.Filled.Delete,
-                    kind = PillKind.DANGER,
-                    onClick = { confirmingDelete = true },
-                )
             }
+            item(key = "actions") {
+                FlowRow(
+                    modifier = Modifier.padding(top = 18.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    ActionPill(
+                        text = stringResource(R.string.setlist_share),
+                        icon = LocalAppIcons.current.share,
+                        enabled = firstPlayable != null,
+                        onClick = {
+                            scope.launch {
+                                val text = repository.exportSetlist(setlistId) ?: return@launch
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, text)
+                                }
+                                context.startActivity(Intent.createChooser(intent, null))
+                            }
+                        },
+                    )
+                    ActionPill(
+                        text = stringResource(R.string.setlist_rename),
+                        icon = Icons.Filled.Edit,
+                        onClick = {
+                            nameText = setlist?.name.orEmpty()
+                            renaming = true
+                        },
+                    )
+                    ActionPill(
+                        text = stringResource(R.string.setlist_delete_short),
+                        icon = Icons.Filled.Delete,
+                        kind = PillKind.DANGER,
+                        onClick = { confirmingDelete = true },
+                    )
+                }
+            }
+        }
+
+        removed?.let { pending ->
+            UndoSnackbar(
+                message = stringResource(R.string.setlist_entry_removed),
+                actionLabel = stringResource(R.string.undo),
+                onAction = {
+                    scope.launch { repository.restoreToSetlist(setlistId, pending.key, pending.index) }
+                    removed = null
+                },
+                onTimeout = { removed = null },
+                key = pending.id,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = LocalDockInset.current),
+            )
         }
     }
 
@@ -638,6 +661,9 @@ fun SetlistDetailContent(
         )
     }
 }
+
+/** A hymn just taken out of the open setlist and its place in the play order; [id] restarts the Undo timer. */
+private data class RemovedEntry(val key: EntryKey, val index: Int, val id: Long = System.nanoTime())
 
 /** The LazyColumn key of a setlist row. */
 private fun entryItemKey(key: EntryKey): String = "${key.bookId}/${key.number}"

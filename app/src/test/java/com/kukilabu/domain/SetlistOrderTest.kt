@@ -37,4 +37,18 @@ class SetlistOrderTest {
         // Repeats count once.
         assertEquals(listOf("b", "a", "c", "d"), SetlistOrder.reordered(current, listOf("b", "b", "a")))
     }
+
+    @Test fun restoredPutsTheItemBackWhereItWas() {
+        assertEquals(listOf("a", "b", "c"), SetlistOrder.restored(listOf("a", "c"), "b", 1))
+        assertEquals(listOf("b", "a", "c"), SetlistOrder.restored(listOf("a", "c"), "b", 0))
+    }
+
+    @Test fun restoredClampsAnIndexPastTheEnd() {
+        assertEquals(listOf("a", "b"), SetlistOrder.restored(listOf("a"), "b", 5))
+        assertEquals(listOf("b", "a"), SetlistOrder.restored(listOf("a"), "b", -1))
+    }
+
+    @Test fun restoredNeverAddsADuplicate() {
+        assertEquals(listOf("a", "b"), SetlistOrder.restored(listOf("a", "b"), "b", 0))
+    }
 }

@@ -32,8 +32,8 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 | --- | --- | --- |
 | `tool/validate_data.py`, `test_release_rule.py`, `test_chord_rule.py`, `subset_fonts.py --check` | yes (Python 3 + fontTools) | yes |
 | Static scans (grep rules below, shellcheck, workflow lint) | yes | — |
-| `./gradlew lint test assembleDebug` | no Android SDK here (installing it means accepting the Android SDK licence for the owner — asked, not assumed) | yes |
-| Instrumented tests (API 24, 36) | no | yes (`tool/connected_tests.sh`) |
+| `./gradlew lint test assembleDebug` | yes since 2026-12-17: the owner asked for the JDK 17 and Android SDK to be installed in the sandbox (`source /data/dev-tools/env.sh`); a reset sandbox needs them again | yes |
+| Instrumented tests (API 24, 36) | compiled only (`assembleDebugAndroidTest`); no emulator here | yes (`tool/connected_tests.sh`) |
 | Screenshot tour (fs 1.0 / 1.3 / 2.0, options) | no | on demand (`screenshot-tour.yml`) |
 
 ## Step 1 — UI audit (every UI file, every line)
@@ -149,6 +149,14 @@ tick):
 | Q2 | `search/SearchScreen.kt` `SearchField` | P2 | The hint was a separate text beside the field: TalkBack read an unlabelled edit box | Hint drawn in the field's `decorationBox`, which the field's semantics merge (Compose's `CoreTextFieldSemanticsModifier` merges descendants); `SearchFieldTest` — #145 |
 | Q3 | `search/SearchScreen.kt` | P3 | The typed query is not kept across process death (ViewModel only) | Noted |
 | Q4 | `search/SearchScreen.kt` clear ✕ (38 dp), recent chip ✕ (36 dp) | P3 | Drawn under 48 dp; Compose widens a pointer target to 48 dp where there is room | Noted |
+| V1 | `setlists/SetlistsScreen.kt` entry menu › Remove | P1 | Removing a hymn from a setlist happened at once with no Undo or confirm (every other removal in the app has Undo) | Undo snackbar puts it back at its old place: `HymnRepository.restoreToSetlist`, `SetlistOrder.restored` (`SetlistOrderTest`), `SetlistReorderTest.aRemovedHymnComesBackInItsPlaceOnUndo` — audit-saved PR |
+| V2 | `setlists/SetlistsScreen.kt` New / Import / Rename / Delete dialogs | P3 | Dialog state and typed text were `remember`: lost on rotation | `rememberSaveable` — audit-saved PR |
+| V3 | `res/values/strings.xml` `setlist_import_result` | P3 | "1 hymns added"; "0 not in the book data" always shown | `setlist_import_added` plural; the unknown count only when > 0, formatted in composition — audit-saved PR |
+| V4 | `favourites/FavouritesScreen.kt` `HistoryList` | P3 | Today / Yesterday were computed once per list change: left open past midnight, yesterday's rows stayed under "Today" | Midnights re-read on resume (`LifecycleEventEffect`) — audit-saved PR |
+| V5 | `favourites/FavouritesScreen.kt` History subtitle | P3 | "Book · time" built in code | `history_row_subtitle` string — audit-saved PR |
+| V6 | `favourites/FavouritesScreen.kt` `FavouritesTip` close | P2 | A plain `clickable` Box of 40 dp (not a Material button, so no 48 dp minimum) | 48 dp — audit-saved PR |
+| V7 | `favourites/FavouritesScreen.kt`, `setlists/SetlistsScreen.kt` Undo | P3 | The Undo snackbar is `remember` state: rotating during its 4 s drops the offer (the change itself is kept) | Noted (same as Library / Reader) |
+| V8 | `setlists/SetlistsScreen.kt` writes | P3 | Writes run in the composable's scope: leaving the setlist the instant after a tap could cancel the write | Noted for Step 2 (move setlist writes behind a ViewModel / app scope) |
 
 ## Step 2 — Everything else (core, data, security, build)
 
@@ -192,6 +200,6 @@ Burmese summary goes to the owner in chat.
   output until the job's 30-minute timeout (seen with both renderers).
   Stop a run after a time limit, name the last test started, and run
   once more — or only name the test and stay red?
-- **Local Android SDK.** Installing it here means accepting the Android
-  SDK licence on the owner's behalf; until the owner says so, CI is the
-  Gradle check.
+- ~~**Local Android SDK.**~~ Answered 2026-12-17: the owner asked for
+  the JDK and Android SDK to be installed; local Gradle runs first, CI
+  stays the merge gate.
