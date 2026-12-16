@@ -128,21 +128,23 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
     // 1. Card surface engine override
     overrides.cardStyle?.let { cardOverride ->
         spec = when (cardOverride) {
-            CardStyleOverride.GLASS -> spec.copy(
-                surfaceKind = SurfaceKind.GLASS,
-                cardBg = if (spec.isDark) Color(0x66122242) else Color(0x88FFFFFF),
-                cardBorder = if (spec.isDark) Color(0x667DD3FC) else Color(0xE6FFFFFF),
-                cardBorderWidth = 1.25.dp,
-                brutalShadow = null,
-                glassTint = if (spec.isDark) Color(0x550B162C) else Color(0x78FFFFFF),
-                // Glass themes keep their own sheets and rims; others take them from their palette.
-                decor = if (spec.surfaceKind == SurfaceKind.GLASS) spec.decor else DecorColors.fromPalette(spec.isDark, spec.canvasBg, spec.colors.primary),
-                backdropKind = if (spec.backdropKind == BackdropKind.SOLID) {
-                    if (spec.isDark) BackdropKind.SPATIAL_AURORA else BackdropKind.LIQUID_MESH
-                } else {
-                    spec.backdropKind
-                },
-            )
+            // Glass themes keep their own glass.
+            CardStyleOverride.GLASS -> if (spec.surfaceKind == SurfaceKind.GLASS) {
+                spec.copy(cardBorderWidth = 1.25.dp, brutalShadow = null)
+            } else {
+                // Other themes get glass in their own colours: tinted with their card colour,
+                // over their own canvas with soft accent glows where it was plain.
+                spec.copy(
+                    surfaceKind = SurfaceKind.GLASS,
+                    cardBg = if (spec.isDark) spec.cardBg.copy(alpha = 0.4f) else Color(0x88FFFFFF),
+                    cardBorder = if (spec.isDark) spec.colors.primary.copy(alpha = 0.4f) else Color(0xE6FFFFFF),
+                    cardBorderWidth = 1.25.dp,
+                    brutalShadow = null,
+                    glassTint = spec.cardBg.copy(alpha = spec.cardBg.alpha.coerceIn(GLASS_TINT_MIN, GLASS_TINT_MAX)),
+                    decor = DecorColors.fromPalette(spec.isDark, spec.canvasBg, spec.colors.primary),
+                    backdropKind = if (spec.backdropKind == BackdropKind.SOLID) BackdropKind.LIQUID_MESH else spec.backdropKind,
+                ).withReadableMesh()
+            }
             CardStyleOverride.CLAY -> spec.copy(
                 surfaceKind = SurfaceKind.CLAY,
                 cardBg = if (spec.isDark) Color(0xFF1A2233) else Color(0xFFEFF4FA),
@@ -430,12 +432,13 @@ internal fun AppStyleSpec.visibleBoundaryColor(
 
 /**
  * An unselected option tile's outline in the Customizer. The tile is filled
- * like a card and sits on a card, so the outline has to read on both, even
- * when the chosen border weight is Borderless.
+ * like a card and sits on a card (on glass, one showing its frosted tint),
+ * so the outline has to read on both, even when the chosen border weight
+ * is Borderless.
  */
 internal fun AppStyleSpec.optionTileBorder(): Color {
-    val card = cardBg.compositeOver(canvasBg)
-    return visibleBoundaryColor(fills = cardFills() + cardBg.compositeOver(card))
+    val cards = cardFills().map { it.compositeOver(canvasBg) }
+    return visibleBoundaryColor(fills = cardFills() + cards.map { cardBg.compositeOver(it) })
 }
 
 /** Resolve number-badge tokens only at the hymn-number rendering site. */
