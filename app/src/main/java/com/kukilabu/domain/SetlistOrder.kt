@@ -39,4 +39,16 @@ object SetlistOrder {
         val placed = head.toSet()
         return head + current.filter { it !in placed }
     }
+
+    /**
+     * Undo of a removal: [item] back at [index] of [current], clamped to
+     * the ends (the list may have changed meanwhile). A list that already
+     * holds [item] is returned as it is, so an Undo never adds a duplicate.
+     */
+    fun <T> restored(current: List<T>, item: T, index: Int): List<T> {
+        if (item in current) return current
+        val out = current.toMutableList()
+        out.add(index.coerceIn(0, out.size), item)
+        return out
+    }
 }

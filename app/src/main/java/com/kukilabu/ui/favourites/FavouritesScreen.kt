@@ -1,5 +1,7 @@
 package com.kukilabu.ui.favourites
 
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
 import com.kukilabu.ui.theme.AppType
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.rememberScrollState
@@ -595,7 +597,7 @@ private fun FavouritesTip(onDismiss: () -> Unit) {
         )
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .clip(CircleShape)
                 .clickable(role = Role.Button, onClick = onDismiss),
             contentAlignment = Alignment.Center,
@@ -630,8 +632,11 @@ private fun HistoryList(
     val visible = remember(rows, selectedBook) {
         if (selectedBook == null) rows else rows.filter { it.item.key.bookId == selectedBook }
     }
-    val groups = remember(visible) {
-        val (today, yesterday) = localMidnights()
+    // Today and Yesterday move on at midnight: checked again whenever the app comes back.
+    var midnights by remember { mutableStateOf(localMidnights()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { midnights = localMidnights() }
+    val groups = remember(visible, midnights) {
+        val (today, yesterday) = midnights
         val byKey = visible.associateBy { it.item.key }
         HistoryDays.group(visible.map { it.item }, today, yesterday)
             .map { (day, items) -> day to items.mapNotNull { byKey[it.key] } }
@@ -688,7 +693,11 @@ private fun HistoryList(
                             }
                             HistoryEntryRow(
                                 row = row,
-                                subtitle = "${bookTitles[row.item.key.bookId] ?: row.item.key.bookId} · $time",
+                                subtitle = stringResource(
+                                    R.string.history_row_subtitle,
+                                    bookTitles[row.item.key.bookId] ?: row.item.key.bookId,
+                                    time,
+                                ),
                                 position = PanelPosition.of(i, dayRows.size),
                                 numberWidth = numberWidth,
                                 onOpen = onOpen,

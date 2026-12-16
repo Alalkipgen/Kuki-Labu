@@ -25,6 +25,13 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Setlists:** removing a hymn from a setlist now offers Undo, which
+  puts it back in its place. A setlist's name or pasted text being
+  typed is kept when the phone turns, and the import message says
+  "1 hymn added" instead of "1 hymns added".
+- **History:** rows opened yesterday no longer stay under "Today" when
+  the app was left open past midnight.
+- **Favourites tip:** its close button is a full 48 dp touch target.
 - **Search field:** with TalkBack, the empty field is read with its
   hint ("Number, title or lyrics") as its label. The field also takes
   each keystroke straight away, as Android's guidance for text fields

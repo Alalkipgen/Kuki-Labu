@@ -79,6 +79,7 @@
     <string name="history_earlier">Earlier</string>
     <string name="history_empty_title">Nothing opened yet</string>
     <string name="history_empty_body">The hymns you open show up here, newest first.</string>
+    <string name="history_row_subtitle">%1$s · %2$s</string>
     <string name="history_none_in_book">Nothing opened in %1$s yet.</string>
     <string name="saved_book_filter">Book filter</string>
     <string name="entry_withdrawn">Withdrawn from the book</string>
@@ -237,7 +238,9 @@
     <string name="setlist_import_hint">Paste the shared setlist here</string>
     <string name="setlist_import_failed">That text is not a shared setlist.</string>
     <string name="setlist_import_too_large">That setlist is too large to import (at most %1$d hymns).</string>
-    <string name="setlist_import_result">Imported “%1$s”: %2$d hymns added, %3$d not in the book data.</string>
+    <string name="setlist_import_result">Imported “%1$s”: %2$s.</string>
+    <string name="setlist_import_result_unknown">Imported “%1$s”: %2$s, %3$d not in the book data.</string>
+    <string name="setlist_entry_removed">Removed from setlist</string>
     <string name="setlist_import_ok">OK</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
     <string name="reader_share">Share hymn</string>
@@ -342,6 +345,10 @@
     <string name="header_big_number">Big number</string>
     <string name="customizer_lyrics_header">Lyrics header</string>
     <string name="customizer_lyrics_header_desc">Where the hymn number, book and sol-fa sit on the lyrics page. Also on the lyrics page › Aa.</string>
+    <plurals name="setlist_import_added">
+        <item quantity="one">%1$d hymn added</item>
+        <item quantity="other">%1$d hymns added</item>
+    </plurals>
     <plurals name="setlist_hymn_count">
         <item quantity="one">%1$d hymn</item>
         <item quantity="other">%1$d hymns</item>
