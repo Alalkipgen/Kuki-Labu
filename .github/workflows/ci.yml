@@ -57,6 +57,14 @@ jobs:
     strategy:
       matrix:
         api-level: [24, 36]
+    env:
+      # The API 36 emulator on SwiftShader (swiftshader_indirect, the
+      # runner's default and deprecated since emulator 36.4.9) died with
+      # a segfault again and again, always on screens full of blurred
+      # glass (the Customizer, the Theme grid), with or without Vulkan.
+      # lavapipe is the emulator's other software renderer (Mesa).
+      # tool/connected_tests.sh boots it again with the same options.
+      EMULATOR_OPTIONS: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -76,7 +84,10 @@ jobs:
           # (CI run #5); google_apis x86_64 exists for both 24 and 36.
           target: google_apis
           arch: x86_64
-          script: ./gradlew connectedDebugAndroidTest
+          emulator-options: ${{ env.EMULATOR_OPTIONS }}
+          # Repeats the run once only when the emulator crashed or went
+          # offline mid-run, never for a failing test (docs/HARNESS.md).
+          script: tool/connected_tests.sh
       # A red ui-tests job must say which test failed and why: the
       # Gradle log alone only reports "there were failing tests".
       # The annotations show on the run's summary page without
