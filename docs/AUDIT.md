@@ -115,12 +115,12 @@ tick):
 - [x] 1.4 Library (L1–L4, #144) — `LibraryScreen.kt`, `NumberPadSheet.kt`
 - [x] 1.5 Search (Q1–Q4, #145) — `SearchScreen.kt`
 - [x] 1.6 Saved (V1–V8, #146) — `FavouritesScreen.kt`, `SetlistsScreen.kt`
-- [x] 1.7 Reader (R1–R16, #147) — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
+- [x] 1.7 Reader (R1–R16, #147; R17 audit-banner PR) — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
       `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
       `LyricsHeaderPicker`
 - [x] 1.8 Lyric cards (K1–K6, #148) — `ui/share/*`
-- [x] 1.9 Settings (G1–G15, #148) — `SettingsScreen`, `SettingsSheetParts`,
+- [x] 1.9 Settings (G1–G15, #148; G16 audit-banner PR) — `SettingsScreen`, `SettingsSheetParts`,
       `ReadingSettingsSheets`, `StyleCustomizerScreen`,
       `LayoutSketches`, `MiniPreview`, `PresetDefaults`,
       `AboutSheets`, `AppUpdateSheet`
@@ -177,6 +177,7 @@ tick):
 | R14 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | One fixed file name: a second share within seconds overwrites the image the first target may still be reading | Noted |
 | R15 | `reader/ReaderScreen.kt` focus mode, open sheets | P3 | `remember` state: rotating leaves focus mode and closes a sheet | Noted (as V7) |
 | R16 | `reader/ReaderSheets.kt` | P3 | `rememberModalBottomSheetState` is deprecated in the current Material 3 | Step 2 build-warning sweep |
+| R17 | `reader/ReaderScreen.kt` setlist banner | P1 | Regression from R1 (#147, never in a release), found by the 1.11 tour (`11a_reader_setlist_run`): the setlist run loads after the first frame and keyed items keep the header in place, so the banner and its Exit button opened hidden under the top bar | At the top of the page the arriving banner is scrolled into view (`requestScrollToItem`); `ReaderFocusKeepsPlaceTest.setlistBannerOpensBelowTheTopBar` — audit-banner PR |
 | K1 | `share/LyricCardRenderer.kt` `LyricCardStyle` | P3 | The eight colour names ("Ocean" … "Neon") were English literals shown in the sheet, its preview description and TalkBack | `@StringRes nameRes` per colour (`lyric_card_colour_*`); `LyricCardLayoutTest`, `LyricCardSheetTest` — #148 |
 | K2 | `reader/ReaderShareSheets.kt` section chips | P2 | 40 dp tall custom `selectable` boxes (no Material minimum) | 48 dp; `LyricCardSheetTest.sectionChipsAreFullTouchTargets` — #148 |
 | K3 | `reader/ReaderShareSheets.kt` size chips | P3 | TalkBack label "4:5 Post" joined in code | `lyric_card_size_option` string — #148 |
@@ -198,6 +199,7 @@ tick):
 | G13 | `settings/AboutSheets.kt` `LicenceBody` | P3 | A failed read of a bundled licence leaves the spinner up | Noted (bundled raw resource) |
 | G14 | `settings/SettingsSheetParts.kt` `SoftPill` (34 dp) | P3 | Drawn under 48 dp (as C5) | Noted |
 | G15 | `settings/AboutSheets.kt` `openWebPage` | P3 | Fails silently when no browser can open the link | Noted |
+| G16 | `settings/StyleCustomizerScreen.kt` `CustomizerCard` title row | P1 | Found by the 1.11 tour (`fs2.0/23a_style_customizer_surface`): at a 200 % font the preset note ("Preset default · Liquid Glass") took the whole row and squeezed the card title to one letter a line | Title and note in a `FlowRow`: the note moves under the title when they do not fit; `CustomizerLargeTextTest` — audit-banner PR |
 | X1 | `res/values*/themes.xml` launch theme | P3 | No night variant: on a phone in dark mode the launch screen flashes the light logo sky before a dark app | Owner question (below) |
 | X2 | `res/values/strings.xml` (lint `PluralsCandidate` ×6) | — | `%d` followed by words | No change: these counts are never 1 (font families, import cap, ±10 s steps) or need no plural ("and 2 more") |
 | X3 | `favourites/FavouritesScreen.kt` segment bar (lint `UseOfNonLambdaOffsetOverload`) | P3 | Animated `offset`/`width` read in composition: the row recomposes each frame of a 300 ms slide | Noted (Step 3 performance list) |
