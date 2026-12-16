@@ -59,6 +59,45 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun oneUnknownOptionValueResetsOnlyThatOption() {
+        val custom = UiVariantOverrides(
+            cardStyle = CardStyleOverride.BRUTAL,
+            accentColor = AccentColorVariant.VIOLET,
+            listDensity = ListDensityVariant.COMPACT,
+            readerLayout = ReaderLayoutVariant.CENTERED,
+            showHymnOfDay = true,
+        )
+        val encoded = VariantCodec.serializeOverrides(custom)
+        // A newer version's values: a nullable option and one with a default.
+        val newer = encoded
+            .replace("\"cardStyle\":\"BRUTAL\"", "\"cardStyle\":\"FROM_THE_FUTURE\"")
+            .replace("\"readerLayout\":\"CENTERED\"", "\"readerLayout\":\"FROM_THE_FUTURE\"")
+        assertTrue(newer.contains("FROM_THE_FUTURE"))
+        val parsed = VariantCodec.parseOverrides(newer)
+        assertEquals(custom.copy(cardStyle = null, readerLayout = ReaderLayoutVariant.CARDED), parsed)
+        // A null where an option is required takes its default too.
+        val nulled = VariantCodec.parseOverrides(encoded.replace("\"listDensity\":\"COMPACT\"", "\"listDensity\":null"))
+        assertEquals(custom.copy(listDensity = ListDensityVariant.BALANCED), nulled)
+    }
+
+    @Test
+    fun savedThemesSurviveOneUnknownOptionValue() {
+        val themes = VariantCodec.addTheme(
+            existing = emptyList(),
+            name = "Choir",
+            baseStyleName = "SOFT_CLAY",
+            overrides = UiVariantOverrides(accentColor = AccentColorVariant.TEAL, dockStyle = DockStyleOverride.ICON_ONLY),
+            id = "a",
+        )
+        val newer = VariantCodec.serializeSavedThemes(themes).replace("\"ICON_ONLY\"", "\"FROM_THE_FUTURE\"")
+        val parsed = VariantCodec.parseSavedThemes(newer)
+        assertEquals(1, parsed.size)
+        assertEquals("Choir", parsed.single().name)
+        assertEquals(AccentColorVariant.TEAL, parsed.single().overrides.accentColor)
+        assertEquals(null, parsed.single().overrides.dockStyle)
+    }
+
+    @Test
     fun hymnOfDayIsOffByDefaultEvenWhenTheOldKeySaidOn() {
         assertFalse(UiVariantOverrides().showHymnOfDay)
         assertTrue(UiVariantOverrides().showContinueCard)
