@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -199,6 +200,8 @@ fun PanelListRow(
     val dividerWidth = style.panelDividerWidth()
     val dividerInset = if (panel) 14.dp else 6.dp
     val showDivider = !position.roundsBottom
+    // Hymn rows follow the Customizer's list density, as Library's do.
+    val densityPad = LocalUiVariants.current.listDensity.rowPaddingDelta()
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -221,23 +224,39 @@ fun PanelListRow(
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = minHeight)
-            .padding(start = if (panel) 14.dp else 6.dp, end = if (panel) 12.dp else 6.dp, top = 9.dp, bottom = 9.dp),
+            .padding(
+                start = if (panel) 14.dp else 6.dp,
+                end = if (panel) 12.dp else 6.dp,
+                top = 9.dp + densityPad,
+                bottom = 9.dp + densityPad,
+            ),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
 }
 
-/** The hymn number column of a panel row, in the accent colour. */
+/**
+ * The hymn number column of a hymn row (Library, Search, Saved, a
+ * setlist), in the accent colour, or in the badge style the owner chose
+ * in the Customizer (D-91). [width] comes from [rememberHymnNumberWidth],
+ * which fits the widest badge too.
+ */
 @Composable
 fun PanelRowNumber(number: Int, width: Dp) {
-    Text(
-        text = number.toString(),
-        style = HymnNumberTextStyle,
-        color = MaterialTheme.colorScheme.primary,
-        maxLines = 1,
-        softWrap = false,
-        modifier = Modifier.width(width),
-    )
+    if (LocalUiVariants.current.badgeStyle != null) {
+        Box(modifier = Modifier.width(width), contentAlignment = Alignment.CenterStart) {
+            HymnNumberBadge(style = LocalAppStyle.current, number = number)
+        }
+    } else {
+        Text(
+            text = number.toString(),
+            style = HymnNumberTextStyle,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.width(width),
+        )
+    }
 }
 
 /** The chip shape of the active style (square-ish for grid, brutal and cyber styles). */

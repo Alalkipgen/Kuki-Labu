@@ -1522,3 +1522,23 @@ docs/PLAN.md §2.
   Test: `CustomThemeRegressionTest` checks the chorus, companion colours
   and icons on every preset, accent and card style, the frame rule, the
   slider dots and the Bento tab.
+- **D-91 (2026-12-16)** The Customizer's number badge style and list
+  density reach every hymn list. Before, they changed only the
+  Library; Search, Saved, History and setlists kept the plain number
+  and their own spacing. Now every hymn row draws its number in the
+  chosen badge, and Compact or Cozy takes 4 dp from or adds 4 dp to
+  each row's top and bottom padding there as in the Library (Balanced
+  is unchanged everywhere). The number column is as wide as the
+  widest badge in the list, so titles start in one column at any font
+  size (the badge used to set its own width per row). Badge numbers
+  use the text roles with tabular digits (label 14/20 sp Medium in a
+  box, the list number's 16 sp Medium when text-only, D-79, D-82), and
+  TalkBack reads the number, not "[07]". A Filled Pill is a full pill
+  at any font size; the other badges keep their own shapes, which the
+  Corner radius choice (for cards and tiles) does not change. The
+  Customizer says where the choices show: "Every hymn list" under
+  badge and density, and "Also the tab bar and the lyrics page bar"
+  under border weight, which those use too.
+  Test: `HymnBadgeTest` (labels, density steps); `HymnNumberColumnTest`
+  (device) checks the title column and the spoken number for every
+  badge style at double font size.

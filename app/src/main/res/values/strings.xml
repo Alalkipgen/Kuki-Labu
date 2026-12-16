@@ -365,10 +365,12 @@
     <string name="customizer_card_architecture">Card Architecture</string>
     <string name="customizer_corner_radius">Corner Radius</string>
     <string name="customizer_card_border_weight">Card Border Weight</string>
+    <string name="customizer_card_border_weight_scope">Also the tab bar and the lyrics page bar</string>
     <string name="customizer_glass_blur_intensity">Glass Blur Intensity</string>
     <string name="customizer_accent_color">Accent Color</string>
     <string name="customizer_slider_bar_style">Slider Bar Style</string>
     <string name="customizer_list_density">List Density</string>
+    <string name="customizer_hymn_lists_scope">Every hymn list: Library, Search, Saved and setlists</string>
     <string name="customizer_navigation_dock">Navigation Dock</string>
     <string name="customizer_home_sections">Home Sections</string>
     <string name="customizer_icon_pack">Icon Pack</string>
