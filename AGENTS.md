@@ -75,8 +75,9 @@ feature names.
   `default;x86_64` image for API 36).
 - The ui-tests job runs `tool/connected_tests.sh`, not Gradle directly:
   it repeats the run once only when the emulator itself crashed or
-  dropped off adb ("System has crashed", "adb: device offline"). Keep
-  it that narrow — a failing test must stay red.
+  dropped off adb ("System has crashed", "adb: device offline"),
+  booting the emulator again when it does not return within a minute.
+  Keep it that narrow — a failing test must stay red.
 - Manifest class names are fully qualified because the namespace
   (com.kukilabu.app) differs from the source root (com.kukilabu).
   Same split, second consequence: the generated R class lives in the

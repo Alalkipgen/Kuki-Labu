@@ -5,8 +5,8 @@
 # the middle of a run ("System has crashed", "Can't find service:
 # package", "adb: device offline"): every test after that point is lost
 # and the job goes red with no test at fault. Only then is the run
-# repeated, once, after the emulator is back. A test that fails on its
-# own is never retried.
+# repeated, once, after the emulator is back (booted again if it does
+# not return by itself). A test that fails on its own is never retried.
 set -uo pipefail
 
 log="${RUNNER_TEMP:-/tmp}/connected-tests.log"
@@ -17,18 +17,52 @@ run_tests() {
   return "${PIPESTATUS[0]}"
 }
 
-wait_for_emulator() {
-  timeout 300 adb wait-for-device || return 1
-  for _ in $(seq 1 60); do
-    booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
-    if [ "$booted" = "1" ] && adb shell pm path android >/dev/null 2>&1; then
-      adb shell input keyevent 82 >/dev/null 2>&1 || true
-      return 0
-    fi
+# True once the emulator answers adb with a fully booted system.
+emulator_ready() {
+  [ "$(adb get-state 2>/dev/null)" = "device" ] || return 1
+  booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+  [ "$booted" = "1" ] && adb shell pm path android >/dev/null 2>&1
+}
+
+wait_until_ready() {
+  local deadline=$((SECONDS + $1))
+  while [ "$SECONDS" -lt "$deadline" ]; do
+    emulator_ready && return 0
     sleep 5
   done
-  echo "The emulator did not come back within 5 minutes." >&2
   return 1
+}
+
+# An emulator that dropped off adb rarely comes back on its own (CI run
+# for bc946ce waited 5 minutes for nothing), so after a minute it is
+# stopped and booted again from the same AVD the runner created.
+restart_emulator() {
+  echo "The emulator did not come back; booting it again."
+  sudo -n dmesg 2>/dev/null | grep -iE "out of memory|killed process" | tail -3 || true
+  adb emu kill >/dev/null 2>&1 || true
+  sleep 5
+  pkill -9 -f qemu-system >/dev/null 2>&1 || true
+  adb kill-server >/dev/null 2>&1 || true
+  adb start-server >/dev/null 2>&1 || true
+  nohup "$ANDROID_HOME/emulator/emulator" -avd "${AVD_NAME:-test}" \
+    -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim \
+    >"${RUNNER_TEMP:-/tmp}/emulator-restart.log" 2>&1 &
+}
+
+bring_emulator_back() {
+  adb reconnect offline >/dev/null 2>&1 || true
+  if ! wait_until_ready 60; then
+    restart_emulator
+    if ! wait_until_ready 300; then
+      echo "The emulator did not come back within 6 minutes." >&2
+      tail -20 "${RUNNER_TEMP:-/tmp}/emulator-restart.log" >&2 || true
+      return 1
+    fi
+  fi
+  adb shell input keyevent 82 >/dev/null 2>&1 || true
+  for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
+    adb shell settings put global "$scale" 0.0 >/dev/null 2>&1 || true
+  done
 }
 
 run_tests
@@ -42,5 +76,5 @@ if ! grep -Eq "$system_crash" "$log"; then
 fi
 
 echo "::warning title=Emulator system crash::The emulator crashed or went offline mid-run; running the instrumented tests once more."
-wait_for_emulator || exit "$status"
+bring_emulator_back || exit "$status"
 run_tests
