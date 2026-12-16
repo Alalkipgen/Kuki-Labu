@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch theme (D-58) when the phone is in dark mode, up to Android
+         11: the night splash (drawable-night) with both bars on the night
+         blue and light icons, which every version can draw. -->
+    <style name="Theme.KukiLabu.Starting">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">@color/launch_night</item>
+        <item name="android:navigationBarColor">@color/launch_night</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

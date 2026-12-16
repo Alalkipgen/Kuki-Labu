@@ -61,8 +61,15 @@ class MainActivity : ComponentActivity() {
         // composes over it. No frame is held back, so the app is idle as
         // soon as it has drawn (instrumentation waits for that).
         super.onCreate(savedInstanceState)
-        // Dark bar icons over the light splash until AppRoot picks the style's own.
-        enableEdgeToEdge(statusBarStyle = LightStatusBar, navigationBarStyle = LightNavigationBar)
+        // Bar icons that show on the splash (dark on the light sky, light on
+        // the night splash of a phone in dark mode) until AppRoot picks the
+        // style's own.
+        if (splashIsNight(resources.configuration.uiMode)) {
+            val night = SystemBarStyle.dark(Color.TRANSPARENT)
+            enableEdgeToEdge(statusBarStyle = night, navigationBarStyle = night)
+        } else {
+            enableEdgeToEdge(statusBarStyle = LightStatusBar, navigationBarStyle = LightNavigationBar)
+        }
         val container = (application as KukiLabuApp).container
         // Once per process, in the app scope (see docs/DECISIONS.md): a rotation mid-import
         // neither cancels it nor starts it again.
