@@ -32,6 +32,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -74,6 +76,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.bentoTileColors
 import com.kukilabu.ui.theme.brutalTileBg
 import com.kukilabu.ui.theme.styleCardShape
+import com.kukilabu.ui.theme.numberBadgeStyle
 
 /**
  * Architecturally distinct hymn row that transforms its geometry, surface shader,
@@ -284,7 +287,7 @@ fun HymnPanelRow(
     hymn: HymnSummary,
     position: PanelPosition,
     numberWidth: Dp,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
@@ -324,7 +327,7 @@ fun HymnPanelRow(
                 },
             )
             .testTag(HYMN_ROW_TEST_TAG)
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = 52.dp)
             .padding(horizontal = if (panel) 14.dp else 6.dp, vertical = verticalPad),
         verticalAlignment = Alignment.CenterVertically,
@@ -358,15 +361,16 @@ fun HymnPanelRow(
 
 @Composable
 fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
-    when (style.badgeKind) {
+    val badge = style.numberBadgeStyle()
+    when (badge.badgeKind) {
         BadgeKind.TYPO_ONLY -> {
             // Spotify Pro Teal: clean borderless track number
             Text(
                 text = number.toString().padStart(2, '0'),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = style.badgeText,
-                modifier = Modifier.width(32.dp),
+                color = badge.badgeText,
+                modifier = Modifier.widthIn(min = 32.dp),
             )
         }
 
@@ -374,28 +378,29 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
             // Minimalist Monochrome: hollow circular black outline ring
             Box(
                 modifier = Modifier
-                    .size(34.dp)
+                    .sizeIn(minWidth = 34.dp, minHeight = 34.dp)
                     .clip(CircleShape)
-                    .border(1.25.dp, style.badgeBorder ?: style.badgeText, CircleShape),
+                    .border(1.25.dp, badge.badgeBorder ?: badge.badgeText, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number.toString(),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = style.badgeText,
+                    color = badge.badgeText,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
 
         BadgeKind.BENTO_CYCLE -> {
             val (bg, fg) = bentoTileColors(number)
-            val shape = RoundedCornerShape(style.badgeRadius)
+            val shape = RoundedCornerShape(badge.badgeRadius)
             Box(
                 modifier = Modifier
-                    .width(38.dp)
-                    .height(30.dp)
+                    .widthIn(min = 38.dp)
+                    .heightIn(min = 30.dp)
                     .clip(shape)
                     .background(bg),
                 contentAlignment = Alignment.Center,
@@ -406,17 +411,18 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                     fontWeight = FontWeight.SemiBold,
                     color = fg,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
 
         BadgeKind.BRUTAL_CYCLE -> {
             val bg = brutalTileBg(number)
-            val shape = RoundedCornerShape(style.badgeRadius)
+            val shape = RoundedCornerShape(badge.badgeRadius)
             Box(
                 modifier = Modifier
-                    .width(38.dp)
-                    .height(30.dp)
+                    .widthIn(min = 38.dp)
+                    .heightIn(min = 30.dp)
                     .clip(shape)
                     .background(bg)
                     .border(2.dp, Color(0xFF111111), shape),
@@ -428,19 +434,20 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                     fontWeight = FontWeight.Black,
                     color = Color(0xFF111111),
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
 
         BadgeKind.CYBER_CHAMFER -> {
-            val shape = CutCornerShape(style.badgeRadius)
+            val shape = CutCornerShape(badge.badgeRadius)
             Box(
                 modifier = Modifier
-                    .width(46.dp)
-                    .height(32.dp)
+                    .widthIn(min = 46.dp)
+                    .heightIn(min = 32.dp)
                     .clip(shape)
-                    .background(style.badgeBg)
-                    .border(1.dp, style.badgeBorder ?: style.badgeText, shape),
+                    .background(badge.badgeBg)
+                    .border(1.dp, badge.badgeBorder ?: badge.badgeText, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -448,8 +455,9 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = FontFamily.Monospace,
-                    color = style.badgeText,
+                    color = badge.badgeText,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
@@ -457,9 +465,9 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
         BadgeKind.CLAY_CIRCLE -> {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .sizeIn(minWidth = 36.dp, minHeight = 36.dp)
                     .clip(CircleShape)
-                    .background(style.badgeBg)
+                    .background(badge.badgeBg)
                     .border(1.dp, Color(0xCCFFFFFF), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -467,21 +475,22 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                     text = number.toString(),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = style.badgeText,
+                    color = badge.badgeText,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
 
         BadgeKind.MONOSPACE_TAG -> {
-            val shape = RoundedCornerShape(style.badgeRadius)
+            val shape = RoundedCornerShape(badge.badgeRadius)
             Box(
                 modifier = Modifier
-                    .width(46.dp)
-                    .height(32.dp)
+                    .widthIn(min = 46.dp)
+                    .heightIn(min = 32.dp)
                     .clip(shape)
-                    .background(style.badgeBg)
-                    .let { m -> if (style.badgeBorder != null) m.border(1.dp, style.badgeBorder, shape) else m },
+                    .background(badge.badgeBg)
+                    .let { m -> if (badge.badgeBorder != null) m.border(1.dp, badge.badgeBorder, shape) else m },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -489,29 +498,31 @@ fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = FontFamily.Monospace,
-                    color = style.badgeText,
+                    color = badge.badgeText,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
 
         BadgeKind.GLASS_CHIP, BadgeKind.PILL_FILLED -> {
-            val shape = RoundedCornerShape(style.badgeRadius)
+            val shape = RoundedCornerShape(badge.badgeRadius)
             Box(
                 modifier = Modifier
-                    .width(38.dp)
-                    .height(30.dp)
+                    .widthIn(min = 38.dp)
+                    .heightIn(min = 30.dp)
                     .clip(shape)
-                    .background(style.badgeBg)
-                    .let { m -> if (style.badgeBorder != null) m.border(1.dp, style.badgeBorder, shape) else m },
+                    .background(badge.badgeBg)
+                    .let { m -> if (badge.badgeBorder != null) m.border(1.dp, badge.badgeBorder, shape) else m },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number.toString(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = style.badgeText,
+                    color = badge.badgeText,
                     maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }
@@ -719,7 +730,7 @@ fun StyledBookTagChip(
     Box(
         modifier = modifier
             .clip(shape)
-            .background(style.badgeBg.copy(alpha = if (style.badgeBg == Color.Transparent) 0f else 0.72f))
+            .background(style.badgeBg.copy(alpha = style.badgeBg.alpha * 0.72f))
             .then(
                 if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || style.surfaceKind == SurfaceKind.BRUTAL) {
                     Modifier.border(0.75.dp, style.cardBorder, shape)

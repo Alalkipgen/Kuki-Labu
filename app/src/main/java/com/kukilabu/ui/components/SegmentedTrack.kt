@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -162,6 +163,7 @@ fun <T> StyledSegmentedTrack(
             }
             Layout(
                 modifier = Modifier
+                    .selectableGroup()
                     .applyGlassOrStyleSurface(
                         style = style,
                         shape = trackShape,

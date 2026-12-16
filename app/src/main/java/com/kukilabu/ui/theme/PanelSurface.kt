@@ -67,6 +67,13 @@ fun panelSegmentShape(style: AppStyleSpec, position: PanelPosition, radius: Dp =
     }
 }
 
+/** Neumorphic Clay top-left highlight and bottom-right shadow, adapted for light vs dark canvases. */
+internal fun clayHighlightColor(isDark: Boolean): Color =
+    if (isDark) Color(0x22FFFFFF) else Color(0xD9FFFFFF)
+
+internal fun clayShadowColor(isDark: Boolean): Color =
+    if (isDark) Color(0x80000000) else Color(0x3664748B)
+
 /**
  * Draws this row's slice of a grouped panel in the active style: the
  * card fill, the border on the panel's outer edges only (no seams
@@ -86,8 +93,8 @@ fun Modifier.panelSegment(
     val shadows: List<Pair<Offset, Color>> = when {
         style.brutalShadow != null -> listOf(Offset(3.5.dp.toPx(), 3.5.dp.toPx()) to style.brutalShadow)
         style.surfaceKind == SurfaceKind.CLAY -> listOf(
-            Offset(-3.dp.toPx(), -3.dp.toPx()) to Color(0xD9FFFFFF),
-            Offset(3.dp.toPx(), 3.dp.toPx()) to Color(0x3664748B),
+            Offset(-3.dp.toPx(), -3.dp.toPx()) to clayHighlightColor(style.isDark),
+            Offset(3.dp.toPx(), 3.dp.toPx()) to clayShadowColor(style.isDark),
         )
         else -> emptyList()
     }

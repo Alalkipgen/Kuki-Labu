@@ -28,3 +28,7 @@ internal object ReaderPageColors {
     val NightAccent = Color(0xFF7EA6FF)
     val NightMeta = Color(0xFFCBD5E1)
 }
+
+/** Subtle chorus band that stays on the selected page tint, rather than a theme's unrelated surface. */
+internal fun readerTintChorusFill(accent: Color, night: Boolean): Color =
+    accent.copy(alpha = if (night) 0.08f else 0.06f)

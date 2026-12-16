@@ -467,7 +467,7 @@ private fun CardChip(
             .then(modifier),
         contentAlignment = Alignment.Center,
     ) {
-        content(if (on) Color.White else MaterialTheme.colorScheme.onSurface)
+        content(if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -556,14 +556,15 @@ private fun SheetButton(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val foreground = if (filled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
         }
         Text(
             text = text,
             style = AppType.button,
-            color = if (filled) Color.White else MaterialTheme.colorScheme.onSurface,
+            color = foreground,
         )
     }
 }

@@ -93,9 +93,11 @@ import com.kukilabu.ui.components.styleChipShape
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.glassBorderIsChosen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -585,6 +587,8 @@ private fun SearchField(
                     borderWidth = if (focused) max(1.5.dp, style.cardBorderWidth) else style.cardBorderWidth,
                     borderColor = if (focused) accent.copy(alpha = 0.55f) else style.cardBorder,
                     cornerRadiusForClay = 28.dp,
+                    // The focus ring shows on glass too, instead of the decorative rim.
+                    solidBorder = focused || glassBorderIsChosen(LocalUiVariants.current, style, style.cardBorder),
                 )
                 .padding(start = 18.dp, end = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
