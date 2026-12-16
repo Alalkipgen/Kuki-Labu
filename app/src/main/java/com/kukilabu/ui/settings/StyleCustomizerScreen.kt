@@ -2,6 +2,7 @@
 
 package com.kukilabu.ui.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -85,6 +86,7 @@ import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
 import com.kukilabu.domain.model.HymnSummary
+import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.HymnNumberBadge
 import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.MiniSliderPreview
@@ -108,6 +110,7 @@ import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.applyVariantOverrides
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
+import com.kukilabu.ui.theme.optionTileBorder
 import com.kukilabu.ui.theme.visibleBoundaryColor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -150,6 +153,30 @@ fun StyleCustomizerScreen(
         draft = transform(draft)
     }
 
+    // Leaving with unapplied changes asks first; Apply saves and leaves once.
+    var applying by remember { mutableStateOf(false) }
+    var confirmDiscard by remember { mutableStateOf(false) }
+    val unapplied = draft != settings.variantOverrides
+    fun leave() {
+        if (applying) return
+        if (unapplied) confirmDiscard = true else onBack()
+    }
+    BackHandler(enabled = unapplied || applying) { leave() }
+    if (confirmDiscard) {
+        AppDialog(
+            title = stringResource(R.string.customizer_discard_title),
+            body = stringResource(R.string.customizer_discard_body),
+            dismissLabel = stringResource(R.string.customizer_keep_editing),
+            confirmLabel = stringResource(R.string.customizer_discard_action),
+            danger = true,
+            onConfirm = {
+                confirmDiscard = false
+                onBack()
+            },
+            onDismiss = { confirmDiscard = false },
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -166,7 +193,7 @@ fun StyleCustomizerScreen(
             StyledCircleIconButton(
                 icon = icons.arrowBack,
                 contentDescription = stringResource(R.string.reader_back),
-                onClick = onBack,
+                onClick = ::leave,
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -211,36 +238,45 @@ fun StyleCustomizerScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Scrollable Tab Controls
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 14.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+        // Scrollable Tab Controls, drawn in the draft theme so every sample
+        // and tile shows what Apply will give, like the preview above.
+        CompositionLocalProvider(
+            LocalAppStyle provides previewSpec,
+            LocalUiVariants provides draft,
+            LocalAppIcons provides appIconSetFor(draft.iconPack),
         ) {
-            when (activeTab) {
-                CustomizerTab.SURFACE -> SurfaceTabContent(
-                    baseSpec = basePresetSpec,
-                    overrides = draft,
-                    onUpdate = ::updateDraft,
-                )
-                CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
-                    overrides = draft,
-                    onUpdate = ::updateDraft,
-                )
-                CustomizerTab.ICONS -> IconsTabContent(
-                    baseSpec = basePresetSpec,
-                    overrides = draft,
-                    onUpdate = ::updateDraft,
-                )
-                CustomizerTab.LYRICS -> LyricsTabContent(
-                    overrides = draft,
-                    onUpdate = ::updateDraft,
-                )
+            MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 14.dp, vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    when (activeTab) {
+                        CustomizerTab.SURFACE -> SurfaceTabContent(
+                            baseSpec = basePresetSpec,
+                            overrides = draft,
+                            onUpdate = ::updateDraft,
+                        )
+                        CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
+                            overrides = draft,
+                            onUpdate = ::updateDraft,
+                        )
+                        CustomizerTab.ICONS -> IconsTabContent(
+                            baseSpec = basePresetSpec,
+                            overrides = draft,
+                            onUpdate = ::updateDraft,
+                        )
+                        CustomizerTab.LYRICS -> LyricsTabContent(
+                            overrides = draft,
+                            onUpdate = ::updateDraft,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
             }
-            Spacer(Modifier.height(8.dp))
         }
 
         // Clean 2-Button Bottom Bar: Reset + Apply (no Save Theme popup!)
@@ -284,10 +320,13 @@ fun StyleCustomizerScreen(
             }
             Button(
                 onClick = {
-                    val toCommit = draft
-                    scope.launch {
-                        container.settingsStore.setVariantOverrides(toCommit)
-                        onBack()
+                    if (!applying) {
+                        applying = true
+                        val toCommit = draft
+                        scope.launch {
+                            container.settingsStore.setVariantOverrides(toCommit)
+                            onBack()
+                        }
                     }
                 },
                 shape = btnShape,
@@ -345,7 +384,10 @@ private fun SurfaceTabContent(
     val icons = LocalAppIcons.current
 
     // 1. Card Architecture (7 Dramatic Designs with Visual Mini-Samples)
-    CustomizerCard(title = stringResource(R.string.customizer_card_architecture)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_card_architecture),
+        presetChoice = PresetChoice(overrides.cardStyle == null) { onUpdate { it.copy(cardStyle = null) } },
+    ) {
         CardStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -363,14 +405,14 @@ private fun SurfaceTabContent(
                             .clip(outerShape)
                             .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
-                                    cur.copy(cardStyle = if (cur.cardStyle == option) null else option)
+                                    cur.copy(cardStyle = option)
                                 }
                             },
                         shape = outerShape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
@@ -532,7 +574,10 @@ private fun SurfaceTabContent(
     }
 
     // 2. Corner Radius
-    CustomizerCard(title = stringResource(R.string.customizer_corner_radius)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_corner_radius),
+        presetChoice = PresetChoice(overrides.cornerRadius == null) { onUpdate { it.copy(cornerRadius = null) } },
+    ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -549,14 +594,14 @@ private fun SurfaceTabContent(
                         .clip(outerShape)
                         .selectable(selected = selected, role = Role.RadioButton) {
                             onUpdate { cur ->
-                                cur.copy(cornerRadius = if (cur.cornerRadius == corner) null else corner)
+                                cur.copy(cornerRadius = corner)
                             }
                         },
                     shape = outerShape,
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
                         width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                     ),
                 ) {
                     Column(
@@ -600,7 +645,10 @@ private fun SurfaceTabContent(
     }
 
     // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
-    CustomizerCard(title = stringResource(R.string.customizer_card_border_weight)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_card_border_weight),
+        presetChoice = PresetChoice(overrides.cardBorderWeight == null) { onUpdate { it.copy(cardBorderWeight = null) } },
+    ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -617,14 +665,14 @@ private fun SurfaceTabContent(
                         .clip(outerShape)
                         .selectable(selected = selected, role = Role.RadioButton) {
                             onUpdate { cur ->
-                                cur.copy(cardBorderWeight = if (cur.cardBorderWeight == weight) null else weight)
+                                cur.copy(cardBorderWeight = weight)
                             }
                         },
                     shape = outerShape,
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
                         width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                     ),
                 ) {
                     Column(
@@ -672,12 +720,15 @@ private fun SurfaceTabContent(
         }
     }
 
-    // 3. Glass Blur Intensity (using sleek StyledSlider!)
-    CustomizerCard(
+    // 3. Glass Blur Intensity: only glass surfaces blur, so the slider shows only for one.
+    val draftSpec = remember(baseSpec, overrides) { baseSpec.applyVariantOverrides(overrides) }
+    if (draftSpec.surfaceKind == SurfaceKind.GLASS) CustomizerCard(
         title = stringResource(R.string.customizer_glass_blur_intensity),
         selectableGroup = false,
+        presetChoice = PresetChoice(overrides.glassBlurDp == null) { onUpdate { it.copy(glassBlurDp = null) } },
     ) {
-        val currentBlur = overrides.glassBlurDp ?: style.glassBlurRadius.value.roundToInt()
+        // The preset's own blur, not the saved theme's: that already carries the saved choice.
+        val currentBlur = overrides.glassBlurDp ?: baseSpec.glassBlurRadius.value.roundToInt().coerceIn(8, 32)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -709,7 +760,10 @@ private fun SurfaceTabContent(
     // 4. Accent Color Override (9 Swatches)
     // A pale swatch needs a ring that reads on the card, or its edge disappears.
     val swatchRing = style.visibleBoundaryColor(preferred = MaterialTheme.colorScheme.outlineVariant)
-    CustomizerCard(title = stringResource(R.string.customizer_accent_color)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_accent_color),
+        presetChoice = PresetChoice(overrides.accentColor == null) { onUpdate { it.copy(accentColor = null) } },
+    ) {
         AccentColorVariant.entries.chunked(if (customizerColumns() == 1) 1 else 3).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -725,7 +779,7 @@ private fun SurfaceTabContent(
                             .clip(RoundedCornerShape(12.dp))
                             .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
-                                    cur.copy(accentColor = if (cur.accentColor == swatch) null else swatch)
+                                    cur.copy(accentColor = swatch)
                                 }
                             }
                             .padding(vertical = 5.dp),
@@ -792,7 +846,7 @@ private fun SlidersAndLayoutTabContent(
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
                         width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                     ),
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
@@ -855,7 +909,7 @@ private fun SlidersAndLayoutTabContent(
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
                         width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                        color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                     ),
                 ) {
                     Column(
@@ -895,7 +949,10 @@ private fun SlidersAndLayoutTabContent(
     }
 
     // 3. Navigation Dock
-    CustomizerCard(title = stringResource(R.string.customizer_navigation_dock)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_navigation_dock),
+        presetChoice = PresetChoice(overrides.dockStyle == null) { onUpdate { it.copy(dockStyle = null) } },
+    ) {
         DockStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -910,14 +967,14 @@ private fun SlidersAndLayoutTabContent(
                             .clip(shape)
                             .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
-                                    cur.copy(dockStyle = if (cur.dockStyle == dock) null else dock)
+                                    cur.copy(dockStyle = dock)
                                 }
                             },
                         shape = shape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
@@ -1094,7 +1151,7 @@ private fun IconsTabContent(
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
@@ -1142,7 +1199,10 @@ private fun IconsTabContent(
         }
     }
 
-    CustomizerCard(title = stringResource(R.string.customizer_number_badge_style)) {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_number_badge_style),
+        presetChoice = PresetChoice(overrides.badgeStyle == null) { onUpdate { it.copy(badgeStyle = null) } },
+    ) {
         BadgeStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1160,14 +1220,14 @@ private fun IconsTabContent(
                             .clip(shape)
                             .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
-                                    cur.copy(badgeStyle = if (cur.badgeStyle == badge) null else badge)
+                                    cur.copy(badgeStyle = badge)
                                 }
                             },
                         shape = shape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
@@ -1473,7 +1533,7 @@ private fun LyricsTabContent(
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+                            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
                         ),
                     ) {
                         Column(modifier = Modifier.padding(9.dp)) {
@@ -1690,6 +1750,7 @@ private fun MiniReaderThumbnail(
 private fun CustomizerCard(
     title: String,
     selectableGroup: Boolean = true,
+    presetChoice: PresetChoice? = null,
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -1720,11 +1781,15 @@ private fun CustomizerCard(
                     .padding(14.dp)
                     .then(if (selectableGroup) Modifier.selectableGroup() else Modifier),
             ) {
-                Text(
-                    text = title.uppercase(),
-                    style = AppType.caps,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = title.uppercase(),
+                        style = AppType.caps,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (presetChoice != null) PresetChoiceAction(presetChoice)
+                }
                 Spacer(Modifier.height(10.dp))
                 content()
             }
@@ -1732,6 +1797,40 @@ private fun CustomizerCard(
     }
 }
 
+
+/** A choice that falls back to the preset's own when nothing is picked ([usingPreset]). */
+private class PresetChoice(val usingPreset: Boolean, val usePreset: () -> Unit)
+
+/**
+ * The card's way back to the preset: a plain "Preset default" while the
+ * preset's own choice is in use, otherwise a "Use preset default" button.
+ * The tiles below only select, like any radio group.
+ */
+@Composable
+private fun PresetChoiceAction(choice: PresetChoice) {
+    if (choice.usingPreset) {
+        Text(
+            text = stringResource(R.string.customizer_preset_default),
+            style = AppType.label,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .clickable(role = Role.Button, onClick = choice.usePreset)
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = stringResource(R.string.customizer_use_preset_default),
+                style = AppType.label,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
 
 @Composable
 private fun LyricsOptionTile(
@@ -1752,7 +1851,7 @@ private fun LyricsOptionTile(
         color = if (selected) style.chorusBg else style.cardBg,
         border = BorderStroke(
             width = if (selected) 2.dp else 1.dp,
-            color = if (selected) MaterialTheme.colorScheme.primary else style.cardBorder,
+            color = if (selected) MaterialTheme.colorScheme.primary else style.optionTileBorder(),
         ),
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
