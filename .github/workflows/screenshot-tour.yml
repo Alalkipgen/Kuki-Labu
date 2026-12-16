@@ -64,6 +64,9 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ inputs.profile || 'pixel_6' }}
+          # The same renderer as the ui-tests job (ci.yml): SwiftShader
+          # kept crashing the API 36 emulator on blurred glass.
+          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
           script: bash tool/screenshot_tour.sh
       - name: Pictures
         if: always()
