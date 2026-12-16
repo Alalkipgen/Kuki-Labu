@@ -413,3 +413,21 @@ Settings တွင် Live Preview ပါဝင်သော **Theme Studio** ထ
   * Screenshots attached for all UI/Theme/Reader changes
 
   * No lyric data copied from third-party apps
+
+## 10. Open Questions
+
+Owner decisions the custom-theme review (D-88 – D-94) could not make:
+
+* **Third-party names in theme and option names.** "Nothing Swiss",
+  "Spotify Pro Teal", "iOS Aura Pastel", "Kindle E-Ink Paper",
+  "iOS pill-fill bar", "Spotify Full-Bleed", "Apple Music Glow",
+  "Spotify Circle" and "Apple Glass Orb" name other companies'
+  products. Keep them, or rename them to plain descriptions before a
+  Play Store release? The option names and notes still live in Kotlin
+  (`UiVariantModels.kt`, `SettingsStore.kt`); they move to
+  `strings.xml` once this is settled, so they move once.
+* **Legacy Dynamic colour.** Settings saved while "Dynamic" was in the
+  theme picker still lay the wallpaper's colours over a preset, while
+  that preset's chorus band, badges and gradients keep their own
+  colours (untested mix). Move those users to System, which drops the
+  wallpaper colours, or keep Dynamic and test it like the presets?

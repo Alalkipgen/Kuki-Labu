@@ -208,6 +208,9 @@ class SettingsScreenTest {
 
             composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
             composeRule.waitUntilExactlyOneExists(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
+            // A changed theme says "Custom", the word Settings uses (D-94).
+            assertTrue(composeRule.onAllNodesWithText(CUSTOM_PILL).fetchSemanticsNodes().isNotEmpty())
+            composeRule.onAllNodesWithText(OLD_MODIFIED_PILL).assertCountEquals(0)
             // Tapping the chosen tile again keeps it chosen.
             composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
             composeRule.waitUntilExactlyOneExists(hasText(USE_PRESET_DEFAULT), TIMEOUT_MS)
@@ -307,6 +310,8 @@ class SettingsScreenTest {
         const val CUSTOMIZER_TITLE = "Customize"
         const val SHARP_CORNERS = "Sharp"
         const val USE_PRESET_DEFAULT = "Use preset default"
+        const val CUSTOM_PILL = "Custom"
+        const val OLD_MODIFIED_PILL = "MODIFIED"
         const val BACK = "Back"
         const val DISCARD_TITLE = "Discard theme changes?"
         const val KEEP_EDITING = "Keep editing"
