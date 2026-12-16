@@ -394,12 +394,12 @@ painted, never the box. One branch per step, in this order.
 - [ ] One source for shared sizes, text roles for hand-set sizes, one shape table per theme, glass colour tokens (no visual change)
   - [x] Shared sizes in one place and text roles for the hand-set Hymn of the Day, book tag and verse disc sizes
   - [x] Typography character per theme (display weights, number font) in one place
-  - [ ] One shape table per theme
+  - [x] One shape table per theme
   - [ ] Glass colour tokens
 - [ ] Glass colours follow each theme's palette (sheets, dialogs, rim, Liquid Glass card style, Glass Pill dock, Linear aura and sheen)
 - [ ] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
 - [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
-- [ ] Remove the shape tables the shared shape table replaced
+- [x] Remove the shape tables the shared shape table replaced
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 

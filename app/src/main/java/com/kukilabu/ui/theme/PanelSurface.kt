@@ -1,7 +1,5 @@
 package com.kukilabu.ui.theme
 
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
@@ -9,7 +7,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -56,17 +53,6 @@ fun AppStyleSpec.panelDividerColor(): Color = when (surfaceKind) {
 
 fun AppStyleSpec.panelDividerWidth(): Dp = if (surfaceKind == SurfaceKind.BRUTAL) 1.5.dp else 0.75.dp
 
-/** The clip shape of one panel slice (chamfered for Cyber, rounded otherwise). */
-fun panelSegmentShape(style: AppStyleSpec, position: PanelPosition, radius: Dp = style.cardRadius): Shape {
-    val top = if (position.roundsTop) radius else 0.dp
-    val bottom = if (position.roundsBottom) radius else 0.dp
-    return if (style.surfaceKind == SurfaceKind.CYBER_CUT) {
-        CutCornerShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
-    } else {
-        RoundedCornerShape(topStart = top, topEnd = top, bottomEnd = bottom, bottomStart = bottom)
-    }
-}
-
 /** Neumorphic Clay top-left highlight and bottom-right shadow, adapted for light vs dark canvases. */
 internal fun clayHighlightColor(isDark: Boolean): Color =
     if (isDark) Color(0x22FFFFFF) else Color(0xD9FFFFFF)
@@ -87,7 +73,7 @@ fun Modifier.panelSegment(
     position: PanelPosition,
     radius: Dp = style.cardRadius,
 ): Modifier = drawWithCache {
-    val segmentOutline = panelSegmentShape(style, position, radius).createOutline(size, layoutDirection, this)
+    val segmentOutline = style.shapes.panelSegment(position, radius).createOutline(size, layoutDirection, this)
     val segmentPath = Path().apply { addOutline(segmentOutline) }
     val borderPx = style.cardBorderWidth.toPx()
     val shadows: List<Pair<Offset, Color>> = when {
@@ -104,7 +90,7 @@ fun Modifier.panelSegment(
     val reach = radius.toPx() + borderPx + shadowReach + 2f
     val top = if (position.roundsTop) 0f else -reach
     val bottom = if (position.roundsBottom) size.height else size.height + reach
-    val wholeShape = panelSegmentShape(style, PanelPosition.ONLY, radius)
+    val wholeShape = style.shapes.panelSegment(PanelPosition.ONLY, radius)
     val wholeOutline = wholeShape.createOutline(Size(size.width, bottom - top), layoutDirection, this)
     val borderOutline = wholeShape.createOutline(
         Size((size.width - borderPx).coerceAtLeast(0f), (bottom - top - borderPx).coerceAtLeast(0f)),
