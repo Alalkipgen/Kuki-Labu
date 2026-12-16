@@ -416,6 +416,15 @@ theme preset changes, and Reset clears them. One branch per option.
 - [x] Book bar as one bar or pills, 48 dp or a compact 40 dp (Customizer › Sliders)
 - [x] App text size 90–130 % in Settings › Reading, the lyrics keeping their own size
 
+### Phase 3 — Production audit
+
+Senior-engineer audit before v1.0; the plan, findings and progress live
+in docs/AUDIT.md (each step's plan pushed before the step starts).
+
+- [ ] Step 1: every UI file read, findings fixed and tested
+- [ ] Step 2: core, data, security, build and CI read, findings fixed and tested
+- [ ] Step 3: repo quality report and plan (docs/REPO-QUALITY-REPORT.md)
+
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 
 | Task | Acceptance Gate | 
@@ -453,6 +462,15 @@ theme preset changes, and Reset clears them. One branch per option.
   * No lyric data copied from third-party apps
 
 ## 10. Open Questions
+
+Raised by the production audit (docs/AUDIT.md):
+
+* **App text size above Android's 200 %.** Phone font 200 % × App text
+  size 130 % draws at 260 % (Compose scales linearly above 200 %). Cap
+  the product at 200 %, or keep it uncapped?
+* **A hung instrumented run.** Stop a run that has produced nothing for
+  a set time, name the last test started and run once more — or name
+  it and stay red?
 
 Owner decisions the custom-theme review (D-88 – D-94) could not make:
 
