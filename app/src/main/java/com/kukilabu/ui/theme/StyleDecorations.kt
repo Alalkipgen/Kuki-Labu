@@ -52,24 +52,18 @@ fun AmbientStyleBackdrop(
     ) {
         when (style.backdropKind) {
             BackdropKind.LIQUID_MESH -> {
+                val orbs = style.decor.meshOrbs
                 Canvas(Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
                     // Base airy sky-ice gradient
                     drawRect(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(
-                                Color(0xFFDCEBFF),
-                                Color(0xFFEAF3FF),
-                                Color(0xFFF3EBFF),
-                                Color(0xFFE3F4FF),
-                            ),
-                        ),
+                        brush = Brush.verticalGradient(colors = style.decor.meshBase),
                     )
                     // Luminous floating orbs that shine & refract through Haze Liquid Glass cards
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color(0x9938BDF8), Color(0x0038BDF8)),
+                            colors = listOf(orbs[0], orbs[0].copy(alpha = 0f)),
                             center = Offset(w * 0.14f, h * 0.08f),
                             radius = w * 0.65f,
                         ),
@@ -78,7 +72,7 @@ fun AmbientStyleBackdrop(
                     )
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color(0x88818CF8), Color(0x00818CF8)),
+                            colors = listOf(orbs[1], orbs[1].copy(alpha = 0f)),
                             center = Offset(w * 0.88f, h * 0.24f),
                             radius = w * 0.60f,
                         ),
@@ -87,7 +81,7 @@ fun AmbientStyleBackdrop(
                     )
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color(0x8022D3EE), Color(0x0022D3EE)),
+                            colors = listOf(orbs[2], orbs[2].copy(alpha = 0f)),
                             center = Offset(w * 0.20f, h * 0.62f),
                             radius = w * 0.58f,
                         ),
@@ -96,7 +90,7 @@ fun AmbientStyleBackdrop(
                     )
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color(0x77C084FC), Color(0x00C084FC)),
+                            colors = listOf(orbs[3], orbs[3].copy(alpha = 0f)),
                             center = Offset(w * 0.82f, h * 0.86f),
                             radius = w * 0.62f,
                         ),
@@ -372,21 +366,7 @@ fun Modifier.applyGlassOrStyleSurface(
 
     return when (style.surfaceKind) {
         SurfaceKind.GLASS -> {
-            val specularRim = Brush.linearGradient(
-                colors = if (style.isDark) {
-                    listOf(
-                        Color(0xCCBAE6FD),
-                        Color(0x227DD3FC),
-                        Color(0x77A855F7),
-                    )
-                } else {
-                    listOf(
-                        Color(0xF5FFFFFF),
-                        Color(0x33FFFFFF),
-                        Color(0xAAFFFFFF),
-                    )
-                },
-            )
+            val specularRim = Brush.linearGradient(colors = style.decor.specularRim)
             val sheen = Brush.verticalGradient(colors = glassSheenColors(style.isDark))
             this
                 .clip(shape)
@@ -442,7 +422,7 @@ fun Modifier.applyGlassOrStyleSurface(
         SurfaceKind.LINEAR_SHEEN -> {
             val topSheenBorder = Brush.verticalGradient(
                 colors = if (customBorder) listOf(borderColor.copy(alpha = borderColor.alpha * 0.65f), borderColor, borderColor.copy(alpha = borderColor.alpha * 0.7f))
-                else listOf(linearSheenTop(style, variant), Color(0xFF252938), Color(0xFF1A1D28)),
+                else listOf(linearSheenTop(style, variant)) + style.decor.sheenRim.drop(1),
             )
             this
                 .clip(shape)
@@ -528,7 +508,7 @@ internal fun cardFrameIsChosen(variant: UiVariantOverrides): Boolean =
 
 /** The linear-sheen rim's top light: the preset's indigo, or the chosen accent at the same strength. */
 internal fun linearSheenTop(style: AppStyleSpec, variant: UiVariantOverrides): Color =
-    if (variant.accentColor != null) style.colors.primary.copy(alpha = 0.4f) else Color(0x66818CF8)
+    if (variant.accentColor != null) style.colors.primary.copy(alpha = 0.4f) else style.decor.sheenRim.first()
 
 /** A glass card border is the owner's chosen frame when they picked a border weight. */
 internal fun glassBorderIsChosen(variant: UiVariantOverrides, style: AppStyleSpec, borderColor: Color): Boolean =
