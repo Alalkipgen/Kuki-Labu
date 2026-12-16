@@ -9,7 +9,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.sp
 
 /**
@@ -20,54 +19,62 @@ import androidx.compose.ui.unit.sp
 val LocalAppTextScale = staticCompositionLocalOf { 1f }
 
 /**
- * Draws [content] with text [scale] times the phone's font size: a
- * density whose sp converts through the phone's own (non-linear on
- * Android 14+) curve at the larger size, so 130 % of a large phone font
- * still grows the way the phone would grow it. A window of its own (a
- * dialog, a sheet, a menu) starts from the phone's density again, so
- * each one calls this inside it; calling it twice never scales twice.
+ * Draws [content] as if the phone's font size were [LocalAppTextScale]
+ * times larger, along the same curve the phone uses for a large font
+ * size (Android 14's non-linear scaling: small text grows by the full
+ * step, big text less). A window of its own (a dialog, a sheet, a menu)
+ * starts from the phone's density again, so each one calls this inside
+ * it; calling it twice never scales twice. The density is always
+ * provided, even at 100 %, so changing the size keeps every screen,
+ * sheet and scroll position where it is.
  */
 @Composable
 fun ProvideAppTextScale(content: @Composable () -> Unit) {
     val scale = LocalAppTextScale.current
-    val base = LocalDensity.current
-    if (scale == 1f || base is AppTextDensity) {
-        content()
-        return
+    val current = LocalDensity.current
+    val density = remember(current, scale) {
+        if (scale == 1f || current is AppTextDensity) current else AppTextDensity(current, scale)
     }
-    val scaled = remember(base, scale) { AppTextDensity(base, scale) }
-    CompositionLocalProvider(LocalDensity provides scaled, content = content)
+    CompositionLocalProvider(LocalDensity provides density, content = content)
 }
 
 /**
  * A lyric size in sp that ignores App text size: the lyrics page and
  * its preview keep the size the reader chose in Text & spacing, still
- * following the phone's own font size.
+ * following the phone's own font size. It is the size that draws, at
+ * the app's text size, as large as [sp] draws at the phone's.
  */
 @Composable
 @ReadOnlyComposable
-fun lyricsSp(sp: Float): TextUnit = (sp / LocalAppTextScale.current).sp
+fun lyricsSp(sp: Float): TextUnit {
+    val density = LocalDensity.current
+    if (density !is AppTextDensity) return sp.sp
+    val drawn = with(density.phone) { sp.sp.toDp() }
+    return with(density) { drawn.toSp() }
+}
 
-/** The phone's density with text [scale] times larger. */
-internal class AppTextDensity(private val base: Density, val scale: Float) : Density {
-    override val density: Float get() = base.density
-    override val fontScale: Float get() = base.fontScale * scale
+/**
+ * The [phone]'s density with its font size [scale] times larger: what
+ * the phone would give at that font size, conversions included.
+ */
+internal class AppTextDensity(val phone: Density, val scale: Float) : Density {
+    private val scaled: Density = Density(phone.density, phone.fontScale * scale)
+
+    override val density: Float get() = scaled.density
+    override val fontScale: Float get() = scaled.fontScale
 
     override fun TextUnit.toDp(): Dp {
         val unit = this
-        if (unit.type != TextUnitType.Sp) return with(base) { unit.toDp() }
-        val larger = (unit.value * scale).sp
-        return with(base) { larger.toDp() }
+        return with(scaled) { unit.toDp() }
     }
 
     override fun Dp.toSp(): TextUnit {
         val dp = this
-        val phoneSp = with(base) { dp.toSp() }
-        return (phoneSp.value / scale).sp
+        return with(scaled) { dp.toSp() }
     }
 
     override fun equals(other: Any?): Boolean =
-        other is AppTextDensity && other.base == base && other.scale == scale
+        other is AppTextDensity && other.phone == phone && other.scale == scale
 
-    override fun hashCode(): Int = 31 * base.hashCode() + scale.hashCode()
+    override fun hashCode(): Int = 31 * phone.hashCode() + scale.hashCode()
 }
