@@ -81,6 +81,7 @@ import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.bentoActiveTab
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.glassPillDock
 import com.kukilabu.ui.theme.shapes
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -335,11 +336,7 @@ private fun StyledBottomDock(
     val dockOverride = LocalUiVariants.current.dockStyle
     // Dock material is independent of the card architecture.
     val dockSurface = when (dockOverride) {
-        DockStyleOverride.GLASS_PILL -> style.copy(
-            surfaceKind = SurfaceKind.GLASS,
-            glassTint = if (style.glassTint != Color.Transparent) style.glassTint
-                else if (style.isDark) Color(0x550B162C) else Color(0x78FFFFFF),
-        )
+        DockStyleOverride.GLASS_PILL -> style.glassPillDock()
         DockStyleOverride.STANDARD_PILL -> style.copy(surfaceKind = SurfaceKind.STANDARD)
         else -> style
     }
