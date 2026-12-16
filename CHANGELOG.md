@@ -25,6 +25,9 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Lyrics page sheets with large text:** the verse, Add to setlist and
+  More sheets scroll when large text makes them taller than the screen,
+  so every action stays reachable.
 - **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets
   and dialogs take their own lilac and pink tint instead of Liquid
   Glass's blue-white, and the Liquid Glass card style takes the colours

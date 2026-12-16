@@ -6,6 +6,7 @@ import android.view.KeyEvent
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
@@ -176,6 +178,18 @@ class ScreenshotTour {
     private fun scrollAndTap(text: String) {
         composeRule.waitUntilAtLeastOneExists(hasText(text), TIMEOUT_MS)
         composeRule.onAllNodes(hasText(text)).onFirst().performScrollToAboveDock(composeRule).performClick()
+    }
+
+    /**
+     * Scrolls the innermost lazy list showing [listShowing] to its [text]
+     * item — at the largest text sizes that item is not composed until
+     * then — and taps it clear of the dock.
+     */
+    private fun scrollListAndTap(text: String, listShowing: String) {
+        composeRule.onAllNodes(hasScrollToNodeAction() and hasAnyDescendant(hasText(listShowing)))
+            .onLast()
+            .performScrollToNode(hasText(text))
+        scrollAndTap(text)
     }
 
     /** Scrolls the sheet or screen until [text] is in view. */
@@ -451,12 +465,12 @@ class ScreenshotTour {
         shot("16b_dialog_import_setlist")
         tapText("Cancel")
         tapText(SETLIST)
-        // At large font scales these buttons sit under the dock.
-        scrollAndTap("Rename")
+        // At large font scales these buttons sit under the dock, or further down the list.
+        scrollListAndTap("Rename", listShowing = "All setlists")
         await(hasText("Save"))
         shot("16c_dialog_rename_setlist")
         tapText("Cancel")
-        scrollAndTap("Delete")
+        scrollListAndTap("Delete", listShowing = "All setlists")
         await(hasText("The list goes away", substring = true))
         shot("16d_dialog_delete_setlist")
         tapText("Cancel")

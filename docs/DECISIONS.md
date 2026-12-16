@@ -1917,9 +1917,15 @@ docs/PLAN.md §2.
   to 100 %; a stored value that is not a step reads as 100 %. Layout
   safety at 130 % rests on the existing 200 % font-scale rules: every
   size that must hold (the bottom bar labels, big numbers, capped chip
-  labels) is capped by the combined scale.
+  labels) is capped by the combined scale. The lyrics page's verse,
+  Add to setlist and More sheets scroll when large text makes them
+  taller than the screen (caught by the tour at a 200 % phone font
+  size × 130 %: the verse sheet's actions fell off the screen and it
+  kept recomposing).
   Test: `AppTextScaleSettingTest` (unit: steps, default, only a step
   read back), `AppTextScaleTest` (device: at 130 % text is as tall as
   on a phone with a 1.3× font size, also in a dialog and never twice;
   lyrics unchanged), `SettingsScreenTest` (device: the row after Text &
-  spacing, and its sheet staying open while it saves 130 %).
+  spacing, and its sheet staying open while it saves 130 %),
+  `ReaderSheetsLargeTextTest` (device: at twice the text size the
+  verse sheet's and More sheet's Copy can be scrolled to and used).
