@@ -385,7 +385,9 @@ CI with `./gradlew test`) measures every theme preset with the WCAG
 relative-luminance formula, translucent tokens composited over what
 they sit on (D-57); glass is measured as painted, the frosted tint
 and each sheen stop over the canvas, because the blur ignores a
-surface's fill (D-95). Lowest ratio of each pair across all 20 presets
+surface's fill (D-95); where the blur is off (Android 7–11) glass
+paints that frosted colour as a solid scrim, so the same ratios hold.
+Lowest ratio of each pair across all 20 presets
 and the five lyrics-page backgrounds; the rows from "Chosen card
 border" down are the Customizer's choices, measured on every preset,
 accent, card style and badge style by `CustomThemeRegressionTest` and

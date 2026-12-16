@@ -360,6 +360,10 @@ fun Modifier.applyGlassOrStyleSurface(
             noiseFactor(0.06f)
             backgroundColor(style.canvasBg)
             colorEffects(listOf(HazeColorEffect.tint(style.glassTint)))
+            // Where the blur is off (Android 7–11) the surface shows this
+            // solid frosted colour instead; most glass tints are clear and
+            // would leave the surface see-through.
+            fallbackColorEffect(HazeColorEffect.tint(style.glassFrostedColor()))
         }
     }
 
@@ -471,12 +475,19 @@ internal fun glassSheenColors(isDark: Boolean): List<Color> =
     }
 
 /**
- * What a glass surface shows while the blur is on: the frosted tint over
- * the canvas, then each stop of the sheen over that. The blur ignores the
- * surface's own fill, so text on glass is measured against these colours.
+ * Glass's frosted colour, the tint over the canvas: what the blur shows
+ * behind the sheen, and the solid scrim glass paints where the blur is
+ * off, so it looks and reads the same on every Android version.
+ */
+internal fun AppStyleSpec.glassFrostedColor(): Color = glassTint.compositeOver(canvasBg)
+
+/**
+ * What a glass surface shows: the frosted colour, then each stop of the
+ * sheen over that. Neither the blur nor the scrim shows the surface's own
+ * fill, so text on glass is measured against these colours.
  */
 internal fun AppStyleSpec.frostedGlassColors(): List<Color> {
-    val frosted = glassTint.compositeOver(canvasBg)
+    val frosted = glassFrostedColor()
     return listOf(frosted) + glassSheenColors(isDark).map { it.compositeOver(frosted) }
 }
 
