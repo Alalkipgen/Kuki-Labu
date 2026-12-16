@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
@@ -56,6 +57,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -251,11 +253,67 @@ fun rememberHymnNumberWidth(maxNumber: Int): Dp {
     val digits = maxOf(2, maxNumber.toString().length)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val style = HymnNumberTextStyle
-    return remember(digits, density, style) {
-        val px = measurer.measure("0".repeat(digits), style).size.width
-        with(density) { px.toDp() } + 8.dp
+    // With a chosen badge style every row shows a badge (D-91); the column
+    // fits the widest one, so the titles still line up.
+    val badge = if (LocalUiVariants.current.badgeStyle != null) {
+        LocalAppStyle.current.numberBadgeStyle().badgeKind
+    } else {
+        null
     }
+    val style = if (badge != null) badgeTextStyle(badge) else HymnNumberTextStyle
+    return remember(digits, density, style, badge) {
+        val widest = "0".repeat(digits)
+        if (badge == null) {
+            val px = measurer.measure(widest, style).size.width
+            with(density) { px.toDp() } + 8.dp
+        } else {
+            val px = measurer.measure(badgeLabel(badge, widest), style).size.width
+            val box = with(density) { px.toDp() } + BadgePaddingX * 2 + BadgeBorderAllowance
+            maxOf(box, badgeMinWidth(badge)) + BadgeGap
+        }
+    }
+}
+
+/** A badge's text inset, its border allowance, and the gap it keeps before the title (with the row's 6 dp). */
+private val BadgePaddingX = 4.dp
+private val BadgeBorderAllowance = 4.dp
+private val BadgeGap = 6.dp
+
+/** The text a badge shows for a hymn number ([digits]): zero-padded on text-only and tag badges. */
+internal fun badgeLabel(kind: BadgeKind, digits: String): String = when (kind) {
+    BadgeKind.TYPO_ONLY -> digits.padStart(2, '0')
+    BadgeKind.MONOSPACE_TAG, BadgeKind.CYBER_CHAMFER -> "[${digits.padStart(2, '0')}]"
+    else -> digits
+}
+
+/** The smallest box each badge draws, before its number's own width. */
+internal fun badgeMinWidth(kind: BadgeKind): Dp = when (kind) {
+    BadgeKind.TYPO_ONLY -> 32.dp
+    BadgeKind.OUTLINE_RING -> 34.dp
+    BadgeKind.CLAY_CIRCLE -> 36.dp
+    BadgeKind.MONOSPACE_TAG, BadgeKind.CYBER_CHAMFER -> 46.dp
+    else -> 38.dp
+}
+
+/**
+ * A badge's number: the list-number style for text-only badges, the
+ * label role (14/20 sp Medium) inside a box, monospace on tags, always
+ * with tabular digits and in the font picked in Settings (D-79, D-82).
+ */
+@Composable
+@ReadOnlyComposable
+internal fun badgeTextStyle(kind: BadgeKind): TextStyle = when (kind) {
+    BadgeKind.TYPO_ONLY -> HymnNumberTextStyle
+    BadgeKind.MONOSPACE_TAG, BadgeKind.CYBER_CHAMFER ->
+        AppType.label.copy(fontFamily = FontFamily.Monospace, fontFeatureSettings = "tnum")
+    else -> AppType.label.copy(fontFeatureSettings = "tnum")
+}
+
+/** How much the chosen list density takes from (Compact) or adds to (Cozy) a hymn row's vertical padding. */
+internal fun ListDensityVariant.rowPaddingDelta(): Dp = when (this) {
+    ListDensityVariant.COMPACT -> (-4).dp
+    ListDensityVariant.BALANCED -> 0.dp
+    ListDensityVariant.COZY -> 4.dp
 }
 
 /**
@@ -295,11 +353,7 @@ fun HymnPanelRow(
     val title = remember(hymn.title) { TitleCase.display(hymn.title) }
     val panel = style.usesListPanel()
     val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
-    val verticalPad = when (variants.listDensity) {
-        ListDensityVariant.COMPACT -> 8.dp
-        ListDensityVariant.BALANCED -> 12.dp
-        ListDensityVariant.COZY -> 16.dp
-    }
+    val verticalPad = 12.dp + variants.listDensity.rowPaddingDelta()
     val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
@@ -332,20 +386,8 @@ fun HymnPanelRow(
             .padding(horizontal = if (panel) 14.dp else 6.dp, vertical = verticalPad),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (variants.badgeStyle != null) {
-            HymnNumberBadge(style = style, number = hymn.number)
-            Spacer(Modifier.width(12.dp))
-        } else {
-            Text(
-                text = hymn.number.toString(),
-                style = HymnNumberTextStyle,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.width(numberWidth),
-            )
-            Spacer(Modifier.width(6.dp))
-        }
+        PanelRowNumber(hymn.number, numberWidth)
+        Spacer(Modifier.width(6.dp))
         Text(
             text = title,
             style = AppType.rowTitle.copy(
@@ -359,172 +401,85 @@ fun HymnPanelRow(
     }
 }
 
+/**
+ * A hymn number in the chosen badge style. TalkBack reads the number
+ * itself, not "[07]" or "07". A Filled Pill is a full pill at any font
+ * size; the other badges keep their own shape, which the Corner radius
+ * choice (for cards and tiles) does not change (D-91).
+ */
 @Composable
-fun HymnNumberBadge(style: AppStyleSpec, number: Int) {
+fun HymnNumberBadge(style: AppStyleSpec, number: Int, modifier: Modifier = Modifier) {
     val badge = style.numberBadgeStyle()
-    when (badge.badgeKind) {
-        BadgeKind.TYPO_ONLY -> {
-            // Spotify Pro Teal: clean borderless track number
-            Text(
-                text = number.toString().padStart(2, '0'),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = badge.badgeText,
-                modifier = Modifier.widthIn(min = 32.dp),
-            )
-        }
+    val kind = badge.badgeKind
+    val textStyle = badgeTextStyle(kind)
+    val label = badgeLabel(kind, number.toString())
+    val spoken = number.toString()
+    @Composable
+    fun BadgeText(color: Color) = Text(
+        text = label,
+        style = textStyle,
+        color = color,
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier.padding(horizontal = BadgePaddingX, vertical = 2.dp),
+    )
+    @Composable
+    fun Boxed(shape: Shape, fill: Color, border: Pair<Dp, Color>?, minHeight: Dp, content: @Composable () -> Unit) = Box(
+        modifier = modifier
+            .clearAndSetSemantics { text = AnnotatedString(spoken) }
+            .widthIn(min = badgeMinWidth(kind))
+            .heightIn(min = minHeight)
+            .clip(shape)
+            .background(fill)
+            .let { m -> if (border != null) m.border(border.first, border.second, shape) else m },
+        contentAlignment = Alignment.Center,
+    ) { content() }
 
-        BadgeKind.OUTLINE_RING -> {
-            // Minimalist Monochrome: hollow circular black outline ring
-            Box(
-                modifier = Modifier
-                    .sizeIn(minWidth = 34.dp, minHeight = 34.dp)
-                    .clip(CircleShape)
-                    .border(1.25.dp, badge.badgeBorder ?: badge.badgeText, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = number.toString(),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = badge.badgeText,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+    when (kind) {
+        // Spotify Pro Teal: clean borderless track number
+        BadgeKind.TYPO_ONLY -> Text(
+            text = label,
+            style = textStyle,
+            color = badge.badgeText,
+            maxLines = 1,
+            softWrap = false,
+            modifier = modifier
+                .clearAndSetSemantics { text = AnnotatedString(spoken) }
+                .widthIn(min = badgeMinWidth(kind)),
+        )
+
+        // Minimalist Monochrome: hollow circular outline ring
+        BadgeKind.OUTLINE_RING -> Boxed(CircleShape, Color.Transparent, 1.25.dp to (badge.badgeBorder ?: badge.badgeText), 34.dp) {
+            BadgeText(badge.badgeText)
         }
 
         BadgeKind.BENTO_CYCLE -> {
             val (bg, fg) = bentoTileColors(number)
-            val shape = RoundedCornerShape(badge.badgeRadius)
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 38.dp)
-                    .heightIn(min = 30.dp)
-                    .clip(shape)
-                    .background(bg),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = number.toString(),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = fg,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+            Boxed(RoundedCornerShape(badge.badgeRadius), bg, null, 30.dp) { BadgeText(fg) }
         }
 
-        BadgeKind.BRUTAL_CYCLE -> {
-            val bg = brutalTileBg(number)
-            val shape = RoundedCornerShape(badge.badgeRadius)
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 38.dp)
-                    .heightIn(min = 30.dp)
-                    .clip(shape)
-                    .background(bg)
-                    .border(2.dp, Color(0xFF111111), shape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = number.toString(),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color(0xFF111111),
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+        BadgeKind.BRUTAL_CYCLE -> Boxed(RoundedCornerShape(badge.badgeRadius), brutalTileBg(number), 2.dp to Color(0xFF111111), 30.dp) {
+            BadgeText(Color(0xFF111111))
         }
 
-        BadgeKind.CYBER_CHAMFER -> {
-            val shape = CutCornerShape(badge.badgeRadius)
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 46.dp)
-                    .heightIn(min = 32.dp)
-                    .clip(shape)
-                    .background(badge.badgeBg)
-                    .border(1.dp, badge.badgeBorder ?: badge.badgeText, shape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "[${number.toString().padStart(2, '0')}]",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = FontFamily.Monospace,
-                    color = badge.badgeText,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+        BadgeKind.CYBER_CHAMFER -> Boxed(CutCornerShape(badge.badgeRadius), badge.badgeBg, 1.dp to (badge.badgeBorder ?: badge.badgeText), 32.dp) {
+            BadgeText(badge.badgeText)
         }
 
-        BadgeKind.CLAY_CIRCLE -> {
-            Box(
-                modifier = Modifier
-                    .sizeIn(minWidth = 36.dp, minHeight = 36.dp)
-                    .clip(CircleShape)
-                    .background(badge.badgeBg)
-                    .border(1.dp, Color(0xCCFFFFFF), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = number.toString(),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = badge.badgeText,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+        BadgeKind.CLAY_CIRCLE -> Boxed(CircleShape, badge.badgeBg, 1.dp to Color(0xCCFFFFFF), 36.dp) {
+            BadgeText(badge.badgeText)
         }
 
-        BadgeKind.MONOSPACE_TAG -> {
-            val shape = RoundedCornerShape(badge.badgeRadius)
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 46.dp)
-                    .heightIn(min = 32.dp)
-                    .clip(shape)
-                    .background(badge.badgeBg)
-                    .let { m -> if (badge.badgeBorder != null) m.border(1.dp, badge.badgeBorder, shape) else m },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "[${number.toString().padStart(2, '0')}]",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = FontFamily.Monospace,
-                    color = badge.badgeText,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+        BadgeKind.MONOSPACE_TAG -> Boxed(RoundedCornerShape(badge.badgeRadius), badge.badgeBg, badge.badgeBorder?.let { 1.dp to it }, 32.dp) {
+            BadgeText(badge.badgeText)
         }
 
-        BadgeKind.GLASS_CHIP, BadgeKind.PILL_FILLED -> {
-            val shape = RoundedCornerShape(badge.badgeRadius)
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 38.dp)
-                    .heightIn(min = 30.dp)
-                    .clip(shape)
-                    .background(badge.badgeBg)
-                    .let { m -> if (badge.badgeBorder != null) m.border(1.dp, badge.badgeBorder, shape) else m },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = number.toString(),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = badge.badgeText,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
+        BadgeKind.PILL_FILLED -> Boxed(RoundedCornerShape(50), badge.badgeBg, badge.badgeBorder?.let { 1.dp to it }, 30.dp) {
+            BadgeText(badge.badgeText)
+        }
+
+        BadgeKind.GLASS_CHIP -> Boxed(RoundedCornerShape(badge.badgeRadius), badge.badgeBg, badge.badgeBorder?.let { 1.dp to it }, 30.dp) {
+            BadgeText(badge.badgeText)
         }
     }
 }
