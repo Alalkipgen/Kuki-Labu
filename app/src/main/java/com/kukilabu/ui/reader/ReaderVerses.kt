@@ -171,19 +171,20 @@ private val ChorusTextStart = 42.dp
 private val ChorusBleed = 6.dp
 
 /**
- * The verse number: a soft 24 dp accent disc beside the first line,
- * the digit in the accent. TalkBack reads "Verse 2". The digits keep
- * their size at large font scales so they stay inside the disc.
+ * The verse number: a soft 24 dp accent disc beside the first line, the
+ * digit in [ink] (the accent where it reads on the disc, see
+ * [accentOnOwnTint]). TalkBack reads "Verse 2". The digits keep their
+ * size at large font scales so they stay inside the disc.
  */
 @Composable
-internal fun VerseBadge(number: Int, accentColor: Color, modifier: Modifier = Modifier) {
+internal fun VerseBadge(number: Int, accentColor: Color, ink: Color, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.reader_verse, number)
     val digitSize = with(LocalDensity.current) { 13.dp.toSp() }
     Box(
         modifier = modifier
             .size(VerseBadgeSize)
             .clip(CircleShape)
-            .background(accentColor.copy(alpha = 0.16f))
+            .background(accentColor.copy(alpha = CARDED_BADGE_TINT))
             .clearAndSetSemantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
@@ -192,7 +193,7 @@ internal fun VerseBadge(number: Int, accentColor: Color, modifier: Modifier = Mo
             fontSize = digitSize,
             lineHeight = digitSize,
             fontWeight = FontWeight.Bold,
-            color = accentColor,
+            color = ink,
             maxLines = 1,
         )
     }
