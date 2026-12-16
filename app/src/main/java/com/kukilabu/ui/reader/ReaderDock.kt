@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,13 +65,36 @@ import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.ui.components.FitRow
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.frostedGlassColors
 
 /** Test tag on the lyrics page dock, so UI tests can keep taps clear of it. */
 const val READER_DOCK_TEST_TAG = "reader_dock"
+
+/**
+ * What the play button sits on in each dock style, as painted: the dock
+ * (glass: its frosted tint and sheen, and its plain fill without blur),
+ * Neo-Brutal's card, or the page under the frameless dock.
+ */
+internal fun readerDockBackdrops(style: AppStyleSpec, dockStyle: LyricsPlayerDockStyle): List<Color> {
+    val page = style.canvasBg
+    return when (dockStyle) {
+        LyricsPlayerDockStyle.NEO_BRUTAL -> listOf(style.cardBg.compositeOver(page))
+        LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> listOf(page)
+        else -> {
+            val plain = style.navBg.compositeOver(page)
+            if (style.surfaceKind == SurfaceKind.GLASS) style.frostedGlassColors() + plain else listOf(plain)
+        }
+    }
+}
+
+/** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the label is measured on this. */
+internal const val ORB_TINT_TOP = 0.24f
 
 /** What the lyrics page dock shows: its everyday buttons, a running auto-scroll, or a paused one. */
 internal enum class DockMode { IDLE, RUNNING, PAUSED }
@@ -110,6 +134,7 @@ internal fun ReaderDock(
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val onSurface = MaterialTheme.colorScheme.onSurface
+    val playBackdrops = remember(style, dockStyle) { readerDockBackdrops(style, dockStyle) }
     val step = AutoScrollMath.DURATION_STEP_SEC
     Column(
         modifier = modifier.fillMaxWidth().testTag(READER_DOCK_TEST_TAG).navigationBarsPadding(),
@@ -148,6 +173,7 @@ internal fun ReaderDock(
                                     label = label,
                                     description = stringResource(R.string.reader_autoscroll_pause),
                                     state = label,
+                                    backdrops = playBackdrops,
                                     onClick = onPause,
                                     modifier = Modifier.weight(1f),
                                 )
@@ -209,6 +235,7 @@ internal fun ReaderDock(
                                         if (paused) R.string.reader_autoscroll_resume_play else R.string.reader_autoscroll_play,
                                     ),
                                     state = null,
+                                    backdrops = playBackdrops,
                                     onClick = onPlay,
                                     modifier = Modifier.weight(1f),
                                 )
@@ -523,11 +550,13 @@ private fun PlayPill(
     label: String,
     description: String,
     state: String?,
+    backdrops: List<Color>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
+    val onSurface = MaterialTheme.colorScheme.onSurface
     val pill = RoundedCornerShape(27.dp)
     val (shape, surface, content) = when (playButtonStyle) {
         PlayButtonStyle.SPOTIFY_CIRCLE -> Triple(
@@ -540,7 +569,7 @@ private fun PlayPill(
         PlayButtonStyle.APPLE_GLASS_ORB -> Triple(
             pill,
             Modifier
-                .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.24f), primary.copy(alpha = 0.10f))))
+                .background(Brush.verticalGradient(listOf(primary.copy(alpha = ORB_TINT_TOP), primary.copy(alpha = 0.10f))))
                 .border(
                     width = 1.5.dp,
                     brush = Brush.verticalGradient(
@@ -548,7 +577,8 @@ private fun PlayPill(
                     ),
                     shape = pill,
                 ),
-            primary,
+            // The accent where it reads on its own tint, else the dock's text colour.
+            remember(primary, onSurface, backdrops) { accentOnOwnTint(primary, ORB_TINT_TOP, backdrops, onSurface).second },
         )
         PlayButtonStyle.SQUIRCLE_STUDIO -> {
             val squircle = RoundedCornerShape(14.dp)

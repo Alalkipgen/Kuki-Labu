@@ -1616,3 +1616,25 @@ docs/PLAN.md §2.
   Test: `CustomThemeRegressionTest` checks the hero on every preset,
   accent and card style on the painted surface; `ContrastTest` checks
   the tab labels on the painted dock.
+- **D-96 (2026-12-16)** Accent text on the accent's own tint falls
+  back to a readable ink. Three places drew the accent on a pale wash
+  of itself and missed 4.5:1 on some themes: the default lyrics
+  layout's verse disc (Nothing Swiss 3.61:1 up to Retro Y2K 4.37:1,
+  and 4.38:1 on the Lavender page on every theme), the Swiss Mono
+  top-bar number (Nothing Swiss 3.86:1, Bento Vibrant, Nordic Zen,
+  iOS Aura Pastel), and the Glass Orb play button (12 of 20 presets,
+  Nothing Swiss 3.40:1 up to Liquid Glass 4.30:1 on its frosted dock).
+  One helper, `accentOnOwnTint`, keeps the accent wherever it reads
+  4.5:1 on the tint over everything it can sit on and otherwise uses
+  the text colour of that surface (the lyric text, the dock's
+  `onSurface`). The wash, size and position do not change. It is
+  measured on the surface as painted: the top of the page for the open
+  top bar (Spotify's lightest blue, Apple Glow's accent glow), the
+  collapsed pill (glass: frosted tint, sheen and plain fill), and each
+  dock style. Liquid Glass's verse disc and Swiss Mono number keep the
+  accent; its Glass Orb label turns to the dock's text colour, an
+  accessibility fix.
+  Test: `ReaderLayoutColorsTest` checks the verse disc on every page,
+  the Swiss Mono number open and collapsed on every layout and page,
+  and the Glass Orb on every dock style, for every preset, accent and
+  card style.

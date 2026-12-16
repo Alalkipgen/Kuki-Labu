@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
@@ -56,7 +58,9 @@ import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.frostedGlassColors
 
 /**
  * How the collapsed top-bar pill is painted. [followsTheme] keeps the
@@ -84,6 +88,21 @@ internal fun resolveReaderTopBarPill(
         else -> ReaderTopBarPill(Color(0xEBFFFFFF), Color(0x280F172A), followsTheme = false)
     }
 }
+
+/**
+ * What the number sits on: the top of the lyrics page ([page]) while the
+ * bar is open, the collapsed pill once it shows. Glass is measured as
+ * painted, its frosted tint and sheen, and as its plain fill (no blur).
+ */
+internal fun readerTopBarNumberBackdrops(style: AppStyleSpec, textColor: Color, page: Color, collapsed: Boolean): List<Color> {
+    if (!collapsed) return listOf(page)
+    val pill = resolveReaderTopBarPill(style, textColor)
+    val plain = pill.fill.compositeOver(page)
+    return if (pill.followsTheme && style.surfaceKind == SurfaceKind.GLASS) style.frostedGlassColors() + plain else listOf(plain)
+}
+
+/** The Swiss Mono number's box: the accent at this alpha. */
+internal const val SWISS_MONO_TINT = 0.12f
 
 /** Height the lyrics list leaves free at its top for the floating bar. */
 internal val ReaderTopBarHeight = 74.dp
@@ -120,6 +139,7 @@ internal fun ReaderTopBar(
     showProgress: Boolean,
     accentColor: Color,
     textColor: Color,
+    pageColor: Color,
     onBack: () -> Unit,
     onNumberClick: () -> Unit,
     onOpenReading: () -> Unit,
@@ -233,6 +253,7 @@ internal fun ReaderTopBar(
                         sizeSp = 28f,
                         accentColor = accentColor,
                         textColor = textColor,
+                        backdrops = readerTopBarNumberBackdrops(style, textColor, pageColor, collapsed = false),
                     )
                 }
             }
@@ -265,6 +286,7 @@ internal fun ReaderTopBar(
                     sizeSp = 16f,
                     accentColor = accentColor,
                     textColor = textColor,
+                    backdrops = readerTopBarNumberBackdrops(style, textColor, pageColor, collapsed = true),
                 )
                 Spacer(Modifier.width(7.dp))
                 Text(
@@ -296,6 +318,8 @@ internal fun ReaderTopBar(
  * The hymn number as the top bar shows it, in the Customizer's Top Bar
  * Number style, with the small ▾ that says it opens the keypad.
  * [sizeSp] is the plain number's size; the boxed styles scale from it.
+ * [backdrops] are what it sits on: Swiss Mono keeps the accent on its
+ * tinted box only where that reads on all of them, else the text colour.
  */
 @Composable
 internal fun TopBarNumber(
@@ -304,6 +328,7 @@ internal fun TopBarNumber(
     sizeSp: Float,
     accentColor: Color,
     textColor: Color,
+    backdrops: List<Color>,
 ) {
     val style = LocalAppStyle.current
     val markSize = (sizeSp * 0.7f).dp
@@ -339,21 +364,24 @@ internal fun TopBarNumber(
         LyricsNumberStyle.SWISS_MONO -> Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(accentColor.copy(alpha = 0.12f))
+                .background(accentColor.copy(alpha = SWISS_MONO_TINT))
                 .border(1.25.dp, accentColor.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                 .padding(start = 6.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val ink = remember(accentColor, textColor, backdrops) {
+                accentOnOwnTint(accentColor, SWISS_MONO_TINT, backdrops, textColor).second
+            }
             Text(
                 text = "[ ${number.toString().padStart(2, '0')} ]",
                 fontSize = (sizeSp * 0.62f).sp,
                 lineHeight = (sizeSp * 1.05f).sp,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Black,
-                color = accentColor,
+                color = ink,
                 maxLines = 1,
             )
-            DropMark(accentColor, markSize * 0.8f)
+            DropMark(ink, markSize * 0.8f)
         }
         LyricsNumberStyle.MINIMAL_SLASH -> Row(verticalAlignment = Alignment.CenterVertically) {
             Text(

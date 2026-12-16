@@ -386,7 +386,7 @@ shared and equal Liquid Glass: a theme's look may change how a box is
 painted, never the box. One branch per step, in this order.
 
 - [x] Hymn of the Day text reads on glass; contrast tests measure glass as painted
-- [ ] Verse badge, Swiss mono number and glass orb play button: an accent on its own tint falls back to a readable ink
+- [x] Verse badge, Swiss mono number and glass orb play button: an accent on its own tint falls back to a readable ink
 - [ ] Neo-Brutal player dock is opaque; neighbour buttons get a visible edge on light docks
 - [ ] Glass shows a scrim where the blur is off (Android 7–11)
 - [ ] Re-tapping the selected preset and the lyrics page's theme shortcut keep customizations

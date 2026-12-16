@@ -751,7 +751,7 @@ fun ReaderScreen(
         ReaderLayoutVariant.APPLE_GLOW -> Modifier.background(
             Brush.verticalGradient(
                 listOf(
-                    MaterialTheme.colorScheme.primary.copy(alpha = if (style.isDark) 0.22f else 0.14f),
+                    MaterialTheme.colorScheme.primary.copy(alpha = appleGlowTopAlpha(style.isDark)),
                     Color.Transparent,
                     Color(0xFFA855F7).copy(alpha = if (style.isDark) 0.18f else 0.10f),
                 ),
@@ -795,6 +795,9 @@ fun ReaderScreen(
     val splitCardFill = if (readerBgOverride != null) readerTintCardFill(readerBgOverride, lyricTextColor) else style.cardBg
     val verseBadgeBackdrop = if (isSplitCards) splitCardFill.compositeOver(lyricPage) else lyricPage
     val (verseBadgeFill, verseBadgeInk) = readerVerseBadgeColors(verseBadgeBackdrop, lyricAccentColor, lyricTextColor, lyricsOnDark)
+    val cardedBadgeInk = accentOnOwnTint(lyricAccentColor, CARDED_BADGE_TINT, lyricPage, lyricTextColor).second
+    // The top of the page, under the top bar (the gradient pages start there).
+    val topBarPage = readerTopBarPage(readerLayout, readerBgOverride, lyricPage, MaterialTheme.colorScheme.primary, style.isDark)
     // The theme's badge outline belongs on the theme's own page only.
     val verseBadgeBorder = style.badgeBorder.takeIf { lyricPage == style.canvasBg }
     val lyricFontWeight = when (readerLayout) {
@@ -1102,7 +1105,7 @@ fun ReaderScreen(
                                         modifier = Modifier.height(firstLineHeight.coerceAtLeast(VerseBadgeSize)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        VerseBadge(index + 1, lyricAccentColor)
+                                        VerseBadge(index + 1, lyricAccentColor, cardedBadgeInk)
                                     }
                                     Spacer(Modifier.width(VerseBadgeGap))
                                     LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
@@ -1325,7 +1328,7 @@ fun ReaderScreen(
                         peekText.verses.take(PEEK_VERSES).forEachIndexed { index, stanza ->
                             if (readerLayout == ReaderLayoutVariant.CARDED) {
                                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
-                                    VerseBadge(index + 1, lyricAccentColor)
+                                    VerseBadge(index + 1, lyricAccentColor, cardedBadgeInk)
                                     Spacer(Modifier.width(VerseBadgeGap))
                                     LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
                                 }
@@ -1367,6 +1370,7 @@ fun ReaderScreen(
                     showProgress = !autoScrollActive,
                     accentColor = lyricAccentColor,
                     textColor = lyricTextColor,
+                    pageColor = topBarPage,
                     onBack = onBack,
                     onNumberClick = openNumberPad,
                     onOpenReading = { readingSheetOpen = true },

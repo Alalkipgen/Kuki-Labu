@@ -1318,6 +1318,7 @@ private fun LyricsTabContent(
                                 sizeSp = 16f,
                                 accentColor = primary,
                                 textColor = MaterialTheme.colorScheme.onSurface,
+                                backdrops = listOf(style.canvasBg),
                             )
                         }
                     }
