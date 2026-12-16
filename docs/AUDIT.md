@@ -107,8 +107,8 @@ tick):
       ScreenParts, SegmentedTrack, StyledSlider, AppDialog,
       SheetTitleBar, CategoryPager, FitRow, DockInset, Haptics,
       ReduceMotion)
-- [~] 1.3 App shell — `MainActivity.kt`, `AppNav.kt`, `NavMotion.kt`
-- [ ] 1.4 Library — `LibraryScreen.kt`, `NumberPadSheet.kt`
+- [x] 1.3 App shell (A1–A4, #143) — `MainActivity.kt`, `AppNav.kt`, `NavMotion.kt`
+- [~] 1.4 Library — `LibraryScreen.kt`, `NumberPadSheet.kt`
 - [ ] 1.5 Search — `SearchScreen.kt`
 - [ ] 1.6 Saved — `FavouritesScreen.kt`, `SetlistsScreen.kt`
 - [ ] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
@@ -137,10 +137,14 @@ tick):
 | C3 | `settings/StyleCustomizerScreen.kt` blur slider | P3 | Bubble text built as `"…dp"` in code | `customizer_blur_value` string — #142 |
 | C4 | `components/HymnComponents.kt` `HymnListRow`, `StyledBookTagChip` | P3 | Dead code (no callers since the card rows) | Removed — #142. `AppType.tagLabel` and `StyleShapes.bookTag` are now used only by tests → Step 3 cleanup |
 | C5 | `components/HymnComponents.kt` `StyledCircleButton` (34 dp), reader top bar (46 dp) | P3 | Drawn under 48 dp; relies on Compose's minimum touch target | Noted; checked again in 1.7 |
-| A1 | `MainActivity.kt` `enableEdgeToEdge` (light styles), `res/values/themes.xml` launch theme | P1 | On Android 7.x (API 24–25) the 3-button navigation bar was transparent with white buttons over light styles, and the launch theme put white buttons on the light sky before API 27 | Dark scrim before API 26, black launch bar before API 27 (`values-v27` keeps the sky); `SystemBarsTest` (device), `LaunchThemeBarsTest`; D-115 — audit-shell PR |
-| A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — audit-shell PR |
+| A1 | `MainActivity.kt` `enableEdgeToEdge` (light styles), `res/values/themes.xml` launch theme | P1 | On Android 7.x (API 24–25) the 3-button navigation bar was transparent with white buttons over light styles, and the launch theme put white buttons on the light sky before API 27 | Dark scrim before API 26, black launch bar before API 27 (`values-v27` keeps the sky); `SystemBarsTest` (device), `LaunchThemeBarsTest`; D-115 — #143 |
+| A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — #143 |
 | A3 | `MainActivity.kt` `pendingDeepLink` | P3 | A shortcut's deep link is lost if the activity is recreated before the first-launch import finishes (the intent is replaced so it is not handled twice) | Noted: rare (shortcut + rotation during the first import) |
 | A4 | `AppNav.kt` `DockTabRow` | P3 | Tapping the tab you are on does nothing (many apps scroll that list to the top) | Noted for the Step 3 UX list |
+| L1 | `library/NumberPadSheet.kt` `DigitKey` | P1 | At a 200 % font size the keypad digits were cut off at the bottom of their fixed-height keys (tour `fs2.0/02b_keypad_93`) | Digits capped at 28 dp drawn (`keypadDigitStyle`); `KeypadLargeTextTest`; D-117 — audit-library PR |
+| L2 | `library/LibraryScreen.kt` books / history | P2 | `books()` and `historyKeys()` (new Room flows per call) were called in composition, so every recomposition (book picked, sort changed) re-ran both queries; collected without lifecycle | Flows remembered, `collectAsStateWithLifecycle` (also the book page and the keypad's list) — audit-library PR; behaviour covered by the existing Library tests |
+| L3 | `library/NumberPadSheet.kt` | P3 | TalkBack read the faded placeholder "0"; holding ⌫ (clear) had no label | Placeholder hidden from TalkBack; "Clear number" long-press label — audit-library PR |
+| L4 | `library/LibraryScreen.kt` Continue / Hymn of the day | P3 | Both load after the list's first frame; Compose keeps the first visible row when a card is inserted above it, so on a slow load the card could sit just above the top. The tour shows it in place | Noted; fix only with evidence (e.g. `requestScrollToItem(0)` while at the top) |
 
 ## Step 2 — Everything else (core, data, security, build)
 

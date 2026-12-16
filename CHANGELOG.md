@@ -25,6 +25,9 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Hymn number keypad with large text:** at the largest font sizes the
+  digits were cut off at the bottom of their keys; they now stay whole.
+  With TalkBack, holding ⌫ is announced as "Clear number".
 - **Navigation buttons on Android 7:** with a light style the back,
   home and recent buttons were white on a light page and hard to see;
   the bar now keeps a dark shade behind them, on the splash too.
