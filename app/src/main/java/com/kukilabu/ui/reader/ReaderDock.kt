@@ -71,6 +71,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.frostedGlassColors
 
 /** Test tag on the lyrics page dock, so UI tests can keep taps clear of it. */
@@ -84,13 +85,43 @@ const val READER_DOCK_TEST_TAG = "reader_dock"
 internal fun readerDockBackdrops(style: AppStyleSpec, dockStyle: LyricsPlayerDockStyle): List<Color> {
     val page = style.canvasBg
     return when (dockStyle) {
-        LyricsPlayerDockStyle.NEO_BRUTAL -> listOf(style.cardBg.compositeOver(page))
+        LyricsPlayerDockStyle.NEO_BRUTAL -> listOf(neoBrutalDockFill(style))
         LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> listOf(page)
         else -> {
             val plain = style.navBg.compositeOver(page)
             if (style.surfaceKind == SurfaceKind.GLASS) style.frostedGlassColors() + plain else listOf(plain)
         }
     }
+}
+
+/**
+ * The Neo-Brutal dock's fill: the card colour made solid over the page,
+ * so the offset shadow under it does not show through a see-through card.
+ */
+internal fun neoBrutalDockFill(style: AppStyleSpec): Color = style.cardBg.compositeOver(style.canvasBg)
+
+/** The soft fill of the dock's side buttons (‹ n, n ›, −10s, +10s). */
+internal fun neighbourFill(style: AppStyleSpec): Color =
+    if (style.isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.85f)
+
+/**
+ * The side buttons' edge on a light dock, where their white fill meets a
+ * white dock and the button disappears: the dock's text colour at the
+ * lowest strength that stands 3:1 from the dock and from the fill on
+ * every colour the dock shows ([backdrops]). Dark docks show the fill
+ * and get none.
+ */
+internal fun neighbourEdge(style: AppStyleSpec, backdrops: List<Color>): Color? {
+    if (style.isDark) return null
+    val ink = style.colors.onSurface
+    val fill = neighbourFill(style)
+    return (1..20).map { ink.copy(alpha = it / 20f) }.firstOrNull { edge ->
+        backdrops.all { dock ->
+            val inside = fill.compositeOver(dock)
+            val painted = edge.compositeOver(inside)
+            contrastRatio(painted, dock) >= 3f && contrastRatio(painted, inside) >= 3f
+        }
+    } ?: ink
 }
 
 /** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the label is measured on this. */
@@ -135,6 +166,7 @@ internal fun ReaderDock(
     val icons = LocalAppIcons.current
     val onSurface = MaterialTheme.colorScheme.onSurface
     val playBackdrops = remember(style, dockStyle) { readerDockBackdrops(style, dockStyle) }
+    val sideEdge = remember(style, playBackdrops) { neighbourEdge(style, playBackdrops) }
     val step = AutoScrollMath.DURATION_STEP_SEC
     Column(
         modifier = modifier.fillMaxWidth().testTag(READER_DOCK_TEST_TAG).navigationBarsPadding(),
@@ -158,6 +190,7 @@ internal fun ReaderDock(
                                     hint = stringResource(R.string.reader_autoscroll_faster_short),
                                     description = stringResource(R.string.reader_autoscroll_faster, step),
                                     enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
+                                    edge = sideEdge,
                                     onClick = onFaster,
                                 )
                             },
@@ -184,6 +217,7 @@ internal fun ReaderDock(
                                     hint = stringResource(R.string.reader_autoscroll_slower_short),
                                     description = stringResource(R.string.reader_autoscroll_slower, step),
                                     enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
+                                    edge = sideEdge,
                                     onClick = onSlower,
                                 )
                             },
@@ -223,6 +257,7 @@ internal fun ReaderDock(
                                         stringResource(R.string.reader_prev)
                                     },
                                     enabled = prevNumber != null,
+                                    edge = sideEdge,
                                     onClick = onPrev,
                                 )
                                 PlayPill(
@@ -247,6 +282,7 @@ internal fun ReaderDock(
                                         stringResource(R.string.reader_next)
                                     },
                                     enabled = nextNumber != null,
+                                    edge = sideEdge,
                                     onClick = onNext,
                                 )
                             },
@@ -342,7 +378,7 @@ private fun DockRow(
                         .fillMaxWidth()
                         .then(
                             if (brutal) {
-                                Modifier.clip(shape).background(style.cardBg).border(2.dp, ink, shape)
+                                Modifier.clip(shape).background(neoBrutalDockFill(style)).border(2.dp, ink, shape)
                             } else {
                                 Modifier.applyGlassOrStyleSurface(
                                     style = style,
@@ -453,7 +489,7 @@ private fun DockCircleButton(
         modifier = Modifier
             .size(size)
             .clip(CircleShape)
-            .then(if (filled) Modifier.background(neighbourFill()) else Modifier)
+            .then(if (filled) Modifier.background(neighbourFill(LocalAppStyle.current)) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -471,13 +507,14 @@ private fun DockCircleButton(
  * ("faster", "slower") below; dimmed at the shortest or longest run.
  */
 @Composable
-private fun StepButton(value: String, hint: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+private fun StepButton(value: String, hint: String, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .heightIn(min = 56.dp)
             .widthIn(min = 58.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(neighbourFill())
+            .background(neighbourFill(LocalAppStyle.current))
+            .sideEdge(edge, RoundedCornerShape(28.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -508,21 +545,20 @@ private fun StepButton(value: String, hint: String, description: String, enabled
     }
 }
 
-@Composable
-private fun neighbourFill(): Color {
-    val style = LocalAppStyle.current
-    return if (style.isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.85f)
-}
+/** A side button's [edge] where it has one, see [neighbourEdge]. */
+private fun Modifier.sideEdge(edge: Color?, shape: Shape): Modifier =
+    if (edge != null) border(1.dp, edge, shape) else this
 
 /** "‹ 1" and "3 ›": the neighbouring hymns' numbers, at least 54 dp. */
 @Composable
-private fun NeighbourButton(text: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+private fun NeighbourButton(text: String, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .heightIn(min = 54.dp)
             .widthIn(min = 54.dp)
             .clip(RoundedCornerShape(27.dp))
-            .background(neighbourFill())
+            .background(neighbourFill(LocalAppStyle.current))
+            .sideEdge(edge, RoundedCornerShape(27.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
