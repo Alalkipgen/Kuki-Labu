@@ -468,9 +468,9 @@ Raised by the production audit (docs/AUDIT.md):
 * **App text size above Android's 200 %.** Phone font 200 % × App text
   size 130 % draws at 260 % (Compose scales linearly above 200 %). Cap
   the product at 200 %, or keep it uncapped?
-* **A hung instrumented run.** Stop a run that has produced nothing for
-  a set time, name the last test started and run once more — or name
-  it and stay red?
+* ~~**A hung instrumented run.**~~ Answered 2026-12-17: stop it after
+  20 min, name the last test started and run once more; red with the
+  name if it hangs again (D-119) — #153.
 
 Owner decisions the custom-theme review (D-88 – D-94) could not make:
 
