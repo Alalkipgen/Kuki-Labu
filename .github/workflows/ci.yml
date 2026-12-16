@@ -39,6 +39,16 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/fonttools"
           "$RUNNER_TEMP/fonttools/bin/pip" install --quiet --disable-pip-version-check fonttools==4.69.1
           "$RUNNER_TEMP/fonttools/bin/python" tool/subset_fonts.py --check
+      # Layer rules from docs/ARCHITECTURE.md: domain is pure Kotlin, and
+      # the UI reaches the databases only through HymnRepository.
+      - name: Layer rules (domain has no Android imports, UI has no Room)
+        run: |
+          if grep -rnE '^import (android|androidx)\.' app/src/main/java/com/kukilabu/domain; then
+            echo "::error::domain/ must stay pure Kotlin (no Android imports)"; exit 1
+          fi
+          if grep -rnE '^import (androidx\.room|com\.kukilabu\.data\.db)\.' app/src/main/java/com/kukilabu/ui; then
+            echo "::error::ui/ must use HymnRepository, not Room or data.db"; exit 1
+          fi
       - name: Lint, unit tests, debug build, release pack
         run: ./gradlew lint test assembleDebug packReleaseHymns
       # What a release build would bundle today: only settled books
