@@ -92,6 +92,7 @@ import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleType
 import java.util.Calendar
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 const val NUMBER_FAB_TEST_TAG = "number_fab"
 
@@ -501,7 +502,8 @@ internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier) {
         TooltipBox(
             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { PlainTooltip { Text(label, style = AppType.caption) } },
+            // The tooltip is a window of its own: App text size applies again inside it.
+            tooltip = { ProvideAppTextScale { PlainTooltip { Text(label, style = AppType.caption) } } },
             state = rememberTooltipState(),
         ) {
             Box {

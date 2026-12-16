@@ -65,6 +65,7 @@ import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 /*
  * The pieces every Settings sheet shares (D-49): the sheet itself
@@ -112,15 +113,18 @@ internal fun SettingsSheet(
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        SheetTitleBar(
-            title = header.title,
-            closeDescription = stringResource(R.string.settings_close),
-            onClose = onCloseRequest ?: close,
-            onBack = header.onBack,
-            backDescription = header.backDescription ?: stringResource(R.string.settings_back),
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-        )
-        content(close)
+        // The sheet is a window of its own: App text size applies again inside it.
+        ProvideAppTextScale {
+            SheetTitleBar(
+                title = header.title,
+                closeDescription = stringResource(R.string.settings_close),
+                onClose = onCloseRequest ?: close,
+                onBack = header.onBack,
+                backDescription = header.backDescription ?: stringResource(R.string.settings_back),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            )
+            content(close)
+        }
     }
 }
 

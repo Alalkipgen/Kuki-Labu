@@ -156,6 +156,8 @@ import androidx.compose.foundation.verticalScroll
 import kotlin.math.sign
 import com.kukilabu.domain.PageSwipe
 import kotlinx.coroutines.Job
+import com.kukilabu.ui.theme.lyricsLineHeight
+import com.kukilabu.ui.theme.lyricsSp
 
 /** The end of the lyrics, under the last verse (tests scroll to it). */
 const val READER_END_TEST_TAG = "reader_end"
@@ -484,12 +486,12 @@ fun ReaderScreen(
     // Remove animations (Android's accessibility setting) turns the glide
     // into a jump of about three lyric lines at a time, same total time.
     val reduceMotion = rememberReduceMotion()
+    val jumpLine = lyricsSp(
+        settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes) *
+            com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep],
+    )
     val jumpPx by rememberUpdatedState(
-        with(LocalDensity.current) {
-            val lineSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes) *
-                com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]
-            lineSp.sp.toPx() * AutoScrollMath.REDUCED_MOTION_JUMP_LINES
-        },
+        with(LocalDensity.current) { jumpLine.toPx() * AutoScrollMath.REDUCED_MOTION_JUMP_LINES },
     )
 
     // The end of a run in a setlist, with Settings › Auto-scroll › Next
@@ -552,8 +554,9 @@ fun ReaderScreen(
         return
     }
     val effectiveSizeSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes)
-    val textSize = effectiveSizeSp.sp
-    val lineHeight = (effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]).sp
+    // The lyrics keep their Text & spacing size whatever the App text size.
+    val textSize = lyricsSp(effectiveSizeSp)
+    val lineHeight = lyricsSp(effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep])
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
     // Guitar chords (D-64): only when every chord line matches its lyric line.
@@ -810,9 +813,15 @@ fun ReaderScreen(
     val chorusShape = styleCardShape(style, style.cardRadius)
     val verseBadgeShape = style.shapes.verseBadge()
 
-    val lyricText = LyricTextStyle(textSize, lineHeight, lyricTextColor, lyricFontWeight)
+    val lyricText = LyricTextStyle(
+        textSize,
+        lyricsLineHeight(com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]),
+        lyricTextColor,
+        lyricFontWeight,
+    )
     val firstLineHeight = with(LocalDensity.current) { lineHeight.toDp() }
-    val verseGap = with(LocalDensity.current) { (effectiveSizeSp * 1.15f).sp.toDp() }
+    val verseGapSp = lyricsSp(effectiveSizeSp * 1.15f)
+    val verseGap = with(LocalDensity.current) { verseGapSp.toDp() }
     // Repeats of the chorus the reader has opened from their folded pill.
     var expandedChoruses by rememberSaveable(bookId, number) { mutableStateOf(emptyList<Int>()) }
     val chorusLook = when {

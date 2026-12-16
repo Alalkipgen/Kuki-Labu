@@ -92,6 +92,7 @@ import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 private val BackgroundNames = listOf(
     R.string.background_auto,
@@ -141,13 +142,16 @@ internal fun ReaderSheet(
         containerColor = styleSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        SheetTitleBar(
-            title = title,
-            closeDescription = stringResource(R.string.reader_close),
-            onClose = { close {} },
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-        )
-        content(close)
+        // The sheet is a window of its own: App text size applies again inside it.
+        ProvideAppTextScale {
+            SheetTitleBar(
+                title = title,
+                closeDescription = stringResource(R.string.reader_close),
+                onClose = { close {} },
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            )
+            content(close)
+        }
     }
 }
 
@@ -436,7 +440,13 @@ internal fun MoreSheet(
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
     ReaderSheet(title = stringResource(R.string.reader_more_options), onDismiss = onDismiss) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+        // Scrolls when large text makes it taller than the screen.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
