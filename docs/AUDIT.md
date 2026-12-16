@@ -108,8 +108,8 @@ tick):
       SheetTitleBar, CategoryPager, FitRow, DockInset, Haptics,
       ReduceMotion)
 - [x] 1.3 App shell (A1–A4, #143) — `MainActivity.kt`, `AppNav.kt`, `NavMotion.kt`
-- [~] 1.4 Library — `LibraryScreen.kt`, `NumberPadSheet.kt`
-- [ ] 1.5 Search — `SearchScreen.kt`
+- [x] 1.4 Library (L1–L4, #144) — `LibraryScreen.kt`, `NumberPadSheet.kt`
+- [~] 1.5 Search — `SearchScreen.kt`
 - [ ] 1.6 Saved — `FavouritesScreen.kt`, `SetlistsScreen.kt`
 - [ ] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
@@ -141,10 +141,14 @@ tick):
 | A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — #143 |
 | A3 | `MainActivity.kt` `pendingDeepLink` | P3 | A shortcut's deep link is lost if the activity is recreated before the first-launch import finishes (the intent is replaced so it is not handled twice) | Noted: rare (shortcut + rotation during the first import) |
 | A4 | `AppNav.kt` `DockTabRow` | P3 | Tapping the tab you are on does nothing (many apps scroll that list to the top) | Noted for the Step 3 UX list |
-| L1 | `library/NumberPadSheet.kt` `DigitKey` | P1 | At a 200 % font size the keypad digits were cut off at the bottom of their fixed-height keys (tour `fs2.0/02b_keypad_93`) | Digits capped at 28 dp drawn (`keypadDigitStyle`); `KeypadLargeTextTest`; D-117 — audit-library PR |
-| L2 | `library/LibraryScreen.kt` books / history | P2 | `books()` and `historyKeys()` (new Room flows per call) were called in composition, so every recomposition (book picked, sort changed) re-ran both queries; collected without lifecycle | Flows remembered, `collectAsStateWithLifecycle` (also the book page and the keypad's list) — audit-library PR; behaviour covered by the existing Library tests |
-| L3 | `library/NumberPadSheet.kt` | P3 | TalkBack read the faded placeholder "0"; holding ⌫ (clear) had no label | Placeholder hidden from TalkBack; "Clear number" long-press label — audit-library PR |
+| L1 | `library/NumberPadSheet.kt` `DigitKey` | P1 | At a 200 % font size the keypad digits were cut off at the bottom of their fixed-height keys (tour `fs2.0/02b_keypad_93`) | Digits capped at 28 dp drawn (`keypadDigitStyle`); `KeypadLargeTextTest`; D-117 — #144 |
+| L2 | `library/LibraryScreen.kt` books / history | P2 | `books()` and `historyKeys()` (new Room flows per call) were called in composition, so every recomposition (book picked, sort changed) re-ran both queries; collected without lifecycle | Flows remembered, `collectAsStateWithLifecycle` (also the book page and the keypad's list) — #144; behaviour covered by the existing Library tests |
+| L3 | `library/NumberPadSheet.kt` | P3 | TalkBack read the faded placeholder "0"; holding ⌫ (clear) had no label | Placeholder hidden from TalkBack; "Clear number" long-press label — #144 |
 | L4 | `library/LibraryScreen.kt` Continue / Hymn of the day | P3 | Both load after the list's first frame; Compose keeps the first visible row when a card is inserted above it, so on a slow load the card could sit just above the top. The tour shows it in place | Noted; fix only with evidence (e.g. `requestScrollToItem(0)` while at the top) |
+| Q1 | `search/SearchScreen.kt` `SearchViewModel.query` | P2 | The field's text came back through a `StateFlow` collected as state, a frame after each keystroke — the pattern Android's text-field guidance warns can drop letters or reset a word the keyboard is composing | `query` is Compose state (the results still debounce through `snapshotFlow`); `SearchFieldTest` (typing a letter at a time keeps every letter and finds the hymn) — audit-search PR |
+| Q2 | `search/SearchScreen.kt` `SearchField` | P2 | The hint was a separate text beside the field: TalkBack read an unlabelled edit box | Hint drawn in the field's `decorationBox`, which the field's semantics merge (Compose's `CoreTextFieldSemanticsModifier` merges descendants); `SearchFieldTest` — audit-search PR |
+| Q3 | `search/SearchScreen.kt` | P3 | The typed query is not kept across process death (ViewModel only) | Noted |
+| Q4 | `search/SearchScreen.kt` clear ✕ (38 dp), recent chip ✕ (36 dp) | P3 | Drawn under 48 dp; Compose widens a pointer target to 48 dp where there is room | Noted |
 
 ## Step 2 — Everything else (core, data, security, build)
 

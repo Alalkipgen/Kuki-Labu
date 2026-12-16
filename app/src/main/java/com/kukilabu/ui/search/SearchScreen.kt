@@ -36,6 +36,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -99,7 +100,6 @@ import com.kukilabu.ui.theme.shapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
@@ -124,7 +124,14 @@ data class SearchOutcome(
 )
 
 class SearchViewModel(private val container: AppContainer) : ViewModel() {
-    val query = MutableStateFlow("")
+    /**
+     * The typed query. Compose state rather than a flow, so the field gets
+     * each keystroke back in the same frame: a field fed through a flow
+     * lags a frame behind the keyboard, which can drop letters or reset a
+     * word the keyboard is still composing.
+     */
+    var query by mutableStateOf("")
+    private val queryFlow = snapshotFlow { query }
 
     val books: StateFlow<List<BookInfo>> = container.repository.books()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -135,7 +142,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun recordCurrentQuery() {
-        val q = query.value
+        val q = query
         if (q.isBlank()) return
         viewModelScope.launch { container.settingsStore.recordRecentSearch(q) }
     }
@@ -179,7 +186,7 @@ class SearchViewModel(private val container: AppContainer) : ViewModel() {
      */
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     fun results(bookId: String?): StateFlow<SearchOutcome> = resultsByBook.getOrPut(bookId) {
-        query.debounce(120).distinctUntilChanged()
+        queryFlow.debounce(120).distinctUntilChanged()
             // Ranking and snippet decoding are CPU work: keep them off the main thread.
             .mapLatest { q -> withContext(Dispatchers.Default) { search(q, bookId) } }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchOutcome("", bookId, emptyList()))
@@ -241,7 +248,7 @@ private data class UndoClear(val previous: List<String>, val id: Long = System.n
 @Composable
 fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
     val vm: SearchViewModel = viewModel { SearchViewModel(container) }
-    val query by vm.query.collectAsStateWithLifecycle()
+    val query = vm.query
     val recents by vm.recents.collectAsStateWithLifecycle()
     val books by vm.books.collectAsStateWithLifecycle()
     var selectedBookFilter by rememberSaveable { mutableStateOf<String?>(null) }
@@ -249,7 +256,7 @@ fun SearchScreen(container: AppContainer, onOpenHymn: (String, Int) -> Unit) {
 
     SearchContent(
         query = query,
-        onQueryChange = { vm.query.value = it },
+        onQueryChange = { vm.query = it },
         books = books,
         selectedBook = selectedBookFilter,
         onSelectBook = { selectedBookFilter = it },
@@ -594,15 +601,8 @@ private fun SearchField(
             )
             Spacer(Modifier.width(10.dp))
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (query.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.search_hint),
-                        style = AppType.rowTitle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                val hint = stringResource(R.string.search_hint)
+                val hintColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
                 BasicTextField(
                     value = query,
                     onValueChange = onQueryChange,
@@ -614,6 +614,22 @@ private fun SearchField(
                     modifier = Modifier
                         .fillMaxWidth()
                         .onFocusChanged { focused = it.isFocused },
+                    // The hint is part of the field, so TalkBack reads it as the
+                    // empty field's label rather than as a separate line.
+                    decorationBox = { field ->
+                        Box(contentAlignment = Alignment.CenterStart) {
+                            if (query.isEmpty()) {
+                                Text(
+                                    text = hint,
+                                    style = AppType.rowTitle,
+                                    color = hintColor,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            field()
+                        }
+                    },
                 )
             }
             if (query.isNotEmpty()) {
