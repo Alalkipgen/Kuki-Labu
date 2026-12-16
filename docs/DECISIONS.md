@@ -1542,3 +1542,19 @@ docs/PLAN.md §2.
   Test: `HymnBadgeTest` (labels, density steps); `HymnNumberColumnTest`
   (device) checks the title column and the spoken number for every
   badge style at double font size.
+- **D-92 (2026-12-16)** The Customizer's text follows the text roles,
+  and the bottom bar's tabs are full targets. In the Customizer the
+  "Base:" line and descriptions use the supporting role, the blur label
+  the body role and the values in the corner and border samples the
+  small label role (they were Material's bodySmall/bodyMedium and a
+  hand-set 12 sp Bold, D-81, D-82); the sample boxes grow with the
+  text instead of a fixed 30 dp; option names and notes are no longer
+  cut with "…" at large font sizes (DESIGN: no control label is cut);
+  the screen title and each card's title are headings for TalkBack.
+  Each tab in the bottom bar is now at least 48 dp tall (about 44 dp
+  with labels and 36 dp icon-only before), and TalkBack hears its name
+  once: the icon carries the name only when the bar shows icons alone.
+  Tests that found a tab by its icon's description find it by its
+  label.
+  Test: `DockTabTargetTest` (device) checks each tab's height and
+  single name; `SettingsScreenTest` checks the Customizer headings.
