@@ -3,14 +3,14 @@
 #
 # The CI emulator sometimes loses its system server or drops off adb in
 # the middle of a run ("System has crashed", "Can't find service:
-# package", "adb: device offline"): every test after that point is lost
+# package", "adb: device offline", "device 'emulator-5554' not found"): every test after that point is lost
 # and the job goes red with no test at fault. Only then is the run
 # repeated, once, after the emulator is back (booted again if it does
 # not return by itself). A test that fails on its own is never retried.
 set -uo pipefail
 
 log="${RUNNER_TEMP:-/tmp}/connected-tests.log"
-system_crash='System has crashed|Can'"'"'t find service: package|adb: device offline'
+system_crash='System has crashed|Can'"'"'t find service: package|adb: device offline|adb: device '"'"'emulator-[0-9]+'"'"' not found'
 
 run_tests() {
   ./gradlew connectedDebugAndroidTest 2>&1 | tee "$log"
@@ -44,8 +44,10 @@ restart_emulator() {
   pkill -9 -f qemu-system >/dev/null 2>&1 || true
   adb kill-server >/dev/null 2>&1 || true
   adb start-server >/dev/null 2>&1 || true
+  # The options the runner started it with (EMULATOR_OPTIONS in ci.yml).
+  # shellcheck disable=SC2086
   nohup "$ANDROID_HOME/emulator/emulator" -avd "${AVD_NAME:-test}" \
-    -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim \
+    ${EMULATOR_OPTIONS:--no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim} \
     >"${RUNNER_TEMP:-/tmp}/emulator-restart.log" 2>&1 &
 }
 

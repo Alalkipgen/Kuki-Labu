@@ -77,6 +77,8 @@ feature names.
   it repeats the run once only when the emulator itself crashed or
   dropped off adb ("System has crashed", "adb: device offline"),
   booting the emulator again when it does not return within a minute.
+  The emulator runs with `-feature -Vulkan` (EMULATOR_OPTIONS in
+  ci.yml): on host Vulkan the API 36 image kept dying on blurred glass.
   Keep it that narrow — a failing test must stay red.
 - Manifest class names are fully qualified because the namespace
   (com.kukilabu.app) differs from the source root (com.kukilabu).
