@@ -223,70 +223,70 @@ unit and instrumented test coverage.
 time, each: read → findings (prefix per area) → fix PR with tests →
 tick). Items already routed here from Step 1 are named in brackets.
 
-- [~] 2.1 Domain (`D`) — `domain/*`, `domain/model/*`: pure Kotlin (no
+- [x] 2.1 Domain (`D`; D1, #149) — `domain/*`, `domain/model/*`: pure Kotlin (no
       Android imports), edge cases (empty, huge, non-ASCII input),
       every file has a JVM test; user text kept out of domain code
       [G6, `UpdateArchiveCheck` / updater messages].
-- [~] 2.2 Databases (`B`) — `data/db/*`: `HymnDb` has no migration or
+- [x] 2.2 Databases (`B`; B1–B2, #149) — `data/db/*`: `HymnDb` has no migration or
       destructive fallback (its rows are rebuilt from the pack — a
       fallback is safe because an empty table re-imports); `UserDb`
       migrations 1→2→3 against the exported schemas
       (`UserDbMigrationTest`); indices, FTS, transactions.
-- [~] 2.3 Repository and import (`I`) — `HymnRepository` (caches,
+- [x] 2.3 Repository and import (`I`; I1–I3, #149) — `HymnRepository` (caches,
       `@Volatile` fields, transactions, the doubled KDoc above
       `isImported`), `data/pack/*` (pack validation, size limits,
       `PackImportSafetyTest`), the startup import and its error text
       (shown raw on About) [R7 reader `Failed` message].
-- [~] 2.4 Settings store and the write path (`W`) — DataStore has no
+- [x] 2.4 Settings store and the write path (`W`; W1–W2, #149) — DataStore has no
       `corruptionHandler` and its `data` flow no `catch`: a corrupt or
       unreadable `settings.preferences_pb` would crash every launch.
       UI writes run in composable scopes with no error handling
       [G7, V8]: move them to the container's process scope with one
       error path.
-- [~] 2.5 Updater (`U`) — `data/update/AppUpdater`: HTTPS + host
+- [x] 2.5 Updater (`U`; U1–U4, #149) — `data/update/AppUpdater`: HTTPS + host
       allowlist on every hop, size + SHA-256 + package/versionCode/
       signer checks (read: sound); user-facing messages are English
       literals and raw `e.message` [G11]; the download dies with the
       sheet [G10]; `ACTION_MANAGE_UNKNOWN_APP_SOURCES` on API 24–25
       (lint `InlinedApi`); progress written from the IO thread.
-- [~] 2.6 App shell and DI (`H`) — `KukiLabuApp`, `di/AppContainer`,
+- [x] 2.6 App shell and DI (`H`; H1, #149) — `KukiLabuApp`, `di/AppContainer`,
       `MainActivity` (deep links: the `kukilabu://` scheme is
       BROWSABLE, so any web page can open it — only `search` and
       `favourites` may do anything) [A3].
-- [~] 2.7 Manifest and platform security (`M`) — exported components,
+- [x] 2.7 Manifest and platform security (`M`; M1, #149) — exported components,
       permissions (`INTERNET`, `REQUEST_INSTALL_PACKAGES`), FileProvider
       paths (`shared_cards/`, `updates/`), backup and data-extraction
       rules (user.db with its WAL, the settings file), cleartext
       default, `enableOnBackInvokedCallback`.
-- [~] 2.8 Build (`Y`) — R8 keep rules (serialization, Room,
+- [x] 2.8 Build (`Y`; Y1–Y4, #149) — R8 keep rules (serialization, Room,
       bundled SQLite), signing configs and secrets, version code
       scheme, `targetSdk 36` vs `compileSdk 37` (lint `OldTargetApi`),
       release ABI filter (lint `ChromeOsAbiSupport`, D- note),
       deprecations (R16 `rememberModalBottomSheetState`), dependency
       updates lint lists (no new deps without a DECISIONS entry).
-- [~] 2.9 Tools (`O`) — `tool/*.py`, `tool/*.sh`: input validation,
+- [x] 2.9 Tools (`O`; O1, #149) — `tool/*.py`, `tool/*.sh`: input validation,
       exit codes, path handling, are their tests run in CI.
-- [~] 2.10 Workflows (`F`) — `ci.yml` has no `permissions:` block
+- [x] 2.10 Workflows (`F`; F1–F2, #149; F3 found in Step 3) — `ci.yml` has no `permissions:` block
       (default token scope) and runs twice per PR push (`push` on
       `work/**` + `pull_request`); action pinning (release / test-apk
       pin SHAs, ci / tour use tags); secrets only in release jobs;
       artifact retention; the hung API 24 run (open question).
-- [~] 2.11 Test coverage (`Z`) — map unit vs device tests per
+- [x] 2.11 Test coverage (`Z`; Z1, #149) — map unit vs device tests per
       area, list gaps, add tests where a Step 2 fix lands.
-- [~] 2.12 Verification — local `lint test assembleDebug`, CI green,
+- [x] 2.12 Verification (#149) — local `lint test assembleDebug`, CI green,
       findings table complete, Step 2 ticked.
 
 - [x] Step 2 plan pushed
-- [~] Step 2 audit and fixes (audit-core PR)
+- [x] Step 2 audit and fixes (#149)
 
 ### Step 2 findings
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
-| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — audit-core PR |
-| W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — audit-core PR |
-| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — audit-core PR |
-| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — audit-core PR |
+| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — #149 |
+| W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — #149 |
+| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — #149 |
+| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — #149 |
 | F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
 | F3 | `.github/workflows/test-release-build.yml` | P3 | Disabled in the repository settings and obsolete by its own comment, yet it reads the release keystore secrets with tag-pinned actions and no `permissions:` block | Step 3 plan: delete it (owner's repo setting; not changed here) |
 | D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
