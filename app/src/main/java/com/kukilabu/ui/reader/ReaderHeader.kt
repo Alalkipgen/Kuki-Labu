@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.ui.components.cappedFontSize
 import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
 
 /**
@@ -141,7 +142,7 @@ internal fun ReaderHeader(
                     Text(
                         text = number.toString(),
                         fontSize = lyricsSp(bigSize),
-                        lineHeight = lyricsSp(bigSize * 1.05f),
+                        lineHeight = lyricsLineHeight(1.05f),
                         fontWeight = FontWeight.Bold,
                         color = accentColor,
                         maxLines = 1,

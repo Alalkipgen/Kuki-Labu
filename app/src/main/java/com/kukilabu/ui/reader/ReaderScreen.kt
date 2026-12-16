@@ -156,6 +156,7 @@ import androidx.compose.foundation.verticalScroll
 import kotlin.math.sign
 import com.kukilabu.domain.PageSwipe
 import kotlinx.coroutines.Job
+import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
 
 /** The end of the lyrics, under the last verse (tests scroll to it). */
@@ -812,7 +813,12 @@ fun ReaderScreen(
     val chorusShape = styleCardShape(style, style.cardRadius)
     val verseBadgeShape = style.shapes.verseBadge()
 
-    val lyricText = LyricTextStyle(textSize, lineHeight, lyricTextColor, lyricFontWeight)
+    val lyricText = LyricTextStyle(
+        textSize,
+        lyricsLineHeight(com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep]),
+        lyricTextColor,
+        lyricFontWeight,
+    )
     val firstLineHeight = with(LocalDensity.current) { lineHeight.toDp() }
     val verseGapSp = lyricsSp(effectiveSizeSp * 1.15f)
     val verseGap = with(LocalDensity.current) { verseGapSp.toDp() }
