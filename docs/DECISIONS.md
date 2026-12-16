@@ -1825,3 +1825,24 @@ docs/PLAN.md §2.
   `PresetPickInstrumentedTest` (device) the store's Undo;
   `SettingsScreenTest` (device) the grid's no-op re-tap, reset, kept
   density and Undo.
+- **D-110 (2026-12-16)** The Customizer's preview, labels and options
+  match the app. (1) The live preview's number column is as wide as the
+  Library's for a book of hundreds of hymns, measured like the Library's
+  (with the chosen badge), instead of a fixed 32 dp. (2) A card on its
+  preset default names what the preset draws when one of its options
+  matches: "Preset default · Editorial Book", "· Soft", "· Bold Frame",
+  "· Flat Bar"; corners and borders no option matches show their size
+  ("· 22 dp"); a number badge's default says "· Plain number", which is
+  what hymn lists show without one. A look no option matches (Linear's
+  sheen, the Swiss grid, Bento, Spotify rows, a theme's own accent)
+  keeps the plain "Preset default". (3) The glass blur slider also shows
+  when the dock is the Glass Pill, which blurs on any card style;
+  otherwise it still shows only for glass cards (D-89). (4) The "Shadow
+  Float" card style is "Classic Card": the app draws it without a
+  shadow, so its tile no longer shows one. (5) The screenshot tour's
+  example theme name is `NEO_BRUTAL`, a name the script accepts.
+  Theme and option names that name other companies' products stay an
+  open question for the owner (PLAN.md §10).
+  Test: `PresetDefaultsTest` checks the names, sizes, blur rule and the
+  renamed card style; `SettingsScreenTest` (device) the Nordic Zen card
+  default and no blur slider on a flat theme.
