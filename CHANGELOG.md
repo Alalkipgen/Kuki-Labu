@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-98). Rename this section to the next
+Custom-theme fixes (D-88 – D-99). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -40,6 +40,8 @@ section.
 - **Glass on Android 7–11:** glass cards, docks and pills show a solid
   frosted colour where the phone does not blur, instead of being
   partly see-through.
+- **Themes:** tapping the theme already in use again (in Settings or
+  from the lyrics page) no longer clears its customizations.
 
 ### Changed
 - Customizer text uses the app's text roles and no longer cuts option
