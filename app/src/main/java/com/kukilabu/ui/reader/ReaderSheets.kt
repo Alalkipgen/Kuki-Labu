@@ -1,5 +1,6 @@
 package com.kukilabu.ui.reader
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -129,10 +130,16 @@ internal fun ReaderSheet(
     val style = LocalAppStyle.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
     val scope = rememberCoroutineScope()
+    // A second tap while the sheet slides away is dropped, so an action
+    // (Share, Copy, Lyric card) never runs twice.
+    var closing by remember { mutableStateOf(false) }
     val close: (() -> Unit) -> Unit = { then ->
-        scope.launch { sheetState.hide() }.invokeOnCompletion {
-            onDismiss()
-            then()
+        if (!closing) {
+            closing = true
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                onDismiss()
+                then()
+            }
         }
     }
     ModalBottomSheet(

@@ -25,6 +25,16 @@ workflow refuses any other top section.
   your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
+- **Focus mode in a setlist:** turning focus mode on no longer jumps
+  the lyrics one verse ahead; the verse you are reading stays put.
+- **Quick double taps:** tapping ← twice no longer leaves a blank
+  screen, and tapping a hymn twice opens it once (one ← brings you
+  back).
+- **Lyric card:** if the image cannot be made (phone storage full or
+  low memory) the app now says so instead of closing. Share and Copy in
+  the verse sheet run once even when tapped twice.
+- **Opening a hymn:** "Loading…" no longer flashes for a moment as the
+  page slides in.
 - **Setlists:** removing a hymn from a setlist now offers Undo, which
   puts it back in its place. A setlist's name or pasted text being
   typed is kept when the phone turns, and the import message says

@@ -92,9 +92,10 @@ read in context):
 - S2 `collectAsState` without lifecycle: `LibraryScreen.kt` (books,
   history keys, one more), `NumberPadSheet.kt` — 1.4.
 - S3 `LaunchedEffect(Unit)`: `SettingsScreen.kt` dialog focus — 1.9.
-- S4 Lazy lists without `key`: only `ReaderScreen.kt` verses (a fixed
-  list per hymn, so the default index key is right — no change). The
-  Search and Library lists have keys.
+- S4 Lazy lists without `key`: only `ReaderScreen.kt` (banner, header,
+  verses). First read as harmless (a fixed list per hymn), but focus
+  mode removes the setlist banner above the verses — keyed in 1.7 (R1).
+  The Search and Library lists have keys.
 - No `GlobalScope`, `runBlocking` or `Thread.sleep` in `ui/`.
 
 **Order** (one area at a time; each area: read → findings → fix PR →
@@ -110,8 +111,8 @@ tick):
 - [x] 1.3 App shell (A1–A4, #143) — `MainActivity.kt`, `AppNav.kt`, `NavMotion.kt`
 - [x] 1.4 Library (L1–L4, #144) — `LibraryScreen.kt`, `NumberPadSheet.kt`
 - [x] 1.5 Search (Q1–Q4, #145) — `SearchScreen.kt`
-- [~] 1.6 Saved — `FavouritesScreen.kt`, `SetlistsScreen.kt`
-- [ ] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
+- [x] 1.6 Saved (V1–V8, #146) — `FavouritesScreen.kt`, `SetlistsScreen.kt`
+- [~] 1.7 Reader — `ReaderScreen`, `ReaderHeader`, `ReaderVerses`,
       `ReaderTopBar`, `ReaderDock`, `ReaderSheets`,
       `ReaderShareSheets`, `ReaderSetlist`, `ReaderPageColors`,
       `LyricsHeaderPicker`
@@ -136,7 +137,7 @@ tick):
 | C2 | `reader/ReaderSheets.kt` text-size slider | P2 | No label for TalkBack (the other sliders have one) | `contentDescription` = "Text size" — #142 |
 | C3 | `settings/StyleCustomizerScreen.kt` blur slider | P3 | Bubble text built as `"…dp"` in code | `customizer_blur_value` string — #142 |
 | C4 | `components/HymnComponents.kt` `HymnListRow`, `StyledBookTagChip` | P3 | Dead code (no callers since the card rows) | Removed — #142. `AppType.tagLabel` and `StyleShapes.bookTag` are now used only by tests → Step 3 cleanup |
-| C5 | `components/HymnComponents.kt` `StyledCircleButton` (34 dp), reader top bar (46 dp) | P3 | Drawn under 48 dp; relies on Compose's minimum touch target | Noted; checked again in 1.7 |
+| C5 | `components/HymnComponents.kt` `StyledCircleButton` (34 dp), reader top bar (46 dp) | P3 | Drawn under 48 dp; relies on Compose's minimum touch target | Noted; the reader's own small controls are R9 |
 | A1 | `MainActivity.kt` `enableEdgeToEdge` (light styles), `res/values/themes.xml` launch theme | P1 | On Android 7.x (API 24–25) the 3-button navigation bar was transparent with white buttons over light styles, and the launch theme put white buttons on the light sky before API 27 | Dark scrim before API 26, black launch bar before API 27 (`values-v27` keeps the sky); `SystemBarsTest` (device), `LaunchThemeBarsTest`; D-115 — #143 |
 | A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — #143 |
 | A3 | `MainActivity.kt` `pendingDeepLink` | P3 | A shortcut's deep link is lost if the activity is recreated before the first-launch import finishes (the intent is replaced so it is not handled twice) | Noted: rare (shortcut + rotation during the first import) |
@@ -149,14 +150,30 @@ tick):
 | Q2 | `search/SearchScreen.kt` `SearchField` | P2 | The hint was a separate text beside the field: TalkBack read an unlabelled edit box | Hint drawn in the field's `decorationBox`, which the field's semantics merge (Compose's `CoreTextFieldSemanticsModifier` merges descendants); `SearchFieldTest` — #145 |
 | Q3 | `search/SearchScreen.kt` | P3 | The typed query is not kept across process death (ViewModel only) | Noted |
 | Q4 | `search/SearchScreen.kt` clear ✕ (38 dp), recent chip ✕ (36 dp) | P3 | Drawn under 48 dp; Compose widens a pointer target to 48 dp where there is room | Noted |
-| V1 | `setlists/SetlistsScreen.kt` entry menu › Remove | P1 | Removing a hymn from a setlist happened at once with no Undo or confirm (every other removal in the app has Undo) | Undo snackbar puts it back at its old place: `HymnRepository.restoreToSetlist`, `SetlistOrder.restored` (`SetlistOrderTest`), `SetlistReorderTest.aRemovedHymnComesBackInItsPlaceOnUndo` — audit-saved PR |
-| V2 | `setlists/SetlistsScreen.kt` New / Import / Rename / Delete dialogs | P3 | Dialog state and typed text were `remember`: lost on rotation | `rememberSaveable` — audit-saved PR |
-| V3 | `res/values/strings.xml` `setlist_import_result` | P3 | "1 hymns added"; "0 not in the book data" always shown | `setlist_import_added` plural; the unknown count only when > 0, formatted in composition — audit-saved PR |
-| V4 | `favourites/FavouritesScreen.kt` `HistoryList` | P3 | Today / Yesterday were computed once per list change: left open past midnight, yesterday's rows stayed under "Today" | Midnights re-read on resume (`LifecycleEventEffect`) — audit-saved PR |
-| V5 | `favourites/FavouritesScreen.kt` History subtitle | P3 | "Book · time" built in code | `history_row_subtitle` string — audit-saved PR |
-| V6 | `favourites/FavouritesScreen.kt` `FavouritesTip` close | P2 | A plain `clickable` Box of 40 dp (not a Material button, so no 48 dp minimum) | 48 dp — audit-saved PR |
+| V1 | `setlists/SetlistsScreen.kt` entry menu › Remove | P1 | Removing a hymn from a setlist happened at once with no Undo or confirm (every other removal in the app has Undo) | Undo snackbar puts it back at its old place: `HymnRepository.restoreToSetlist`, `SetlistOrder.restored` (`SetlistOrderTest`), `SetlistReorderTest.aRemovedHymnComesBackInItsPlaceOnUndo` — #146 |
+| V2 | `setlists/SetlistsScreen.kt` New / Import / Rename / Delete dialogs | P3 | Dialog state and typed text were `remember`: lost on rotation | `rememberSaveable` — #146 |
+| V3 | `res/values/strings.xml` `setlist_import_result` | P3 | "1 hymns added"; "0 not in the book data" always shown | `setlist_import_added` plural; the unknown count only when > 0, formatted in composition — #146 |
+| V4 | `favourites/FavouritesScreen.kt` `HistoryList` | P3 | Today / Yesterday were computed once per list change: left open past midnight, yesterday's rows stayed under "Today" | Midnights re-read on resume (`LifecycleEventEffect`) — #146 |
+| V5 | `favourites/FavouritesScreen.kt` History subtitle | P3 | "Book · time" built in code | `history_row_subtitle` string — #146 |
+| V6 | `favourites/FavouritesScreen.kt` `FavouritesTip` close | P2 | A plain `clickable` Box of 40 dp (not a Material button, so no 48 dp minimum) | 48 dp — #146 |
 | V7 | `favourites/FavouritesScreen.kt`, `setlists/SetlistsScreen.kt` Undo | P3 | The Undo snackbar is `remember` state: rotating during its 4 s drops the offer (the change itself is kept) | Noted (same as Library / Reader) |
 | V8 | `setlists/SetlistsScreen.kt` writes | P3 | Writes run in the composable's scope: leaving the setlist the instant after a tap could cancel the write | Noted for Step 2 (move setlist writes behind a ViewModel / app scope) |
+| R1 | `reader/ReaderScreen.kt` lyrics `LazyColumn` | P1 | Items had index keys: in a setlist, focus mode removes the banner above the lyrics and the list kept its index, so the page jumped one verse ahead | Every item keyed (`setlist_banner`, `header`, `verse/n`, `setlist_next`); `ReaderFocusKeepsPlaceTest` — audit-reader PR |
+| R2 | `AppNav.kt` hymn taps, ← on the reader, Theme and Customizer | P1 | A quick double tap on ← popped the Library too (blank window); a double tap on a hymn opened two readers | `rememberWhenResumed`: a navigation runs only while its screen is resumed (reader → next hymn in a setlist is left as is); `NavDoubleTapTest` — audit-reader PR |
+| R3 | `reader/ReaderScreen.kt` lyric card Share image | P2 | A full disk or out-of-memory while drawing the 1080 px card crashed the app | Caught (cancellation rethrown) → "Couldn't make the image. Try again." snackbar — audit-reader PR |
+| R4 | `reader/ReaderScreen.kt` finished-setlist card | P3 | "Name · n hymns" joined in code | `reader_setlist_finished_meta` string — audit-reader PR |
+| R5 | `reader/ReaderSheets.kt` `ReaderSheet` close | P3 | A double tap on Share / Copy in the verse sheet ran the action twice while the sheet was closing | `closing` flag: the first tap wins — audit-reader PR |
+| R6 | `reader/ReaderScreen.kt` `ReaderUnavailable` | P3 | "Loading…" flashed for a frame as each hymn slid in | Shown only after 400 ms — audit-reader PR |
+| R7 | `reader/ReaderScreen.kt` `ReaderLoad.Failed` | P3 | Shows the raw exception message to the user | Noted for Step 2 (map to a plain message, log the detail) |
+| R8 | `reader/ReaderShareSheets.kt` Add to setlist | P3 | Says "Added" even when the hymn is already in that setlist | Noted (the repository keeps one copy, so no data harm) |
+| R9 | `reader/ReaderDock.kt` `DockCircleButton` (44 dp), `StepPill` (38 dp), setlist banner Exit (36 dp), chorus fold (44 dp) | P3 | Drawn under 48 dp (as C5); Compose widens pointer targets where there is room | Noted |
+| R10 | `reader/*` | P3 | Literal text sizes outside the type roles (drop cap 30 sp, zen 12 sp, chorus label 12 sp, step button 15/11 sp, header 13.5 sp, folded chorus 15.5 sp, header picker 10/15 sp) | Step 3 type-role cleanup |
+| R11 | `reader/SetlistAutoAdvance` | P3 | A process-wide mutable singleton carries the hand-off between two reader screens | Step 3 (pass through the nav arguments or a saved-state handle) |
+| R12 | `reader/ReaderScreen.kt` auto-scroll | P3 | Speed is re-estimated every frame from the visible items' heights, so it can drift a little where verse heights differ | Noted; no user report |
+| R13 | `reader/ReaderDock.kt` pause pill | P3 | Its `stateDescription` changes every second, which TalkBack may announce repeatedly | Noted; check with TalkBack on a device |
+| R14 | `share/LyricCardRenderer.kt` `renderToCacheFile` | P3 | One fixed file name: a second share within seconds overwrites the image the first target may still be reading | Noted |
+| R15 | `reader/ReaderScreen.kt` focus mode, open sheets | P3 | `remember` state: rotating leaves focus mode and closes a sheet | Noted (as V7) |
+| R16 | `reader/ReaderSheets.kt` | P3 | `rememberModalBottomSheetState` is deprecated in the current Material 3 | Step 2 build-warning sweep |
 
 ## Step 2 — Everything else (core, data, security, build)
 

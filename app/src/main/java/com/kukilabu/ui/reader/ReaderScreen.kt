@@ -169,6 +169,9 @@ private val PageGap = 16.dp
 /** A release at least this fast (per second) turns the page however short the drag. */
 private val PageFlingSpeed = 800.dp
 
+/** "Loading…" appears only when opening a hymn takes longer than this. */
+private const val LOADING_SHOWN_AFTER_MS = 400L
+
 /** How long the page takes to slide the rest of the way out once it turns. */
 private const val PAGE_TURN_MS = 220
 
@@ -1005,7 +1008,10 @@ fun ReaderScreen(
                         },
                     ),
                 ) {
-                    if (showSetlistBanner) item {
+                    // Every item is keyed: focus mode takes the setlist banner
+                    // out above the lyrics, and with index keys the list then kept
+                    // its index and jumped a verse ahead.
+                    if (showSetlistBanner) item(key = "setlist_banner") {
                         SetlistBanner(
                             name = setlistName,
                             position = runState.position + 1,
@@ -1019,7 +1025,7 @@ fun ReaderScreen(
                     }
 
                     // The header: number (Classic), book, title, tune and sol-fa.
-                    item {
+                    item(key = "header") {
                         val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                         val solfa = e.text.solfa
                         ReaderHeader(
@@ -1042,7 +1048,7 @@ fun ReaderScreen(
                     }
 
                     // Verses, each followed by the chorus where the text repeats it.
-                    itemsIndexed(e.text.verses) { index, stanza ->
+                    itemsIndexed(e.text.verses, key = { index, _ -> "verse/$index" }) { index, stanza ->
                         val verseSection = sectionParts.indexOfFirst { it.verse == index + 1 }
                         val chorusLabel = chorusLabelText
                         val verseNumberLabel = stringResource(R.string.reader_verse, index + 1)
@@ -1222,7 +1228,7 @@ fun ReaderScreen(
                     }
 
                     // In a setlist run: the next hymn, or the end of the list.
-                    if (runState.current != null) item {
+                    if (runState.current != null) item(key = "setlist_next") {
                         val cardFill = when {
                             lyricsOnDark -> Color.White.copy(alpha = 0.08f)
                             readerBgOverride != null -> Color.White.copy(alpha = 0.55f)
@@ -1252,8 +1258,11 @@ fun ReaderScreen(
                                 overline = null,
                                 number = null,
                                 title = stringResource(R.string.reader_setlist_finished),
-                                meta = setlistName + " · " +
+                                meta = stringResource(
+                                    R.string.reader_setlist_finished_meta,
+                                    setlistName,
                                     pluralStringResource(R.plurals.setlist_hymn_count, runState.total, runState.total),
+                                ),
                                 action = stringResource(R.string.reader_setlist_done),
                                 showChevron = false,
                                 accentColor = lyricAccentColor,
@@ -1476,6 +1485,7 @@ fun ReaderScreen(
     }
 
     lyricCardFor?.let { index ->
+        val cardFailedLabel = stringResource(R.string.reader_card_failed)
         val cardSolfa = e.text.solfa?.takeIf { it.isNotBlank() }?.let(SolfaLine::display)
         LyricCardSheet(
             number = e.number,
@@ -1492,19 +1502,29 @@ fun ReaderScreen(
                     container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name)
                 }
                 scope.launch {
-                    val file = withContext(Dispatchers.IO) {
-                        LyricCardRenderer.renderToCacheFile(
-                            context = context,
-                            lyricLines = section.lines.joinToString("\n"),
-                            hymnTitle = displayTitle,
-                            subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
-                            solfa = cardSolfa,
-                            style = cardStyle,
-                            aspect = cardAspect,
-                            hymnNumber = e.number,
-                        )
+                    // A full disk or too little memory for the bitmap ends in a
+                    // message, not a crash.
+                    val file = try {
+                        withContext(Dispatchers.IO) {
+                            LyricCardRenderer.renderToCacheFile(
+                                context = context,
+                                lyricLines = section.lines.joinToString("\n"),
+                                hymnTitle = displayTitle,
+                                subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
+                                solfa = cardSolfa,
+                                style = cardStyle,
+                                aspect = cardAspect,
+                                hymnNumber = e.number,
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        null
+                    } catch (_: OutOfMemoryError) {
+                        null
                     }
-                    LyricCardRenderer.launchShareIntent(context, file)
+                    if (file != null) LyricCardRenderer.launchShareIntent(context, file) else showMessage(cardFailedLabel)
                 }
             },
             onDismiss = { lyricCardFor = null },
@@ -1591,6 +1611,14 @@ private fun ReaderUnavailable(load: ReaderLoad, bookId: String, number: Int, onB
             .fillMaxSize()
             .padding(24.dp),
     ) {
+        // Opening a hymn takes a few milliseconds: "Loading…" shows only
+        // when it takes longer, so it does not flash as the page slides in.
+        var loadingShown by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            delay(LOADING_SHOWN_AFTER_MS)
+            loadingShown = true
+        }
+        if (load == ReaderLoad.Loading && !loadingShown) return@Column
         val message = when (load) {
             is ReaderLoad.Failed -> stringResource(R.string.reader_load_failed, load.message)
             ReaderLoad.NotFound -> stringResource(R.string.reader_not_found, bookId, number)
