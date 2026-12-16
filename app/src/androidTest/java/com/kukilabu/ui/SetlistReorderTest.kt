@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
 /**
  * An open setlist (D-61): dragging a row's handle moves the row and saves
  * the new play order when let go; a tap on the handle still opens the
- * Move up / Move down / Remove menu.
+ * Move up / Move down / Remove menu, and Undo puts a removed hymn back.
  */
 @RunWith(AndroidJUnit4::class)
 class SetlistReorderTest {
@@ -66,6 +66,22 @@ class SetlistReorderTest {
         }
     }
 
+    @Test
+    fun aRemovedHymnComesBackInItsPlaceOnUndo() {
+        val setlistId = showSetlist()
+        try {
+            composeRule.onAllNodesWithContentDescription(HANDLE, substring = true)[1].performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(REMOVE), TIMEOUT_MS)
+            composeRule.onNode(hasText(REMOVE)).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { order(setlistId) == listOf(A, C) }
+            composeRule.waitUntilExactlyOneExists(hasText(UNDO), TIMEOUT_MS)
+            composeRule.onNode(hasText(UNDO)).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { order(setlistId) == listOf(A, B, C) }
+        } finally {
+            runBlocking { container.repository.deleteSetlist(setlistId) }
+        }
+    }
+
     private fun showSetlist(): Long {
         runBlocking { assertNull("startup import failed", container.awaitStartupImport().importError) }
         val setlistId = runBlocking {
@@ -97,6 +113,8 @@ class SetlistReorderTest {
         const val STEPS = 12
         const val HANDLE = "Move or remove "
         const val MOVE_DOWN = "Move down"
+        const val REMOVE = "Remove"
+        const val UNDO = "Undo"
         val A = EntryKey("houbungla", 1)
         val B = EntryKey("houbungla", 2)
         val C = EntryKey("houbungla", 3)

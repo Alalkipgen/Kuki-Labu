@@ -446,6 +446,28 @@ class HymnRepository(
     }
 
     /**
+     * Undo of [removeFromSetlist]: [key] back at [index] of the play order
+     * (domain/SetlistOrder.restored). Nothing happens when the setlist is
+     * gone or already holds the hymn.
+     */
+    suspend fun restoreToSetlist(setlistId: Long, key: EntryKey, index: Int) = userTransaction {
+        val dao = userDb.user()
+        if (dao.setlistsList().none { it.id == setlistId }) return@userTransaction
+        val entries = dao.setlistEntriesList(setlistId)
+        val byKey = entries.associateBy { EntryKey(it.bookId, it.number) }
+        if (key in byKey) return@userTransaction
+        SetlistOrder.restored(entries.map { EntryKey(it.bookId, it.number) }, key, index)
+            .forEachIndexed { position, k ->
+                val entry = byKey[k]
+                if (entry == null) {
+                    dao.addSetlistEntry(SetlistEntryEntity(setlistId, k.bookId, k.number, position))
+                } else if (entry.position != position) {
+                    dao.addSetlistEntry(entry.copy(position = position))
+                }
+            }
+    }
+
+    /**
      * Adds [keys] to the setlist named [name] — created when there is none —
      * skipping hymns it already holds, in one transaction (domain/CollectionsMove).
      * Used to fold the old collections into setlists; safe to repeat.
