@@ -24,6 +24,17 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun retiredLyricsFieldsAreNotAThemeChange() {
+        // Saved by older versions, no longer read: they change nothing on screen.
+        val legacy = UiVariantOverrides(
+            lyricsTitleStyle = LyricsTitleStyle.GRADIENT_BANNER,
+            lyricsSolfaStyle = LyricsSolfaStyle.DARK_MICRO_CHIP,
+        )
+        assertFalse(legacy.hasThemeCustomizations())
+        assertTrue(legacy.copy(cornerRadius = CornerRadiusVariant.SHARP).hasThemeCustomizations())
+    }
+
+    @Test
     fun overridesRoundTripAndDefaults() {
         val defaults = UiVariantOverrides()
         assertFalse(defaults.hasCustomizations())

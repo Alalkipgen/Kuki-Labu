@@ -1483,3 +1483,22 @@ docs/PLAN.md §2.
   preset, card style and accent, the Reset and swatch outlines, and the
   pill title on every page as it is painted (frosted tint and sheen on
   glass).
+- **D-89 (2026-12-16)** The Customizer behaves like a settings form.
+  (1) Its option tiles are a radio group, so a tap only selects; a
+  second tap used to clear the choice back to the preset's without
+  saying so. Each card with such a choice now says "Preset default"
+  while the preset's own is in use and otherwise shows a "Use preset
+  default" button (48 dp tall) that clears it. (2) Back, the ← button
+  or the gesture, with changes not yet applied asks "Discard theme
+  changes?" first; Apply saves once and leaves, even on a double tap.
+  (3) The tiles and samples below the preview are drawn in the theme
+  being made, as the preview is, not in the saved one, and an
+  unselected tile keeps a 3:1 outline on its card, Borderless
+  included. (4) The glass blur slider shows only when the theme being
+  made is glass, and starts from the preset's blur, not the saved one.
+  (5) Two retired lyrics options no longer count as a change, so an
+  old saved value does not keep the "MODIFIED" tag on.
+  Test: `CustomThemeRegressionTest` measures the tile outline on every
+  preset, card style and border weight; `UiVariantModelsTest` checks
+  the retired options; `SettingsScreenTest` (device) taps a tile twice,
+  clears it and checks Back asks before discarding.

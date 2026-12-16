@@ -363,6 +363,16 @@ internal fun AppStyleSpec.visibleBoundaryColor(
     return ink
 }
 
+/**
+ * An unselected option tile's outline in the Customizer. The tile is filled
+ * like a card and sits on a card, so the outline has to read on both, even
+ * when the chosen border weight is Borderless.
+ */
+internal fun AppStyleSpec.optionTileBorder(): Color {
+    val card = cardBg.compositeOver(canvasBg)
+    return visibleBoundaryColor(fills = cardFills() + cardBg.compositeOver(card))
+}
+
 /** Resolve number-badge tokens only at the hymn-number rendering site. */
 fun AppStyleSpec.numberBadgeStyle(): AppStyleSpec {
     val base = this
