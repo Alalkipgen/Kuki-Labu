@@ -248,15 +248,19 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { it[Keys.uiStyle] = style.name }
 
     /**
-     * Select one of the curated presets and clear the custom variant
-     * overrides, except the choices made from the lyrics page (its
-     * header), which are reading preferences rather than theme looks.
-     * Picking the preset already in use keeps everything.
+     * Select one of the curated presets. Another preset resets the theme
+     * customizations but keeps the choices made from the lyrics page (its
+     * header) and the list density; picking the preset already in use
+     * keeps everything. Returns what to restore for Undo when
+     * customizations were reset, or null when nothing was lost.
      */
-    suspend fun selectPresetStyle(style: UiStyle) =
+    suspend fun selectPresetStyle(style: UiStyle): PresetUndo? {
+        var undo: PresetUndo? = null
         context.dataStore.edit { p ->
+            undo = null
             val saved = VariantCodec.parseOverrides(p[Keys.variantOverrides])
             val kept = overridesAfterPresetPick(parseUiStyle(p[Keys.uiStyle]), style, saved) ?: return@edit
+            if (kept != saved) undo = PresetUndo(p[Keys.uiStyle], p[Keys.variantOverrides])
             p[Keys.uiStyle] = style.name
             if (kept.hasCustomizations()) {
                 p[Keys.variantOverrides] = VariantCodec.serializeOverrides(kept)
@@ -264,6 +268,16 @@ class SettingsStore(private val context: Context) {
                 p.remove(Keys.variantOverrides)
             }
         }
+        return undo
+    }
+
+    /** Undo for [selectPresetStyle]: the previous theme and its customizations come back as they were. */
+    suspend fun undoPresetPick(undo: PresetUndo) {
+        context.dataStore.edit { p ->
+            undo.uiStyle?.let { p[Keys.uiStyle] = it } ?: p.remove(Keys.uiStyle)
+            undo.variantOverrides?.let { p[Keys.variantOverrides] = it } ?: p.remove(Keys.variantOverrides)
+        }
+    }
 
     suspend fun setVariantOverrides(overrides: UiVariantOverrides) =
         context.dataStore.edit { p ->

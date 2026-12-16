@@ -1808,3 +1808,20 @@ docs/PLAN.md §2.
   sizes; `PresetMetricsParityTest` (device) all 20 themes and the
   Editorial Book, Neo-Brutal and Cyber Cut card styles and the Flat Bar
   dock against Liquid Glass within 0.5 dp at font scale 1 and 2.
+- **D-109 (2026-12-16)** Picking another theme preset resets the theme
+  customizations, keeps the list density, and offers Undo. As decided by
+  the owner, a preset's own looks (card style, border weight, corners,
+  dock, number badge, accent, and the rest of the Customizer's theme
+  options) give way to the new preset's, while the lyrics page's reading
+  choices and the list density, a size the user chose rather than a
+  look, stay. The density used to reset too. When the pick did reset
+  something, the theme grid shows "Customizations reset" with Undo
+  above its bottom edge, and the lyrics page's Reading sheet shows it
+  under its themes; Undo puts the previous theme and its customizations
+  back exactly as they were stored (in the grid, dynamic colour too, if
+  the pick turned it off). Nothing to reset, or the preset already in
+  use (D-99), shows no snackbar.
+  Test: `PresetPickTest` checks what is kept and reset;
+  `PresetPickInstrumentedTest` (device) the store's Undo;
+  `SettingsScreenTest` (device) the grid's no-op re-tap, reset, kept
+  density and Undo.
