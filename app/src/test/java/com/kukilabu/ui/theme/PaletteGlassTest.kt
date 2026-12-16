@@ -3,6 +3,7 @@ package com.kukilabu.ui.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.domain.UiVariantOverrides
@@ -75,6 +76,25 @@ class PaletteGlassTest {
                 if (base.surfaceKind != SurfaceKind.BENTO) {
                     val pill = d.navActiveBg.compositeOver(dock)
                     assertTrue("$preset active tab on dock $i %.2f".format(ratio(d.navActiveTint, pill)), ratio(d.navActiveTint, pill) >= 4.5f)
+                }
+            }
+        }
+    }
+
+    /** Bento's selected tab is its own gradient; on the Glass Pill dock its label still reads over every painted dock colour. */
+    @Test fun bentoSelectedTabReadsOnTheGlassPillDock() {
+        val bento = UiStyle.entries.filter { styleSpecFor(it).surfaceKind == SurfaceKind.BENTO }
+        assertTrue(bento.isNotEmpty())
+        for (preset in bento) for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries) {
+            val s = styleSpecFor(preset).applyVariantOverrides(
+                UiVariantOverrides(accentColor = accent, dockStyle = DockStyleOverride.GLASS_PILL),
+            )
+            val d = s.glassPillDock()
+            val (colors, label) = bentoActiveTab(s, customAccent = accent != null)
+            paintedSurface(d, d.navBg).forEachIndexed { i, dock ->
+                for (c in colors) {
+                    val tab = c.compositeOver(dock)
+                    assertTrue("$preset/$accent tab on dock $i %.2f".format(ratio(label, tab)), ratio(label, tab) >= 4.5f)
                 }
             }
         }
