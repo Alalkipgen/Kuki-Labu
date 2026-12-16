@@ -460,13 +460,20 @@ card style and the Glass Pill dock take theirs from the theme's own
 palette, with mesh glows and dock sheen faded only as far as text
 needs, and Royal Gold and Sunset take their sheen and aura from it),
 accent behaviour, and its typography character in `StyleType`: the
-number font and heavier weights on display titles (screen, Hymn of the
-Day and Continue titles; Neo-Brutal's heavier panel row title is the
-one row exception still to go). A signature may change how a box is
+number font and heavier weights on display titles only (screen, Hymn
+of the Day and Continue titles; a heavier title that would be cut short
+drops to its role's weight). A signature may change how a box is
 painted, never the box: decorations are drawn behind or over it, or in
-its existing padding, and never take layout space.
+its existing padding, and never take layout space. So the editorial
+look keeps its flat rows and full-width dock bar, but the rows' text
+and the dock's tabs sit where the panel rows and the floating dock put
+them; the Linear indicator, the Cyber underline, the accent dots and
+the editorial hero bar are drawn, not laid out. Dock material follows
+the card surface (signature); only the dock's sizes are shared.
 `StyleMetricsBaselineTest` holds the shared values at Liquid Glass's,
-`StyleTypeTest` each theme's typography character,
+`StyleTypeTest` each theme's typography character and
+`StyleTypeRulesTest` its limits, `PresetMetricsParityTest` (device)
+every theme's positions against Liquid Glass's,
 `StyleShapesCharacterizationTest` its shapes, and `DecorColorsTest`,
 `PaletteDecorTest`, `PaletteGlassTest` and `LinearSheenTest` its
 decoration colours.

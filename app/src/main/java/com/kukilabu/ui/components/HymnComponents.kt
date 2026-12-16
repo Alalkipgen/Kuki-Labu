@@ -359,7 +359,7 @@ fun HymnPanelRow(
     val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
-    val dividerInset = if (panel) 14.dp else 6.dp
+    val dividerInset = if (panel) StyleMetrics.rowInset else StyleMetrics.flatDividerInset
     val showDivider = !position.roundsBottom
 
     Row(
@@ -385,7 +385,8 @@ fun HymnPanelRow(
             .testTag(HYMN_ROW_TEST_TAG)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .heightIn(min = StyleMetrics.hymnRowMinHeight)
-            .padding(horizontal = if (panel) StyleMetrics.rowInset else 6.dp, vertical = verticalPad),
+            // Flat rows keep their text where a panel row puts it; only the hairline is wider.
+            .padding(horizontal = StyleMetrics.rowInset, vertical = verticalPad),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PanelRowNumber(hymn.number, numberWidth)
@@ -393,7 +394,6 @@ fun HymnPanelRow(
         Text(
             text = title,
             style = AppType.rowTitle,
-            fontWeight = style.styleType.rowTitleWeight,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
@@ -636,7 +636,7 @@ fun StyledValuePill(
     ) {
         Text(
             text = text,
-            style = AppType.smallLabel,
+            style = AppType.smallLabel.copy(fontFeatureSettings = "tnum"),
             fontFamily = style.styleType.numberFamily,
             color = style.badgeText,
             maxLines = 1,
