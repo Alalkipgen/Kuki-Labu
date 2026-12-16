@@ -545,7 +545,7 @@ internal fun NumberFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun DailyHymnHeroCard(
+internal fun DailyHymnHeroCard(
     hymn: HymnSummary,
     onClick: () -> Unit,
 ) {
