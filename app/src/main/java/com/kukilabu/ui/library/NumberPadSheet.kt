@@ -25,7 +25,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,11 +51,14 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.kukilabu.app.R
 import com.kukilabu.domain.BookShortName
 import com.kukilabu.domain.TitleCase
@@ -106,7 +109,7 @@ fun NumberPadSheet(
     var bookId by rememberSaveable { mutableStateOf(initialBookId) }
     var input by rememberSaveable { mutableStateOf("") }
     val book = books.firstOrNull { it.id == bookId } ?: books.first()
-    val hymns by remember(book.id) { hymnsInBook(book.id) }.collectAsState(initial = null)
+    val hymns by remember(book.id) { hymnsInBook(book.id) }.collectAsStateWithLifecycle(initialValue = null)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -197,7 +200,9 @@ internal fun NumberPadContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .graphicsLayer { translationX = dragPx }
-                .padding(top = 12.dp, bottom = 2.dp),
+                .padding(top = 12.dp, bottom = 2.dp)
+                // The faded 0 is a placeholder: TalkBack hears the hint below instead.
+                .then(if (input.isEmpty()) Modifier.clearAndSetSemantics { } else Modifier),
         )
 
         // What the number opens, before it opens.
@@ -266,6 +271,7 @@ internal fun NumberPadContent(
                 shape = keyShape,
                 onClick = { onInput(input.dropLast(1)) },
                 onLongClick = { onInput("") },
+                onLongClickLabel = stringResource(R.string.jump_clear_number),
                 modifier = Modifier.weight(1f).testTag(NUMPAD_BACKSPACE_TEST_TAG),
             ) {
                 Icon(
@@ -365,10 +371,26 @@ private fun DigitKey(digit: Int, height: Dp, shape: Shape, modifier: Modifier, o
     ) {
         Text(
             text = digit.toString(),
-            style = AppType.headline,
+            style = keypadDigitStyle(),
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
+}
+
+/** Keypad digits grow with the font size until their letters are this tall, so they stay inside a 48 dp key. */
+internal val KeypadDigitMaxSize = 28.dp
+
+/**
+ * A keypad digit: the headline role, at most [KeypadDigitMaxSize] at a
+ * large font size, its line height kept in proportion so it fits the key.
+ */
+@Composable
+internal fun keypadDigitStyle(): TextStyle {
+    val role = AppType.headline
+    val size = with(LocalDensity.current) {
+        if (role.fontSize.toDp() <= KeypadDigitMaxSize) role.fontSize else KeypadDigitMaxSize.toSp()
+    }
+    return role.copy(fontSize = size, lineHeight = (role.lineHeight.value / role.fontSize.value).em)
 }
 
 @Composable
@@ -378,6 +400,7 @@ private fun PadKey(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -401,6 +424,7 @@ private fun PadKey(
                         longClick()
                     }
                 },
+                onLongClickLabel = onLongClickLabel,
                 hapticFeedbackEnabled = false,
             ),
         contentAlignment = Alignment.Center,

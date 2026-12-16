@@ -26,6 +26,7 @@
     <string name="jump_hint">Type a hymn number</string>
     <string name="jump_preview_meta">%1$s · Hymn %2$d</string>
     <string name="jump_backspace">Delete digit</string>
+    <string name="jump_clear_number">Clear number</string>
     <string name="jump_close">Close</string>
     <string name="jump_cancel">Cancel</string>
     <string name="jump_no_hymn">No hymn %1$d</string>

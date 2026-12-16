@@ -27,13 +27,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.TooltipAnchorPosition
@@ -120,13 +120,15 @@ fun LibraryScreen(
     onBookRequestHandled: () -> Unit = {},
 ) {
     // null = the books are still loading (no flash of "no books" then).
-    val rawBooks by container.repository.books().collectAsState(initial = null)
+    // Each call is a new Room query: remembered, so a recomposition (a book
+    // picked, the sort changed) does not start the query again.
+    val rawBooks by remember { container.repository.books() }.collectAsStateWithLifecycle(initialValue = null)
     val books = rawBooks.orEmpty()
     val bookIds = remember(books) { books.map { it.id } }
     val variants = LocalUiVariants.current
 
     // Continue = the most recent history entry, in whichever book it is.
-    val historyKeys by container.repository.historyKeys().collectAsState(initial = emptyList())
+    val historyKeys by remember { container.repository.historyKeys() }.collectAsStateWithLifecycle(initialValue = emptyList())
     val lastKey = historyKeys.firstOrNull()
     var continueHymn by remember { mutableStateOf<HymnSummary?>(null) }
     LaunchedEffect(lastKey) {
@@ -271,7 +273,7 @@ private fun LibraryBookPage(
     // null = not loaded yet (no flash of the empty state either). The
     // page belongs to one book for good, so no other book's list can
     // reach it and clamp its saved scroll position.
-    val hymns by remember(bookId) { container.repository.hymnsInBook(bookId) }.collectAsState(initial = null)
+    val hymns by remember(bookId) { container.repository.hymnsInBook(bookId) }.collectAsStateWithLifecycle(initialValue = null)
     val sorted = remember(hymns, sortAlpha) {
         val list = hymns ?: return@remember null
         if (sortAlpha) list.sortedBy { it.title.lowercase() }

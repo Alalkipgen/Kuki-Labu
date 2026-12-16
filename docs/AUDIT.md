@@ -141,6 +141,10 @@ tick):
 | A2 | `AndroidManifest.xml` | P2 | No predictive back opt-in: the NavHost's predictive transitions only ran on Android 16 | `enableOnBackInvokedCallback="true"`; `PredictiveBackManifestTest`; D-116 — #143 |
 | A3 | `MainActivity.kt` `pendingDeepLink` | P3 | A shortcut's deep link is lost if the activity is recreated before the first-launch import finishes (the intent is replaced so it is not handled twice) | Noted: rare (shortcut + rotation during the first import) |
 | A4 | `AppNav.kt` `DockTabRow` | P3 | Tapping the tab you are on does nothing (many apps scroll that list to the top) | Noted for the Step 3 UX list |
+| L1 | `library/NumberPadSheet.kt` `DigitKey` | P1 | At a 200 % font size the keypad digits were cut off at the bottom of their fixed-height keys (tour `fs2.0/02b_keypad_93`) | Digits capped at 28 dp drawn (`keypadDigitStyle`); `KeypadLargeTextTest`; D-117 — audit-library PR |
+| L2 | `library/LibraryScreen.kt` books / history | P2 | `books()` and `historyKeys()` (new Room flows per call) were called in composition, so every recomposition (book picked, sort changed) re-ran both queries; collected without lifecycle | Flows remembered, `collectAsStateWithLifecycle` (also the book page and the keypad's list) — audit-library PR; behaviour covered by the existing Library tests |
+| L3 | `library/NumberPadSheet.kt` | P3 | TalkBack read the faded placeholder "0"; holding ⌫ (clear) had no label | Placeholder hidden from TalkBack; "Clear number" long-press label — audit-library PR |
+| L4 | `library/LibraryScreen.kt` Continue / Hymn of the day | P3 | Both load after the list's first frame; Compose keeps the first visible row when a card is inserted above it, so on a slow load the card could sit just above the top. The tour shows it in place | Noted; fix only with evidence (e.g. `requestScrollToItem(0)` while at the top) |
 
 ## Step 2 — Everything else (core, data, security, build)
 
