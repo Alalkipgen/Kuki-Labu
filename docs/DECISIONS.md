@@ -1971,3 +1971,22 @@ docs/PLAN.md §2.
   would have handed the release key to whatever those tags point at.
   The release key is now read only by `release.yml`; test APKs keep
   their separate key (`test-apk.yml`). Production audit F3.
+- **D-119 (2026-12-17)** CI runs once per pushed commit, and a hung
+  instrumented run is stopped and repeated once. `ci.yml` runs on
+  `push` to main and on `pull_request` only: a work branch is checked
+  by its pull request (before, each push to an open PR ran the build
+  and both emulators twice, and a flaky download in either copy turned
+  the PR red). In the `ui-tests` jobs, `tool/connected_tests.sh` gives
+  the Gradle run 20 minutes (about three times a normal run); when it
+  runs out, the run is stopped, the last test the emulator log says
+  started is named in a warning (or that none had started), the
+  emulator's processes and last log lines go to the job log, and the
+  run is repeated once on a freshly booted emulator (on the same one
+  the repeat hung at the same point, before the first test). A second
+  hang is red and says where again.
+  A failing test is still never repeated, and a run lost to an
+  emulator crash keeps its one repeat. The job's own limit rises from
+  30 to 60 minutes so two limited runs and a reboot fit. The rules are
+  proven in the build job without an emulator by
+  `tool/test_connected_tests.py` (fake Gradle and adb). Production
+  audit F2 and the hung-run owner question.
