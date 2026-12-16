@@ -24,7 +24,6 @@ import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -37,11 +36,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -63,7 +60,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,166 +79,6 @@ import com.kukilabu.ui.theme.brutalTileBg
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.numberBadgeStyle
 import com.kukilabu.ui.theme.ProvideAppTextScale
-
-/**
- * Architecturally distinct hymn row that transforms its geometry, surface shader,
- * badge construction, and elevation for each of the 12 UI styles.
- */
-@Composable
-fun HymnListRow(
-    hymn: HymnSummary,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    bookTag: String? = null,
-    compactClean: Boolean = false,
-    trailingContent: (@Composable () -> Unit)? = null,
-) {
-    val style = LocalAppStyle.current
-    val title = remember(hymn.title) { TitleCase.display(hymn.title) }
-    val density = LocalUiVariants.current.listDensity
-    val rowVerticalPad = when (density) {
-        ListDensityVariant.COMPACT -> 4.5.dp
-        ListDensityVariant.BALANCED -> 7.dp
-        ListDensityVariant.COZY -> 11.dp
-    }
-    val flatVerticalPad = when (density) {
-        ListDensityVariant.COMPACT -> 6.dp
-        ListDensityVariant.BALANCED -> 8.5.dp
-        ListDensityVariant.COZY -> 12.dp
-    }
-
-    // Nordic Zen or ultra-clean compact Favourites row: cardless serene editorial row with hairline divider
-    if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || compactClean) {
-        Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .semantics(mergeDescendants = true) {}
-                .clickable(onClick = onClick),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = flatVerticalPad),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (compactClean) {
-                    Box(
-                        modifier = Modifier
-                            .width(42.dp)
-                            .height(26.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(style.badgeBg.takeIf { it != Color.Transparent } ?: style.chorusBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = "#${hymn.number}",
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = style.badgeText,
-                            maxLines = 1,
-                        )
-                    }
-                    Spacer(Modifier.width(10.dp))
-                } else {
-                    Text(
-                        text = hymn.number.toString().padStart(2, '0'),
-                        fontSize = 14.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = style.badgeText,
-                        modifier = Modifier.width(32.dp),
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontSize = 14.5.sp,
-                            lineHeight = 18.5.sp,
-                            fontWeight = if (compactClean) FontWeight.SemiBold else FontWeight.Medium,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (!bookTag.isNullOrBlank()) {
-                        Text(
-                            text = bookTag,
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                if (trailingContent != null) {
-                    Spacer(Modifier.width(8.dp))
-                    trailingContent()
-                }
-            }
-            HorizontalDivider(thickness = 0.75.dp, color = style.cardBorder)
-        }
-        return
-    }
-
-    val shape = styleCardShape(style)
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (style.surfaceKind == SurfaceKind.CLAY) Modifier.padding(horizontal = 2.dp, vertical = 1.dp) else Modifier),
-    ) {
-        // Neo-Brutal Pop: hard solid black offset drop shadow
-        if (style.brutalShadow != null) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .offset(x = 3.5.dp, y = 3.5.dp)
-                    .clip(shape)
-                    .background(style.brutalShadow),
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics(mergeDescendants = true) {}
-                .applyGlassOrStyleSurface(
-                    style = style,
-                    shape = shape,
-                    fillColor = style.cardBg,
-                    borderWidth = style.cardBorderWidth,
-                    borderColor = style.cardBorder,
-                )
-                .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = rowVerticalPad),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            HymnNumberBadge(style = style, number = hymn.number)
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
-                        fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.ExtraBold else FontWeight.SemiBold,
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (!bookTag.isNullOrBlank()) {
-                    Spacer(Modifier.height(3.dp))
-                    StyledBookTagChip(bookTag)
-                }
-            }
-            if (trailingContent != null) {
-                Spacer(Modifier.width(6.dp))
-                trailingContent()
-            }
-        }
-    }
-}
 
 /** Test tag on every Library hymn row, so UI tests can tell a row from the Continue card. */
 const val HYMN_ROW_TEST_TAG = "hymn_row"
@@ -648,36 +484,6 @@ fun StyledValuePill(
             style = AppType.smallLabel.copy(fontFeatureSettings = "tnum"),
             fontFamily = style.styleType.numberFamily,
             color = style.badgeText,
-            maxLines = 1,
-        )
-    }
-}
-
-/** Subtle book tag chip for Favourites, History, and Search result cards. */
-@Composable
-fun StyledBookTagChip(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    val style = LocalAppStyle.current
-    val shape = style.shapes.bookTag()
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(style.badgeBg.copy(alpha = style.badgeBg.alpha * 0.72f))
-            .then(
-                if (style.surfaceKind == SurfaceKind.EDITORIAL_FLAT || style.surfaceKind == SurfaceKind.BRUTAL) {
-                    Modifier.border(0.75.dp, style.cardBorder, shape)
-                } else {
-                    Modifier
-                },
-            )
-            .padding(horizontal = 7.dp, vertical = 2.dp),
-    ) {
-        Text(
-            text = text,
-            style = AppType.tagLabel,
-            color = if (style.badgeBg == Color.Transparent) MaterialTheme.colorScheme.onSurfaceVariant else style.badgeText,
             maxLines = 1,
         )
     }

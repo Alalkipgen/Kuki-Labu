@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -128,6 +129,10 @@ fun StyledSlider(
             .height(48.dp)
             .semantics {
                 progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(valueRange.start, valueRange.endInclusive), valueRange, steps)
+                // A screen reader hears the value as the bubble shows it
+                // ("22 sp", "4:30") rather than a bare percentage. A
+                // stateDescription set by the caller's modifier wins.
+                if (valueLabel != null) stateDescription = valueLabel(value)
                 setProgress { requested ->
                     val range = currentRange
                     val bounded = requested.coerceIn(range.start, range.endInclusive)
