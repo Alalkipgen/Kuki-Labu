@@ -64,6 +64,7 @@ import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
+import com.kukilabu.ui.theme.separateHymnCards
 import com.kukilabu.ui.theme.rememberDisplayWeight
 import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
@@ -200,18 +201,24 @@ fun PanelListRow(
     content: @Composable RowScope.() -> Unit,
 ) {
     val style = LocalAppStyle.current
+    val variants = LocalUiVariants.current
     val panel = style.usesListPanel()
-    val shape = if (panel) style.shapes.panelSegment(position, style.cardRadius) else RectangleShape
+    // Hymn rows follow the Customizer's hymn list layout, as Library's do:
+    // with separate cards every row is a whole card, a gap below all but the last.
+    val separate = style.separateHymnCards(variants.hymnListLayout)
+    val drawn = if (separate) PanelPosition.ONLY else position
+    val shape = if (panel) style.shapes.panelSegment(drawn, style.cardRadius) else RectangleShape
     val dividerColor = style.panelDividerColor()
     val dividerWidth = style.panelDividerWidth()
     val dividerInset = if (panel) StyleMetrics.rowInset else StyleMetrics.flatDividerInset
-    val showDivider = !position.roundsBottom
+    val showDivider = !drawn.roundsBottom
     // Hymn rows follow the Customizer's list density, as Library's do.
-    val densityPad = LocalUiVariants.current.listDensity.rowPaddingDelta()
+    val densityPad = variants.listDensity.rowPaddingDelta()
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (panel) Modifier.panelSegment(style, position) else Modifier)
+            .then(if (separate && !position.roundsBottom) Modifier.padding(bottom = StyleMetrics.separateCardGap) else Modifier)
+            .then(if (panel) Modifier.panelSegment(style, drawn) else Modifier)
             .clip(shape)
             .then(
                 if (showDivider) {

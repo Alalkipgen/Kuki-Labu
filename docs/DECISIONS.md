@@ -1862,3 +1862,18 @@ docs/PLAN.md §2.
   Test: `MiniPreviewTest` checks the corner scaling for every theme;
   the Theme screen and Customizer device tests still render every
   thumbnail and tile.
+- **D-112 (2026-12-16)** The Customizer's Sliders tab has a **Hymn
+  list** choice: **One panel** (the default, every row a slice of one
+  grouped panel with hairlines between them, as before) or **Separate
+  cards** (each hymn a whole card in the theme's surface, 8 dp apart,
+  no hairline). It applies to every hymn list — Library, Search, Saved
+  and setlists — through the two shared rows, so no screen draws its
+  own. Editorial themes have no cards, so their rows stay flat and the
+  choice is hidden while the draft theme is editorial. Like list
+  density it is a layout the owner chose, not a theme look: picking
+  another preset keeps it, Reset clears it. Saved customizations from
+  before the choice read as One panel.
+  Test: `UiVariantModelsTest` (default and round trip), `PresetPickTest`
+  (kept across presets), `HymnListLayoutTest` (device: no gap with one
+  panel, 8 dp with separate cards, flat on editorial),
+  `SettingsScreenTest` (device: Apply saves the choice).

@@ -4,6 +4,7 @@ import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
+import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.UiVariantOverrides
@@ -11,7 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Picking a theme preset: the one in use keeps its customizations, another keeps the reading choices and density. */
+/** Picking a theme preset: the one in use keeps its customizations, another keeps the reading choices, density and list layout. */
 class PresetPickTest {
     private val custom = UiVariantOverrides(
         accentColor = AccentColorVariant.CORAL,
@@ -20,6 +21,7 @@ class PresetPickTest {
         cardStyle = CardStyleOverride.BRUTAL,
         cornerRadius = CornerRadiusVariant.SHARP,
         dockStyle = DockStyleOverride.ICON_ONLY,
+        hymnListLayout = HymnListLayout.SEPARATE_CARDS,
     )
 
     @Test fun pickingTheThemeInUseChangesNothing() {
@@ -30,7 +32,11 @@ class PresetPickTest {
         val kept = overridesAfterPresetPick(UiStyle.LIQUID_GLASS, UiStyle.SOFT_CLAY, custom)!!
         assertEquals(LyricsHeaderStyle.CLASSIC, kept.lyricsHeaderStyle)
         assertEquals(ListDensityVariant.COMPACT, kept.listDensity)
-        assertEquals(custom.readerChoicesOnly().copy(listDensity = ListDensityVariant.COMPACT), kept)
+        assertEquals(HymnListLayout.SEPARATE_CARDS, kept.hymnListLayout)
+        assertEquals(
+            custom.readerChoicesOnly().copy(listDensity = ListDensityVariant.COMPACT, hymnListLayout = HymnListLayout.SEPARATE_CARDS),
+            kept,
+        )
     }
 
     @Test fun pickingAnotherThemeResetsTheSignatureLooks() {
