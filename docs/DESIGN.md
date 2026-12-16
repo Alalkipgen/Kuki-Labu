@@ -411,6 +411,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Verse badge number, every lyrics layout (default included) and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Swiss Mono top-bar number, open and collapsed, every layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Glass Orb play label, every dock style | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Dock side-button edge on light docks, every dock style | 3.00:1 | ≥ 3:1 | ✓ |
 | Slider thumb dot on its track | 3.01:1 | ≥ 3:1 | ✓ |
 | Hymn of the Day title / subtitle / arrow on glass, every preset, accent and card style | 10.16 / 4.51 / 5.50:1 | ≥ 4.5:1 | ✓ |
 
