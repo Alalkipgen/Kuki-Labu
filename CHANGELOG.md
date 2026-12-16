@@ -8,11 +8,15 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-94). Rename this section to the next
+Custom-theme fixes (D-88 – D-95). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
 ### Fixed
+- **Hymn of the Day on glass:** the card's text keeps a colour that
+  reads on the frosted glass (Sakura Blush and the Liquid Glass card
+  style on light themes showed white text at 1.00–1.05:1). Sakura
+  Blush's selected tab is a shade darker so it reads on its glass dock.
 - **Glass themes:** a chosen card border, the Customizer's Reset
   outline and accent ring, and the collapsed lyrics bar on a page tint
   now read at 3:1 or better (some were 1.03–1.06:1).

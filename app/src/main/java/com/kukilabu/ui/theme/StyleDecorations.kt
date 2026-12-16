@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -468,6 +469,43 @@ internal fun glassSheenColors(isDark: Boolean): List<Color> =
     } else {
         listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
     }
+
+/**
+ * What a glass surface shows while the blur is on: the frosted tint over
+ * the canvas, then each stop of the sheen over that. The blur ignores the
+ * surface's own fill, so text on glass is measured against these colours.
+ */
+internal fun AppStyleSpec.frostedGlassColors(): List<Color> {
+    val frosted = glassTint.compositeOver(canvasBg)
+    return listOf(frosted) + glassSheenColors(isDark).map { it.compositeOver(frosted) }
+}
+
+/** The Hymn of the Day card's text and arrow colours. */
+internal data class HeroInk(val title: Color, val subtitle: Color, val arrowBg: Color, val arrowTint: Color)
+
+/** The hero's own colours, chosen for its gradient. */
+internal fun AppStyleSpec.heroInk(): HeroInk = HeroInk(heroTitle, heroSubtitle, heroArrowBg, heroArrowTint)
+
+/**
+ * The hero's colours on frosted glass. The blur ignores the hero gradient
+ * its colours were chosen for, so each keeps the hero's own colour while it
+ * reads 4.5:1 on the frosted tint and every sheen stop, else it takes the
+ * theme's text colours (the arrow: the accent button).
+ */
+internal fun AppStyleSpec.heroInkOnGlass(): HeroInk {
+    val glass = frostedGlassColors()
+    fun reads(fg: Color) = glass.all { contrastRatio(fg.compositeOver(it), it) >= 4.5f }
+    val arrowReads = glass.all {
+        val button = heroArrowBg.compositeOver(it)
+        contrastRatio(heroArrowTint.compositeOver(button), button) >= 4.5f
+    }
+    return HeroInk(
+        title = if (reads(heroTitle)) heroTitle else colors.onSurface,
+        subtitle = listOf(heroSubtitle, colors.onSurfaceVariant).firstOrNull { reads(it) } ?: colors.onSurface,
+        arrowBg = if (arrowReads) heroArrowBg else colors.primary,
+        arrowTint = if (arrowReads) heroArrowTint else colors.onPrimary,
+    )
+}
 
 /**
  * Clay and linear-sheen cards draw the preset's own rim until the owner
