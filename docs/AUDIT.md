@@ -281,6 +281,27 @@ tick). Items already routed here from Step 1 are named in brackets.
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
+| W1 | `data/prefs/SettingsStore.kt` DataStore | P1 | No `corruptionHandler` and no `catch` on reads: a settings file that cannot be parsed (torn write, bad restore) or an I/O error on read crashed every launch | `ReplaceFileCorruptionHandler` → empty settings (the defaults); reads catch `IOException`; `SettingsCorruptionTest` (JVM) — audit-core PR |
+| W2 | `ui/settings`, `ui/reader`, `ui/setlists` writes [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; the 26 single-call writes use it; `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play) stay in the screen scope — audit-core PR |
+| B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — audit-core PR |
+| F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — audit-core PR |
+| F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
+| D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
+| B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
+| P1 | `data/HymnRepository.kt` | P3 | Two KDoc blocks stacked above `isImported` (the first describes `importIfChanged`) | Step 3 doc cleanup |
+| P2 | `data/pack/PackImporter.kt` | — | Bundled pack only (no outside import); one immediate transaction; FTS ensured first | No change |
+| P3 | `di/AppContainer.kt` startup import, `reader/ReaderScreen.kt` `ReaderLoad.Failed` [R7] | P3 | Raw exception text shown to the user (About, reader) | Noted: shown only on failure paths; map to plain messages in Step 3 strings sweep |
+| U1 | `data/update/AppUpdater.kt`, `domain/AppUpdateModels.kt` [G11] | P3 | Updater messages are English literals in data / domain code plus raw `e.message` | Noted (Step 3 strings sweep); `releasePageUrl` is already limited to this repo's releases page |
+| U2 | `data/update/AppUpdater.kt` (lint `InlinedApi`) | — | `ACTION_MANAGE_UNKNOWN_APP_SOURCES` exists from API 26 | No change: `canRequestPackageInstalls()` is true below API 26, so the intent is never sent there |
+| U3 | `data/update/AppUpdater.kt` | — | HTTPS only, host allowlist on every redirect hop, no credentials / odd ports, size cap, SHA-256 from `SHA256SUMS.txt`, then package + higher versionCode + shared signer; system installer only | No change (sound) |
+| U4 | `settings/AppUpdateSheet.kt` download [G10] | P3 | The download lives and dies with the sheet | Noted: a download that outlives the screen needs a foreground service or WorkManager (a new dependency → DECISIONS entry first) |
+| H1 | `MainActivity.kt`, `AppNav.kt` deep links | — | The `kukilabu://` scheme is BROWSABLE; `handleDeepLink` acts only on the two declared links (search, favourites) | No change |
+| M1 | `AndroidManifest.xml`, `res/xml/*` | — | One exported activity (launcher + deep links); FileProvider not exported, two cache paths; cleartext off by default (target ≥ 28); backup = user.db + settings only | No change. Check a real restore once with `bmgr` (user.db in WAL mode) — owner device task |
+| Y1 | `app/build.gradle.kts`, `proguard-rules.pro` | — | Release: R8 + resource shrinking, keep rules for serialization / Room / bundled SQLite; signing from env or `keystore.properties`; version code from `appVersionName` | No change |
+| Y2 | `app/build.gradle.kts` (lint `OldTargetApi`) | P3 | `targetSdk 36` while `compileSdk 37` | Owner decision: move to 37 after a device pass on Android 17 |
+| Y3 | lint `NewerVersionAvailable`, `GradleDependency`, `AndroidGradlePluginVersion` | P3 | Kotlin 2.5.0, Compose BOM 2026.12.00, Haze 2.3.0, Gradle 9.9.4 are out | One update PR per dependency, each with CI (Step 3 plan) |
+| O1 | `tool/*` | — | `validate_data`, `test_release_rule`, `test_chord_rule`, `subset_fonts --check`, `check_release_pack` run in CI; `pack_data` runs in the Gradle build; `ocr_import.py` is an offline helper without a test | Noted (P3) |
+| Z1 | tests | P3 | JVM tests cover every domain file and the codecs; device tests cover FTS, pack import safety / re-import, user.db migrations, setlist transactions and about 60 UI flows. Gaps: the updater's network path (no fake server), the startup import failure path | Noted for Step 3 test plan |
 
 ## Step 3 — Repo quality report
 

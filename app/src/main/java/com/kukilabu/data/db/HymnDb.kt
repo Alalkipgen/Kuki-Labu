@@ -1,5 +1,9 @@
 package com.kukilabu.data.db
 
+import android.content.Context
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import kotlinx.coroutines.Dispatchers
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -164,4 +168,19 @@ interface HymnDao {
 @Database(entities = [HymnEntity::class, BookEntity::class], version = 1, exportSchema = true)
 abstract class HymnDb : RoomDatabase() {
     abstract fun hymns(): HymnDao
+
+    companion object {
+        /**
+         * Opens hymns.db. Its rows are only a copy of the bundled pack, so a
+         * version change with no migration starts the file over instead of
+         * crashing at open: the empty table makes the startup import run
+         * again. user.db, which holds what the user made, never does this.
+         */
+        fun open(context: Context, name: String = "hymns.db"): HymnDb =
+            Room.databaseBuilder(context, HymnDb::class.java, name)
+                .setDriver(BundledSQLiteDriver())
+                .setQueryCoroutineContext(Dispatchers.IO)
+                .fallbackToDestructiveMigration(dropAllTables = true)
+                .build()
+    }
 }
