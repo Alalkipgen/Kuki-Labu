@@ -324,6 +324,16 @@
     <string name="lyric_card_post">Post</string>
     <string name="lyric_card_story">Story</string>
     <string name="lyric_card_square">Square</string>
+    <string name="lyric_card_colour_ocean">Ocean</string>
+    <string name="lyric_card_colour_midnight">Midnight</string>
+    <string name="lyric_card_colour_emerald">Emerald</string>
+    <string name="lyric_card_colour_sunset">Sunset</string>
+    <string name="lyric_card_colour_rose">Rose</string>
+    <string name="lyric_card_colour_velvet">Velvet</string>
+    <string name="lyric_card_colour_parchment">Parchment</string>
+    <string name="lyric_card_colour_neon">Neon</string>
+    <!-- A size chip for TalkBack: ratio, then name ("4:5 Post"). -->
+    <string name="lyric_card_size_option">%1$s %2$s</string>
     <string name="lyric_card_preview">Lyric card preview: %1$s, %2$s, %3$s</string>
     <string name="reader_fav_added">Added to favourites</string>
     <string name="reader_added_to_setlist">Added to %1$s</string>

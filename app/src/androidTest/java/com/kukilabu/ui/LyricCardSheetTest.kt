@@ -1,6 +1,7 @@
 package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -8,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.ui.reader.LyricCardSheet
@@ -88,8 +90,18 @@ class LyricCardSheetTest {
     fun opensWithTheLastSharedColourAndSizeAndOffersAllEight() {
         showSheet(style = LyricCardStyle.PAPER, aspect = LyricCardAspect.SQUARE)
         composeRule.waitUntilExactlyOneExists(preview("Verse 1", "Parchment", "1:1"), TIMEOUT_MS)
-        LyricCardStyle.entries.forEach { style ->
-            composeRule.onNode(hasText(style.label) and isSelectable()).performScrollTo()
+        val names = listOf("Ocean", "Midnight", "Emerald", "Sunset", "Rose", "Velvet", "Parchment", "Neon")
+        assertEquals(names, LyricCardStyle.entries.map { composeRule.activity.getString(it.nameRes) })
+        names.forEach { name ->
+            composeRule.onNode(hasText(name) and isSelectable()).performScrollTo()
+        }
+    }
+
+    @Test
+    fun sectionChipsAreFullTouchTargets() {
+        showSheet()
+        sections.forEach { section ->
+            composeRule.onNode(hasText(section.label) and isSelectable()).assertHeightIsAtLeast(48.dp)
         }
     }
 
