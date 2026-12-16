@@ -1846,3 +1846,19 @@ docs/PLAN.md §2.
   Test: `PresetDefaultsTest` checks the names, sizes, blur rule and the
   renamed card style; `SettingsScreenTest` (device) the Nordic Zen card
   default and no blur slider on a flat theme.
+- **D-111 (2026-12-16)** Theme thumbnails and the Customizer's card and
+  dock tiles draw each theme the way the app does, only smaller: its own
+  backdrop (the mesh, aurora or dots behind the screens), its card
+  surface (glass sheen and rim, clay highlight and shadow, Linear's
+  sheen edge, Neo-Brutal's hard shadow), its colours and its shapes
+  (a chamfer stays a chamfer), with corners scaled to the miniature's
+  height so a sharp theme stays sharp and a round one round. The card
+  tiles used hand-picked blue and pink gradients and fixed corners
+  whatever the theme; the dock tiles drew every dock in the current
+  theme's colours; thumbnails drew every theme's rows with the same
+  4 dp corners. The dock tile now shows the dock the app would draw
+  with that choice: the flat bar with its hairline, or the floating
+  dock in its material, shape and shadow, in the theme's tab colours.
+  Test: `MiniPreviewTest` checks the corner scaling for every theme;
+  the Theme screen and Customizer device tests still render every
+  thumbnail and tile.

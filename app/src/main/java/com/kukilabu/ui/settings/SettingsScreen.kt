@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -99,7 +100,9 @@ import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppType
+import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
@@ -691,6 +694,9 @@ internal fun CustomTextSizeDialog(
     }
 }
 
+/** A Theme thumbnail's Hymn of the Day stands for the app's, about this tall; its corners scale against it. */
+private val ThumbnailHeroFullHeight = 80.dp
+
 /** Theme: every style as a live preview card. Customize lives in Settings only. */
 @Composable
 fun UiStyleStudioScreen(
@@ -821,98 +827,104 @@ private fun UiStylePreviewCard(
             color = if (selected) MaterialTheme.colorScheme.primary else preview.cardBorder,
         ),
     ) {
-        Column(modifier = Modifier.padding(10.dp)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(20.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(Brush.horizontalGradient(listOf(preview.heroStart, preview.heroEnd)))
-                    .padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .width(36.dp)
-                        .height(4.dp)
-                        .clip(CircleShape)
-                        .background(preview.heroTitle.copy(alpha = 0.85f)),
-                )
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(preview.heroArrowBg),
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            repeat(2) {
+        Box {
+            // The theme's own backdrop, Hymn of the Day and two hymn rows,
+            // drawn the way the app draws them, only smaller.
+            AmbientStyleBackdrop(preview, Modifier.matchParentSize())
+            Column(modifier = Modifier.padding(10.dp)) {
+                val heroHeight = 20.dp
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(13.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(preview.cardBg)
-                        .border(0.5.dp, preview.cardBorder, RoundedCornerShape(4.dp))
-                        .padding(horizontal = 4.dp),
+                        .height(heroHeight)
+                        .clip(styleCardShape(preview, miniRadius(preview.heroRadius, heroHeight, ThumbnailHeroFullHeight)))
+                        .background(Brush.horizontalGradient(listOf(preview.heroStart, preview.heroEnd)))
+                        .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(6.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(preview.badgeBg.takeIf { it != Color.Transparent } ?: preview.badgeText),
+                            .width(36.dp)
+                            .height(4.dp)
+                            .clip(CircleShape)
+                            .background(preview.heroTitle.copy(alpha = 0.85f)),
                     )
-                    Spacer(Modifier.width(4.dp))
                     Box(
                         modifier = Modifier
-                            .width(46.dp)
-                            .height(3.dp)
+                            .size(8.dp)
                             .clip(CircleShape)
-                            .background(preview.colors.onSurface.copy(alpha = 0.45f)),
+                            .background(preview.heroArrowBg),
                     )
                 }
-                Spacer(Modifier.height(3.dp))
-            }
-            Spacer(Modifier.height(5.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = preset.label,
-                        style = AppType.smallLabel,
-                        color = preview.colors.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = preset.subtitle,
-                        style = AppType.caption,
-                        color = preview.colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (selected) {
-                    Spacer(Modifier.width(4.dp))
-                    Box(
-                        modifier = Modifier
-                            .size(19.dp)
-                            .clip(CircleShape)
-                            .background(preview.pillActiveBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Check,
-                            contentDescription = null,
-                            tint = preview.pillActiveText,
-                            modifier = Modifier.size(12.dp),
+                Spacer(Modifier.height(6.dp))
+                val rowHeight = 13.dp
+                repeat(2) { index ->
+                    val rowContent: @Composable RowScope.() -> Unit = {
+                        Spacer(Modifier.width(4.dp))
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(styleCardShape(preview, miniRadius(preview.badgeRadius, rowHeight)))
+                                .background(preview.badgeBg.takeIf { it != Color.Transparent } ?: preview.badgeText),
                         )
+                        Spacer(Modifier.width(4.dp))
+                        Box(
+                            modifier = Modifier
+                                .width(46.dp)
+                                .height(3.dp)
+                                .clip(CircleShape)
+                                .background(preview.colors.onSurface.copy(alpha = 0.45f)),
+                        )
+                    }
+                    if (preview.surfaceKind == SurfaceKind.EDITORIAL_FLAT) {
+                        // Editorial rows have no card: a hairline between them.
+                        if (index > 0) HorizontalDivider(thickness = preview.cardBorderWidth, color = preview.cardBorder)
+                        Row(Modifier.fillMaxWidth().height(rowHeight), verticalAlignment = Alignment.CenterVertically, content = rowContent)
+                    } else {
+                        MiniCard(preview, rowHeight, Modifier.fillMaxWidth(), content = rowContent)
+                    }
+                    Spacer(Modifier.height(3.dp))
+                }
+                Spacer(Modifier.height(5.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = preset.label,
+                            style = AppType.smallLabel,
+                            color = preview.colors.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = preset.subtitle,
+                            style = AppType.caption,
+                            color = preview.colors.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    if (selected) {
+                        Spacer(Modifier.width(4.dp))
+                        Box(
+                            modifier = Modifier
+                                .size(19.dp)
+                                .clip(CircleShape)
+                                .background(preview.pillActiveBg),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null,
+                                tint = preview.pillActiveText,
+                                modifier = Modifier.size(12.dp),
+                            )
+                        }
                     }
                 }
             }

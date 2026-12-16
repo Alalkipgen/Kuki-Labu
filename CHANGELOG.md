@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-110). Rename this section to the next
+Custom-theme fixes (D-88 – D-111). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -77,6 +77,9 @@ section.
   the preview's number column matches the Library's; the blur slider
   also shows with the Glass Pill dock; "Shadow Float" is now "Classic
   Card", drawn without the shadow the app never showed.
+- **Theme thumbnails and Customizer tiles** show each theme as the app
+  draws it: its own backdrop, card surface, colours and shapes, and the
+  dock each choice would really give.
 - Customizer text uses the app's text roles and no longer cuts option
   names at large font sizes; bottom-bar tabs are at least 48 dp tall.
 - Customizer wording is in sentence case; "Modified" is "Custom", as
