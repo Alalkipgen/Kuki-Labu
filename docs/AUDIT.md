@@ -256,7 +256,7 @@ tick). Items already routed here from Step 1 are named in brackets.
       paths (`shared_cards/`, `updates/`), backup and data-extraction
       rules (user.db with its WAL, the settings file), cleartext
       default, `enableOnBackInvokedCallback`.
-- [ ] 2.8 Build (`G`→`Y`) — R8 keep rules (serialization, Room,
+- [ ] 2.8 Build (`Y`) — R8 keep rules (serialization, Room,
       bundled SQLite), signing configs and secrets, version code
       scheme, `targetSdk 36` vs `compileSdk 37` (lint `OldTargetApi`),
       release ABI filter (lint `ChromeOsAbiSupport`, D- note),
@@ -269,7 +269,7 @@ tick). Items already routed here from Step 1 are named in brackets.
       `work/**` + `pull_request`); action pinning (release / test-apk
       pin SHAs, ci / tour use tags); secrets only in release jobs;
       artifact retention; the hung API 24 run (open question).
-- [ ] 2.11 Test coverage (`T`→`Z`) — map unit vs device tests per
+- [ ] 2.11 Test coverage (`Z`) — map unit vs device tests per
       area, list gaps, add tests where a Step 2 fix lands.
 - [ ] 2.12 Verification — local `lint test assembleDebug`, CI green,
       findings table complete, Step 2 ticked.
