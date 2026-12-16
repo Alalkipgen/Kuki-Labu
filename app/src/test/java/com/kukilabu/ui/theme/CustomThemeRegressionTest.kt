@@ -286,6 +286,26 @@ class CustomThemeRegressionTest {
         println("CUSTOMIZER_OUTLINES lowest=%.2f".format(java.util.Locale.US, lowest))
     }
 
+    /** An unselected Customizer tile keeps a readable outline on its card, Borderless included. */
+    @Test fun customizerTileOutlineReadsOnEveryCardAndWeight() {
+        var lowest = Float.MAX_VALUE
+        val weights = listOf<CardBorderWeight?>(null) + CardBorderWeight.entries
+        for (preset in UiStyle.entries) for (cardStyle in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) for (weight in weights) {
+            val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(cardStyle = cardStyle, cardBorderWeight = weight))
+            val outline = s.optionTileBorder()
+            for (fill in s.cardFills()) {
+                val card = fill.compositeOver(s.canvasBg)
+                val tile = s.cardBg.compositeOver(card)
+                for (surface in listOf(card, tile)) {
+                    val ratio = contrastRatio(outline.compositeOver(surface), surface)
+                    lowest = minOf(lowest, ratio)
+                    assertTrue("$preset/$cardStyle/$weight tile outline %.2f".format(java.util.Locale.US, ratio), ratio >= BOUNDARY_CONTRAST)
+                }
+            }
+        }
+        println("CUSTOMIZER_TILE_OUTLINE lowest=%.2f".format(java.util.Locale.US, lowest))
+    }
+
     @Test fun visibleBoundaryKeepsAReadableColourAsIs() {
         val swiss = styleSpecFor(UiStyle.NOTHING_SWISS)
         assertEquals(swiss.cardBorder, swiss.visibleBoundaryColor())
