@@ -210,7 +210,7 @@ class SettingsStore(private val context: Context) {
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
         UserSettings(
-            uiStyle = runCatching { UiStyle.valueOf(p[Keys.uiStyle] ?: "LIQUID_GLASS") }.getOrDefault(UiStyle.LIQUID_GLASS),
+            uiStyle = parseUiStyle(p[Keys.uiStyle]),
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
             fontPreset = FontPreset.fromStored(p[Keys.fontPreset]),
             readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
@@ -251,11 +251,13 @@ class SettingsStore(private val context: Context) {
      * Select one of the curated presets and clear the custom variant
      * overrides, except the choices made from the lyrics page (its
      * header), which are reading preferences rather than theme looks.
+     * Picking the preset already in use keeps everything.
      */
     suspend fun selectPresetStyle(style: UiStyle) =
         context.dataStore.edit { p ->
+            val saved = VariantCodec.parseOverrides(p[Keys.variantOverrides])
+            val kept = overridesAfterPresetPick(parseUiStyle(p[Keys.uiStyle]), style, saved) ?: return@edit
             p[Keys.uiStyle] = style.name
-            val kept = VariantCodec.parseOverrides(p[Keys.variantOverrides]).readerChoicesOnly()
             if (kept.hasCustomizations()) {
                 p[Keys.variantOverrides] = VariantCodec.serializeOverrides(kept)
             } else {

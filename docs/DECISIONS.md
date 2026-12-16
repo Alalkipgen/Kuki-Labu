@@ -1668,3 +1668,14 @@ docs/PLAN.md §2.
   Test: `CustomThemeRegressionTest` checks that the scrim is solid and
   is the colour the contrast tests use, on every preset, accent and
   card style.
+- **D-99 (2026-12-16)** Picking the theme preset already in use keeps
+  its customizations. Tapping the selected preset in the theme grid
+  again, or the current theme in the lyrics page's Reading sheet, went
+  through the same path as switching presets and cleared every
+  customization except the lyrics page's reading choices, with no way
+  back. Picking the preset in use now keeps them (with dynamic colour
+  on, the grid still turns it off and shows that preset); picking
+  another preset is unchanged.
+  Test: `PresetPickTest` checks the rule and that no saved theme counts
+  as Liquid Glass; `PresetPickInstrumentedTest` (device) checks it in
+  the settings store.

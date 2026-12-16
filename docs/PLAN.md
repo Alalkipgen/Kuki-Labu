@@ -389,7 +389,7 @@ painted, never the box. One branch per step, in this order.
 - [x] Verse badge, Swiss mono number and glass orb play button: an accent on its own tint falls back to a readable ink
 - [x] Neo-Brutal player dock is opaque; neighbour buttons get a visible edge on light docks
 - [x] Glass shows a scrim where the blur is off (Android 7–11)
-- [ ] Re-tapping the selected preset and the lyrics page's theme shortcut keep customizations
+- [x] Re-tapping the selected preset and the lyrics page's theme shortcut keep customizations
 - [ ] Saved customizations survive one unknown option value
 - [ ] One source for shared sizes, text roles for hand-set sizes, one shape table per theme, glass colour tokens (no visual change)
 - [ ] Glass colours follow each theme's palette (sheets, dialogs, rim, Liquid Glass card style, Glass Pill dock, Linear aura and sheen)
