@@ -336,7 +336,7 @@ internal fun SearchContent(
                     selected = selectedBookFilter,
                     labelOf = { id -> if (id == null) allLabel else bookTitles[id] ?: id },
                     onSelect = onSelectBook,
-                    large = true,
+                    bookBar = true,
                     shortLabelOf = { id -> if (id == null) allLabel else BookShortName.of(id, bookTitles[id] ?: id) },
                     modifier = Modifier
                         .padding(start = 14.dp, end = 14.dp, top = 12.dp)

@@ -95,6 +95,19 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun bookBarIsA48DpBarUntilChosen() {
+        val older = VariantCodec.parseOverrides("""{"listDensity":"COZY"}""")
+        assertEquals(BookBarStyle.BAR, older.bookBarStyle)
+        assertEquals(BookBarHeight.REGULAR, older.bookBarHeight)
+        assertEquals(48, BookBarHeight.REGULAR.heightDp)
+        assertEquals(40, BookBarHeight.COMPACT.heightDp)
+
+        val pills = UiVariantOverrides(bookBarStyle = BookBarStyle.PILLS, bookBarHeight = BookBarHeight.COMPACT)
+        assertTrue(pills.hasThemeCustomizations())
+        assertEquals(pills, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(pills)))
+    }
+
+    @Test
     fun savedThemesSurviveOneUnknownOptionValue() {
         val themes = VariantCodec.addTheme(
             existing = emptyList(),

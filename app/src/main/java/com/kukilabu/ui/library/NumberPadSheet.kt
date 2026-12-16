@@ -177,7 +177,7 @@ internal fun NumberPadContent(
                 selected = book,
                 labelOf = { it.title },
                 onSelect = onSelectBook,
-                large = true,
+                bookBar = true,
                 shortLabelOf = { BookShortName.of(it.id, it.title) },
             )
         }
