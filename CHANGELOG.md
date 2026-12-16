@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-99). Rename this section to the next
+Custom-theme fixes (D-88 – D-100). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -42,6 +42,9 @@ section.
   partly see-through.
 - **Themes:** tapping the theme already in use again (in Settings or
   from the lyrics page) no longer clears its customizations.
+- **Saved customizations:** one option value from a newer version no
+  longer resets all customizations and saved themes; only that option
+  falls back to its default.
 
 ### Changed
 - Customizer text uses the app's text roles and no longer cuts option
