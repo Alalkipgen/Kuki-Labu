@@ -2,6 +2,7 @@ package com.kukilabu.ui.reader
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.ui.theme.contrastRatio
 
 /** The lyrics page backgrounds: index 0 follows the theme, then Sky, Lavender, Cream, Mint and Night. */
@@ -48,12 +49,44 @@ internal val SpotifyPageStops = listOf(Color(0xFF1E3A8A), Color(0xFF172554), Col
 internal fun readerTintCardFill(page: Color, text: Color): Color = text.copy(alpha = 0.06f).compositeOver(page)
 
 /**
+ * Accent text on the accent's own tint: the tint ([alpha]) over each
+ * colour it can sit on ([backdrops]), and the accent on it while that
+ * reads 4.5:1 on every one, else [fallbackInk]. Returns the fill over the
+ * first backdrop and the text colour.
+ */
+internal fun accentOnOwnTint(accent: Color, alpha: Float, backdrops: List<Color>, fallbackInk: Color): Pair<Color, Color> {
+    val fills = backdrops.map { accent.copy(alpha = alpha).compositeOver(it) }
+    val ink = if (fills.all { contrastRatio(accent, it) >= 4.5f }) accent else fallbackInk
+    return fills.first() to ink
+}
+
+/** [accentOnOwnTint] on one [backdrop]. */
+internal fun accentOnOwnTint(accent: Color, alpha: Float, backdrop: Color, fallbackInk: Color): Pair<Color, Color> =
+    accentOnOwnTint(accent, alpha, listOf(backdrop), fallbackInk)
+
+/** The default layout's verse disc: the accent at this alpha behind the digit. */
+internal const val CARDED_BADGE_TINT = 0.16f
+
+/**
  * A verse number's badge in the layouts other than the default: the
  * accent's tint over what is behind it ([backdrop], the page or a split
  * card), and the accent on it while that reads 4.5:1, else the lyric text
  * colour. Returns the fill and the number's colour.
  */
-internal fun readerVerseBadgeColors(backdrop: Color, accent: Color, text: Color, onDark: Boolean): Pair<Color, Color> {
-    val fill = accent.copy(alpha = if (onDark) 0.20f else 0.12f).compositeOver(backdrop)
-    return fill to if (contrastRatio(accent, fill) >= 4.5f) accent else text
+internal fun readerVerseBadgeColors(backdrop: Color, accent: Color, text: Color, onDark: Boolean): Pair<Color, Color> =
+    accentOnOwnTint(accent, if (onDark) 0.20f else 0.12f, backdrop, text)
+
+/** How strongly the Apple Glow page's accent glow starts at its top. */
+internal fun appleGlowTopAlpha(isDark: Boolean): Float = if (isDark) 0.22f else 0.14f
+
+/**
+ * The top of the lyrics page, where the top bar floats: the chosen tint,
+ * else where the layout's gradient starts (Spotify's lightest blue, Apple
+ * Glow's accent glow over [page]), else [page].
+ */
+internal fun readerTopBarPage(layout: ReaderLayoutVariant, tint: Color?, page: Color, accent: Color, isDark: Boolean): Color = when {
+    tint != null -> tint
+    layout == ReaderLayoutVariant.SPOTIFY_FULL -> SpotifyPageStops.first()
+    layout == ReaderLayoutVariant.APPLE_GLOW -> accent.copy(alpha = appleGlowTopAlpha(isDark)).compositeOver(page)
+    else -> page
 }
