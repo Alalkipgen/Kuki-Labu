@@ -139,7 +139,7 @@ tick):
 
 | ID | Where | Sev | Finding | Fix |
 | --- | --- | --- | --- | --- |
-| T1 | `theme/Theme.kt` `baseStyleFor`, `theme/DecorColors.kt` `StandardDark` | P2 | Legacy Dynamic colour keeps the style's backdrop (Liquid's light mesh) while the palette turns dark, so dark-mode text can sit on a light mesh | Owner question (PLAN, "Legacy Dynamic colour"); not changed |
+| T1 | `theme/Theme.kt` `baseStyleFor`, `theme/DecorColors.kt` `StandardDark` | P2 | Legacy Dynamic colour keeps the style's backdrop (Liquid's light mesh) while the palette turns dark, so dark-mode text can sit on a light mesh | Backdrop and glass follow a palette of the other mode (D-122) — #156 |
 | T2 | `theme/StyleDecorations.kt` `AmbientStyleBackdrop`, `applyGlassOrStyleSurface` | P3 | A `Brush` is built on every draw / composition | Left: small; revisit only if a frame trace shows it (Step 3) |
 | C1 | `components/StyledSlider.kt` semantics | P2 | TalkBack read a bare percentage, not the value the bubble shows ("22 sp", "4:30") | `stateDescription` from `valueLabel`; `StyledSliderTest` — #142 |
 | C2 | `reader/ReaderSheets.kt` text-size slider | P2 | No label for TalkBack (the other sliders have one) | `contentDescription` = "Text size" — #142 |

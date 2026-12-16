@@ -2018,3 +2018,21 @@ docs/PLAN.md §2.
   two. Test: `LaunchThemeBarsTest` (night bars, splash background and
   icon disc, night splash layers, the bar-icon rule). Production audit
   X1.
+- **D-122 (2026-12-17)** Legacy Dynamic colour stays, and a wallpaper
+  palette of the other mode than the style brings its own backdrop and
+  glass. Settings saved while "Dynamic" was in the theme picker lay the
+  wallpaper's light or dark colours over the chosen style; a dark
+  palette on Liquid Glass kept its light mesh and white glass, so light
+  text sat on a light ground (and a light palette on a dark style the
+  reverse). Now, when the palette's mode differs from the style's, the
+  Liquid mesh is drawn in the palette's colours with its glows faded
+  until glass text reads, the Linear aura draws on the palette's
+  canvas, and a backdrop painted in the style's fixed colours gives way
+  to the palette's plain canvas; glass sheets, dialogs and rims come
+  from the palette (as in D-105) and glass is tinted with the card
+  colour. A palette of the style's own mode keeps the style's backdrop
+  as before. The style's chorus band, badges, pills and hero keep their
+  own colours, each with its own text colour. Test:
+  `LegacyDynamicTest` (every preset in a palette of each mode: text at
+  7:1 on canvas, mesh and glass; own-mode palettes unchanged).
+  Production audit T1 and the PLAN owner question.
