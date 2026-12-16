@@ -20,6 +20,7 @@ import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -54,7 +55,7 @@ class AppTextScaleTest {
             KukiLabuTheme(uiStyle = UiStyle.LIQUID_GLASS, choice = ThemeChoice.LIGHT, systemDark = false, appTextScale = scale) {
                 Column {
                     Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(APP))
-                    Text(SAMPLE, fontSize = lyricsSp(20f), lineHeight = lyricsSp(24f), maxLines = 1, modifier = Modifier.testTag(LYRICS))
+                    Text(SAMPLE, fontSize = lyricsSp(20f), lineHeight = lyricsLineHeight(1.2f), maxLines = 1, modifier = Modifier.testTag(LYRICS))
                     ProvideAppTextScale {
                         Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(NESTED))
                     }

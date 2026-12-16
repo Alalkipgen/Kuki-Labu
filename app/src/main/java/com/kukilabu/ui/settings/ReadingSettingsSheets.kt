@@ -53,6 +53,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.fontFamilyFor
 import kotlin.math.roundToInt
+import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
 
 /** The start delays offered, in seconds (0 = none). */
@@ -117,7 +118,7 @@ internal fun TextSpacingSheet(
                         fontFamily = fontFamilyFor(font),
                         // The lyrics' own size, as on the lyrics page.
                         fontSize = lyricsSp(sizeDraft.toFloat()),
-                        lineHeight = lyricsSp(sizeDraft * ReaderLineHeights[step]),
+                        lineHeight = lyricsLineHeight(ReaderLineHeights[step]),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     if (showSolfa) {

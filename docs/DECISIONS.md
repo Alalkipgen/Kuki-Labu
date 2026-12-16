@@ -1906,7 +1906,11 @@ docs/PLAN.md §2.
   screen, open sheet and scroll position. The lyrics keep the size chosen in Text &
   spacing: the lyric lines, the stanza gap, the header's title and
   number that follow the lyric size, the reduced-motion scroll step
-  and the Text & spacing preview divide the factor back out. Dialogs,
+  and the Text & spacing preview divide the factor back out; their line
+  heights are set in em (a multiple of the lyric size), because Compose
+  sets an sp line height in proportion to the font size it was written
+  for whenever the scale is non-linear, which would open the lyric
+  lines up at 130 % (caught on API 24: 24 → 27 dp). Dialogs,
   sheets, menus and tooltips are windows of their own that start from
   the phone's density, so each applies the factor again inside it
   (applying it twice never scales twice). Reset to default clears it

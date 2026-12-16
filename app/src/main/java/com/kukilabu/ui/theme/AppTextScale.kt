@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /**
@@ -52,6 +53,17 @@ fun lyricsSp(sp: Float): TextUnit {
     val drawn = with(density.phone) { sp.sp.toDp() }
     return with(density) { drawn.toSp() }
 }
+
+/**
+ * A lyric line height, [multiplier] times its [lyricsSp] font size. Where
+ * the font size scales non-linearly (Android 14's curve, and App text
+ * size above 100 %), Compose sets an sp line height in proportion to the
+ * font size it was written for, so a [lyricsSp] line height would open
+ * up as App text size grows. In em it is the same proportion of the
+ * lyric size whatever the scale: exactly what the sp line height draws
+ * at 100 %.
+ */
+fun lyricsLineHeight(multiplier: Float): TextUnit = multiplier.em
 
 /**
  * The [phone]'s density with its font size [scale] times larger: what
