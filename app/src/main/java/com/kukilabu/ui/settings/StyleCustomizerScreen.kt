@@ -98,6 +98,7 @@ import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.reader.LyricsHeaderPicker
 import com.kukilabu.ui.reader.TopBarNumber
+import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
@@ -429,35 +430,21 @@ private fun SurfaceTabContent(
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            val previewBg = when (option) {
-                                CardStyleOverride.GLASS -> Brush.linearGradient(
-                                    listOf(
-                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
-                                        Color(0xFF38BDF8).copy(alpha = 0.22f),
-                                        Color(0xFFA855F7).copy(alpha = 0.20f),
-                                    ),
-                                )
-                                CardStyleOverride.GRADIENT_GLOW -> Brush.linearGradient(
-                                    listOf(
-                                        Color(0xFFEC4899).copy(alpha = 0.24f),
-                                        Color(0xFF8B5CF6).copy(alpha = 0.26f),
-                                        Color(0xFF06B6D4).copy(alpha = 0.24f),
-                                    ),
-                                )
-                                else -> Brush.linearGradient(listOf(sampleSpec.canvasBg, sampleSpec.canvasBg))
-                            }
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(44.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(previewBg)
-                                    .padding(horizontal = 7.dp, vertical = 6.dp),
+                                    .clip(RoundedCornerShape(10.dp)),
                                 contentAlignment = Alignment.Center,
                             ) {
+                                // The theme's backdrop as this card style leaves it, then
+                                // a hymn row drawn the way the app draws it, only smaller.
+                                AmbientStyleBackdrop(sampleSpec, Modifier.matchParentSize())
                                 if (option == CardStyleOverride.EDITORIAL_FLAT) {
                                     Column(
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 7.dp),
                                         verticalArrangement = Arrangement.Center,
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -465,9 +452,11 @@ private fun SurfaceTabContent(
                                             Spacer(Modifier.width(6.dp))
                                             Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.65f)))
                                         }
-                                        Spacer(Modifier.height(7.dp))
-                                        HorizontalDivider(thickness = 1.dp, color = sampleSpec.cardBorder)
-                                        Spacer(Modifier.height(7.dp))
+                                        HorizontalDivider(
+                                            modifier = Modifier.padding(vertical = 7.dp),
+                                            thickness = sampleSpec.cardBorderWidth,
+                                            color = sampleSpec.cardBorder,
+                                        )
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Box(Modifier.width(12.dp).height(4.dp).clip(CircleShape).background(sampleSpec.colors.primary.copy(alpha = 0.7f)))
                                             Spacer(Modifier.width(6.dp))
@@ -475,74 +464,28 @@ private fun SurfaceTabContent(
                                         }
                                     }
                                 } else {
-                                    val miniShape = when (option) {
-                                        CardStyleOverride.CYBER_CUT -> CutCornerShape(8.dp)
-                                        CardStyleOverride.BRUTAL -> RoundedCornerShape(5.dp)
-                                        CardStyleOverride.CLAY -> RoundedCornerShape(12.dp)
-                                        CardStyleOverride.GRADIENT_GLOW -> RoundedCornerShape(11.dp)
-                                        else -> RoundedCornerShape(9.dp)
-                                    }
-                                    Box(modifier = Modifier.fillMaxWidth()) {
-                                        if (option == CardStyleOverride.BRUTAL && sampleSpec.brutalShadow != null) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .matchParentSize()
-                                                    .offset(x = 3.dp, y = 3.dp)
-                                                    .clip(miniShape)
-                                                    .background(sampleSpec.brutalShadow),
-                                            )
-                                        }
-                                        val borderMod = if (option == CardStyleOverride.GRADIENT_GLOW) {
-                                            Modifier.border(
-                                                width = 1.75.dp,
-                                                brush = Brush.horizontalGradient(listOf(Color(0xFFEC4899), Color(0xFF8B5CF6), Color(0xFF06B6D4))),
-                                                shape = miniShape,
-                                            )
-                                        } else {
-                                            Modifier.border(
-                                                width = when (option) {
-                                                    CardStyleOverride.BRUTAL -> 2.dp
-                                                    CardStyleOverride.GLASS, CardStyleOverride.CYBER_CUT -> 1.25.dp
-                                                    else -> 1.dp
-                                                },
-                                                color = when (option) {
-                                                    CardStyleOverride.GLASS -> if (style.isDark) Color(0xAA7DD3FC) else Color.White
-                                                    CardStyleOverride.CLAY -> if (style.isDark) Color(0x55FFFFFF) else Color.White
-                                                    else -> sampleSpec.cardBorder
-                                                },
-                                                shape = miniShape,
-                                            )
-                                        }
-                                        Row(
+                                    val rowHeight = 28.dp
+                                    MiniCard(
+                                        spec = sampleSpec,
+                                        height = rowHeight,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 7.dp),
+                                    ) {
+                                        Spacer(Modifier.width(7.dp))
+                                        Box(
                                             modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(28.dp)
-                                                .clip(miniShape)
-                                                .background(
-                                                    when (option) {
-                                                        CardStyleOverride.GLASS -> if (style.isDark) Color(0x66122242) else Color(0xAAFFFFFF)
-                                                        CardStyleOverride.CLAY -> if (style.isDark) Color(0xFF1F2A40) else Color(0xFFF3F7FC)
-                                                        else -> sampleSpec.cardBg
-                                                    },
-                                                )
-                                                .then(borderMod)
-                                                .padding(horizontal = 7.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
+                                                .size(12.dp)
+                                                .clip(styleCardShape(sampleSpec, miniRadius(sampleSpec.badgeRadius, rowHeight)))
+                                                .background(sampleSpec.colors.primary.copy(alpha = 0.25f)),
+                                            contentAlignment = Alignment.Center,
                                         ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(12.dp)
-                                                    .clip(if (option == CardStyleOverride.CLAY) CircleShape else RoundedCornerShape(3.dp))
-                                                    .background(sampleSpec.colors.primary.copy(alpha = 0.25f)),
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                Box(Modifier.size(5.dp).clip(CircleShape).background(sampleSpec.colors.primary))
-                                            }
-                                            Spacer(Modifier.width(6.dp))
-                                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                Box(Modifier.width(46.dp).height(3.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.7f)))
-                                                Box(Modifier.width(28.dp).height(2.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurfaceVariant.copy(alpha = 0.5f)))
-                                            }
+                                            Box(Modifier.size(5.dp).clip(CircleShape).background(sampleSpec.colors.primary))
+                                        }
+                                        Spacer(Modifier.width(6.dp))
+                                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                            Box(Modifier.width(46.dp).height(3.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurface.copy(alpha = 0.7f)))
+                                            Box(Modifier.width(28.dp).height(2.5.dp).clip(CircleShape).background(sampleSpec.colors.onSurfaceVariant.copy(alpha = 0.5f)))
                                         }
                                     }
                                 }
@@ -991,56 +934,19 @@ private fun SlidersAndLayoutTabContent(
                         ),
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
+                            // The dock as the app would draw it with this choice, over the theme's backdrop.
+                            val dockSample = remember(baseSpec, overrides, dock) {
+                                baseSpec.applyVariantOverrides(overrides.copy(dockStyle = dock))
+                            }
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(36.dp)
-                                    .clip(RoundedCornerShape(9.dp))
-                                    .background(style.canvasBg),
+                                    .clip(RoundedCornerShape(9.dp)),
                                 contentAlignment = Alignment.BottomCenter,
                             ) {
-                                when (dock) {
-                                    DockStyleOverride.FLAT_EDITORIAL -> {
-                                        Column(Modifier.fillMaxWidth().background(style.navBg)) {
-                                            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                                            MiniDockDotsRow(showLabels = true)
-                                        }
-                                    }
-                                    DockStyleOverride.ICON_ONLY -> {
-                                        Box(
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(style.navBg)
-                                                .border(1.dp, style.navBorder, RoundedCornerShape(50)),
-                                        ) { MiniDockDotsRow(showLabels = false) }
-                                    }
-                                    DockStyleOverride.GLASS_PILL -> {
-                                        Box(
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(
-                                                    Brush.horizontalGradient(
-                                                        listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), Color(0xFF38BDF8).copy(alpha = 0.22f)),
-                                                    ),
-                                                )
-                                                .border(1.25.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(50)),
-                                        ) { MiniDockDotsRow(showLabels = true) }
-                                    }
-                                    DockStyleOverride.STANDARD_PILL -> {
-                                        Box(
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 6.dp, vertical = 5.dp)
-                                                .clip(RoundedCornerShape(50))
-                                                .background(style.cardBg)
-                                                .border(1.dp, style.cardBorder, RoundedCornerShape(50)),
-                                        ) { MiniDockDotsRow(showLabels = true) }
-                                    }
-                                }
+                                AmbientStyleBackdrop(dockSample, Modifier.matchParentSize())
+                                MiniDock(dockSample, dock)
                             }
                             Spacer(Modifier.height(7.dp))
                             Row(
@@ -1581,44 +1487,6 @@ private fun LyricsTabContent(
                 if (pair.size == 1 && customizerColumns() == 2) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
-        }
-    }
-}
-
-@Composable
-private fun MiniDockDotsRow(showLabels: Boolean) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = if (showLabels) 4.dp else 7.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        repeat(4) { idx ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    modifier = Modifier
-                        .size(if (showLabels) 7.dp else 9.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (idx == 0) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
-                        ),
-                )
-                if (showLabels) {
-                    Spacer(Modifier.height(2.5.dp))
-                    Box(
-                        modifier = Modifier
-                            .width(12.dp)
-                            .height(2.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (idx == 0) MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
-                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                            ),
-                    )
-                }
-            }
         }
     }
 }
