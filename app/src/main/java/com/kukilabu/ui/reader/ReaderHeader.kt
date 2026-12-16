@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.ui.components.cappedFontSize
 import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.lyricsLineHeight
+import com.kukilabu.ui.theme.lyricsSp
 
 /**
  * The top of the lyrics page in the chosen [headerStyle]:
@@ -139,8 +141,8 @@ internal fun ReaderHeader(
                 ) {
                     Text(
                         text = number.toString(),
-                        fontSize = bigSize.sp,
-                        lineHeight = (bigSize * 1.05f).sp,
+                        fontSize = lyricsSp(bigSize),
+                        lineHeight = lyricsLineHeight(1.05f),
                         fontWeight = FontWeight.Bold,
                         color = accentColor,
                         maxLines = 1,
@@ -157,7 +159,7 @@ internal fun ReaderHeader(
 
         Text(
             text = title,
-            fontSize = titleSize.sp,
+            fontSize = lyricsSp(titleSize),
             lineHeight = 1.15.em,
             fontWeight = FontWeight.Bold,
             color = textColor,

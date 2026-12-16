@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.StayCurrentPortrait
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -123,12 +124,12 @@ private val RowTextInset = 68.dp
 private val CollapseAfter = 56.dp
 
 /** The sheet or dialog open on top of Settings (one at a time). */
-private enum class SettingsPopup { FONT, TEXT_SPACING, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
+private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
  * Settings: a live Preview of the reading text, then Appearance (Theme ·
- * Font), Reading (Text & spacing › · Auto-scroll › · Keep screen on ·
- * Show sol-fa) and App (Check for updates › · About ›) groups, and
+ * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
+ * Keep screen on · Show sol-fa) and App (Check for updates › · About ›) groups, and
  * "Reset to default" as a red text button at the very bottom behind a
  * confirm sheet. Every › opens a bottom sheet (D-49).
  */
@@ -230,6 +231,13 @@ fun SettingsScreen(
                     )
                     RowDivider()
                     SettingsRow(
+                        title = stringResource(R.string.settings_app_text_size),
+                        value = stringResource(R.string.settings_app_text_size_value, settings.appTextScalePercent),
+                        onClick = { popup = SettingsPopup.APP_TEXT_SIZE },
+                        leading = { IconTile(Icons.Rounded.TextFields) },
+                    )
+                    RowDivider()
+                    SettingsRow(
                         title = stringResource(R.string.settings_autoscroll),
                         value = if (delaySec == 0) {
                             stringResource(
@@ -317,6 +325,11 @@ fun SettingsScreen(
             showSolfa = settings.showSolfa,
             onSize = { sp -> scope.launch { store.setCustomTextSizeSp(sp) } },
             onLineStep = { step -> scope.launch { store.setLineHeightStep(step) } },
+            onDismiss = dismiss,
+        )
+        SettingsPopup.APP_TEXT_SIZE -> AppTextSizeSheet(
+            percent = settings.appTextScalePercent,
+            onSelect = { percent -> scope.launch { store.setAppTextScalePercent(percent) } },
             onDismiss = dismiss,
         )
         SettingsPopup.AUTO_SCROLL -> AutoScrollSheet(

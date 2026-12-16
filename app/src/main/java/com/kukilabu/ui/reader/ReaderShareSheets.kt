@@ -98,7 +98,13 @@ internal fun AddToSetlistSheet(
     var naming by rememberSaveable { mutableStateOf(setlists.isEmpty()) }
     var name by rememberSaveable { mutableStateOf("") }
     ReaderSheet(title = stringResource(R.string.reader_add_to_setlist), onDismiss = onDismiss) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+        // Scrolls when large text makes it taller than the screen.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+        ) {
             if (setlists.isEmpty()) {
                 Text(
                     text = stringResource(R.string.setlists_empty_title),
@@ -204,7 +210,13 @@ internal fun VerseSheet(
 ) {
     val icons = LocalAppIcons.current
     ReaderSheet(title = section.label, onDismiss = onDismiss) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 22.dp, end = 20.dp, bottom = 20.dp)) {
+        // Scrolls when large text makes it taller than the screen.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 22.dp, end = 20.dp, bottom = 20.dp),
+        ) {
             section.lines.forEach { line ->
                 Text(
                     text = line,
