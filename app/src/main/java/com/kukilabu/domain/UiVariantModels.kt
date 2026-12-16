@@ -77,6 +77,17 @@ enum class ListDensityVariant(val label: String) {
     COZY("Cozy"),
 }
 
+/**
+ * How a hymn list is laid out: one panel holding every row with a
+ * hairline between them (the default), or each hymn on a card of its
+ * own. Editorial themes draw flat rows either way.
+ */
+@Serializable
+enum class HymnListLayout {
+    ONE_PANEL,
+    SEPARATE_CARDS,
+}
+
 @Serializable
 enum class DockStyleOverride(val label: String) {
     GLASS_PILL("Glass Pill"),
@@ -185,6 +196,7 @@ data class UiVariantOverrides(
     // so it keeps that storage key and the owner's earlier choice.
     @SerialName("showRecentlyViewed")
     val showContinueCard: Boolean = true,
+    val hymnListLayout: HymnListLayout = HymnListLayout.ONE_PANEL,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 
@@ -209,10 +221,14 @@ data class UiVariantOverrides(
     )
 
     /**
-     * What survives picking another preset: the reading choices and the
-     * list density, a size the user chose rather than a theme look.
+     * What survives picking another preset: the reading choices, the list
+     * density and the hymn list layout, sizes and layouts the user chose
+     * rather than a theme look.
      */
-    fun keptAcrossPresets(): UiVariantOverrides = readerChoicesOnly().copy(listDensity = listDensity)
+    fun keptAcrossPresets(): UiVariantOverrides = readerChoicesOnly().copy(
+        listDensity = listDensity,
+        hymnListLayout = hymnListLayout,
+    )
 }
 
 @Serializable

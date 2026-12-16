@@ -381,6 +381,9 @@
     <string name="customizer_slider_bar_style">Slider bar style</string>
     <string name="customizer_list_density">List density</string>
     <string name="customizer_hymn_lists_scope">Every hymn list: Library, Search, Saved and setlists</string>
+    <string name="customizer_hymn_list">Hymn list</string>
+    <string name="customizer_hymn_list_one_panel">One panel</string>
+    <string name="customizer_hymn_list_separate_cards">Separate cards</string>
     <string name="customizer_navigation_dock">Navigation dock</string>
     <string name="customizer_home_sections">Home sections</string>
     <string name="customizer_icon_pack">Icon pack</string>

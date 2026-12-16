@@ -76,6 +76,7 @@ import com.kukilabu.domain.CardBorderWeight
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
+import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.IconPackVariant
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
@@ -114,6 +115,7 @@ import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
 import com.kukilabu.ui.theme.optionTileBorder
+import com.kukilabu.ui.theme.usesListPanel
 import com.kukilabu.ui.theme.visibleBoundaryColor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -897,6 +899,31 @@ private fun SlidersAndLayoutTabContent(
                             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         )
                     }
+                }
+            }
+        }
+    }
+
+    // Hymn list: one panel, or a card per hymn. Editorial themes have no
+    // cards to separate, so the choice shows only where it changes the list.
+    if (draftSpec.usesListPanel()) {
+        CustomizerCard(
+            title = stringResource(R.string.customizer_hymn_list),
+            caption = stringResource(R.string.customizer_hymn_lists_scope),
+        ) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                maxItemsInEachRow = if (customizerColumns() == 1) 1 else 2,
+            ) {
+                HymnListLayout.entries.forEach { layout ->
+                    SketchOptionTile(
+                        label = stringResource(hymnListLayoutLabel(layout)),
+                        selected = overrides.hymnListLayout == layout,
+                        onSelect = { onUpdate { it.copy(hymnListLayout = layout) } },
+                        modifier = Modifier.weight(1f),
+                    ) { selected -> HymnListSketch(layout, selected) }
                 }
             }
         }

@@ -85,7 +85,9 @@ right-to-left language the slides mirror.
   (label capped at 1.15×, D-54); the hymns
   in one grouped panel: each row is the number (accent colour, one
   fixed-width column) and the title in Title Case (up to two lines),
-  at least 52 dp tall, inset dividers, no chevron (D-39). A round
+  at least 52 dp tall, inset dividers, no chevron (D-39); Customizer ›
+  Hymn list › Separate cards puts each hymn on a card of its own, 8 dp
+  apart, on every hymn list (editorial themes stay flat, D-112). A round
   56 dp **#** button (bottom right, 16 dp above the dock; "#" in
   either order; the glyph sized in dp so it never outgrows the
   circle; a long press shows "Go to hymn number") opens the **Go to
