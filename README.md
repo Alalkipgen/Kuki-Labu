@@ -67,6 +67,7 @@ sources — never extracted from another app.
 - [docs/DECISIONS.md](docs/DECISIONS.md) — every decision, numbered and dated
 - [docs/DATA.md](docs/DATA.md) — hymn data format and contributing
 - [docs/GLOSSARY.md](docs/GLOSSARY.md) — feature names used in code and docs
+- [docs/REPO-QUALITY-REPORT.md](docs/REPO-QUALITY-REPORT.md) — v1.0 audit: quality grades, findings and the plan
 - [CHANGELOG.md](CHANGELOG.md) — release notes
 
 ## License
