@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
@@ -21,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -31,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
-import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.shapes
 
 /** The touch size of a sheet header's × and ←. */
 val SheetIconTouchSize = 48.dp
@@ -83,12 +79,7 @@ fun SheetIconButton(
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
-    val shape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(8.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-        else -> CircleShape
-    }
+    val shape = style.shapes.sheetIcon()
     val ink = MaterialTheme.colorScheme.onSurface
     Box(
         modifier = modifier

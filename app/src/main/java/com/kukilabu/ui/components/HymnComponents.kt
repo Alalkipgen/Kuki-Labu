@@ -18,7 +18,7 @@ import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
-import com.kukilabu.ui.theme.panelSegmentShape
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleType
 import com.kukilabu.ui.theme.usesListPanel
 import androidx.compose.foundation.border
@@ -354,7 +354,7 @@ fun HymnPanelRow(
     val variants = LocalUiVariants.current
     val title = remember(hymn.title) { TitleCase.display(hymn.title) }
     val panel = style.usesListPanel()
-    val shape = if (panel) panelSegmentShape(style, position) else RectangleShape
+    val shape = if (panel) style.shapes.panelSegment(position, style.cardRadius) else RectangleShape
     val verticalPad = StyleMetrics.hymnRowVertical + variants.listDensity.rowPaddingDelta()
     val maxLines = if (LocalDensity.current.fontScale >= 1.6f) 3 else 2
     val dividerColor = style.panelDividerColor()
@@ -520,18 +520,8 @@ fun StyledCircleButton(
     content: @Composable (tint: Color) -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val shape: Shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(6.dp)
-        else -> CircleShape
-    }
-    val radius = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> 4.dp
-        SurfaceKind.BRUTAL -> 6.dp
-        SurfaceKind.CYBER_CUT -> 6.dp
-        else -> size / 2
-    }
+    val shape = style.shapes.circleButton()
+    val radius = style.shapes.circleButtonRadius(size)
 
     Box(modifier = modifier.size(size)) {
         if (style.brutalShadow != null) {
@@ -643,12 +633,7 @@ fun StyledValuePill(
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
-    val shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(4.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(6.dp)
-        else -> RoundedCornerShape(50)
-    }
+    val shape = style.shapes.valuePill()
     Box(
         modifier = modifier
             .clip(shape)
@@ -677,12 +662,7 @@ fun StyledBookTagChip(
     modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
-    val shape = when (style.surfaceKind) {
-        SurfaceKind.SWISS_GRID -> RoundedCornerShape(3.dp)
-        SurfaceKind.BRUTAL -> RoundedCornerShape(4.dp)
-        SurfaceKind.CYBER_CUT -> CutCornerShape(4.dp)
-        else -> RoundedCornerShape(50)
-    }
+    val shape = style.shapes.bookTag()
     Box(
         modifier = modifier
             .clip(shape)

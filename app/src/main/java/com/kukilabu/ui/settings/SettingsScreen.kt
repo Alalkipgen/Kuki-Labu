@@ -22,7 +22,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -68,7 +67,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -105,10 +103,10 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
-import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.fontFamilyFor
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
 import kotlinx.coroutines.launch
@@ -374,16 +372,10 @@ private fun GroupLabel(text: String) {
     )
 }
 
-private fun tileShape(kind: SurfaceKind): Shape = when (kind) {
-    SurfaceKind.SWISS_GRID, SurfaceKind.BRUTAL -> RoundedCornerShape(6.dp)
-    SurfaceKind.CYBER_CUT -> CutCornerShape(8.dp)
-    else -> RoundedCornerShape(12.dp)
-}
-
 /** The 40 dp soft accent tile at the start of a row. */
 @Composable
 private fun Tile(content: @Composable () -> Unit) {
-    val shape = tileShape(LocalAppStyle.current.surfaceKind)
+    val shape = LocalAppStyle.current.shapes.settingsTile()
     Box(
         modifier = Modifier
             .size(40.dp)
@@ -562,7 +554,7 @@ private fun ResetRow(onClick: () -> Unit) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(tileShape(LocalAppStyle.current.surfaceKind))
+                    .clip(LocalAppStyle.current.shapes.settingsTile())
                     .background(danger.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center,
             ) {
