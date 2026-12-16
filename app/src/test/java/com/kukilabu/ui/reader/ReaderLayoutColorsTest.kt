@@ -45,6 +45,7 @@ class ReaderLayoutColorsTest {
     @Test fun verseBadgesReadOnEveryPageLayoutAndTheme() {
         val failures = mutableListOf<String>()
         var combinations = 0
+        var lowest = Float.MAX_VALUE
         for (preset in UiStyle.entries) for (accent in listOf<AccentColorVariant?>(null) + AccentColorVariant.entries)
             for (card in listOf<CardStyleOverride?>(null) + CardStyleOverride.entries) {
                 val s = styleSpecFor(preset).applyVariantOverrides(UiVariantOverrides(accentColor = accent, cardStyle = card))
@@ -55,10 +56,11 @@ class ReaderLayoutColorsTest {
                     val (fill, ink) = readerVerseBadgeColors(backdrop, p.accent, p.text, p.onDark)
                     combinations++
                     val ratio = contrastRatio(ink, fill)
+                    lowest = minOf(lowest, ratio)
                     if (ratio < 4.5f) failures += "$preset/$accent/$card/$layout/bg$bgIndex=%.2f".format(java.util.Locale.US, ratio)
                 }
             }
-        println("READER_BADGES combinations=$combinations failures=${failures.size}")
+        println("READER_BADGES combinations=$combinations failures=${failures.size} lowest=%.2f".format(java.util.Locale.US, lowest))
         assertTrue("verse badge number under 4.5:1: ${failures.take(20)}", failures.isEmpty())
     }
 

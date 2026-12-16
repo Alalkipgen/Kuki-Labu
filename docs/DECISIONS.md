@@ -1575,3 +1575,25 @@ docs/PLAN.md §2.
   Test: `ReaderLayoutColorsTest` checks the badge number on every
   preset, accent, card style, layout and page, and the split card on
   every page tint.
+- **D-94 (2026-12-16)** Customizer wording, the verse gap and the
+  Customizer's first frame; the docs catch up with D-88 – D-93. The
+  Customizer's "MODIFIED" pill says "Custom", the word Settings shows
+  for the same state. "Preview" is sentence case in `strings.xml` and
+  drawn in capitals, with the word for TalkBack, like the group
+  headers. Card titles are sentence case like the rest of the app
+  ("Accent color", "Lyrics page layout (10 designs)", now a plural).
+  The blur slider's description reuses "Backdrop blur radius" instead
+  of a second copy, and its value ("16 dp") comes from `strings.xml`.
+  Option names and notes stay in Kotlin for now: several name other
+  companies' products, and they move to `strings.xml` once the owner
+  decides on those names (PLAN.md Open Questions, with the legacy
+  Dynamic colour question). Stanzas stay 1.15 × the text size apart
+  (D-46); the gap follows the system font size with the text, and
+  DESIGN's "0.75 em" was out of date. The Customizer counts a window
+  width of 0, read before the first layout, as wide, so its tiles no
+  longer start in one column and jump to two. DESIGN's contrast table
+  is re-run with rows for the Customizer's choices, and CHANGELOG
+  gains an Unreleased section.
+  Test: `SettingsScreenTest` (device) checks the "Custom" pill; the
+  contrast tests give the table, `ReaderLayoutColorsTest` now prints
+  its lowest ratio.
