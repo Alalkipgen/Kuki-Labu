@@ -378,6 +378,25 @@ Settings တွင် Live Preview ပါဝင်သော **Theme Studio** ထ
 | Add `FontPresets.kt` (Noto Sans, Classic Serif, Modern Rounded) | Renders cleanly up to 34 sp + 200% system font scale without clipping | 
 | Persist theme & font choices in `SettingsStore` + Live Preview card in Settings | Instant switch with zero flicker | 
 
+### Phase 3 — Theme standard layer (shared sizes, each theme keeps its look)
+
+Every theme keeps its own shapes, borders, surfaces and decorations.
+Sizes, positions, insets, spacing, touch targets and text roles are
+shared and equal Liquid Glass: a theme's look may change how a box is
+painted, never the box. One branch per step, in this order.
+
+- [x] Hymn of the Day text reads on glass; contrast tests measure glass as painted
+- [ ] Verse badge, Swiss mono number and glass orb play button: an accent on its own tint falls back to a readable ink
+- [ ] Neo-Brutal player dock is opaque; neighbour buttons get a visible edge on light docks
+- [ ] Glass shows a scrim where the blur is off (Android 7–11)
+- [ ] Re-tapping the selected preset and the lyrics page's theme shortcut keep customizations
+- [ ] Saved customizations survive one unknown option value
+- [ ] One source for shared sizes, text roles for hand-set sizes, one shape table per theme, glass colour tokens (no visual change)
+- [ ] Glass colours follow each theme's palette (sheets, dialogs, rim, Liquid Glass card style, Glass Pill dock, Linear aura and sheen)
+- [ ] Shared sizes on every theme: editorial rows and dock, Linear and Cyber tab marks, accent dots, editorial hero bar, Neo-Brutal row weight, Hymn of the Day label
+- [ ] Previews and the Customizer match the app; switching preset keeps list density and offers Undo
+- [ ] Remove the shape tables the shared shape table replaced
+
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 
 | Task | Acceptance Gate | 
@@ -426,6 +445,14 @@ Owner decisions the custom-theme review (D-88 – D-94) could not make:
   Play Store release? The option names and notes still live in Kotlin
   (`UiVariantModels.kt`, `SettingsStore.kt`); they move to
   `strings.xml` once this is settled, so they move once.
+* **Hymn of the Day gradients of some presets.** With the preset's own
+  accent, the hero gradient falls under 4.5:1 at one end: the title on
+  Bento Vibrant (2.99:1 at the start), Soft Clay (3.68:1), Sakura Blush
+  (3.53:1 at the end), Sunset Ember (3.56:1 at the start) and M3
+  Expressive (3.74:1 at the end); the subtitle on Nordic Zen, Spotify
+  Pro Teal, iOS Aura Pastel and Retro Y2K (4.14–4.49:1). The card is
+  off by default. Retune those hero colours (each theme's hero changes
+  slightly), or keep them? The custom accents already pass.
 * **Legacy Dynamic colour.** Settings saved while "Dynamic" was in the
   theme picker still lay the wallpaper's colours over a preset, while
   that preset's chorus band, badges and gradients keep their own
