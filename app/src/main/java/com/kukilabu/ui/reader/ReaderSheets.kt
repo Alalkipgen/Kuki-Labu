@@ -434,7 +434,7 @@ internal fun MoreSheet(
                     Text(
                         text = number.toString(),
                         style = moreTileNumberStyle(number),
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         maxLines = 1,
                     )
                 }

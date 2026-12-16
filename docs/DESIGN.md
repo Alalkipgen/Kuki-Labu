@@ -397,6 +397,8 @@ and the five lyrics-page backgrounds (2026-12-14):
 | Active / inactive tab label | 4.60 / 4.55:1 | ≥ 4.5:1 | ✓ |
 | Badge label | 4.68:1 | ≥ 4.5:1 | ✓ |
 | Accent / meta on a chosen page background | 5.57 / 4.70:1 | ≥ 4.5:1 | ✓ |
+| Collapsed lyrics-bar title on its pill, every page | 9.64:1 | ≥ 4.5:1 | ✓ |
+| Chosen card border, Reset outline, swatch ring | 3.00:1 | ≥ 3:1 | ✓ |
 
 A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment

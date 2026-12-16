@@ -798,13 +798,21 @@ fun ReaderScreen(
 
     val lyricText = LyricTextStyle(textSize, lineHeight, lyricTextColor, lyricFontWeight)
     val firstLineHeight = with(LocalDensity.current) { lineHeight.toDp() }
-    val verseGap = (effectiveSizeSp * 1.15f).dp
+    val verseGap = with(LocalDensity.current) { (effectiveSizeSp * 1.15f).sp.toDp() }
     // Repeats of the chorus the reader has opened from their folded pill.
     var expandedChoruses by rememberSaveable(bookId, number) { mutableStateOf(emptyList<Int>()) }
-    val chorusLook = when (readerLayout) {
+    val chorusLook = when {
+        readerBgOverride != null -> ChorusLook(
+            shape = chorusShape,
+            foldedShape = chorusShape,
+            fillColor = readerTintChorusFill(lyricAccentColor, isDarkBgOverride),
+            borderColor = Color.Transparent,
+            borderWidth = 0.dp,
+            barColor = if (readerLayout == ReaderLayoutVariant.CARDED) lyricAccentColor else Color.Transparent,
+        )
         // The default layout: a light accent band with an accent bar down
         // its start edge, visible even in the middle of a long chorus.
-        ReaderLayoutVariant.CARDED -> ChorusLook(
+        readerLayout == ReaderLayoutVariant.CARDED -> ChorusLook(
             shape = styleCardShape(style, 20.dp),
             foldedShape = styleCardShape(style, 24.dp),
             fillColor = lyricAccentColor.copy(alpha = if (lyricsOnDark) 0.08f else 0.06f),
@@ -812,7 +820,7 @@ fun ReaderScreen(
             borderWidth = 0.dp,
             barColor = lyricAccentColor,
         )
-        ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO, ReaderLayoutVariant.MANUSCRIPT -> ChorusLook(
+        readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO || readerLayout == ReaderLayoutVariant.MANUSCRIPT -> ChorusLook(
             shape = chorusShape,
             foldedShape = chorusShape,
             fillColor = when (readerLayout) {
@@ -1014,14 +1022,15 @@ fun ReaderScreen(
                     itemsIndexed(e.text.verses) { index, stanza ->
                         val verseSection = sectionParts.indexOfFirst { it.verse == index + 1 }
                         val chorusLabel = chorusLabelText
+                        val verseNumberLabel = stringResource(R.string.reader_verse, index + 1)
 
                         val verseWrapperMod = if (isSplitCards) {
                             Modifier
                                 .fillMaxWidth()
                                 .applyGlassOrStyleSurface(
-                                    style = style,
+                                    style = if (readerBgOverride != null) style.copy(surfaceKind = SurfaceKind.STANDARD) else style,
                                     shape = headerCardShape,
-                                    fillColor = style.cardBg,
+                                    fillColor = readerBgOverride ?: style.cardBg,
                                     borderWidth = style.cardBorderWidth,
                                     borderColor = style.cardBorder,
                                 )
@@ -1064,7 +1073,7 @@ fun ReaderScreen(
                                         lineHeight = 32.sp,
                                         fontWeight = FontWeight.Black,
                                         color = lyricAccentColor,
-                                        modifier = Modifier.width(34.dp),
+                                        modifier = Modifier.width(34.dp).clearAndSetSemantics { contentDescription = verseNumberLabel },
                                     )
                                     LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
                                 }
@@ -1089,6 +1098,7 @@ fun ReaderScreen(
                                     Box(
                                         modifier = Modifier
                                             .size(24.dp)
+                                            .clearAndSetSemantics { contentDescription = verseNumberLabel }
                                             .clip(verseBadgeShape)
                                             .background(
                                                 if (readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO) {
@@ -1118,6 +1128,7 @@ fun ReaderScreen(
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = lyricMetaColor,
+                                        modifier = Modifier.clearAndSetSemantics { contentDescription = verseNumberLabel },
                                     )
                                     Spacer(Modifier.height(2.dp))
                                 }

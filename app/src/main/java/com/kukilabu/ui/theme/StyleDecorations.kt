@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kukilabu.domain.UiVariantOverrides
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -348,8 +349,11 @@ fun Modifier.applyGlassOrStyleSurface(
     borderWidth: Dp = style.cardBorderWidth,
     borderColor: Color = style.cardBorder,
     cornerRadiusForClay: Dp = style.cardRadius,
+    // Glass paints a decorative light rim. A border with a job (a frame
+    // the owner chose, a focus ring) is drawn in its own colour instead.
+    solidBorder: Boolean = glassBorderIsChosen(LocalUiVariants.current, style, borderColor),
 ): Modifier {
-    val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius) {
+    val glassBlurStyle = remember(style.style, style.glassTint, style.glassBlurRadius, style.canvasBg) {
         HazeBlurStyle {
             blurRadius(style.glassBlurRadius)
             noiseFactor(0.06f)
@@ -357,6 +361,9 @@ fun Modifier.applyGlassOrStyleSurface(
             colorEffects(listOf(HazeColorEffect.tint(style.glassTint)))
         }
     }
+
+    val variant = LocalUiVariants.current
+    val customBorder = variant.cardStyle != null || variant.cardBorderWeight != null || variant.accentColor != null
 
     return when (style.surfaceKind) {
         SurfaceKind.GLASS -> {
@@ -375,13 +382,7 @@ fun Modifier.applyGlassOrStyleSurface(
                     )
                 },
             )
-            val sheen = Brush.verticalGradient(
-                colors = if (style.isDark) {
-                    listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
-                } else {
-                    listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
-                },
-            )
+            val sheen = Brush.verticalGradient(colors = glassSheenColors(style.isDark))
             this
                 .clip(shape)
                 .then(
@@ -395,7 +396,13 @@ fun Modifier.applyGlassOrStyleSurface(
                     },
                 )
                 .background(sheen)
-                .border(borderWidth, specularRim, shape)
+                .then(
+                    when {
+                        borderWidth <= 0.dp || borderColor == Color.Transparent -> Modifier
+                        solidBorder -> Modifier.border(borderWidth, borderColor, shape)
+                        else -> Modifier.border(borderWidth, specularRim, shape)
+                    },
+                )
         }
 
         SurfaceKind.CLAY -> {
@@ -405,14 +412,14 @@ fun Modifier.applyGlassOrStyleSurface(
                     val cr = CornerRadius(cornerRadiusForClay.toPx(), cornerRadiusForClay.toPx())
                     val offsetPx = 3.dp.toPx()
                     drawRoundRect(
-                        color = Color(0xD9FFFFFF),
+                        color = clayHighlightColor(style.isDark),
                         topLeft = Offset(-offsetPx, -offsetPx),
                         size = size,
                         cornerRadius = cr,
                         style = Fill,
                     )
                     drawRoundRect(
-                        color = Color(0x3664748B),
+                        color = clayShadowColor(style.isDark),
                         topLeft = Offset(offsetPx, offsetPx),
                         size = size,
                         cornerRadius = cr,
@@ -421,24 +428,28 @@ fun Modifier.applyGlassOrStyleSurface(
                 }
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, Color(0xCCFFFFFF), shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) {
+                    val defaultClayBorder = if (style.isDark) Color(0x33FFFFFF) else Color(0xCCFFFFFF)
+                    Modifier.border(if (customBorder) borderWidth else 1.dp, if (customBorder) borderColor else defaultClayBorder, shape)
+                } else Modifier)
         }
 
         SurfaceKind.LINEAR_SHEEN -> {
             val topSheenBorder = Brush.verticalGradient(
-                colors = listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
+                colors = if (customBorder) listOf(borderColor.copy(alpha = borderColor.alpha * 0.65f), borderColor, borderColor.copy(alpha = borderColor.alpha * 0.7f))
+                else listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
             )
             this
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, topSheenBorder, shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(if (customBorder) borderWidth else 1.dp, topSheenBorder, shape) else Modifier)
         }
 
         SurfaceKind.CYBER_CUT -> {
             this
                 .clip(shape)
                 .background(fillColor)
-                .border(1.dp, borderColor, shape)
+                .then(if (borderWidth > 0.dp && borderColor != Color.Transparent) Modifier.border(borderWidth, borderColor, shape) else Modifier)
         }
 
         else -> {
@@ -449,6 +460,18 @@ fun Modifier.applyGlassOrStyleSurface(
         }
     }
 }
+
+/** The glass sheen, top to bottom, painted over the frosted fill. */
+internal fun glassSheenColors(isDark: Boolean): List<Color> =
+    if (isDark) {
+        listOf(Color(0x28FFFFFF), Color(0x08FFFFFF), Color(0x14000000))
+    } else {
+        listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
+    }
+
+/** A glass card border is the owner's chosen frame when they picked a border weight. */
+internal fun glassBorderIsChosen(variant: UiVariantOverrides, style: AppStyleSpec, borderColor: Color): Boolean =
+    variant.cardBorderWeight != null && borderColor == style.cardBorder
 
 /** Cycling pastel colors for Bento Vibrant & Neo-Brutal Pop number tiles so lists feel dynamic. */
 fun bentoTileColors(index: Int): Pair<Color, Color> = when (index % 4) {

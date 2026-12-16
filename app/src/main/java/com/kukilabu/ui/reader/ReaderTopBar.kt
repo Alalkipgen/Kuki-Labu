@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -51,10 +52,38 @@ import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.ui.components.StyledCircleButton
 import com.kukilabu.ui.components.StyledCircleIconButton
+import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+
+/**
+ * How the collapsed top-bar pill is painted. [followsTheme] keeps the
+ * theme's own surface (glass, clay, …) because the page text already
+ * reads on it. When a page tint or a fixed-polarity layout flips the
+ * text against the theme (Night on a light theme; Sky, Lavender, Cream,
+ * Mint or Manuscript on a dark one), the pill is a plain [fill] instead:
+ * a glass surface paints its own tint and would ignore the fill.
+ */
+internal data class ReaderTopBarPill(
+    val fill: Color,
+    val border: Color,
+    val followsTheme: Boolean,
+)
+
+/** Picks the collapsed pill so the page text ([textColor]) always reads on it. */
+internal fun resolveReaderTopBarPill(
+    style: AppStyleSpec,
+    textColor: Color,
+): ReaderTopBarPill {
+    val lightText = textColor.luminance() > 0.5f
+    return when {
+        lightText == style.isDark -> ReaderTopBarPill(style.navBg, style.navBorder, followsTheme = true)
+        lightText -> ReaderTopBarPill(Color(0xEB141824), Color(0x38FFFFFF), followsTheme = false)
+        else -> ReaderTopBarPill(Color(0xEBFFFFFF), Color(0x280F172A), followsTheme = false)
+    }
+}
 
 /** Height the lyrics list leaves free at its top for the floating bar. */
 internal val ReaderTopBarHeight = 74.dp
@@ -112,17 +141,27 @@ internal fun ReaderTopBar(
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
     ) {
         if (pillAlpha > 0f) {
+            val pill = resolveReaderTopBarPill(style, textColor)
             Box(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer { alpha = pillAlpha }
-                    .applyGlassOrStyleSurface(
-                        style = style,
-                        shape = pillShape,
-                        fillColor = style.navBg,
-                        borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
-                        borderColor = style.navBorder,
-                        cornerRadiusForClay = 31.dp,
+                    .then(
+                        if (pill.followsTheme) {
+                            Modifier.applyGlassOrStyleSurface(
+                                style = style,
+                                shape = pillShape,
+                                fillColor = pill.fill,
+                                borderWidth = style.cardBorderWidth.coerceAtLeast(1.dp),
+                                borderColor = pill.border,
+                                cornerRadiusForClay = 31.dp,
+                            )
+                        } else {
+                            Modifier
+                                .clip(pillShape)
+                                .background(pill.fill)
+                                .border(1.dp, pill.border, pillShape)
+                        },
                     ),
             )
         }
@@ -300,7 +339,7 @@ internal fun TopBarNumber(
         LyricsNumberStyle.SWISS_MONO -> Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(4.dp))
-                .background(style.cardBg)
+                .background(accentColor.copy(alpha = 0.12f))
                 .border(1.25.dp, accentColor.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                 .padding(start = 6.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,

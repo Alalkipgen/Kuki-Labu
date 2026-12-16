@@ -1,11 +1,17 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.kukilabu.ui.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -32,6 +39,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +53,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.text.font.FontWeight
@@ -68,7 +83,10 @@ import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.domain.UiVariantOverrides
+import com.kukilabu.domain.VariantCodec
+import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.HymnNumberBadge
+import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.MiniSliderPreview
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
@@ -80,21 +98,34 @@ import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.LocalUiVariants
+import com.kukilabu.ui.theme.PanelPosition
+import com.kukilabu.ui.theme.baseStyleFor
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.appIconSetFor
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.applyVariantOverrides
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
+import com.kukilabu.ui.theme.visibleBoundaryColor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 
-private enum class CustomizerTab(val label: String) {
-    SURFACE("Surface"),
-    SLIDERS("Sliders"),
-    ICONS("Icons"),
-    LYRICS("Lyrics"),
+private enum class CustomizerTab(val labelRes: Int) {
+    SURFACE(R.string.customizer_tab_surface),
+    SLIDERS(R.string.customizer_tab_sliders),
+    ICONS(R.string.customizer_tab_icons),
+    LYRICS(R.string.customizer_tab_lyrics),
+}
+
+/** Use full-width choices when text is large or the window is very narrow. */
+@Composable
+private fun customizerColumns(): Int {
+    val density = LocalDensity.current
+    val widthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
+    return if (density.fontScale >= 1.5f || widthDp < 320.dp) 1 else 2
 }
 
 @Composable
@@ -106,10 +137,13 @@ fun StyleCustomizerScreen(
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
     val scope = rememberCoroutineScope()
-    var activeTab by remember { mutableStateOf(CustomizerTab.SURFACE) }
-    var draft by remember(settings.variantOverrides) { mutableStateOf(settings.variantOverrides) }
+    var activeTab by rememberSaveable { mutableStateOf(CustomizerTab.SURFACE) }
+    var draft by rememberSaveable(
+        settings.variantOverrides,
+        stateSaver = Saver(save = { VariantCodec.serializeOverrides(it) }, restore = { VariantCodec.parseOverrides(it) }),
+    ) { mutableStateOf(settings.variantOverrides) }
 
-    val basePresetSpec = remember(settings.uiStyle) { styleSpecFor(settings.uiStyle) }
+    val basePresetSpec = baseStyleFor(settings.uiStyle, settings.theme)
     val previewSpec = remember(basePresetSpec, draft) { basePresetSpec.applyVariantOverrides(draft) }
 
     fun updateDraft(transform: (UiVariantOverrides) -> UiVariantOverrides) {
@@ -137,22 +171,22 @@ fun StyleCustomizerScreen(
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Customize",
+                    text = stringResource(R.string.customizer_title),
                     style = AppType.title,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Base: ${settings.uiStyle.label}",
+                    text = stringResource(R.string.customizer_base, settings.uiStyle.label),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (draft.hasCustomizations()) {
-                StyledValuePill("MODIFIED")
+            if (draft.hasThemeCustomizations()) {
+                StyledValuePill(stringResource(R.string.customizer_modified))
             }
         }
 
@@ -169,8 +203,9 @@ fun StyleCustomizerScreen(
         StyledSegmentedTrack(
             options = CustomizerTab.entries,
             selected = activeTab,
-            labelOf = { it.label },
+            labelOf = { stringResource(it.labelRes) },
             onSelect = { activeTab = it },
+            large = true,
             modifier = Modifier.padding(horizontal = 14.dp),
         )
 
@@ -221,24 +256,28 @@ fun StyleCustomizerScreen(
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            // The outline is what shows Reset is a button, so it must read on the canvas and its own fill.
+            val resetBorder = style.visibleBoundaryColor(
+                preferred = style.cardBorder,
+                fills = listOf(style.pillInactiveBg),
+            )
             Surface(
                 shape = btnShape,
                 color = style.pillInactiveBg,
-                border = BorderStroke(1.2.dp, style.cardBorder),
+                border = BorderStroke(1.2.dp, resetBorder),
                 modifier = Modifier
                     .weight(1f)
-                    .height(46.dp)
+                    .heightIn(min = 48.dp)
                     .clip(btnShape)
-                    .clickable {
-                        draft = UiVariantOverrides()
-                        scope.launch { container.settingsStore.resetVariantOverrides() }
+                    .clickable(role = Role.Button) {
+                        // Reset the draft only; Apply is the only persistence point.
+                        draft = draft.readerChoicesOnly()
                     },
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
-                        text = "Reset",
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 14.sp,
+                        text = stringResource(R.string.customizer_reset),
+                        style = AppType.button,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -258,12 +297,11 @@ fun StyleCustomizerScreen(
                 ),
                 modifier = Modifier
                     .weight(1.5f)
-                    .height(46.dp),
+                    .heightIn(min = 48.dp),
             ) {
                 Text(
-                    text = "Apply",
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 14.sp,
+                    text = stringResource(R.string.customizer_apply),
+                    style = AppType.button,
                 )
             }
         }
@@ -276,93 +314,22 @@ private fun LiveMiniPreviewCard(
     overrides: UiVariantOverrides,
     modifier: Modifier = Modifier,
 ) {
-    val previewIcons = remember(overrides.iconPack) { appIconSetFor(overrides.iconPack) }
-    val shape = styleCardShape(previewSpec)
-    val verticalPad = when (overrides.listDensity) {
-        ListDensityVariant.COMPACT -> 7.dp
-        ListDensityVariant.BALANCED -> 10.dp
-        ListDensityVariant.COZY -> 14.dp
-    }
-
+    val title = stringResource(R.string.customizer_example_hymn)
+    val hymn = remember(title) { HymnSummary("preview", "preview", 1, title, "") }
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "LIVE PREVIEW",
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.9.sp,
+            text = stringResource(R.string.customizer_preview),
+            style = AppType.caps,
             color = previewSpec.colors.primary,
             modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
         )
-        Box(modifier = Modifier.fillMaxWidth()) {
-            if (previewSpec.brutalShadow != null) {
-                Box(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .offset(x = 3.5.dp, y = 3.5.dp)
-                        .clip(shape)
-                        .background(previewSpec.brutalShadow),
-                )
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .applyGlassOrStyleSurface(
-                        style = previewSpec,
-                        shape = shape,
-                        fillColor = previewSpec.cardBg,
-                        borderWidth = previewSpec.cardBorderWidth,
-                        borderColor = previewSpec.cardBorder,
-                    )
-                    .padding(horizontal = 12.dp, vertical = verticalPad),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    HymnNumberBadge(style = previewSpec, number = 1)
-                    Spacer(Modifier.width(10.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "LEISET CHUNGA CHENG MIJOUSEN",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = previewSpec.colors.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = previewIcons.musicNote,
-                                contentDescription = null,
-                                tint = previewSpec.colors.primary,
-                                modifier = Modifier.size(12.dp),
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = "${overrides.sliderStyle.label} · ${overrides.readerLayout.label}",
-                                fontSize = 11.sp,
-                                color = previewSpec.colors.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(6.dp))
-                    Icon(
-                        imageVector = previewIcons.favourites,
-                        contentDescription = null,
-                        tint = previewSpec.heartColor,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Icon(
-                        imageVector = previewIcons.chevronRight,
-                        contentDescription = null,
-                        tint = previewSpec.colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
+        CompositionLocalProvider(
+            LocalAppStyle provides previewSpec,
+            LocalUiVariants provides overrides,
+            LocalAppIcons provides appIconSetFor(overrides.iconPack),
+        ) {
+            MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
+                HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = 32.dp, onClick = null)
             }
         }
     }
@@ -378,8 +345,8 @@ private fun SurfaceTabContent(
     val icons = LocalAppIcons.current
 
     // 1. Card Architecture (7 Dramatic Designs with Visual Mini-Samples)
-    CustomizerCard(title = "Card Architecture") {
-        CardStyleOverride.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_card_architecture)) {
+        CardStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -394,7 +361,7 @@ private fun SurfaceTabContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(outerShape)
-                            .clickable {
+                            .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
                                     cur.copy(cardStyle = if (cur.cardStyle == option) null else option)
                                 }
@@ -541,10 +508,9 @@ private fun SurfaceTabContent(
                             ) {
                                 Text(
                                     text = option.label,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
@@ -559,17 +525,19 @@ private fun SurfaceTabContent(
                         }
                     }
                 }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                if (pair.size == 1 && customizerColumns() == 2) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
         }
     }
 
     // 2. Corner Radius
-    CustomizerCard(title = "Corner Radius") {
-        Row(
+    CustomizerCard(title = stringResource(R.string.customizer_corner_radius)) {
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = if (customizerColumns() == 1) 1 else 3,
         ) {
             CornerRadiusVariant.entries.forEach { corner ->
                 val selected = overrides.cornerRadius == corner
@@ -579,7 +547,7 @@ private fun SurfaceTabContent(
                     modifier = Modifier
                         .weight(1f)
                         .clip(outerShape)
-                        .clickable {
+                        .selectable(selected = selected, role = Role.RadioButton) {
                             onUpdate { cur ->
                                 cur.copy(cornerRadius = if (cur.cornerRadius == corner) null else corner)
                             }
@@ -613,7 +581,7 @@ private fun SurfaceTabContent(
                         ) {
                             Text(
                                 text = "${corner.radiusDp}dp",
-                                fontSize = 11.sp,
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
@@ -621,10 +589,9 @@ private fun SurfaceTabContent(
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = corner.label,
-                            fontSize = 11.5.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
+                            maxLines = 2,
                         )
                     }
                 }
@@ -633,10 +600,12 @@ private fun SurfaceTabContent(
     }
 
     // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
-    CustomizerCard(title = "Card Border Weight") {
-        Row(
+    CustomizerCard(title = stringResource(R.string.customizer_card_border_weight)) {
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = if (customizerColumns() == 1) 1 else 3,
         ) {
             CardBorderWeight.entries.forEach { weight ->
                 val selected = overrides.cardBorderWeight == weight
@@ -646,7 +615,7 @@ private fun SurfaceTabContent(
                     modifier = Modifier
                         .weight(1f)
                         .clip(outerShape)
-                        .clickable {
+                        .selectable(selected = selected, role = Role.RadioButton) {
                             onUpdate { cur ->
                                 cur.copy(cardBorderWeight = if (cur.cardBorderWeight == weight) null else weight)
                             }
@@ -684,7 +653,7 @@ private fun SurfaceTabContent(
                         ) {
                             Text(
                                 text = if (weight == CardBorderWeight.NONE) "0dp" else "${weight.widthDp}dp",
-                                fontSize = 10.5.sp,
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
@@ -692,10 +661,9 @@ private fun SurfaceTabContent(
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = weight.label,
-                            fontSize = 11.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -705,7 +673,10 @@ private fun SurfaceTabContent(
     }
 
     // 3. Glass Blur Intensity (using sleek StyledSlider!)
-    CustomizerCard(title = "Glass Blur Intensity") {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_glass_blur_intensity),
+        selectableGroup = false,
+    ) {
         val currentBlur = overrides.glassBlurDp ?: style.glassBlurRadius.value.roundToInt()
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -713,13 +684,14 @@ private fun SurfaceTabContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Backdrop blur radius",
+                text = stringResource(R.string.customizer_backdrop_blur_radius),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             StyledValuePill("${currentBlur}dp")
         }
         Spacer(Modifier.height(4.dp))
+        val blurDescription = stringResource(R.string.customizer_blur_description)
         StyledSlider(
             value = currentBlur.toFloat(),
             onValueChange = { v ->
@@ -727,14 +699,18 @@ private fun SurfaceTabContent(
                 onUpdate { it.copy(glassBlurDp = snapped.coerceIn(8, 32)) }
             },
             valueRange = 8f..32f,
+            steps = 11,
             sliderStyle = overrides.sliderStyle,
+            modifier = Modifier.semantics { contentDescription = blurDescription },
             valueLabel = { "${currentBlur}dp" },
         )
     }
 
     // 4. Accent Color Override (9 Swatches)
-    CustomizerCard(title = "Accent Color") {
-        AccentColorVariant.entries.chunked(3).forEach { row ->
+    // A pale swatch needs a ring that reads on the card, or its edge disappears.
+    val swatchRing = style.visibleBoundaryColor(preferred = MaterialTheme.colorScheme.outlineVariant)
+    CustomizerCard(title = stringResource(R.string.customizer_accent_color)) {
+        AccentColorVariant.entries.chunked(if (customizerColumns() == 1) 1 else 3).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -742,12 +718,12 @@ private fun SurfaceTabContent(
                 row.forEach { swatch ->
                     val selected = overrides.accentColor == swatch
                     val color = Color(swatch.hexArgb)
-                    val checkTint = if (color.luminance() > 0.5f) Color(0xFF0F172A) else Color.White
+                    val checkTint = if (contrastRatio(Color.Black, color) >= contrastRatio(Color.White, color)) Color.Black else Color.White
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(12.dp))
-                            .clickable {
+                            .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
                                     cur.copy(accentColor = if (cur.accentColor == swatch) null else swatch)
                                 }
@@ -762,7 +738,7 @@ private fun SurfaceTabContent(
                                 .background(color)
                                 .border(
                                     width = if (selected) 2.5.dp else 1.dp,
-                                    color = if (selected) MaterialTheme.colorScheme.onSurface else Color.White.copy(alpha = 0.6f),
+                                    color = if (selected) MaterialTheme.colorScheme.onSurface else swatchRing,
                                     shape = CircleShape,
                                 ),
                             contentAlignment = Alignment.Center,
@@ -779,10 +755,9 @@ private fun SurfaceTabContent(
                         Spacer(Modifier.height(3.dp))
                         Text(
                             text = swatch.label,
-                            fontSize = 10.5.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = AppType.label,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -803,7 +778,7 @@ private fun SlidersAndLayoutTabContent(
     val haptics = rememberAppHaptics()
 
     // 1. Slider Bar Designs (5 Sleek Visual Options!)
-    CustomizerCard(title = "Slider Bar Style") {
+    CustomizerCard(title = stringResource(R.string.customizer_slider_bar_style)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SliderStyleVariant.entries.forEach { sliderVariant ->
                 val selected = overrides.sliderStyle == sliderVariant
@@ -812,7 +787,7 @@ private fun SlidersAndLayoutTabContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(shape)
-                        .clickable { onUpdate { it.copy(sliderStyle = sliderVariant) } },
+                        .selectable(selected = selected, role = Role.RadioButton) { onUpdate { it.copy(sliderStyle = sliderVariant) } },
                     shape = shape,
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
@@ -829,13 +804,12 @@ private fun SlidersAndLayoutTabContent(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = sliderVariant.label,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
                                     text = sliderVariant.subtitle,
-                                    fontSize = 11.sp,
+                                    style = AppType.supporting,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -857,10 +831,12 @@ private fun SlidersAndLayoutTabContent(
     }
 
     // 2. List Density
-    CustomizerCard(title = "List Density") {
-        Row(
+    CustomizerCard(title = stringResource(R.string.customizer_list_density)) {
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = if (customizerColumns() == 1) 1 else 3,
         ) {
             ListDensityVariant.entries.forEach { density ->
                 val selected = overrides.listDensity == density
@@ -874,7 +850,7 @@ private fun SlidersAndLayoutTabContent(
                     modifier = Modifier
                         .weight(1f)
                         .clip(shape)
-                        .clickable { onUpdate { it.copy(listDensity = density) } },
+                        .selectable(selected = selected, role = Role.RadioButton) { onUpdate { it.copy(listDensity = density) } },
                     shape = shape,
                     color = if (selected) style.chorusBg else style.cardBg,
                     border = BorderStroke(
@@ -908,10 +884,9 @@ private fun SlidersAndLayoutTabContent(
                         Spacer(Modifier.height(7.dp))
                         Text(
                             text = density.label,
-                            fontSize = 11.5.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = AppType.label,
                             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
+                            maxLines = 2,
                         )
                     }
                 }
@@ -920,8 +895,8 @@ private fun SlidersAndLayoutTabContent(
     }
 
     // 3. Navigation Dock
-    CustomizerCard(title = "Navigation Dock") {
-        DockStyleOverride.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_navigation_dock)) {
+        DockStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -933,7 +908,7 @@ private fun SlidersAndLayoutTabContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(shape)
-                            .clickable {
+                            .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
                                     cur.copy(dockStyle = if (cur.dockStyle == dock) null else dock)
                                 }
@@ -1005,10 +980,9 @@ private fun SlidersAndLayoutTabContent(
                             ) {
                                 Text(
                                     text = dock.label,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
@@ -1024,24 +998,36 @@ private fun SlidersAndLayoutTabContent(
     }
 
     // 4. Home Visibility Toggles
-    CustomizerCard(title = "Home Sections") {
+    CustomizerCard(
+        title = stringResource(R.string.customizer_home_sections),
+        selectableGroup = false,
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .toggleable(
+                    value = overrides.showHymnOfDay,
+                    role = Role.Switch,
+                    onValueChange = { on ->
+                        haptics.toggle(on)
+                        onUpdate { it.copy(showHymnOfDay = on) }
+                    },
+                )
+                .heightIn(min = 48.dp)
+                .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Show Hymn of the Day",
-                style = MaterialTheme.typography.bodyMedium,
+                text = stringResource(R.string.customizer_show_hymn_of_day),
+                style = AppType.rowTitle,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
             )
             Switch(
                 checked = overrides.showHymnOfDay,
-                onCheckedChange = { on ->
-                    haptics.toggle(on)
-                    onUpdate { it.copy(showHymnOfDay = on) }
-                },
+                onCheckedChange = null,
             )
         }
         HorizontalDivider(
@@ -1050,22 +1036,31 @@ private fun SlidersAndLayoutTabContent(
             color = MaterialTheme.colorScheme.outlineVariant,
         )
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .toggleable(
+                    value = overrides.showContinueCard,
+                    role = Role.Switch,
+                    onValueChange = { on ->
+                        haptics.toggle(on)
+                        onUpdate { it.copy(showContinueCard = on) }
+                    },
+                )
+                .heightIn(min = 48.dp)
+                .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Show Continue card",
-                style = MaterialTheme.typography.bodyMedium,
+                text = stringResource(R.string.customizer_show_continue_card),
+                style = AppType.rowTitle,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
             )
             Switch(
                 checked = overrides.showContinueCard,
-                onCheckedChange = { on ->
-                    haptics.toggle(on)
-                    onUpdate { it.copy(showContinueCard = on) }
-                },
+                onCheckedChange = null,
             )
         }
     }
@@ -1080,8 +1075,8 @@ private fun IconsTabContent(
     val style = LocalAppStyle.current
     val icons = LocalAppIcons.current
 
-    CustomizerCard(title = "Icon Pack") {
-        IconPackVariant.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_icon_pack)) {
+        IconPackVariant.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1094,7 +1089,7 @@ private fun IconsTabContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(shape)
-                            .clickable { onUpdate { it.copy(iconPack = pack) } },
+                            .selectable(selected = selected, role = Role.RadioButton) { onUpdate { it.copy(iconPack = pack) } },
                         shape = shape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
@@ -1129,15 +1124,14 @@ private fun IconsTabContent(
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 text = pack.label,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
+                                style = AppType.label,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
                                 text = pack.subtitle,
-                                fontSize = 10.5.sp,
+                                style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -1148,8 +1142,8 @@ private fun IconsTabContent(
         }
     }
 
-    CustomizerCard(title = "Number Badge Style") {
-        BadgeStyleOverride.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_number_badge_style)) {
+        BadgeStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1164,7 +1158,7 @@ private fun IconsTabContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(shape)
-                            .clickable {
+                            .selectable(selected = selected, role = Role.RadioButton) {
                                 onUpdate { cur ->
                                     cur.copy(badgeStyle = if (cur.badgeStyle == badge) null else badge)
                                 }
@@ -1198,10 +1192,9 @@ private fun IconsTabContent(
                             ) {
                                 Text(
                                     text = badge.label,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                                    style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (selected) {
@@ -1240,8 +1233,8 @@ private fun LyricsTabContent(
     }
 
     // The number in the top bar; Classic shows it big in the header instead.
-    if (overrides.lyricsHeaderStyle != LyricsHeaderStyle.CLASSIC) CustomizerCard(title = "Top Bar Number") {
-        LyricsNumberStyle.entries.chunked(2).forEach { pair ->
+    if (overrides.lyricsHeaderStyle != LyricsHeaderStyle.CLASSIC) CustomizerCard(title = stringResource(R.string.customizer_top_bar_number)) {
+        LyricsNumberStyle.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1278,8 +1271,8 @@ private fun LyricsTabContent(
     }
 
     // Player Dock Style (4 Unmistakably Distinct Designs)
-    CustomizerCard(title = "Player Dock Style") {
-        LyricsPlayerDockStyle.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_player_dock_style)) {
+        LyricsPlayerDockStyle.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1381,8 +1374,8 @@ private fun LyricsTabContent(
     }
 
     // 5. Auto-Scroll Play Button (4 Unmistakably Distinct Designs)
-    CustomizerCard(title = "Auto-Scroll Play Button") {
-        PlayButtonStyle.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_auto_scroll_play_button)) {
+        PlayButtonStyle.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1462,8 +1455,8 @@ private fun LyricsTabContent(
     }
 
     // 6. Full-Page Lyrics Layouts (10 Designs)
-    CustomizerCard(title = "Lyrics Page Layout (${ReaderLayoutVariant.entries.size} Designs)") {
-        ReaderLayoutVariant.entries.chunked(2).forEach { pair ->
+    CustomizerCard(title = stringResource(R.string.customizer_lyrics_page_layout, ReaderLayoutVariant.entries.size)) {
+        ReaderLayoutVariant.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1475,7 +1468,7 @@ private fun LyricsTabContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(shape)
-                            .clickable { onUpdate { it.copy(readerLayout = layout) } },
+                            .selectable(selected = selected, role = Role.RadioButton) { onUpdate { it.copy(readerLayout = layout) } },
                         shape = shape,
                         color = if (selected) style.chorusBg else style.cardBg,
                         border = BorderStroke(
@@ -1497,10 +1490,9 @@ private fun LyricsTabContent(
                             ) {
                                 Text(
                                     text = layout.label,
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    style = AppType.label,
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
@@ -1510,15 +1502,15 @@ private fun LyricsTabContent(
                             }
                             Text(
                                 text = layout.subtitle,
-                                fontSize = 10.sp,
+                                style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
                 }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                if (pair.size == 1 && customizerColumns() == 2) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -1697,6 +1689,7 @@ private fun MiniReaderThumbnail(
 @Composable
 private fun CustomizerCard(
     title: String,
+    selectableGroup: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -1722,12 +1715,14 @@ private fun CustomizerCard(
                     borderColor = style.cardBorder,
                 ),
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(14.dp)
+                    .then(if (selectableGroup) Modifier.selectableGroup() else Modifier),
+            ) {
                 Text(
                     text = title.uppercase(),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.9.sp,
+                    style = AppType.caps,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(10.dp))
@@ -1752,7 +1747,7 @@ private fun LyricsOptionTile(
     Surface(
         modifier = modifier
             .clip(shape)
-            .clickable(onClick = onClick),
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         shape = shape,
         color = if (selected) style.chorusBg else style.cardBg,
         border = BorderStroke(
@@ -1770,10 +1765,9 @@ private fun LyricsOptionTile(
             ) {
                 Text(
                     text = label,
-                    fontSize = 11.5.sp,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    style = AppType.label,
                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )

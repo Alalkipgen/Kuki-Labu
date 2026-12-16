@@ -112,7 +112,12 @@ internal fun AboutSheet(
                     .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.82f), primary))),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.LibraryMusic, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
+                Icon(
+                    Icons.Rounded.LibraryMusic,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(32.dp),
+                )
             }
             Spacer(Modifier.height(8.dp))
             Text(

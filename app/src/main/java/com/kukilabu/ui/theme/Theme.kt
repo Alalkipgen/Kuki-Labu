@@ -229,20 +229,7 @@ fun KukiLabuTheme(
     variantOverrides: UiVariantOverrides = UiVariantOverrides(),
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
-    val baseSpec = remember(uiStyle) { styleSpecFor(uiStyle) }
-    val withDynamic = if (choice == ThemeChoice.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val dynColors = if (systemDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        baseSpec.copy(
-            isDark = systemDark,
-            colors = dynColors,
-            canvasBg = dynColors.background,
-            cardBg = dynColors.surfaceContainerLowest,
-            cardBorder = dynColors.outlineVariant,
-        )
-    } else {
-        baseSpec
-    }
+    val withDynamic = baseStyleFor(uiStyle, choice, systemDark)
     val resolvedSpec = remember(withDynamic, variantOverrides) {
         withDynamic.applyVariantOverrides(variantOverrides)
     }
@@ -254,6 +241,25 @@ fun KukiLabuTheme(
         LocalUiVariants provides variantOverrides,
     ) {
         MaterialTheme(colorScheme = resolvedSpec.colors, typography = typography, content = content)
+    }
+}
+
+/** The unmodified active base, also used by the customizer preview. */
+@Composable
+fun baseStyleFor(uiStyle: UiStyle, choice: ThemeChoice, systemDark: Boolean = androidx.compose.foundation.isSystemInDarkTheme()): AppStyleSpec {
+    val context = LocalContext.current
+    val baseSpec = remember(uiStyle) { styleSpecFor(uiStyle) }
+    return if (choice == ThemeChoice.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val dynColors = if (systemDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        baseSpec.copy(
+            isDark = systemDark,
+            colors = dynColors,
+            canvasBg = dynColors.background,
+            cardBg = dynColors.surfaceContainerLowest,
+            cardBorder = dynColors.outlineVariant,
+        )
+    } else {
+        baseSpec
     }
 }
 

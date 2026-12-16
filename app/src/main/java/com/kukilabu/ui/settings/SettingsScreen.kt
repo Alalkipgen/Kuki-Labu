@@ -186,7 +186,7 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_customize_theme),
                         onClick = onOpenCustomizer,
                         leading = { IconTile(icons.tune) },
-                        trailing = if (settings.variantOverrides.hasCustomizations()) {
+                        trailing = if (settings.variantOverrides.hasThemeCustomizations()) {
                             { StyledValuePill(stringResource(R.string.settings_custom_badge)) }
                         } else {
                             null
