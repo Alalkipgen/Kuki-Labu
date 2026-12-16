@@ -44,7 +44,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -435,7 +437,7 @@ private fun SavedTabs(selected: SavedSegment, onSelect: (SavedSegment) -> Unit, 
 private val SavedTabPad = 12.dp
 
 @Composable
-private fun FavouritesList(
+internal fun FavouritesList(
     rows: List<EntryRow>?,
     books: List<BookInfo>,
     selectedBook: String?,
@@ -456,11 +458,13 @@ private fun FavouritesList(
         if (selectedBook == null) rows else rows.filter { it.key.bookId == selectedBook }
     }
     val numberWidth = max(40.dp, rememberHymnNumberWidth(visible.maxOfOrNull { it.key.number } ?: 0))
+    val listState = rememberLazyListState()
     Column(modifier) {
         if (rows.isNotEmpty() && books.size > 1) {
-            BookBar(books, selectedBook, onSelectBook)
+            BookBar(books, selectedBook) { listState.selectBookFromTop(it, selectedBook, onSelectBook) }
         }
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -634,11 +638,13 @@ private fun HistoryList(
     }
     val timeFormat = remember(context) { DateFormat.getTimeFormat(context) }
     val numberWidth = max(40.dp, rememberHymnNumberWidth(visible.maxOfOrNull { it.item.key.number } ?: 0))
+    val listState = rememberLazyListState()
     Column(modifier) {
         if (rows.isNotEmpty() && books.size > 1) {
-            BookBar(books, selectedBook, onSelectBook)
+            BookBar(books, selectedBook) { listState.selectBookFromTop(it, selectedBook, onSelectBook) }
         }
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -737,6 +743,16 @@ private fun localMidnights(): Pair<Long, Long> {
     val today = calendar.timeInMillis
     calendar.add(Calendar.DAY_OF_YEAR, -1)
     return today to calendar.timeInMillis
+}
+
+/**
+ * Shows [book]'s rows from the top. A lazy list otherwise keeps the row
+ * that was first in view, so going back to All left the rows above it
+ * scrolled out of sight.
+ */
+private fun LazyListState.selectBookFromTop(book: String?, selected: String?, onSelect: (String?) -> Unit) {
+    if (book != selected) requestScrollToItem(0)
+    onSelect(book)
 }
 
 /** All · Houbungla · Ladeilhen · Lachom: the same book bar as the Library's tabs and Search. */
