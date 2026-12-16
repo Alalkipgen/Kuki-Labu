@@ -454,9 +454,13 @@ first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
 On a phone in dark mode the launch screen is night blue (`#14172A`,
 from the logo's navy) with light bar icons, and the icon keeps its sky
-as a round disc behind it so the navy note still shows (D-121). It
-follows the phone's dark mode, which Android reads before the app
-starts; the app's own light or dark comes from the chosen style.
+as a round disc behind it so the navy note still shows (D-121). Up to
+Android 12L it follows the phone's dark mode, which Android reads
+before the app starts; the app's own light or dark comes from the
+chosen style. From Android 13 the app asks Android for the style's
+light or dark launch screen for next time, and the window behind it
+takes the same colour; Legacy Dynamic colour keeps the phone's
+(D-123).
 
 **Standard layer and signature.** A theme is a palette plus a
 signature. The standard layer is shared by all 20 presets and equals

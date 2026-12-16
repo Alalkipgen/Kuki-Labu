@@ -1,6 +1,7 @@
 package com.kukilabu
 
 import android.content.res.Configuration
+import com.kukilabu.data.prefs.ThemeChoice
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -65,6 +66,41 @@ class LaunchThemeBarsTest {
         val logo = splash.indexOf("@drawable/ic_launcher_foreground")
         assertTrue("night blue first, then the sky disc, then the logo", night in 0 until sky && sky < logo)
         assertTrue("the sky disc is round", splash.contains("android:shape=\"oval\""))
+    }
+
+    private fun style(values: String, name: String): String {
+        val f = File(repoRoot(), "app/src/main/res/$values/themes.xml")
+        val text = f.readText()
+        assertTrue("$name missing from ${f.path}", text.contains("<style name=\"$name\""))
+        return text.substringAfter("<style name=\"$name\"").substringBefore("</style>")
+    }
+
+    private fun items(theme: String): Map<String, String> =
+        Regex("<item name=\"android:(\\w+)\">([^<]*)</item>").findAll(theme)
+            .associate { it.groupValues[1] to it.groupValues[2] }
+
+    @Test
+    fun theLaunchScreensAskedForByStyleMatchThePhoneOnes() {
+        assertEquals(items(startingTheme("values-v31")), items(style("values-v31", "Theme.KukiLabu.SplashDay")))
+        assertEquals(items(startingTheme("values-night-v31")), items(style("values-v31", "Theme.KukiLabu.SplashNight")))
+    }
+
+    @Test
+    fun fromAndroid13TheLaunchLookFollowsTheStyle() {
+        val dark = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
+        val light = Configuration.UI_MODE_NIGHT_NO or Configuration.UI_MODE_TYPE_NORMAL
+        // Android 13+: the look asked for at the last run, whatever the phone's mode.
+        assertFalse(launchIsNight(33, lastLook = false, uiMode = dark))
+        assertTrue(launchIsNight(36, lastLook = true, uiMode = light))
+        // None asked for yet, or older Android: the phone's mode.
+        assertTrue(launchIsNight(33, lastLook = null, uiMode = dark))
+        assertFalse(launchIsNight(33, lastLook = null, uiMode = light))
+        assertTrue(launchIsNight(32, lastLook = false, uiMode = dark))
+        assertFalse(launchIsNight(24, lastLook = true, uiMode = light))
+        // The style's own light or dark is asked for; Legacy Dynamic colour follows the phone.
+        assertEquals(true, nextLaunchLook(ThemeChoice.SYSTEM, darkStyle = true))
+        assertEquals(false, nextLaunchLook(ThemeChoice.SYSTEM, darkStyle = false))
+        assertEquals(null, nextLaunchLook(ThemeChoice.DYNAMIC, darkStyle = true))
     }
 
     @Test
