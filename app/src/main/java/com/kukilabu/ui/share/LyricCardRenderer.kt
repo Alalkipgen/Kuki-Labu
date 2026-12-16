@@ -17,18 +17,22 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
+import androidx.annotation.StringRes
 import androidx.core.content.FileProvider
 import androidx.core.graphics.PathParser
+import com.kukilabu.app.R
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
+/** A card colour; [nameRes] is its name in the sheet (strings.xml). */
 enum class LyricCardStyle(
-    val label: String,
+    @StringRes val nameRes: Int,
     val startColor: Int,
     val endColor: Int,
     val textColor: Int,
@@ -36,7 +40,7 @@ enum class LyricCardStyle(
     val glowColor: Int,
 ) {
     SPOTIFY_OCEAN(
-        label = "Ocean",
+        nameRes = R.string.lyric_card_colour_ocean,
         startColor = 0xFF1B5682.toInt(),
         endColor = 0xFF0C2D48.toInt(),
         textColor = 0xFFFFFFFF.toInt(),
@@ -44,7 +48,7 @@ enum class LyricCardStyle(
         glowColor = 0x4438BDF8.toInt(),
     ),
     MIDNIGHT(
-        label = "Midnight",
+        nameRes = R.string.lyric_card_colour_midnight,
         startColor = 0xFF1E1B4B.toInt(),
         endColor = 0xFF0F172A.toInt(),
         textColor = 0xFFF8FAFC.toInt(),
@@ -52,7 +56,7 @@ enum class LyricCardStyle(
         glowColor = 0x446366F1.toInt(),
     ),
     FOREST(
-        label = "Emerald",
+        nameRes = R.string.lyric_card_colour_emerald,
         startColor = 0xFF065F46.toInt(),
         endColor = 0xFF0B221B.toInt(),
         textColor = 0xFFECFDF5.toInt(),
@@ -60,7 +64,7 @@ enum class LyricCardStyle(
         glowColor = 0x4410B981.toInt(),
     ),
     SUNSET(
-        label = "Sunset",
+        nameRes = R.string.lyric_card_colour_sunset,
         startColor = 0xFF9A3412.toInt(),
         endColor = 0xFFEA580C.toInt(),
         textColor = 0xFFFFF7ED.toInt(),
@@ -68,7 +72,7 @@ enum class LyricCardStyle(
         glowColor = 0x44FB923C.toInt(),
     ),
     SAKURA_ROSE(
-        label = "Rose",
+        nameRes = R.string.lyric_card_colour_rose,
         startColor = 0xFF9D174D.toInt(),
         endColor = 0xFF4C0519.toInt(),
         textColor = 0xFFFFF1F2.toInt(),
@@ -76,7 +80,7 @@ enum class LyricCardStyle(
         glowColor = 0x44F472B6.toInt(),
     ),
     ROYAL_GOLD(
-        label = "Velvet",
+        nameRes = R.string.lyric_card_colour_velvet,
         startColor = 0xFF3B1D5A.toInt(),
         endColor = 0xFF160B24.toInt(),
         textColor = 0xFFFEFCE8.toInt(),
@@ -84,7 +88,7 @@ enum class LyricCardStyle(
         glowColor = 0x44EAB308.toInt(),
     ),
     PAPER(
-        label = "Parchment",
+        nameRes = R.string.lyric_card_colour_parchment,
         startColor = 0xFFFAF6EE.toInt(),
         endColor = 0xFFEFE6D5.toInt(),
         textColor = 0xFF1F1A14.toInt(),
@@ -92,7 +96,7 @@ enum class LyricCardStyle(
         glowColor = 0x33D97706.toInt(),
     ),
     OBSIDIAN_NEON(
-        label = "Neon",
+        nameRes = R.string.lyric_card_colour_neon,
         startColor = 0xFF090D16.toInt(),
         endColor = 0xFF111827.toInt(),
         textColor = 0xFFF8FAFC.toInt(),
@@ -363,9 +367,10 @@ object LyricCardRenderer {
         val file = File(dir, "kuki_labu_card.png")
         val bitmap = renderBitmap(lyricLines, hymnTitle, subtitle, solfa, style, aspect, hymnNumber)
         try {
-            FileOutputStream(file).use { out ->
+            val written = FileOutputStream(file).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
             }
+            if (!written) throw IOException("could not write the card image")
         } finally {
             bitmap.recycle()
         }

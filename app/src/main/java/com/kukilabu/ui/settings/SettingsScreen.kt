@@ -53,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +64,8 @@ import com.kukilabu.data.prefs.SettingsSnapshot
 import com.kukilabu.ui.components.UndoSnackbar
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -347,7 +350,8 @@ fun SettingsScreen(
             onDismiss = dismiss,
         )
         SettingsPopup.ABOUT -> {
-            val books by container.repository.books().collectAsStateWithLifecycle(initialValue = emptyList())
+            val booksFlow = remember { container.repository.books() }
+            val books by booksFlow.collectAsStateWithLifecycle(initialValue = emptyList())
             AboutSheet(
                 books = books,
                 versionLabel = versionLabel,
@@ -679,8 +683,13 @@ internal fun CustomTextSizeDialog(
     onDismiss: () -> Unit,
 ) {
     val style = LocalAppStyle.current
-    var input by remember { mutableStateOf(initial.toString()) }
-    val parsed = ReadingFormat.parseTextSize(input, TextSizeRange)
+    // The size starts selected, so the first digit typed replaces it: with
+    // the cursor before "22" a digit made three and the field ignored it.
+    var input by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        val text = initial.toString()
+        mutableStateOf(TextFieldValue(text, selection = TextRange(0, text.length)))
+    }
+    val parsed = ReadingFormat.parseTextSize(input.text, TextSizeRange)
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     AppDialog(
@@ -694,7 +703,7 @@ internal fun CustomTextSizeDialog(
     ) {
         OutlinedTextField(
             value = input,
-            onValueChange = { next -> if (ReadingFormat.acceptsTextSizeInput(next)) input = next },
+            onValueChange = { next -> if (ReadingFormat.acceptsTextSizeInput(next.text)) input = next },
             label = { Text(stringResource(R.string.settings_custom_size_label, TextSizeRange.first, TextSizeRange.last)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),

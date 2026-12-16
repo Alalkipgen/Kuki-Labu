@@ -293,7 +293,7 @@ internal fun LyricCardSheet(
                 description = stringResource(
                     R.string.lyric_card_preview,
                     section.label,
-                    style.label,
+                    stringResource(style.nameRes),
                     aspect.shortLabel,
                 ),
             )
@@ -309,7 +309,7 @@ internal fun LyricCardSheet(
                     CardChip(
                         on = index == selected,
                         onClick = { selected = index },
-                        modifier = Modifier.heightIn(min = 40.dp).padding(horizontal = 16.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 16.dp),
                     ) { color ->
                         Text(
                             text = part.label,
@@ -320,7 +320,7 @@ internal fun LyricCardSheet(
                     }
                 }
             }
-            CardLabel(stringResource(R.string.lyric_card_colour), value = style.label)
+            CardLabel(stringResource(R.string.lyric_card_colour), value = stringResource(style.nameRes))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -339,13 +339,14 @@ internal fun LyricCardSheet(
             ) {
                 LyricCardAspect.entries.sortedBy { it.order }.forEach { option ->
                     val name = stringResource(option.nameRes)
+                    val sizeDescription = stringResource(R.string.lyric_card_size_option, option.shortLabel, name)
                     CardChip(
                         on = option == aspect,
                         onClick = { aspect = option },
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 48.dp)
-                            .semantics { contentDescription = "${option.shortLabel} $name" },
+                            .semantics { contentDescription = sizeDescription },
                     ) { color ->
                         // Large text: the name goes first, then the outline; 4:5 always stays.
                         FitRow(dropOrder = listOf(2, 0), gap = 5.dp, modifier = Modifier.padding(horizontal = 8.dp)) {
@@ -519,7 +520,7 @@ private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Uni
         }
         Spacer(Modifier.height(4.dp))
         Text(
-            text = option.label,
+            text = stringResource(option.nameRes),
             style = AppType.label,
             color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
