@@ -1679,3 +1679,17 @@ docs/PLAN.md §2.
   Test: `PresetPickTest` checks the rule and that no saved theme counts
   as Liquid Glass; `PresetPickInstrumentedTest` (device) checks it in
   the settings store.
+- **D-100 (2026-12-16)** Saved customizations survive one option value
+  this version does not know. They are stored as one JSON record; a
+  single value saved by a newer version (say, a new dock style, after
+  restoring a backup or going back a version) failed the whole record,
+  so every customization, and with the saved custom themes every
+  saved theme, fell back to the defaults. The record is now read with
+  unknown values (and a missing required value) coerced to that
+  option's default, so only that one option resets; the others are
+  kept. Nothing about how the record is written changes, so no
+  migration is needed. This makes it safe to add new option values
+  later.
+  Test: `UiVariantModelsTest` checks an unknown value in a nullable and
+  a defaulted option, a null required option, and a saved theme with
+  an unknown value.

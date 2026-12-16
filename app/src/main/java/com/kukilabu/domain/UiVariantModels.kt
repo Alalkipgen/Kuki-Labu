@@ -221,6 +221,9 @@ object VariantCodec {
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
+        // An option value this version does not know (saved by a newer
+        // one) falls back to that option's default; the others are kept.
+        coerceInputValues = true
     }
 
     fun parseOverrides(raw: String?): UiVariantOverrides {
