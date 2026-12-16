@@ -440,7 +440,13 @@ internal fun MoreSheet(
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
     ReaderSheet(title = stringResource(R.string.reader_more_options), onDismiss = onDismiss) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+        // Scrolls when large text makes it taller than the screen.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
