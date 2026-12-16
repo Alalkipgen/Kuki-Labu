@@ -8,11 +8,16 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-100). Rename this section to the next
+Custom-theme fixes (D-88 – D-105). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
 ### Fixed
+- **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets
+  and dialogs take their own lilac and pink tint instead of Liquid
+  Glass's blue-white, and the Liquid Glass card style takes the colours
+  of the theme it is used on (dark themes no longer get navy sheets and
+  sky-blue rims).
 - **Hymn of the Day on glass:** the card's text keeps a colour that
   reads on the frosted glass (Sakura Blush and the Liquid Glass card
   style on light themes showed white text at 1.00–1.05:1). Sakura

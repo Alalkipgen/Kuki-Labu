@@ -1741,3 +1741,15 @@ docs/PLAN.md §2.
   literals did.
   Test: `DecorColorsTest` checks the standard sets against the old
   literals and that every preset under every Card style uses them.
+- **D-105 (2026-12-16)** Glass sheets, dialogs and rims follow the palette.
+  iOS Aura Pastel and Sakura Blush drew the Liquid Glass blue-white
+  sheets and blue dialog rims; the Liquid Glass card style drew them
+  (navy sheets and sky-blue rims on dark themes) on every theme. Now a
+  glass sheet is the theme's canvas lifted halfway to white (light) or
+  8% (dark), a dialog is that sheet nearly opaque, and rims are white on
+  light palettes and the accent, lightened, on dark ones. Liquid Glass
+  and Spatial Glass keep their colours exactly.
+  Test: `PaletteDecorTest` checks Liquid and Spatial unchanged, iOS Aura
+  and Sakura sheets closer to their canvas, the card style taking each
+  theme's palette, and sheet and dialog text at 4.5:1 or better on
+  every glass look.

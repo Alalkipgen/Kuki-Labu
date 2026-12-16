@@ -135,6 +135,8 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
                 cardBorderWidth = 1.25.dp,
                 brutalShadow = null,
                 glassTint = if (spec.isDark) Color(0x550B162C) else Color(0x78FFFFFF),
+                // Glass themes keep their own sheets and rims; others take them from their palette.
+                decor = if (spec.surfaceKind == SurfaceKind.GLASS) spec.decor else DecorColors.fromPalette(spec.isDark, spec.canvasBg, spec.colors.primary),
                 backdropKind = if (spec.backdropKind == BackdropKind.SOLID) {
                     if (spec.isDark) BackdropKind.SPATIAL_AURORA else BackdropKind.LIQUID_MESH
                 } else {
