@@ -1877,3 +1877,55 @@ docs/PLAN.md §2.
   (kept across presets), `HymnListLayoutTest` (device: no gap with one
   panel, 8 dp with separate cards, flat on editorial),
   `SettingsScreenTest` (device: Apply saves the choice).
+- **D-113 (2026-12-16)** The Customizer's Sliders tab has **Book bar
+  design** — **Bar** (the default: every book a segment of one track,
+  2 dp apart) or **Pills** (no track; each book a pill in the track's
+  surface, shape and border, 8 dp apart, Neo-Brutal's hard shadow under
+  each) — and **Book bar height** — **48 dp** (the default) or **40 dp**.
+  They apply to the book bar only (the Library's tabs, Go to hymn
+  number, Search and Saved's book filter): the other large choice
+  tracks (Reader and Settings sheets, the Customizer's own tabs) stay
+  48 dp bars. 40 dp is below the 48 dp recommended touch size
+  (DESIGN.md principle 3, D-72/D-73); it is the owner's explicit
+  choice, never a default, and the segments still grow with the
+  phone's font size. Like list density, both survive picking another
+  preset and Reset clears them.
+  Test: `UiVariantModelsTest` (defaults, round trip), `PresetPickTest`
+  (kept across presets), `BookBarOptionsTest` (device: 48 dp and 2 dp
+  by default; 40 dp and 8 dp in every style with Pills and 40 dp;
+  other large tracks stay 48 dp bars), `SettingsScreenTest` (device:
+  Apply saves both); `BookBarTest` still checks the default 48 dp on
+  every screen.
+- **D-114 (2026-12-16)** Settings › Reading › **App text size**, just
+  after Text & spacing: **90 % · 100 % (default) · 115 % · 130 %**. It
+  multiplies the phone's own font size for every label, title, button
+  and list in the app: the app draws as if the phone's font size were
+  that much larger, along the same curve Android 14 uses for a large
+  font size (small text grows by the full step, big text less). The
+  density is provided at 100 % too, so changing the size keeps every
+  screen, open sheet and scroll position. The lyrics keep the size chosen in Text &
+  spacing: the lyric lines, the stanza gap, the header's title and
+  number that follow the lyric size, the reduced-motion scroll step
+  and the Text & spacing preview divide the factor back out; their line
+  heights are set in em (a multiple of the lyric size), because Compose
+  sets an sp line height in proportion to the font size it was written
+  for whenever the scale is non-linear, which would open the lyric
+  lines up at 130 % (caught on API 24: 24 → 27 dp). Dialogs,
+  sheets, menus and tooltips are windows of their own that start from
+  the phone's density, so each applies the factor again inside it
+  (applying it twice never scales twice). Reset to default clears it
+  to 100 %; a stored value that is not a step reads as 100 %. Layout
+  safety at 130 % rests on the existing 200 % font-scale rules: every
+  size that must hold (the bottom bar labels, big numbers, capped chip
+  labels) is capped by the combined scale. The lyrics page's verse,
+  Add to setlist and More sheets scroll when large text makes them
+  taller than the screen (caught by the tour at a 200 % phone font
+  size × 130 %: the verse sheet's actions fell off the screen and it
+  kept recomposing).
+  Test: `AppTextScaleSettingTest` (unit: steps, default, only a step
+  read back), `AppTextScaleTest` (device: at 130 % text is as tall as
+  on a phone with a 1.3× font size, also in a dialog and never twice;
+  lyrics unchanged), `SettingsScreenTest` (device: the row after Text &
+  spacing, and its sheet staying open while it saves 130 %),
+  `ReaderSheetsLargeTextTest` (device: at twice the text size the
+  verse sheet's and More sheet's Copy can be scrolled to and used).

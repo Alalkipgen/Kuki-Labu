@@ -71,7 +71,11 @@ right-to-left language the slides mirror.
   names do not fit, the selected book keeps its full name and the
   others go short (HBL, LDL, LCM), else all go short, and only then
   does the track scroll sideways (D-54, D-74); a screen reader always
-  hears the full name — and pinned. Each book is a page: a sideways swipe on the
+  hears the full name — and pinned. Customizer › Book bar design
+  can show each book as a pill of its own, 8 dp apart, and Book bar
+  height can make the segments a compact 40 dp — below the 48 dp
+  touch size of principle 3, an owner's choice; 48 dp stays the
+  default (D-113). Each book is a page: a sideways swipe on the
   list turns to the next or previous book and the tab follows at
   once, while the finger is still down, not after the page comes to
   rest (D-85); a tap
@@ -267,7 +271,9 @@ right-to-left language the slides mirror.
   Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
-  1.5× · 1.8×; Auto-scroll → sheet: default duration −/m:ss/+ over a
+  1.5× · 1.8×; App text size → sheet: 90 % · 100 % · 115 % · 130 %
+  of the phone's font size for menus, lists, buttons and titles, the
+  lyrics keeping their own size, D-114; Auto-scroll → sheet: default duration −/m:ss/+ over a
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen
   on; Show sol-fa), App (Check for updates → App updates sheet ·
@@ -368,7 +374,7 @@ where its row has a fixed height.
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
 user-selectable, live preview in Settings → Text & spacing), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
-control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale. The app
+control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale, times Settings → App text size (default 100 %), which the lyrics, their header title and the Text & spacing preview ignore (D-114). The app
 respects system font scale up to 200% without clipping — verified by
 `ReaderFontScaleTest` (docs/HARNESS.md): at the 40 sp maximum with
 the font scale at 200%, every lyric line wraps inside the screen at

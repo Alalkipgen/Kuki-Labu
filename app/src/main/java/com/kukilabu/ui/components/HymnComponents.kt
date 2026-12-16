@@ -82,6 +82,7 @@ import com.kukilabu.ui.theme.bentoTileColors
 import com.kukilabu.ui.theme.brutalTileBg
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.numberBadgeStyle
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 /**
  * Architecturally distinct hymn row that transforms its geometry, surface shader,
@@ -589,33 +590,36 @@ fun StyledDialogSurface(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = true),
     ) {
-        Box(modifier = modifier.fillMaxWidth()) {
-            if (style.brutalShadow != null) {
-                Box(
+        // A dialog is a window of its own: App text size applies again inside it.
+        ProvideAppTextScale {
+            Box(modifier = modifier.fillMaxWidth()) {
+                if (style.brutalShadow != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .offset(x = 5.dp, y = 5.dp)
+                            .clip(shape)
+                            .background(style.brutalShadow),
+                    )
+                }
+                Column(
                     modifier = Modifier
-                        .matchParentSize()
-                        .offset(x = 5.dp, y = 5.dp)
+                        .fillMaxWidth()
                         .clip(shape)
-                        .background(style.brutalShadow),
+                        .background(dialogFill)
+                        .then(
+                            if (dialogBorder != null) {
+                                Modifier.border(1.5.dp, dialogBorder, shape)
+                            } else if (style.cardBorder != Color.Transparent) {
+                                Modifier.border(style.cardBorderWidth, style.cardBorder, shape)
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(horizontal = 20.dp, vertical = 18.dp),
+                    content = content,
                 )
             }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(shape)
-                    .background(dialogFill)
-                    .then(
-                        if (dialogBorder != null) {
-                            Modifier.border(1.5.dp, dialogBorder, shape)
-                        } else if (style.cardBorder != Color.Transparent) {
-                            Modifier.border(style.cardBorderWidth, style.cardBorder, shape)
-                        } else {
-                            Modifier
-                        },
-                    )
-                    .padding(horizontal = 20.dp, vertical = 18.dp),
-                content = content,
-            )
         }
     }
 }

@@ -135,6 +135,12 @@ data class UserSettings(
     val lyricCardAspect: String? = null,
     /** The Saved › Favourites tip card was closed; it stays closed, even after Reset (D-52). */
     val favouritesTipDismissed: Boolean = false,
+    /**
+     * Settings › App text size in percent, one of [APP_TEXT_SCALES]: the
+     * menus, lists, buttons and titles on top of the phone's font size.
+     * The lyrics keep their Text & spacing size.
+     */
+    val appTextScalePercent: Int = DEFAULT_APP_TEXT_SCALE,
 ) {
     /** Effective reader text size in sp: uses [customTextSizeSp] (10..40) if set, else step table. */
     fun effectiveReaderTextSizeSp(stepSizes: List<Float>): Float =
@@ -144,6 +150,14 @@ data class UserSettings(
     companion object {
         const val MIN_TEXT_SIZE_SP = 10
         const val MAX_TEXT_SIZE_SP = 40
+        const val DEFAULT_APP_TEXT_SCALE = 100
+
+        /** The App text size steps, in percent. */
+        val APP_TEXT_SCALES = listOf(90, 100, 115, 130)
+
+        /** A stored App text size, or 100 % for none or a value that is not a step. */
+        fun appTextScaleFromStored(stored: Int?): Int =
+            stored?.takeIf { it in APP_TEXT_SCALES } ?: DEFAULT_APP_TEXT_SCALE
     }
 }
 
@@ -183,6 +197,7 @@ class SettingsStore(private val context: Context) {
         val lyricCardStyle = stringPreferencesKey("lyric_card_style")
         val lyricCardAspect = stringPreferencesKey("lyric_card_aspect")
         val favouritesTipDismissed = booleanPreferencesKey("favourites_tip_dismissed")
+        val appTextScale = intPreferencesKey("app_text_scale_percent")
 
         /** What Reset to default clears: looks and reading, never the user's content or import state. */
         val resettable: List<Preferences.Key<*>> = listOf(
@@ -205,6 +220,7 @@ class SettingsStore(private val context: Context) {
             variantOverrides,
             lyricCardStyle,
             lyricCardAspect,
+            appTextScale,
         )
     }
 
@@ -241,6 +257,7 @@ class SettingsStore(private val context: Context) {
             lyricCardStyle = p[Keys.lyricCardStyle],
             lyricCardAspect = p[Keys.lyricCardAspect],
             favouritesTipDismissed = p[Keys.favouritesTipDismissed] ?: false,
+            appTextScalePercent = UserSettings.appTextScaleFromStored(p[Keys.appTextScale]),
         )
     }
 
@@ -377,6 +394,16 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setHapticsEnabled(on: Boolean) =
         context.dataStore.edit { it[Keys.haptics] = on }
+
+    /** Settings › App text size; 100 % (or a value that is not a step) clears it. */
+    suspend fun setAppTextScalePercent(percent: Int) =
+        context.dataStore.edit { p ->
+            if (percent == UserSettings.DEFAULT_APP_TEXT_SCALE || percent !in UserSettings.APP_TEXT_SCALES) {
+                p.remove(Keys.appTextScale)
+            } else {
+                p[Keys.appTextScale] = percent
+            }
+        }
 
     suspend fun setSetlistAutoAdvance(on: Boolean) =
         context.dataStore.edit { it[Keys.setlistAutoAdvance] = on }

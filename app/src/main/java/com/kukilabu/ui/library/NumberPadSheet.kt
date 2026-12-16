@@ -76,6 +76,7 @@ import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import com.kukilabu.ui.theme.ProvideAppTextScale
 
 const val NUMPAD_TEST_TAG = "numpad"
 const val NUMPAD_PREVIEW_TEST_TAG = "numpad_preview"
@@ -113,27 +114,30 @@ fun NumberPadSheet(
         containerColor = numberPadSheetColor(style),
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
-        ) {
-            SheetTitleBar(
-                title = stringResource(R.string.jump_number_title),
-                closeDescription = stringResource(R.string.jump_close),
-                onClose = onDismiss,
-            )
-            Spacer(Modifier.height(12.dp))
-            NumberPadContent(
-                books = books,
-                book = book,
-                onSelectBook = { bookId = it.id },
-                hymns = hymns,
-                input = input,
-                onInput = { input = it },
-                onOpen = onOpen,
-            )
+        // The sheet is a window of its own: App text size applies again inside it.
+        ProvideAppTextScale {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
+            ) {
+                SheetTitleBar(
+                    title = stringResource(R.string.jump_number_title),
+                    closeDescription = stringResource(R.string.jump_close),
+                    onClose = onDismiss,
+                )
+                Spacer(Modifier.height(12.dp))
+                NumberPadContent(
+                    books = books,
+                    book = book,
+                    onSelectBook = { bookId = it.id },
+                    hymns = hymns,
+                    input = input,
+                    onInput = { input = it },
+                    onOpen = onOpen,
+                )
+            }
         }
     }
 }
@@ -177,7 +181,7 @@ internal fun NumberPadContent(
                 selected = book,
                 labelOf = { it.title },
                 onSelect = onSelectBook,
-                large = true,
+                bookBar = true,
                 shortLabelOf = { BookShortName.of(it.id, it.title) },
             )
         }

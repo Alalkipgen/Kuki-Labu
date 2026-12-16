@@ -23,6 +23,8 @@ import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
 import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
@@ -81,6 +83,31 @@ class SettingsScreenTest {
             composeRule.waitUntilAtLeastOneExists(hasText(" sp · 1.3×", substring = true), TIMEOUT_MS)
         } finally {
             runBlocking { container.settingsStore.setLineHeightStep(before) }
+        }
+    }
+
+    /**
+     * Reading › App text size, just after Text & spacing: its sheet saves
+     * the step and stays open as the app's text grows, and the row shows it.
+     */
+    @Test
+    fun appTextSizeSheetSavesTheStep() {
+        val before = settingsNow().appTextScalePercent
+        val store = container.settingsStore
+        try {
+            runBlocking { store.setAppTextScalePercent(100) }
+            openSettings()
+            val spacing = composeRule.onNodeWithText(TEXT_SPACING).fetchSemanticsNode().boundsInRoot
+            val appText = composeRule.onNodeWithText(APP_TEXT_SIZE).fetchSemanticsNode().boundsInRoot
+            assertTrue(spacing.top < appText.top)
+            composeRule.onNodeWithText(APP_TEXT_SIZE).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(APP_TEXT_LARGEST) and isSelectable(), TIMEOUT_MS)
+            composeRule.onNode(hasText(APP_TEXT_LARGEST) and isSelectable()).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().appTextScalePercent == 130 }
+            composeRule.onNode(hasContentDescription(CLOSE) and hasClickAction()).performClick()
+            composeRule.waitUntilAtLeastOneExists(hasText(APP_TEXT_LARGEST), TIMEOUT_MS)
+        } finally {
+            runBlocking { store.setAppTextScalePercent(before) }
         }
     }
 
@@ -389,6 +416,26 @@ class SettingsScreenTest {
         }
     }
 
+    /** Customizer › Sliders › Book bar design and height: Pills and 40 dp are saved by Apply. */
+    @Test
+    fun customizerBookBarChoicesAreSavedByApply() {
+        val before = settingsNow()
+        val store = container.settingsStore
+        try {
+            runBlocking { store.setVariantOverrides(UiVariantOverrides()) }
+            openCustomizerTab(SLIDERS_TAB)
+            composeRule.onNodeWithText(PILLS).performScrollTo().performClick()
+            composeRule.onNodeWithText(COMPACT_BAR).performScrollTo().performClick()
+            composeRule.onNode(hasText(APPLY) and hasClickAction()).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) {
+                val saved = settingsNow().variantOverrides
+                saved.bookBarStyle == BookBarStyle.PILLS && saved.bookBarHeight == BookBarHeight.COMPACT
+            }
+        } finally {
+            runBlocking { store.setVariantOverrides(before.variantOverrides) }
+        }
+    }
+
     private fun openCustomizerTab(tab: String) {
         openSettings()
         composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
@@ -427,6 +474,8 @@ class SettingsScreenTest {
         const val CUSTOMIZER_TITLE = "Customize"
         const val SLIDERS_TAB = "Sliders"
         const val SEPARATE_CARDS = "Separate cards"
+        const val PILLS = "Pills"
+        const val COMPACT_BAR = "40 dp"
         const val APPLY = "Apply"
         const val SHARP_CORNERS = "Sharp"
         const val USE_PRESET_DEFAULT = "Use preset default"
@@ -437,6 +486,8 @@ class SettingsScreenTest {
         const val KEEP_EDITING = "Keep editing"
         const val DISCARD = "Discard"
         const val TEXT_SPACING = "Text & spacing"
+        const val APP_TEXT_SIZE = "App text size"
+        const val APP_TEXT_LARGEST = "130%"
         const val LINE_SPACING = "Line spacing"
         const val AUTO_SCROLL = "Auto-scroll"
         const val AUTO_SCROLL_GROUP = "AUTO-SCROLL"
