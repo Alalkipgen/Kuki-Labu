@@ -370,15 +370,15 @@ class ReaderViewModel(
     }
 
     fun setFavourite(favourite: Boolean) {
-        viewModelScope.launch { container.repository.setFavourite(key, favourite) }
+        container.write { container.repository.setFavourite(key, favourite) }
     }
 
     fun addToSetlist(setlistId: Long) {
-        viewModelScope.launch { container.repository.addToSetlist(setlistId, key) }
+        container.write { container.repository.addToSetlist(setlistId, key) }
     }
 
     fun createSetlistAndAdd(name: String) {
-        viewModelScope.launch {
+        container.write {
             val id = container.repository.createSetlist(name)
             container.repository.addToSetlist(id, key)
         }
@@ -1497,10 +1497,8 @@ fun ReaderScreen(
             initialStyle = LyricCardLayout.storedStyle(settings.lyricCardStyle),
             initialAspect = LyricCardLayout.storedAspect(settings.lyricCardAspect),
             onShare = { section, cardStyle, cardAspect ->
-                scope.launch {
-                    // Only a shared card sets the next card's colour and size (D-48).
-                    container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name)
-                }
+                // Only a shared card sets the next card's colour and size (D-48).
+                container.write { container.settingsStore.setLyricCardChoice(cardStyle.name, cardAspect.name) }
                 scope.launch {
                     // A full disk or too little memory for the bitmap ends in a
                     // message, not a crash.
@@ -1538,7 +1536,7 @@ fun ReaderScreen(
             onTextSize = { sp -> container.write { container.settingsStore.setCustomTextSizeSp(sp) } },
             onLineStep = { step -> container.write { container.settingsStore.setLineHeightStep(step) } },
             onHeaderStyle = { chosen ->
-                scope.launch { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
+                container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
             },
             onTheme = { theme ->
                 scope.launch {

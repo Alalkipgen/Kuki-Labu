@@ -109,7 +109,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import com.kukilabu.ui.components.rememberAppHaptics
 
 /** One History row: the hymn, when it was last opened, and its summary (null once withdrawn from the book). */
@@ -148,27 +147,27 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun removeFavourite(key: EntryKey) {
-        viewModelScope.launch { container.repository.setFavourite(key, false) }
+        container.write { container.repository.setFavourite(key, false) }
     }
 
     /** Undo of a removed favourite: favourites are listed by book and number, so it returns to its old place. */
     fun restoreFavourite(key: EntryKey) {
-        viewModelScope.launch { container.repository.setFavourite(key, true) }
+        container.write { container.repository.setFavourite(key, true) }
     }
 
     /** Clears History and returns what it held, for Undo. */
     fun clearHistory(): List<HistoryItem> {
         val previous = history.value.orEmpty().map { it.item }
-        viewModelScope.launch { container.repository.clearHistory() }
+        container.write { container.repository.clearHistory() }
         return previous
     }
 
     fun restoreHistory(items: List<HistoryItem>) {
-        viewModelScope.launch { container.repository.restoreHistory(items) }
+        container.write { container.repository.restoreHistory(items) }
     }
 
     fun removeHistoryEntry(key: EntryKey) {
-        viewModelScope.launch { container.repository.removeFromHistory(key) }
+        container.write { container.repository.removeFromHistory(key) }
     }
 
     /** The Favourites tip is shown until closed once (D-52); null until known, so it never flashes. */
@@ -178,7 +177,7 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun dismissTip() {
-        viewModelScope.launch { container.settingsStore.setFavouritesTipDismissed() }
+        container.write { container.settingsStore.setFavouritesTipDismissed() }
     }
 }
 
