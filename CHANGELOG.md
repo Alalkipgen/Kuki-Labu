@@ -8,7 +8,7 @@ file, so keep the newest release first.
 
 ## [Unreleased]
 
-Custom-theme fixes (D-88 – D-96). Rename this section to the next
+Custom-theme fixes (D-88 – D-97). Rename this section to the next
 version before tagging; the release workflow refuses any other top
 section.
 
@@ -34,6 +34,9 @@ section.
 - **Accent on its own tint:** the default layout's verse numbers, the
   Swiss Mono top-bar number and the Glass Orb play button switch to
   the text colour where the accent would not read on its own wash.
+- **Lyrics dock:** the Neo-Brutal dock is solid (its shadow showed
+  through on glass themes), and the ‹ n / n › and −10s / +10s buttons
+  have a visible edge on light docks.
 
 ### Changed
 - Customizer text uses the app's text roles and no longer cuts option
