@@ -28,6 +28,10 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.BookBarHeight
+import com.kukilabu.domain.BookBarStyle
+import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
@@ -62,7 +66,10 @@ import org.junit.runners.model.Statement
  * `screencap` through UiAutomation, so sheets, dialogs, menus and the
  * system bars are in the picture exactly as on a phone); the script
  * pulls them after the run. `tourStyle` (a UiStyle name) tours another
- * style; without it the tour shows the default style.
+ * style; without it the tour shows the default style. `tourOptions`
+ * (comma-separated, see [TOUR_OPTIONS]) tours the owner's layout choices:
+ * `cards` (hymn lists as separate cards), `pills` and `compact` (the book
+ * bar), `text90` / `text115` / `text130` (Settings › App text size).
  *
  * The tests run in name order: the first shows the empty states of a
  * fresh install, the rest seed favourites, history, a setlist and recent
@@ -95,12 +102,31 @@ class ScreenshotTour {
                 runBlocking {
                     val style = arguments.getString("tourStyle")?.takeIf { it.isNotBlank() }
                     container.settingsStore.setUiStyle(style?.let { UiStyle.valueOf(it) } ?: UiStyle.LIQUID_GLASS)
+                    applyOptions()
                     container.awaitStartupImport()
                     if (!description.methodName.startsWith(EMPTY_STATES_PREFIX)) seed()
                 }
                 base.evaluate()
             }
         }
+    }
+
+    /** The `tourOptions` choices; every test sets them all, so a test that changed one cannot leak it. */
+    private suspend fun applyOptions() {
+        val options = arguments.getString("tourOptions").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        val unknown = options - TOUR_OPTIONS.toSet()
+        require(unknown.isEmpty()) { "Unknown tourOptions $unknown; known: $TOUR_OPTIONS" }
+        val store = container.settingsStore
+        val overrides = store.settings.first().variantOverrides
+        store.setVariantOverrides(
+            overrides.copy(
+                hymnListLayout = if ("cards" in options) HymnListLayout.SEPARATE_CARDS else HymnListLayout.ONE_PANEL,
+                bookBarStyle = if ("pills" in options) BookBarStyle.PILLS else BookBarStyle.BAR,
+                bookBarHeight = if ("compact" in options) BookBarHeight.COMPACT else BookBarHeight.REGULAR,
+            ),
+        )
+        val textStep = options.firstOrNull { it.startsWith(TEXT_OPTION) }?.removePrefix(TEXT_OPTION)?.toInt()
+        store.setAppTextScalePercent(textStep ?: UserSettings.DEFAULT_APP_TEXT_SCALE)
     }
 
     private suspend fun seed() {
@@ -456,6 +482,14 @@ class ScreenshotTour {
     }
 
     @Test
+    fun t18c_settingsAppTextSize() {
+        openSettings()
+        scrollAndTap("App text size")
+        await(hasText("130%") and isSelectable())
+        shot("18c_settings_app_text_size_sheet")
+    }
+
+    @Test
     fun t19_settingsTextAndSpacing() {
         openSettings()
         scrollAndTap("Text & spacing")
@@ -504,6 +538,9 @@ class ScreenshotTour {
             tap(hasText(tab) and isSelectable())
             shot("23${'a' + i}_style_customizer_${tab.lowercase()}")
         }
+        tap(hasText("Sliders") and isSelectable())
+        scrollTo("Book bar height")
+        shot("23e_style_customizer_sliders_layout")
     }
 
     @Test
@@ -579,5 +616,7 @@ class ScreenshotTour {
         )
         val RECENT_SEARCHES = listOf("Calvary", "Hallelujah", "Pathen")
         val CUSTOMIZER_TABS = listOf("Surface", "Sliders", "Icons", "Lyrics")
+        const val TEXT_OPTION = "text"
+        val TOUR_OPTIONS = listOf("cards", "pills", "compact") + UserSettings.APP_TEXT_SCALES.map { "$TEXT_OPTION$it" }
     }
 }

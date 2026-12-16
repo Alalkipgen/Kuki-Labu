@@ -134,7 +134,10 @@ days). Pinned by commit SHA, `contents: read`.
 D-71): one API 36 emulator (`pixel_6` profile by default) runs
 `tool/screenshot_tour.sh`, which runs the `ScreenshotTour` instrumented
 class once per system font scale (default `1.0 1.3 2.0`; optional
-`style` input = a `UiStyle` name). The tour walks every screen, sheet
+`style` input = a `UiStyle` name; optional `options` input = layout
+choices `cards pills compact text90 text115 text130`, i.e. hymn lists as
+separate cards, the book bar as pills or 40 dp, and Settings › App text
+size). The tour walks every screen, sheet
 and dialog — Library, keypad, lyrics page with its sheets, focus mode,
 auto-scroll and a setlist run, Search, Saved, every Settings sheet,
 Theme, Style Customizer, About and licences, app update, the dialogs

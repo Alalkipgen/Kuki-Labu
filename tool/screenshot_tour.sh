@@ -7,6 +7,8 @@
 #
 #   FONT_SCALES  space-separated system font scales (default "1.0 1.3 2.0")
 #   TOUR_STYLE   a UiStyle name, e.g. NEO_BRUTAL (default: the app's default style)
+#   TOUR_OPTIONS space-separated layout choices (default none): cards, pills,
+#                compact, text90, text115, text130 (ScreenshotTour.TOUR_OPTIONS)
 #
 # Each Gradle run installs the app fresh and uninstalls it afterwards,
 # so every font scale starts from the same first launch. One failing
@@ -15,6 +17,7 @@ set -u
 
 FONT_SCALES="${FONT_SCALES:-1.0 1.3 2.0}"
 TOUR_STYLE="${TOUR_STYLE:-}"
+TOUR_OPTIONS="${TOUR_OPTIONS:-}"
 OUT="app/build/screenshot-tour"
 DEVICE_DIR="/data/local/tmp/kuki-tour"
 RUNNER="-Pandroid.testInstrumentationRunnerArguments"
@@ -28,6 +31,14 @@ for scale in $FONT_SCALES; do
     echo "Font scales must look like 1.0 or 1.3, got: $scale" >&2
     exit 2
   fi
+done
+options=""
+for option in $TOUR_OPTIONS; do
+  if [[ ! "$option" =~ ^(cards|pills|compact|text90|text115|text130)$ ]]; then
+    echo "TOUR_OPTIONS are cards, pills, compact, text90, text115 or text130, got: $option" >&2
+    exit 2
+  fi
+  options="${options:+$options,}$option"
 done
 
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null 2>&1 || true; }
@@ -51,6 +62,7 @@ for scale in $FONT_SCALES; do
   adb shell settings put system font_scale "$scale"
   args=("$RUNNER.class=com.kukilabu.ui.ScreenshotTour" "$RUNNER.tour=true" "$RUNNER.tourLabel=$label")
   if [[ -n "$TOUR_STYLE" ]]; then args+=("$RUNNER.tourStyle=$TOUR_STYLE"); fi
+  if [[ -n "$options" ]]; then args+=("$RUNNER.tourOptions=$options"); fi
   ./gradlew connectedDebugAndroidTest "${args[@]}" || status=1
   # The next run replaces the test results, so keep each scale's.
   mkdir -p "$OUT/results-$label"
