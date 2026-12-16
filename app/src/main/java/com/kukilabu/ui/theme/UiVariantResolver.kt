@@ -66,7 +66,10 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
             }
             val heroArrowTint = bestForeground(heroArrowBg.compositeOver(heroEnd))
             val iconSurface = spec.iconButtonBg.compositeOver(spec.canvasBg)
-            val iconTint = if (spec.isDark) {
+            // Light presets draw icons in ink, or in their accent; an accent icon follows the new accent.
+            val iconFollowsAccent = spec.isDark ||
+                (spec.iconButtonTint == spec.colors.primary && !isInk(spec.colors.primary))
+            val iconTint = if (iconFollowsAccent) {
                 accessibleAgainst(effectiveAccent, iconSurface, iconSurface, fallback = spec.colors.onSurface)
             } else {
                 spec.iconButtonTint
@@ -83,13 +86,24 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
                 softContainer.compositeOver(spec.canvasBg),
                 fallback = spec.colors.onSurface,
             )
+            // A chosen accent also takes over the preset's companion hue and chorus tint.
+            val chosen = overrides.accentColor != null
             spec = spec.copy(
                 colors = spec.colors.copy(
                     primary = effectiveAccent,
                     onPrimary = onAccent,
                     primaryContainer = softContainer,
                     onPrimaryContainer = onPrimaryContainer,
+                    secondary = if (chosen) accentCompanion(effectiveAccent, onAccent) else spec.colors.secondary,
+                    surfaceTint = effectiveAccent,
+                    inversePrimary = accessibleAgainst(
+                        effectiveAccent,
+                        spec.colors.inverseSurface,
+                        spec.colors.inverseSurface,
+                        fallback = spec.colors.inverseOnSurface,
+                    ),
                 ),
+                chorusBg = if (chosen) accentChorusFill(effectiveAccent, spec, overrides.cardStyle) else spec.chorusBg,
                 pillActiveBg = effectiveAccent,
                 pillActiveText = onAccent,
                 heroStart = resolvedHeroStart,
@@ -241,6 +255,55 @@ fun AppStyleSpec.applyVariantOverrides(overrides: UiVariantOverrides): AppStyleS
 
 private fun softAccentContainer(accent: Color, isDark: Boolean): Color =
     if (isDark) accent.copy(alpha = 0.22f) else accent.copy(alpha = 0.14f)
+
+/** A near-grey colour: a preset whose accent is its ink (black, brown-black) rather than a hue. */
+private fun isInk(color: Color): Boolean =
+    maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue) < 0.1f
+
+/** The accent's companion for two-tone fills (the capsule slider): a deeper or lighter shade of it. */
+private fun accentCompanion(accent: Color, onAccent: Color): Color =
+    lerp(accent, if (onAccent == Color.White) Color.Black else Color.White, 0.22f)
+
+/**
+ * The chorus band in the chosen accent: the accent's soft tint over the
+ * card, made fainter only if body text (7:1) or the accent itself (4.5:1)
+ * would stop reading on it, on the page (the lyrics) or on a card (a
+ * chosen Customizer tile).
+ */
+private fun accentChorusFill(accent: Color, spec: AppStyleSpec, override: CardStyleOverride?): Color {
+    val card = prospectiveCardFill(accent, spec, override)
+    val backdrops = listOf(spec.canvasBg, card.compositeOver(spec.canvasBg))
+    fun reads(fill: Color) = backdrops.all { backdrop ->
+        val surface = fill.compositeOver(backdrop)
+        contrastRatio(spec.colors.onSurface, surface) >= 7f && contrastRatio(accent, surface) >= 4.5f
+    }
+    var alpha = softAccentContainer(accent, spec.isDark).alpha
+    while (alpha > 0f) {
+        val fill = accent.copy(alpha = alpha).compositeOver(card)
+        if (reads(fill)) return fill
+        alpha -= 0.02f
+    }
+    return card
+}
+
+/**
+ * Bento's selected tab: the preset's gradient with a white label while that
+ * label reads 4.5:1 on it, otherwise the accent's own gradient and label.
+ * Returns the gradient's colours and the label colour.
+ */
+internal fun bentoActiveTab(style: AppStyleSpec, customAccent: Boolean): Pair<List<Color>, Color> {
+    val dock = style.navBg.compositeOver(style.canvasBg)
+    val preset = listOf(style.navActiveTint, style.heroEnd)
+    if (!customAccent && preset.all { contrastRatio(Color.White, it.compositeOver(dock)) >= 4.5f }) {
+        return preset to Color.White
+    }
+    val endShade = lerp(
+        style.pillActiveBg,
+        if (style.pillActiveText == Color.White) Color.Black else Color.White,
+        0.12f,
+    )
+    return listOf(style.pillActiveBg, endShade) to style.pillActiveText
+}
 
 private fun bestForeground(background: Color): Color =
     if (contrastRatio(Color.Black, background) >= contrastRatio(Color.White, background)) Color.Black else Color.White

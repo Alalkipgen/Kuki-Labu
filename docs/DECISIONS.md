@@ -1502,3 +1502,23 @@ docs/PLAN.md §2.
   preset, card style and border weight; `UiVariantModelsTest` checks
   the retired options; `SettingsScreenTest` (device) taps a tile twice,
   clears it and checks Back asks before discarding.
+- **D-90 (2026-12-16)** A chosen accent reaches every place the
+  preset's accent was, and only colours change. Before, the chorus
+  band and a chosen Customizer tile kept the preset's tint, the
+  capsule slider blended the new accent into the preset's second hue,
+  and Soft Tactile kept its indigo icons. Now a chosen accent also
+  tints the chorus (its soft tint, made fainter only if body text would
+  drop below 7:1 or the accent below 4.5:1, on the page and on a card),
+  gives the slider a deeper or lighter shade of itself as its second
+  colour, and recolours icons that were drawn in the preset's accent;
+  icons drawn in ink (Neo-Brutal, Monochrome, Kindle) stay ink. An
+  accent alone no longer changes the frame: Soft Tactile and Retro Y2K
+  keep their clay rim and the linear-sheen themes keep their top light,
+  which takes the accent's colour. Without a chosen accent nothing
+  changes. The white dot on a slider's thumb turns black when white
+  would read below 3:1 on the accent (light accents on dark themes,
+  e.g. Linear Dark). Bento's selected tab keeps a 4.5:1 label also when
+  a card style shades the accent (it already did; now it is checked).
+  Test: `CustomThemeRegressionTest` checks the chorus, companion colours
+  and icons on every preset, accent and card style, the frame rule, the
+  slider dots and the Bento tab.

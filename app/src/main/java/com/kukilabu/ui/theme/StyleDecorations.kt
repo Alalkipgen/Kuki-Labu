@@ -363,7 +363,7 @@ fun Modifier.applyGlassOrStyleSurface(
     }
 
     val variant = LocalUiVariants.current
-    val customBorder = variant.cardStyle != null || variant.cardBorderWeight != null || variant.accentColor != null
+    val customBorder = cardFrameIsChosen(variant)
 
     return when (style.surfaceKind) {
         SurfaceKind.GLASS -> {
@@ -437,7 +437,7 @@ fun Modifier.applyGlassOrStyleSurface(
         SurfaceKind.LINEAR_SHEEN -> {
             val topSheenBorder = Brush.verticalGradient(
                 colors = if (customBorder) listOf(borderColor.copy(alpha = borderColor.alpha * 0.65f), borderColor, borderColor.copy(alpha = borderColor.alpha * 0.7f))
-                else listOf(Color(0x66818CF8), Color(0xFF252938), Color(0xFF1A1D28)),
+                else listOf(linearSheenTop(style, variant), Color(0xFF252938), Color(0xFF1A1D28)),
             )
             this
                 .clip(shape)
@@ -468,6 +468,18 @@ internal fun glassSheenColors(isDark: Boolean): List<Color> =
     } else {
         listOf(Color(0x70FFFFFF), Color(0x20FFFFFF), Color(0x08FFFFFF))
     }
+
+/**
+ * Clay and linear-sheen cards draw the preset's own rim until the owner
+ * picks a card style or border weight. An accent alone changes colours,
+ * not the frame.
+ */
+internal fun cardFrameIsChosen(variant: UiVariantOverrides): Boolean =
+    variant.cardStyle != null || variant.cardBorderWeight != null
+
+/** The linear-sheen rim's top light: the preset's indigo, or the chosen accent at the same strength. */
+internal fun linearSheenTop(style: AppStyleSpec, variant: UiVariantOverrides): Color =
+    if (variant.accentColor != null) style.colors.primary.copy(alpha = 0.4f) else Color(0x66818CF8)
 
 /** A glass card border is the owner's chosen frame when they picked a border weight. */
 internal fun glassBorderIsChosen(variant: UiVariantOverrides, style: AppStyleSpec, borderColor: Color): Boolean =
