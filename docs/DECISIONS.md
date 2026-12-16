@@ -1899,9 +1899,11 @@ docs/PLAN.md §2.
 - **D-114 (2026-12-16)** Settings › Reading › **App text size**, just
   after Text & spacing: **90 % · 100 % (default) · 115 % · 130 %**. It
   multiplies the phone's own font size for every label, title, button
-  and list in the app, through the density the app draws with, so a
-  phone at a large font size still grows along its own (non-linear,
-  Android 14+) curve. The lyrics keep the size chosen in Text &
+  and list in the app: the app draws as if the phone's font size were
+  that much larger, along the same curve Android 14 uses for a large
+  font size (small text grows by the full step, big text less). The
+  density is provided at 100 % too, so changing the size keeps every
+  screen, open sheet and scroll position. The lyrics keep the size chosen in Text &
   spacing: the lyric lines, the stanza gap, the header's title and
   number that follow the lyric size, the reduced-motion scroll step
   and the Text & spacing preview divide the factor back out. Dialogs,
@@ -1913,7 +1915,7 @@ docs/PLAN.md §2.
   size that must hold (the bottom bar labels, big numbers, capped chip
   labels) is capped by the combined scale.
   Test: `AppTextScaleSettingTest` (unit: steps, default, only a step
-  read back), `AppTextScaleTest` (device: text 1.3× as tall at 130 %,
-  also in a dialog and never twice; lyrics unchanged),
-  `SettingsScreenTest` (device: the row after Text & spacing and its
-  sheet saving 130 %).
+  read back), `AppTextScaleTest` (device: at 130 % text is as tall as
+  on a phone with a 1.3× font size, also in a dialog and never twice;
+  lyrics unchanged), `SettingsScreenTest` (device: the row after Text &
+  spacing, and its sheet staying open while it saves 130 %).

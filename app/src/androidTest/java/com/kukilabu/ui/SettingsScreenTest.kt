@@ -86,7 +86,10 @@ class SettingsScreenTest {
         }
     }
 
-    /** Reading › App text size, just after Text & spacing: its sheet saves the step and the row shows it. */
+    /**
+     * Reading › App text size, just after Text & spacing: its sheet saves
+     * the step and stays open as the app's text grows, and the row shows it.
+     */
     @Test
     fun appTextSizeSheetSavesTheStep() {
         val before = settingsNow().appTextScalePercent
