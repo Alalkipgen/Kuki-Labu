@@ -389,6 +389,7 @@
     <string name="customizer_tab_lyrics">Lyrics</string>
     <string name="customizer_backdrop_blur_radius">Backdrop blur radius</string>
     <string name="customizer_blur_value">%1$d dp</string>
+    <string name="customizer_corner_value">%1$d dp</string>
     <string name="customizer_show_hymn_of_day">Show Hymn of the Day</string>
     <string name="customizer_show_continue_card">Show Continue card</string>
     <plurals name="customizer_lyrics_page_layout">
