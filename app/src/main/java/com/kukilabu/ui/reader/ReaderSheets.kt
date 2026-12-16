@@ -76,6 +76,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
+import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
@@ -166,6 +167,10 @@ internal fun ReadingSheet(
     onLineStep: (Int) -> Unit,
     onHeaderStyle: (LyricsHeaderStyle) -> Unit,
     onTheme: (UiStyle) -> Unit,
+    /** Set while "Customizations reset · Undo" shows under the themes; a new value restarts its timer. */
+    themeResetKey: Long?,
+    onUndoThemeReset: () -> Unit,
+    onThemeResetTimeout: () -> Unit,
     onBackground: (Int) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
     onRepeatChorus: (Boolean) -> Unit,
@@ -378,6 +383,15 @@ internal fun ReadingSheet(
                 ReaderTheme.entries.forEach { theme ->
                     ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }
                 }
+            }
+            if (themeResetKey != null) {
+                UndoSnackbar(
+                    message = stringResource(R.string.theme_customizations_reset),
+                    actionLabel = stringResource(R.string.undo),
+                    onAction = onUndoThemeReset,
+                    onTimeout = onThemeResetTimeout,
+                    key = themeResetKey,
+                )
             }
 
             val bgIndex = settings.readerBackground.coerceIn(0, ReaderBackgrounds.lastIndex)

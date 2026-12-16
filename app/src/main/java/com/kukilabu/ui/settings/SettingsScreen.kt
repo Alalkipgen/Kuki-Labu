@@ -86,6 +86,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.data.prefs.PresetUndo
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
@@ -698,52 +699,79 @@ fun UiStyleStudioScreen(
     onBack: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    // What the last pick reset, while "Customizations reset · Undo" shows.
+    var resetUndo by remember { mutableStateOf<PresetResetUndo?>(null) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Transparent)
-            .navigationBarsPadding(),
-    ) {
-        StudioTopBar(
-            title = stringResource(R.string.settings_theme),
-            onBack = onBack,
-        )
+    Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .fillMaxSize()
+                .background(Color.Transparent)
+                .navigationBarsPadding(),
         ) {
-            UiStyle.entries.chunked(2).forEach { pair ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    pair.forEach { preset ->
-                        UiStylePreviewCard(
-                            preset = preset,
-                            selected = settings.uiStyle == preset && settings.theme != ThemeChoice.DYNAMIC,
-                            onClick = {
-                                scope.launch {
-                                    container.settingsStore.selectPresetStyle(preset)
-                                    if (settings.theme == ThemeChoice.DYNAMIC) {
-                                        container.settingsStore.setTheme(ThemeChoice.SYSTEM)
+            StudioTopBar(
+                title = stringResource(R.string.settings_theme),
+                onBack = onBack,
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                UiStyle.entries.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        pair.forEach { preset ->
+                            UiStylePreviewCard(
+                                preset = preset,
+                                selected = settings.uiStyle == preset && settings.theme != ThemeChoice.DYNAMIC,
+                                onClick = {
+                                    scope.launch {
+                                        val wasDynamic = settings.theme == ThemeChoice.DYNAMIC
+                                        val undo = container.settingsStore.selectPresetStyle(preset)
+                                        if (wasDynamic) {
+                                            container.settingsStore.setTheme(ThemeChoice.SYSTEM)
+                                        }
+                                        if (undo != null) resetUndo = PresetResetUndo(undo, wasDynamic, System.nanoTime())
                                     }
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
+                                },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
+                Spacer(Modifier.height(12.dp))
             }
-            Spacer(Modifier.height(12.dp))
+        }
+        resetUndo?.let { pick ->
+            UndoSnackbar(
+                message = stringResource(R.string.theme_customizations_reset),
+                actionLabel = stringResource(R.string.undo),
+                onAction = {
+                    scope.launch {
+                        container.settingsStore.undoPresetPick(pick.undo)
+                        if (pick.wasDynamic) container.settingsStore.setTheme(ThemeChoice.DYNAMIC)
+                    }
+                    resetUndo = null
+                },
+                onTimeout = { resetUndo = null },
+                key = pick.id,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding(),
+            )
         }
     }
 }
+
+/** A preset pick's Undo: what the store replaced, and whether the theme followed the wallpaper before. */
+private class PresetResetUndo(val undo: PresetUndo, val wasDynamic: Boolean, val id: Long)
 
 @Composable
 private fun StudioTopBar(

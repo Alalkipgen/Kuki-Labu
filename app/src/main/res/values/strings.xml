@@ -109,6 +109,8 @@
     <string name="settings_reset_confirm_body">Every setting goes back to its default. Your favourites, setlists and history stay.</string>
     <string name="settings_reset_action">Reset</string>
     <string name="settings_reset_done">Settings reset</string>
+    <!-- Snackbar after picking another theme reset the Customizer's changes; Undo brings them back. -->
+    <string name="theme_customizations_reset">Customizations reset</string>
     <string name="settings_custom_size_title">Custom size</string>
     <string name="settings_custom_size_body">Enter any reader text size from %1$d to %2$d sp.</string>
     <string name="settings_custom_size_label">Size (%1$d–%2$d sp)</string>
