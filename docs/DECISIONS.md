@@ -1896,3 +1896,24 @@ docs/PLAN.md §2.
   other large tracks stay 48 dp bars), `SettingsScreenTest` (device:
   Apply saves both); `BookBarTest` still checks the default 48 dp on
   every screen.
+- **D-114 (2026-12-16)** Settings › Reading › **App text size**, just
+  after Text & spacing: **90 % · 100 % (default) · 115 % · 130 %**. It
+  multiplies the phone's own font size for every label, title, button
+  and list in the app, through the density the app draws with, so a
+  phone at a large font size still grows along its own (non-linear,
+  Android 14+) curve. The lyrics keep the size chosen in Text &
+  spacing: the lyric lines, the stanza gap, the header's title and
+  number that follow the lyric size, the reduced-motion scroll step
+  and the Text & spacing preview divide the factor back out. Dialogs,
+  sheets, menus and tooltips are windows of their own that start from
+  the phone's density, so each applies the factor again inside it
+  (applying it twice never scales twice). Reset to default clears it
+  to 100 %; a stored value that is not a step reads as 100 %. Layout
+  safety at 130 % rests on the existing 200 % font-scale rules: every
+  size that must hold (the bottom bar labels, big numbers, capped chip
+  labels) is capped by the combined scale.
+  Test: `AppTextScaleSettingTest` (unit: steps, default, only a step
+  read back), `AppTextScaleTest` (device: text 1.3× as tall at 130 %,
+  also in a dialog and never twice; lyrics unchanged),
+  `SettingsScreenTest` (device: the row after Text & spacing and its
+  sheet saving 130 %).

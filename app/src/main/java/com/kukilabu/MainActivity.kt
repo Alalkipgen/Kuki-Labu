@@ -108,6 +108,7 @@ class MainActivity : ComponentActivity() {
             systemDark = systemDark,
             fontPreset = settings.fontPreset,
             variantOverrides = settings.variantOverrides,
+            appTextScale = settings.appTextScalePercent / 100f,
         ) {
             ProvideAppHaptics(enabled = settings.hapticsEnabled) {
                 val canvas = LocalAppStyle.current.canvasBg

@@ -20,6 +20,9 @@ workflow refuses any other top section.
   bar (Library, Go to hymn number, Search, Saved) as one bar or a pill
   per book, with segments 48 dp (as before) or a compact 40 dp. Both
   stay when you switch theme presets.
+- **App text size:** Settings › Reading › App text size makes menus,
+  lists, buttons and titles 90 %, 100 % (as before), 115 % or 130 % of
+  your phone's font size. The lyrics keep their Text & spacing size.
 
 ### Fixed
 - **Glass sheets and dialogs:** iOS Aura Pastel and Sakura Blush sheets

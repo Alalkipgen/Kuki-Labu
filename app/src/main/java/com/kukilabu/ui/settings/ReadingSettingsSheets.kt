@@ -53,6 +53,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.fontFamilyFor
 import kotlin.math.roundToInt
+import com.kukilabu.ui.theme.lyricsSp
 
 /** The start delays offered, in seconds (0 = none). */
 internal val DelayOptions = listOf(0, 5, 10, 15)
@@ -114,8 +115,9 @@ internal fun TextSpacingSheet(
                     Text(
                         text = stringResource(R.string.settings_preview_text),
                         fontFamily = fontFamilyFor(font),
-                        fontSize = sizeDraft.sp,
-                        lineHeight = (sizeDraft * ReaderLineHeights[step]).sp,
+                        // The lyrics' own size, as on the lyrics page.
+                        fontSize = lyricsSp(sizeDraft.toFloat()),
+                        lineHeight = lyricsSp(sizeDraft * ReaderLineHeights[step]),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     if (showSolfa) {
@@ -206,6 +208,41 @@ internal fun TextSpacingSheet(
             },
             onDismiss = { typing = false },
         )
+    }
+}
+
+/**
+ * Settings › App text size: 90 %, 100 %, 115 % or 130 % of the phone's
+ * font size for menus, lists, buttons and titles, applied at once (this
+ * sheet grows with it). The lyrics keep their Text & spacing size.
+ */
+@Composable
+internal fun AppTextSizeSheet(
+    percent: Int,
+    onSelect: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_app_text_size)), onDismiss = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
+        ) {
+            StyledSegmentedTrack(
+                options = UserSettings.APP_TEXT_SCALES,
+                selected = percent,
+                labelOf = { stringResource(R.string.settings_app_text_size_value, it) },
+                onSelect = onSelect,
+                large = true,
+            )
+            SheetCaption(
+                text = stringResource(R.string.settings_app_text_size_caption),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp, bottom = 14.dp),
+            )
+        }
     }
 }
 

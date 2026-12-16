@@ -227,6 +227,7 @@ fun KukiLabuTheme(
     systemDark: Boolean = false,
     fontPreset: FontPreset = FontPreset.INTER,
     variantOverrides: UiVariantOverrides = UiVariantOverrides(),
+    appTextScale: Float = 1f,
     content: @Composable () -> Unit,
 ) {
     val withDynamic = baseStyleFor(uiStyle, choice, systemDark)
@@ -239,8 +240,11 @@ fun KukiLabuTheme(
         LocalAppStyle provides resolvedSpec,
         LocalAppIcons provides iconSet,
         LocalUiVariants provides variantOverrides,
+        LocalAppTextScale provides appTextScale,
     ) {
-        MaterialTheme(colorScheme = resolvedSpec.colors, typography = typography, content = content)
+        ProvideAppTextScale {
+            MaterialTheme(colorScheme = resolvedSpec.colors, typography = typography, content = content)
+        }
     }
 }
 
