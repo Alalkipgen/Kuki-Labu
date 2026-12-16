@@ -1,8 +1,11 @@
 name: CI
+# One run per pushed commit: work branches are checked by their pull
+# request, main after every merge (a push to a work branch with an open
+# pull request used to run everything twice).
 on:
   pull_request:
   push:
-    branches: [main, "work/**"]
+    branches: [main]
 # Read-only token: CI builds and tests, it never writes to the repository.
 permissions:
   contents: read
@@ -31,6 +34,10 @@ jobs:
       # Optional ChordPro chords must strip back to their exact lyric lines.
       - name: Chord rule (ChordPro fixture)
         run: python3 tool/test_chord_rule.py
+      # The ui-tests runner repeats a run only for an emulator crash or a
+      # hang, never for a failing test; proven with a fake Gradle and adb.
+      - name: Instrumented test runner rules
+        run: python3 tool/test_connected_tests.py
       # Every bundled font is subset to the Latin the app draws, has a
       # licence notice, and still has every letter the hymns and UI
       # strings use (see docs/HARNESS.md).
@@ -72,8 +79,10 @@ jobs:
     name: ui-tests (${{ matrix.api-level }})
     runs-on: ubuntu-latest
     # A full run takes about 5 min; a test stuck waiting for idle would
-    # otherwise hold the job for GitHub's 6 h default (D-62).
-    timeout-minutes: 30
+    # otherwise hold the job for GitHub's 6 h default (D-62). The runner
+    # stops a run after 15 min and may repeat it once, so the job allows
+    # two limited runs plus booting the emulator again.
+    timeout-minutes: 50
     strategy:
       matrix:
         api-level: [24, 36]
@@ -113,7 +122,8 @@ jobs:
           arch: x86_64
           emulator-options: ${{ env.EMULATOR_OPTIONS }}
           # Repeats the run once only when the emulator crashed or went
-          # offline mid-run, never for a failing test (docs/HARNESS.md).
+          # offline mid-run, or the run hung past its time limit; never
+          # for a failing test (docs/HARNESS.md).
           script: tool/connected_tests.sh
       # A red ui-tests job must say which test failed and why: the
       # Gradle log alone only reports "there were failing tests".

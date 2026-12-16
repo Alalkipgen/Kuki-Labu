@@ -92,7 +92,9 @@ only they reference.
 1. `validate_data.py`
 2. Release rule on a mixed fixture (`tool/test_release_rule.py`),
    including the D-28 `packMode`/`contentHash` checks, then the
-   chord rule fixture (`tool/test_chord_rule.py`, D-64)
+   chord rule fixture (`tool/test_chord_rule.py`, D-64), then the
+   instrumented test runner's rules with a fake Gradle and adb
+   (`tool/test_connected_tests.py`, D-119)
 3. Bundled fonts: `tool/subset_fonts.py --check` (fontTools pinned,
    in a venv; D-55)
 4. `./gradlew lint test assembleDebug packReleaseHymns` (the wrapper,
@@ -104,7 +106,15 @@ only they reference.
 6. `ui-tests` matrix (API 24, API 36; `google_apis` + `x86_64`):
    `./gradlew connectedDebugAndroidTest` — runs the instrumented suite
    in §1 (armed 2026-12-02; before that the suite was empty and
-   these jobs passed vacuously); each job stops after 30 min (D-62)
+   these jobs passed vacuously), through `tool/connected_tests.sh`.
+   A run that gets no result within 15 min is stopped, the test it
+   was on is named from the emulator log, and the run is repeated
+   once; a second hang is red with that name (D-119). A run lost to an
+   emulator crash is also repeated once; a failing test never is. Each
+   job stops after 50 min (D-62, D-119)
+
+One run per pushed commit: a work branch is checked by its pull
+request only, main after every merge (D-119).
 
 **release.yml** (tag `vMAJOR.MINOR.PATCH` only; D-29): tag → version
 name and code (MAJOR*10000 + MINOR*100 + PATCH) → top CHANGELOG
@@ -188,6 +198,7 @@ the index; AGENTS.md carries the short form.
 | — | (Infra, run for `8dcac17`) | `ui-tests (24)` failed inside the emulator-runner step while installing the Android Emulator SDK package ("Error reading Zip content from a SeekableByteChannel") — the emulator never booted, Gradle never ran, zero tests executed. A job that dies before the Gradle step is an infra flake, not a test result: check where the job failed before touching code. The #9 fix's on-device verification rides the next full run | This table |
 | — | (Flake, API 24) `LibraryReaderSmokeTest` failed on its Back key: "Injecting to another application requires INJECT_EVENTS permission" while the sheet's window was still taking focus | A key injected during a window focus change can be refused on old emulators — retry it briefly instead of failing the run | `pressBack()` in `LibraryReaderSmokeTest.kt` |
 | — | (Flake, API 24) `ui-tests (24)` went red mid-run with "Test run failed to complete. Expected 124 tests, received 43. System has crashed." after "Can't find service: package" — the emulator's system server died; the test that was running (`LibraryReaderSmokeTest`, once `SettingsScreenTest`) was not at fault; once on API 36 the emulator dropped off adb mid-run ("adb: device offline", `SettingsScreenTest` running, no app crash in logcat) | When the emulator itself crashes or goes offline, wait for it to come back and run the instrumented tests once more; a test that fails on its own is never retried. An emulator that dropped off adb did not return within 5 minutes (run for `bc946ce`, `SettingsScreenTest` running again), so after a minute it is booted again from the same AVD. API 36 then died on 6 of 8 runs, always on screens full of blurred glass (`SettingsScreenTest`'s Customizer and Theme grid tests; "device 'emulator-5554' not found"): a vanished emulator also counts as a crash. `-feature -Vulkan` did not help (run for `b3f6564`: the emulator segfaulted on the same Customizer test twice, and the repeat failed on favourites left by the first run because Gradle could not uninstall the app from the offline emulator): the API 36 emulator now draws with `-gpu lavapipe` (Mesa) instead of the deprecated SwiftShader mode, the repeat uninstalls the app first, and the warning names the host CPU. API 24 stays on SwiftShader: on lavapipe it hung twice with no output until the 30-minute timeout (runs for `770a687` and PR #137) | `tool/connected_tests.sh`, called by `ci.yml` |
+| — | (Flake, API 24) `ui-tests (24)` sat in its test step with no output until the job's 30-minute timeout or a cancel (runs for `770a687`, PR #137, PR #152's push run) while the same commit passed elsewhere — the job ended with no test named and no result | A run gets a time limit (15 min, about three times a normal run); when it runs out the run is stopped, the last test the emulator log says started is named, and the run is repeated once; a second hang is red with the name. The rule is proven without an emulator by `tool/test_connected_tests.py` (D-119) | `tool/connected_tests.sh`, `ci.yml` |
 
 ## 7. Definition of done (per task)
 

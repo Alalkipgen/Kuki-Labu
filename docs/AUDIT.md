@@ -292,7 +292,7 @@ tick). Items already routed here from Step 1 are named in brackets.
 | W2 | UI writes (`ui/settings`, `ui/reader`, `ui/setlists`, `ui/favourites`, `ui/search`) [G7, V8] | P2 | User writes ran in composable scopes with no error handling: a storage error (full disk) crashed the app, and leaving the screen right after a tap could cancel the write | `AppContainer.write`: process scope on `Main.immediate` (writes keep their order), errors logged; every fire-and-forget write uses it (41: the Settings, Reader and Setlists screens and the Favourites, Reader and Search ViewModels, whose scope also ends with the screen); `AppWritesTest` (device). Launches that need a result on screen (Reset's Undo, new / imported setlist, Play, Customizer Apply then back) stay in the screen scope — #149 |
 | B1 | `data/db/HymnDb.kt` | P2 | No migration path and no fallback: a future version bump without a migration would crash at open | `HymnDb.open` with `fallbackToDestructiveMigration(dropAllTables = true)` — safe because an empty table re-imports at start; user.db keeps strict migrations; `HymnDbFallbackTest` (device) — #149 |
 | F1 | `.github/workflows/ci.yml` | P2 | No `permissions:` block: the job token had the repository's default scope | `contents: read`; `concurrency` cancels a superseded run on the same branch (never on main) — #149 |
-| F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | Owner question (below) |
+| F2 | `.github/workflows/ci.yml` triggers | P3 | `push` on `work/**` plus `pull_request` runs every PR push twice (double emulator time; a flaky emulator download in one copy turns the PR red) | `push` on main only; PRs run once (D-119) — #153 |
 | F3 | `.github/workflows/test-release-build.yml` | P3 | Disabled in the repository settings and obsolete by its own comment, yet it reads the release keystore secrets with tag-pinned actions and no `permissions:` block | Deleted at the owner's request (D-118) — #152 |
 | D1 | `domain/*` | — | Pure Kotlin (no Android imports); every file has a JVM test | No change; user text in domain code is G6 / U1 |
 | B2 | `data/db/UserDb.kt` | — | Migrations 1→2→3 checked against exported schemas (`UserDbMigrationTest`), no destructive fallback | No change (right for user data) |
@@ -363,10 +363,9 @@ claim names its file or number so it can be checked):
   size 130 % = 260 %; Compose scales linearly above 200 %, so a 32 sp
   heading draws at ~83 dp. Cap the product at 200 %, or keep it
   uncapped?
-- **A hung instrumented run.** API 24 runs sometimes stop producing
-  output until the job's 30-minute timeout (seen with both renderers).
-  Stop a run after a time limit, name the last test started, and run
-  once more — or only name the test and stay red?
+- ~~**A hung instrumented run.**~~ Answered 2026-12-17: stop the run
+  after a time limit (15 min), name the last test started, run once
+  more; red with the test's name if it hangs again (D-119) — #153.
 - ~~**Local Android SDK.**~~ Answered 2026-12-17: the owner asked for
   the JDK and Android SDK to be installed; local Gradle runs first, CI
   stays the merge gate.
@@ -375,8 +374,6 @@ claim names its file or number so it can be checked):
   before a dark style appears. Add a dark launch background in
   `values-night` (and `values-night-v31` for the system splash), or
   keep the brand sky everywhere?
-- **CI runs twice per PR push (F2).** `ci.yml` runs on `push` to
-  `work/**` and on `pull_request`, so each push to an open PR runs the
-  full job (two emulators) twice; a flaky emulator download in either
-  copy turns the PR red. Drop `work/**` from `push` (PRs still run, and
-  main still runs on push), or keep both?
+- ~~**CI runs twice per PR push (F2).**~~ Answered 2026-12-17: drop
+  `work/**` from `push`; PRs run once, main still runs on push
+  (D-119) — #153.
