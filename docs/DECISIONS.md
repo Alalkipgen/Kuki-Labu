@@ -1597,3 +1597,22 @@ docs/PLAN.md §2.
   Test: `SettingsScreenTest` (device) checks the "Custom" pill; the
   contrast tests give the table, `ReaderLayoutColorsTest` now prints
   its lowest ratio.
+- **D-95 (2026-12-16)** The Hymn of the Day card's text reads on
+  glass, and the contrast tests measure glass as it is painted. On a
+  glass theme, or with the Liquid Glass card style, the blur shows the
+  theme's frosted tint and ignores the hero gradient the hero's colours
+  were chosen for: Sakura Blush's white title sat at 1.05:1, and with
+  the Liquid Glass card style M3 Expressive, Nothing Swiss, Bento
+  Vibrant and Minimal Mono were at 1.00–1.02:1. The card stays frosted;
+  each of its title, subtitle and arrow keeps the hero colour while it
+  reads 4.5:1 on the frosted tint and every sheen stop, else it takes
+  the theme's text colour (the arrow: the accent button). Liquid Glass
+  keeps its own colours. The tab dock is measured the same way, so
+  Sakura Blush's selected tab moves from `#B21757` to `#A81552`
+  (4.39:1 on its frosted dock, now 4.7:1). The custom-theme review
+  plan's step list is in PLAN.md (Phase 3 — Theme standard layer); the
+  presets' own hero gradients that miss 4.5:1 at one end are an open
+  question there.
+  Test: `CustomThemeRegressionTest` checks the hero on every preset,
+  accent and card style on the painted surface; `ContrastTest` checks
+  the tab labels on the painted dock.

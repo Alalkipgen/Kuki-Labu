@@ -83,6 +83,8 @@ import com.kukilabu.ui.theme.LocalUiVariants
 import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.heroInk
+import com.kukilabu.ui.theme.heroInkOnGlass
 import com.kukilabu.ui.theme.panelSegment
 import com.kukilabu.ui.theme.panelSegmentShape
 import com.kukilabu.ui.theme.styleCardShape
@@ -548,6 +550,8 @@ private fun DailyHymnHeroCard(
 ) {
     val style = LocalAppStyle.current
     val shape = styleCardShape(style, style.heroRadius)
+    // On glass the blur hides the hero gradient; its text keeps a colour that reads on the frosted tint.
+    val ink = remember(style) { if (style.surfaceKind == SurfaceKind.GLASS) style.heroInkOnGlass() else style.heroInk() }
     val microLabel = if (style.badgeMonospace) {
         "${hymn.number.toString().padStart(3, '0')} · DAILY HYMN"
     } else {
@@ -644,7 +648,7 @@ private fun DailyHymnHeroCard(
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 0.9.sp,
                                 fontFamily = if (style.badgeMonospace) FontFamily.Monospace else null,
-                                color = style.heroSubtitle,
+                                color = ink.subtitle,
                                 maxLines = 1,
                             )
                         }
@@ -653,7 +657,7 @@ private fun DailyHymnHeroCard(
                             text = TitleCase.display(hymn.title),
                             fontSize = 14.5.sp,
                             fontWeight = if (style.surfaceKind == SurfaceKind.BRUTAL) FontWeight.Black else FontWeight.SemiBold,
-                            color = style.heroTitle,
+                            color = ink.title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -663,13 +667,13 @@ private fun DailyHymnHeroCard(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(if (style.surfaceKind == SurfaceKind.BRUTAL) RoundedCornerShape(6.dp) else CircleShape)
-                            .background(style.heroArrowBg),
+                            .background(ink.arrowBg),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = LocalAppIcons.current.arrowForward,
                             contentDescription = null,
-                            tint = style.heroArrowTint,
+                            tint = ink.arrowTint,
                             modifier = Modifier.size(18.dp),
                         )
                     }

@@ -383,7 +383,9 @@ stay on screen (D-63).
 elders); other text and accents ≥ 4.5:1. `ContrastTest` (JVM, runs in
 CI with `./gradlew test`) measures every theme preset with the WCAG
 relative-luminance formula, translucent tokens composited over what
-they sit on (D-57). Lowest ratio of each pair across all 20 presets
+they sit on (D-57); glass is measured as painted, the frosted tint
+and each sheen stop over the canvas, because the blur ignores a
+surface's fill (D-95). Lowest ratio of each pair across all 20 presets
 and the five lyrics-page backgrounds; the rows from "Chosen card
 border" down are the Customizer's choices, measured on every preset,
 accent, card style and badge style by `CustomThemeRegressionTest` and
@@ -397,7 +399,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Primary on the page / on a card | 4.67 / 4.68:1 | ≥ 4.5:1 | ✓ |
 | Label on primary (`onPrimary`) | 5.05:1 | ≥ 4.5:1 | ✓ |
 | Active / inactive pill label | 4.70 / 6.49:1 | ≥ 4.5:1 | ✓ |
-| Active / inactive tab label | 4.60 / 4.55:1 | ≥ 4.5:1 | ✓ |
+| Active / inactive tab label | 4.55 / 4.55:1 | ≥ 4.5:1 | ✓ |
 | Badge label | 4.68:1 | ≥ 4.5:1 | ✓ |
 | Accent / meta on a chosen page background | 5.57 / 4.70:1 | ≥ 4.5:1 | ✓ |
 | Collapsed lyrics-bar title on its pill, every page | 9.64:1 | ≥ 4.5:1 | ✓ |
@@ -408,6 +410,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Hymn number badge, every badge style and accent | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Verse badge number, every lyrics layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Slider thumb dot on its track | 3.01:1 | ≥ 3:1 | ✓ |
+| Hymn of the Day title / subtitle / arrow on glass, every preset, accent and card style | 10.16 / 4.51 / 5.50:1 | ≥ 4.5:1 | ✓ |
 
 A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment
