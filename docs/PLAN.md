@@ -455,7 +455,7 @@ folder. One branch per step, in this order.
 - [x] Sign in with Google for the Drive app folder (AuthorizationClient)
 - [x] One sync: merge with the base, write the phone, upload, deleted cloud copy, newer-app file, starting over on a race
 - [x] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
-- [ ] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
+- [x] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
 - [ ] Privacy policy page; two-phone test; release
 - [ ] Owner: Google Cloud project, Drive API, consent screen in production, Android clients for the release and Test APK keys
 

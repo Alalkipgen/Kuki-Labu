@@ -126,7 +126,8 @@ private val CollapseAfter = 56.dp
 private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
- * Settings: a live Preview of the reading text, then Appearance (Theme ·
+ * Settings: the Sync group's Account card (Drive sync), a live Preview
+ * of the reading text, then Appearance (Theme ·
  * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
  * Keep screen on · Show sol-fa) and App (Check for updates › · About ›) groups, and
  * "Reset to default" as a red text button at the very bottom behind a
@@ -213,6 +214,9 @@ fun SettingsScreen(
         ) {
             ScreenTitle(stringResource(R.string.settings_title))
             Column(Modifier.padding(horizontal = 14.dp)) {
+                GroupLabel(stringResource(R.string.settings_group_sync))
+                AccountCard(container, onNote = { note(BackupNote.Message(it)) })
+
                 GroupLabel(stringResource(R.string.settings_group_appearance))
                 StyledCard {
                     SettingsRow(
@@ -465,8 +469,9 @@ fun SettingsScreen(
     }
 }
 
-/** What saving or restoring a backup file said, shown in a snackbar. */
+/** What saving or restoring a backup file, or the Account card, said, shown in a snackbar. */
 private sealed interface BackupNote {
+    data class Message(val text: String) : BackupNote
     data object Saved : BackupNote
     data object SaveFailed : BackupNote
     data class Restored(val restored: Backup.Restored) : BackupNote
@@ -479,6 +484,7 @@ private sealed interface BackupNote {
 
 @Composable
 private fun backupNoteText(note: BackupNote): String = when (note) {
+    is BackupNote.Message -> note.text
     BackupNote.Saved -> stringResource(R.string.backup_saved)
     BackupNote.SaveFailed -> stringResource(R.string.backup_save_failed)
     BackupNote.RestoreFailed -> stringResource(R.string.backup_restore_failed)

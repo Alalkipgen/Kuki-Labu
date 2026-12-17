@@ -197,6 +197,11 @@ opens and the last sync is over 15 minutes old, and daily;
 `DriveSyncWorker` runs `DriveSync` once there is internet and retries
 with back-off. The Account card's "Syncing" / "Waiting" comes from
 the work's state (`WorkSyncScheduler.activity`).
+The UI is Settings' Account card (`ui/settings/AccountCard`, D-148), at
+the top of Settings: `AccountStatus.of` turns the account state and the
+work's state into what the card shows; the card runs `SyncSignIn`
+(Google's screen through an activity-result launcher), the Merge or
+Replace question, Sync now, Sign out and Delete cloud backup.
 
 ## 5. Search pipeline
 
