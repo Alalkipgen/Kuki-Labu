@@ -1,8 +1,10 @@
 package com.kukilabu.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
@@ -11,6 +13,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
+import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -39,12 +42,17 @@ data class EntryKeyRow(
     val number: Int,
 )
 
-/** A named setlist (docs/PLAN.md §5.2); entries live in their own table. */
-@Entity(tableName = "setlists")
+/**
+ * A named setlist (docs/PLAN.md §5.2); entries live in their own table.
+ * [syncId] names it on every phone of the reader's (Drive sync), where
+ * [id] is this phone's own; a new setlist gets a fresh one.
+ */
+@Entity(tableName = "setlists", indices = [Index(value = ["syncId"], unique = true)])
 data class SetlistEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val createdAt: Long,
+    @ColumnInfo(defaultValue = "") val syncId: String = UUID.randomUUID().toString(),
 )
 
 /**
@@ -151,6 +159,12 @@ interface UserDao {
     @Query("SELECT * FROM setlists ORDER BY createdAt")
     suspend fun setlistsList(): List<SetlistEntity>
 
+    @Query("SELECT * FROM setlists WHERE syncId = :syncId")
+    suspend fun setlistBySyncId(syncId: String): SetlistEntity?
+
+    @Query("SELECT * FROM setlist_entries ORDER BY setlistId, position")
+    suspend fun allSetlistEntries(): List<SetlistEntryEntity>
+
     @Query("SELECT position FROM setlist_entries WHERE setlistId = :setlistId ORDER BY position")
     suspend fun positionsInSetlist(setlistId: Long): List<Int>
 
@@ -194,7 +208,7 @@ interface UserDao {
         SetlistEntryEntity::class,
         UserChordsEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class UserDb : RoomDatabase() {
@@ -248,6 +262,19 @@ abstract class UserDb : RoomDatabase() {
                         "(bookId TEXT NOT NULL, number INTEGER NOT NULL, chordPro TEXT NOT NULL, " +
                         "updatedAt INTEGER NOT NULL, PRIMARY KEY(bookId, number))"
                 )
+            }
+        }
+
+        /**
+         * Version 5 gives every setlist the ID its copies on the reader's
+         * other phones share (Drive sync); existing rows keep everything
+         * else and each gets its own random ID.
+         */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL("ALTER TABLE setlists ADD COLUMN syncId TEXT NOT NULL DEFAULT ''")
+                connection.execSQL("UPDATE setlists SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
+                connection.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_setlists_syncId ON setlists (syncId)")
             }
         }
     }
