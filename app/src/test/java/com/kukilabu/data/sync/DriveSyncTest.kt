@@ -320,6 +320,17 @@ class DriveSyncTest {
         assertEquals(5_000_000L, a.store.current().lastSyncAt)
     }
 
+    @Test fun `the phone has changes to send until they are synced`() = runBlocking {
+        val a = Device("a", 1)
+        assertEquals(false, a.sync.phoneChanged())
+        a.signIn()
+        assertEquals(true, a.sync.phoneChanged())
+        a.sync.run()
+        assertEquals(false, a.sync.phoneChanged())
+        a.phone.rows = a.phone.rows.copy(favourites = a.phone.rows.favourites + fav(2))
+        assertEquals(true, a.sync.phoneChanged())
+    }
+
     @Test fun `signed out, nothing happens`() = runBlocking {
         val a = Device("a", 1)
         assertEquals(Outcome.NotSignedIn, a.sync.run())

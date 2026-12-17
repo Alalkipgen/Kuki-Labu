@@ -2534,3 +2534,28 @@ docs/PLAN.md §2.
   writing mid-sync, the reader editing mid-sync, token renewal and
   reconnect, offline and full Drive, replace, damaged base, Drive's
   clock.
+- **D-147 (2026-12-17)** Drive sync runs in the background through
+  WorkManager (`work-runtime` 2.12.0, min SDK 24 like the app; the
+  second new dependency of Drive sync, D-141): it waits for a
+  connection, retries with back-off and survives the app being closed,
+  which a coroutine in the app cannot. Only while signed in — signed
+  out, nothing is scheduled and the daily run cancels itself. When
+  (`SyncTriggers`): at sign-in and on Sync now (replacing a waiting or
+  running sync); when the reader leaves the app (the activity stops,
+  not for a rotation) and the phone changed something since its last
+  sync (`DriveSync.phoneChanged`: the three-way merge against the base
+  would upload); when the app opens and the last sync is 15 minutes
+  old or more, to bring in the other phones' changes; and about once a
+  day. These keep a sync already waiting or running. The automatic
+  ones hold off while the reader must act — sign in again or update
+  the app — and Sync now still tries. Every run needs a connection;
+  no connection, a busy Drive or rows that kept changing retry with
+  exponential back-off from 30 s, up to 8 tries, after which the next
+  trigger tries again. No expedited work: below Android 12 it would
+  need a foreground notification. The Account card reads Syncing
+  (a run under way) and Waiting (asked for, not yet run) from the
+  work's state. Tests: `SyncTriggersTest` (nothing while signed out;
+  opening after 15 minutes; leaving only with changes; holding off for
+  Reconnect and Update app; sign-in and sign-out; the card's activity
+  from the work's state), `DriveSyncTest` (changes to send until
+  synced).
