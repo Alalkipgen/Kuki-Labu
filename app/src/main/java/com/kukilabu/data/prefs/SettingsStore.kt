@@ -16,6 +16,8 @@ import com.kukilabu.domain.CollectionsCodec
 import com.kukilabu.domain.RecentSearches
 import com.kukilabu.domain.SavedCustomTheme
 import com.kukilabu.domain.SongCollection
+import com.kukilabu.domain.SyncFile
+import com.kukilabu.domain.SyncMerge
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
 import java.io.IOException
@@ -532,6 +534,27 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setAutoScrollDelaySec(seconds: Int) =
         context.dataStore.edit { it[Keys.autoScrollDelaySec] = AutoScrollMath.clampDelaySec(seconds) }
+
+    /** Per-hymn auto-scroll times as the Drive sync file holds them. */
+    suspend fun syncAutoScroll(): List<SyncFile.AutoScroll> =
+        SyncFile.autoScrollRows(AutoScrollMath.parsePerSongDurations(prefs.first()[Keys.perSongAutoScroll]))
+
+    /**
+     * Writes a sync's per-hymn time [changes] (domain/SyncMerge.perSongAfter),
+     * unless the times are no longer what [read] held: then nothing is
+     * written, and false says to sync again.
+     */
+    suspend fun applySyncAutoScroll(read: List<SyncFile.AutoScroll>, changes: SyncMerge.PhoneChanges): Boolean {
+        var applied = false
+        context.dataStore.edit { p ->
+            val phone = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll])
+            val was = SyncFile.clean(SyncFile.of(autoScroll = read)).autoScroll
+            if (SyncFile.clean(SyncFile.of(autoScroll = SyncFile.autoScrollRows(phone))).autoScroll != was) return@edit
+            p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(SyncMerge.perSongAfter(phone, changes))
+            applied = true
+        }
+        return applied
+    }
 
     suspend fun setSongAutoScrollSec(bookId: String, number: Int, seconds: Int) =
         context.dataStore.edit { p ->

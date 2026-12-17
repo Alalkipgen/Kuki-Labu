@@ -130,6 +130,13 @@ object SyncFile {
             .sortedWith(compareBy({ it.book }, { it.number })),
     )
 
+    /** Per-hymn auto-scroll times as the settings keep them (`book:number` → seconds), as the file's rows. */
+    fun autoScrollRows(perSong: Map<String, Int>): List<AutoScroll> = perSong.mapNotNull { (song, seconds) ->
+        val book = song.substringBeforeLast(':', missingDelimiterValue = "")
+        val number = song.substringAfterLast(':').toIntOrNull()
+        if (number == null || !usable(book, number)) null else AutoScroll(book, number, seconds)
+    }
+
     val Favourite.key get() = EntryKey(book, number)
     val Chords.key get() = EntryKey(book, number)
     val AutoScroll.key get() = EntryKey(book, number)

@@ -28,6 +28,8 @@ import com.kukilabu.domain.SearchRank
 import com.kukilabu.domain.SetlistOrder
 import com.kukilabu.domain.SetlistShare
 import com.kukilabu.domain.Snippet
+import com.kukilabu.domain.SyncFile
+import com.kukilabu.domain.SyncMerge
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.EntryRow
@@ -469,6 +471,53 @@ class HymnRepository(
             setlists = newSetlists.size,
             chords = newChords.size,
         )
+    }
+
+    // ---- Drive sync (domain/SyncMerge): the phone's rows out, a merge's changes in ----
+
+    /** Favourites, setlists and chords as the sync file holds them; per-hymn times live in the settings. */
+    suspend fun syncRows(): SyncFile.Contents {
+        val dao = userDb.user()
+        val entries = dao.allSetlistEntries().groupBy { it.setlistId }
+        return SyncFile.of(
+            favourites = dao.allFavourites().map { SyncFile.Favourite(it.bookId, it.number, it.addedAt) },
+            setlists = dao.setlistsList().map { s ->
+                SyncFile.Setlist(s.syncId, s.name, s.createdAt, entries[s.id].orEmpty().map { Backup.Entry(it.bookId, it.number) })
+            },
+            chords = dao.allUserChords().map { SyncFile.Chords(it.bookId, it.number, it.chordPro, it.updatedAt) },
+        )
+    }
+
+    /**
+     * Writes a sync's [changes] in one transaction, unless the rows are no
+     * longer what [read] held (the reader changed something while the sync
+     * was out): then nothing is written, and false says to sync again.
+     * A setlist is found by its shared ID; its hymns are written in order.
+     */
+    suspend fun applySyncChanges(read: SyncFile.Contents, changes: SyncMerge.PhoneChanges): Boolean = userTransaction {
+        val was = SyncFile.clean(read)
+        val now = SyncFile.clean(syncRows())
+        if (now.favourites != was.favourites || now.setlists != was.setlists || now.chords != was.chords) {
+            return@userTransaction false
+        }
+        val dao = userDb.user()
+        changes.favouritesRemoved.forEach { dao.removeFavourite(it.bookId, it.number) }
+        dao.restoreFavourites(changes.favouritesAdded.map { FavouriteEntity(it.book, it.number, it.addedAt) })
+        changes.setlistsRemoved.forEach { syncId ->
+            dao.setlistBySyncId(syncId)?.let {
+                dao.clearSetlistEntries(it.id)
+                dao.deleteSetlist(it.id)
+            }
+        }
+        changes.setlistsSaved.forEach { s ->
+            val id = dao.setlistBySyncId(s.id)?.also { dao.renameSetlist(it.id, s.name) }?.id
+                ?: dao.createSetlist(SetlistEntity(name = s.name, createdAt = s.createdAt, syncId = s.id))
+            dao.clearSetlistEntries(id)
+            s.entries.forEachIndexed { position, e -> dao.addSetlistEntry(SetlistEntryEntity(id, e.book, e.number, position)) }
+        }
+        changes.chordsRemoved.forEach { dao.removeUserChords(it.bookId, it.number) }
+        changes.chordsSaved.forEach { dao.saveUserChords(UserChordsEntity(it.book, it.number, it.chordPro, it.updatedAt)) }
+        true
     }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----

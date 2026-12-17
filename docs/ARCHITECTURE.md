@@ -119,8 +119,9 @@ user database is the opposite: content updates never touch it (D-12).
   text ID, and the app had never been released, so no user data
   existed to preserve. That excuse expires at v1.0 — from then on,
   migrations preserve data and are tested (docs/HARNESS.md).
-  Migration 2→3 only adds the setlist tables, and 3→4 only
-  `user_chords`.
+  Migration 2→3 only adds the setlist tables, 3→4 only
+  `user_chords`, and 4→5 only `setlists.syncId`, the ID a setlist
+  shares across the reader's phones (Drive sync).
 
 Both databases set `exportSchema = true`; CI uploads the generated
 schemas as an artifact (committing them is a standing task).
@@ -158,6 +159,11 @@ file to write and only the rows that change on the phone. The file is
 bounded and cleaned like a backup file, and the phone's rows go
 through the same cleaning, so a row the file cannot carry is never
 removed from the phone.
+`data/SyncRows` is the phone's side: it reads the rows
+(`HymnRepository.syncRows`, `SettingsStore.syncAutoScroll`) and writes
+a merge's changes back in one user-db transaction and one settings
+edit, each refusing when the rows changed since the read, so a change
+the reader makes mid-sync is never overwritten.
 
 ## 5. Search pipeline
 
