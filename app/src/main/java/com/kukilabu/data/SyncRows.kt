@@ -1,6 +1,7 @@
 package com.kukilabu.data
 
 import com.kukilabu.data.prefs.SettingsStore
+import com.kukilabu.data.sync.DriveSync
 import com.kukilabu.domain.SyncFile
 import com.kukilabu.domain.SyncMerge
 
@@ -13,8 +14,8 @@ import com.kukilabu.domain.SyncMerge
 class SyncRows(
     private val repository: HymnRepository,
     private val settingsStore: SettingsStore,
-) {
-    suspend fun read(): SyncFile.Contents =
+) : DriveSync.Phone {
+    override suspend fun read(): SyncFile.Contents =
         repository.syncRows().copy(autoScroll = settingsStore.syncAutoScroll())
 
     /**
@@ -22,7 +23,7 @@ class SyncRows(
      * changed something in between: the rest is not written, and the sync
      * starts again from a fresh [read], which then holds what was written.
      */
-    suspend fun write(read: SyncFile.Contents, changes: SyncMerge.PhoneChanges): Boolean {
+    override suspend fun write(read: SyncFile.Contents, changes: SyncMerge.PhoneChanges): Boolean {
         if (changes.isEmpty) return true
         return repository.applySyncChanges(read, changes) &&
             settingsStore.applySyncAutoScroll(read.autoScroll, changes)

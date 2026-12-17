@@ -181,6 +181,15 @@ backup leaves out, with how the next sync starts: usual (with the
 agreed copy), merge, or replace — the last two after a switch of
 account, when the phone still holds the other account's rows and the
 reader is asked.
+`data/sync/DriveSync` runs one sync (D-146): list the sync files
+(Drive's clock from the reply stamps the changes), download unless the
+file is the version the base came from, merge with the base kept per
+account by `SyncBaseStore` (`files/sync/`, outside Android backup),
+write the phone's changes, list again and upload only if Drive did not
+change meanwhile, then save the base. A race or a mid-sync edit starts
+it over; two files made at once are merged into the oldest. A deleted
+cloud copy (a marker file) signs the other phones out, unless the
+reader just signed in again; a newer app's file stops it untouched.
 
 ## 5. Search pipeline
 
