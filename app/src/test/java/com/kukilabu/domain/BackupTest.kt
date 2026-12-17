@@ -103,6 +103,14 @@ class BackupTest {
     }
 
     @Test
+    fun countsSayWhatAFileHolds() {
+        val counts = Backup.countsOf(full)
+        assertEquals(Backup.Restored(favourites = 1, history = 1, setlists = 1, chords = 1, settings = 2), counts)
+        assertTrue(!counts.noRows)
+        assertTrue(Backup.Restored(settings = 3).noRows)
+    }
+
+    @Test
     fun theFileIsNamedByDate() {
         assertEquals("Kuki-Labu backup 2026-12-17.json", Backup.fileName("2026-12-17"))
     }

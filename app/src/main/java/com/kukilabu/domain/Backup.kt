@@ -57,13 +57,25 @@ object Backup {
         val settings: Map<String, JsonPrimitive> = emptyMap(),
     )
 
-    /** What a restore added, for the message that follows it. */
+    /** What a restore added, for the message that follows it; also what a file holds, before restoring it. */
     data class Restored(
         val favourites: Int = 0,
         val history: Int = 0,
         val setlists: Int = 0,
         val chords: Int = 0,
         val settings: Int = 0,
+    ) {
+        /** Nothing but settings: no favourite, hymn viewed, setlist or chord sheet. */
+        val noRows: Boolean get() = favourites == 0 && history == 0 && setlists == 0 && chords == 0
+    }
+
+    /** What [contents] holds, for "Restore this backup?". */
+    fun countsOf(contents: Contents) = Restored(
+        favourites = contents.favourites.size,
+        history = contents.history.size,
+        setlists = contents.setlists.size,
+        chords = contents.chords.size,
+        settings = contents.settings.size,
     )
 
     /** What reading a file gave. */

@@ -30,10 +30,13 @@ class UserBackup(
         Backup.Decoded.NotABackup -> Outcome.NotABackup
         Backup.Decoded.TooNew -> Outcome.TooNew
         Backup.Decoded.TooLarge -> Outcome.TooLarge
-        is Backup.Decoded.Ok -> {
-            val restored = repository.restoreRows(decoded.contents)
-            val settings = settingsStore.restoreBackupValues(Backup.settingValues(decoded.contents.settings))
-            Outcome.Done(restored.copy(settings = settings))
-        }
+        is Backup.Decoded.Ok -> Outcome.Done(restore(decoded.contents))
+    }
+
+    /** Restores a file already read with [Backup.parse]: what it added. */
+    suspend fun restore(contents: Backup.Contents): Backup.Restored {
+        val restored = repository.restoreRows(contents)
+        val settings = settingsStore.restoreBackupValues(Backup.settingValues(contents.settings))
+        return restored.copy(settings = settings)
     }
 }

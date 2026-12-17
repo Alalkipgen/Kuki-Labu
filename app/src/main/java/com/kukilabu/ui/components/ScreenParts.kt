@@ -317,14 +317,15 @@ fun ShowAllButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 
 /**
  * A short-lived dark bar with an Undo action ("Recent searches cleared ·
- * Undo"), above the dock. It hides itself after about four seconds
- * (longer when the accessibility service asks for more time) and is
- * announced politely by TalkBack. [key] restarts the timer.
+ * Undo"), above the dock, or a message alone when [actionLabel] is null
+ * ("Backup saved"). It hides itself after about four seconds (longer
+ * when the accessibility service asks for more time) and is announced
+ * politely by TalkBack. [key] restarts the timer.
  */
 @Composable
 fun UndoSnackbar(
     message: String,
-    actionLabel: String,
+    actionLabel: String?,
     onAction: () -> Unit,
     onTimeout: () -> Unit,
     modifier: Modifier = Modifier,
@@ -338,7 +339,7 @@ fun UndoSnackbar(
             4_200L,
             containsIcons = false,
             containsText = true,
-            containsControls = true,
+            containsControls = actionLabel != null,
         ) ?: 4_200L
         delay(millis)
         timeout.value()
@@ -361,17 +362,19 @@ fun UndoSnackbar(
             text = message,
             style = AppType.supporting,
             color = fg,
-            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+            modifier = Modifier.weight(1f).padding(top = 8.dp, bottom = 8.dp, end = if (actionLabel == null) 12.dp else 0.dp),
         )
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClick = onAction)
-                .heightIn(min = 48.dp)
-                .padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(text = actionLabel, style = AppType.button, color = actionColor)
+        if (actionLabel != null) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClick = onAction)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text = actionLabel, style = AppType.button, color = actionColor)
+            }
         }
     }
 }
