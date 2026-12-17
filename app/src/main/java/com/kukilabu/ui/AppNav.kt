@@ -116,7 +116,13 @@ object Routes {
         if (setlistId != null) "reader/$bookId/$number?setlistId=$setlistId" else "reader/$bookId/$number"
 }
 
-internal data class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector)
+/** A bottom tab; [selectedIcon] (filled, in packs that have one) shows while it is the current tab. */
+internal data class Tab(
+    val route: String,
+    @StringRes val label: Int,
+    val icon: ImageVector,
+    val selectedIcon: ImageVector = icon,
+)
 
 @Composable
 fun AppNav(
@@ -132,10 +138,10 @@ fun AppNav(
     }
     val icons = LocalAppIcons.current
     val tabs = listOf(
-        Tab(Routes.LIBRARY, R.string.tab_library, icons.library),
-        Tab(Routes.SEARCH, R.string.tab_search, icons.search),
-        Tab(Routes.FAVOURITES, R.string.tab_saved, icons.saved),
-        Tab(Routes.SETTINGS, R.string.tab_settings, icons.settings),
+        Tab(Routes.LIBRARY, R.string.tab_library, icons.library, icons.librarySelected),
+        Tab(Routes.SEARCH, R.string.tab_search, icons.search, icons.searchSelected),
+        Tab(Routes.FAVOURITES, R.string.tab_saved, icons.saved, icons.savedSelected),
+        Tab(Routes.SETTINGS, R.string.tab_settings, icons.settings, icons.settingsSelected),
     )
     val entry by nav.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
@@ -510,7 +516,7 @@ private fun DockTabRow(
             ) {
                 Box(contentAlignment = Alignment.TopEnd) {
                     Icon(
-                        imageVector = tab.icon,
+                        imageVector = if (selected) tab.selectedIcon else tab.icon,
                         // The label below names the tab; the icon names it only when alone.
                         contentDescription = if (iconOnly) labelText else null,
                         tint = activeTint,

@@ -141,6 +141,11 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Material Symbols icons:** the default icon pack (Music Studio) now
+  draws Google's Material Symbols Rounded: outlined icons, filled when
+  something is on (the selected tab, a saved hymn's heart). Library is
+  an open book. The other five icon packs do not change. Material
+  Symbols joins Settings › About › Licences (Apache 2.0).
 - **App icon on deep indigo:** the open book and music note now sit on
   a deep indigo background with a white note, so the icon stands out
   on light and dark wallpapers alike (it was on a pale sky that blended

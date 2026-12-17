@@ -54,7 +54,7 @@ enum class AccentColorVariant(val label: String, val hexArgb: Long) {
 
 @Serializable
 enum class IconPackVariant(val label: String, val subtitle: String) {
-    ROUNDED("Music Studio", "Classic music notes"),
+    ROUNDED("Music Studio", "Material Symbols, rounded"),
     OUTLINED("Minimal Line", "Open book + thin line"),
     FILLED("Bold Compass", "Solid book + ribbon"),
     SHARP("Tech Grid", "Angular star + panel"),

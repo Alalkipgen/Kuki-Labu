@@ -2069,3 +2069,23 @@ docs/PLAN.md §2.
   bar icons do not change. Test: `LaunchThemeBarsTest` (the disc on
   every launch screen; white on the disc at 4.5:1, the disc on the
   sky at 3:1). Owner choice after the design review.
+- **D-125 (2026-12-17)** The default icon pack moves to Material
+  Symbols Rounded (weight 400, grade 0, optical size 24). Music Studio
+  mixed the older Material Icons Rounded set, whose strokes and corners
+  differ from icon to icon. Symbols are drawn as vectors in
+  `Symbols.kt` from Google's 24 px SVGs (`tool/material_symbols.py`
+  downloads them; the font's 960-unit grid sits above the baseline, so
+  each icon moves down by 960), not as an icon font: no font file, no
+  text shaping, and only the icons the app uses. Outlined by default;
+  the filled twin shows a state that is on — the selected bottom tab
+  (`AppIconSet` gains a selected icon per tab, which other packs leave
+  equal to the plain one), the saved heart and the play controls.
+  Library becomes an open book (`menu_book`), since the app is a hymn
+  book, not a music player. Directional icons keep mirroring in
+  right-to-left layouts. The other five packs are their own looks and
+  keep their families. Material Symbols is Apache 2.0, listed under
+  Licences. The app's own controls follow in the next change. Test:
+  `SymbolsTest` (every icon 24 dp on the 960 grid and inside its box;
+  only directional icons mirror; Music Studio is all Symbols with the
+  filled tabs; the other packs unchanged). Owner choice after the design
+  review.

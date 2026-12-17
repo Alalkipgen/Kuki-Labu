@@ -259,6 +259,7 @@ private val LibraryCredits = listOf(
             "Source Project. SQLite itself is in the public domain.",
     ),
     LibraryCredit("Haze (glass blur)", "Copyright Chris Banes."),
+    LibraryCredit("Material Symbols (icons)", "Material Symbols Rounded, drawn as vectors — Copyright Google LLC."),
     LibraryCredit(
         "Kotlin · kotlinx.serialization",
         "Kotlin standard library, kotlinx.coroutines and kotlinx.serialization — Copyright JetBrains s.r.o. and " +
