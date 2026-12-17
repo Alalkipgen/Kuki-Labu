@@ -49,6 +49,10 @@ workflow refuses any other top section.
   spacing size.
 
 ### Fixed
+- **Chords over the lyrics:** each chord now sits right over its word,
+  with the space after the line instead of between a chord and its
+  words, wrapped lines get the same gap, and the verse number stays
+  beside the words rather than the chords.
 - **Launch screen in dark mode:** on a phone in dark mode the app now
   opens on a dark night-blue screen, the logo on a round disc, instead
   of flashing the light sky. From Android 13 the

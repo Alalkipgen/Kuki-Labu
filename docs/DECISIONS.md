@@ -2635,3 +2635,20 @@ docs/PLAN.md §2.
   unchanged, and a step or custom size already chosen is kept, since it
   is stored. Reset to default now gives 19 sp. `UserSettings.
   DEFAULT_READER_TEXT_STEP`; test: `ReaderTextDefaultTest`.
+- **D-151 (2026-12-18)** A chorded line's spacing follows its words. The
+  chord row sat about as far from its own syllable as from the line
+  above, so a chord seemed to belong to either line; the gap after a
+  lyric was tighter than between plain lines, so the lower half looked
+  cramped; a wrapped line got no gap; and in the default layout the
+  verse disc lined up with the chord row, not the words. Now the chord
+  row reaches 0.12 em into the lyric's top leading (the lyric's box is
+  1.25 em), the space comes after the words (the chosen line height's
+  leading beyond 1.25 em, plus 0.3 em unless it is the stanza's last
+  line), wrapped rows are 0.35 em apart, and `CardedVerse` centres the
+  disc on the first line's words: the chord row's height plus half the
+  lyric box when that line has chords, else half the line height. A
+  stanza with chords grows about 5 % at the default line height. Plain
+  lines, the chorus's 🔁 (beside its label) and the other layouts'
+  numbers are unchanged. Tests: `ChordSpacingTest` (disc within 2 dp
+  of the first line's words with chords on and off; the chorded line's
+  height and the 0.55 em after it), `ReaderChordsTest`.
