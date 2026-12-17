@@ -15,7 +15,8 @@ import org.junit.runner.RunWith
 
 /**
  * The Room migration gate (docs/HARNESS.md §1): user.db 2 → 3 must keep
- * the user's favourites and history and add the setlist tables empty.
+ * the user's favourites and history and add the setlist tables empty;
+ * 3 → 4 keeps them all and adds the reader's own chords, empty.
  * The helper builds the v2 database from the committed schema bundle,
  * runs the app's real MIGRATION_2_3, and validates the result against
  * the committed v3 bundle — a migration whose DDL drifts from the
@@ -76,6 +77,40 @@ class UserDbMigrationTest {
                 assertEquals(0L, stmt.getLong(0))
             }
             migrated.prepare("SELECT COUNT(*) FROM setlist_entries").use { stmt ->
+                assertTrue(stmt.step())
+                assertEquals(0L, stmt.getLong(0))
+            }
+        } finally {
+            migrated.close()
+        }
+    }
+
+    @Test
+    fun migrate3To4_preservesUserData_andAddsEmptyChordsTable() {
+        dbFile.parentFile?.mkdirs()
+        for (suffix in listOf("", "-wal", "-shm", "-journal")) {
+            val f = if (suffix.isEmpty()) dbFile else dbFile.resolveSibling(dbFile.name + suffix)
+            if (f.exists()) f.delete()
+        }
+        val created = helper.createDatabase(3)
+        created.execSQL("INSERT INTO favourites (bookId, number, addedAt) VALUES ('sample', 1, 1700000000000)")
+        created.execSQL("INSERT INTO setlists (id, name, createdAt) VALUES (7, 'Sunday', 1700000002000)")
+        created.execSQL("INSERT INTO setlist_entries (setlistId, bookId, number, position) VALUES (7, 'sample', 3, 0)")
+        created.close()
+
+        val migrated = helper.runMigrationsAndValidate(4, listOf(UserDb.MIGRATION_3_4))
+        try {
+            migrated.prepare("SELECT bookId, number FROM favourites").use { stmt ->
+                assertTrue("favourite row lost in migration", stmt.step())
+                assertEquals("sample", stmt.getText(0))
+                assertEquals(1L, stmt.getLong(1))
+            }
+            migrated.prepare("SELECT s.name, e.number FROM setlists s JOIN setlist_entries e ON e.setlistId = s.id").use { stmt ->
+                assertTrue("setlist lost in migration", stmt.step())
+                assertEquals("Sunday", stmt.getText(0))
+                assertEquals(3L, stmt.getLong(1))
+            }
+            migrated.prepare("SELECT COUNT(*) FROM user_chords").use { stmt ->
                 assertTrue(stmt.step())
                 assertEquals(0L, stmt.getLong(0))
             }
