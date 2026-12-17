@@ -141,6 +141,12 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyrics page dock:** the dock is icons only: ♥ · ⏮ · ▶ · ⏭ · ⛶, with
+  a round play button in every Play Button style. While auto-scroll runs
+  it shows − · ⏮ · ❚❚ · ⏭ · +, and ⏮ / ⏭ open the next hymn with its
+  run starting after the countdown. Paused, it shows ♥ · ⏮ · ▶ · ⏭ · ■
+  (Stop). The captions above the dock are gone: the countdown and, for
+  a moment after − or +, the new total show in a small chip instead.
 - **Material Symbols icons:** the default icon pack (Music Studio) now
   draws Google's Material Symbols Rounded: outlined icons, filled when
   something is on (the selected tab, a saved hymn's heart). Library is

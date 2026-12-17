@@ -1,13 +1,14 @@
 package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -15,6 +16,7 @@ import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.ui.reader.ReaderScreen
+import com.kukilabu.ui.reader.SetlistAutoAdvance
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNull
@@ -24,11 +26,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The lyrics page dock: ▶ Auto turns the dock into
- * −10s · ❚❚ m:ss left · +10s under "Auto-scroll · total m:ss", with the
- * top bar out of the way; −10s and +10s change the run's length; pausing
- * shows ‹ · Resume · › with × Stop in place of ♥, and Stop brings the
- * normal dock back.
+ * The lyrics page dock: ▶ turns ♥ · ⏮ · ▶ · ⏭ · ⛶ into − · ⏮ · ❚❚ · ⏭ · +,
+ * with the top bar out of the way and no caption; − and + change the
+ * run's length and show the new total for a moment; pausing shows
+ * ♥ · ⏮ · ▶ · ⏭ · ■, and ■ Stop brings the normal dock back. ⏭ during a
+ * run opens the next hymn, and the run starts there after the countdown.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderDockTest {
@@ -61,6 +63,9 @@ class ReaderDockTest {
         composeRule.waitUntil(TIMEOUT_MS) {
             composeRule.onAllNodesWithText(FIRST_LINE).fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(PREV), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(NEXT), TIMEOUT_MS)
+        composeRule.onNodeWithContentDescription(FOCUS).assertExists()
 
         // The running page asks for every frame, so the test drives the
         // clock itself; otherwise "idle" would wait for the run to end.
@@ -68,33 +73,83 @@ class ReaderDockTest {
         composeRule.onNodeWithContentDescription(START).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
         composeRule.onNodeWithContentDescription(PAUSE).assertExists()
+        composeRule.onNodeWithContentDescription(PREV).assertExists()
+        composeRule.onNodeWithContentDescription(NEXT).assertExists()
         assertTrue(
             "the top bar steps aside while the page scrolls",
             composeRule.onAllNodesWithContentDescription(MORE).fetchSemanticsNodes().isEmpty(),
         )
-        composeRule.onNodeWithText("Auto-scroll · total 2:30").assertExists()
+        assertTrue("no caption above a running dock", noneWith(TOTAL))
         composeRule.onNodeWithContentDescription(FASTER).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
-        composeRule.onNodeWithText("Auto-scroll · total 2:20").assertExists()
+        composeRule.onNodeWithContentDescription("$TOTAL 2:20").assertExists()
         composeRule.onNodeWithContentDescription(SLOWER).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
-        composeRule.onNodeWithText("Auto-scroll · total 2:30").assertExists()
+        composeRule.onNodeWithContentDescription("$TOTAL 2:30").assertExists()
+        composeRule.mainClock.advanceTimeBy(2 * STEP_MS)
+        assertTrue("the new total goes away again", noneWith(TOTAL))
 
         composeRule.onNodeWithContentDescription(PAUSE).performClick()
         composeRule.mainClock.advanceTimeBy(STEP_MS)
         composeRule.mainClock.autoAdvance = true
         composeRule.waitUntilExactlyOneExists(hasContentDescription(RESUME), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasContentDescription(MORE), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText("Paused · ", substring = true), TIMEOUT_MS)
-        assertTrue(
-            "paused, Stop takes the place of the heart",
-            composeRule.onAllNodesWithContentDescription(FAV_ADD_OR_REMOVE, substring = true)
-                .fetchSemanticsNodes().isEmpty(),
-        )
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(FAV_ADD_OR_REMOVE, substring = true), TIMEOUT_MS)
+        assertTrue("paused, Stop takes the place of focus mode", noneWith(FOCUS))
 
         composeRule.onNodeWithContentDescription(STOP).performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription(START), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasContentDescription(FAV_ADD_OR_REMOVE, substring = true), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(FOCUS), TIMEOUT_MS)
+    }
+
+    @Test
+    fun theNextHymnButtonKeepsARunGoing() {
+        val container = ApplicationProvider.getApplicationContext<KukiLabuApp>().container
+        runBlocking { assertNull("startup import failed", container.awaitStartupImport().importError) }
+        var number by mutableIntStateOf(2)
+        composeRule.setContent {
+            KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+                ReaderScreen(
+                    container = container,
+                    settings = UserSettings(keepScreenOn = false, autoScrollDurationSec = 150, autoScrollDelaySec = 2),
+                    bookId = "houbungla",
+                    number = number,
+                    onBack = {},
+                    onOpenHymn = { _, n -> number = n },
+                )
+            }
+        }
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(NEXT), TIMEOUT_MS)
+        try {
+            composeRule.mainClock.autoAdvance = false
+            composeRule.onNodeWithContentDescription(START).performClick()
+            // Until the idle dock has faded out, ⏭ is on both docks.
+            pumpUntil { !noneWith("Starting in 2") && countOf(NEXT) == 1 }
+            composeRule.onNodeWithContentDescription(NEXT).performClick()
+            pumpUntil { number == 3 && !noneWith("Starting in") && !noneWith(PAUSE) }
+            pumpUntil { noneWith("Starting in") }
+            // Pause the new run, so nothing asks for frames any more.
+            composeRule.onNodeWithContentDescription(PAUSE).performClick()
+            pumpUntil { noneWith(PAUSE) }
+        } finally {
+            // A hand-off not taken (after a failure) must not start a later test's hymn scrolling.
+            SetlistAutoAdvance.pending = null
+        }
+    }
+
+    private fun countOf(description: String): Int =
+        composeRule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().size
+
+    private fun noneWith(description: String): Boolean =
+        composeRule.onAllNodesWithContentDescription(description, substring = true).fetchSemanticsNodes().isEmpty()
+
+    /** Moves the test clock on a quarter second at a time until [done]. */
+    private fun pumpUntil(done: () -> Boolean) {
+        val giveUp = System.currentTimeMillis() + TIMEOUT_MS * 4
+        while (!done()) {
+            check(System.currentTimeMillis() < giveUp) { "timed out" }
+            composeRule.mainClock.advanceTimeBy(250L)
+        }
     }
 
     private companion object {
@@ -108,6 +163,10 @@ class ReaderDockTest {
         const val FASTER = "10 seconds faster"
         const val SLOWER = "10 seconds slower"
         const val MORE = "More options"
+        const val PREV = "Previous hymn, 1"
+        const val NEXT = "Next hymn, 3"
+        const val FOCUS = "Focus mode"
+        const val TOTAL = "Auto-scroll total"
         const val FAV_ADD_OR_REMOVE = "favourites"
     }
 }
