@@ -171,6 +171,16 @@ overwrite and delete the sync file, and the account's name, email and
 at most a sync file's size, maps Drive's refusals to typed failures
 (sign in again, storage full, slow down, gone) and passes on the
 server's clock from the `Date` header.
+Signing in (D-145): `data/sync/GoogleDriveAccess` wraps Play services'
+`AuthorizationClient` behind `DriveAccess` — the reader picks an
+account and allows the app folder in one step, and later tokens come
+silently for that account (`DriveToken`, which also drops a token
+Drive refused). `SyncSignIn` asks Drive whose account it is and
+records it in `SyncAccountStore`, a DataStore of its own that Android
+backup leaves out, with how the next sync starts: usual (with the
+agreed copy), merge, or replace — the last two after a switch of
+account, when the phone still holds the other account's rows and the
+reader is asked.
 
 ## 5. Search pipeline
 

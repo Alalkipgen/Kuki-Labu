@@ -2463,3 +2463,37 @@ docs/PLAN.md §2.
   update check. Tests: `DriveAppFolderTest` against a local HTTP server
   (each call's method, path, query, token and body; the multipart
   upload; the PATCH override; the size limit; the failure mapping).
+- **D-145 (2026-12-17)** Sign-in for Drive sync uses Google Play
+  services' `AuthorizationClient` (`play-services-auth` 22.0.0, the
+  one new dependency; min SDK 24, like the app) and nothing else: no
+  Credential Manager, no ID token, no web OAuth client, no client
+  secret — Google recognises the app by package and signing-key SHA-1,
+  so the owner registers one Android client per signing key (release
+  and Test APK). One request asks for `drive.appdata` with
+  `Prompt.SELECT_ACCOUNT`, so the reader always picks the account;
+  Drive's `about.get` then says whose it is (D-144), so no profile
+  scope is asked. Later tokens are asked silently for that account; a
+  token Drive refuses is cleared so the next one is fresh, and when
+  Google needs the reader again the sync says "Reconnect". A result
+  without the scope (the reader unticked it) is refused as "Drive
+  access not allowed". The coroutine adapter for Play services tasks
+  comes only transitively, so a ten-line `Task.await` keeps the code
+  off an undeclared dependency. Phones
+  without Play services cannot sign in (`DriveAccess.available`); the
+  app works as before. The account, the account the phone last
+  finished a sync with, and how the next sync starts live in their own
+  DataStore (`sync`), which Android backup does not name: a restored
+  phone signs in again and its first sync merges. Starting: signing in
+  to the account last synced uses the agreed copy as usual; a first
+  sign-in merges; another account's Drive while the phone still holds
+  rows asks the reader Merge or Replace, and nothing is stored until
+  they answer (switching back to an account ignores its old agreed
+  copy, which no longer matches the phone). Plain sign-out keeps the
+  access so signing back in needs no new consent; deleting the cloud
+  backup also revokes it. Tests: `SyncSignInTest` (first sign-in
+  merges, the same account starts as usual, another account asks and
+  stores nothing until answered, a phone with nothing to lose just
+  merges, a sync finishing after a switch changes nothing, missing
+  Drive access and a closed screen sign nobody in, revoke, token
+  renewal), `SyncFileTest` (rows to sync), `BackupRulesTest` (sync
+  files stay out of Android backup).
