@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -172,6 +173,27 @@ internal fun sideButtonLook(
 
 /** Every Split 3-Pod pod is this tall, the side ones as wide: a circle beside the middle pill. */
 internal const val POD_DP = 64
+
+/** On a narrow screen the pods shrink together, but never below this: a 48 dp button and its rim. */
+internal const val POD_MIN_DP = 52
+
+/** The space between two pods. */
+private const val POD_GAP_DP = 8
+
+/** The middle pod's least width: ⏮ 48 + ▶ 56 + ⏭ 48 dp and its 4 dp inner margins. */
+private const val POD_MIDDLE_MIN_DP = 48 + 56 + 48 + 4 * 2
+
+/**
+ * The one height of Split 3-Pod's pods across [widthDp] (the dock inside
+ * its margins) with [sidePods] round pods beside the middle one: [POD_DP],
+ * or less on a narrow screen (320 dp, Android's narrowest phone width), so
+ * the middle pod still holds ⏮ ▶ ⏭ at full size instead of squeezing ⏭.
+ */
+internal fun splitPodDp(widthDp: Float, sidePods: Int): Float {
+    if (sidePods <= 0) return POD_DP.toFloat()
+    val fit = (widthDp - sidePods * POD_GAP_DP - POD_MIDDLE_MIN_DP) / sidePods
+    return fit.coerceIn(POD_MIN_DP.toFloat(), POD_DP.toFloat())
+}
 
 /** Test tag on each Split 3-Pod pod. */
 const val DOCK_POD_TEST_TAG = "reader_dock_pod"
@@ -485,32 +507,39 @@ private fun DockRow(
         LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
             // Three pods of one height: the side buttons in circles, the
             // middle in a pill with the progress line along its foot.
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                start?.let { Pod(CircleShape, Modifier.size(POD_DP.dp)) { it() } }
-                Pod(RoundedCornerShape((POD_DP / 2).dp), Modifier.weight(1f).height(POD_DP.dp)) {
-                    if (progress != null) {
-                        ProgressLine(
-                            progress = progress,
-                            color = accent,
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(horizontal = 26.dp, vertical = 3.dp)
-                                .fillMaxWidth()
-                                .height(3.dp),
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+                val pod = if (constraints.hasBoundedWidth) {
+                    splitPodDp(maxWidth.value, listOfNotNull(start, end).size).dp
+                } else {
+                    POD_DP.dp
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(POD_GAP_DP.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    start?.let { Pod(CircleShape, Modifier.size(pod)) { it() } }
+                    Pod(RoundedCornerShape(pod / 2), Modifier.weight(1f).height(pod)) {
+                        if (progress != null) {
+                            ProgressLine(
+                                progress = progress,
+                                color = accent,
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(horizontal = 26.dp, vertical = 3.dp)
+                                    .fillMaxWidth()
+                                    .height(3.dp),
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically,
+                            content = center,
                         )
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically,
-                        content = center,
-                    )
+                    end?.let { Pod(CircleShape, Modifier.size(pod)) { it() } }
                 }
-                end?.let { Pod(CircleShape, Modifier.size(POD_DP.dp)) { it() } }
             }
         }
         LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {

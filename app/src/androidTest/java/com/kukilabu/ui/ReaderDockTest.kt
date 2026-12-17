@@ -1,10 +1,13 @@
 package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -16,6 +19,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -180,20 +184,26 @@ class ReaderDockTest {
     @Test
     fun everyDockStyleKeepsItsButtonsAndSplitPodsAreOneHeight() {
         var dock by mutableStateOf(LyricsPlayerDockStyle.FLOATING_GLASS)
-        showPausedDock(dock = { dock })
-        for (d in LyricsPlayerDockStyle.entries) {
-            dock = d
-            composeRule.waitForIdle()
-            composeRule.onNodeWithContentDescription(RESUME).assertWidthIsEqualTo(56.dp)
-            composeRule.onNodeWithContentDescription(NEXT).assertWidthIsEqualTo(48.dp)
-            composeRule.onNodeWithContentDescription(STOP).assertWidthIsEqualTo(48.dp)
-            val pods = composeRule.onAllNodesWithTag(DOCK_POD_TEST_TAG).fetchSemanticsNodes()
-            if (d == LyricsPlayerDockStyle.SPLIT_THREE_POD) {
-                assertEquals("heart · player · Stop", 3, pods.size)
-                val podPx = with(composeRule.density) { 64.dp.roundToPx() }
-                assertEquals("the three pods are one height", listOf(podPx, podPx, podPx), pods.map { it.size.height })
-            } else {
-                assertTrue("$d has no pods", pods.isEmpty())
+        var width by mutableStateOf(NARROW_SCREEN)
+        showPausedDock(dock = { dock }, width = { width })
+        // A 320 dp screen (Android's narrowest phone) shrinks the pods, never the buttons.
+        for ((screen, podDp) in listOf(NARROW_SCREEN to 58.dp, ORDINARY_SCREEN to 64.dp)) {
+            width = screen
+            for (d in LyricsPlayerDockStyle.entries) {
+                dock = d
+                composeRule.waitForIdle()
+                composeRule.onNodeWithContentDescription(RESUME).assertWidthIsEqualTo(56.dp)
+                composeRule.onNodeWithContentDescription(NEXT).assertWidthIsEqualTo(48.dp)
+                composeRule.onNodeWithContentDescription(STOP).assertWidthIsEqualTo(48.dp)
+                val pods = composeRule.onAllNodesWithTag(DOCK_POD_TEST_TAG).fetchSemanticsNodes()
+                if (d == LyricsPlayerDockStyle.SPLIT_THREE_POD) {
+                    assertEquals("heart · player · Stop", 3, pods.size)
+                    val podPx = with(composeRule.density) { podDp.roundToPx() }
+                    assertEquals("$screen: the three pods are one height", listOf(podPx, podPx, podPx), pods.map { it.size.height })
+                    assertEquals("$screen: the side pods are round", pods.first().size.height, pods.first().size.width)
+                } else {
+                    assertTrue("$d has no pods", pods.isEmpty())
+                }
             }
         }
     }
@@ -205,31 +215,35 @@ class ReaderDockTest {
         play: () -> PlayButtonStyle = { PlayButtonStyle.SPOTIFY_CIRCLE },
         onNext: () -> Unit = {},
         onStop: () -> Unit = {},
+        width: () -> Dp? = { null },
     ) {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
-                ReaderDock(
-                    mode = DockMode.PAUSED,
-                    dockStyle = dock(),
-                    playButtonStyle = play(),
-                    navButtonStyle = nav(),
-                    isFavourite = false,
-                    prevNumber = null,
-                    nextNumber = 3,
-                    durationSec = 150,
-                    remainingSec = 90,
-                    countdownSec = 0,
-                    progress = { 0.4f },
-                    onToggleFavourite = {},
-                    onPrev = {},
-                    onNext = onNext,
-                    onPlay = {},
-                    onPause = {},
-                    onStop = onStop,
-                    onFaster = {},
-                    onSlower = {},
-                    onEnterFocus = {},
-                )
+                // A set width stands in for a screen that wide, whatever the test device is.
+                Box(width()?.let { Modifier.requiredWidth(it) } ?: Modifier) {
+                    ReaderDock(
+                        mode = DockMode.PAUSED,
+                        dockStyle = dock(),
+                        playButtonStyle = play(),
+                        navButtonStyle = nav(),
+                        isFavourite = false,
+                        prevNumber = null,
+                        nextNumber = 3,
+                        durationSec = 150,
+                        remainingSec = 90,
+                        countdownSec = 0,
+                        progress = { 0.4f },
+                        onToggleFavourite = {},
+                        onPrev = {},
+                        onNext = onNext,
+                        onPlay = {},
+                        onPause = {},
+                        onStop = onStop,
+                        onFaster = {},
+                        onSlower = {},
+                        onEnterFocus = {},
+                    )
+                }
             }
         }
     }
@@ -257,6 +271,8 @@ class ReaderDockTest {
         const val PAUSE = "Pause auto-scroll"
         const val RESUME = "Resume auto-scroll"
         const val STOP = "Stop auto-scroll"
+        val NARROW_SCREEN = 320.dp
+        val ORDINARY_SCREEN = 360.dp
         const val FASTER = "10 seconds faster"
         const val SLOWER = "10 seconds slower"
         const val MORE = "More options"

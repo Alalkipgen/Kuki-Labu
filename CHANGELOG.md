@@ -142,7 +142,9 @@ workflow refuses any other top section.
 
 ### Changed
 - **Lyrics dock styles:** Floating Glass floats on a soft shadow with a
-  light top edge; Split 3-Pod's three pods are the same height;
+  light top edge; Split 3-Pod's three pods are the same height (a
+  little smaller on the narrowest phones, so the buttons keep their
+  size);
   Neo-Brutal shows progress as a bold bar along its top; Frameless has
   no dividing line, so the words fade out under the buttons.
 - **Lyrics dock buttons:** Customize › Lyrics has a new Next / Previous

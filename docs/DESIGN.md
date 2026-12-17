@@ -177,7 +177,8 @@ right-to-left language the slides mirror.
   outside it and a 1 dp light along its top, the progress line inside
   its foot; Split 3-Pod, three 64 dp-tall pods (♥ and ⛶ / ■ in
   circles, the player in a pill with the progress line along its
-  foot); Neo-Brutal, a 2 dp ink frame on a solid card with a 4 dp hard
+  foot), all three shrinking together to as little as 52 dp on a
+  320 dp screen so the buttons keep their size; Neo-Brutal, a 2 dp ink frame on a solid card with a 4 dp hard
   shadow, the progress a 5 dp bar along its top; Frameless, no box and
   no rule, the lyrics fading out under the buttons and a thin progress
   line above them. Swipe and edge taps page too. A sideways
