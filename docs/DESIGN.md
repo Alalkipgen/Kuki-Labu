@@ -450,10 +450,12 @@ Rounded at weight 400 and optical size 24, kept as vectors in
 network). Icons are outlined; the filled twin marks a state that is
 on: the selected bottom tab, a saved heart and the play controls. The
 Library tab is an open book (`menu_book`). Arrows, back, Backspace,
-the queue and Open in new mirror in right-to-left layouts. The other
-five packs keep their own families (D-125). The app's own controls
-(close, play, sheets, Settings rows) draw Symbols in every pack; only
-`AppIcons.kt` still imports Material Icons (D-126).
+the queue and Open in new mirror in right-to-left layouts. All six
+packs draw the same Symbols style; a pack chooses only its five tab
+icons and its favourite mark (D-132), so switching packs never mixes
+families. The app's own controls (close, play, sheets, Settings rows)
+are the same in every pack. The Material Icons library is no longer a
+dependency.
 
 **Icon and splash.** The logo is the owner-supplied open book with a
 music note: colourful pages and a white note on deep indigo
