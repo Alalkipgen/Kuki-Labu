@@ -1,27 +1,19 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.testTag
-import com.kukilabu.ui.components.FitRow
-import com.kukilabu.ui.theme.AppType
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -29,8 +21,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PageSize
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -42,11 +38,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -54,27 +53,39 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.ui.components.FitRow
 import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
+import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.Symbols
+import kotlin.math.absoluteValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** A labelled part of the hymn for the verse and lyric card sheets: "Verse 2" or "Chorus". */
 internal data class LyricSection(val label: String, val lines: List<String>)
@@ -249,10 +260,12 @@ internal fun VerseSheet(
 /**
  * The lyric card sheet (D-48): the preview is the shared image itself,
  * drawn by [LyricCardRenderer] at the preview's size, so what it shows
- * is what gets shared. Then a chip per section (Verse 1 · Chorus …),
- * the eight colours in a scrolling row, the three sizes (4:5 Post ·
- * 9:16 Story · 1:1 Square) and Share image. The sheet opens with the
- * colour and size of the last shared card; [onShare] stores them.
+ * is what gets shared. The eight colours are cards side by side: swipe
+ * to one and it is chosen; the dots below show where you are and jump
+ * on a tap. Then a chip per section (Verse 1 · Chorus …), the three
+ * sizes (4:5 Post · 9:16 Story · 1:1 Square) and Share image. The sheet
+ * opens on the colour and size of the last shared card; [onShare]
+ * stores them.
  */
 @Composable
 internal fun LyricCardSheet(
@@ -269,8 +282,11 @@ internal fun LyricCardSheet(
 ) {
     if (sections.isEmpty()) return
     var selected by rememberSaveable { mutableIntStateOf(initialSection.coerceIn(0, sections.lastIndex)) }
-    var style by rememberSaveable { mutableStateOf(initialStyle) }
     var aspect by rememberSaveable { mutableStateOf(initialAspect) }
+    val styles = LyricCardStyle.entries
+    val pager = rememberPagerState(initialPage = styles.indexOf(initialStyle).coerceAtLeast(0)) { styles.size }
+    val style = styles[pager.settledPage]
+    val scope = rememberCoroutineScope()
     val section = sections[selected.coerceIn(0, sections.lastIndex)]
     ReaderSheet(title = stringResource(R.string.reader_lyric_card), onDismiss = onDismiss) { close ->
         Column(
@@ -279,20 +295,52 @@ internal fun LyricCardSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 20.dp),
         ) {
-            LyricCardPreview(
-                number = number,
-                title = title,
-                subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
-                solfa = solfa,
-                lines = section.lines,
-                style = style,
-                aspect = aspect,
-                description = stringResource(
-                    R.string.lyric_card_preview,
-                    section.label,
-                    stringResource(style.nameRes),
-                    aspect.shortLabel,
-                ),
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                // Each card as large as fits 298 dp tall with 40 dp beside it, the neighbours peeking in.
+                val fit = minOf((maxWidth - 80.dp) / aspect.width, 298.dp / aspect.height)
+                val cardW = fit * aspect.width
+                val cardH = fit * aspect.height
+                HorizontalPager(
+                    state = pager,
+                    pageSize = PageSize.Fixed(cardW),
+                    contentPadding = PaddingValues(horizontal = (maxWidth - cardW) / 2),
+                    pageSpacing = 12.dp,
+                    modifier = Modifier.fillMaxWidth().height(318.dp),
+                ) { page ->
+                    val option = styles[page]
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        LyricCardPreview(
+                            number = number,
+                            title = title,
+                            subtitle = LyricCardLayout.subtitle(bookTitle, section.label),
+                            solfa = solfa,
+                            lines = section.lines,
+                            style = option,
+                            aspect = aspect,
+                            width = cardW,
+                            height = cardH,
+                            description = if (page == pager.settledPage) {
+                                stringResource(R.string.lyric_card_preview, section.label, stringResource(option.nameRes), aspect.shortLabel)
+                            } else {
+                                null
+                            },
+                            modifier = Modifier.graphicsLayer {
+                                val away = (pager.currentPage - page + pager.currentPageOffsetFraction).absoluteValue.coerceAtMost(1f)
+                                scaleX = 1f - 0.08f * away
+                                scaleY = 1f - 0.08f * away
+                                alpha = 1f - 0.4f * away
+                            },
+                        )
+                    }
+                }
+            }
+            ColourDots(current = pager.currentPage, onPick = { scope.launch { pager.animateScrollToPage(it) } })
+            Text(
+                text = stringResource(style.nameRes),
+                style = AppType.label,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
             )
             CardLabel(stringResource(R.string.lyric_card_section))
             Row(
@@ -315,18 +363,6 @@ internal fun LyricCardSheet(
                             maxLines = 1,
                         )
                     }
-                }
-            }
-            CardLabel(stringResource(R.string.lyric_card_colour), value = stringResource(style.nameRes))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                LyricCardStyle.entries.forEach { option ->
-                    ColourSwatch(option = option, on = option == style, onClick = { style = option })
                 }
             }
             CardLabel(stringResource(R.string.lyric_card_size), value = stringResource(aspect.nameRes))
@@ -383,9 +419,10 @@ private val LyricCardAspect.nameRes: Int
     }
 
 /**
- * The card exactly as it will be shared, scaled into a 318 dp tall box:
- * drawn off the main thread at the box's pixel size, the last image
- * staying up while the next one draws.
+ * One colour's card exactly as it will be shared, at [width] × [height]:
+ * drawn off the main thread at that pixel size, the last image staying
+ * up while the next one draws. Only the chosen card is described; the
+ * neighbours peeking beside it are left to the dots.
  */
 @Composable
 private fun LyricCardPreview(
@@ -396,46 +433,41 @@ private fun LyricCardPreview(
     lines: List<String>,
     style: LyricCardStyle,
     aspect: LyricCardAspect,
-    description: String,
+    width: Dp,
+    height: Dp,
+    description: String?,
+    modifier: Modifier = Modifier,
 ) {
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(318.dp)
-            .padding(horizontal = 20.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        val density = LocalDensity.current
-        val boxW = with(density) { maxWidth.toPx() }
-        val boxH = with(density) { maxHeight.toPx() }
-        val scale = minOf(boxW / aspect.width, boxH / aspect.height, 1f)
-        val cardW = with(density) { (aspect.width * scale).toDp() }
-        val cardH = with(density) { (aspect.height * scale).toDp() }
-        var image by remember { mutableStateOf<ImageBitmap?>(null) }
-        val text = lines.joinToString("\n")
-        LaunchedEffect(text, title, subtitle, solfa, style, aspect, number, scale) {
-            image = withContext(Dispatchers.Default) {
-                LyricCardRenderer.renderBitmap(text, title, subtitle, solfa, style, aspect, number, scale).asImageBitmap()
-            }
+    val scale = minOf(with(LocalDensity.current) { width.toPx() } / aspect.width, 1f)
+    var image by remember { mutableStateOf<ImageBitmap?>(null) }
+    val text = lines.joinToString("\n")
+    LaunchedEffect(text, title, subtitle, solfa, style, aspect, number, scale) {
+        image = withContext(Dispatchers.Default) {
+            LyricCardRenderer.renderBitmap(text, title, subtitle, solfa, style, aspect, number, scale).asImageBitmap()
         }
-        val shape = RoundedCornerShape(22.dp)
-        Box(
-            modifier = Modifier
-                .size(cardW, cardH)
-                .shadow(14.dp, shape, ambientColor = Color(style.startColor), spotColor = Color(style.startColor))
-                .clip(shape)
-                .background(Brush.linearGradient(listOf(Color(style.startColor), Color(style.endColor))))
-                .testTag("lyric_card_preview")
-                .clearAndSetSemantics { contentDescription = description },
-        ) {
-            image?.let {
-                Image(
-                    bitmap = it,
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
+    }
+    val shape = RoundedCornerShape(22.dp)
+    Box(
+        modifier = modifier
+            .size(width, height)
+            .shadow(14.dp, shape, ambientColor = Color(style.startColor), spotColor = Color(style.startColor))
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(Color(style.startColor), Color(style.endColor))))
+            .then(
+                if (description != null) {
+                    Modifier.testTag("lyric_card_preview").clearAndSetSemantics { contentDescription = description }
+                } else {
+                    Modifier.clearAndSetSemantics {}
+                },
+            ),
+    ) {
+        image?.let {
+            Image(
+                bitmap = it,
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier.matchParentSize(),
+            )
         }
     }
 }
@@ -481,47 +513,50 @@ private fun CardChip(
     }
 }
 
-/** One colour: a 44 dp gradient dot (a 3 dp ring when chosen) over its name. */
+/**
+ * The eight colours as dots under the cards, each in its own gradient:
+ * the chosen one wider with an accent ring. A tap jumps to that card;
+ * TalkBack reads them as radio buttons named by colour.
+ */
 @Composable
-private fun ColourSwatch(option: LyricCardStyle, on: Boolean, onClick: () -> Unit) {
+private fun ColumnScope.ColourDots(current: Int, onPick: (Int) -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
-    Column(
-        modifier = Modifier
-            .widthIn(min = 70.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .selectable(selected = on, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 6.dp, vertical = 4.dp)
-            .semantics(mergeDescendants = true) {},
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Row(
+        Modifier
+            .align(Alignment.CenterHorizontally)
+            .widthIn(max = 360.dp)
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+            .selectableGroup(),
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .then(if (on) Modifier.border(3.dp, primary, CircleShape) else Modifier)
-                .padding(4.dp),
-            contentAlignment = Alignment.Center,
-        ) {
+        LyricCardStyle.entries.forEachIndexed { index, option ->
+            val on = index == current
+            val name = stringResource(option.nameRes)
             Box(
-                Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(Color(option.startColor), Color(option.endColor))))
-                    .then(
-                        if (option == LyricCardStyle.PAPER) {
-                            Modifier.border(1.dp, Color(option.accentColor).copy(alpha = 0.25f), CircleShape)
-                        } else {
-                            Modifier
-                        },
-                    ),
-            )
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onPick(index) })
+                    .semantics { contentDescription = name },
+                contentAlignment = Alignment.Center,
+            ) {
+                val dot = if (on) RoundedCornerShape(7.dp) else CircleShape
+                Box(
+                    Modifier
+                        .size(width = if (on) 26.dp else 12.dp, height = if (on) 14.dp else 12.dp)
+                        .then(if (on) Modifier.border(2.dp, primary, dot).padding(3.dp) else Modifier)
+                        .clip(dot)
+                        .background(Brush.linearGradient(listOf(Color(option.startColor), Color(option.endColor))))
+                        .then(
+                            if (option == LyricCardStyle.PAPER) {
+                                Modifier.border(1.dp, Color(option.accentColor).copy(alpha = 0.35f), dot)
+                            } else {
+                                Modifier
+                            },
+                        ),
+                )
+            }
         }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(option.nameRes),
-            style = AppType.label,
-            color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-        )
     }
 }
 
