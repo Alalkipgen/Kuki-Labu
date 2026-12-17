@@ -456,8 +456,9 @@ folder. One branch per step, in this order.
 - [x] One sync: merge with the base, write the phone, upload, deleted cloud copy, newer-app file, starting over on a race
 - [x] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
 - [x] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
-- [ ] Privacy policy page; two-phone test; release
-- [ ] Owner: Google Cloud project, Drive API, consent screen in production, Android clients for the release and Test APK keys
+- [x] Privacy policy page (site/privacy.html on GitHub Pages, About › Privacy policy), owner setup guide (docs/DRIVE-SYNC-SETUP.md), final plan (docs/handoff/drive-sync-final-plan.md)
+- [ ] Two-phone test on devices; release
+- [ ] Owner: Google Cloud project, Drive API, scope, Android clients for the release and Test APK keys (done); Pages on, branding links, consent screen in production (docs/DRIVE-SYNC-SETUP.md)
 
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)
 

@@ -20,7 +20,8 @@ workflow refuses any other top section.
   by itself when you leave or open the app, daily, or with Sync now;
   ⋮ › Sign out stops it, and Delete cloud backup removes the copy from
   Drive and stops your other phones. Needs Google Play services; the
-  app works fully without it.
+  app works fully without it. About › Privacy policy says exactly what
+  it uses and keeps (alalkipgen.github.io/Kuki-Labu/privacy.html).
 - **Backup:** Settings › Backup › Save a backup puts your favourites,
   history, setlists, your own chords and your settings in one file,
   wherever you choose (phone, Drive, a USB stick). Restore a backup on

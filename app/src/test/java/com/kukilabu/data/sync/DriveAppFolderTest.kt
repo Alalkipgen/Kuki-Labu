@@ -9,7 +9,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
@@ -207,13 +206,9 @@ class DriveAppFolderTest {
         )
 
         val account = drive().account()
-        assertEquals(DriveAppFolder.Account("0123456789", "lal@example.com", "Lal Thang", "https://lh3.example/p.jpg"), account)
-        assertEquals("user(displayName,emailAddress,photoLink,permissionId)", seen.single().query["fields"])
-    }
-
-    @Test fun `an account without a photo has none`() = runBlocking {
-        reply(200, """{"user":{"permissionId":"9","emailAddress":"a@b.c","displayName":"A"}}""")
-        assertNull(drive().account().photoUrl)
+        assertEquals(DriveAppFolder.Account("0123456789", "lal@example.com", "Lal Thang"), account)
+        // Only what the Account card shows and the account ID, as the privacy policy says: no photo.
+        assertEquals("user(displayName,emailAddress,permissionId)", seen.single().query["fields"])
     }
 
     @Test fun `asks for a fresh token on every call`() = runBlocking {

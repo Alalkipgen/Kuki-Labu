@@ -193,6 +193,12 @@ internal fun AboutSheet(
                 )
                 SheetCardDivider()
                 SheetLinkRow(
+                    icon = Symbols.VerifiedUser,
+                    text = stringResource(R.string.about_privacy_policy),
+                    onClick = { openWebPage(context, PRIVACY_POLICY_URL) },
+                )
+                SheetCardDivider()
+                SheetLinkRow(
                     icon = Symbols.Description,
                     text = stringResource(R.string.licences_title),
                     onClick = onOpenLicences,
@@ -254,15 +260,26 @@ internal enum class LicenceText(@RawRes val raw: Int, @StringRes val title: Int)
     OFL(R.raw.ofl_1_1, R.string.licence_ofl_short),
 }
 
-/** A library the app ships, its copyright line and its licence (all Apache 2.0 today). */
+/**
+ * The privacy policy: `site/privacy.html`, published with GitHub Pages by the Website workflow —
+ * the same page Google's sign-in consent screen links to.
+ */
+internal const val PRIVACY_POLICY_URL = "https://alalkipgen.github.io/Kuki-Labu/privacy.html"
+
+/** A library the app ships, its copyright line and its licence (Apache 2.0 unless the line says otherwise). */
 private data class LibraryCredit(val name: String, val copyright: String)
 
 private val LibraryCredits = listOf(
     LibraryCredit("Jetpack Compose · Material 3", "Copyright The Android Open Source Project."),
     LibraryCredit(
-        "AndroidX · Room · DataStore",
-        "Activity, Lifecycle, Navigation, Room, SQLite (bundled driver), DataStore — Copyright The Android Open " +
-            "Source Project. SQLite itself is in the public domain.",
+        "AndroidX · Room · DataStore · WorkManager",
+        "Activity, Lifecycle, Navigation, Room, SQLite (bundled driver), DataStore, WorkManager — Copyright The " +
+            "Android Open Source Project. SQLite itself is in the public domain.",
+    ),
+    LibraryCredit(
+        "Google Play services (sign-in for Drive sync)",
+        "play-services-auth — Copyright Google LLC, under the Android Software Development Kit License " +
+            "(developer.android.com/studio/terms), not Apache 2.0.",
     ),
     LibraryCredit("Haze (glass blur)", "Copyright Chris Banes."),
     LibraryCredit("Material Symbols (icons)", "Material Symbols Rounded, drawn as vectors — Copyright Google LLC."),
