@@ -22,7 +22,7 @@ object ChordSheet {
     data class Parsed(val key: String?, val chords: ChordPro.Hymn)
 
     private val DOH = Regex("""\bDo[hd]\s+is\s+([A-Ga-g])(?:\s*([♭♯#]|b(?![a-z])))?""")
-    private val DIRECTIVE = Regex("""^\{\s*([A-Za-z_]+)\s*(?::\s*(.*?))?\s*}$""")
+    private val DIRECTIVE = Regex("""^\{\s*([A-Za-z_]+)\s*(?::\s*(.*?))?\s*\}$""")
 
     /** The key a sol-fa line names, "Doh is B♭. sₗ" → "Bb"; null when it names none. */
     fun keyFromSolfa(solfa: String?): String? {
