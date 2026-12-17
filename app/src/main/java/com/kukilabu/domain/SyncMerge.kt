@@ -1,0 +1,254 @@
+package com.kukilabu.domain
+
+import com.kukilabu.domain.SyncFile.AutoScroll
+import com.kukilabu.domain.SyncFile.Chords
+import com.kukilabu.domain.SyncFile.Contents
+import com.kukilabu.domain.SyncFile.Favourite
+import com.kukilabu.domain.SyncFile.Setlist
+import com.kukilabu.domain.SyncFile.key
+import com.kukilabu.domain.model.EntryKey
+
+/**
+ * One Drive sync as a three-way merge (see docs/DECISIONS.md): what this
+ * phone holds now, the file on Drive, and the base — the copy this phone
+ * and Drive last agreed on. A change is whatever differs from the base,
+ * so a removal on one phone is a removal on all of them without keeping
+ * deleted rows, and a phone that was away for a year still knows what it
+ * missed.
+ *
+ * - Only one side changed something: that side's version.
+ * - Both changed it the same way: that version.
+ * - One side removed it, the other edited it: the edit stays.
+ * - Both edited it differently: the later change wins. A setlist's name
+ *   and its hymns are separate changes, and hymns either side added stay.
+ * - No base (the first sync with this account, or the Drive file is gone):
+ *   nothing counts as removed, both sides add up. Where they disagree, a
+ *   chord sheet goes by its own edit time, a setlist's hymns add up
+ *   (Drive's order first), and Drive's name or auto-scroll time stays. A
+ *   setlist the phone made with the same name and hymns as one on Drive
+ *   is that setlist.
+ *
+ * The phone's own changes are stamped `max(now, latest stamp in the base
+ * + 1)`: they came after everything the phone had seen, so a phone whose
+ * clock runs fast cannot outvote changes made after its own, and one
+ * whose clock runs slow still beats what it already saw.
+ */
+object SyncMerge {
+
+    /** What changes on the phone. Only these are written, so a row the file cannot carry is left alone. */
+    data class PhoneChanges(
+        val favouritesAdded: List<Favourite> = emptyList(),
+        val favouritesRemoved: List<EntryKey> = emptyList(),
+        /** Created or changed, by ID. */
+        val setlistsSaved: List<Setlist> = emptyList(),
+        val setlistsRemoved: List<String> = emptyList(),
+        val chordsSaved: List<Chords> = emptyList(),
+        val chordsRemoved: List<EntryKey> = emptyList(),
+        val autoScrollSaved: List<AutoScroll> = emptyList(),
+        val autoScrollRemoved: List<EntryKey> = emptyList(),
+    ) {
+        val isEmpty: Boolean
+            get() = favouritesAdded.isEmpty() && favouritesRemoved.isEmpty() &&
+                setlistsSaved.isEmpty() && setlistsRemoved.isEmpty() &&
+                chordsSaved.isEmpty() && chordsRemoved.isEmpty() &&
+                autoScrollSaved.isEmpty() && autoScrollRemoved.isEmpty()
+    }
+
+    data class Result(
+        /** The copy everyone agrees on now: written to Drive, and this phone's next base. */
+        val merged: Contents,
+        /** Drive has no file, or one that differs from [merged]. */
+        val upload: Boolean,
+        val phone: PhoneChanges,
+    )
+
+    /**
+     * [base] is null when this phone never synced with this account. [drive]
+     * is null when Drive has no file; a wiped one is the caller's to stop on
+     * (or to pass as null when the reader signs in again). Passing the
+     * phone's own rows as [base] takes Drive's copy as it is — the "replace
+     * this phone's data" choice after switching account.
+     */
+    fun merge(base: Contents?, phone: Contents, drive: Contents?, now: Long): Result {
+        val d = drive?.let(SyncFile::clean)
+        // No Drive file: nothing was removed anywhere, so start over from the phone.
+        val b = if (d == null) null else base?.let(SyncFile::clean)
+        val p = SyncFile.clean(phone)
+        val theirs = d ?: SyncFile.of()
+        val seen = latest(b)
+        val own = maxOf(now, seen + 1)
+        val merging = maxOf(own, latest(theirs) + 1)
+        val phoneSetlists = if (b == null) asDriveSetlists(p.setlists, theirs.setlists) else p.setlists
+        val merged = SyncFile.clean(
+            SyncFile.of(
+                favourites = threeWay(
+                    b?.favourites?.associateBy { it.key }, p.favourites.associateBy { it.key },
+                    theirs.favourites.associateBy { it.key },
+                    same = { _, _ -> true }, own = { it }, conflict = { _, drives -> drives },
+                ),
+                setlists = setlists(b?.setlists, phoneSetlists, theirs.setlists, own, merging),
+                chords = threeWay(
+                    b?.chords?.associateBy { it.key }, p.chords.associateBy { it.key },
+                    theirs.chords.associateBy { it.key },
+                    same = { x, y -> x.chordPro == y.chordPro },
+                    own = { it.copy(updatedAt = maxOf(it.updatedAt, seen + 1)) },
+                    conflict = { phones, drives -> if (phones.updatedAt > drives.updatedAt) phones else drives },
+                ),
+                autoScroll = threeWay(
+                    b?.autoScroll?.associateBy { it.key }, p.autoScroll.associateBy { it.key },
+                    theirs.autoScroll.associateBy { it.key },
+                    same = { x, y -> x.seconds == y.seconds },
+                    own = { it.copy(at = own) },
+                    conflict = { phones, drives -> if (b != null && phones.at > drives.at) phones else drives },
+                ),
+            ),
+        )
+        return Result(merged, upload = merged != d, phone = changes(p, merged))
+    }
+
+    /** Per key: the side that changed it, or [conflict] when both did differently. [own] stamps the phone's change. */
+    private fun <K, V : Any> threeWay(
+        base: Map<K, V>?,
+        phone: Map<K, V>,
+        drive: Map<K, V>,
+        same: (V, V) -> Boolean,
+        own: (V) -> V,
+        conflict: (phones: V, drives: V) -> V,
+    ): List<V> {
+        val keys = LinkedHashSet<K>().apply {
+            base?.let { addAll(it.keys) }
+            addAll(phone.keys)
+            addAll(drive.keys)
+        }
+        return keys.mapNotNull { k ->
+            val b = base?.get(k)
+            val p = phone[k]
+            val d = drive[k]
+            when {
+                equal(b, p, same) -> d
+                equal(b, d, same) -> p?.let(own)
+                p == null -> d
+                d == null -> own(p)
+                same(p, d) -> d
+                else -> conflict(own(p), d)
+            }
+        }
+    }
+
+    private fun <V : Any> equal(x: V?, y: V?, same: (V, V) -> Boolean) =
+        if (x == null || y == null) x == null && y == null else same(x, y)
+
+    private fun setlists(base: List<Setlist>?, phone: List<Setlist>, drive: List<Setlist>, own: Long, merging: Long): List<Setlist> {
+        val bm = base?.associateBy { it.id }
+        val pm = phone.associateBy { it.id }
+        val dm = drive.associateBy { it.id }
+        val ids = LinkedHashSet<String>().apply {
+            bm?.let { addAll(it.keys) }
+            addAll(pm.keys)
+            addAll(dm.keys)
+        }
+        return ids.mapNotNull { id ->
+            val b = bm?.get(id)
+            val p = pm[id]
+            val d = dm[id]
+            when {
+                p == null && d == null -> null
+                // Removed on this phone: gone, unless Drive's copy changed since.
+                p == null -> if (b != null && sameSetlist(b, d!!)) null else d
+                // Removed on another phone: gone, unless this phone changed it since.
+                d == null -> if (b != null && sameSetlist(b, p)) null else stamped(b, p, own)
+                else -> both(b, p, d, own, merging)
+            }
+        }
+    }
+
+    private fun sameSetlist(x: Setlist, y: Setlist) = x.name == y.name && x.entries == y.entries
+
+    /** The phone's setlist with the base's stamps where it did not change. */
+    private fun stamped(b: Setlist?, p: Setlist, own: Long) = p.copy(
+        createdAt = b?.createdAt ?: p.createdAt,
+        nameAt = if (b != null && b.name == p.name) b.nameAt else own,
+        entriesAt = if (b != null && b.entries == p.entries) b.entriesAt else own,
+    )
+
+    private fun both(b: Setlist?, p: Setlist, d: Setlist, own: Long, merging: Long): Setlist {
+        val (name, nameAt) = when {
+            b != null && p.name == b.name -> d.name to d.nameAt
+            b != null && d.name == b.name -> p.name to own
+            p.name == d.name -> d.name to d.nameAt
+            b != null && own > d.nameAt -> p.name to own
+            else -> d.name to d.nameAt
+        }
+        val (entries, entriesAt) = when {
+            b != null && p.entries == b.entries -> d.entries to d.entriesAt
+            b != null && d.entries == b.entries -> p.entries to own
+            p.entries == d.entries -> d.entries to d.entriesAt
+            else -> {
+                val m = mergedEntries(b?.entries, p.entries, d.entries, phoneFirst = b != null && own > d.entriesAt)
+                if (m == d.entries) d.entries to d.entriesAt else m to merging
+            }
+        }
+        return d.copy(name = name, nameAt = nameAt, entries = entries, entriesAt = entriesAt)
+    }
+
+    /** Hymns either side added stay and hymns either side removed go; [phoneFirst] says whose order leads. */
+    private fun mergedEntries(
+        base: List<Backup.Entry>?,
+        phone: List<Backup.Entry>,
+        drive: List<Backup.Entry>,
+        phoneFirst: Boolean,
+    ): List<Backup.Entry> {
+        val inBase = base.orEmpty().toSet()
+        val inPhone = phone.toSet()
+        val inDrive = drive.toSet()
+        fun stays(e: Backup.Entry): Boolean {
+            val wasThere = e in inBase
+            val onPhone = e in inPhone
+            return if (onPhone == wasThere) e in inDrive else onPhone
+        }
+        return (if (phoneFirst) phone + drive else drive + phone).distinct().filter(::stays)
+    }
+
+    /** First sync: a setlist the phone made with the same name and hymns as one on Drive takes that one's ID. */
+    private fun asDriveSetlists(phone: List<Setlist>, drive: List<Setlist>): List<Setlist> {
+        val driveIds = drive.map { it.id }.toSet()
+        val phoneIds = phone.map { it.id }.toSet()
+        val free = drive.filter { it.id !in phoneIds }.toMutableList()
+        return phone.map { s ->
+            if (s.id in driveIds) return@map s
+            val twin = free.firstOrNull { sameSetlist(it, s) } ?: return@map s
+            free.remove(twin)
+            s.copy(id = twin.id)
+        }
+    }
+
+    private fun latest(c: Contents?): Long {
+        if (c == null) return 0
+        return maxOf(
+            c.setlists.maxOfOrNull { maxOf(it.nameAt, it.entriesAt) } ?: 0,
+            c.chords.maxOfOrNull { it.updatedAt } ?: 0,
+            c.autoScroll.maxOfOrNull { it.at } ?: 0,
+        )
+    }
+
+    private fun changes(phone: Contents, merged: Contents): PhoneChanges {
+        val favourites = phone.favourites.map { it.key }.toSet()
+        val mergedFavourites = merged.favourites.map { it.key }.toSet()
+        val setlists = phone.setlists.associateBy { it.id }
+        val mergedSetlists = merged.setlists.map { it.id }.toSet()
+        val chords = phone.chords.associateBy { it.key }
+        val mergedChords = merged.chords.map { it.key }.toSet()
+        val times = phone.autoScroll.associateBy { it.key }
+        val mergedTimes = merged.autoScroll.map { it.key }.toSet()
+        return PhoneChanges(
+            favouritesAdded = merged.favourites.filter { it.key !in favourites },
+            favouritesRemoved = favourites.filter { it !in mergedFavourites },
+            setlistsSaved = merged.setlists.filter { s -> setlists[s.id]?.let { sameSetlist(it, s) } != true },
+            setlistsRemoved = setlists.keys.filter { it !in mergedSetlists },
+            chordsSaved = merged.chords.filter { c -> chords[c.key]?.chordPro != c.chordPro },
+            chordsRemoved = chords.keys.filter { it !in mergedChords },
+            autoScrollSaved = merged.autoScroll.filter { a -> times[a.key]?.seconds != a.seconds },
+            autoScrollRemoved = times.keys.filter { it !in mergedTimes },
+        )
+    }
+}

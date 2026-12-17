@@ -2348,3 +2348,70 @@ docs/PLAN.md §2.
   is given up on, a missing one is unreadable; the offered name carries
   the date) and `SettingsScreenTest` (the Backup rows sit
   between Reading and App).
+- **D-141 (2026-12-17)** Drive sync: the reader's favourites, setlists,
+  own chords and per-hymn auto-scroll times follow them to another phone
+  through their own Google Drive — no server of ours, no Firebase. This
+  supersedes the v2.0 "Supabase or Firebase" row of docs/PLAN.md §6.1: a
+  backend would hold readers' data and need securing; the reader's own
+  Drive holds it instead. One file, `kuki-labu-sync.json`, lives in the
+  Drive app folder (`appDataFolder`), hidden from the reader's Drive and
+  readable by this app only, under the `drive.appdata` scope — Google's
+  non-sensitive scope for an app's own data, so no Google verification
+  and no access to any other file. Signing in is opt-in (Settings ›
+  Account); without it the app works as before, and the backup file
+  (D-139, D-140) stays for phones without Google Play services and
+  readers without Google. Sign-in is Google Play services'
+  AuthorizationClient alone — one account picker and consent, the name,
+  email and picture read from Drive's `about` call — not Credential
+  Manager: with no server there is no ID token to check, and a second
+  step could settle on another account. The app keeps no client secret
+  and no token; Play services holds the grant. Drive is reached through
+  its REST API with the app's own HTTP code, not Google's Drive library.
+  This is the one network use besides update-check, and the only one in
+  the background: it runs only while signed in, and only against the
+  Drive app folder. Not synced: history (privacy, and a write for every
+  hymn opened) and the looks and reading settings (a phone and a tablet
+  want different ones). Delete cloud backup writes a wiped file, signs
+  out and revokes the grant, so the reader's other phones stop instead
+  of writing their data back. Signing in with another account than the
+  last one asks whether to merge this phone's data into it or replace
+  it with that account's. The libraries sign-in and background sync
+  need get their own entries when they land.
+- **D-142 (2026-12-17)** The sync file and its merge (`domain/SyncFile`,
+  `domain/SyncMerge`; D-141), pure Kotlin. The file says
+  `app: "kuki-labu-sync"` and `format: 1` (no defaults, so a backup file
+  or a shared setlist is never taken for it); a later format is neither
+  read nor overwritten, and reading is bounded like a backup file. Rows
+  the file cannot carry are dropped — and the phone's own rows go
+  through the same cleaning, so such a row is neither sent nor ever
+  removed from the phone; a setlist without a name still syncs, since
+  dropping it would remove it everywhere. A setlist carries an ID every
+  phone shares. Each sync is a three-way merge of the phone, the Drive
+  file and the base — the copy this phone and Drive last agreed on —
+  instead of keeping deleted rows as markers: a removal on one phone is
+  a removal on all, and a phone away for any length of time cannot
+  bring removed rows back. A change only one side made wins; an edit
+  outlives a removal on the other side; when both edited the same thing
+  the later change wins, a setlist's name and hymns being separate
+  changes, with hymns either side added kept and hymns either side
+  removed gone. No Drive file means nothing was removed. A first sync
+  (no base) removes nothing: both sides add up, a setlist with the same
+  name and hymns as one on Drive becomes that one, and where they
+  disagree a chord sheet goes by its edit time, a setlist's hymns add
+  up and Drive's name or auto-scroll time stays. The phone's own
+  changes are stamped `max(now, latest stamp in the base + 1)`, so a
+  fast clock cannot outvote later changes and a slow one still beats
+  what its phone had seen; setlists keep no edit time, so their changes
+  are stamped when a sync finds them, while chord sheets keep their own.
+  The merge returns only what changes on the phone, and the data layer
+  writes only that. Tests: `SyncFileTest` (the file reads back as
+  written, a wiped one too; other JSON, a newer format and a huge file
+  are refused; cleaning drops unusable rows, keeps a nameless setlist
+  and orders every list) and `SyncMergeTest` (a first sync adds up; a
+  removal on one phone is a removal on all; a missing Drive file
+  removes nothing; an edit outlives a removal; the later change wins; a
+  phone's change comes after what it had seen; a setlist's name and
+  hymns merge apart and hymns added on two phones both stay; the same
+  setlist on a first sync is one; rows the file cannot carry stay on
+  the phone; the phone's rows as the base take Drive's copy; a second
+  sync right after changes nothing).

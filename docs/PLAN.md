@@ -305,7 +305,7 @@ Settings တွင် Live Preview ပါဝင်သော **Theme Studio** ထ
 | ----- | ----- | ----- | ----- | 
 | **v1.0 (Now)** | **100% Offline, Zero Backend** | \$0 / Zero maintenance | No `INTERNET` permission; maximum trust, speed, and privacy | 
 | **v1.1 (OTA Content)** | **Static JSON Hosting (GitHub Releases / GitHub Pages)** | \$0 / Very low | Opt-in "Check for New Hymns" button downloads updated `hymns-pack.json` + SHA-256 verification without waiting for APK reinstall | 
-| **v2.0 (Optional Sync)** | **Supabase or Firebase (Opt-in Login)** | Free tier / Medium | Only if needed later for cross-device Favourites/Setlists sync or live worship team setlist sharing | 
+| **v2.0 (Optional Sync)** | **The reader's own Google Drive app folder (opt-in Sign in with Google; D-141)** | \$0 / Medium | Favourites, setlists, own chords and per-hymn auto-scroll times across phones, with no server of ours to secure | 
 
 ### 6.2 Web PWA (`web-pwa/`) Strategy
 
@@ -440,6 +440,21 @@ in docs/AUDIT.md (each step's plan pushed before the step starts).
 | Full manual old-phone pass (Airplane mode, 200% font, Auto-Scroll, Lyric Card, Backup/Restore) | Zero blockers | 
 | Signed GitHub Release draft (`-PreleasePack`, SHA-256, updated `CHANGELOG.md`) | Verified install & upgrade path | 
 | **Post-v1.0 (v1.1):** Opt-in static OTA pack updater (`manifest.json` + `hymns-pack.json` via GitHub Releases) | Safe atomic import; rollback on failure preserves previous DB | 
+
+### Phase 5 — Drive sync (D-141)
+
+Opt-in Sign in with Google in Settings; favourites, setlists, own chords
+and per-hymn auto-scroll times shared through the reader's Drive app
+folder. One branch per step, in this order.
+
+- [x] Sync file and three-way merge (domain, unit-tested)
+- [ ] Setlists carry a shared ID (user.db v5); the phone's rows read and written for a sync
+- [ ] Drive app-folder client (REST, no Google Drive library)
+- [ ] Sign in with Google for the Drive app folder (AuthorizationClient)
+- [ ] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
+- [ ] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
+- [ ] Privacy policy page; two-phone test; release
+- [ ] Owner: Google Cloud project, Drive API, consent screen in production, Android clients for the release and Test APK keys
 
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)
 
