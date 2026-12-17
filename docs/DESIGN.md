@@ -162,7 +162,10 @@ right-to-left language the slides mirror.
   carries ChordPro chords shows each chord in bold accent at 0.72 ×
   the text size over the syllable it falls on; whole words wrap
   together, and TalkBack reads the lyric line, never the chord names
-  (D-64). Bottom dock (72 dp,
+  (D-64). Only a line with chords gets the chord row; the others keep
+  their plain spacing. The reader's own chords (kept on the phone)
+  take the place of the book's, and Show chords names their key
+  (D-136). Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ⏮ · ▶ · ⏭ · ⛶, icons only
   (D-127): ⏮ / ⏭ open the adjacent **existing** hymn (the setlist's
   neighbours during a run) and TalkBack names its number, "Next hymn,

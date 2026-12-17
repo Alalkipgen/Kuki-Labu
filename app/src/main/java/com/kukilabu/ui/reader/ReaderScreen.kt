@@ -107,6 +107,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ChordPro
+import com.kukilabu.domain.ChordSheet
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SetlistRun
 import com.kukilabu.domain.SolfaLine
@@ -303,6 +304,9 @@ class ReaderViewModel(
     val book = MutableStateFlow<BookInfo?>(null)
     val isFavourite: StateFlow<Boolean> = container.repository.isFavourite(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    /** The reader's own chords for this hymn as a ChordPro document, or null. */
+    val ownChords: StateFlow<String?> = container.repository.userChords(key)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val setlistEntries: StateFlow<List<EntryKey>> = if (setlistId > 0) {
@@ -417,6 +421,7 @@ fun ReaderScreen(
     val bookTitle by vm.bookTitle.collectAsStateWithLifecycle()
     val book by vm.book.collectAsStateWithLifecycle()
     val fav by vm.isFavourite.collectAsStateWithLifecycle()
+    val ownSheet by vm.ownChords.collectAsStateWithLifecycle()
     val allSetlists by vm.setlists.collectAsStateWithLifecycle()
     val setlistEntries by vm.setlistEntries.collectAsStateWithLifecycle()
     val neighbours by vm.neighbours.collectAsStateWithLifecycle()
@@ -563,8 +568,13 @@ fun ReaderScreen(
     val lineHeight = lyricsSp(effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep])
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
-    // Guitar chords (D-64): only when every chord line matches its lyric line.
-    val chordHymn = remember(e) { ChordPro.forHymn(e.text.verses, e.text.chords, e.text.chorus, e.text.chorusChords) }
+    // Chords: the reader's own where they fit the words, else the book's,
+    // each only when every chord line matches its lyric line (DESIGN.md, chords).
+    val ownChords = remember(e, ownSheet) {
+        ownSheet?.let { ChordSheet.read(it, e.text.verses, e.text.chorus) }?.takeIf { ChordSheet.hasChords(it.chords) }
+    }
+    val bookChords = remember(e) { ChordPro.forHymn(e.text.verses, e.text.chords, e.text.chorus, e.text.chorusChords) }
+    val chordHymn = ownChords?.chords ?: bookChords
     val shownChords = if (settings.showChords) chordHymn else null
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
     LaunchedEffect(runState.next) {
@@ -1573,7 +1583,11 @@ fun ReaderScreen(
             onThemeResetTimeout = { themeUndo = null },
             onBackground = { index -> container.write { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> container.write { container.settingsStore.setShowSolfa(on) } },
-            chordKey = if (chordHymn != null) e.text.key?.takeIf(ChordPro::isKey) else null,
+            chordKey = when {
+                ownChords != null -> ownChords.key
+                bookChords != null -> e.text.key?.takeIf(ChordPro::isKey)
+                else -> null
+            },
             hasChords = chordHymn != null,
             onShowChords = { on -> container.write { container.settingsStore.setShowChords(on) } },
             onRepeatChorus = { on -> container.write { container.settingsStore.setRepeatChorusFull(on) } },
