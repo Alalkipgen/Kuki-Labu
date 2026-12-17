@@ -106,6 +106,21 @@ object SyncMerge {
         return Result(merged, upload = merged != d, phone = changes(p, merged))
     }
 
+    /**
+     * Per-hymn auto-scroll times (`book:number` → seconds, oldest first)
+     * after a sync's [changes]: a changed time keeps its place, removed
+     * ones go, and new ones go in ahead of the phone's, so the phone's own
+     * count as the most recent.
+     */
+    fun perSongAfter(perSong: Map<String, Int>, changes: PhoneChanges): Map<String, Int> {
+        val removed = changes.autoScrollRemoved.map { AutoScrollMath.songKey(it.bookId, it.number) }.toSet()
+        val saved = changes.autoScrollSaved.associate { AutoScrollMath.songKey(it.book, it.number) to it.seconds }
+        val out = LinkedHashMap<String, Int>()
+        saved.forEach { (song, seconds) -> if (song !in perSong) out[song] = seconds }
+        perSong.forEach { (song, seconds) -> if (song !in removed) out[song] = saved[song] ?: seconds }
+        return out
+    }
+
     /** Per key: the side that changed it, or [conflict] when both did differently. [own] stamps the phone's change. */
     private fun <K, V : Any> threeWay(
         base: Map<K, V>?,
