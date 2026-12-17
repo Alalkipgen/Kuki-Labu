@@ -2123,3 +2123,21 @@ docs/PLAN.md §2.
   (the three docks, the total coming and going, Stop; ⏭ during a run
   carries it to the next hymn after its countdown). Owner choice after
   the design review.
+- **D-128 (2026-12-17)** The lyric card's colours become cards to
+  swipe. The row of eight 44 dp circles showed a colour as a dot, not
+  as the card it makes, and scrolled sideways under a preview that
+  showed only the chosen one. Now the preview is a pager of the eight
+  cards, each the shared image itself, the neighbours peeking in at
+  92 % and 60 % opacity; the page a swipe settles on is the colour, so
+  there is no separate pick. Each page is as large as fits 298 dp tall
+  with 40 dp beside it, so a 9:16 card shows more of its neighbours
+  than a square one. Only the cards on screen (the chosen one and its
+  two neighbours) are drawn. A dot per colour, in its own gradient,
+  shows the place and jumps on a tap; the dots are radio buttons named
+  by colour, 48 dp tall, and only the chosen card is described to
+  TalkBack. Section and size apply to every card; the sheet still
+  opens on the last shared colour and size, and Share image is the only
+  way to share. Test: `LyricCardSheetTest` (a dot picks the colour, a
+  swipe picks the next one and Share hands it back, the dots are 48 dp
+  and the last shared colour is selected). Owner choice after the
+  design review.

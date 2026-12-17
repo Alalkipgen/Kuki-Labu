@@ -2,13 +2,18 @@ package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
@@ -26,8 +31,9 @@ import org.junit.runner.RunWith
 
 /**
  * The lyric card sheet (D-48): the preview follows section, colour and
- * size; all eight colours and three sizes are offered; Share image hands
- * back exactly what the preview showed. The renderer draws every size
+ * size; the eight colours are cards to swipe through, with a dot each
+ * to jump to; all three sizes are offered; Share image hands back
+ * exactly what the preview showed. The renderer draws every size
  * at 1080 wide, and the preview is the same image scaled.
  */
 @RunWith(AndroidJUnit4::class)
@@ -63,6 +69,8 @@ class LyricCardSheetTest {
         }
     }
 
+    private fun dot(colour: String) = hasContentDescription(colour) and isSelectable()
+
     private fun preview(section: String, colour: String, size: String) =
         hasContentDescription("Lyric card preview: $section, $colour, $size")
 
@@ -75,7 +83,7 @@ class LyricCardSheetTest {
         composeRule.waitUntilExactlyOneExists(preview("Verse 1", "Ocean", "9:16"), TIMEOUT_MS)
 
         composeRule.onNode(hasText("Chorus") and isSelectable()).performScrollTo().performClick()
-        composeRule.onNode(hasText("Rose") and isSelectable()).performScrollTo().performClick()
+        composeRule.onNode(dot("Rose")).performScrollTo().performClick()
         composeRule.waitUntilExactlyOneExists(preview("Chorus", "Rose", "9:16"), TIMEOUT_MS)
 
         assertNull(shared)
@@ -92,9 +100,23 @@ class LyricCardSheetTest {
         composeRule.waitUntilExactlyOneExists(preview("Verse 1", "Parchment", "1:1"), TIMEOUT_MS)
         val names = listOf("Ocean", "Midnight", "Emerald", "Sunset", "Rose", "Velvet", "Parchment", "Neon")
         assertEquals(names, LyricCardStyle.entries.map { composeRule.activity.getString(it.nameRes) })
-        names.forEach { name ->
-            composeRule.onNode(hasText(name) and isSelectable()).performScrollTo()
-        }
+        names.forEach { name -> composeRule.onNode(dot(name)).performScrollTo() }
+        composeRule.onNode(dot("Parchment")).assertIsSelected()
+    }
+
+    @Test
+    fun swipingTheCardsPicksTheColour() {
+        showSheet()
+        composeRule.waitUntilExactlyOneExists(preview("Verse 1", "Ocean", "4:5"), TIMEOUT_MS)
+        composeRule.onNodeWithTag("lyric_card_preview").performTouchInput { swipeLeft() }
+        composeRule.waitUntilExactlyOneExists(preview("Verse 1", "Midnight", "4:5"), TIMEOUT_MS)
+        composeRule.onNode(dot("Midnight")).assertIsSelected()
+        composeRule.onNode(dot("Ocean")).assertIsNotSelected()
+        composeRule.onNode(dot("Midnight")).assertHeightIsAtLeast(48.dp)
+
+        composeRule.onNodeWithContentDescription("Share image").performScrollTo().performClick()
+        composeRule.waitUntil(TIMEOUT_MS) { shared != null }
+        assertEquals(LyricCardStyle.MIDNIGHT, shared!!.second)
     }
 
     @Test

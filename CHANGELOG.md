@@ -141,6 +141,10 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyric card colours:** the eight colours are now cards side by side
+  in the preview: swipe to one and it is chosen, with a dot per colour
+  below to see where you are or jump there. Section and size still
+  apply to every card. The row of colour circles is gone.
 - **Lyrics page dock:** the dock is icons only: ♥ · ⏮ · ▶ · ⏭ · ⛶, with
   a round play button in every Play Button style. While auto-scroll runs
   it shows − · ⏮ · ❚❚ · ⏭ · +, and ⏮ / ⏭ open the next hymn with its
