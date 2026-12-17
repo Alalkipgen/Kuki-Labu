@@ -2438,3 +2438,28 @@ docs/PLAN.md §2.
   something meanwhile), `SyncFileTest` (per-hymn times as the file's
   rows) and `SyncMergeTest` (a sync's times keep their place, new ones
   go in first).
+- **D-144 (2026-12-17)** Drive sync talks to Drive's REST API
+  directly, with no Google Drive library (D-141).
+  `data/sync/DriveAppFolder` uses `HttpURLConnection` and the existing
+  kotlinx.serialization, like the update check: the five calls sync
+  needs — list the sync files in the app folder (`spaces=appDataFolder`,
+  oldest first, so a second file made by two phones at once is found),
+  read one, create one (one multipart upload with `appDataFolder` as
+  parent), overwrite one and delete one — plus `about.get` for the
+  account's name, email and `permissionId`, which the `drive.appdata`
+  scope allows, so sign-in needs no profile scope. The Drive Java
+  client would add megabytes and its own HTTP stack for these. PATCH,
+  which `HttpURLConnection` cannot send, goes as POST with Google's
+  `X-HTTP-Method-Override: PATCH`. The access token is asked for on
+  every call and never stored here. A read stops past the backup file
+  size limit (TooLarge) instead of loading whatever Drive returns.
+  Refusals become typed failures the sync can act on: 401 or a token
+  without the Drive scope (`insufficientPermissions`) → sign in again;
+  `storageQuotaExceeded` → Drive full; 429 and the rate-limit reasons →
+  back off; 404 → gone (deleting a file already gone succeeds); any
+  other → failed with Drive's code and reason. The listing passes on
+  the server's `Date`, so the sync can correct a phone clock that is
+  wrong. AGENTS.md's network rule now names this client next to the
+  update check. Tests: `DriveAppFolderTest` against a local HTTP server
+  (each call's method, path, query, token and body; the multipart
+  upload; the PATCH override; the size limit; the failure mapping).
