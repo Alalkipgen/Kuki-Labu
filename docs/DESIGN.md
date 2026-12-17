@@ -163,7 +163,15 @@ right-to-left language the slides mirror.
   the text size over the syllable it falls on; whole words wrap
   together, and TalkBack reads the lyric line, never the chord names
   (D-64). Only a line with chords gets the chord row; the others keep
-  their plain spacing. The reader's own chords (kept on the phone)
+  their plain spacing. The chord hugs its syllable (its row reaches
+  0.12 em into the lyric's top leading, and the lyric's own box is
+  1.25 em) and the space opens after the words instead: the line
+  height's leading beyond 1.25 em, plus 0.3 em before the next line's
+  chords (0.55 em at the default 1.5), and 0.35 em between the rows of
+  a line that wraps, so each chord + lyric pair reads as one unit. In
+  the default layout the verse disc stays centred on the first line's
+  words, under its chord row (D-151); the chorus's 🔁 sits beside its
+  "CHORUS" label, so it does not move. The reader's own chords (kept on the phone)
   take the place of the book's, and Show chords names their key
   (D-136). Aa offers Add chords (Edit chords once there are some),
   which opens the chord editor full screen: an accent bar "Editing
