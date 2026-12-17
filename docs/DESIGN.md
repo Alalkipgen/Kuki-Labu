@@ -288,6 +288,8 @@ right-to-left language the slides mirror.
   hymn automatically switch with a caption, D-62; Keep screen
   on; Show sol-fa), App (Check for updates → App updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
+  a note on where the hymn texts come from (KBC's printed church
+  hymnbooks, scanned, read by OCR and checked by hand; D-131), then
   per-book credits with See book, Source code on GitHub,
   Open-source licences → the Licences sheet and offline licence
   texts, titled SIL OFL 1.1 and Apache 2.0; import-failure

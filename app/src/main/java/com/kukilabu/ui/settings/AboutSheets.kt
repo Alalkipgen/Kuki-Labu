@@ -68,8 +68,9 @@ internal fun openWebPage(context: Context, url: String) {
 }
 
 /**
- * About (D-49): the app icon, name, version and data chips, Credits
- * (each book opens to its edition note and a See book button that
+ * About: the app icon, name, version and data chips, Credits (a note
+ * on where the hymn texts come from, then each book, which opens to its
+ * edition note and a See book button that
  * shows the book in the Library), Source code on GitHub, Open-source
  * licences, a footnote and Close.
  */
@@ -146,6 +147,15 @@ internal fun AboutSheet(
                     Modifier
                         .fillMaxWidth()
                         .padding(start = 6.dp, top = 16.dp, bottom = 7.dp),
+                )
+                // Where the hymn texts come from and how they were made digital.
+                Text(
+                    text = stringResource(R.string.about_credits_intro),
+                    style = AppType.supporting,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 8.dp, end = 8.dp, bottom = 10.dp),
                 )
                 SheetCard {
                     books.forEachIndexed { index, book ->
