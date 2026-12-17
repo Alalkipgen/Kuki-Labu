@@ -2329,3 +2329,22 @@ docs/PLAN.md §2.
   `UserBackupInstrumentedTest` (a backup restores on another phone and
   twice adds nothing; a backup without settings leaves the phone's
   alone and the phone's own times stay).
+- **D-140 (2026-12-17)** Settings › Backup saves and restores the
+  backup file (D-139), the settings half. The group sits between
+  Reading and App with two rows, Save a backup and Restore a backup.
+  Saving opens the phone's own Save dialog with a dated name
+  ("Kuki-Labu backup YYYY-MM-DD.json"), so the reader picks the folder,
+  Drive or a USB stick and the app needs no storage permission.
+  Restoring opens the phone's file picker for any file (backups sent
+  by chat often lose their type), reads at most the backup size limit,
+  and only then asks: a dialog says what the file holds and that
+  nothing is removed — and, when the file holds settings, that the
+  looks and reading settings become the backup's. Restore says in a
+  snackbar what was added, or that the phone already had everything;
+  there is no Undo, because a restore only adds. A file that is not a
+  backup, from a newer app, too large or unreadable changes nothing
+  and says which. Tests: `BackupTest` (a file's counts),
+  `BackupFilesTest` (a file written over reads back; one past the limit
+  is given up on, a missing one is unreadable; the offered name carries
+  the date) and `SettingsScreenTest` (the Backup rows sit
+  between Reading and App).

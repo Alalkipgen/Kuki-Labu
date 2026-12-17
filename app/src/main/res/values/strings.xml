@@ -93,6 +93,40 @@
     <string name="settings_group_appearance">Appearance</string>
     <string name="settings_group_reading">Reading</string>
     <string name="settings_group_app">App</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_backup_save">Save a backup</string>
+    <string name="settings_backup_restore">Restore a backup</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_save_failed">Couldn\'t save the backup</string>
+    <string name="backup_restore_title">Restore this backup?</string>
+    <string name="backup_restore_body">It holds %1$s. Anything this phone doesn\'t have is added; nothing is removed.</string>
+    <string name="backup_restore_body_settings">It holds %1$s. Anything this phone doesn\'t have is added; nothing is removed. Your looks and reading settings become the backup\'s.</string>
+    <string name="backup_restore_action">Restore</string>
+    <string name="backup_restored">Restored %1$s</string>
+    <string name="backup_restored_settings">Settings restored; this phone already had everything else</string>
+    <string name="backup_restored_nothing">This phone already has everything in this backup</string>
+    <string name="backup_holds_settings">your settings</string>
+    <string name="backup_not_a_backup">This file isn\'t a Kuki-Labu backup</string>
+    <string name="backup_too_new">This backup is from a newer Kuki-Labu. Update the app to restore it</string>
+    <string name="backup_too_large">This file is too large to be a Kuki-Labu backup</string>
+    <string name="backup_unreadable">Couldn\'t read this file</string>
+    <string name="backup_restore_failed">Couldn\'t restore the backup</string>
+    <plurals name="backup_favourites">
+        <item quantity="one">%d favourite</item>
+        <item quantity="other">%d favourites</item>
+    </plurals>
+    <plurals name="backup_history">
+        <item quantity="one">%d recently viewed hymn</item>
+        <item quantity="other">%d recently viewed hymns</item>
+    </plurals>
+    <plurals name="backup_setlists">
+        <item quantity="one">%d setlist</item>
+        <item quantity="other">%d setlists</item>
+    </plurals>
+    <plurals name="backup_chords">
+        <item quantity="one">%d chord sheet</item>
+        <item quantity="other">%d chord sheets</item>
+    </plurals>
     <string name="settings_theme">Theme</string>
     <string name="settings_font">Font</string>
     <string name="settings_text_size">Text size</string>

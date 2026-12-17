@@ -1,5 +1,7 @@
 package com.kukilabu.ui.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -83,6 +86,7 @@ import com.kukilabu.data.prefs.PresetUndo
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.Backup
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.domain.ReleaseVersion
 import com.kukilabu.ui.components.CollapsedTitleBar
@@ -106,7 +110,10 @@ import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.styleSpecFor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /** Where a row's text starts inside its card: 14 dp margin, a 40 dp icon tile, a 14 dp gap. */
@@ -155,6 +162,45 @@ fun SettingsScreen(
     var popup by remember { mutableStateOf<SettingsPopup?>(null) }
     // What Reset to default cleared, while its snackbar can still undo it (D-52).
     var resetUndo by remember { mutableStateOf<Pair<SettingsSnapshot, Long>?>(null) }
+    // The backup file: what saving or restoring said, and a picked file waiting for "Restore this backup?".
+    var backupNote by remember { mutableStateOf<Pair<BackupNote, Long>?>(null) }
+    var pendingRestore by remember { mutableStateOf<Backup.Contents?>(null) }
+    fun note(n: BackupNote) {
+        resetUndo = null
+        backupNote = n to System.nanoTime()
+    }
+    val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        container.write {
+            val saved = runCatching {
+                val text = container.backup.write()
+                withContext(Dispatchers.IO) { BackupFiles.write(context, uri, text) }
+            }.getOrElse { if (it is CancellationException) throw it else false }
+            note(if (saved) BackupNote.Saved else BackupNote.SaveFailed)
+        }
+    }
+    val pickBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            when (val read = withContext(Dispatchers.IO) { BackupFiles.read(context, uri) }) {
+                BackupFiles.Read.Unreadable -> note(BackupNote.Unreadable)
+                BackupFiles.Read.TooLarge -> note(BackupNote.TooLarge)
+                is BackupFiles.Read.Ok -> when (val decoded = withContext(Dispatchers.Default) { Backup.parse(read.text) }) {
+                    Backup.Decoded.NotABackup -> note(BackupNote.NotABackup)
+                    Backup.Decoded.TooNew -> note(BackupNote.TooNew)
+                    Backup.Decoded.TooLarge -> note(BackupNote.TooLarge)
+                    is Backup.Decoded.Ok -> {
+                        val counts = Backup.countsOf(decoded.contents)
+                        if (counts.noRows && counts.settings == 0) {
+                            note(BackupNote.Restored(Backup.Restored()))
+                        } else {
+                            pendingRestore = decoded.contents
+                        }
+                    }
+                }
+            }
+        }
+    }
     val dock = LocalDockInset.current
 
     Box(Modifier.fillMaxSize()) {
@@ -269,6 +315,22 @@ fun SettingsScreen(
                     )
                 }
 
+                GroupLabel(stringResource(R.string.settings_group_backup))
+                StyledCard {
+                    SettingsRow(
+                        title = stringResource(R.string.settings_backup_save),
+                        onClick = { saveBackup.launch(BackupFiles.fileName()) },
+                        leading = { IconTile(Symbols.Save) },
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        title = stringResource(R.string.settings_backup_restore),
+                        // Any file: a backup sent by chat or mail often arrives untyped.
+                        onClick = { pickBackup.launch(arrayOf("*/*")) },
+                        leading = { IconTile(Symbols.SettingsBackupRestore) },
+                    )
+                }
+
                 GroupLabel(stringResource(R.string.settings_group_app))
                 StyledCard {
                     SettingsRow(
@@ -293,6 +355,18 @@ fun SettingsScreen(
             visible = collapsed,
             modifier = Modifier.align(Alignment.TopCenter),
         )
+        backupNote?.let { (n, id) ->
+            UndoSnackbar(
+                message = backupNoteText(n),
+                actionLabel = null,
+                onAction = {},
+                onTimeout = { backupNote = null },
+                key = id,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = dock),
+            )
+        }
         resetUndo?.let { (snapshot, id) ->
             UndoSnackbar(
                 message = stringResource(R.string.settings_reset_done),
@@ -368,12 +442,90 @@ fun SettingsScreen(
         SettingsPopup.RESET -> ResetDialog(
             onReset = {
                 popup = null
+                backupNote = null
                 scope.launch { resetUndo = store.resetAllToDefaults() to System.nanoTime() }
             },
             onDismiss = dismiss,
         )
         null -> Unit
     }
+    pendingRestore?.let { contents ->
+        RestoreBackupDialog(
+            counts = Backup.countsOf(contents),
+            onRestore = {
+                pendingRestore = null
+                container.write {
+                    val restored = runCatching { container.backup.restore(contents) }
+                        .getOrElse { if (it is CancellationException) throw it else null }
+                    note(restored?.let { BackupNote.Restored(it) } ?: BackupNote.RestoreFailed)
+                }
+            },
+            onDismiss = { pendingRestore = null },
+        )
+    }
+}
+
+/** What saving or restoring a backup file said, shown in a snackbar. */
+private sealed interface BackupNote {
+    data object Saved : BackupNote
+    data object SaveFailed : BackupNote
+    data class Restored(val restored: Backup.Restored) : BackupNote
+    data object RestoreFailed : BackupNote
+    data object NotABackup : BackupNote
+    data object TooNew : BackupNote
+    data object TooLarge : BackupNote
+    data object Unreadable : BackupNote
+}
+
+@Composable
+private fun backupNoteText(note: BackupNote): String = when (note) {
+    BackupNote.Saved -> stringResource(R.string.backup_saved)
+    BackupNote.SaveFailed -> stringResource(R.string.backup_save_failed)
+    BackupNote.RestoreFailed -> stringResource(R.string.backup_restore_failed)
+    BackupNote.NotABackup -> stringResource(R.string.backup_not_a_backup)
+    BackupNote.TooNew -> stringResource(R.string.backup_too_new)
+    BackupNote.TooLarge -> stringResource(R.string.backup_too_large)
+    BackupNote.Unreadable -> stringResource(R.string.backup_unreadable)
+    is BackupNote.Restored -> {
+        val r = note.restored
+        when {
+            !r.noRows -> stringResource(R.string.backup_restored, backupRowCounts(r))
+            r.settings > 0 -> stringResource(R.string.backup_restored_settings)
+            else -> stringResource(R.string.backup_restored_nothing)
+        }
+    }
+}
+
+/** "3 favourites, 1 setlist, 2 chord sheets": the lists that are not empty. */
+@Composable
+private fun backupRowCounts(r: Backup.Restored): String = buildList {
+    if (r.favourites > 0) add(pluralStringResource(R.plurals.backup_favourites, r.favourites, r.favourites))
+    if (r.setlists > 0) add(pluralStringResource(R.plurals.backup_setlists, r.setlists, r.setlists))
+    if (r.chords > 0) add(pluralStringResource(R.plurals.backup_chords, r.chords, r.chords))
+    if (r.history > 0) add(pluralStringResource(R.plurals.backup_history, r.history, r.history))
+}.joinToString(", ")
+
+/**
+ * "Restore this backup?": what the file holds, that a restore only adds,
+ * and — when it holds settings — that looks and reading become the
+ * backup's. Cancel · Restore.
+ */
+@Composable
+private fun RestoreBackupDialog(counts: Backup.Restored, onRestore: () -> Unit, onDismiss: () -> Unit) {
+    val rows = backupRowCounts(counts)
+    val settingsPart = stringResource(R.string.backup_holds_settings)
+    val holds = listOfNotNull(rows.ifEmpty { null }, settingsPart.takeIf { counts.settings > 0 }).joinToString(", ")
+    AppDialog(
+        title = stringResource(R.string.backup_restore_title),
+        body = stringResource(
+            if (counts.settings > 0) R.string.backup_restore_body_settings else R.string.backup_restore_body,
+            holds,
+        ),
+        dismissLabel = stringResource(R.string.jump_cancel),
+        confirmLabel = stringResource(R.string.backup_restore_action),
+        onConfirm = onRestore,
+        onDismiss = onDismiss,
+    )
 }
 
 /** A group label above a card ("APPEARANCE"): the spaced capitals role, muted. */
