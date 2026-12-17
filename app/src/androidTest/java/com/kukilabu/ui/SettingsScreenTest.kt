@@ -383,12 +383,11 @@ class SettingsScreenTest {
         val before = settingsNow().showChords
         try {
             openSettings()
-            val solfa = composeRule.onNodeWithText(SHOW_SOLFA).performScrollToAboveDock(composeRule)
-                .fetchSemanticsNode().boundsInRoot
-            val chords = composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule)
-                .fetchSemanticsNode().boundsInRoot
+            // Both tops at one scroll position (unclipped, so the dock does not matter).
+            val solfa = composeRule.onNodeWithText(SHOW_SOLFA).getUnclippedBoundsInRoot().top
+            val chords = composeRule.onNodeWithText(SHOW_CHORDS).getUnclippedBoundsInRoot().top
             // Reading ends Show sol-fa → Show chords: the same setting as the lyrics page's Aa sheet.
-            assertTrue(solfa.top < chords.top)
+            assertTrue("Show sol-fa at $solfa, Show chords at $chords", solfa < chords)
 
             composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntil(TIMEOUT_MS) { settingsNow().showChords == !before }
