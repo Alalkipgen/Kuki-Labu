@@ -113,8 +113,8 @@ class ReaderTopBarTest {
     fun aaOpensTheReadingSheet() {
         showReader()
         composeRule.onNodeWithContentDescription("Reading settings").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Text size"), TIMEOUT_MS)
-        composeRule.waitUntilExactlyOneExists(hasText("Line spacing"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Text"), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasText("Tight"), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(hasText("Auto-scroll"), TIMEOUT_MS)
     }
 

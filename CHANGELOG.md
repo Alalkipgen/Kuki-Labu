@@ -167,6 +167,11 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Aa sheet:** reading settings are grouped in four cards — Text,
+  Show, Auto-scroll and Look — each showing its current value. Text
+  sizes are one tap away as chips, line spacing reads Tight · Normal ·
+  Relaxed, and Sol-fa, Chords and Full chorus are chips you tap on or
+  off.
 - **Chord editor:** the key is shown once, in the top bar, and opens a
   Key sheet (Major / Minor, twelve keys with their sharps or flats, and
   the key's chords) instead of a long list. Words without a chord show
