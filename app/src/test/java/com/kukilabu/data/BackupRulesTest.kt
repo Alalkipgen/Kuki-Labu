@@ -57,6 +57,9 @@ class BackupRulesTest {
                 "$name must leave out hymns.db (no rule may name it: an exclude of a path no include covers is a lint error)",
                 !xml.contains("path=\"hymns.db\""),
             )
+            // Drive sync's account and agreed copy belong to this phone: a restored
+            // phone signs in again and its first sync merges.
+            assertTrue("$name must leave out Drive sync's own files", !xml.contains("sync"))
         }
     }
 }

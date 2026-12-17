@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.kukilabu.data.HymnRepository
+import com.kukilabu.data.SyncRows
 import com.kukilabu.data.UserBackup
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
@@ -12,6 +13,9 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.prefs.SettingsStore
+import com.kukilabu.data.sync.GoogleDriveAccess
+import com.kukilabu.data.sync.SyncAccountStore
+import com.kukilabu.data.sync.SyncSignIn
 import com.kukilabu.data.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -81,6 +85,19 @@ class AppContainer(context: Context) {
 
     /** The reader's backup file: favourites, history, setlists, chords and settings. */
     val backup = UserBackup(repository, settingsStore)
+
+    /** The phone's rows as Drive sync reads and writes them. */
+    val syncRows = SyncRows(repository, settingsStore)
+
+    /** Drive sync's signed-in account and how its next sync starts. */
+    val syncAccounts = SyncAccountStore(appContext)
+
+    /** Signing in to Drive sync with Google, and out again. */
+    val syncSignIn = SyncSignIn(
+        access = GoogleDriveAccess(appContext),
+        store = syncAccounts,
+        phoneHasRows = { syncRows.read().hasRows },
+    )
 
     /**
      * Reads the pack's sidecar, or null when it is missing or unreadable —

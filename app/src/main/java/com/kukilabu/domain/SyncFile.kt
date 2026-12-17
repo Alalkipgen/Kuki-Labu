@@ -62,6 +62,10 @@ object SyncFile {
         val autoScroll: List<AutoScroll> = emptyList(),
     ) {
         val isWiped: Boolean get() = wipedAt != null
+
+        /** Whether there is anything to sync: a favourite, setlist, chord or per-hymn time. */
+        val hasRows: Boolean
+            get() = favourites.isNotEmpty() || setlists.isNotEmpty() || chords.isNotEmpty() || autoScroll.isNotEmpty()
     }
 
     fun of(
