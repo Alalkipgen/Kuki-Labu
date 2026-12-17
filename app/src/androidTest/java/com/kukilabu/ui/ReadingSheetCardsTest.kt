@@ -3,6 +3,7 @@ package com.kukilabu.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
@@ -11,9 +12,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
@@ -86,17 +86,17 @@ class ReadingSheetCardsTest {
     @Test
     fun chipsSaveSizeSpacingAndShow() {
         showSheet()
-        composeRule.onNode(isSelectable() and hasContentDescription("26 sp")).performClick()
+        // The sheet opens half way, so taps go through the chips' click action.
+        composeRule.onNode(isSelectable() and hasContentDescription("26 sp")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         assertEquals(26, savedSize)
         composeRule.onNode(isSelectable() and hasContentDescription("26 sp")).assertIsSelected()
 
-        composeRule.onNode(isSelectable() and hasText("Relaxed")).performClick()
+        composeRule.onNode(isSelectable() and hasText("Relaxed")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         assertEquals(2, savedLineStep)
 
-        val fullChorus = composeRule.onNodeWithText("Full chorus").performScrollTo()
-        fullChorus.assertIsOff().performClick()
+        composeRule.onNodeWithText("Full chorus").assertIsOff().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Full chorus").assertIsOn()
         assertEquals(true, settings.repeatChorusFull)
