@@ -11,8 +11,8 @@ in the Google account that owns the project.
 | Step | State |
 |---|---|
 | 1–2 Project, Drive API | ✅ done |
-| 3 Website (GitHub Pages) | ⏳ enable Pages, merge the website PR |
-| 4 Branding | ⏳ home page, privacy policy, authorized domain (needs 3) |
+| 3 Website (GitHub Pages) | ✅ live: both addresses in step 4 open |
+| 4 Branding | ⏳ owner: home page, privacy policy, authorized domain; then Verify branding |
 | 5 Data access `drive.appdata` | ✅ done |
 | 6 Android clients (Release, Test APK) | ✅ done |
 | 7 Audience External | ✅ done, still **Testing** → publish after 4 |
@@ -37,8 +37,13 @@ in the Google account that owns the project.
    - Application privacy policy link
      `https://alalkipgen.github.io/Kuki-Labu/privacy.html`;
    - Authorized domains: `alalkipgen.github.io`;
-   - no logo (a logo triggers Google's brand review), no terms of
-     service needed.
+   - no logo, no terms of service needed.
+
+   Showing the app's name on Google's screen once the app is In
+   production takes Google's **brand verification** (Branding →
+   Verify branding; usually automatic, in minutes, otherwise 2–3
+   business days). It checks that the project owns the authorized
+   domain in Google Search Console — see "Domain ownership" below.
 5. **Data access.** Add the scope
    `https://www.googleapis.com/auth/drive.appdata` (non-sensitive:
    no verification needed). No other scope: the app reads the account's
@@ -59,16 +64,24 @@ in the Google account that owns the project.
    the accounts under Audience → Test users can sign in (add your own
    to try the Test APK now); Google may ask them to sign in again after
    7 days. After step 4: Publish app → **In production**, so any Google
-   account can sign in. With only a non-sensitive scope and no logo,
-   Google does not review the app.
+   account can sign in. With only a non-sensitive scope there is no
+   app (data-access) verification — only the brand check in step 4.
 8. **Keystore.** Keep two backups of the release keystore and its
    passwords: a different key means a different SHA-1, and sign-in
    stops working for that build until a client is added for it.
 
-If Google ever asks to verify the domain (Search Console), the root of
-`alalkipgen.github.io` is served by a repository named
-`Alalkipgen.github.io`, which would hold Google's verification file;
-this project's pages live under `/Kuki-Labu/`.
+## Domain ownership (Search Console)
+
+Brand verification asks for the authorized domain's owner in Google
+Search Console, signed in with an Owner or Editor of the Cloud project.
+`github.io` is a public suffix, so the domain to verify is
+`alalkipgen.github.io` itself, as a **URL-prefix** property
+`https://alalkipgen.github.io/` (a Domain property needs DNS, which
+GitHub keeps). Its root is served by a separate repository named
+`Alalkipgen.github.io`, not by this one (whose pages live under
+`/Kuki-Labu/`): Search Console's HTML-file method puts its
+`google….html` file there, published with GitHub Pages, and that
+repository's home page can simply link to `/Kuki-Labu/`.
 
 ## Check
 

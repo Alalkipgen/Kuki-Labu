@@ -162,7 +162,7 @@ class DriveSyncTest {
         assertEquals(Outcome.Synced, a.sync.run())
         assertEquals(listOf(1), driveFavourites())
         assertEquals(folder.contents(), a.bases.read(account.permissionId)!!.contents)
-        assertEquals(SyncAccountState(account, "perm-1", SyncStart.USUAL, lastSyncAt = 1_000_000), a.store.current())
+        assertEquals(SyncAccountState(account, "perm-1", SyncStart.USUAL, lastSyncAt = a.clock), a.store.current())
     }
 
     @Test fun `phones add up their rows, and a removal on one is a removal on the other`() = runBlocking {
@@ -313,11 +313,14 @@ class DriveSyncTest {
     @Test fun `stamps come from Drive's clock, not a phone set to the wrong time`() = runBlocking {
         folder.serverTime = 5_000_000
         val a = Device("a").apply { signIn() }
+        a.clock = 1_000 // A phone whose clock is far behind Drive's.
         a.phone.rows = SyncFile.of(autoScroll = listOf(SyncFile.AutoScroll("houbungla", 2, 200, 0)))
 
         a.sync.run()
         assertEquals(5_000_000L, folder.contents().autoScroll.single().at)
-        assertEquals(5_000_000L, a.store.current().lastSyncAt)
+        // When it last synced is the phone's own time: the Account card and the
+        // 15-minute check on opening the app compare it with the phone's clock.
+        assertEquals(1_000L, a.store.current().lastSyncAt)
     }
 
     @Test fun `the phone has changes to send until they are synced`() = runBlocking {
