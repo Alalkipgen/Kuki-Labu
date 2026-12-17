@@ -22,11 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +56,7 @@ import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.Symbols
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -113,7 +109,7 @@ internal fun AboutSheet(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.LibraryMusic,
+                    Symbols.LibraryMusicFilled,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(32.dp),
@@ -132,8 +128,8 @@ internal fun AboutSheet(
             }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AboutChip(stringResource(R.string.about_free), icon = Icons.Rounded.Favorite)
-                AboutChip(stringResource(R.string.about_offline), icon = Icons.Rounded.CloudOff)
+                AboutChip(stringResource(R.string.about_free), icon = Symbols.FavoriteFilled)
+                AboutChip(stringResource(R.string.about_offline), icon = Symbols.CloudOff)
             }
             if (importError != null) {
                 Spacer(Modifier.height(8.dp))
@@ -187,7 +183,7 @@ internal fun AboutSheet(
                 )
                 SheetCardDivider()
                 SheetLinkRow(
-                    icon = Icons.Rounded.Description,
+                    icon = Symbols.Description,
                     text = stringResource(R.string.licences_title),
                     onClick = onOpenLicences,
                 )

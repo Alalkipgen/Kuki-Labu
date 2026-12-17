@@ -19,14 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -64,6 +56,7 @@ import com.kukilabu.domain.ReleaseVersion
 import com.kukilabu.domain.UpdateFormat
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.Symbols
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.io.File
@@ -257,7 +250,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             UpdateUiState.UpToDate -> {
                 StateCard(
                     tone = CardTone.OK,
-                    icon = Icons.Rounded.Check,
+                    icon = Symbols.Check,
                     title = stringResource(R.string.update_up_to_date),
                     body = stringResource(R.string.update_up_to_date_body, installed),
                 )
@@ -265,7 +258,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                 SheetButton(
                     text = stringResource(R.string.update_check_again),
                     filled = false,
-                    icon = Icons.Rounded.Refresh,
+                    icon = Symbols.Refresh,
                     onClick = actions.recheck,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -276,7 +269,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             UpdateUiState.Offline -> {
                 StateCard(
                     tone = CardTone.WARN,
-                    icon = Icons.Rounded.CloudOff,
+                    icon = Symbols.CloudOff,
                     title = stringResource(R.string.update_offline),
                     body = stringResource(R.string.update_offline_body),
                 )
@@ -286,7 +279,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             is UpdateUiState.Error -> {
                 StateCard(
                     tone = CardTone.WARN,
-                    icon = Icons.Rounded.Warning,
+                    icon = Symbols.Warning,
                     title = stringResource(R.string.update_error),
                     body = state.message.ifBlank { stringResource(R.string.update_error_body) },
                 )
@@ -315,7 +308,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                         SheetButton(
                             text = stringResource(R.string.update_download_install),
                             filled = true,
-                            icon = Icons.Rounded.Download,
+                            icon = Symbols.Download,
                             onClick = { actions.download(state.update) },
                             modifier = m,
                         )
@@ -325,7 +318,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
 
             is UpdateUiState.Downloading -> {
                 DownloadCard(state.update, state.percent)
-                InfoRow(Icons.Rounded.VerifiedUser, stringResource(R.string.update_sha_note))
+                InfoRow(Symbols.VerifiedUser, stringResource(R.string.update_sha_note))
                 SheetButton(
                     text = stringResource(R.string.update_cancel_download),
                     filled = false,
@@ -339,7 +332,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             is UpdateUiState.ReadyToInstall -> {
                 StateCard(
                     tone = CardTone.OK,
-                    icon = Icons.Rounded.Check,
+                    icon = Symbols.Check,
                     title = stringResource(R.string.update_ready),
                     body = stringResource(R.string.update_ready_body, state.update.version.label),
                 )
@@ -359,7 +352,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             is UpdateUiState.NeedsPermission -> {
                 StateCard(
                     tone = CardTone.WARN,
-                    icon = Icons.Rounded.VerifiedUser,
+                    icon = Symbols.VerifiedUser,
                     title = stringResource(R.string.update_permission),
                     body = stringResource(R.string.update_permission_body),
                 )
@@ -379,7 +372,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
             is UpdateUiState.DownloadError -> {
                 StateCard(
                     tone = CardTone.WARN,
-                    icon = Icons.Rounded.Warning,
+                    icon = Symbols.Warning,
                     title = stringResource(R.string.update_download_failed),
                     body = state.message,
                 )
@@ -396,7 +389,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                         SheetButton(
                             text = stringResource(R.string.update_try_again),
                             filled = true,
-                            icon = Icons.Rounded.Refresh,
+                            icon = Symbols.Refresh,
                             onClick = { actions.download(state.update) },
                             modifier = m,
                         )
@@ -551,7 +544,7 @@ private fun NoteLine(text: String) {
                 .background(primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = primary, modifier = Modifier.size(17.dp))
+            Icon(Symbols.Check, contentDescription = null, tint = primary, modifier = Modifier.size(17.dp))
         }
         Spacer(Modifier.width(12.dp))
         Text(text, style = AppType.rowTitle, color = MaterialTheme.colorScheme.onSurface)
@@ -593,7 +586,7 @@ private fun UpdateLink(text: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start,
     ) {
-        Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
+        Icon(Symbols.OpenInNew, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
         Text(text, style = AppType.button, color = primary)
     }
@@ -605,7 +598,7 @@ private fun TryAgainButton(onTryAgain: () -> Unit) {
     SheetButton(
         text = stringResource(R.string.update_try_again),
         filled = true,
-        icon = Icons.Rounded.Refresh,
+        icon = Symbols.Refresh,
         onClick = onTryAgain,
         modifier = Modifier
             .fillMaxWidth()

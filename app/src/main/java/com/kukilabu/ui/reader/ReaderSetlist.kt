@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +36,7 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.Symbols
 
 /**
  * The strip above the header while a setlist runs:
@@ -178,7 +177,7 @@ internal fun SetlistNextCard(
             Text(text = action, style = AppType.button, color = onAccent)
             if (showChevron) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    imageVector = Symbols.KeyboardArrowRight,
                     contentDescription = null,
                     tint = onAccent,
                     modifier = Modifier.size(22.dp),

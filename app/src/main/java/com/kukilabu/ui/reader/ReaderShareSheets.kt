@@ -36,10 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -78,6 +74,7 @@ import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
 import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.Symbols
 
 /** A labelled part of the hymn for the verse and lyric card sheets: "Verse 2" or "Chorus". */
 internal data class LyricSection(val label: String, val lines: List<String>)
@@ -157,7 +154,7 @@ internal fun AddToSetlistSheet(
                                 Text(text = count, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Icon(
-                                imageVector = Icons.Outlined.AddCircleOutline,
+                                imageVector = Symbols.AddCircle,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(28.dp),
@@ -227,7 +224,7 @@ internal fun VerseSheet(
             Spacer(Modifier.height(18.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ActionTile(
-                    icon = Icons.Rounded.Image,
+                    icon = Symbols.Image,
                     label = stringResource(R.string.reader_lyric_card),
                     description = stringResource(R.string.reader_lyric_card),
                     onClick = { close(onLyricCard) },
@@ -239,7 +236,7 @@ internal fun VerseSheet(
                     onClick = { close(onShareText) },
                 )
                 ActionTile(
-                    icon = Icons.Rounded.ContentCopy,
+                    icon = Symbols.ContentCopy,
                     label = stringResource(R.string.reader_copy_short),
                     description = stringResource(R.string.reader_copy),
                     onClick = { close(onCopy) },

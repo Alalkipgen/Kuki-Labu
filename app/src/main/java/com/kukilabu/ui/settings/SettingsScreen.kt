@@ -27,17 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.rounded.FormatSize
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.StayCurrentPortrait
-import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +51,6 @@ import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.data.prefs.SettingsSnapshot
 import com.kukilabu.ui.components.UndoSnackbar
-import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -111,6 +99,7 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
+import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.fontFamilyFor
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
@@ -184,7 +173,7 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_theme),
                         value = settings.uiStyle.label,
                         onClick = onOpenTheme,
-                        leading = { IconTile(Icons.Rounded.Palette) },
+                        leading = { IconTile(Symbols.Palette) },
                     )
                     RowDivider()
                     // The one way into the Style Customizer (see docs/DECISIONS.md).
@@ -217,7 +206,7 @@ fun SettingsScreen(
                     )
                     RowDivider()
                     ToggleRow(
-                        icon = Icons.Rounded.Vibration,
+                        icon = Symbols.Vibration,
                         title = stringResource(R.string.settings_haptics),
                         checked = settings.hapticsEnabled,
                         onCheckedChange = { on -> container.write { store.setHapticsEnabled(on) } },
@@ -230,14 +219,14 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_text_spacing),
                         value = stringResource(R.string.settings_text_spacing_value, sizeSp, lineSpacingLabel(lineStep)),
                         onClick = { popup = SettingsPopup.TEXT_SPACING },
-                        leading = { IconTile(Icons.Rounded.FormatSize) },
+                        leading = { IconTile(Symbols.FormatLineSpacing) },
                     )
                     RowDivider()
                     SettingsRow(
                         title = stringResource(R.string.settings_app_text_size),
                         value = stringResource(R.string.settings_app_text_size_value, settings.appTextScalePercent),
                         onClick = { popup = SettingsPopup.APP_TEXT_SIZE },
-                        leading = { IconTile(Icons.Rounded.TextFields) },
+                        leading = { IconTile(Symbols.FormatSize) },
                     )
                     RowDivider()
                     SettingsRow(
@@ -255,11 +244,11 @@ fun SettingsScreen(
                             )
                         },
                         onClick = { popup = SettingsPopup.AUTO_SCROLL },
-                        leading = { IconTile(Icons.Rounded.Schedule) },
+                        leading = { IconTile(Symbols.Schedule) },
                     )
                     RowDivider()
                     ToggleRow(
-                        icon = Icons.Rounded.StayCurrentPortrait,
+                        icon = Symbols.StayCurrentPortrait,
                         title = stringResource(R.string.settings_keep_screen_on),
                         checked = settings.keepScreenOn,
                         onCheckedChange = { on -> container.write { store.setKeepScreenOn(on) } },
@@ -279,13 +268,13 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_check_updates),
                         value = versionLabel,
                         onClick = { popup = SettingsPopup.UPDATES },
-                        leading = { IconTile(Icons.Rounded.Refresh) },
+                        leading = { IconTile(Symbols.SystemUpdate) },
                     )
                     RowDivider()
                     SettingsRow(
                         title = stringResource(R.string.settings_about),
                         onClick = { popup = SettingsPopup.ABOUT },
-                        leading = { IconTile(Icons.Rounded.Info) },
+                        leading = { IconTile(Symbols.Info) },
                     )
                 }
 
@@ -580,7 +569,7 @@ private fun ResetRow(onClick: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.RestartAlt,
+                    imageVector = Symbols.RestartAlt,
                     contentDescription = null,
                     tint = danger,
                     modifier = Modifier.size(20.dp),
@@ -813,7 +802,7 @@ private fun StudioTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         StyledCircleIconButton(
-            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            icon = Symbols.ArrowBack,
             contentDescription = stringResource(R.string.reader_back),
             onClick = onBack,
         )
@@ -941,7 +930,7 @@ private fun UiStylePreviewCard(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Check,
+                                imageVector = Symbols.Check,
                                 contentDescription = null,
                                 tint = preview.pillActiveText,
                                 modifier = Modifier.size(12.dp),
