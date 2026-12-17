@@ -2673,3 +2673,25 @@ docs/PLAN.md §2.
   `ChordPaletteTest` (numerals, signatures of all twelve major keys,
   display), `ChordEditorTest` (the Key sheet sets major and minor keys
   and the palette follows; None).
+- **D-153 (2026-12-18)** The Next / Previous styles follow the music
+  players people know, and each looks unlike the others. Ghost and Tonal
+  Squircle were the same icon with or without a faint tint, and Accent
+  Ring was a thin outline that read as disabled. Now (saved names kept,
+  so a chosen style stays chosen): Soft Disc (Spotify, Android's media
+  controls) unchanged and still the default; Glyph (Apple Music,
+  `GHOST`): ◀◀ ▶▶ drawn as two rounded triangles with no bar, 34 dp, in
+  the text colour, no box, the 48 dp target unseen; Squircle (Android
+  13's media squircle, `TONAL_SQUIRCLE`): solid, the accent mixed half
+  way to navy #0F172A (further for a pale accent, until the white icon
+  reaches 4.5:1), 16 dp corners, so ▶ stays the brightest colour; Connected
+  (Material 3 Expressive's connected button group, `ACCENT_RING`):
+  ⏮ ▶ ⏭ sit 4 dp apart as one group, the side segments 48 dp in the
+  accent's 13 % tint with 24 dp outer and 8 dp inner corners, and a
+  pressed side widens 8 dp outward (inner corners 14 dp, tint 22 %)
+  without moving its neighbours or its 48 dp target. ▶ keeps the
+  Play / Pause / Stop style in every one — that is its own choice —
+  and − / + during a run take the side look (a rounded pill in
+  Connected). Customizer tiles show ⏮ · ▶ · ⏭ instead of ⏮ ⏭ and a dim
+  ⏭. Tests: `ReaderDockColorsTest` (every icon 3:1 on its fill in every
+  theme and dock; what each style draws), `ReaderDockTest` (48 / 56 dp
+  sizes and taps in every pair of styles; Connected's 4 dp gaps).
