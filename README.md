@@ -27,6 +27,10 @@ Releases are published on this repo's
 a signed APK. Install: download the APK, allow installs for your
 browser or files app when Android asks, then open the file.
 
+Website and [privacy policy](https://alalkipgen.github.io/Kuki-Labu/privacy.html):
+<https://alalkipgen.github.io/Kuki-Labu/> (from `site/`, published by
+the *Website* workflow).
+
 **Test APKs** (for checking changes on a phone): Actions → *Test APK* →
 the latest run → Artifacts (kept 7 days). Each push to `main` builds one,
 and *Run workflow* builds any branch. They are signed with a separate

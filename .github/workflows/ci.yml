@@ -38,6 +38,11 @@ jobs:
       # hang, never for a failing test; proven with a fake Gradle and adb.
       - name: Instrumented test runner rules
         run: python3 tool/test_connected_tests.py
+      # site/ is the home page and privacy policy Google's consent screen
+      # links to (published by pages.yml): self-contained pages, and the
+      # policy still says what Drive sync uses and keeps.
+      - name: Website rule (self-contained pages, privacy policy)
+        run: python3 tool/test_site.py
       # Every bundled font is subset to the Latin the app draws, has a
       # licence notice, and still has every letter the hymns and UI
       # strings use (see docs/HARNESS.md).
