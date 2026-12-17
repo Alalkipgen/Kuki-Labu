@@ -2209,3 +2209,21 @@ docs/PLAN.md §2.
   back), `UiVariantModelsTest` (old saves read Soft Disc; a theme
   choice) and `ReaderDockTest` (all sixteen pairings keep their sizes,
   the dimmed ⏮ and the taps). Owner choice after the design review.
+- **D-134 (2026-12-17)** The four lyrics dock styles are polished.
+  Floating Glass gets a soft shadow drawn only outside the bar (so the
+  colours that show through the glass, which the play button and side
+  buttons are measured on, do not change) and a 1 dp light along its
+  top; Clay keeps its own shadows instead. Split 3-Pod's pods are one
+  height, 64 dp: the side pods were 48 dp circles beside a 64 dp pill,
+  and the progress line moves into the pill's foot instead of a row
+  below. On a screen too narrow for that (320 dp, Android's narrowest
+  phone width) all three shrink together, to no less than 52 dp, so
+  the pill still holds ⏮ ▶ ⏭ at full size; before, ⏭ was squeezed to
+  36 dp there. Neo-Brutal's hard shadow goes from 3.5 to 4 dp and its
+  progress becomes a 5 dp bar along the top edge, over the frame.
+  Frameless drops its rule: the lyrics already fade out above the
+  dock, so the line only boxed in a style meant to have none. The
+  Customize previews follow. Test: `ReaderDockTest` (every dock style
+  keeps ▶ at 56 dp and the other buttons at 48 dp; Split 3-Pod's three
+  pods are one height, 64 dp, or 58 dp on a 320 dp screen;
+  `SplitPodSizeTest`). Owner choice after the design review.

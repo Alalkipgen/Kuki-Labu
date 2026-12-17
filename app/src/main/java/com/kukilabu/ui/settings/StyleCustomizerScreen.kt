@@ -1374,7 +1374,7 @@ private fun LyricsTabContent(
                                         Box(Modifier.size(18.dp).clip(CircleShape).background(style.navBg).border(1.dp, style.navBorder, CircleShape), contentAlignment = Alignment.Center) {
                                             Box(Modifier.size(5.dp).clip(CircleShape).background(style.heartColor))
                                         }
-                                        Box(Modifier.width(42.dp).height(20.dp).clip(RoundedCornerShape(50)).background(style.navBg).border(1.dp, style.navBorder, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                                        Box(Modifier.width(42.dp).height(18.dp).clip(RoundedCornerShape(50)).background(style.navBg).border(1.dp, style.navBorder, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
                                             Box(Modifier.size(11.dp).clip(CircleShape).background(primary))
                                         }
                                         Box(Modifier.size(18.dp).clip(CircleShape).background(style.navBg).border(1.dp, style.navBorder, CircleShape), contentAlignment = Alignment.Center) {
@@ -1404,7 +1404,8 @@ private fun LyricsTabContent(
                                 }
                                 LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {
                                     Column(Modifier.fillMaxWidth()) {
-                                        HorizontalDivider(thickness = 0.75.dp, color = MaterialTheme.colorScheme.outlineVariant)
+                                        // No rule, just the thin progress line over the buttons.
+                                        Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(2.dp).clip(RoundedCornerShape(50)).background(primary.copy(alpha = 0.3f)))
                                         Spacer(Modifier.height(5.dp))
                                         Row(
                                             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),

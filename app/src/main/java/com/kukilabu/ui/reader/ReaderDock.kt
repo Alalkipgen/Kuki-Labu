@@ -9,19 +9,19 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,10 +36,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -162,6 +170,36 @@ internal fun sideButtonLook(
     NavButtonStyle.TONAL_SQUIRCLE ->
         SideLook(accent.copy(alpha = NAV_TINT), null, 0f, 14, accentOnOwnTint(accent, NAV_TINT, backdrops, ink).second, 24)
 }
+
+/** Every Split 3-Pod pod is this tall, the side ones as wide: a circle beside the middle pill. */
+internal const val POD_DP = 64
+
+/** On a narrow screen the pods shrink together, but never below this: a 48 dp button and its rim. */
+internal const val POD_MIN_DP = 52
+
+/** The space between two pods. */
+private const val POD_GAP_DP = 8
+
+/** The middle pod's least width: ⏮ 48 + ▶ 56 + ⏭ 48 dp and its 4 dp inner margins. */
+private const val POD_MIDDLE_MIN_DP = 48 + 56 + 48 + 4 * 2
+
+/**
+ * The one height of Split 3-Pod's pods across [widthDp] (the dock inside
+ * its margins) with [sidePods] round pods beside the middle one: [POD_DP],
+ * or less on a narrow screen (320 dp, Android's narrowest phone width), so
+ * the middle pod still holds ⏮ ▶ ⏭ at full size instead of squeezing ⏭.
+ */
+internal fun splitPodDp(widthDp: Float, sidePods: Int): Float {
+    if (sidePods <= 0) return POD_DP.toFloat()
+    val fit = (widthDp - sidePods * POD_GAP_DP - POD_MIDDLE_MIN_DP) / sidePods
+    return fit.coerceIn(POD_MIN_DP.toFloat(), POD_DP.toFloat())
+}
+
+/** Test tag on each Split 3-Pod pod. */
+const val DOCK_POD_TEST_TAG = "reader_dock_pod"
+
+/** How far Neo-Brutal's hard shadow sits right and down. */
+internal const val BRUTAL_SHADOW_DP = 4f
 
 /** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the icon is measured on this. */
 internal const val ORB_TINT_TOP = 0.24f
@@ -406,13 +444,15 @@ private fun DockRow(
         LyricsPlayerDockStyle.FLOATING_GLASS, LyricsPlayerDockStyle.NEO_BRUTAL -> {
             val brutal = dockStyle == LyricsPlayerDockStyle.NEO_BRUTAL
             val shape: Shape = if (brutal) RoundedCornerShape(10.dp) else RoundedCornerShape(36.dp)
+            // Clay draws its own two shadows and light edge.
+            val floats = !brutal && style.surfaceKind != SurfaceKind.CLAY
             val ink = if (style.isDark) Color(0xFFF8FAFC) else Color(0xFF0F172A)
             Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
                 if (brutal) {
                     Box(
                         Modifier
                             .matchParentSize()
-                            .offset(x = 3.5.dp, y = 3.5.dp)
+                            .offset(x = BRUTAL_SHADOW_DP.dp, y = BRUTAL_SHADOW_DP.dp)
                             .clip(shape)
                             .background(ink),
                     )
@@ -420,6 +460,7 @@ private fun DockRow(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(if (floats) Modifier.softDockShadow(36.dp, style.isDark) else Modifier)
                         .then(
                             if (brutal) {
                                 Modifier.clip(shape).background(neoBrutalDockFill(style)).border(2.dp, ink, shape)
@@ -441,7 +482,15 @@ private fun DockRow(
                         verticalAlignment = Alignment.CenterVertically,
                         content = content,
                     )
-                    if (progress != null) {
+                    if (floats) TopHighlight(style.isDark, Modifier.align(Alignment.TopCenter))
+                    if (progress != null && brutal) {
+                        // A bold bar along the top edge, over the frame.
+                        ProgressLine(
+                            progress = progress,
+                            color = accent,
+                            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(5.dp),
+                        )
+                    } else if (progress != null) {
                         ProgressLine(
                             progress = progress,
                             color = accent,
@@ -456,41 +505,52 @@ private fun DockRow(
             }
         }
         LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
-            // Three pods: the side buttons in their own circles, the middle in a pill.
-            Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+            // Three pods of one height: the side buttons in circles, the
+            // middle in a pill with the progress line along its foot.
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
+                val pod = if (constraints.hasBoundedWidth) {
+                    splitPodDp(maxWidth.value, listOfNotNull(start, end).size).dp
+                } else {
+                    POD_DP.dp
+                }
                 Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(POD_GAP_DP.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    start?.let { Pod(CircleShape) { it() } }
-                    Pod(RoundedCornerShape(34.dp), Modifier.weight(1f)) {
+                    start?.let { Pod(CircleShape, Modifier.size(pod)) { it() } }
+                    Pod(RoundedCornerShape(pod / 2), Modifier.weight(1f).height(pod)) {
+                        if (progress != null) {
+                            ProgressLine(
+                                progress = progress,
+                                color = accent,
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(horizontal = 26.dp, vertical = 3.dp)
+                                    .fillMaxWidth()
+                                    .height(3.dp),
+                            )
+                        }
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(4.dp),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                             horizontalArrangement = Arrangement.SpaceEvenly,
                             verticalAlignment = Alignment.CenterVertically,
                             content = center,
                         )
                     }
-                    end?.let { Pod(CircleShape) { it() } }
-                }
-                if (progress != null) {
-                    ProgressLine(
-                        progress = progress,
-                        color = accent,
-                        modifier = Modifier.padding(horizontal = 30.dp, vertical = 6.dp).fillMaxWidth().height(3.dp),
-                    )
+                    end?.let { Pod(CircleShape, Modifier.size(pod)) { it() } }
                 }
             }
         }
         LyricsPlayerDockStyle.FRAMELESS_MINIMAL -> {
+            // No box and no rule: the lyrics fade out under the buttons.
             Column(Modifier.fillMaxWidth()) {
-                HorizontalDivider(
-                    thickness = 0.75.dp,
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-                )
                 if (progress != null) {
-                    ProgressLine(progress = progress, color = accent, modifier = Modifier.fillMaxWidth().height(3.dp))
+                    ProgressLine(
+                        progress = progress,
+                        color = accent,
+                        modifier = Modifier.padding(horizontal = 14.dp).fillMaxWidth().height(3.dp),
+                    )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().height(70.dp).padding(horizontal = 14.dp),
@@ -503,8 +563,46 @@ private fun DockRow(
     }
 }
 
+/**
+ * Floating Glass's soft shadow: rings of shade a few dp around the dock
+ * ([radius] its corner), drawn only outside it, so what shows through
+ * the glass is unchanged.
+ */
+private fun Modifier.softDockShadow(radius: Dp, dark: Boolean): Modifier = drawBehind {
+    val r = radius.toPx()
+    val outline = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(r))) }
+    val spread = 7.dp.toPx()
+    val drop = 1.dp.toPx()
+    val steps = 7
+    clipPath(outline, ClipOp.Difference) {
+        for (i in 1..steps) {
+            val grow = spread * i / steps
+            drawRoundRect(
+                color = Color.Black.copy(alpha = if (dark) 0.06f else 0.03f),
+                topLeft = Offset(-grow, -grow + drop),
+                size = Size(size.width + grow * 2, size.height + grow * 2),
+                cornerRadius = CornerRadius(r + grow),
+            )
+        }
+    }
+}
+
+/** A 1 dp light along the dock's top edge, fading at the ends, as if lit from above. */
 @Composable
-private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+private fun TopHighlight(dark: Boolean, modifier: Modifier) {
+    val light = Color.White.copy(alpha = if (dark) 0.22f else 0.9f)
+    Box(
+        modifier
+            .padding(horizontal = 28.dp)
+            .padding(top = 1.dp)
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(Brush.horizontalGradient(listOf(Color.Transparent, light, Color.Transparent))),
+    )
+}
+
+@Composable
+private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val style = LocalAppStyle.current
     Box(
         modifier = modifier.applyGlassOrStyleSurface(
@@ -514,9 +612,10 @@ private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composabl
             borderWidth = 1.dp,
             borderColor = style.navBorder,
             cornerRadiusForClay = 30.dp,
-        ),
+        ).testTag(DOCK_POD_TEST_TAG),
         contentAlignment = Alignment.Center,
-    ) { content() }
+        content = content,
+    )
 }
 
 /** A plain round dock button (♥, ⛶), 48 dp. */
