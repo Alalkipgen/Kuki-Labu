@@ -18,6 +18,7 @@ in docs/DECISIONS.md and the PLAN.md decision table.
 | share-card | Hymn rendered as a shareable image (v1.1) |
 | occasions | Browse by topic tags (v1.1) |
 | update-check | Optional GitHub version check (v1.1) |
+| drive-sync | Opt-in Sign in with Google: favourites, setlists, own chords and per-hymn auto-scroll times shared through the reader's Google Drive app folder; no server |
 | presentation-mode | Fullscreen projection view (v1.2) |
 | data-packs | Downloadable hymn data updates (v1.2) |
 | tunes | Solfa display + contributed tune audio (v1.2) |
