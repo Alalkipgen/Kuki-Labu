@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Write app/src/main/java/com/kukilabu/ui/theme/Symbols.kt.
+
+The default icon pack and the app's own controls draw Material Symbols
+Rounded (weight 400, grade 0, optical size 24). This tool downloads each
+icon's 24 px SVG from Google Fonts (outlined, or fill1 for a Filled name)
+and writes its path into Symbols.kt, so the app needs no icon font and
+no network. The icons are Google's, under the Apache License 2.0.
+
+To add an icon: add a line to ICONS, run the tool, commit both files.
+
+Usage:  python3 tool/material_symbols.py
+"""
+import pathlib
+import re
+import urllib.request
+
+# (symbol name, filled, mirrored in right-to-left layouts)
+ICONS = [
+    ("add", 0, 0), ("add_circle", 0, 0), ("arrow_back", 0, 1), ("arrow_drop_down", 0, 0),
+    ("arrow_forward", 0, 1), ("backspace", 0, 1), ("bookmark", 0, 0), ("bookmark", 1, 0),
+    ("check", 0, 0), ("chevron_right", 0, 0), ("close", 0, 0), ("cloud_off", 0, 0),
+    ("content_copy", 0, 0), ("delete", 0, 0), ("description", 0, 0), ("download", 0, 0),
+    ("drag_handle", 0, 0), ("edit", 0, 0), ("expand_more", 0, 0), ("favorite", 0, 0),
+    ("favorite", 1, 0), ("format_line_spacing", 0, 0), ("format_size", 0, 0),
+    ("fullscreen", 0, 0), ("fullscreen_exit", 0, 0), ("history", 0, 0), ("image", 0, 0),
+    ("info", 0, 0), ("keyboard_arrow_down", 0, 0), ("keyboard_arrow_right", 0, 1),
+    ("keyboard_arrow_up", 0, 0), ("library_music", 1, 0), ("menu_book", 0, 1),
+    ("menu_book", 1, 1), ("more_vert", 0, 0), ("music_note", 0, 0), ("open_in_new", 0, 1),
+    ("palette", 0, 0), ("pause", 1, 0), ("piano", 0, 0), ("play_arrow", 1, 0),
+    ("playlist_add", 0, 1), ("queue_music", 0, 1), ("refresh", 0, 0), ("remove", 0, 0),
+    ("repeat", 0, 0), ("restart_alt", 0, 0), ("schedule", 0, 0), ("search", 0, 0),
+    ("search", 1, 0), ("settings", 0, 0), ("settings", 1, 0), ("share", 0, 0),
+    ("skip_next", 1, 0), ("skip_previous", 1, 0), ("stay_current_portrait", 0, 0),
+    ("stop", 1, 0), ("swap_vert", 0, 0), ("system_update", 0, 0), ("tag", 0, 0),
+    ("timer", 0, 0), ("tune", 0, 0), ("verified_user", 0, 0), ("vibration", 0, 0),
+    ("warning", 0, 0),
+]
+
+URL = "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/{}/{}/24px.svg"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/java/com/kukilabu/ui/theme/Symbols.kt"
+
+HEADER = '''package com.kukilabu.ui.theme
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.unit.dp
+
+/**
+ * Material Symbols Rounded (weight 400, grade 0, optical size 24): the
+ * icons of the default Music Studio pack and of the app's own controls.
+ * Outlined, unless the name ends in Filled (a selected tab, a saved heart,
+ * the play controls). Paths are Google's, Apache License 2.0, on the
+ * font's 960-unit grid. Written by tool/material_symbols.py; add an icon
+ * there, not here.
+ */
+object Symbols {
+'''
+
+FOOTER = '''}
+
+/** One icon at 24 dp; the group moves the font's grid (y from -960 to 0) into view. */
+private fun symbol(name: String, path: String, autoMirror: Boolean = false): ImageVector =
+    ImageVector.Builder(
+        name = "Symbols.$name",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 960f,
+        viewportHeight = 960f,
+        autoMirror = autoMirror,
+    )
+        .addGroup(translationY = 960f)
+        .addPath(addPathNodes(path), fill = SolidColor(Color.Black))
+        .clearGroup()
+        .build()
+'''
+
+
+def kotlin_name(name, filled):
+    return "".join(part.capitalize() for part in name.split("_")) + ("Filled" if filled else "")
+
+
+def main():
+    lines = [HEADER]
+    for name, filled, mirror in ICONS:
+        with urllib.request.urlopen(URL.format(name, "fill1" if filled else "default")) as svg:
+            text = svg.read().decode()
+        assert 'viewBox="0 -960 960 960"' in text and text.count("<path") == 1, name
+        path = re.search(r' d="([^"]+)"', text).group(1)
+        key = kotlin_name(name, filled)
+        args = f'"{key}", "{path}"' + (", autoMirror = true" if mirror else "")
+        lines.append(f"    val {key}: ImageVector by lazy {{ symbol({args}) }}\n")
+    lines.append(FOOTER)
+    OUT.write_text("".join(lines))
+    print(f"wrote {len(ICONS)} icons to {OUT.name}")
+
+
+if __name__ == "__main__":
+    main()
