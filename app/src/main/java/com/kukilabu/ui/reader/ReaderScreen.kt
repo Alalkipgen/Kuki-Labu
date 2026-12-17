@@ -614,12 +614,15 @@ fun ReaderScreen(
         showMessage(if (nowFavourite) favAddedLabel else favRemovedLabel, undoLabel) { vm.setFavourite(!nowFavourite) }
     }
 
+    // ⏮ / ⏭ on the dock; a run going here starts again there, after the countdown.
     val goTo: (Int) -> Unit = { delta ->
+        val carryOn = autoScrollRunning
         autoScrollRunning = false
         autoScrollActive = false
         countdownSec = 0
         scope.launch {
             vm.neighbour(delta)?.let {
+                if (carryOn) SetlistAutoAdvance.pending = it
                 haptics.press()
                 onOpenHymn(it.bookId, it.number)
             }
@@ -709,8 +712,8 @@ fun ReaderScreen(
         autoScrollActive = false
         countdownSec = 0
     }
-    // Opened by setlist auto-advance: the run carries on here, after the
-    // usual start countdown.
+    // Opened by setlist auto-advance or by ⏮ / ⏭ during a run: the run
+    // carries on here, after the usual start countdown.
     LaunchedEffect(songKey) {
         if (SetlistAutoAdvance.consume(currentKey)) {
             snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > 0 }
