@@ -2192,3 +2192,20 @@ docs/PLAN.md §2.
   `SymbolsTest` (every pack's icons are Symbols with filled twins,
   tabs differ per pack, and no source imports Material Icons). Owner
   choice after the design review.
+- **D-133 (2026-12-17)** The lyrics dock's side buttons get their own
+  style, and Stop follows the play button. Customize › Lyrics gains
+  Next / Previous: Soft Disc (the white disc as before, the default),
+  Ghost (no disc, a 28 dp icon), Accent Ring (a 1.75 dp ring and icon
+  in the accent where it stands 3:1 from every colour the dock shows,
+  else in the dock's text colour) and Tonal Squircle (a 14 dp-corner
+  square in the accent's 14 % tint, the accent on it where it reads
+  4.5:1, else the text colour). The style covers ⏮ / ⏭ and − / +
+  while a run goes; each stays a 48 dp target and dims to 40 % when it
+  can't act. The Auto-scroll play button card becomes Play / Pause /
+  Stop: ■ was a plain icon beside a styled ▶, so it now draws as the
+  play button's 48 dp twin. Play and Pause stay one button. Tests:
+  `ReaderDockColorsTest` (every side icon reads 3:1 in every theme,
+  dock and style; Soft Disc is unchanged; a pale accent's ring falls
+  back), `UiVariantModelsTest` (old saves read Soft Disc; a theme
+  choice) and `ReaderDockTest` (all sixteen pairings keep their sizes,
+  the dimmed ⏮ and the taps). Owner choice after the design review.

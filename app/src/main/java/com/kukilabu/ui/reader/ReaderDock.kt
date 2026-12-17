@@ -54,10 +54,12 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.app.R
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.NavButtonStyle
 import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
@@ -120,6 +122,47 @@ internal fun neighbourEdge(style: AppStyleSpec, backdrops: List<Color>): Color? 
     } ?: ink
 }
 
+/** The Tonal Squircle side buttons' accent tint. */
+internal const val NAV_TINT = 0.14f
+
+/**
+ * How a side button (⏮, ⏭, −, +) is drawn in a Next / Previous style:
+ * its [fill] and [edge] (none where null), corner radius ([cornerDp];
+ * null is a circle), icon colour and size.
+ */
+internal data class SideLook(
+    val fill: Color?,
+    val edge: Color?,
+    val edgeDp: Float,
+    val cornerDp: Int?,
+    val ink: Color,
+    val iconDp: Int,
+)
+
+/**
+ * The side buttons' look on a dock showing [backdrops]. Soft Disc is the
+ * white disc with its edge on a light dock; Ghost the bare icon, larger;
+ * Accent Ring a ring and icon in the accent where it stands 3:1 from
+ * every backdrop, else in [ink]; Tonal Squircle the accent's tint with
+ * the accent on it where that reads, else [ink].
+ */
+internal fun sideButtonLook(
+    style: AppStyleSpec,
+    backdrops: List<Color>,
+    nav: NavButtonStyle,
+    accent: Color,
+    ink: Color,
+): SideLook = when (nav) {
+    NavButtonStyle.SOFT_DISC -> SideLook(neighbourFill(style), neighbourEdge(style, backdrops), 1f, null, ink, 24)
+    NavButtonStyle.GHOST -> SideLook(null, null, 0f, null, ink, 28)
+    NavButtonStyle.ACCENT_RING -> {
+        val ring = if (backdrops.all { contrastRatio(accent, it) >= 3f }) accent else ink
+        SideLook(null, ring, 1.75f, null, ring, 24)
+    }
+    NavButtonStyle.TONAL_SQUIRCLE ->
+        SideLook(accent.copy(alpha = NAV_TINT), null, 0f, 14, accentOnOwnTint(accent, NAV_TINT, backdrops, ink).second, 24)
+}
+
 /** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the icon is measured on this. */
 internal const val ORB_TINT_TOP = 0.24f
 
@@ -137,14 +180,15 @@ internal const val TOTAL_FLASH_MS = 1_500L
  * starts again there after the countdown. There is no caption: the
  * countdown, and for a moment after − or + the run's new total, show just
  * above the dock; the time left is spoken on the ❚❚ button. The container
- * follows Customize › Lyrics › Player Dock Style and the play button its
- * Play Button style.
+ * follows Customize › Lyrics › Player Dock Style, the side buttons the
+ * Next / Previous style, and ▶ / ❚❚ and ■ the Play / Pause / Stop style.
  */
 @Composable
 internal fun ReaderDock(
     mode: DockMode,
     dockStyle: LyricsPlayerDockStyle,
     playButtonStyle: PlayButtonStyle,
+    navButtonStyle: NavButtonStyle,
     isFavourite: Boolean,
     prevNumber: Int?,
     nextNumber: Int?,
@@ -167,7 +211,10 @@ internal fun ReaderDock(
     val icons = LocalAppIcons.current
     val onSurface = MaterialTheme.colorScheme.onSurface
     val playBackdrops = remember(style, dockStyle) { readerDockBackdrops(style, dockStyle) }
-    val sideEdge = remember(style, playBackdrops) { neighbourEdge(style, playBackdrops) }
+    val primary = MaterialTheme.colorScheme.primary
+    val side = remember(style, playBackdrops, navButtonStyle, primary, onSurface) {
+        sideButtonLook(style, playBackdrops, navButtonStyle, primary, onSurface)
+    }
     val step = AutoScrollMath.DURATION_STEP_SEC
     // − and + show the new total for a moment; another tap keeps it up.
     var flashTotal by remember { mutableStateOf<Int?>(null) }
@@ -196,7 +243,7 @@ internal fun ReaderDock(
                             icon = Symbols.Remove,
                             description = stringResource(R.string.reader_autoscroll_faster, step),
                             enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
-                            edge = sideEdge,
+                            look = side,
                             onClick = onFaster,
                         )
                     } else {
@@ -216,7 +263,7 @@ internal fun ReaderDock(
                         description = prevNumber?.let { stringResource(R.string.reader_prev_number, it) }
                             ?: stringResource(R.string.reader_prev),
                         enabled = prevNumber != null,
-                        edge = sideEdge,
+                        look = side,
                         onClick = onPrev,
                     )
                     PlayButton(
@@ -242,7 +289,7 @@ internal fun ReaderDock(
                         description = nextNumber?.let { stringResource(R.string.reader_next_number, it) }
                             ?: stringResource(R.string.reader_next),
                         enabled = nextNumber != null,
-                        edge = sideEdge,
+                        look = side,
                         onClick = onNext,
                     )
                 },
@@ -252,14 +299,17 @@ internal fun ReaderDock(
                             icon = Symbols.Add,
                             description = stringResource(R.string.reader_autoscroll_slower, step),
                             enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
-                            edge = sideEdge,
+                            look = side,
                             onClick = onSlower,
                         )
-                        DockMode.PAUSED -> DockCircleButton(
+                        DockMode.PAUSED -> PlayButton(
+                            playButtonStyle = playButtonStyle,
                             icon = Symbols.StopFilled,
                             description = stringResource(R.string.reader_autoscroll_stop),
-                            tint = onSurface,
+                            state = null,
+                            backdrops = playBackdrops,
                             onClick = onStop,
+                            size = 48.dp,
                         )
                         DockMode.IDLE -> DockCircleButton(
                             icon = icons.fullscreen,
@@ -469,7 +519,7 @@ private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composabl
     ) { content() }
 }
 
-/** A plain round dock button (♥, ⛶, ■), 48 dp. */
+/** A plain round dock button (♥, ⛶), 48 dp. */
 @Composable
 private fun DockCircleButton(
     icon: ImageVector,
@@ -495,17 +545,19 @@ private fun DockCircleButton(
 
 /**
  * ⏮ and ⏭ (the neighbouring hymns; TalkBack names their numbers) and
- * − / + while auto-scroll runs: a 48 dp soft disc, dimmed when there is
- * no hymn that way or the run is at its shortest or longest.
+ * − / + while auto-scroll runs: 48 dp in the Next / Previous style
+ * ([look]), dimmed when there is no hymn that way or the run is at its
+ * shortest or longest.
  */
 @Composable
-private fun SideButton(icon: ImageVector, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
+private fun SideButton(icon: ImageVector, description: String, enabled: Boolean, look: SideLook, onClick: () -> Unit) {
+    val shape = look.cornerDp?.let { RoundedCornerShape(it.dp) } ?: CircleShape
     Box(
         modifier = Modifier
             .size(48.dp)
-            .clip(CircleShape)
-            .background(neighbourFill(LocalAppStyle.current))
-            .sideEdge(edge, CircleShape)
+            .clip(shape)
+            .then(if (look.fill != null) Modifier.background(look.fill) else Modifier)
+            .then(if (look.edge != null) Modifier.border(look.edgeDp.dp, look.edge, shape) else Modifier)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -515,15 +567,14 @@ private fun SideButton(icon: ImageVector, description: String, enabled: Boolean,
             .alpha(if (enabled) 1f else 0.4f),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp))
+        Icon(icon, contentDescription = null, tint = look.ink, modifier = Modifier.size(look.iconDp.dp))
     }
 }
 
-/** A side button's [edge] where it has one, see [neighbourEdge]. */
-private fun Modifier.sideEdge(edge: Color?, shape: Shape): Modifier =
-    if (edge != null) border(1.dp, edge, shape) else this
-
-/** The dock's 56 dp play button (▶, ❚❚) in the chosen Play Button style: a circle, or Squircle Studio's squircle. */
+/**
+ * The dock's play button (▶, ❚❚; 56 dp) and, at 48 dp, ■ Stop, in the
+ * chosen Play / Pause / Stop style: a circle, or Squircle Studio's squircle.
+ */
 @Composable
 private fun PlayButton(
     playButtonStyle: PlayButtonStyle,
@@ -532,6 +583,7 @@ private fun PlayButton(
     state: String?,
     backdrops: List<Color>,
     onClick: () -> Unit,
+    size: Dp = 56.dp,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
@@ -559,7 +611,7 @@ private fun PlayButton(
             remember(primary, onSurface, backdrops) { accentOnOwnTint(primary, ORB_TINT_TOP, backdrops, onSurface).second },
         )
         PlayButtonStyle.SQUIRCLE_STUDIO -> {
-            val squircle = RoundedCornerShape(16.dp)
+            val squircle = RoundedCornerShape(size * 2 / 7)
             Triple(
                 squircle,
                 Modifier
@@ -582,7 +634,7 @@ private fun PlayButton(
     }
     Box(
         modifier = Modifier
-            .size(56.dp)
+            .size(size)
             .clip(shape)
             .then(surface)
             .clickable(role = Role.Button, onClick = onClick)
@@ -594,6 +646,6 @@ private fun PlayButton(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(30.dp))
+        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(size * 15 / 28))
     }
 }

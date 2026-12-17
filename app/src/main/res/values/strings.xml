@@ -418,5 +418,6 @@
     <string name="customizer_number_badge_style">Number badge style</string>
     <string name="customizer_top_bar_number">Top bar number</string>
     <string name="customizer_player_dock_style">Player dock style</string>
-    <string name="customizer_auto_scroll_play_button">Auto-scroll play button</string>
+    <string name="customizer_nav_buttons">Next / Previous</string>
+    <string name="customizer_auto_scroll_play_button">Play / Pause / Stop</string>
 </resources>

@@ -192,4 +192,15 @@ class UiVariantModelsTest {
         val afterDelete = VariantCodec.deleteTheme(list, "id2")
         assertTrue(afterDelete.isEmpty())
     }
+
+    @Test
+    fun navButtonStyleIsAThemeChoiceThatOldSavesLackAndKeep() {
+        assertEquals(NavButtonStyle.SOFT_DISC, UiVariantOverrides().navButtonStyle)
+        // Saved before the option existed: today's look.
+        assertEquals(NavButtonStyle.SOFT_DISC, VariantCodec.parseOverrides("""{"playButtonStyle":"NEON_VINYL"}""").navButtonStyle)
+        val ring = UiVariantOverrides(navButtonStyle = NavButtonStyle.ACCENT_RING)
+        assertTrue(ring.hasThemeCustomizations())
+        assertEquals(ring, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(ring)))
+        assertEquals(NavButtonStyle.SOFT_DISC, ring.keptAcrossPresets().navButtonStyle)
+    }
 }
