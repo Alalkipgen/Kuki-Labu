@@ -48,4 +48,20 @@ class ChordPaletteTest {
         assertEquals("C/G", ChordPalette.withBass("C/E", "G"))
         assertTrue(ChordPro.isChord(ChordPalette.withBass("Bb", "F")))
     }
+
+    @Test
+    fun theKeySheetNamesEachKeysNumeralsAndSignature() {
+        assertEquals(listOf("I", "ii", "iii", "IV", "V", "vi", "vii°"), ChordPalette.numerals("G"))
+        assertEquals(listOf("i", "ii°", "III", "iv", "v", "VI", "VII"), ChordPalette.numerals("Em"))
+        assertTrue(ChordPalette.numerals("H").isEmpty())
+        val major = mapOf("C" to 0, "Db" to -5, "D" to 2, "Eb" to -3, "E" to 4, "F" to -1, "F#" to 6, "G" to 1, "Ab" to -4, "A" to 3, "Bb" to -2, "B" to 5)
+        major.forEach { (key, sig) -> assertEquals(key, sig, ChordPalette.signature(key)) }
+        val minor = mapOf("Am" to 0, "Em" to 1, "Dm" to -1, "C#m" to 4, "Ebm" to -6, "G#m" to 5, "Bbm" to -5, "Fm" to -4)
+        minor.forEach { (key, sig) -> assertEquals(key, sig, ChordPalette.signature(key)) }
+        assertEquals("B♭", ChordPalette.display("Bb"))
+        assertEquals("F♯m", ChordPalette.display("F#m"))
+        assertEquals("E♭m", ChordPalette.display("Ebm"))
+        assertEquals("C", ChordPalette.display("C"))
+        assertEquals("Bm", ChordPalette.display("Bm"))
+    }
 }

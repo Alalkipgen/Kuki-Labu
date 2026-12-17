@@ -174,12 +174,21 @@ right-to-left language the slides mirror.
   "CHORUS" label, so it does not move. The reader's own chords (kept on the phone)
   take the place of the book's, and Show chords names their key
   (D-136). Aa offers Add chords (Edit chords once there are some),
-  which opens the chord editor full screen: an accent bar "Editing
-  chords · Done", each stanza labelled with its key, and every word a
-  48 dp button with its chord above it. A tap opens the palette for
-  that word — "Chord for “word”", a Key chip (any of 24 keys), the
-  key's seven chords, endings (7, m7, maj7, sus4, add9) and / bass for
-  the word's chord, the last four used, and Remove. The first key is
+  which opens the chord editor full screen: a bar with an "Editing
+  chords" pill, the hymn's one Key chip ("Key G ▾") and Done; stanzas
+  labelled VERSE 1 / CHORUS only; every word a 48 dp button with its
+  chord above it, or a faint "+" over a dotted underline where none is
+  yet, and the word being edited a solid accent pill. A tap opens the
+  palette for that word — "Chord for “word”", a card with the word and
+  its chord beside a solid Key chip, "In this key": the key's seven
+  chords with their Roman numerals (I ii iii IV V vi vii°; i ii° III iv
+  v VI VII in a minor key) in a 4 × 2 grid whose eighth cell, None,
+  clears the chord; "Add to G": endings (7, m7, maj7, sus4, add9) and
+  / bass; the last four used; and Remove, beside "A tap saves the
+  chord". Either Key chip opens the Key sheet: Major / Minor, the
+  twelve keys of that kind in a 4 × 3 grid with their sharps or flats
+  (G 1♯, B♭ 2♭, C –), and "Chords in G"; a tap on a key sets it and
+  closes the sheet, and the palette follows (D-152). The first key is
   the sheet's, else the book's, else the sol-fa's ("Doh is B♭"), else
   C. Every change is saved at once, so Done and Back only close, and
   closing turns Show chords on (D-137). ⋮ › Share chords (.cho) sends
