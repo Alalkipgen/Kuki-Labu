@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The logo's sky as one flat colour: the splash and the launch
-         theme's bars (the icon itself uses the gradient drawable). -->
+    <!-- The light launch screen and its bars: a pale sky. The logo sits
+         on its own indigo disc in the middle (launch_icon_disc). -->
     <color name="ic_launcher_background">#F2F0FF</color>
-    <!-- The launch screen when the phone is in dark mode: a deep night
-         blue from the logo's own navy. The logo keeps its light sky on a
-         round disc in the middle, so its navy note still shows. -->
+    <!-- The dark launch screen: a deep night blue, the logo on the same
+         indigo disc. -->
     <color name="launch_night">#14172A</color>
+    <!-- The round disc behind the logo on both launch screens: the
+         icon's indigo as one flat colour, so its white note shows on the
+         light sky and the night blue alike. -->
+    <color name="launch_icon_disc">#2A2A8A</color>
 </resources>

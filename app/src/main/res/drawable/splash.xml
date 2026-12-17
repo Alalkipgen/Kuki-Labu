@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launch screen before Android 12: the icon's light sky with the
-     icon in the middle. Android 12+ draws its own splash from the
-     values-v31 theme attributes instead. -->
+<!-- Launch screen before Android 12: the light sky, with the logo on its
+     indigo disc in the middle (two thirds of the icon, its safe zone), as
+     Android 12+ draws it from the values-v31 theme attributes. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/ic_launcher_background" />
+    <item
+        android:width="120dp"
+        android:height="120dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/launch_icon_disc" />
+        </shape>
+    </item>
     <item
         android:width="180dp"
         android:height="180dp"

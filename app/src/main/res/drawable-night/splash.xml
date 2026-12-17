@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launch screen before Android 12 when the phone is in dark mode: the
-     night blue, with the icon on its own light sky as a round disc in the
-     middle (two thirds of the icon, its safe zone), as Android 12+ draws
-     it from values-night-v31. -->
+     night blue, with the logo on its indigo disc in the middle (two thirds
+     of the icon, its safe zone), as Android 12+ draws it from
+     values-night-v31. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/launch_night" />
     <item
@@ -10,7 +10,7 @@
         android:height="120dp"
         android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="@color/ic_launcher_background" />
+            <solid android:color="@color/launch_icon_disc" />
         </shape>
     </item>
     <item

@@ -2053,3 +2053,19 @@ docs/PLAN.md §2.
   (the two styles match the launch themes; which look shows and which
   is asked for), `LaunchLookTest` (device, API 33+: dark style, light
   style, Dynamic). Owner request after D-121.
+- **D-124 (2026-12-17)** The app icon moves to deep indigo. The light
+  sky of D-66 blended into light wallpapers, so the icon hardly stood
+  out on most home screens. Of five mockups (the sky, indigo, night
+  blue, blue to violet, a deeper sky) the owner chose indigo
+  (`#2B3A9E` → `#2A1F7A` → `#3B1660`); the book is unchanged and the
+  note turns white (`#FFFFFF` → `#DCE4FF`) with a darker shadow. Every
+  size is regenerated from `docs/brand/kuki-labu-logo.svg` (adaptive
+  foreground, square and round fallbacks, the 512 px PNG); the
+  monochrome themed icon is unchanged. A white note would vanish on the
+  light launch screen, so both launch screens put the logo on an
+  indigo disc (`launch_icon_disc`, `#2A2A8A`): Android 12+ through
+  `windowSplashScreenIconBackgroundColor`, older phones in
+  `splash.xml`; the pale sky and the night blue stay behind it, so the
+  bar icons do not change. Test: `LaunchThemeBarsTest` (the disc on
+  every launch screen; white on the disc at 4.5:1, the disc on the
+  sky at 3:1). Owner choice after the design review.
