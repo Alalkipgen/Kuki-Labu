@@ -164,6 +164,13 @@ removed from the phone.
 a merge's changes back in one user-db transaction and one settings
 edit, each refusing when the rows changed since the read, so a change
 the reader makes mid-sync is never overwritten.
+`data/sync/DriveAppFolder` is the Drive side (D-144): Drive's REST API
+over plain `HttpURLConnection`, app folder only — list, read, create,
+overwrite and delete the sync file, and the account's name, email and
+`permissionId`. It asks for a fresh access token on every call, reads
+at most a sync file's size, maps Drive's refusals to typed failures
+(sign in again, storage full, slow down, gone) and passes on the
+server's clock from the `Date` header.
 
 ## 5. Search pipeline
 
@@ -203,9 +210,12 @@ as part of that feature's work.
 
 ## 7. What is deliberately not here
 
-- No background network and no network for content. The manifest
-  declares `INTERNET` and `REQUEST_INSTALL_PACKAGES` for one feature
-  only: the user-started GitHub Releases update check in Settings
+- No network for content, and no background network except the
+  opt-in Drive sync (`data/sync/DriveAppFolder`; D-141, D-144 — the
+  reader's Drive app folder on googleapis.com only, and only after the
+  reader signs in). `REQUEST_INSTALL_PACKAGES`, and `INTERNET` apart
+  from Drive sync, serve one feature: the user-started GitHub Releases
+  update check in Settings
   (`data/update/AppUpdater`; D-29, D-34 — HTTPS host allowlist, strict
   asset URLs, SHA-256 from `SHA256SUMS.txt`, package / versionCode /
   signer check, then the system installer; never a silent install).
