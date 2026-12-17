@@ -4,6 +4,9 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -45,12 +48,15 @@ class LyricCardSheetTest {
     private var shared: Triple<LyricSection, LyricCardStyle, LyricCardAspect>? = null
 
     private val sections = listOf(
-        LyricSection("Verse 1", listOf("First line of the verse", "Second line of the verse")),
+        LyricSection("Verse 1", listOf("First line of the verse", "Second line of the verse"), short = "1"),
         LyricSection("Chorus", listOf("The chorus line")),
-        LyricSection("Verse 2", listOf("Another verse")),
-    )
+    ) + (2..9).map { LyricSection("Verse $it", listOf("Verse $it line"), short = "$it") }
 
-    private fun showSheet(style: LyricCardStyle = LyricCardStyle.SPOTIFY_OCEAN, aspect: LyricCardAspect = LyricCardAspect.PORTRAIT) {
+    private fun showSheet(
+        style: LyricCardStyle = LyricCardStyle.SPOTIFY_OCEAN,
+        aspect: LyricCardAspect = LyricCardAspect.PORTRAIT,
+        initialSection: Int = 0,
+    ) {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
                 LyricCardSheet(
@@ -59,7 +65,7 @@ class LyricCardSheetTest {
                     bookTitle = "Houbungla",
                     solfa = "Doh is C · m",
                     sections = sections,
-                    initialSection = 0,
+                    initialSection = initialSection,
                     initialStyle = style,
                     initialAspect = aspect,
                     onShare = { section, s, a -> shared = Triple(section, s, a) },
@@ -70,6 +76,8 @@ class LyricCardSheetTest {
     }
 
     private fun dot(colour: String) = hasContentDescription(colour) and isSelectable()
+
+    private fun chip(section: String) = composeRule.onNode(hasContentDescription(section) and isSelectable())
 
     private fun preview(section: String, colour: String, size: String) =
         hasContentDescription("Lyric card preview: $section, $colour, $size")
@@ -123,8 +131,37 @@ class LyricCardSheetTest {
     fun sectionChipsAreFullTouchTargets() {
         showSheet()
         sections.forEach { section ->
-            composeRule.onNode(hasText(section.label) and isSelectable()).assertHeightIsAtLeast(48.dp)
+            chip(section.label).performScrollTo().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
+    }
+
+    @Test
+    fun sectionChipsShowTheirNumberUntilChosen() {
+        showSheet()
+        chip("Verse 1").assertTextEquals("Verse 1")
+        chip("Chorus").assertTextEquals("Chorus")
+        chip("Verse 2").assertTextEquals("2")
+
+        chip("Verse 2").performClick()
+        chip("Verse 2").assertTextEquals("Verse 2").assertIsSelected()
+        chip("Verse 1").assertTextEquals("1")
+
+        chip("Chorus").performClick()
+        chip("Chorus").assertTextEquals("Chorus").assertIsSelected()
+        chip("Verse 1").assertTextEquals("1")
+        chip("Verse 2").assertTextEquals("2")
+    }
+
+    @Test
+    fun theChosenSectionStaysInView() {
+        // Ten parts are wider than the sheet; the last one opens chosen.
+        showSheet(initialSection = sections.lastIndex)
+        val share = composeRule.onNodeWithContentDescription("Share image").getUnclippedBoundsInRoot()
+        composeRule.waitUntil(TIMEOUT_MS) {
+            val last = chip("Verse 9").getUnclippedBoundsInRoot()
+            last.left >= share.left - 20.dp && last.right <= share.right + 20.dp
+        }
+        chip("Verse 9").assertTextEquals("Verse 9").assertIsSelected()
     }
 
     @Test
