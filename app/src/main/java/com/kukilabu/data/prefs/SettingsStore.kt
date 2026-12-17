@@ -97,8 +97,8 @@ data class UserSettings(
     val uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val fontPreset: FontPreset = FontPreset.INTER,
-    /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale). */
-    val readerTextStep: Int = 2,
+    /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale); 19 sp until chosen. */
+    val readerTextStep: Int = DEFAULT_READER_TEXT_STEP,
     /** Optional exact reader text size in sp (10..40) overriding [readerTextStep]. */
     val customTextSizeSp: Int? = null,
     val keepScreenOn: Boolean = true,
@@ -159,6 +159,9 @@ data class UserSettings(
         const val MIN_TEXT_SIZE_SP = 10
         const val MAX_TEXT_SIZE_SP = 40
         const val DEFAULT_APP_TEXT_SCALE = 100
+
+        /** The reader text step until one is chosen: 19 sp on the six-step scale. */
+        const val DEFAULT_READER_TEXT_STEP = 1
 
         /** The App text size steps, in percent. */
         val APP_TEXT_SCALES = listOf(90, 100, 115, 130)
@@ -273,7 +276,7 @@ class SettingsStore(private val context: Context) {
             uiStyle = parseUiStyle(p[Keys.uiStyle]),
             theme = runCatching { ThemeChoice.valueOf(p[Keys.theme] ?: "SYSTEM") }.getOrDefault(ThemeChoice.SYSTEM),
             fontPreset = FontPreset.fromStored(p[Keys.fontPreset]),
-            readerTextStep = (p[Keys.textStep] ?: 2).coerceIn(0, 5),
+            readerTextStep = (p[Keys.textStep] ?: UserSettings.DEFAULT_READER_TEXT_STEP).coerceIn(0, 5),
             customTextSizeSp = p[Keys.customTextSizeSp]?.coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP),
             keepScreenOn = p[Keys.keepOn] ?: true,
             hapticsEnabled = p[Keys.haptics] ?: true,
