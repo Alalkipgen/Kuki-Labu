@@ -13,6 +13,11 @@ Rename this section to the next version before tagging; the release
 workflow refuses any other top section.
 
 ### Added
+- **Backup:** Settings › Backup › Save a backup puts your favourites,
+  history, setlists, your own chords and your settings in one file,
+  wherever you choose (phone, Drive, a USB stick). Restore a backup on
+  any phone adds what it lacks and removes nothing; no account or
+  internet needed.
 - **Your own chords:** Aa › Add chords opens a chord editor — tap a
   word and pick a chord from the hymn's key (it starts from the sol-fa
   "Doh is …"), add 7, sus4 or a bass note. Chords stay on your phone,

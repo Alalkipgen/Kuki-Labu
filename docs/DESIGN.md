@@ -317,7 +317,16 @@ right-to-left language the slides mirror.
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen
   on; Show sol-fa; Show chords, the same switch as the lyrics page's
-  Aa sheet), App (Check for updates → App updates sheet ·
+  Aa sheet), Backup (Save a backup → the phone's Save dialog with a
+  dated name, "Kuki-Labu backup YYYY-MM-DD.json"; Restore a backup →
+  pick a file → a dialog that says what the file holds ("It holds 12
+  favourites, 2 setlists and your settings. Anything this phone
+  doesn't have is added; nothing is removed." — plus that the looks
+  and reading settings become the backup's when it holds them) ·
+  Cancel / Restore, then a snackbar with what was added, or that the
+  phone already had it all; a file that is not a backup, from a newer
+  app, too large or unreadable says so in the snackbar and changes
+  nothing; D-140), App (Check for updates → App updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
   a note on where the hymn texts come from (KBC's printed church
   hymnbooks, scanned, read by OCR and checked by hand; D-131), then

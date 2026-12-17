@@ -141,6 +141,10 @@ themes and recent searches the phone has none of. Only the looks and
 reading settings, one value each, follow the backup — and only when it
 holds settings at all. No account and no network; where the file goes
 is the reader's choice.
+Settings › Backup (`ui/settings/BackupFiles`) writes and reads the
+file through the system's document picker (`CreateDocument` /
+`OpenDocument`), so the app needs no storage permission; reading stops
+past `Backup`'s size limit before parsing.
 
 ## 5. Search pipeline
 

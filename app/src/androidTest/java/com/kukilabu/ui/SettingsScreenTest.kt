@@ -399,6 +399,20 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun backupRowsSitBetweenReadingAndApp() {
+        openSettings()
+        // One scrolling column lays out every row; unclipped bounds at one scroll position compare
+        // rows above, under and behind the dock alike.
+        fun top(text: String) = composeRule.onNodeWithText(text).getUnclippedBoundsInRoot().top
+        val reading = top(SHOW_CHORDS)
+        val save = top(SAVE_BACKUP)
+        val restore = top(RESTORE_BACKUP)
+        val app = top(ABOUT)
+        // Reading › Show chords, then Backup › Save a backup · Restore a backup, then App.
+        assertTrue(reading < save && save < restore && restore < app)
+    }
+
+    @Test
     fun resetRowIsTheTitleAloneAtTheRowsHeight() {
         openSettings()
         val about = composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule)
@@ -514,6 +528,8 @@ class SettingsScreenTest {
         const val TEXT_SPACING = "Text & spacing"
         const val SHOW_SOLFA = "Show sol-fa"
         const val SHOW_CHORDS = "Show chords"
+        const val SAVE_BACKUP = "Save a backup"
+        const val RESTORE_BACKUP = "Restore a backup"
         const val APP_TEXT_SIZE = "App text size"
         const val APP_TEXT_LARGEST = "130%"
         const val LINE_SPACING = "Line spacing"
