@@ -28,8 +28,8 @@ workflow refuses any other top section.
 
 ### Fixed
 - **Launch screen in dark mode:** on a phone in dark mode the app now
-  opens on a dark night-blue screen, the logo on its light sky in a
-  round disc, instead of flashing the light sky. From Android 13 the
+  opens on a dark night-blue screen, the logo on a round disc, instead
+  of flashing the light sky. From Android 13 the
   launch screen follows your chosen style instead: dark for a dark
   style, light for a light one, whatever the phone's mode (from the
   second start after a change).
@@ -141,6 +141,11 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **App icon on deep indigo:** the open book and music note now sit on
+  a deep indigo background with a white note, so the icon stands out
+  on light and dark wallpapers alike (it was on a pale sky that blended
+  into light ones). Both launch screens show the logo on an indigo
+  disc.
 - **Every theme shares Liquid Glass's sizes and positions** and keeps
   its own look: Nordic Zen's and Kindle's rows start their text where
   the other themes do and their bottom bar's tabs sit where the

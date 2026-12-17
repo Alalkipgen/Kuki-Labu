@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive icon background: the logo's light sky, the same three stops
-     as docs/brand/kuki-labu-logo.svg (blue-white → lavender → blush). -->
+<!-- Adaptive icon background: the logo's deep indigo, the same three
+     stops as docs/brand/kuki-labu-logo.svg (indigo → violet → plum). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -15,9 +15,9 @@
                 android:startY="0"
                 android:endX="108"
                 android:endY="108">
-                <item android:offset="0" android:color="#FFE4F0FF" />
-                <item android:offset="0.55" android:color="#FFF4EEFF" />
-                <item android:offset="1" android:color="#FFFFF4F8" />
+                <item android:offset="0" android:color="#FF2B3A9E" />
+                <item android:offset="0.55" android:color="#FF2A1F7A" />
+                <item android:offset="1" android:color="#FF3B1660" />
             </gradient>
         </aapt:attr>
     </path>

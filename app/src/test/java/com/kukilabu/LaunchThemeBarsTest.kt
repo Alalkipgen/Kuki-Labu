@@ -14,7 +14,8 @@ import java.io.File
  * the base theme (Android 7.0–8.0, white buttons) must not put the bar
  * on the light splash sky; values-v27 and later do, with dark buttons.
  * A phone in dark mode gets the night launch screen: night blue with
- * light bar icons, the logo on its own light sky in a round disc.
+ * light bar icons. On both launch screens the logo sits on its indigo
+ * disc, so its white note shows.
  * Checked as text, like the backup rules.
  */
 class LaunchThemeBarsTest {
@@ -50,22 +51,54 @@ class LaunchThemeBarsTest {
         assertEquals("@color/launch_night", item(system, "windowBackground"))
         assertEquals("@color/launch_night", item(system, "windowSplashScreenBackground"))
         assertEquals("@drawable/ic_launcher_foreground", item(system, "windowSplashScreenAnimatedIcon"))
-        assertEquals(
-            "the logo keeps its light sky behind it on Android 12+",
-            "@color/ic_launcher_background",
-            item(system, "windowSplashScreenIconBackgroundColor"),
-        )
     }
 
     @Test
-    fun beforeAndroid12TheNightSplashKeepsTheLogoOnItsSky() {
+    fun fromAndroid12TheLogoSitsOnItsIndigoDisc() {
+        for (values in listOf("values-v31", "values-night-v31")) {
+            assertEquals(
+                "$values: the logo's disc",
+                "@color/launch_icon_disc",
+                item(startingTheme(values), "windowSplashScreenIconBackgroundColor"),
+            )
+        }
+    }
+
+    @Test
+    fun beforeAndroid12BothSplashesPutTheLogoOnItsDisc() {
+        for ((dir, ground) in listOf("drawable" to "@color/ic_launcher_background", "drawable-night" to "@color/launch_night")) {
+            val splash = File(repoRoot(), "app/src/main/res/$dir/splash.xml").readText()
+            val back = splash.indexOf(ground)
+            val disc = splash.indexOf("@color/launch_icon_disc")
+            val logo = splash.indexOf("@drawable/ic_launcher_foreground")
+            assertTrue("$dir: the ground first, then the disc, then the logo", back in 0 until disc && disc < logo)
+            assertTrue("$dir: the disc is round", splash.contains("android:shape=\"oval\""))
+        }
         assertEquals("@drawable/splash", item(startingTheme("values-night"), "windowBackground"))
-        val splash = File(repoRoot(), "app/src/main/res/drawable-night/splash.xml").readText()
-        val night = splash.indexOf("@color/launch_night")
-        val sky = splash.indexOf("@color/ic_launcher_background")
-        val logo = splash.indexOf("@drawable/ic_launcher_foreground")
-        assertTrue("night blue first, then the sky disc, then the logo", night in 0 until sky && sky < logo)
-        assertTrue("the sky disc is round", splash.contains("android:shape=\"oval\""))
+    }
+
+    private fun colour(name: String): Int {
+        val text = File(repoRoot(), "app/src/main/res/values/colors.xml").readText()
+        val hex = Regex("<color name=\"$name\">#([0-9A-Fa-f]{6})</color>").find(text)?.groupValues?.get(1)
+            ?: throw AssertionError("colour $name missing")
+        return hex.toInt(16)
+    }
+
+    private fun luminance(rgb: Int): Double {
+        fun lin(c: Int): Double = (c / 255.0).let { if (it <= 0.03928) it / 12.92 else Math.pow((it + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lin(rgb shr 16 and 0xFF) + 0.7152 * lin(rgb shr 8 and 0xFF) + 0.0722 * lin(rgb and 0xFF)
+    }
+
+    private fun contrast(a: Int, b: Int): Double {
+        val (hi, lo) = listOf(luminance(a), luminance(b)).sortedDescending()
+        return (hi + 0.05) / (lo + 0.05)
+    }
+
+    @Test
+    fun theDiscCarriesTheWhiteNoteAndStandsOutOnTheLightSky() {
+        val disc = colour("launch_icon_disc")
+        assertTrue("the white note on the disc", contrast(0xFFFFFF, disc) >= 4.5)
+        assertTrue("the disc on the light sky", contrast(disc, colour("ic_launcher_background")) >= 3.0)
     }
 
     private fun style(values: String, name: String): String {

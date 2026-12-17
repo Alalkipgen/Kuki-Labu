@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>Kuki-Labu</title>
-  <!-- Open book with a music note on a light sky background (see docs/DECISIONS.md). -->
+  <!-- Open book with a music note on a deep indigo background (see docs/DECISIONS.md). -->
   <defs>
     <!-- page and note outlines -->
     <path id="lo" d="M512.0 548.0 C502.9 538.0 495.2 527.1 485.3 517.6 C430.8 465.5 358.4 432.0 285.8 413.8 C265.6 408.8 210.3 398.0 191.8 404.4 C166.5 413.2 170.6 440.2 170.6 461.7 C170.6 469.6 169.8 477.5 169.6 485.3 C169.1 518.4 169.0 551.3 168.6 584.4 C168.6 588.3 167.8 592.1 167.7 596.0 C167.4 603.8 167.6 611.7 167.6 619.5 C167.6 638.1 161.9 665.3 175.3 679.0 C187.3 691.2 203.0 687.2 217.3 682.4 C243.1 673.9 269.4 667.5 296.4 664.6 C356.0 658.1 417.9 667.2 472.4 692.7 C486.2 699.1 499.0 707.0 512.0 714.6 Z"/>
@@ -84,10 +84,10 @@
     <radialGradient id="dim-rig" gradientUnits="userSpaceOnUse" cx="512" cy="548" r="170"><stop offset="0" stop-color="#000" stop-opacity="0.9"/><stop offset="0.25" stop-color="#000" stop-opacity="0.88"/><stop offset="0.5" stop-color="#000" stop-opacity="0.75"/><stop offset="0.75" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <mask id="dim-ri" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><rect width="1024" height="1024" fill="url(#dim-rig)"/></mask>
     <radialGradient id="rim-ri1" gradientUnits="userSpaceOnUse" cx="512" cy="714.6" r="210"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.42" stop-color="#fff" stop-opacity="0.79"/><stop offset="0.62" stop-color="#fff" stop-opacity="0.53"/><stop offset="0.8" stop-color="#fff" stop-opacity="0.21"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <!-- light sky background, soft violet shadow under the book, deep blue note -->
-    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F0FF"/><stop offset=".55" stop-color="#F4EEFF"/><stop offset="1" stop-color="#FFF4F8"/></linearGradient>
-    <filter id="shC" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#5B3FD0" flood-opacity=".28"/></filter>
-    <linearGradient id="noteC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2447B8"/><stop offset="1" stop-color="#14286E"/></linearGradient>
+    <!-- deep indigo background, soft dark shadow under the book, white note -->
+    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A9E"/><stop offset=".55" stop-color="#2A1F7A"/><stop offset="1" stop-color="#3B1660"/></linearGradient>
+    <filter id="shC" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000000" flood-opacity=".35"/></filter>
+    <linearGradient id="noteC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE4FF"/></linearGradient>
   </defs>
   <!-- 1. background -->
   <rect width="1024" height="1024" fill="url(#bgC)"/>
