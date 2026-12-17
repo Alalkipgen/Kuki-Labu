@@ -141,6 +141,10 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Icon packs:** all six packs now draw the same rounded icon style
+  as the rest of the app; each pack keeps its own tab icons and
+  favourite mark. The app is a little smaller without the old icon
+  library.
 - **About:** Credits begin with a note on where the hymn texts come
   from: KBC's printed church hymnbooks, scanned, read by OCR and
   checked by hand. Each book's note says it is from the KBC printed

@@ -54,11 +54,11 @@ enum class AccentColorVariant(val label: String, val hexArgb: Long) {
 
 @Serializable
 enum class IconPackVariant(val label: String, val subtitle: String) {
-    ROUNDED("Music Studio", "Material Symbols, rounded"),
-    OUTLINED("Minimal Line", "Open book + thin line"),
-    FILLED("Bold Compass", "Solid book + ribbon"),
-    SHARP("Tech Grid", "Angular star + panel"),
-    WORSHIP_CLASSIC("Sacred Hymn", "Hymnbook + sparkles"),
+    ROUNDED("Music Studio", "Open book + gear"),
+    OUTLINED("Minimal Line", "Reading book + sliders"),
+    FILLED("Bold Compass", "Book + compass"),
+    SHARP("Tech Grid", "Star + dashboard"),
+    WORSHIP_CLASSIC("Sacred Hymn", "Church + caring hands"),
     PLAYFUL_POP("Vinyl Pop", "Disc + artist palette"),
 }
 

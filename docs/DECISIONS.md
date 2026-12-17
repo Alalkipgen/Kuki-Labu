@@ -2176,3 +2176,19 @@ docs/PLAN.md §2.
   unsettled and out of release builds). Edition years can be added to
   the same field when known. Test: `SettingsScreenTest` (About shows
   the note). Owner's wording after the design review.
+- **D-132 (2026-12-17)** The five other icon packs draw Material
+  Symbols too. Library Classic, Reading Room, Scholar, Collector,
+  Sanctuary and Vinyl mixed Material Icons (Filled, Outlined, Rounded)
+  with the Symbols controls, so one screen showed two drawing styles.
+  Now every pack draws Symbols Rounded 400, outlined with a filled twin
+  when selected, and differs only in its tab icons and favourite mark
+  (Library Classic: open book and gear; Reading Room: reading book and
+  sliders; Scholar: book and compass; Collector: star and dashboard;
+  Sanctuary: church and caring hands; Vinyl: disc and artist palette).
+  The forty-three new icons come from `tool/material_symbols.py` like
+  the rest, and `material-icons-extended` leaves the build. This
+  replaces the part of D-125 that let the other packs keep their own
+  families and the `AppIcons.kt` exception of D-126. Test:
+  `SymbolsTest` (every pack's icons are Symbols with filled twins,
+  tabs differ per pack, and no source imports Material Icons). Owner
+  choice after the design review.

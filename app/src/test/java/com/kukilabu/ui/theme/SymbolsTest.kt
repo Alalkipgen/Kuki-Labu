@@ -77,8 +77,8 @@ class SymbolsTest {
     @Test
     fun onlyDirectionalSymbolsMirrorInRightToLeft() {
         val directional = setOf(
-            "ArrowBack", "ArrowForward", "Backspace", "KeyboardArrowRight", "MenuBook", "MenuBookFilled",
-            "OpenInNew", "PlaylistAdd", "QueueMusic",
+            "ArrowBack", "ArrowForward", "AutoStories", "AutoStoriesFilled", "Backspace", "KeyboardArrowRight",
+            "MenuBook", "MenuBookFilled", "OpenInNew", "PlaylistAdd", "QueueMusic",
         )
         symbols.forEach { (key, icon) -> assertEquals(key, key in directional, icon.autoMirror) }
     }
@@ -88,10 +88,12 @@ class SymbolsTest {
         .map { it.invoke(this) as ImageVector }
 
     @Test
-    fun musicStudioDrawsEveryIconFromMaterialSymbols() {
-        val icons = appIconSetFor(IconPackVariant.ROUNDED).all()
-        assertEquals(25, icons.size)
-        icons.forEach { assertTrue(it.name, it.name.startsWith("Symbols.")) }
+    fun everyPackDrawsEveryIconFromMaterialSymbols() {
+        IconPackVariant.entries.forEach { pack ->
+            val icons = appIconSetFor(pack).all()
+            assertEquals(pack.name, 25, icons.size)
+            icons.forEach { assertTrue("${pack.name} ${it.name}", it.name.startsWith("Symbols.")) }
+        }
     }
 
     @Test
@@ -108,27 +110,44 @@ class SymbolsTest {
     }
 
     @Test
-    fun theOtherFivePacksKeepTheirOwnIcons() {
-        IconPackVariant.entries.filter { it != IconPackVariant.ROUNDED }.forEach { pack ->
+    fun everyPackFillsItsSelectedTabsAndSavedFavourite() {
+        IconPackVariant.entries.forEach { pack ->
             val icons = appIconSetFor(pack)
-            assertSame(pack.name, icons.library, icons.librarySelected)
-            assertSame(pack.name, icons.search, icons.searchSelected)
-            assertSame(pack.name, icons.saved, icons.savedSelected)
-            assertSame(pack.name, icons.settings, icons.settingsSelected)
-            icons.all().forEach { assertFalse("${pack.name} ${it.name}", it.name.startsWith("Symbols.")) }
+            listOf(
+                icons.library to icons.librarySelected,
+                icons.search to icons.searchSelected,
+                icons.saved to icons.savedSelected,
+                icons.settings to icons.settingsSelected,
+                icons.favouriteBorder to icons.favourites,
+            ).forEach { (outlined, filled) ->
+                assertEquals(pack.name, outlined.name + "Filled", filled.name)
+            }
         }
     }
 
     @Test
-    fun theAppsOwnControlsDrawMaterialSymbolsToo() {
+    fun eachPackHasItsOwnTabsAndSharesTheRest() {
+        val sets = IconPackVariant.entries.map { appIconSetFor(it) }
+        listOf<(AppIconSet) -> ImageVector>({ it.library }, { it.search }, { it.saved }, { it.settings })
+            .forEach { tab -> assertEquals(sets.size, sets.map(tab).toSet().size) }
+        sets.forEach { icons ->
+            assertSame(Symbols.ArrowBack, icons.arrowBack)
+            assertSame(Symbols.QueueMusic, icons.setlists)
+            assertSame(Symbols.Share, icons.share)
+            assertSame(Symbols.Tune, icons.tune)
+        }
+    }
+
+    @Test
+    fun noCodeUsesMaterialIcons() {
         val sources = File("src/main/java")
         assertTrue(sources.absolutePath, sources.isDirectory)
-        val packs = File(sources, "com/kukilabu/ui/theme/AppIcons.kt")
         val mixed = sources.walk()
-            .filter { it.isFile && it.extension == "kt" && it != packs }
+            .filter { it.isFile && it.extension == "kt" }
             .filter { "androidx.compose.material.icons" in it.readText() }
             .map { it.name }
             .toList()
-        assertEquals("only the icon packs use Material Icons", emptyList<String>(), mixed)
+        assertEquals("every icon is a Material Symbol", emptyList<String>(), mixed)
+        assertFalse("the Material Icons library is gone", "material.icons" in File("build.gradle.kts").readText())
     }
 }

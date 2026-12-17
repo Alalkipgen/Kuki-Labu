@@ -1,92 +1,5 @@
 package com.kukilabu.ui.theme
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CollectionsBookmark
-import androidx.compose.material.icons.sharp.Bookmark
-import androidx.compose.material.icons.filled.Bookmarks
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.LibraryBooks
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.ManageSearch
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.sharp.ArrowBack
-import androidx.compose.material.icons.automirrored.sharp.ArrowForward
-import androidx.compose.material.icons.automirrored.sharp.PlaylistAdd
-import androidx.compose.material.icons.automirrored.sharp.QueueMusic
-import androidx.compose.material.icons.filled.Album
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.DisplaySettings
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.FindInPage
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.SavedSearch
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.filled.Stars
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.Tag
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.TravelExplore
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VolunteerActivism
-import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Fullscreen
-import androidx.compose.material.icons.outlined.FullscreenExit
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.Tag
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.sharp.Check
-import androidx.compose.material.icons.sharp.ChevronRight
-import androidx.compose.material.icons.sharp.Fullscreen
-import androidx.compose.material.icons.sharp.FullscreenExit
-import androidx.compose.material.icons.sharp.History
-import androidx.compose.material.icons.sharp.MusicNote
-import androidx.compose.material.icons.sharp.Share
-import androidx.compose.material.icons.sharp.Star
-import androidx.compose.material.icons.sharp.StarBorder
-import androidx.compose.material.icons.sharp.SwapVert
-import androidx.compose.material.icons.sharp.Tag
-import androidx.compose.material.icons.sharp.Timer
-import androidx.compose.material.icons.sharp.Tune
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -117,7 +30,7 @@ data class AppIconSet(
     val share: ImageVector,
     val check: ImageVector,
     val tune: ImageVector,
-    /** The tab icons while their tab is selected; a pack without a filled twin repeats the icon. */
+    /** The tab icons while their tab is selected: the filled twin. */
     val librarySelected: ImageVector = library,
     val searchSelected: ImageVector = search,
     val savedSelected: ImageVector = saved,
@@ -125,164 +38,96 @@ data class AppIconSet(
 )
 
 /**
- * 6 visibly distinct icon packs with unique silhouettes & metaphors so choosing
- * a pack immediately transforms navigation, cards, and action bars across all 20 UI styles.
+ * The six icon packs. Every pack draws Material Symbols Rounded, outlined
+ * with a filled twin for the selected tab and a saved favourite; they
+ * differ only in the four tab icons and the favourite, and share the
+ * app's utility icons (arrows, sort, timer, share…).
  */
 fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
-    // 1. Music Studio (default): Material Symbols Rounded, filled when selected
-    IconPackVariant.ROUNDED -> AppIconSet(
-        library = Symbols.MenuBook,
-        search = Symbols.Search,
-        favourites = Symbols.FavoriteFilled,
-        favouriteBorder = Symbols.Favorite,
-        saved = Symbols.Bookmark,
-        settings = Symbols.Settings,
-        arrowBack = Symbols.ArrowBack,
-        arrowForward = Symbols.ArrowForward,
-        chevronRight = Symbols.ChevronRight,
-        sort = Symbols.SwapVert,
-        jumpTag = Symbols.Tag,
-        setlists = Symbols.QueueMusic,
-        playlistAdd = Symbols.PlaylistAdd,
-        history = Symbols.History,
-        musicNote = Symbols.MusicNote,
-        timer = Symbols.Timer,
-        fullscreen = Symbols.Fullscreen,
-        fullscreenExit = Symbols.FullscreenExit,
-        share = Symbols.Share,
-        check = Symbols.Check,
-        tune = Symbols.Tune,
-        librarySelected = Symbols.MenuBookFilled,
-        searchSelected = Symbols.SearchFilled,
-        savedSelected = Symbols.BookmarkFilled,
-        settingsSelected = Symbols.SettingsFilled,
+    // Music Studio (default): open book, search, bookmark, gear; a heart.
+    IconPackVariant.ROUNDED -> symbolsPack(
+        library = Symbols.MenuBook to Symbols.MenuBookFilled,
+        search = Symbols.Search to Symbols.SearchFilled,
+        saved = Symbols.Bookmark to Symbols.BookmarkFilled,
+        settings = Symbols.Settings to Symbols.SettingsFilled,
+        favourite = Symbols.Favorite to Symbols.FavoriteFilled,
     )
-
-    // 2. Minimal Line (Open book, lined search, hollow heart, clean sliders)
-    IconPackVariant.OUTLINED -> AppIconSet(
-        library = Icons.Outlined.AutoStories,
-        search = Icons.AutoMirrored.Outlined.ManageSearch,
-        favourites = Icons.Outlined.FavoriteBorder,
-        favouriteBorder = Icons.Outlined.FavoriteBorder,
-        saved = Icons.Outlined.BookmarkBorder,
-        settings = Icons.Outlined.Tune,
-        arrowBack = Icons.AutoMirrored.Outlined.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Outlined.ArrowForward,
-        chevronRight = Icons.Outlined.ChevronRight,
-        sort = Icons.Outlined.SwapVert,
-        jumpTag = Icons.Outlined.Tag,
-        setlists = Icons.AutoMirrored.Outlined.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Outlined.PlaylistAdd,
-        history = Icons.Outlined.History,
-        musicNote = Icons.Outlined.MusicNote,
-        timer = Icons.Outlined.Timer,
-        fullscreen = Icons.Outlined.Fullscreen,
-        fullscreenExit = Icons.Outlined.FullscreenExit,
-        share = Icons.Outlined.Share,
-        check = Icons.Outlined.Check,
-        tune = Icons.Outlined.Tune,
+    // Minimal Line: reading book, search with lines, heart bookmark, sliders.
+    IconPackVariant.OUTLINED -> symbolsPack(
+        library = Symbols.AutoStories to Symbols.AutoStoriesFilled,
+        search = Symbols.ManageSearch to Symbols.ManageSearchFilled,
+        saved = Symbols.BookmarkHeart to Symbols.BookmarkHeartFilled,
+        settings = Symbols.Tune to Symbols.TuneFilled,
+        favourite = Symbols.Favorite to Symbols.FavoriteFilled,
     )
-
-    // 3. Bold Compass (Solid book, compass explore, bookmark ribbon, 4-tile grid)
-    IconPackVariant.FILLED -> AppIconSet(
-        library = Icons.Filled.Book,
-        search = Icons.Filled.Explore,
-        favourites = Icons.Filled.Bookmark,
-        favouriteBorder = Icons.Filled.BookmarkBorder,
-        saved = Icons.Filled.Bookmarks,
-        settings = Icons.Filled.GridView,
-        arrowBack = Icons.AutoMirrored.Filled.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Filled.ArrowForward,
-        chevronRight = Icons.Filled.ChevronRight,
-        sort = Icons.Filled.SwapVert,
-        jumpTag = Icons.Filled.Tag,
-        setlists = Icons.AutoMirrored.Filled.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Filled.PlaylistAdd,
-        history = Icons.Filled.History,
-        musicNote = Icons.Filled.MusicNote,
-        timer = Icons.Filled.Timer,
-        fullscreen = Icons.Filled.Fullscreen,
-        fullscreenExit = Icons.Filled.FullscreenExit,
-        share = Icons.Filled.Share,
-        check = Icons.Filled.Check,
-        tune = Icons.Filled.Tune,
+    // Bold Compass: closed book, compass, two bookmarks, tiles.
+    IconPackVariant.FILLED -> symbolsPack(
+        library = Symbols.Book2 to Symbols.Book2Filled,
+        search = Symbols.Explore to Symbols.ExploreFilled,
+        saved = Symbols.Bookmarks to Symbols.BookmarksFilled,
+        settings = Symbols.GridView to Symbols.GridViewFilled,
+        favourite = Symbols.Favorite to Symbols.FavoriteFilled,
     )
-
-    // 4. Tech Grid (Stacked library books, page finder, sharp star, display settings)
-    IconPackVariant.SHARP -> AppIconSet(
-        library = Icons.AutoMirrored.Filled.LibraryBooks,
-        search = Icons.Filled.FindInPage,
-        favourites = Icons.Sharp.Star,
-        favouriteBorder = Icons.Sharp.StarBorder,
-        saved = Icons.Sharp.Bookmark,
-        settings = Icons.Filled.DisplaySettings,
-        arrowBack = Icons.AutoMirrored.Sharp.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Sharp.ArrowForward,
-        chevronRight = Icons.Sharp.ChevronRight,
-        sort = Icons.Sharp.SwapVert,
-        jumpTag = Icons.Sharp.Tag,
-        setlists = Icons.AutoMirrored.Sharp.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Sharp.PlaylistAdd,
-        history = Icons.Sharp.History,
-        musicNote = Icons.Sharp.MusicNote,
-        timer = Icons.Sharp.Timer,
-        fullscreen = Icons.Sharp.Fullscreen,
-        fullscreenExit = Icons.Sharp.FullscreenExit,
-        share = Icons.Sharp.Share,
-        check = Icons.Sharp.Check,
-        tune = Icons.Sharp.Tune,
+    // Tech Grid: stacked pages, page search, checked bookmark, dashboard; a star.
+    IconPackVariant.SHARP -> symbolsPack(
+        library = Symbols.LibraryBooks to Symbols.LibraryBooksFilled,
+        search = Symbols.FindInPage to Symbols.FindInPageFilled,
+        saved = Symbols.BookmarkAdded to Symbols.BookmarkAddedFilled,
+        settings = Symbols.Dashboard to Symbols.DashboardFilled,
+        favourite = Symbols.Star to Symbols.StarFilled,
     )
-
-    // 5. Sacred Hymn (Open hymnbook, globe explore, hand+heart, sparkles)
-    IconPackVariant.WORSHIP_CLASSIC -> AppIconSet(
-        library = Icons.AutoMirrored.Filled.MenuBook,
-        search = Icons.Filled.TravelExplore,
-        favourites = Icons.Filled.VolunteerActivism,
-        favouriteBorder = Icons.Filled.FavoriteBorder,
-        saved = Icons.Filled.CollectionsBookmark,
-        settings = Icons.Filled.AutoAwesome,
-        arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,
-        chevronRight = Icons.Rounded.ChevronRight,
-        sort = Icons.Rounded.SwapVert,
-        jumpTag = Icons.Rounded.Tag,
-        setlists = Icons.AutoMirrored.Rounded.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Rounded.PlaylistAdd,
-        history = Icons.Rounded.History,
-        musicNote = Icons.Rounded.MusicNote,
-        timer = Icons.Rounded.Timer,
-        fullscreen = Icons.Rounded.Fullscreen,
-        fullscreenExit = Icons.Rounded.FullscreenExit,
-        share = Icons.Rounded.Share,
-        check = Icons.Rounded.Check,
-        tune = Icons.Filled.AutoAwesome,
+    // Sacred Hymn: church, globe search, bookmarked books, heart gear; caring hands.
+    IconPackVariant.WORSHIP_CLASSIC -> symbolsPack(
+        library = Symbols.Church to Symbols.ChurchFilled,
+        search = Symbols.TravelExplore to Symbols.TravelExploreFilled,
+        saved = Symbols.CollectionsBookmark to Symbols.CollectionsBookmarkFilled,
+        settings = Symbols.SettingsHeart to Symbols.SettingsHeartFilled,
+        favourite = Symbols.VolunteerActivism to Symbols.VolunteerActivismFilled,
     )
-
-    // 6. Vinyl Pop (Vinyl album disc, star-search, circle-star, artist palette)
-    IconPackVariant.PLAYFUL_POP -> AppIconSet(
-        library = Icons.Filled.Album,
-        search = Icons.Filled.SavedSearch,
-        favourites = Icons.Filled.Stars,
-        favouriteBorder = Icons.Filled.StarBorder,
-        saved = Icons.Filled.Bookmarks,
-        settings = Icons.Filled.Palette,
-        arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,
-        chevronRight = Icons.Rounded.ChevronRight,
-        sort = Icons.Rounded.SwapVert,
-        jumpTag = Icons.Rounded.Tag,
-        setlists = Icons.AutoMirrored.Rounded.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Rounded.PlaylistAdd,
-        history = Icons.Rounded.History,
-        musicNote = Icons.Rounded.MusicNote,
-        timer = Icons.Rounded.Timer,
-        fullscreen = Icons.Rounded.Fullscreen,
-        fullscreenExit = Icons.Rounded.FullscreenExit,
-        share = Icons.Rounded.Share,
-        check = Icons.Rounded.Check,
-        tune = Icons.Filled.Palette,
+    // Vinyl Pop: record, saved search, music library, palette; a sparkly star.
+    IconPackVariant.PLAYFUL_POP -> symbolsPack(
+        library = Symbols.Album to Symbols.AlbumFilled,
+        search = Symbols.SavedSearch to Symbols.SavedSearchFilled,
+        saved = Symbols.LibraryMusic to Symbols.LibraryMusicFilled,
+        settings = Symbols.Palette to Symbols.PaletteFilled,
+        favourite = Symbols.KidStar to Symbols.KidStarFilled,
     )
 }
+
+/** A pack from its four tabs and favourite, each (outlined, filled); the rest is shared. */
+private fun symbolsPack(
+    library: Pair<ImageVector, ImageVector>,
+    search: Pair<ImageVector, ImageVector>,
+    saved: Pair<ImageVector, ImageVector>,
+    settings: Pair<ImageVector, ImageVector>,
+    favourite: Pair<ImageVector, ImageVector>,
+): AppIconSet = AppIconSet(
+    library = library.first,
+    search = search.first,
+    favourites = favourite.second,
+    favouriteBorder = favourite.first,
+    saved = saved.first,
+    settings = settings.first,
+    arrowBack = Symbols.ArrowBack,
+    arrowForward = Symbols.ArrowForward,
+    chevronRight = Symbols.ChevronRight,
+    sort = Symbols.SwapVert,
+    jumpTag = Symbols.Tag,
+    setlists = Symbols.QueueMusic,
+    playlistAdd = Symbols.PlaylistAdd,
+    history = Symbols.History,
+    musicNote = Symbols.MusicNote,
+    timer = Symbols.Timer,
+    fullscreen = Symbols.Fullscreen,
+    fullscreenExit = Symbols.FullscreenExit,
+    share = Symbols.Share,
+    check = Symbols.Check,
+    tune = Symbols.Tune,
+    librarySelected = library.second,
+    searchSelected = search.second,
+    savedSelected = saved.second,
+    settingsSelected = settings.second,
+)
 
 val LocalAppIcons = compositionLocalOf { appIconSetFor(IconPackVariant.ROUNDED) }
 val LocalUiVariants = compositionLocalOf { UiVariantOverrides() }
