@@ -190,6 +190,13 @@ change meanwhile, then save the base. A race or a mid-sync edit starts
 it over; two files made at once are merged into the oldest. A deleted
 cloud copy (a marker file) signs the other phones out, unless the
 reader just signed in again; a newer app's file stops it untouched.
+Syncs run in WorkManager (D-147): `SyncTriggers` asks
+`WorkSyncScheduler` for one at sign-in and Sync now, when the reader
+leaves the app with changes (`DriveSync.phoneChanged`), when the app
+opens and the last sync is over 15 minutes old, and daily;
+`DriveSyncWorker` runs `DriveSync` once there is internet and retries
+with back-off. The Account card's "Syncing" / "Waiting" comes from
+the work's state (`WorkSyncScheduler.activity`).
 
 ## 5. Search pipeline
 

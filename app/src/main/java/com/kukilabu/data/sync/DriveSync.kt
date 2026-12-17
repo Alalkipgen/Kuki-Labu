@@ -45,6 +45,13 @@ class DriveSync(
 
     private val lock = Mutex()
 
+    /** Whether the phone changed anything since its last sync (always, when it never synced). */
+    suspend fun phoneChanged(): Boolean {
+        val account = store.current().account ?: return false
+        val base = bases.read(account.permissionId)?.contents ?: return true
+        return SyncMerge.merge(base, phone.read(), base, clock()).upload
+    }
+
     suspend fun run(): Outcome = lock.withLock {
         val state = store.current()
         val account = state.account ?: return Outcome.NotSignedIn

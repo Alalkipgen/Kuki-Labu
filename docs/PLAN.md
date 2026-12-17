@@ -36,6 +36,7 @@
 | Storage & Search | Room `2.8.5`, `sqlite-bundled-android 2.7.1` (FTS5 trigram), DataStore `1.3.0` | `hymns.db` (v1) + `user.db` (v3) | 
 | Serialization & Tools | `kotlinx-serialization-json 1.13.0`, Python 3 (`tool/`) | `packData` Gradle task runs `pack_data.py` | 
 | Drive sync sign-in | `play-services-auth 22.0.0` (`AuthorizationClient`, `drive.appdata` scope) | Opt-in; Drive itself over REST (D-144, D-145) | 
+| Drive sync runs | WorkManager `work-runtime 2.12.0` | Only while signed in to Drive sync (D-147) | 
 | Release Minification | `isMinifyEnabled = false` (`app/build.gradle.kts`) | **Action:** Enable R8 + ProGuard rules before v1.0 | 
 | Companion Web | ~~`web-pwa/`~~ — discontinued and removed 2026-12-12 (D-37) | Android is the only front end | 
 
@@ -453,7 +454,7 @@ folder. One branch per step, in this order.
 - [x] Drive app-folder client (REST, no Google Drive library)
 - [x] Sign in with Google for the Drive app folder (AuthorizationClient)
 - [x] One sync: merge with the base, write the phone, upload, deleted cloud copy, newer-app file, starting over on a race
-- [ ] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
+- [x] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
 - [ ] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
 - [ ] Privacy policy page; two-phone test; release
 - [ ] Owner: Google Cloud project, Drive API, consent screen in production, Android clients for the release and Test APK keys

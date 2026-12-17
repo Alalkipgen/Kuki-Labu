@@ -15,6 +15,8 @@ kotlinx-serialization = "1.13.0"
 junit = "4.13.2"
 # Drive sync sign-in only (AuthorizationClient); see docs/DECISIONS.md.
 play-services-auth = "22.0.0"
+# Drive sync's background runs only; see docs/DECISIONS.md.
+work = "2.12.0"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
@@ -40,6 +42,7 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 junit = { module = "junit:junit", version.ref = "junit" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "play-services-auth" }
+work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
