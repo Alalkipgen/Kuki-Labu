@@ -178,7 +178,9 @@ class DriveSync(
                 written
             }
             bases.save(id, SyncBaseStore.Base(info.id, info.version, result.merged))
-            store.synced(id, now)
+            // The phone's own clock, not Drive's: "Synced 5 min ago" and the 15-minute
+            // staleness check on opening the app both compare it with the phone's clock.
+            store.synced(id, clock())
             return Outcome.Synced
         }
         return Outcome.Retry

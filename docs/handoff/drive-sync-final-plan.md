@@ -75,19 +75,20 @@ before (CI-checked one by one):
 
 | Plan step | Pull request | Branch | What | State |
 |---|---|---|---|---|
-| S1 data | #176 | `work/sync-merge` | Sync file + three-way merge (domain, pure Kotlin) | done, CI green |
-| S1 data | #177 | `work/sync-local` | user.db v5 `setlists.syncId`; the phone's rows read/written for a sync | done, CI green |
-| S2 Drive | #178 | `work/sync-drive` | Drive app-folder REST client, typed errors | done, CI green |
-| S3 auth | #179 | `work/sync-signin` | AuthorizationClient sign-in, account store, Merge/Replace start | done, CI green |
-| S4 engine | #180 | `work/sync-engine` | One sync end to end: base, races, wiped marker, errors | done |
-| S4 engine | #181 | `work/sync-schedule` | WorkManager triggers, retries | done |
-| S5 UI | #182 | `work/sync-account-card` | Settings › Account card, dialogs | done |
-| S5 site | #183 | `work/privacy-site` (from main) | Home page + privacy policy on GitHub Pages | open — merge first, it is independent |
-| S5 docs | #184 | `work/sync-privacy` | About › Privacy policy, licences, setup guide, this plan | open |
+| S1 data | #176 | `work/sync-merge` | Sync file + three-way merge (domain, pure Kotlin) | merged |
+| S1 data | #177 | `work/sync-local` | user.db v5 `setlists.syncId`; the phone's rows read/written for a sync | merged |
+| S2 Drive | #178 | `work/sync-drive` | Drive app-folder REST client, typed errors | merged |
+| S3 auth | #179 | `work/sync-signin` | AuthorizationClient sign-in, account store, Merge/Replace start | merged |
+| S4 engine | #180 | `work/sync-engine` | One sync end to end: base, races, wiped marker, errors | merged |
+| S4 engine | #181 | `work/sync-schedule` | WorkManager triggers, retries | merged |
+| S5 UI | #182 | `work/sync-account-card` | Settings › Account card, dialogs | merged (Settings tests now compare rows by unclipped bounds) |
+| S5 site | #183 | `work/privacy-site` (from main) | Home page + privacy policy on GitHub Pages | merged — live at <https://alalkipgen.github.io/Kuki-Labu/> |
+| S5 docs | #184 | `work/sync-privacy` | About › Privacy policy, licences, setup guide, this plan | merged |
 | S6 | — | — | Two-phone test on real devices, then release | **to do** |
 
-Merge order: #183 any time (it only adds `site/` and its workflow);
-then #176 → #184 in order, each after its checks are green.
+Merged on 2026-12-17: #183 first (it only adds `site/` and its
+workflow), then #176 → #184 in order, each with its checks green, as
+merge commits so every pull request's tested commit landed unchanged.
 
 ### S6 — two-phone test (Test APK, both phones signed in to one test account)
 
@@ -114,8 +115,8 @@ then #176 → #184 in order, each after its checks are green.
 | Scope `drive.appdata` only | ✅ done |
 | Android clients: Release + Test APK, package `com.kukilabu.app` | ✅ done |
 | No Web client, no logo | ✅ |
-| Settings → Pages → Source: GitHub Actions; merge #183 | ⏳ |
-| Branding: home page `https://alalkipgen.github.io/Kuki-Labu/`, privacy policy `https://alalkipgen.github.io/Kuki-Labu/privacy.html`, authorized domain `alalkipgen.github.io` | ⏳ after Pages is live |
+| Settings → Pages → Source: GitHub Actions; merge #183 | ✅ done — both pages live |
+| Branding: home page `https://alalkipgen.github.io/Kuki-Labu/`, privacy policy `https://alalkipgen.github.io/Kuki-Labu/privacy.html`, authorized domain `alalkipgen.github.io`; then Verify branding (Search Console, docs/DRIVE-SYNC-SETUP.md) | ⏳ owner |
 | Audience: Publish app → In production | ⏳ after Branding (until then add test users) |
 | Keystore: two backups of the release key and passwords | owner |
 | Two-phone test (S6) | ⏳ |
