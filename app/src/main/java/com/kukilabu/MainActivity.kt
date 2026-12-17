@@ -101,6 +101,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as KukiLabuApp).container.syncOnAppStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // A rotation is not leaving the app.
+        if (!isChangingConfigurations) (application as KukiLabuApp).container.syncOnAppStop()
+    }
+
     @Composable
     private fun AppRoot(container: AppContainer, settings: UserSettings) {
         val systemDark = isSystemInDarkTheme()
