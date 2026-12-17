@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
@@ -81,9 +83,15 @@ import com.kukilabu.ui.theme.shapes
  * [fillWidth] = false sizes the track to its segments instead of the
  * full width (the 1–9 | A–Z toggle).
  *
- * [bookBar] marks the book bar itself (it implies [large]): it follows
- * the Customizer's book bar choices, one track or a pill per book, and
- * segments 48 dp or 40 dp tall. Other large tracks stay 48 dp bars.
+ * [bookBar] marks the book bar itself (it implies [large]): segments
+ * 48 dp or 40 dp tall, as the Customizer's book bar height says. Every
+ * big track — the book bar and the [large] ones (Customize's tabs, the
+ * Aa sheet) — follows the Customizer's Bar / Pills choice: one track, or
+ * a pill per segment, one look app-wide.
+ *
+ * [position] (a pager's page plus its offset fraction) slides the
+ * selected fill with the finger between segments; it is read while
+ * drawing, so a swipe redraws the track without recomposing it.
  */
 @Composable
 fun <T> StyledSegmentedTrack(
@@ -98,12 +106,15 @@ fun <T> StyledSegmentedTrack(
     contentDescriptionOf: (@Composable (T) -> String)? = null,
     shortLabelOf: (@Composable (T) -> String)? = null,
     bookBar: Boolean = false,
+    position: (() -> Float)? = null,
 ) {
     val style = LocalAppStyle.current
     val variants = LocalUiVariants.current
     val tall = large || bookBar
-    // Pills: no track behind the books, each one its own pill with a gap.
-    val pills = bookBar && variants.bookBarStyle == BookBarStyle.PILLS
+    // Pills: no track behind the segments, each one its own pill with a gap.
+    val pills = tall && variants.bookBarStyle == BookBarStyle.PILLS
+    // A fill that slides under the labels; pills keep their own fill.
+    val sliding = position != null && !pills
     val trackShape = style.shapes.track()
     val itemShape = style.shapes.segment()
     val verticalPad = when {
@@ -133,6 +144,7 @@ fun <T> StyledSegmentedTrack(
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
     val offsets = remember(options.size) { IntArray(options.size) }
+    val widthsPx = remember(options.size) { IntArray(options.size) }
     val selectedIndex = options.indexOf(selected)
     val haptics = rememberAppHaptics()
 
@@ -179,6 +191,10 @@ fun <T> StyledSegmentedTrack(
                     .then(
                         if (pills) Modifier
                         else Modifier.trackSurface(style, trackShape).padding(trackChrome / 2),
+                    )
+                    .then(
+                        if (sliding) Modifier.slidingFill(position, offsets, widthsPx, itemShape, style.pillActiveBg)
+                        else Modifier,
                     ),
                 content = {
                     options.forEachIndexed { optionIndex, option ->
@@ -193,7 +209,7 @@ fun <T> StyledSegmentedTrack(
                             modifier = Modifier
                                 .then(if (pills) Modifier.bookPill(style, trackShape) else Modifier)
                                 .clip(if (pills) trackShape else itemShape)
-                                .background(if (isSelected) style.pillActiveBg else Color.Transparent)
+                                .background(if (isSelected && !sliding) style.pillActiveBg else Color.Transparent)
                                 .then(if (dotColor != null) Modifier.segmentDot(dotColor, labelBox) else Modifier)
                                 .selectable(
                                     selected = isSelected,
@@ -277,7 +293,10 @@ fun <T> StyledSegmentedTrack(
                 layout(total, height) {
                     var x = 0
                     placeables.forEachIndexed { i, p ->
-                        if (i < offsets.size) offsets[i] = x
+                        if (i < offsets.size) {
+                            offsets[i] = x
+                            widthsPx[i] = p.width
+                        }
                         p.placeRelative(x, 0)
                         x += p.width + gap
                     }
@@ -295,6 +314,31 @@ fun <T> StyledSegmentedTrack(
 }
 
 private val TrackBleed = 8.dp
+
+/**
+ * The selected fill at a fractional [position]: between two segments it
+ * takes the left edge and width part way from one to the next. [offsets]
+ * and [widths] are the segments' as laid out (start-relative).
+ */
+private fun Modifier.slidingFill(
+    position: () -> Float,
+    offsets: IntArray,
+    widths: IntArray,
+    shape: Shape,
+    color: Color,
+): Modifier = drawBehind {
+    if (offsets.isEmpty() || widths.all { it == 0 }) return@drawBehind
+    val p = position().coerceIn(0f, offsets.lastIndex.toFloat())
+    val i = p.toInt().coerceAtMost(offsets.lastIndex)
+    val next = (i + 1).coerceAtMost(offsets.lastIndex)
+    val f = p - i
+    val start = offsets[i] + (offsets[next] - offsets[i]) * f
+    val width = widths[i] + (widths[next] - widths[i]) * f
+    val left = if (layoutDirection == LayoutDirection.Rtl) size.width - start - width else start
+    translate(left, 0f) {
+        drawOutline(shape.createOutline(Size(width, size.height), layoutDirection, this), color)
+    }
+}
 
 /** The track's surface behind its segments, in the theme's pill colours. */
 @Composable

@@ -72,7 +72,9 @@ right-to-left language the slides mirror.
   others go short (HBL, LDL, LCM), else all go short, and only then
   does the track scroll sideways (D-54, D-74); a screen reader always
   hears the full name — and pinned. Customizer › Book bar design
-  can show each book as a pill of its own, 8 dp apart, and Book bar
+  can show each book as a pill of its own, 8 dp apart — and so every
+  big track: Customize's tabs, the Aa sheet's and Settings' choices
+  (D-155) — and Book bar
   height can make the segments a compact 40 dp — below the 48 dp
   touch size of principle 3, an owner's choice; 48 dp stays the
   default (D-113). Each book is a page: a sideways swipe on the
@@ -332,7 +334,11 @@ right-to-left language the slides mirror.
   spacing sheet has its own (D-86). Groups: Appearance (Theme
   → the style grid alone (D-65) · Customize theme → the Style
   Customizer — its only entry — with a "Custom" pill once something
-  is changed (D-54, D-65) ·
+  is changed (D-54, D-65); its preview shows a mini book bar over the
+  example hymn, and its tabs Surface · Sliders · Icons · Lyrics are
+  pages a sideways swipe turns, the selected fill sliding with the
+  finger, each tab keeping its scroll, the track drawn in the draft
+  theme (D-155) ·
   Font → font sheet · Haptic feedback switch, on by default, D-56),
   Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
