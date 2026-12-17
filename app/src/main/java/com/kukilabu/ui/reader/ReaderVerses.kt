@@ -42,6 +42,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
@@ -64,6 +65,67 @@ internal data class LyricTextStyle(
     val fontWeight: FontWeight,
 )
 
+/** Chord names are drawn at this share of the lyric size, bold, in the accent. */
+private const val CHORD_SCALE = 0.72f
+
+// A chorded line's spacing, in em of the lyric size (docs/DESIGN.md, chords):
+// the chord sits just over its syllable and the space opens after the lyric,
+// so each chord and its words read as one unit.
+
+/** The chord row's line height, in chord sizes. */
+private const val CHORD_LINE = 1.15f
+
+/** How far the chord row reaches down into the lyric's top leading. */
+private const val CHORD_PULL = 0.12f
+
+/** A chorded lyric's own line box (a plain line keeps the chosen line height). */
+private const val CHORD_LYRIC_LINE = 1.25f
+
+/** More space after a chorded line, before the next line's chords. */
+private const val CHORD_AFTER = 0.30f
+
+/** The gap between the rows of a chorded line that wraps. */
+private const val CHORD_WRAP_GAP = 0.35f
+
+private val ChordLyricLineStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+
+/** The line height as a share of the lyric size, whether it is given in em or in sp. */
+private fun LyricTextStyle.lineMultiplier(): Float = when {
+    lineHeight.isEm -> lineHeight.value
+    lineHeight.isSp && fontSize.isSp && fontSize.value > 0f -> lineHeight.value / fontSize.value
+    else -> 1.5f
+}
+
+/** The chords of each line when they match the lines one for one (D-64), else none. */
+private fun matchingChords(lines: List<String>, chords: List<ChordPro.Line>?): List<ChordPro.Line>? =
+    chords?.takeIf { it.size == lines.size }
+
+/** The heights of a chorded line's parts, in dp as drawn. */
+private class ChordRowMetrics(
+    /** The chord row, less what it reaches into the lyric's leading. */
+    val chordRow: Dp,
+    val lyricBox: Dp,
+    val wrapGap: Dp,
+    /** The lyric's chosen line height beyond its own box (bottom space for every chorded line). */
+    val extraLeading: Dp,
+    val after: Dp,
+    val pull: Dp,
+)
+
+@Composable
+private fun chordRowMetrics(text: LyricTextStyle): ChordRowMetrics = with(LocalDensity.current) {
+    val drawn = text.fontSize.toDp()
+    val chordDrawn = (text.fontSize * CHORD_SCALE).toDp()
+    ChordRowMetrics(
+        chordRow = chordDrawn * CHORD_LINE - drawn * CHORD_PULL,
+        lyricBox = drawn * CHORD_LYRIC_LINE,
+        wrapGap = drawn * CHORD_WRAP_GAP,
+        extraLeading = drawn * (text.lineMultiplier() - CHORD_LYRIC_LINE).coerceAtLeast(0f),
+        after = drawn * CHORD_AFTER,
+        pull = drawn * CHORD_PULL,
+    )
+}
+
 /**
  * A stanza's lines. A line that wraps hangs 0.6 em in, so the start of
  * every sung line stays easy to find at large sizes without losing much
@@ -80,18 +142,20 @@ internal fun LyricLines(
     chordColor: Color = text.color,
 ) {
     // A line gets a chord row only when it has chords; the others keep the plain spacing.
-    val lineChords = chords?.takeIf { it.size == lines.size }
+    val lineChords = matchingChords(lines, chords)
     val indentStyle = LocalTextStyle.current.copy(
         textIndent = if (centered) TextIndent.None else TextIndent(restLine = 0.6.em),
     )
+    val metrics = if (lineChords != null) chordRowMetrics(text) else null
     Column(
         modifier = modifier,
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         lines.forEachIndexed { i, line ->
             val chordLine = lineChords?.get(i)?.takeIf { it.marks.isNotEmpty() }
-            if (chordLine != null) {
-                ChordLyricLine(chordLine, text, chordColor, centered)
+            if (chordLine != null && metrics != null) {
+                val below = metrics.extraLeading + if (i < lines.lastIndex) metrics.after else 0.dp
+                ChordLyricLine(chordLine, text, chordColor, centered, metrics, Modifier.padding(bottom = below))
                 return@forEachIndexed
             }
             Text(
@@ -108,25 +172,32 @@ internal fun LyricLines(
     }
 }
 
-/** Chord names are drawn at this share of the lyric size, bold, in the accent. */
-private const val CHORD_SCALE = 0.72f
-
 /**
  * One lyric line with its chords over the words (D-64): each word is a row
  * of chord-over-syllable columns, and whole words wrap like text. A chord
  * wider than its syllable widens that column, as in a printed chord sheet.
- * TalkBack reads the lyric line only, never the chord names.
+ * The chord hugs its syllable and the space opens after the lyric (and
+ * between wrapped rows). TalkBack reads the lyric line only, never the
+ * chord names.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChordLyricLine(line: ChordPro.Line, text: LyricTextStyle, chordColor: Color, centered: Boolean) {
+private fun ChordLyricLine(
+    line: ChordPro.Line,
+    text: LyricTextStyle,
+    chordColor: Color,
+    centered: Boolean,
+    metrics: ChordRowMetrics,
+    modifier: Modifier = Modifier,
+) {
     val words = remember(line) { ChordPro.words(line) }
     val chordSize = text.fontSize * CHORD_SCALE
     FlowRow(
-        modifier = Modifier
+        modifier = modifier
             .then(if (centered) Modifier.fillMaxWidth() else Modifier)
             .clearAndSetSemantics { contentDescription = line.text },
         horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
+        verticalArrangement = Arrangement.spacedBy(metrics.wrapGap),
     ) {
         words.forEach { word ->
             Row {
@@ -136,23 +207,73 @@ private fun ChordLyricLine(line: ChordPro.Line, text: LyricTextStyle, chordColor
                             // A no-break space keeps the chord row's height over unchorded words.
                             text = piece.chord ?: "\u00A0",
                             fontSize = chordSize,
-                            lineHeight = chordSize * 1.15f,
+                            lineHeight = CHORD_LINE.em,
                             fontWeight = FontWeight.Bold,
                             color = chordColor,
                             maxLines = 1,
-                            modifier = Modifier.padding(end = 4.dp),
+                            modifier = Modifier
+                                .padding(end = 4.dp)
+                                .pullUp(metrics.pull),
                         )
                         Text(
                             text = piece.text,
                             fontSize = text.fontSize,
-                            lineHeight = text.lineHeight,
+                            lineHeight = CHORD_LYRIC_LINE.em,
                             color = text.color,
                             fontWeight = text.fontWeight,
+                            style = LocalTextStyle.current.copy(lineHeightStyle = ChordLyricLineStyle),
                         )
                     }
                 }
             }
         }
+    }
+}
+
+/** Lays out [amount] shorter at the bottom, so what follows moves up into its empty leading. */
+private fun Modifier.pullUp(amount: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val height = (placeable.height - amount.roundToPx()).coerceAtLeast(0)
+    layout(placeable.width, height) { placeable.place(0, 0) }
+}
+
+/**
+ * The default layout's verse: the verse disc beside the stanza, centred
+ * on the first sung line — on its words, under the chord row, when that
+ * line has chords.
+ */
+@Composable
+internal fun CardedVerse(
+    number: Int,
+    lines: List<String>,
+    text: LyricTextStyle,
+    accentColor: Color,
+    badgeInk: Color,
+    modifier: Modifier = Modifier,
+    chords: List<ChordPro.Line>? = null,
+) {
+    val firstChorded = matchingChords(lines, chords)?.firstOrNull()?.marks?.isNotEmpty() == true
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        if (firstChorded) {
+            val metrics = chordRowMetrics(text)
+            val centre = metrics.chordRow + metrics.lyricBox / 2
+            VerseBadge(
+                number,
+                accentColor,
+                badgeInk,
+                Modifier.padding(top = (centre - VerseBadgeSize / 2).coerceAtLeast(0.dp)),
+            )
+        } else {
+            val firstLine = with(LocalDensity.current) { text.fontSize.toDp() } * text.lineMultiplier()
+            Box(
+                modifier = Modifier.height(firstLine.coerceAtLeast(VerseBadgeSize)),
+                contentAlignment = Alignment.Center,
+            ) {
+                VerseBadge(number, accentColor, badgeInk)
+            }
+        }
+        Spacer(Modifier.width(VerseBadgeGap))
+        LyricLines(lines, text, chords = chords, chordColor = accentColor, centered = false, modifier = Modifier.weight(1f))
     }
 }
 
