@@ -66,13 +66,13 @@ class SyncSignInTest {
 
     @Test fun `the first sign-in on a phone merges its rows with the Drive's`() = runBlocking {
         assertEquals(SyncSignIn.Step.SignedIn(a), signIn.start())
-        assertEquals(SyncAccountState(a, lastSyncedId = null, start = SyncStart.MERGE), store.current())
+        assertEquals(SyncAccountState(a, lastSyncedId = null, start = SyncStart.MERGE, fresh = true), store.current())
     }
 
     @Test fun `once a sync finished, later syncs start as usual and signing back in keeps that`() = runBlocking {
         signIn.start()
-        store.synced("id-a")
-        assertEquals(SyncAccountState(a, "id-a", SyncStart.USUAL), store.current())
+        store.synced("id-a", at = 5)
+        assertEquals(SyncAccountState(a, "id-a", SyncStart.USUAL, fresh = false, lastSyncAt = 5), store.current())
 
         signIn.signOut()
         assertEquals(SyncAccountState(null, "id-a", SyncStart.USUAL), store.current())
@@ -82,21 +82,21 @@ class SyncSignInTest {
 
     @Test fun `another account's Drive asks first, and nothing is stored until the reader chooses`() = runBlocking {
         signIn.start()
-        store.synced("id-a")
+        store.synced("id-a", at = 5)
         signIn.signOut()
         access.token = "tok-b"
 
         assertEquals(SyncSignIn.Step.Choose(b), signIn.start())
         assertNull(store.current().account)
         assertEquals(SyncSignIn.Step.SignedIn(b), signIn.choose(b, replace = true))
-        assertEquals(SyncAccountState(b, "id-a", SyncStart.REPLACE), store.current())
+        assertEquals(SyncAccountState(b, "id-a", SyncStart.REPLACE, fresh = true), store.current())
         signIn.choose(b, replace = false)
         assertEquals(SyncStart.MERGE, store.current().start)
     }
 
     @Test fun `another account's Drive on a phone with nothing to lose just merges`() = runBlocking {
         signIn.start()
-        store.synced("id-a")
+        store.synced("id-a", at = 5)
         signIn.signOut()
         access.token = "tok-b"
         phoneHasRows = false
@@ -105,13 +105,14 @@ class SyncSignInTest {
         assertEquals(SyncStart.MERGE, store.current().start)
     }
 
-    @Test fun `a sync that finishes after the reader switched account changes nothing`() = runBlocking {
+    @Test fun `a sync that ends after the reader switched account changes nothing`() = runBlocking {
         signIn.start()
         signIn.signOut()
         access.token = "tok-b"
         signIn.start()
-        store.synced("id-a")
-        assertEquals(SyncAccountState(b, null, SyncStart.MERGE), store.current())
+        store.synced("id-a", at = 5)
+        store.stopped("id-a", SyncProblem.FAILED)
+        assertEquals(SyncAccountState(b, null, SyncStart.MERGE, fresh = true), store.current())
     }
 
     @Test fun `a token without Drive access is refused, and a closed Google screen signs nobody in`() = runBlocking {

@@ -13,8 +13,10 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.prefs.SettingsStore
+import com.kukilabu.data.sync.DriveSync
 import com.kukilabu.data.sync.GoogleDriveAccess
 import com.kukilabu.data.sync.SyncAccountStore
+import com.kukilabu.data.sync.SyncBaseStore
 import com.kukilabu.data.sync.SyncSignIn
 import com.kukilabu.data.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.io.FileNotFoundException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
@@ -92,11 +95,21 @@ class AppContainer(context: Context) {
     /** Drive sync's signed-in account and how its next sync starts. */
     val syncAccounts = SyncAccountStore(appContext)
 
+    private val driveAccess = GoogleDriveAccess(appContext)
+
     /** Signing in to Drive sync with Google, and out again. */
     val syncSignIn = SyncSignIn(
-        access = GoogleDriveAccess(appContext),
+        access = driveAccess,
         store = syncAccounts,
         phoneHasRows = { syncRows.read().hasRows },
+    )
+
+    /** One Drive sync at a time, and deleting the cloud copy. */
+    val driveSync = DriveSync(
+        phone = syncRows,
+        store = syncAccounts,
+        bases = SyncBaseStore(File(appContext.filesDir, "sync")),
+        access = driveAccess,
     )
 
     /**
