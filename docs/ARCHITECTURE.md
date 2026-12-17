@@ -146,6 +146,19 @@ file through the system's document picker (`CreateDocument` /
 `OpenDocument`), so the app needs no storage permission; reading stops
 past `Backup`'s size limit before parsing.
 
+**Drive sync** (`domain/SyncFile`, `domain/SyncMerge`; D-141, D-142):
+the reader's phones share one file, `kuki-labu-sync.json`, in their
+Google Drive app folder — favourites, setlists (each with an ID every
+phone shares), `user_chords` and per-hymn auto-scroll times; never
+history or the looks and reading settings. A sync merges three copies:
+the phone's rows, the Drive file and the base, the copy this phone and
+Drive last agreed on. Whatever differs from the base is a change, so
+removals travel without deleted-row markers; `SyncMerge` returns the
+file to write and only the rows that change on the phone. The file is
+bounded and cleaned like a backup file, and the phone's rows go
+through the same cleaning, so a row the file cannot carry is never
+removed from the phone.
+
 ## 5. Search pipeline
 
 1. **Number-jump first**: `domain/NumberJump` parses `[book-code]
