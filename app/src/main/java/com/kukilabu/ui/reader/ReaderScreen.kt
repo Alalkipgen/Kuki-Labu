@@ -5,6 +5,8 @@ import android.content.ClipData
 import android.content.Intent
 import android.os.Build
 import android.view.WindowManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -576,6 +578,11 @@ fun ReaderScreen(
     }
     val bookChords = remember(e) { ChordPro.forHymn(e.text.verses, e.text.chords, e.text.chorus, e.text.chorusChords) }
     val chordHymn = ownChords?.chords ?: bookChords
+    val chordKeyShown = when {
+        ownChords != null -> ownChords.key
+        bookChords != null -> e.text.key?.takeIf(ChordPro::isKey)
+        else -> null
+    }
     val shownChords = if (settings.showChords) chordHymn else null
     val fullLyricsText = remember(e, chorusLabelText) { com.kukilabu.domain.ShareText.fullHymn(e, chorusLabelText) }
     LaunchedEffect(runState.next) {
@@ -614,6 +621,40 @@ fun ReaderScreen(
             putExtra(Intent.EXTRA_TEXT, text)
         }
         context.startActivity(Intent.createChooser(intent, null))
+    }
+
+    // Chords to and from a .cho file (⋮ sheet).
+    val importedLabel = stringResource(R.string.chords_imported)
+    val mismatchLabel = stringResource(R.string.chords_import_mismatch)
+    val unreadableLabel = stringResource(R.string.chords_import_failed)
+    val chordUndoLabel = stringResource(R.string.undo)
+    val chordFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val text = withContext(Dispatchers.IO) { ChordFiles.read(context, uri) }
+            val parsed = text?.let { ChordSheet.read(it, e.text.verses, e.text.chorus) }?.takeIf { ChordSheet.hasChords(it.chords) }
+            when {
+                text == null -> showMessage(unreadableLabel)
+                parsed == null -> showMessage(mismatchLabel)
+                else -> {
+                    val entryKey = EntryKey(bookId, number)
+                    val before = ownSheet
+                    container.write {
+                        container.repository.saveUserChords(entryKey, ChordSheet.write(parsed.key, parsed.chords))
+                        if (!settings.showChords) container.settingsStore.setShowChords(true)
+                    }
+                    showMessage(importedLabel, chordUndoLabel) {
+                        container.write {
+                            if (before != null) {
+                                container.repository.saveUserChords(entryKey, before)
+                            } else {
+                                container.repository.removeUserChords(entryKey)
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     fun sectionText(section: LyricSection): String =
@@ -1584,11 +1625,7 @@ fun ReaderScreen(
             onThemeResetTimeout = { themeUndo = null },
             onBackground = { index -> container.write { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> container.write { container.settingsStore.setShowSolfa(on) } },
-            chordKey = when {
-                ownChords != null -> ownChords.key
-                bookChords != null -> e.text.key?.takeIf(ChordPro::isKey)
-                else -> null
-            },
+            chordKey = chordKeyShown,
             hasChords = chordHymn != null,
             onShowChords = { on -> container.write { container.settingsStore.setShowChords(on) } },
             onEditChords = { chordEditorOpen = true },
@@ -1643,6 +1680,14 @@ fun ReaderScreen(
             onShare = { shareText(hymnShareText) },
             onCopy = { copyText(fullLyricsText) },
             onDismiss = { moreSheetOpen = false },
+            onShareChords = chordHymn?.let { chords ->
+                {
+                    val title = "${e.number}. $displayTitle"
+                    ChordFiles.share(context, ChordSheet.fileName(e.number, displayTitle), ChordSheet.write(chordKeyShown, chords, title))
+                }
+            },
+            // Any file: chord sheets come as .cho, .txt or with no type at all.
+            onImportChords = { chordFilePicker.launch(arrayOf("text/*", "application/octet-stream", "*/*")) },
         )
     }
 
