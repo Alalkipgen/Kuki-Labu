@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.IOException
@@ -29,11 +31,29 @@ enum class SyncStart {
     REPLACE,
 }
 
+/** Why syncing stopped until the reader does something (or a later try works). */
+enum class SyncProblem {
+    /** Google needs the reader to sign in again. */
+    RECONNECT,
+    STORAGE_FULL,
+
+    /** Drive holds a file from a newer version of the app. */
+    UPDATE_APP,
+
+    /** The reader deleted the cloud backup on another phone, which signed this one out. */
+    DELETED_ELSEWHERE,
+    FAILED,
+}
+
 data class SyncAccountState(
     val account: SyncAccount?,
     /** The account this phone last finished a sync with, kept after signing out. */
     val lastSyncedId: String?,
     val start: SyncStart,
+    /** Signed in and not yet synced since: a deleted cloud backup on Drive is what the reader is replacing. */
+    val fresh: Boolean = false,
+    val lastSyncAt: Long? = null,
+    val problem: SyncProblem? = null,
 )
 
 private val Context.syncDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -55,6 +75,9 @@ class SyncAccountStore(private val store: DataStore<Preferences>) {
         val name = stringPreferencesKey("account_name")
         val lastSyncedId = stringPreferencesKey("last_synced_id")
         val start = stringPreferencesKey("start")
+        val fresh = booleanPreferencesKey("fresh")
+        val lastSyncAt = longPreferencesKey("last_sync_at")
+        val problem = stringPreferencesKey("problem")
     }
 
     val state: Flow<SyncAccountState> = store.data
@@ -65,6 +88,9 @@ class SyncAccountStore(private val store: DataStore<Preferences>) {
                 account = id?.let { SyncAccount(it, p[Keys.email].orEmpty(), p[Keys.name].orEmpty()) },
                 lastSyncedId = p[Keys.lastSyncedId],
                 start = p[Keys.start]?.let { s -> SyncStart.entries.firstOrNull { it.name == s } } ?: SyncStart.USUAL,
+                fresh = p[Keys.fresh] ?: false,
+                lastSyncAt = p[Keys.lastSyncAt],
+                problem = p[Keys.problem]?.let { s -> SyncProblem.entries.firstOrNull { it.name == s } },
             )
         }
 
@@ -76,25 +102,44 @@ class SyncAccountStore(private val store: DataStore<Preferences>) {
             p[Keys.email] = account.email
             p[Keys.name] = account.name
             p[Keys.start] = start.name
+            p[Keys.fresh] = true
+            p.remove(Keys.lastSyncAt)
+            p.remove(Keys.problem)
         }
     }
 
-    /** A sync with [permissionId] finished: later syncs start as usual. Ignored if the reader switched meanwhile. */
-    suspend fun synced(permissionId: String) {
+    /** A sync with [permissionId] finished [at]: later syncs start as usual. Ignored if the reader switched meanwhile. */
+    suspend fun synced(permissionId: String, at: Long) {
         store.edit { p ->
             if (p[Keys.permissionId] != permissionId) return@edit
             p[Keys.lastSyncedId] = permissionId
             p[Keys.start] = SyncStart.USUAL.name
+            p.remove(Keys.fresh)
+            p[Keys.lastSyncAt] = at
+            p.remove(Keys.problem)
         }
     }
 
-    /** Forgets the account; the phone keeps its rows and remembers which account it last synced with. */
-    suspend fun signedOut() {
+    /** Syncing with [permissionId] stopped for [problem]. Ignored if the reader switched meanwhile. */
+    suspend fun stopped(permissionId: String, problem: SyncProblem) {
+        store.edit { p ->
+            if (p[Keys.permissionId] == permissionId) p[Keys.problem] = problem.name
+        }
+    }
+
+    /**
+     * Forgets the account; the phone keeps its rows and remembers which
+     * account it last synced with. [problem] says why, when the app did it.
+     */
+    suspend fun signedOut(problem: SyncProblem? = null) {
         store.edit { p ->
             p.remove(Keys.permissionId)
             p.remove(Keys.email)
             p.remove(Keys.name)
             p.remove(Keys.start)
+            p.remove(Keys.fresh)
+            p.remove(Keys.lastSyncAt)
+            if (problem == null) p.remove(Keys.problem) else p[Keys.problem] = problem.name
         }
     }
 }

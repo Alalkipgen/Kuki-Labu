@@ -2497,3 +2497,40 @@ docs/PLAN.md §2.
   Drive access and a closed screen sign nobody in, revoke, token
   renewal), `SyncFileTest` (rows to sync), `BackupRulesTest` (sync
   files stay out of Android backup).
+- **D-146 (2026-12-17)** One Drive sync, end to end (D-142, D-144,
+  D-145). `data/sync/DriveSync.run`: list the sync files; take Drive's
+  clock from the reply's `Date` as the merge's "now", so a phone set to
+  the wrong time still stamps right; download the file unless it is
+  the very file and version the base was saved with (then the base is
+  Drive's copy); merge — the base is the saved one as usual, none for a
+  merge start, the phone's rows for replace (D-145); write the phone's
+  changes (a refusal, because the reader changed something, starts the
+  sync over); then, when Drive's copy should change, list once more
+  and start over if anything moved (Drive has no conditional write;
+  this narrows the race to a moment), create or overwrite, and save
+  the result with the new version as the base (`SyncBaseStore`, one
+  file per account in `files/sync/`, which Android backup does not
+  name; a damaged one reads as none, so that sync only adds up). Three
+  rounds at most, then try later. The phone is written before the
+  upload: if the upload fails the next three-way merge sees both sides
+  already agree, so nothing is lost or doubled. Two files made by two
+  phones at once are merged into the oldest and the others deleted; a
+  file that is not a sync file is overwritten; one from a newer format
+  stops the sync with nothing written ("Update the app"). Deleting the
+  cloud copy overwrites the file with a deleted marker (`wipedAt`),
+  removes duplicates, clears this account's base, signs out and
+  revokes the access; another phone that finds the marker clears its
+  base and signs out with "deleted on another phone", keeping its rows
+  — unless it is the first sync after the reader signed in again
+  (`fresh`), which starts the cloud copy over from that phone. Errors:
+  401 once → clear the token and repeat once, twice → "Reconnect";
+  storage full → stop until a later sync works; no connection, rate
+  limits, 5xx, a file gone mid-read → try later; other 4xx → "Couldn't
+  sync". The outcome is kept in `SyncAccountStore` (last sync time,
+  problem) for the Account card. Tests: `DriveSyncTest` — two phones
+  on one in-memory folder: first sync, adding up, a removal travelling,
+  no download or upload when nothing changed, newer file, deleted
+  cloud copy and signing in again, duplicate files, another phone
+  writing mid-sync, the reader editing mid-sync, token renewal and
+  reconnect, offline and full Drive, replace, damaged base, Drive's
+  clock.

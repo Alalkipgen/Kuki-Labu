@@ -452,6 +452,7 @@ folder. One branch per step, in this order.
 - [x] Setlists carry a shared ID (user.db v5); the phone's rows read and written for a sync
 - [x] Drive app-folder client (REST, no Google Drive library)
 - [x] Sign in with Google for the Drive app folder (AuthorizationClient)
+- [x] One sync: merge with the base, write the phone, upload, deleted cloud copy, newer-app file, starting over on a race
 - [ ] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
 - [ ] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
 - [ ] Privacy policy page; two-phone test; release

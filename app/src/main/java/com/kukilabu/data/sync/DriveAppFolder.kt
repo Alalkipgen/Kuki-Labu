@@ -30,7 +30,7 @@ class DriveAppFolder(
     private val apiBase: String = "https://www.googleapis.com",
     private val maxFileBytes: Int = Backup.MAX_TEXT_CHARS,
     private val io: CoroutineDispatcher = Dispatchers.IO,
-) {
+) : SyncFolder {
     data class FileInfo(val id: String, val version: Long)
 
     data class Account(val permissionId: String, val email: String, val name: String, val photoUrl: String?)
@@ -48,8 +48,7 @@ class DriveAppFolder(
         class Failed(val code: Int, val reason: String?) : DriveException("Drive answered $code ${reason.orEmpty()}")
     }
 
-    /** Every sync file in the app folder, oldest first; more than one means two phones created it at once. */
-    suspend fun syncFiles(): Listing {
+    override suspend fun syncFiles(): Listing {
         val q = "name = '${SyncFile.NAME}' and trashed = false"
         val reply = call(
             "GET",
@@ -60,10 +59,10 @@ class DriveAppFolder(
         return Listing(files.map { FileInfo(it.id, it.version.toLongOrNull() ?: 0) }, reply.serverTime)
     }
 
-    suspend fun read(id: String): String =
+    override suspend fun read(id: String): String =
         call("GET", "/drive/v3/files/${enc(id)}?alt=media", maxBytes = maxFileBytes).text()
 
-    suspend fun create(text: String): FileInfo {
+    override suspend fun create(text: String): FileInfo {
         val boundary = "kuki-labu-" + UUID.randomUUID()
         val metadata = """{"name":"${SyncFile.NAME}","parents":["appDataFolder"],"mimeType":"application/json"}"""
         val body = "--$boundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n$metadata\r\n" +
@@ -75,7 +74,7 @@ class DriveAppFolder(
         return fileInfo(reply)
     }
 
-    suspend fun overwrite(id: String, text: String): FileInfo {
+    override suspend fun overwrite(id: String, text: String): FileInfo {
         val reply = call(
             "PATCH", "/upload/drive/v3/files/${enc(id)}?uploadType=media&fields=id,version",
             text.toByteArray(), "application/json; charset=UTF-8",
@@ -84,7 +83,7 @@ class DriveAppFolder(
     }
 
     /** Deletes the file; one already gone counts as deleted. */
-    suspend fun delete(id: String) {
+    override suspend fun delete(id: String) {
         try {
             call("DELETE", "/drive/v3/files/${enc(id)}")
         } catch (e: DriveException.NotFound) {
