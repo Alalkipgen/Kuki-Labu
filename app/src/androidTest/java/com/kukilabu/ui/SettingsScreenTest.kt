@@ -38,6 +38,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.abs
 
 /**
  * The Settings tab (see docs/DECISIONS.md D-49): the Text & spacing and
@@ -375,13 +376,15 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun resetRowIsTheTitleAlone() {
+    fun resetRowIsTheTitleAloneAtTheRowsHeight() {
         openSettings()
+        val about = composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule)
+            .getUnclippedBoundsInRoot().height
         val row = composeRule.onNodeWithText(RESET_BUTTON).performScrollToAboveDock(composeRule)
-        // One line: no caption, and the row hugs it (about 52 dp, D-56).
+        // One line, no caption, and as tall as the one-line rows above it.
         assertTrue(composeRule.onAllNodesWithText(OLD_RESET_CAPTION).fetchSemanticsNodes().isEmpty())
         val height = row.getUnclippedBoundsInRoot().height
-        assertTrue("Reset row is $height tall", height in 48.dp..60.dp)
+        assertTrue("Reset row is $height tall, About $about", height >= 62.dp && abs((height - about).value) <= 1f)
     }
 
     @Test
