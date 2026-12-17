@@ -449,7 +449,7 @@ folder. One branch per step, in this order.
 
 - [x] Sync file and three-way merge (domain, unit-tested)
 - [x] Setlists carry a shared ID (user.db v5); the phone's rows read and written for a sync
-- [ ] Drive app-folder client (REST, no Google Drive library)
+- [x] Drive app-folder client (REST, no Google Drive library)
 - [ ] Sign in with Google for the Drive app folder (AuthorizationClient)
 - [ ] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
 - [ ] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
