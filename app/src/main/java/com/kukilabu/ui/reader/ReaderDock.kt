@@ -24,10 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -70,6 +66,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.frostedGlassColors
@@ -202,7 +199,7 @@ internal fun ReaderDock(
                                 }
                                 PlayPill(
                                     playButtonStyle = playButtonStyle,
-                                    icon = Icons.Rounded.Pause,
+                                    icon = Symbols.PauseFilled,
                                     label = label,
                                     description = stringResource(R.string.reader_autoscroll_pause),
                                     state = label,
@@ -262,7 +259,7 @@ internal fun ReaderDock(
                                 )
                                 PlayPill(
                                     playButtonStyle = playButtonStyle,
-                                    icon = Icons.Rounded.PlayArrow,
+                                    icon = Symbols.PlayArrowFilled,
                                     label = stringResource(
                                         if (paused) R.string.reader_autoscroll_resume else R.string.reader_autoscroll_short,
                                     ),
@@ -289,7 +286,7 @@ internal fun ReaderDock(
                             end = {
                                 if (paused) {
                                     DockCircleButton(
-                                        icon = Icons.Rounded.Close,
+                                        icon = Symbols.Close,
                                         description = stringResource(R.string.reader_autoscroll_stop),
                                         tint = onSurface,
                                         size = 44.dp,

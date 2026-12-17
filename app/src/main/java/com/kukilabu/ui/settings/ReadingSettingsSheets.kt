@@ -15,9 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -51,6 +48,7 @@ import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.ReaderLineHeights
+import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.fontFamilyFor
 import kotlin.math.roundToInt
 import com.kukilabu.ui.theme.lyricsLineHeight
@@ -142,7 +140,7 @@ internal fun TextSpacingSheet(
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 RoundStepButton(
-                    icon = Icons.Rounded.Remove,
+                    icon = Symbols.Remove,
                     contentDescription = stringResource(R.string.reader_text_smaller),
                     onClick = { save(sizeDraft - 1) },
                     enabled = sizeDraft > TextSizeRange.first,
@@ -173,7 +171,7 @@ internal fun TextSpacingSheet(
                     modifier = Modifier.clearAndSetSemantics { },
                 )
                 RoundStepButton(
-                    icon = Icons.Rounded.Add,
+                    icon = Symbols.Add,
                     contentDescription = stringResource(R.string.reader_text_larger),
                     onClick = { save(sizeDraft + 1) },
                     enabled = sizeDraft < TextSizeRange.last,
@@ -308,7 +306,7 @@ internal fun AutoScrollSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 RoundStepButton(
-                    icon = Icons.Rounded.Remove,
+                    icon = Symbols.Remove,
                     contentDescription = stringResource(R.string.settings_duration_less),
                     onClick = { save(draft - AutoScrollMath.DURATION_STEP_SEC) },
                     size = 56.dp,
@@ -321,7 +319,7 @@ internal fun AutoScrollSheet(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 RoundStepButton(
-                    icon = Icons.Rounded.Add,
+                    icon = Symbols.Add,
                     contentDescription = stringResource(R.string.settings_duration_more),
                     onClick = { save(draft + AutoScrollMath.DURATION_STEP_SEC) },
                     size = 56.dp,

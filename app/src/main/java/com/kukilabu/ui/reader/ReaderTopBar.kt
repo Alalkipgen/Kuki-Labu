@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,6 +56,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.frostedGlassColors
 
@@ -218,7 +216,7 @@ internal fun ReaderTopBar(
             }
             Spacer(Modifier.size(BarGap))
             StyledCircleIconButton(
-                icon = Icons.Rounded.MoreVert,
+                icon = Symbols.MoreVert,
                 contentDescription = stringResource(R.string.reader_more_options),
                 onClick = onOpenMore,
                 size = BarButton,
@@ -401,7 +399,7 @@ internal fun TopBarNumber(
 @Composable
 internal fun DropMark(color: Color, size: Dp) {
     Icon(
-        imageVector = Icons.Rounded.ArrowDropDown,
+        imageVector = Symbols.ArrowDropDown,
         contentDescription = null,
         tint = color.copy(alpha = color.alpha * 0.8f),
         modifier = Modifier.size(size),

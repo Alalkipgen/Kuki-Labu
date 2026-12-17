@@ -20,8 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -66,6 +64,7 @@ import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.Symbols
 
 /*
  * The pieces every Settings sheet shares (D-49): the sheet itself
@@ -383,7 +382,7 @@ internal fun ExpandableRow(
                 }
                 if (action == null || !expanded) {
                     Icon(
-                        imageVector = Icons.Rounded.ExpandMore,
+                        imageVector = Symbols.ExpandMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
@@ -408,7 +407,7 @@ internal fun ExpandableRow(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.ExpandMore,
+                        imageVector = Symbols.ExpandMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier

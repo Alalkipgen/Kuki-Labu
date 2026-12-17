@@ -17,10 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
@@ -58,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPro
 import com.kukilabu.ui.theme.StyleMetrics
+import com.kukilabu.ui.theme.Symbols
 
 /** How the lyric text is set: size, line height, colour and weight. */
 internal data class LyricTextStyle(
@@ -220,7 +217,7 @@ private fun Modifier.bleed(bleed: Dp): Modifier = layout { measurable, constrain
 private fun ChorusMark(accentColor: Color, modifier: Modifier = Modifier) {
     Box(modifier.width(ChorusTextStart), contentAlignment = Alignment.CenterStart) {
         Icon(
-            imageVector = Icons.Rounded.Repeat,
+            imageVector = Symbols.Repeat,
             contentDescription = null,
             tint = accentColor,
             modifier = Modifier.padding(start = 16.dp).size(20.dp),
@@ -326,7 +323,7 @@ internal fun ChorusCard(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.KeyboardArrowUp,
+                                imageVector = Symbols.KeyboardArrowUp,
                                 contentDescription = null,
                                 tint = text.color.copy(alpha = 0.75f),
                                 modifier = Modifier.size(22.dp),
@@ -389,7 +386,7 @@ internal fun FoldedChorus(
             modifier = Modifier.weight(1f),
         )
         Icon(
-            imageVector = Icons.Rounded.KeyboardArrowDown,
+            imageVector = Symbols.KeyboardArrowDown,
             contentDescription = null,
             tint = metaColor,
             modifier = Modifier.padding(horizontal = 14.dp).size(22.dp),

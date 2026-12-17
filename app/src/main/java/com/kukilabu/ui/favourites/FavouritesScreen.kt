@@ -47,8 +47,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -110,6 +108,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.Symbols
 
 /** One History row: the hymn, when it was last opened, and its summary (null once withdrawn from the book). */
 data class HistoryRow(val item: HistoryItem, val summary: HymnSummary?)
@@ -529,7 +528,7 @@ private fun FavouriteRow(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    imageVector = Symbols.Close,
                     contentDescription = stringResource(R.string.entry_remove),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -602,7 +601,7 @@ private fun FavouritesTip(onDismiss: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Filled.Close,
+                imageVector = Symbols.Close,
                 contentDescription = stringResource(R.string.favourites_tip_dismiss),
                 tint = muted,
                 modifier = Modifier.size(19.dp),
@@ -725,7 +724,7 @@ private fun HistoryEntryRow(
         if (hymn == null) {
             IconButton(onClick = { onRemoveWithdrawn(row.item.key) }) {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    imageVector = Symbols.Close,
                     contentDescription = stringResource(R.string.entry_remove),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
