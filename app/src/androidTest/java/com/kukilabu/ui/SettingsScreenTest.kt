@@ -1,6 +1,7 @@
 package com.kukilabu.ui
 
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -159,6 +160,8 @@ class SettingsScreenTest {
         composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(LICENCES), TIMEOUT_MS)
         composeRule.onAllNodes(hasText(CLOSE) and hasClickAction()).assertCountEquals(0)
+        // Credits say where the hymn texts come from.
+        composeRule.onNodeWithText(CREDITS_INTRO, substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(LICENCES).performScrollTo().performClick()
 
         // The fonts card starts open; its Read licence shows the OFL text.
@@ -504,6 +507,7 @@ class SettingsScreenTest {
         const val OFL_HEADING = "SIL OPEN FONT LICENSE Version 1.1"
         const val BACK_TO_LIST = "Back to Licences"
         const val BACK_TO_ABOUT = "Back to About"
+        const val CREDITS_INTRO = "digitised from KBC's printed church hymnbooks"
         const val SOURCE_CODE = "Source code on GitHub"
     }
 }
