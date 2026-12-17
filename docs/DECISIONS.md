@@ -2559,3 +2559,32 @@ docs/PLAN.md §2.
   Reconnect and Update app; sign-in and sign-out; the card's activity
   from the work's state), `DriveSyncTest` (changes to send until
   synced).
+- **D-148 (2026-12-17)** Settings' Account card is Drive sync's only
+  UI (D-141), first in Settings under "Sync" — no avatar chip
+  elsewhere. Signed out: "Sync with Google Drive", one line on what it
+  keeps the same, and Sign in with Google; without Play services it
+  says sync needs them and offers nothing; after another phone deleted
+  the cloud backup it says so (this phone signed out and keeps
+  everything). Signed in: the account's initial, name and email, ⋮
+  (Sign out; Delete cloud backup, in red, behind "Delete the cloud
+  backup?"), and one status line with Sync now. The line, in order
+  (`AccountStatus.of`): Syncing… while a run is under way; Reconnect
+  Google (Sync now becomes Reconnect, which runs sign-in again) or
+  Update the app when the reader must act; Waiting for internet when a
+  sync is asked for but not running; Google Drive is full or Couldn't
+  sync for the last run's problem; else Synced just now / Synced
+  5 minutes ago, or Not synced yet. Sync now is off while syncing. The
+  switch question — "Use b@… on this phone?" — offers Merge (chosen
+  first: keep this phone's rows and add them to the account) and
+  Replace (keep only the account's), Continue or Cancel; Cancel signs
+  nobody in. Closing Google's screen says nothing; other sign-in
+  failures say why in the snackbar (no internet; Drive access not
+  allowed; sign-in not set up for this build — the owner's Cloud
+  clients; or try again). Signing out and deleting say so too.
+  WorkManager is asked for the card's activity only while signed in.
+  Strings in strings.xml; CHANGELOG under Added. Tests:
+  `AccountStatusTest` (unit: the line's order, Reconnect, signed out
+  with and without Play services) and `AccountCardTest` (UI: sign in,
+  no Play services, account and Synced just now, the ⋮ menu, Reconnect
+  replacing Sync now and Syncing disabling it, Merge first or
+  Replace).
