@@ -2301,3 +2301,31 @@ docs/PLAN.md §2.
   back without its byte-order mark, a file over the limit or missing
   gives nothing; ⋮ offers Share chords only when there are chords, and
   Import chords always).
+- **D-139 (2026-12-17)** A backup file, the data half: favourites,
+  history, setlists, the reader's own chords and settings go out as one
+  JSON text and come back on any phone, without an account or the
+  network. The file says `app: "kuki-labu"` and `format: 1` (neither has
+  a default, so other JSON — a shared setlist — is never taken for a
+  backup); a later format is refused rather than half-read, and unknown
+  fields are ignored so format 1 can grow. Reading is bounded (8 M
+  characters, 20 000 rows, 64 KB per chord sheet, setlist names and
+  lengths as for a shared setlist) and drops unusable rows. A restore
+  never removes or overwrites what the reader made on this phone:
+  favourites and history it lacks are added, a setlist with the same
+  name and hymns in the same order is not added twice, a chord sheet
+  replaces the phone's only when it is newer, and per-hymn auto-scroll
+  times, saved themes (by name) and recent searches are merged with
+  the phone's kept first. The looks and reading settings hold one value
+  each, so they follow the backup (one it does not hold goes back to its
+  default, as Reset to default would) — but a backup without settings
+  leaves them alone. Import state is never backed up, so a restore
+  cannot make the app skip or repeat a hymn-pack import. Settings go
+  back by type, a value of the wrong type is skipped, and every value
+  is still clamped where it is read. Tests: `BackupTest` (a backup
+  reads back as written; other JSON, a newer format and a huge file are
+  refused; unusable rows dropped; settings keep their types; a setlist
+  is not added twice; a newer chord sheet wins; per-hymn times, saved
+  themes and recent searches keep the phone's), and
+  `UserBackupInstrumentedTest` (a backup restores on another phone and
+  twice adds nothing; a backup without settings leaves the phone's
+  alone and the phone's own times stay).

@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.kukilabu.data.HymnRepository
+import com.kukilabu.data.UserBackup
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
@@ -77,6 +78,9 @@ class AppContainer(context: Context) {
     val appUpdater = AppUpdater(appContext, json)
 
     val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
+
+    /** The reader's backup file: favourites, history, setlists, chords and settings. */
+    val backup = UserBackup(repository, settingsStore)
 
     /**
      * Reads the pack's sidecar, or null when it is missing or unreadable —

@@ -276,6 +276,9 @@ data class SavedCustomTheme(
 )
 
 object VariantCodec {
+    /** The most saved themes kept; the newest come first. */
+    const val MAX_SAVED_THEMES = 12
+
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
@@ -318,7 +321,7 @@ object VariantCodec {
             overrides = overrides,
         )
         return (listOf(entry) + existing.filterNot { it.name.equals(trimmed, ignoreCase = true) })
-            .take(12)
+            .take(MAX_SAVED_THEMES)
     }
 
     fun deleteTheme(existing: List<SavedCustomTheme>, id: String): List<SavedCustomTheme> =
