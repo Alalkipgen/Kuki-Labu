@@ -16,6 +16,7 @@ import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
 import com.kukilabu.data.pack.PackSong
+import com.kukilabu.domain.Backup
 import com.kukilabu.domain.BookOrder
 import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.EntryRows
@@ -413,6 +414,62 @@ class HymnRepository(
         userDb.user().saveUserChords(UserChordsEntity(key.bookId, key.number, chordPro, System.currentTimeMillis()))
 
     suspend fun removeUserChords(key: EntryKey) = userDb.user().removeUserChords(key.bookId, key.number)
+
+    // ---- backup (domain/Backup): the user's rows out, and added back ----
+
+    /** Favourites, history, setlists and chords as a backup's lists (no settings). */
+    suspend fun backupRows(createdAt: Long): Backup.Contents {
+        val dao = userDb.user()
+        return Backup.Contents(
+            app = Backup.APP,
+            format = Backup.FORMAT,
+            createdAt = createdAt,
+            favourites = dao.allFavourites().map { Backup.Favourite(it.bookId, it.number, it.addedAt) },
+            history = dao.allHistory().map { Backup.Viewed(it.bookId, it.number, it.viewedAt) },
+            setlists = backupSetlists(),
+            chords = dao.allUserChords().map { Backup.Chords(it.bookId, it.number, it.chordPro, it.updatedAt) },
+        )
+    }
+
+    private suspend fun backupSetlists(): List<Backup.Setlist> {
+        val dao = userDb.user()
+        return dao.setlistsList().map { s ->
+            Backup.Setlist(s.name, s.createdAt, dao.setlistEntriesList(s.id).map { Backup.Entry(it.bookId, it.number) })
+        }
+    }
+
+    /**
+     * Adds a backup's rows in one transaction: favourites and history the
+     * phone lacks, setlists it does not already have, and chord sheets
+     * newer than the phone's. Nothing is removed. Hymns not in this
+     * corpus are kept, like a favourite whose hymn was withdrawn.
+     */
+    suspend fun restoreRows(contents: Backup.Contents): Backup.Restored = userTransaction {
+        val dao = userDb.user()
+        val favourites = dao.allFavourites().map { EntryKey(it.bookId, it.number) }.toSet()
+        val newFavourites = contents.favourites.filter { EntryKey(it.book, it.number) !in favourites }
+        dao.restoreFavourites(newFavourites.map { FavouriteEntity(it.book, it.number, it.addedAt) })
+        val viewed = dao.allHistory().map { EntryKey(it.bookId, it.number) }.toSet()
+        val newHistory = contents.history.filter { EntryKey(it.book, it.number) !in viewed }
+        dao.restoreHistory(newHistory.map { HistoryEntity(it.book, it.number, it.viewedAt) })
+        dao.pruneHistory()
+        val newSetlists = Backup.setlistsToAdd(backupSetlists(), contents.setlists)
+        newSetlists.forEach { s ->
+            val id = dao.createSetlist(SetlistEntity(name = s.name, createdAt = s.createdAt))
+            s.entries.forEachIndexed { position, e ->
+                dao.addSetlistEntry(SetlistEntryEntity(id, e.book, e.number, position))
+            }
+        }
+        val chordsAt = dao.allUserChords().associate { EntryKey(it.bookId, it.number) to it.updatedAt }
+        val newChords = Backup.chordsToSave(chordsAt, contents.chords)
+        newChords.forEach { dao.saveUserChords(UserChordsEntity(it.book, it.number, it.chordPro, it.updatedAt)) }
+        Backup.Restored(
+            favourites = newFavourites.size,
+            history = newHistory.size,
+            setlists = newSetlists.size,
+            chords = newChords.size,
+        )
+    }
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 

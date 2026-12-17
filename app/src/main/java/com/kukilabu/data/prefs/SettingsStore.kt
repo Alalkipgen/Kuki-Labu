@@ -11,7 +11,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.Backup
 import com.kukilabu.domain.CollectionsCodec
+import com.kukilabu.domain.RecentSearches
 import com.kukilabu.domain.SavedCustomTheme
 import com.kukilabu.domain.SongCollection
 import com.kukilabu.domain.UiVariantOverrides
@@ -237,6 +239,25 @@ class SettingsStore(private val context: Context) {
             lyricCardAspect,
             appTextScale,
         )
+
+        // What a backup carries, by type, so a restored value can only go
+        // under a key of its own type: looks and reading, plus the saved
+        // themes, recent searches and the tip — never import state.
+        val backedUpBooleans = listOf(
+            keepOn, haptics, showSolfa, showChords, repeatChorusFull, setlistAutoAdvance, favouritesTipDismissed,
+        )
+        val backedUpInts = listOf(
+            textStep, customTextSizeSp, lineHeightStep, readerBackground, autoScrollDurationSec,
+            autoScrollDelaySec, appTextScale,
+        )
+        val backedUpStrings = listOf(
+            uiStyle, theme, fontPreset, perSongAutoScroll, variantOverrides, lyricCardStyle, lyricCardAspect,
+            savedCustomThemes, recentSearches,
+        )
+        val backedUp: List<Preferences.Key<*>> = backedUpBooleans + backedUpInts + backedUpStrings
+
+        // Backed-up text settings that a restore merges with the phone's instead of replacing.
+        val merged = listOf(perSongAutoScroll, savedCustomThemes, recentSearches)
     }
 
     // A read that fails with an I/O error gives the defaults instead of
@@ -358,6 +379,54 @@ class SettingsStore(private val context: Context) {
                 p[key as Preferences.Key<Any>] = value
             }
         }
+    }
+
+    /** The settings a backup carries, by stored name: true/false, whole numbers and text. */
+    suspend fun backupValues(): Map<String, Any> {
+        val stored = prefs.first().asMap()
+        return Keys.backedUp.mapNotNull { key -> stored[key]?.let { key.name to it } }.toMap()
+    }
+
+    /**
+     * A backup's settings. A backup that holds none changes nothing. One
+     * that does: looks and reading become the backup's (one it does not
+     * hold goes back to its default), while the hymns' own auto-scroll
+     * times, saved themes and recent searches are merged, the phone's kept
+     * and the backup's added (see domain/Backup). A value of the wrong
+     * type for its key is skipped. Returns how many settings it held that
+     * were used.
+     */
+    suspend fun restoreBackupValues(values: Map<String, Any>): Int {
+        if (values.isEmpty()) return 0
+        var count = 0
+        context.dataStore.edit { p ->
+            count = 0
+            val phonePerSong = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll])
+            val phoneThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes])
+            val phoneSearches = p[Keys.recentSearches]?.split('\n').orEmpty()
+            (Keys.resettable - Keys.perSongAutoScroll).forEach { p.remove(it) }
+            Keys.backedUpBooleans.forEach { key -> (values[key.name] as? Boolean)?.let { p[key] = it; count++ } }
+            Keys.backedUpInts.forEach { key -> (values[key.name] as? Int)?.let { p[key] = it; count++ } }
+            (Keys.backedUpStrings - Keys.merged.toSet()).forEach { key ->
+                (values[key.name] as? String)?.let { p[key] = it; count++ }
+            }
+            (values[Keys.perSongAutoScroll.name] as? String)?.let { raw ->
+                val merged = Backup.mergedPerSong(phonePerSong, AutoScrollMath.parsePerSongDurations(raw))
+                p[Keys.perSongAutoScroll] = AutoScrollMath.serializePerSongDurations(merged)
+                count++
+            }
+            (values[Keys.savedCustomThemes.name] as? String)?.let { raw ->
+                val merged = Backup.mergedThemes(phoneThemes, VariantCodec.parseSavedThemes(raw), VariantCodec.MAX_SAVED_THEMES)
+                p[Keys.savedCustomThemes] = VariantCodec.serializeSavedThemes(merged)
+                count++
+            }
+            (values[Keys.recentSearches.name] as? String)?.let { raw ->
+                val merged = Backup.mergedSearches(phoneSearches, raw.split('\n'), RecentSearches.MAX)
+                p[Keys.recentSearches] = merged.joinToString("\n")
+                count++
+            }
+        }
+        return count
     }
 
     /** Closes the Saved › Favourites tip for good. */
