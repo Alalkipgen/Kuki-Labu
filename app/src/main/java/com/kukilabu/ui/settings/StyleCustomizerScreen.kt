@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -58,8 +59,11 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -93,6 +97,7 @@ import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppDialog
+import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.HymnNumberBadge
 import com.kukilabu.ui.components.HymnPanelRow
 import com.kukilabu.ui.components.rememberHymnNumberWidth
@@ -130,6 +135,9 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.Symbols
+
+/** The pager under the Customizer's tabs, for tests. */
+internal const val CUSTOMIZER_PAGER_TEST_TAG = "customizer_pager"
 
 private enum class CustomizerTab(val labelRes: Int) {
     SURFACE(R.string.customizer_tab_surface),
@@ -243,56 +251,72 @@ fun StyleCustomizerScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        // 4-Tab Segmented Switcher: Surface | Sliders | Icons | Lyrics
-        StyledSegmentedTrack(
-            options = CustomizerTab.entries,
-            selected = activeTab,
-            labelOf = { stringResource(it.labelRes) },
-            onSelect = { activeTab = it },
-            large = true,
-            modifier = Modifier.padding(horizontal = 14.dp),
-        )
-
-        Spacer(Modifier.height(10.dp))
-
-        // Scrollable Tab Controls, drawn in the draft theme so every sample
-        // and tile shows what Apply will give, like the preview above.
+        // The tabs and their pages, drawn in the draft theme so the track,
+        // every sample and every tile show what Apply will give, like the
+        // preview above. A swipe moves between tabs, the selected fill
+        // following the finger; each tab keeps its own scroll position.
+        val tabs = CustomizerTab.entries
+        val pagerState = rememberPagerState(initialPage = activeTab.ordinal) { tabs.size }
+        val tabScrolls = tabs.map { rememberScrollState() }
         CompositionLocalProvider(
             LocalAppStyle provides previewSpec,
             LocalUiVariants provides draft,
             LocalAppIcons provides appIconSetFor(draft.iconPack),
         ) {
             MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
-                Column(
+                StyledSegmentedTrack(
+                    options = tabs,
+                    selected = activeTab,
+                    labelOf = { stringResource(it.labelRes) },
+                    onSelect = { activeTab = it },
+                    large = true,
+                    position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
+                    modifier = Modifier.padding(horizontal = 14.dp),
+                )
+
+                Spacer(Modifier.height(10.dp))
+
+                CategoryPager(
+                    categories = tabs,
+                    selected = activeTab,
+                    onSelect = { activeTab = it },
+                    state = pagerState,
+                    key = { it.name },
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 14.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    when (activeTab) {
-                        CustomizerTab.SURFACE -> SurfaceTabContent(
-                            baseSpec = basePresetSpec,
-                            overrides = draft,
-                            onUpdate = ::updateDraft,
-                        )
-                        CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
-                            baseSpec = basePresetSpec,
-                            overrides = draft,
-                            onUpdate = ::updateDraft,
-                        )
-                        CustomizerTab.ICONS -> IconsTabContent(
-                            baseSpec = basePresetSpec,
-                            overrides = draft,
-                            onUpdate = ::updateDraft,
-                        )
-                        CustomizerTab.LYRICS -> LyricsTabContent(
-                            overrides = draft,
-                            onUpdate = ::updateDraft,
-                        )
+                        .testTag(CUSTOMIZER_PAGER_TEST_TAG),
+                ) { tab ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(tabScrolls[tab.ordinal])
+                            .padding(horizontal = 14.dp, vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        when (tab) {
+                            CustomizerTab.SURFACE -> SurfaceTabContent(
+                                baseSpec = basePresetSpec,
+                                overrides = draft,
+                                onUpdate = ::updateDraft,
+                            )
+                            CustomizerTab.SLIDERS -> SlidersAndLayoutTabContent(
+                                baseSpec = basePresetSpec,
+                                overrides = draft,
+                                onUpdate = ::updateDraft,
+                            )
+                            CustomizerTab.ICONS -> IconsTabContent(
+                                baseSpec = basePresetSpec,
+                                overrides = draft,
+                                onUpdate = ::updateDraft,
+                            )
+                            CustomizerTab.LYRICS -> LyricsTabContent(
+                                overrides = draft,
+                                onUpdate = ::updateDraft,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
                     }
-                    Spacer(Modifier.height(8.dp))
                 }
             }
         }
@@ -388,6 +412,20 @@ private fun LiveMiniPreviewCard(
             LocalAppIcons provides appIconSetFor(overrides.iconPack),
         ) {
             MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
+                // A mini book bar, so Bar / Pills and 48 / 40 dp show at once;
+                // only a picture, so TalkBack skips it.
+                val books = stringArrayResource(R.array.customizer_preview_books).toList()
+                var previewBook by remember { mutableStateOf(books.first()) }
+                StyledSegmentedTrack(
+                    options = books,
+                    selected = previewBook,
+                    labelOf = { it },
+                    onSelect = { previewBook = it },
+                    bookBar = true,
+                    modifier = Modifier
+                        .padding(bottom = 8.dp)
+                        .clearAndSetSemantics {},
+                )
                 // The number column the Library gives a book of hundreds of hymns.
                 val numberWidth = rememberHymnNumberWidth(PREVIEW_BOOK_SIZE)
                 HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = numberWidth, onClick = null)

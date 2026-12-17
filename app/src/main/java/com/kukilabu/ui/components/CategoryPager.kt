@@ -1,6 +1,7 @@
 package com.kukilabu.ui.components
 
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,7 +22,9 @@ import androidx.compose.ui.Modifier
  * (a drag let go short of a page hands the chips back as the page
  * springs back), and the chips and the page always agree. Each page scrolls vertically on its own:
  * the pager only takes a mostly-sideways drag. Only the page on screen
- * is composed, and its neighbour while a swipe is under way.
+ * is composed, and its neighbour while a swipe is under way. Pass a
+ * [state] to read the pager's position as it moves (a tab indicator
+ * that follows the finger).
  */
 @Composable
 fun <T> CategoryPager(
@@ -29,11 +32,12 @@ fun <T> CategoryPager(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    state: PagerState = rememberPagerState(initialPage = categories.indexOf(selected).coerceAtLeast(0)) { categories.size },
     key: (T) -> Any = { it ?: "all" },
     content: @Composable (T) -> Unit,
 ) {
     val selectedIndex = categories.indexOf(selected)
-    val pagerState = rememberPagerState(initialPage = selectedIndex.coerceAtLeast(0)) { categories.size }
+    val pagerState = state
     val reduceMotion = rememberReduceMotion()
     val currentCategories by rememberUpdatedState(categories)
     val currentSelected by rememberUpdatedState(selected)
