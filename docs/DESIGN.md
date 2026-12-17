@@ -134,7 +134,7 @@ right-to-left language the slides mirror.
   away, in the Library's order (D-67, D-84; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
-  all of it; sheets are opaque) as four white cards, each with an
+  all of it; sheets are opaque) as four cards (the style's card fill), each with an
   accent icon tile, a heading and its value at the end (D-154):
   **Text** ("19 sp · 1.5×": A− / slider / A+, the six reader sizes
   16 · 19 · 22 · 26 · 30 · 34 as one-tap chips, line spacing Tight ·
