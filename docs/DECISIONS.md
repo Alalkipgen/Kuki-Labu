@@ -2626,3 +2626,12 @@ docs/PLAN.md §2.
   addresses, the scope and the package; the policy page names the sync
   file and scope the code uses), `DriveAppFolderTest` (the account
   call asks for name, email and ID only), `tool/test_site.py`.
+- **D-150 (2026-12-18)** The lyrics open at 19 sp (step 1 of the six-step
+  reader scale) instead of 22 sp. At 22 sp a four-line stanza of a long
+  hymn filled most of a phone's screen and long lines wrapped often;
+  19 sp keeps a whole stanza and its chorus in view and reads like a
+  printed hymn book, and the reader can still go up to 34 sp (or a
+  custom size up to 40 sp). Only the default moves: the scale is
+  unchanged, and a step or custom size already chosen is kept, since it
+  is stored. Reset to default now gives 19 sp. `UserSettings.
+  DEFAULT_READER_TEXT_STEP`; test: `ReaderTextDefaultTest`.
