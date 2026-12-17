@@ -165,7 +165,16 @@ right-to-left language the slides mirror.
   (D-64). Only a line with chords gets the chord row; the others keep
   their plain spacing. The reader's own chords (kept on the phone)
   take the place of the book's, and Show chords names their key
-  (D-136). Bottom dock (72 dp,
+  (D-136). Aa offers Add chords (Edit chords once there are some),
+  which opens the chord editor full screen: an accent bar "Editing
+  chords · Done", each stanza labelled with its key, and every word a
+  48 dp button with its chord above it. A tap opens the palette for
+  that word — "Chord for “word”", a Key chip (any of 24 keys), the
+  key's seven chords, endings (7, m7, maj7, sus4, add9) and / bass for
+  the word's chord, the last four used, and Remove. The first key is
+  the sheet's, else the book's, else the sol-fa's ("Doh is B♭"), else
+  C. Every change is saved at once, so Done and Back only close, and
+  closing turns Show chords on (D-137). Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ⏮ · ▶ · ⏭ · ⛶, icons only
   (D-127): ⏮ / ⏭ open the adjacent **existing** hymn (the setlist's
   neighbours during a run) and TalkBack names its number, "Next hymn,

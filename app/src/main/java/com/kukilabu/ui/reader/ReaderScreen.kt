@@ -436,6 +436,7 @@ fun ReaderScreen(
     val snackbar = remember { SnackbarHostState() }
     var moreSheetOpen by remember { mutableStateOf(false) }
     var readingSheetOpen by remember { mutableStateOf(false) }
+    var chordEditorOpen by rememberSaveable(bookId, number) { mutableStateOf(false) }
     // What a theme picked in the Aa sheet reset, while its Undo shows there.
     var themeUndo by remember { mutableStateOf<Pair<PresetUndo, Long>?>(null) }
     var numberPadOpen by remember { mutableStateOf(false) }
@@ -1590,6 +1591,7 @@ fun ReaderScreen(
             },
             hasChords = chordHymn != null,
             onShowChords = { on -> container.write { container.settingsStore.setShowChords(on) } },
+            onEditChords = { chordEditorOpen = true },
             onRepeatChorus = { on -> container.write { container.settingsStore.setRepeatChorusFull(on) } },
             durationSec = durationSec,
             onDuration = setDuration,
@@ -1598,6 +1600,35 @@ fun ReaderScreen(
             onDismiss = {
                 readingSheetOpen = false
                 themeUndo = null
+            },
+        )
+    }
+
+    if (chordEditorOpen) {
+        val entryKey = EntryKey(bookId, number)
+        ChordEditor(
+            initial = remember(e) {
+                ownSheet?.let { ChordSheet.read(it, e.text.verses, e.text.chorus) }?.chords
+                    ?: bookChords ?: ChordSheet.blank(e.text.verses, e.text.chorus)
+            },
+            initialKey = remember(e) {
+                ownChords?.key ?: e.text.key?.takeIf(ChordPro::isKey) ?: ChordSheet.keyFromSolfa(e.text.solfa) ?: "C"
+            },
+            text = lyricText,
+            chordColor = lyricAccentColor,
+            onChange = { chordKey, chords ->
+                container.write {
+                    if (ChordSheet.hasChords(chords)) {
+                        container.repository.saveUserChords(entryKey, ChordSheet.write(chordKey, chords))
+                    } else {
+                        container.repository.removeUserChords(entryKey)
+                    }
+                }
+            },
+            onDone = {
+                chordEditorOpen = false
+                // Chords just written should show; turning them off stays a choice in Aa.
+                if (!settings.showChords) container.write { container.settingsStore.setShowChords(true) }
             },
         )
     }
