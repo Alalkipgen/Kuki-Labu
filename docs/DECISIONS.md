@@ -2246,3 +2246,21 @@ docs/PLAN.md §2.
   adds the table. Tests: `ChordSheetTest`, `UserDbMigrationTest`
   (3→4 keeps favourites and setlists, adds an empty table). The
   reader, the editor and sharing follow in their own changes.
+- **D-136 (2026-12-17)** The lyrics page shows the reader's own
+  chords, step 2 of the chords plan. Where a hymn has a `user_chords`
+  sheet that fits its words and holds at least one chord, it takes the
+  place of the book's chords (none yet) and the Show chords row names
+  its key; a sheet that no longer fits is ignored, never drawn over
+  the wrong words. A line gets a chord row only when it has a chord:
+  D-64 gave every line of a chorded stanza an empty row, which a
+  half-finished sheet (verse 1 only) would turn into gaps down the
+  page; the mockup keeps unchorded lines at their normal spacing. The
+  editor's palette is worked out here too: `domain/ChordPalette` gives
+  a key's seven chords spelt as the key spells them (B♭: Bb Cm Dm Eb F
+  Gm Adim; a minor key i ii° III iv v VI VII), the endings 7, m7,
+  maj7, sus4 and add9, and a bass note (C/E); a double sharp a rare
+  key would need falls back to the plain note. Tests:
+  `ChordPaletteTest` (twenty keys, every offered chord one the reader
+  can show), `ReaderChordsTest` (an unchorded line is plain text and
+  shorter; a saved sheet shows on the lyrics page and the chord is not
+  spoken).
