@@ -5,6 +5,7 @@ import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.CardStyleOverride
 import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.NavButtonStyle
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.applyVariantOverrides
@@ -19,7 +20,8 @@ import org.junit.Test
 /**
  * The lyrics page dock's own surfaces on every preset, accent and card
  * style: the Neo-Brutal dock is solid, and the side buttons (‹ n, n ›,
- * −10s, +10s) show an edge where their white fill meets a light dock.
+ * −10s, +10s) show an edge where their white fill meets a light dock,
+ * and their icon reads in every Next / Previous style.
  */
 class ReaderDockColorsTest {
     private fun everyTheme(): List<Pair<String, AppStyleSpec>> =
@@ -79,5 +81,45 @@ class ReaderDockColorsTest {
                 minOf(contrastRatio(painted, b), contrastRatio(painted, inside)) < 3f
             },
         )
+    }
+
+    @Test fun sideButtonIconsReadInEveryNavStyle() {
+        val failures = mutableListOf<String>()
+        var lowest = Float.MAX_VALUE
+        for ((name, s) in everyTheme()) for (dock in LyricsPlayerDockStyle.entries) for (nav in NavButtonStyle.entries) {
+            val backdrops = readerDockBackdrops(s, dock)
+            val look = sideButtonLook(s, backdrops, nav, s.colors.primary, s.colors.onSurface)
+            for (b in backdrops) {
+                val inside = look.fill?.compositeOver(b) ?: b
+                var ratio = contrastRatio(look.ink, inside)
+                if (nav == NavButtonStyle.ACCENT_RING) ratio = minOf(ratio, contrastRatio(look.edge!!, b))
+                lowest = minOf(lowest, ratio)
+                if (ratio < 3f) failures += "$name/$dock/$nav=%.2f".format(java.util.Locale.US, ratio)
+            }
+        }
+        println("DOCK_NAV_ICON failures=${failures.size} lowest=%.2f".format(java.util.Locale.US, lowest))
+        assertTrue("side button icon under 3:1: ${failures.take(20)}", failures.isEmpty())
+    }
+
+    @Test fun navStylesDrawWhatTheirNamesSay() {
+        val s = styleSpecFor(UiStyle.LIQUID_GLASS)
+        val backdrops = readerDockBackdrops(s, LyricsPlayerDockStyle.FLOATING_GLASS)
+        val accent = s.colors.primary
+        val ink = s.colors.onSurface
+        val soft = sideButtonLook(s, backdrops, NavButtonStyle.SOFT_DISC, accent, ink)
+        assertEquals("Soft Disc is the dock as it was", neighbourFill(s), soft.fill)
+        assertEquals(neighbourEdge(s, backdrops), soft.edge)
+        val ghost = sideButtonLook(s, backdrops, NavButtonStyle.GHOST, accent, ink)
+        assertNull(ghost.fill)
+        assertNull(ghost.edge)
+        assertTrue("Ghost's icon is larger", ghost.iconDp > soft.iconDp)
+        val squircle = sideButtonLook(s, backdrops, NavButtonStyle.TONAL_SQUIRCLE, accent, ink)
+        assertEquals(14, squircle.cornerDp)
+        assertEquals(accent.copy(alpha = NAV_TINT), squircle.fill)
+        // A pale accent can't ring the dock, so the ring takes the text colour.
+        val pale = androidx.compose.ui.graphics.Color(0xFFE0E7FF)
+        val ring = sideButtonLook(s, backdrops, NavButtonStyle.ACCENT_RING, pale, ink)
+        assertEquals(ink, ring.edge)
+        assertEquals(ink, ring.ink)
     }
 }
