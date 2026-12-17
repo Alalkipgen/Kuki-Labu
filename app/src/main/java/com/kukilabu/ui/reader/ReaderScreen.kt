@@ -568,7 +568,6 @@ fun ReaderScreen(
     val effectiveSizeSp = settings.effectiveReaderTextSizeSp(com.kukilabu.ui.theme.ReaderTextSizes)
     // The lyrics keep their Text & spacing size whatever the App text size.
     val textSize = lyricsSp(effectiveSizeSp)
-    val lineHeight = lyricsSp(effectiveSizeSp * com.kukilabu.ui.theme.ReaderLineHeights[settings.readerLineHeightStep])
     val chorusLabelText = stringResource(R.string.reader_chorus)
     val hymnShareText = remember(e) { com.kukilabu.domain.ShareText.hymn(e) }
     // Chords: the reader's own where they fit the words, else the book's,
@@ -882,7 +881,6 @@ fun ReaderScreen(
         lyricTextColor,
         lyricFontWeight,
     )
-    val firstLineHeight = with(LocalDensity.current) { lineHeight.toDp() }
     val verseGapSp = lyricsSp(effectiveSizeSp * 1.15f)
     val verseGap = with(LocalDensity.current) { verseGapSp.toDp() }
     // Repeats of the chorus the reader has opened from their folded pill.
@@ -1181,19 +1179,14 @@ fun ReaderScreen(
                                 }
                             } else if (readerLayout == ReaderLayoutVariant.CARDED) {
                                 // The default layout: a verse disc beside the first line.
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.Top,
-                                ) {
-                                    Box(
-                                        modifier = Modifier.height(firstLineHeight.coerceAtLeast(VerseBadgeSize)),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        VerseBadge(index + 1, lyricAccentColor, cardedBadgeInk)
-                                    }
-                                    Spacer(Modifier.width(VerseBadgeGap))
-                                    LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
-                                }
+                                CardedVerse(
+                                    number = index + 1,
+                                    lines = stanza,
+                                    text = lyricText,
+                                    accentColor = lyricAccentColor,
+                                    badgeInk = cardedBadgeInk,
+                                    chords = shownChords?.verses?.getOrNull(index),
+                                )
                             } else {
                                 // Verse Number Badge (omitted in Minimal Zen for ultra-clean feel, shown in others)
                                 if (readerLayout != ReaderLayoutVariant.MINIMAL_ZEN) {
