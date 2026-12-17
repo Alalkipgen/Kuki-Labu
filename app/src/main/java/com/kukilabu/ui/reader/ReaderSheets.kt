@@ -70,6 +70,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.ChordPalette
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.ui.components.UndoSnackbar
@@ -300,7 +301,7 @@ internal fun ReadingSheet(
                         FilterChipToggle(
                             Symbols.Piano,
                             if (chordKey != null) {
-                                stringResource(R.string.reader_chip_chords_key, chordKey)
+                                stringResource(R.string.reader_chip_chords_key, ChordPalette.display(chordKey))
                             } else {
                                 stringResource(R.string.reader_chip_chords)
                             },
@@ -356,22 +357,23 @@ internal fun ReadingSheet(
                     HintText(stringResource(R.string.reader_autoscroll_faster_short), Modifier.weight(1f))
                     HintText(stringResource(R.string.reader_autoscroll_slower_short))
                 }
-                // The start delay, for all hymns, in one line of small chips (they wrap when they must).
-                FlowRow(
-                    modifier = Modifier.padding(top = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                // The start delay, for all hymns: its label, then the chips sharing the rest of the line.
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(Modifier.heightIn(min = 48.dp).padding(end = 4.dp), verticalArrangement = Arrangement.Center) {
+                    Column(Modifier.padding(end = 10.dp)) {
                         Text(stringResource(R.string.settings_autoscroll_delay), style = AppType.supporting, color = MaterialTheme.colorScheme.onSurface)
                         HintText(stringResource(R.string.reader_all_hymns))
                     }
-                    DelayOptions.forEach { sec ->
-                        ChoiceChip(
-                            label = delayLabel(sec),
-                            selected = settings.autoScrollDelaySec == sec,
-                            modifier = Modifier.widthIn(min = 52.dp),
-                        ) { onDelay(sec) }
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        DelayOptions.forEach { sec ->
+                            ChoiceChip(
+                                label = delayLabel(sec),
+                                selected = settings.autoScrollDelaySec == sec,
+                                modifier = Modifier.weight(1f),
+                            ) { onDelay(sec) }
+                        }
                     }
                 }
                 val primary = MaterialTheme.colorScheme.primary
@@ -441,11 +443,15 @@ internal fun ReadingSheet(
 @Composable
 private fun SheetCard(icon: ImageVector, title: String, value: String?, content: @Composable ColumnScope.() -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
+    val style = LocalAppStyle.current
+    // The style's own card fill and outline, so a card stands out on the sheet in every theme.
+    val shape = styleCardShape(style, 20.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .clip(shape)
+            .background(style.cardBg)
+            .then(if (style.cardBorderWidth > 0.dp) Modifier.border(style.cardBorderWidth, style.cardBorder, shape) else Modifier)
             .padding(14.dp),
     ) {
         Row(Modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -677,6 +683,7 @@ private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
         Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(12.dp))
         Text(text = label, style = AppType.rowTitleStrong, color = primary, modifier = Modifier.weight(1f))
+        Icon(LocalAppIcons.current.chevronRight, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
     }
 }
 
