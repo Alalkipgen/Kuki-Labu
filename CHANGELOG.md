@@ -13,6 +13,14 @@ Rename this section to the next version before tagging; the release
 workflow refuses any other top section.
 
 ### Added
+- **Sync with Google Drive (optional):** Settings › Sync › Sign in with
+  Google keeps your favourites, setlists, your own chords and per-hymn
+  auto-scroll times the same on all your phones, in a hidden app folder
+  of your own Google Drive (the app sees nothing else there). It syncs
+  by itself when you leave or open the app, daily, or with Sync now;
+  ⋮ › Sign out stops it, and Delete cloud backup removes the copy from
+  Drive and stops your other phones. Needs Google Play services; the
+  app works fully without it.
 - **Backup:** Settings › Backup › Save a backup puts your favourites,
   history, setlists, your own chords and your settings in one file,
   wherever you choose (phone, Drive, a USB stick). Restore a backup on

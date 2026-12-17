@@ -99,9 +99,11 @@ class SettingsScreenTest {
         try {
             runBlocking { store.setAppTextScalePercent(100) }
             openSettings()
-            val spacing = composeRule.onNodeWithText(TEXT_SPACING).fetchSemanticsNode().boundsInRoot
-            val appText = composeRule.onNodeWithText(APP_TEXT_SIZE).fetchSemanticsNode().boundsInRoot
-            assertTrue(spacing.top < appText.top)
+            // Unclipped: with the Account card above, both rows can start below the screen's edge,
+            // where clipped bounds flatten them to the same top.
+            val spacing = composeRule.onNodeWithText(TEXT_SPACING).getUnclippedBoundsInRoot().top
+            val appText = composeRule.onNodeWithText(APP_TEXT_SIZE).getUnclippedBoundsInRoot().top
+            assertTrue("Text & spacing at $spacing, App text size at $appText", spacing < appText)
             composeRule.onNodeWithText(APP_TEXT_SIZE).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(APP_TEXT_LARGEST) and isSelectable(), TIMEOUT_MS)
             composeRule.onNode(hasText(APP_TEXT_LARGEST) and isSelectable()).performClick()
@@ -218,11 +220,11 @@ class SettingsScreenTest {
     @Test
     fun customizeThemeRowSitsUnderThemeAndOpensTheCustomizer() {
         openSettings()
-        val theme = composeRule.onNodeWithText(THEME).fetchSemanticsNode().boundsInRoot
-        val customize = composeRule.onNodeWithText(CUSTOMIZE_THEME).fetchSemanticsNode().boundsInRoot
-        val font = composeRule.onNodeWithText(FONT).fetchSemanticsNode().boundsInRoot
-        // Appearance reads Theme → Customize theme → Font.
-        assertTrue(theme.top < customize.top && customize.top < font.top)
+        val theme = composeRule.onNodeWithText(THEME).getUnclippedBoundsInRoot().top
+        val customize = composeRule.onNodeWithText(CUSTOMIZE_THEME).getUnclippedBoundsInRoot().top
+        val font = composeRule.onNodeWithText(FONT).getUnclippedBoundsInRoot().top
+        // Appearance reads Theme → Customize theme → Font (unclipped: rows below the edge compare too).
+        assertTrue("Theme at $theme, Customize at $customize, Font at $font", theme < customize && customize < font)
 
         composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
         composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
@@ -363,11 +365,11 @@ class SettingsScreenTest {
         val before = settingsNow().hapticsEnabled
         try {
             openSettings()
-            val font = composeRule.onNodeWithText(FONT).fetchSemanticsNode().boundsInRoot
-            val haptics = composeRule.onNodeWithText(HAPTICS).fetchSemanticsNode().boundsInRoot
-            val reading = composeRule.onNodeWithText(READING_GROUP).fetchSemanticsNode().boundsInRoot
-            // Appearance ends Font → Haptic feedback, then the Reading group.
-            assertTrue(font.top < haptics.top && haptics.top < reading.top)
+            val font = composeRule.onNodeWithText(FONT).getUnclippedBoundsInRoot().top
+            val haptics = composeRule.onNodeWithText(HAPTICS).getUnclippedBoundsInRoot().top
+            val reading = composeRule.onNodeWithText(READING_GROUP).getUnclippedBoundsInRoot().top
+            // Appearance ends Font → Haptic feedback, then the Reading group (unclipped, as above).
+            assertTrue("Font at $font, Haptics at $haptics, Reading at $reading", font < haptics && haptics < reading)
 
             composeRule.onNodeWithText(HAPTICS).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntil(TIMEOUT_MS) { settingsNow().hapticsEnabled == !before }
