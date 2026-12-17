@@ -5,7 +5,6 @@ import androidx.compose.material.icons.filled.CollectionsBookmark
 import androidx.compose.material.icons.sharp.Bookmark
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -34,7 +33,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DisplaySettings
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FindInPage
 import androidx.compose.material.icons.filled.Fullscreen
@@ -45,7 +43,6 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.SavedSearch
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material.icons.filled.SwapVert
@@ -69,20 +66,14 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.Tag
 import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.sharp.Check
 import androidx.compose.material.icons.sharp.ChevronRight
 import androidx.compose.material.icons.sharp.Fullscreen
@@ -126,6 +117,11 @@ data class AppIconSet(
     val share: ImageVector,
     val check: ImageVector,
     val tune: ImageVector,
+    /** The tab icons while their tab is selected; a pack without a filled twin repeats the icon. */
+    val librarySelected: ImageVector = library,
+    val searchSelected: ImageVector = search,
+    val savedSelected: ImageVector = saved,
+    val settingsSelected: ImageVector = settings,
 )
 
 /**
@@ -133,29 +129,33 @@ data class AppIconSet(
  * a pack immediately transforms navigation, cards, and action bars across all 20 UI styles.
  */
 fun appIconSetFor(pack: IconPackVariant): AppIconSet = when (pack) {
-    // 1. Music Studio (Default classic rounded music icons)
+    // 1. Music Studio (default): Material Symbols Rounded, filled when selected
     IconPackVariant.ROUNDED -> AppIconSet(
-        library = Icons.Rounded.LibraryMusic,
-        search = Icons.Rounded.Search,
-        favourites = Icons.Rounded.Favorite,
-        favouriteBorder = Icons.Rounded.FavoriteBorder,
-        saved = Icons.Rounded.Bookmark,
-        settings = Icons.Rounded.Settings,
-        arrowBack = Icons.AutoMirrored.Rounded.ArrowBack,
-        arrowForward = Icons.AutoMirrored.Rounded.ArrowForward,
-        chevronRight = Icons.Rounded.ChevronRight,
-        sort = Icons.Rounded.SwapVert,
-        jumpTag = Icons.Rounded.Tag,
-        setlists = Icons.AutoMirrored.Rounded.QueueMusic,
-        playlistAdd = Icons.AutoMirrored.Rounded.PlaylistAdd,
-        history = Icons.Rounded.History,
-        musicNote = Icons.Rounded.MusicNote,
-        timer = Icons.Rounded.Timer,
-        fullscreen = Icons.Rounded.Fullscreen,
-        fullscreenExit = Icons.Rounded.FullscreenExit,
-        share = Icons.Rounded.Share,
-        check = Icons.Rounded.Check,
-        tune = Icons.Rounded.Tune,
+        library = Symbols.MenuBook,
+        search = Symbols.Search,
+        favourites = Symbols.FavoriteFilled,
+        favouriteBorder = Symbols.Favorite,
+        saved = Symbols.Bookmark,
+        settings = Symbols.Settings,
+        arrowBack = Symbols.ArrowBack,
+        arrowForward = Symbols.ArrowForward,
+        chevronRight = Symbols.ChevronRight,
+        sort = Symbols.SwapVert,
+        jumpTag = Symbols.Tag,
+        setlists = Symbols.QueueMusic,
+        playlistAdd = Symbols.PlaylistAdd,
+        history = Symbols.History,
+        musicNote = Symbols.MusicNote,
+        timer = Symbols.Timer,
+        fullscreen = Symbols.Fullscreen,
+        fullscreenExit = Symbols.FullscreenExit,
+        share = Symbols.Share,
+        check = Symbols.Check,
+        tune = Symbols.Tune,
+        librarySelected = Symbols.MenuBookFilled,
+        searchSelected = Symbols.SearchFilled,
+        savedSelected = Symbols.BookmarkFilled,
+        settingsSelected = Symbols.SettingsFilled,
     )
 
     // 2. Minimal Line (Open book, lined search, hollow heart, clean sliders)

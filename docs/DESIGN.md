@@ -431,6 +431,15 @@ A token change that misses a floor fails the build — there is no
 excuse for asserting contrast without measuring it, as a code comment
 once did.
 
+**Icons.** The default pack (Music Studio) draws Material Symbols
+Rounded at weight 400 and optical size 24, kept as vectors in
+`Symbols.kt` (written by `tool/material_symbols.py`; no icon font, no
+network). Icons are outlined; the filled twin marks a state that is
+on: the selected bottom tab, a saved heart and the play controls. The
+Library tab is an open book (`menu_book`). Arrows, back, Backspace,
+the queue and Open in new mirror in right-to-left layouts. The other
+five packs keep their own families (D-125).
+
 **Icon and splash.** The logo is the owner-supplied open book with a
 music note: colourful pages and a white note on deep indigo
 (`#2B3A9E` → `#2A1F7A` → `#3B1660`, chosen by the owner from five
