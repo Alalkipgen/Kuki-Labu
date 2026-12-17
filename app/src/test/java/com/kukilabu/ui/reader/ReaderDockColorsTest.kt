@@ -1,6 +1,7 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.CardStyleOverride
@@ -92,7 +93,6 @@ class ReaderDockColorsTest {
             for (b in backdrops) {
                 val inside = look.fill?.compositeOver(b) ?: b
                 var ratio = contrastRatio(look.ink, inside)
-                if (nav == NavButtonStyle.ACCENT_RING) ratio = minOf(ratio, contrastRatio(look.edge!!, b))
                 lowest = minOf(lowest, ratio)
                 if (ratio < 3f) failures += "$name/$dock/$nav=%.2f".format(java.util.Locale.US, ratio)
             }
@@ -106,20 +106,33 @@ class ReaderDockColorsTest {
         val backdrops = readerDockBackdrops(s, LyricsPlayerDockStyle.FLOATING_GLASS)
         val accent = s.colors.primary
         val ink = s.colors.onSurface
+        assertEquals(listOf("Soft Disc", "Glyph", "Squircle", "Connected"), NavButtonStyle.entries.map { it.label })
         val soft = sideButtonLook(s, backdrops, NavButtonStyle.SOFT_DISC, accent, ink)
         assertEquals("Soft Disc is the dock as it was", neighbourFill(s), soft.fill)
         assertEquals(neighbourEdge(s, backdrops), soft.edge)
-        val ghost = sideButtonLook(s, backdrops, NavButtonStyle.GHOST, accent, ink)
-        assertNull(ghost.fill)
-        assertNull(ghost.edge)
-        assertTrue("Ghost's icon is larger", ghost.iconDp > soft.iconDp)
+        val glyph = sideButtonLook(s, backdrops, NavButtonStyle.GHOST, accent, ink)
+        assertNull(glyph.fill)
+        assertNull(glyph.edge)
+        assertTrue("Glyph draws the bare double triangles, larger", glyph.glyph && glyph.iconDp > soft.iconDp)
+        assertEquals(ink, glyph.ink)
+        // Squircle: a solid deep-navy squircle of the accent, the icon white on it.
         val squircle = sideButtonLook(s, backdrops, NavButtonStyle.TONAL_SQUIRCLE, accent, ink)
-        assertEquals(14, squircle.cornerDp)
-        assertEquals(accent.copy(alpha = NAV_TINT), squircle.fill)
-        // A pale accent can't ring the dock, so the ring takes the text colour.
+        assertEquals(16, squircle.cornerDp)
+        assertEquals(squircleFill(accent), squircle.fill)
+        assertEquals(1f, squircle.fill!!.alpha)
+        assertEquals(androidx.compose.ui.graphics.Color.White, squircle.ink)
+        assertTrue("navy, darker than the accent", squircle.fill!!.luminance() < accent.luminance())
+        // A pale accent's squircle goes further toward navy, so its white icon still reads.
         val pale = androidx.compose.ui.graphics.Color(0xFFE0E7FF)
-        val ring = sideButtonLook(s, backdrops, NavButtonStyle.ACCENT_RING, pale, ink)
-        assertEquals(ink, ring.edge)
-        assertEquals(ink, ring.ink)
+        val paleSquircle = sideButtonLook(s, backdrops, NavButtonStyle.TONAL_SQUIRCLE, pale, ink)
+        assertEquals(androidx.compose.ui.graphics.Color.White, paleSquircle.ink)
+        assertTrue(contrastRatio(paleSquircle.ink, paleSquircle.fill!!) >= 4.5f)
+        // Connected: segments in the accent's tint joined to ▶; a pale accent gives way to the text colour.
+        val connected = sideButtonLook(s, backdrops, NavButtonStyle.ACCENT_RING, accent, ink)
+        assertTrue(connected.connected)
+        assertEquals(accent.copy(alpha = NAV_TINT), connected.fill)
+        assertEquals(CONNECTED_OUTER_DP, connected.cornerDp)
+        val paleConnected = sideButtonLook(s, backdrops, NavButtonStyle.ACCENT_RING, pale, ink)
+        assertEquals(ink, paleConnected.ink)
     }
 }

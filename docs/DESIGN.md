@@ -201,8 +201,13 @@ right-to-left language the slides mirror.
   neighbours during a run) and TalkBack names its number, "Next hymn,
   3"; ▶ is a 56 dp circle (a squircle in Squircle Studio) and the side
   buttons 48 dp. Customize › Lyrics picks the side buttons' look apart
-  from the dock (Next / Previous: Soft Disc, the default; Ghost, a
-  28 dp icon alone; Accent Ring; Tonal Squircle, the accent's tint) —
+  from the dock (Next / Previous, D-153: Soft Disc, the default, the
+  white disc; Glyph, bare rounded double triangles ◀◀ ▶▶ at 34 dp in
+  the text colour, no bar or box; Squircle, a solid deep-navy squircle
+  of the accent, 16 dp corners, the icon white; Connected, ⏮ ▶ ⏭ as one
+  group 4 dp apart, the side segments in the accent's tint with round
+  outer and 8 dp inner corners, a pressed side widening outward by
+  8 dp; the Customizer's tiles show ⏮ · ▶ · ⏭ in each) —
   it holds for − and + during a run too, and a side button with
   nothing that way dims to 40 % — and ▶ / ❚❚ and ■ share one look
   (Play / Pause / Stop), ■ at 48 dp (D-133). The four dock styles

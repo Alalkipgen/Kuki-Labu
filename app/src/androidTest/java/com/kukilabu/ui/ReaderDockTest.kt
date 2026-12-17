@@ -182,6 +182,28 @@ class ReaderDockTest {
     }
 
     @Test
+    fun connectedJoinsPreviousPlayAndNext() {
+        var nav by mutableStateOf(NavButtonStyle.ACCENT_RING)
+        showPausedDock(nav = { nav }, width = { ORDINARY_SCREEN })
+        fun gaps(): Pair<Float, Float> {
+            val prev = composeRule.onNodeWithContentDescription(PREV_NONE).fetchSemanticsNode().boundsInRoot
+            val play = composeRule.onNodeWithContentDescription(RESUME).fetchSemanticsNode().boundsInRoot
+            val next = composeRule.onNodeWithContentDescription(NEXT).fetchSemanticsNode().boundsInRoot
+            return (play.left - prev.right) to (next.left - play.right)
+        }
+        composeRule.waitForIdle()
+        val four = with(composeRule.density) { 4.dp.toPx() }
+        val (before, after) = gaps()
+        // One group: 4 dp between ⏮ ▶ ⏭.
+        assertEquals(four, before, 1.5f)
+        assertEquals(four, after, 1.5f)
+        // The other styles spread the three across the dock.
+        nav = NavButtonStyle.SOFT_DISC
+        composeRule.waitForIdle()
+        assertTrue("Soft Disc spreads the buttons", gaps().first > four * 2)
+    }
+
+    @Test
     fun everyDockStyleKeepsItsButtonsAndSplitPodsAreOneHeight() {
         var dock by mutableStateOf(LyricsPlayerDockStyle.FLOATING_GLASS)
         var width by mutableStateOf(NARROW_SCREEN)

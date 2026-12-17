@@ -188,13 +188,16 @@ enum class PlayButtonStyle(val label: String) {
     NEON_VINYL("Neon Vinyl"),
 }
 
-/** How the lyrics dock draws ⏮ and ⏭ (and − / + while auto-scroll runs). */
+/**
+ * How the lyrics dock draws ⏮ and ⏭ (and − / + while auto-scroll runs).
+ * The names are the saved values; the labels are what the Customizer shows.
+ */
 @Serializable
 enum class NavButtonStyle(val label: String) {
     SOFT_DISC("Soft Disc"),
-    GHOST("Ghost"),
-    ACCENT_RING("Accent Ring"),
-    TONAL_SQUIRCLE("Tonal Squircle"),
+    GHOST("Glyph"),
+    TONAL_SQUIRCLE("Squircle"),
+    ACCENT_RING("Connected"),
 }
 
 @Serializable

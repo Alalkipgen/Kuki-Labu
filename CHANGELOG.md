@@ -182,8 +182,9 @@ workflow refuses any other top section.
   Neo-Brutal shows progress as a bold bar along its top; Frameless has
   no dividing line, so the words fade out under the buttons.
 - **Lyrics dock buttons:** Customize › Lyrics has a new Next / Previous
-  style for the dock's side buttons (Soft Disc, Ghost, Accent Ring or
-  Tonal Squircle; also used for − and + during auto-scroll), and the
+  style for the dock's side buttons (Soft Disc; Glyph, bare ◀◀ ▶▶;
+  Squircle, solid navy; or Connected, ⏮ ▶ ⏭ joined as one group; also
+  used for − and + during auto-scroll), and the
   play button card is now Play / Pause / Stop: Stop takes the play
   button's look.
 - **Icon packs:** all six packs now draw the same rounded icon style

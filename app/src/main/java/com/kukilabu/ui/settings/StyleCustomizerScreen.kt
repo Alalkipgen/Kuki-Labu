@@ -101,7 +101,10 @@ import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
+import com.kukilabu.ui.reader.GlyphNext
+import com.kukilabu.ui.reader.GlyphPrevious
 import com.kukilabu.ui.reader.LyricsHeaderPicker
+import com.kukilabu.ui.reader.NavSide
 import com.kukilabu.ui.reader.SideLook
 import com.kukilabu.ui.reader.TopBarNumber
 import com.kukilabu.ui.reader.sideButtonLook
@@ -1445,19 +1448,19 @@ private fun LyricsTabContent(
                         val look = remember(style, option, primary, ink) {
                             sideButtonLook(style, listOf(style.canvasBg), option, primary, ink)
                         }
+                        // ⏮ · ▶ · ⏭ as the dock shows them; Connected joins the three.
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(44.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(style.canvasBg),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                            horizontalArrangement = Arrangement.spacedBy(if (look.connected) 2.dp else 8.dp, Alignment.CenterHorizontally),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            NavPreviewButton(Symbols.SkipPreviousFilled, look, dimmed = false)
-                            NavPreviewButton(Symbols.SkipNextFilled, look, dimmed = false)
-                            // As it shows with no hymn that way.
-                            NavPreviewButton(Symbols.SkipNextFilled, look, dimmed = true)
+                            NavPreviewButton(Symbols.SkipPreviousFilled, look, NavSide.START)
+                            NavPreviewPlay(primary, connected = look.connected)
+                            NavPreviewButton(Symbols.SkipNextFilled, look, NavSide.END)
                         }
                     }
                 }
@@ -1830,20 +1833,43 @@ private fun PlayStylePreview(option: PlayButtonStyle, icon: ImageVector, size: D
     }
 }
 
-/** A Next / Previous tile's button at preview size in [look]; [dimmed] as with no hymn that way. */
+/** A Next / Previous tile's ⏮ or ⏭ at preview size in [look], on [side] of ▶. */
 @Composable
-private fun NavPreviewButton(icon: ImageVector, look: SideLook, dimmed: Boolean) {
-    val shape = look.cornerDp?.let { RoundedCornerShape((it / 2).dp) } ?: CircleShape
+private fun NavPreviewButton(icon: ImageVector, look: SideLook, side: NavSide) {
+    val shape = when {
+        look.connected && side == NavSide.START -> RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp, topEnd = 4.dp, bottomEnd = 4.dp)
+        look.connected -> RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 12.dp, bottomEnd = 12.dp)
+        else -> look.cornerDp?.let { RoundedCornerShape((it / 2).dp) } ?: CircleShape
+    }
+    val glyph = when {
+        !look.glyph -> icon
+        side == NavSide.START -> GlyphPrevious
+        else -> GlyphNext
+    }
     Box(
         modifier = Modifier
-            .size(28.dp)
-            .alpha(if (dimmed) 0.4f else 1f)
+            .size(if (look.glyph) 22.dp else 26.dp)
             .clip(shape)
             .then(look.fill?.let { Modifier.background(it) } ?: Modifier)
-            .then(look.edge?.let { Modifier.border(1.25.dp, it, shape) } ?: Modifier),
+            .then(look.edge?.let { Modifier.border(1.dp, it, shape) } ?: Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, null, tint = look.ink, modifier = Modifier.size((look.iconDp * 0.6f).dp))
+        Icon(glyph, null, tint = look.ink, modifier = Modifier.size(if (look.glyph) 20.dp else 15.dp))
+    }
+}
+
+/** The tile's small ▶ between ⏮ and ⏭: a disc, or a rounded square in a Connected group. */
+@Composable
+private fun NavPreviewPlay(accent: Color, connected: Boolean) {
+    val shape = if (connected) RoundedCornerShape(6.dp) else CircleShape
+    Box(
+        modifier = Modifier
+            .size(width = if (connected) 28.dp else 26.dp, height = 26.dp)
+            .clip(shape)
+            .background(accent),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Symbols.PlayArrowFilled, null, tint = Color.White, modifier = Modifier.size(15.dp))
     }
 }
 
