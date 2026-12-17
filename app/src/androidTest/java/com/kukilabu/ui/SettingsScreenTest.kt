@@ -379,6 +379,26 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun showChordsSwitchSitsUnderShowSolfaAndSaves() {
+        val before = settingsNow().showChords
+        try {
+            openSettings()
+            // Both tops at one scroll position (unclipped, so the dock does not matter).
+            val solfa = composeRule.onNodeWithText(SHOW_SOLFA).getUnclippedBoundsInRoot().top
+            val chords = composeRule.onNodeWithText(SHOW_CHORDS).getUnclippedBoundsInRoot().top
+            // Reading ends Show sol-fa → Show chords: the same setting as the lyrics page's Aa sheet.
+            assertTrue("Show sol-fa at $solfa, Show chords at $chords", solfa < chords)
+
+            composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().showChords == !before }
+            composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().showChords == before }
+        } finally {
+            runBlocking { container.settingsStore.setShowChords(before) }
+        }
+    }
+
+    @Test
     fun resetRowIsTheTitleAloneAtTheRowsHeight() {
         openSettings()
         val about = composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule)
@@ -492,6 +512,8 @@ class SettingsScreenTest {
         const val KEEP_EDITING = "Keep editing"
         const val DISCARD = "Discard"
         const val TEXT_SPACING = "Text & spacing"
+        const val SHOW_SOLFA = "Show sol-fa"
+        const val SHOW_CHORDS = "Show chords"
         const val APP_TEXT_SIZE = "App text size"
         const val APP_TEXT_LARGEST = "130%"
         const val LINE_SPACING = "Line spacing"

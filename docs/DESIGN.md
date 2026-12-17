@@ -316,7 +316,8 @@ right-to-left language the slides mirror.
   lyrics keeping their own size, D-114; Auto-scroll → sheet: default duration −/m:ss/+ over a
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen
-  on; Show sol-fa), App (Check for updates → App updates sheet ·
+  on; Show sol-fa; Show chords, the same switch as the lyrics page's
+  Aa sheet), App (Check for updates → App updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
   a note on where the hymn texts come from (KBC's printed church
   hymnbooks, scanned, read by OCR and checked by hand; D-131), then

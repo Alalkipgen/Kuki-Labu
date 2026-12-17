@@ -101,6 +101,7 @@
     <string name="settings_line_spacing_value">%1$s×</string>
     <string name="settings_keep_screen_on">Keep screen on</string>
     <string name="settings_show_solfa">Show sol-fa</string>
+    <string name="settings_show_chords">Show chords</string>
     <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_autoscroll_delay">Start delay</string>
     <string name="settings_delay_seconds">%1$ds</string>
