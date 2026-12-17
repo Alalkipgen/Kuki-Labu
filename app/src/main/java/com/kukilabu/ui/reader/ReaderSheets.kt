@@ -185,6 +185,8 @@ internal fun ReadingSheet(
     /** The hymn's key, shown in the Show chords row when there is one. */
     chordKey: String?,
     onShowChords: (Boolean) -> Unit,
+    /** Opens the chord editor (Add chords, or Edit chords when the hymn has some). */
+    onEditChords: () -> Unit,
     onDuration: (Int) -> Unit,
     onResetDuration: () -> Unit,
     onDelay: (Int) -> Unit,
@@ -213,7 +215,7 @@ internal fun ReadingSheet(
         title = stringResource(R.string.reader_sheet_reading),
         onDismiss = onDismiss,
         skipPartiallyExpanded = false,
-    ) {
+    ) { close ->
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -363,6 +365,10 @@ internal fun ReadingSheet(
                     onChange = onShowChords,
                 )
             }
+            LinkRow(
+                icon = if (hasChords) Symbols.Edit else Symbols.Piano,
+                label = stringResource(if (hasChords) R.string.reader_edit_chords else R.string.reader_add_chords),
+            ) { close(onEditChords) }
             ToggleRow(
                 icon = Symbols.Repeat,
                 label = stringResource(R.string.reader_repeat_chorus),
@@ -570,6 +576,25 @@ private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChan
             modifier = Modifier.weight(1f),
         )
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+/** A row that opens something, its label in the accent: Add chords, Edit chords. */
+@Composable
+private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 52.dp)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(12.dp))
+        Text(text = label, style = AppType.rowTitleStrong, color = primary, modifier = Modifier.weight(1f))
     }
 }
 

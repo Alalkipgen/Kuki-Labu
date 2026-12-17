@@ -79,4 +79,35 @@ class ChordSheetTest {
         assertEquals("Amen[Em]", ChordSheet.lineText(ChordPro.parse("Amen[Em]")!!))
         assertEquals("[G][D]Amen", ChordSheet.lineText(ChordPro.parse("[G][D]Amen")!!))
     }
+
+    @Test
+    fun wordsOwnTheChordsInsideThemAndAtTheLineEnd() {
+        val words = ChordSheet.words("Vo Pathen  chungnung")
+        assertEquals(listOf("Vo", "Pathen", "chungnung"), words.map { it.text })
+        assertEquals(listOf(0, 3, 11), words.map { it.at })
+        // A word's span runs up to the next word; the last one past the end.
+        assertEquals(3 until 11, words[1].span)
+        assertEquals(11 until 21, words[2].span)
+        val line = ChordPro.parse("Vo Pa[G]then chungnung[Em]")!!
+        assertEquals("G", ChordSheet.chordOver(line, words[1]))
+        assertEquals("Em", ChordSheet.chordOver(line, words[2]))
+        assertNull(ChordSheet.chordOver(line, words[0]))
+        assertTrue(ChordSheet.words("").isEmpty())
+    }
+
+    @Test
+    fun withChordPutsOneChordAtTheWordsStartOrTakesItOff() {
+        val chorded = ChordSheet.withChord(ChordSheet.blank(verses, chorus), 0, 0, ChordSheet.words(verses[0][0])[2], "Eb")
+        assertEquals("Vo Pathen [Eb]chungnung pen", ChordSheet.lineText(chorded.verses[0][0]))
+        // Another chord on the same word replaces it, mid-word ones too.
+        val line = ChordPro.parse("Vo Pathen chung[G]nung pen")!!
+        val one = ChordPro.Hymn(listOf(listOf(line)), null)
+        val word = ChordSheet.words(line.text)[2]
+        assertEquals("Vo Pathen [Eb7]chungnung pen", ChordSheet.lineText(ChordSheet.withChord(one, 0, 0, word, "Eb7").verses[0][0]))
+        assertEquals("Vo Pathen chungnung pen", ChordSheet.lineText(ChordSheet.withChord(one, 0, 0, word, null).verses[0][0]))
+        // The chorus is verse −1; other lines are untouched.
+        val sung = ChordSheet.withChord(ChordSheet.blank(verses, chorus), -1, 1, ChordSheet.words(chorus[1])[0], "Bb")
+        assertEquals("[Bb]Pathen.", ChordSheet.lineText(sung.chorus!![1]))
+        assertFalse(ChordSheet.hasChords(sung.copy(chorus = null)))
+    }
 }

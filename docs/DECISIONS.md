@@ -2264,3 +2264,22 @@ docs/PLAN.md §2.
   can show), `ReaderChordsTest` (an unchorded line is plain text and
   shorter; a saved sheet shows on the lyrics page and the chord is not
   spoken).
+- **D-137 (2026-12-17)** Readers write chords in a chord editor, step
+  3 of the chords plan, after the owner's mockup. Aa gets Add chords
+  (Edit chords when the hymn has some); it opens a full-screen page of
+  the verses and chorus where each word is a button and its chord sits
+  above it. A tap opens a palette sheet for that word: the key's seven
+  chords (`ChordPalette`), endings and a bass note for the chord the
+  word has, the last four chords used and Remove; the Key chip changes
+  the key the palette offers and the sheet records. A chord belongs to
+  a word: it goes at the word's first letter and replaces any chord
+  inside the word (an imported mid-word chord included), which keeps
+  the editor to one tap per chord; the reader still shows chords
+  anywhere in a line. Each change is saved at once (a sheet with no
+  chord left is deleted), so there is no unsaved state and Back never
+  asks; closing turns Show chords on, since the reader just wrote
+  them. A chord tap closes the palette (the common case is one chord
+  per word); an ending applies to the word's chord. Tests:
+  `ChordSheetTest` (words own the chords inside them; one chord per
+  word, the chorus too), `ChordEditorTest` (a word takes Eb in B♭,
+  then Eb7, then loses it; each change is handed back; Done closes).
