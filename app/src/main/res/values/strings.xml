@@ -396,6 +396,15 @@
     <string name="chords_remove">Remove</string>
     <string name="chords_word_with">%1$s, chord %2$s</string>
     <string name="chords_word_none">%1$s, no chord</string>
+    <string name="chords_key_title">Key</string>
+    <string name="chords_major">Major</string>
+    <string name="chords_minor">Minor</string>
+    <string name="chords_key_major">%1$s major</string>
+    <string name="chords_key_minor">%1$s minor</string>
+    <string name="chords_in_named_key">Chords in %1$s</string>
+    <string name="chords_add_to">Add to %1$s</string>
+    <string name="chords_none">None</string>
+    <string name="chords_tap_saves">A tap saves the chord</string>
     <string name="reader_share_chords">Share chords (.cho)</string>
     <string name="reader_import_chords">Import chords (.cho)</string>
     <string name="chords_imported">Chords imported</string>

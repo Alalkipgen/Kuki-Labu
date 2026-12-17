@@ -2652,3 +2652,24 @@ docs/PLAN.md §2.
   numbers are unchanged. Tests: `ChordSpacingTest` (disc within 2 dp
   of the first line's words with chords on and off; the chorded line's
   height and the 0.55 em after it), `ReaderChordsTest`.
+- **D-152 (2026-12-18)** The chord editor names the key once and shows
+  where chords can go. Every stanza header repeated "· Key G", and the
+  key was a 24-row menu in the palette; a word without a chord looked
+  like plain text, so it was not clear that it could be tapped. Now the
+  editor's bar holds the one Key chip; unchorded words show a faint "+"
+  over a dotted underline and the edited word is a solid accent pill.
+  The palette opens with a card of the word and its chord (and a Key
+  chip), the key's chords in a 4 × 2 grid with Roman numerals and a
+  None cell (`ChordPalette.numerals`), "Add to G" for endings and
+  / bass, Recent as outlined chips, and Remove. The Key sheet replaces
+  the menu: Major / Minor (the book bar's segmented track), twelve
+  keys in a 4 × 3 grid with their signatures (`ChordPalette.signature`,
+  counted from the key's own scale; names printed with ♯ and ♭,
+  `ChordPalette.display`), and the key's first six chords; a tap sets
+  the key and closes it, over the palette when opened from there.
+  Changing the key still only names it — chords are not transposed. A
+  Key chip in the lyrics page's top bar was left out: from there it
+  could only rename the key, which would mislabel the chords. Tests:
+  `ChordPaletteTest` (numerals, signatures of all twelve major keys,
+  display), `ChordEditorTest` (the Key sheet sets major and minor keys
+  and the palette follows; None).
