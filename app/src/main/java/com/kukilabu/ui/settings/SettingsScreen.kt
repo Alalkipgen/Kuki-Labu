@@ -260,6 +260,13 @@ fun SettingsScreen(
                         checked = settings.showSolfa,
                         onCheckedChange = { on -> container.write { store.setShowSolfa(on) } },
                     )
+                    RowDivider()
+                    ToggleRow(
+                        icon = Symbols.Piano,
+                        title = stringResource(R.string.settings_show_chords),
+                        checked = settings.showChords,
+                        onCheckedChange = { on -> container.write { store.setShowChords(on) } },
+                    )
                 }
 
                 GroupLabel(stringResource(R.string.settings_group_app))
