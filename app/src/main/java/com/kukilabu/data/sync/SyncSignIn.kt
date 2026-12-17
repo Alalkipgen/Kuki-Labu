@@ -29,6 +29,9 @@ class SyncSignIn(
         data class SignedIn(val account: SyncAccount) : Step
     }
 
+    /** Whether this phone can sign in at all (Google Play services). */
+    fun available(): Boolean = access.available()
+
     /** Throws [SignInException], or an IOException when Drive could not be reached. */
     suspend fun start(): Step = when (val grant = access.ask()) {
         is DriveAccess.Grant.Token -> signInWith(grant.token)
