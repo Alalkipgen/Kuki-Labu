@@ -167,6 +167,11 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Customize:** swipe sideways between Surface, Sliders, Icons and
+  Lyrics; the tab highlight follows your finger and each tab remembers
+  where you scrolled. The preview shows a book bar, and Book bar design
+  › Pills now also turns Customize's tabs and the Aa sheet's choices
+  into separate pills — you see it before you tap Apply.
 - **Aa sheet:** reading settings are grouped in four cards — Text,
   Show, Auto-scroll and Look — each showing its current value. Text
   sizes are one tap away as chips, line spacing reads Tight · Normal ·

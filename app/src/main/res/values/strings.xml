@@ -517,7 +517,13 @@
     <string name="customizer_hymn_list_one_panel">One panel</string>
     <string name="customizer_hymn_list_separate_cards">Separate cards</string>
     <string name="customizer_book_bar_design">Book bar design</string>
-    <string name="customizer_book_bar_scope">The book bar on Library, Go to hymn number, Search and Saved</string>
+    <string name="customizer_book_bar_scope">The book bar on Library, Go to hymn number, Search and Saved, and the big tabs in Customize and the Aa sheet</string>
+    <!-- The preview's mini book bar: the books' own names. -->
+    <string-array name="customizer_preview_books" translatable="false">
+        <item>Houbungla</item>
+        <item>Ladeilhen</item>
+        <item>Lachom</item>
+    </string-array>
     <string name="customizer_book_bar_bar">Bar</string>
     <string name="customizer_book_bar_pills">Pills</string>
     <string name="customizer_book_bar_height">Book bar height</string>

@@ -2712,3 +2712,20 @@ docs/PLAN.md §2.
   Tests: `ReadingSheetCardsTest` (the four headings, 19 sp and Normal
   chosen by default, chips save size, spacing and Full chorus),
   `ReaderTopBarTest` (Aa opens the cards).
+- **D-155 (2026-12-18)** Customize's tabs swipe, and Bar / Pills is one
+  look app-wide. The tabs were a plain switch over four contents, so a
+  swipe did nothing, and their track sat outside the draft theme, so it
+  changed only after Apply; Bar / Pills touched only the book bar, which
+  the preview did not show, so picking Pills seemed to do nothing. Now
+  the four tabs are a `CategoryPager` (the Library's): a swipe turns the
+  page and the tab follows at once; the selected fill slides with the
+  finger (the pager's page plus its offset, read while drawing), a tap
+  still jumps, and each tab keeps its own scroll. The track and pages
+  are drawn in the draft theme. Pills now applies to every big track —
+  the book bar, Customize's tabs, the Aa sheet's and the Key sheet's,
+  Settings' — one pill per segment, 8 dp apart; only the book bar takes
+  the 48 / 40 dp height. The preview gains a mini book bar (Houbungla ·
+  Ladeilhen · Lachom, silent for TalkBack) so both choices show live.
+  Tests: `CustomizerTabsTest` (a swipe left selects Sliders; Pills parts
+  the tab track before Apply), `BookBarOptionsTest` (other big tracks
+  take Pills, stay 48 dp).

@@ -28,8 +28,8 @@ import org.junit.runner.RunWith
  * Customizer › Book bar: the bar (default) keeps its books 2 dp apart in
  * one track, pills stand 8 dp apart; segments are 48 dp, or 40 dp when
  * the owner picks the compact height — in every style. Other large
- * tracks (the Reader's and Settings' choices) are not the book bar and
- * stay 48 dp bars whatever the book bar choices.
+ * tracks (Customize's tabs, the Aa sheet, Settings' choices) take Bar /
+ * Pills too, one look app-wide, but stay 48 dp whatever the height.
  */
 @RunWith(AndroidJUnit4::class)
 class BookBarOptionsTest {
@@ -61,8 +61,17 @@ class BookBarOptionsTest {
     }
 
     @Test
-    fun otherLargeTracksStay48DpBars() {
+    fun otherLargeTracksTakePillsButStay48Dp() {
         overrides = UiVariantOverrides(bookBarStyle = BookBarStyle.PILLS, bookBarHeight = BookBarHeight.COMPACT)
+        bookBar = false
+        show()
+        assertEquals(48f, segmentHeight(), SLACK)
+        assertEquals(8f, gap(), SLACK)
+    }
+
+    @Test
+    fun otherLargeTracksAreBarsWithTheBar() {
+        overrides = UiVariantOverrides(bookBarHeight = BookBarHeight.COMPACT)
         bookBar = false
         show()
         assertEquals(48f, segmentHeight(), SLACK)
