@@ -141,6 +141,10 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **About:** Credits begin with a note on where the hymn texts come
+  from: KBC's printed church hymnbooks, scanned, read by OCR and
+  checked by hand. Each book's note says it is from the KBC printed
+  church hymnbook (data: the three books' `edition` field).
 - **Lyric card sections:** the section chips show only the verse
   number (1 · Chorus · Verse 2 · 3 · 4), the chosen one in full, so
   every part fits across the sheet without dragging. A long hymn's row

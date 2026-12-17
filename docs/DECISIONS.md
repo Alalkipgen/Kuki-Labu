@@ -2163,3 +2163,16 @@ docs/PLAN.md §2.
   on fades over 24 dp. Tests: `LyricCardSheetTest` (numbers until
   chosen, the chorus's name, 48 dp chips, the last of ten parts opening
   in view). Owner choice after the design review.
+- **D-131 (2026-12-17)** About says where the hymn texts come from.
+  Credits listed each book with a rights label, but not where its texts
+  came from or how they became digital. A note now opens Credits:
+  "These hymns were digitised from KBC's printed church hymnbooks: each
+  page was scanned, read with OCR (optical character recognition) and
+  checked by hand against the printed copy. If you spot a mistake,
+  please let us know." Each book's edition note, shown when its row
+  opens, now reads "From the KBC printed church hymnbook" in place of
+  "Printed edition not yet recorded…"; the songs keep their own source
+  notes, and rights status is unchanged (all three books stay
+  unsettled and out of release builds). Edition years can be added to
+  the same field when known. Test: `SettingsScreenTest` (About shows
+  the note). Owner's wording after the design review.
