@@ -26,6 +26,17 @@ class SyncFileTest {
     }
 
     @Test
+    fun anyFavouriteSetlistChordOrTimeIsARowToSync() {
+        assertTrue(full.hasRows)
+        assertFalse(SyncFile.of().hasRows)
+        assertFalse(SyncFile.wiped(99).hasRows)
+        assertTrue(SyncFile.of(favourites = full.favourites).hasRows)
+        assertTrue(SyncFile.of(setlists = full.setlists).hasRows)
+        assertTrue(SyncFile.of(chords = full.chords).hasRows)
+        assertTrue(SyncFile.of(autoScroll = full.autoScroll).hasRows)
+    }
+
+    @Test
     fun otherJsonIsNotTheSyncFile() {
         assertEquals(SyncFile.Decoded.NotASyncFile, SyncFile.parse("not json"))
         assertEquals(SyncFile.Decoded.NotASyncFile, SyncFile.parse("{}"))
