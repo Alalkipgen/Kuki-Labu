@@ -18,6 +18,8 @@ import com.kukilabu.data.sync.GoogleDriveAccess
 import com.kukilabu.data.sync.SyncAccountStore
 import com.kukilabu.data.sync.SyncBaseStore
 import com.kukilabu.data.sync.SyncSignIn
+import com.kukilabu.data.sync.SyncTriggers
+import com.kukilabu.data.sync.WorkSyncScheduler
 import com.kukilabu.data.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -111,6 +113,31 @@ class AppContainer(context: Context) {
         bases = SyncBaseStore(File(appContext.filesDir, "sync")),
         access = driveAccess,
     )
+
+    /** WorkManager runs of [driveSync]: waits for internet, retries, daily. */
+    val syncScheduler = WorkSyncScheduler(appContext)
+
+    /** When a sync is asked for: sign-in, Sync now, leaving and opening the app. */
+    val syncTriggers = SyncTriggers(syncAccounts, syncScheduler, driveSync::phoneChanged)
+
+    /** The app came to the front: bring in other phones' changes if the last sync is old. */
+    fun syncOnAppStart() = launchSyncTrigger { syncTriggers.appOpened() }
+
+    /** The reader left the app: send this phone's changes, if any. */
+    fun syncOnAppStop() = launchSyncTrigger { syncTriggers.appLeft() }
+
+    private fun launchSyncTrigger(trigger: suspend () -> Unit) {
+        appScope.launch {
+            try {
+                trigger()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Asking for a sync must never take the app down; the next trigger asks again.
+                Log.w(LOG_TAG, "Drive sync trigger failed", e)
+            }
+        }
+    }
 
     /**
      * Reads the pack's sidecar, or null when it is missing or unreadable —
