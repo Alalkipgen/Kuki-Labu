@@ -202,10 +202,13 @@ right-to-left language the slides mirror.
   card goes at once, a finger on the page stays. Long-press a
   verse or the chorus for a sheet with its lines and Lyric card ·
   Share text · Copy (labels up to two lines). The lyric card sheet's preview is the image
-  that will be shared (same renderer, scaled into a 318 dp box);
-  below it a chip per section, the eight colours (44 dp dots with
-  names, at least 70 dp each and as wide as the name, a 3 dp ring on
-  the chosen one, scrolling sideways), the sizes 4:5 Post · 9:16
+  that will be shared (same renderer, at most 298 dp tall with 40 dp
+  beside it). The eight colours are cards side by side, the neighbours
+  peeking in smaller and faded; the card a swipe settles on is the
+  colour (D-128). Under them a dot per colour in its own gradient (the
+  chosen one a wider pill with a 2 dp accent ring; 48 dp tall targets,
+  radio buttons named by colour for TalkBack) jumps on a tap, and the
+  colour's name sits below. Then a chip per section, the sizes 4:5 Post · 9:16
   Story · 1:1 Square (with large text the name, then the outline,
   steps aside; the chosen size's name is beside "Size"), then Share
   image. It
@@ -418,7 +421,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Badge label | 4.68:1 | ≥ 4.5:1 | ✓ |
 | Accent / meta on a chosen page background | 5.57 / 4.70:1 | ≥ 4.5:1 | ✓ |
 | Collapsed lyrics-bar title on its pill, every page | 9.64:1 | ≥ 4.5:1 | ✓ |
-| Chosen card border, Reset outline, swatch ring | 3.00:1 | ≥ 3:1 | ✓ |
+| Chosen card border, Reset outline, colour dot ring | 3.00:1 | ≥ 3:1 | ✓ |
 | Unselected Customizer tile outline | 3.00:1 | ≥ 3:1 | ✓ |
 | Primary with a chosen accent or card style, page / card | 5.04 / 5.48:1 | ≥ 4.5:1 | ✓ |
 | Lyrics / primary on a chosen accent's chorus band | 7.01 / 4.50:1 | ≥ 7 / 4.5:1 | ✓ |
