@@ -11,6 +11,7 @@ import com.kukilabu.data.db.FavouriteEntity
 import com.kukilabu.data.db.HistoryEntity
 import com.kukilabu.data.db.SetlistEntity
 import com.kukilabu.data.db.SetlistEntryEntity
+import com.kukilabu.data.db.UserChordsEntity
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
@@ -403,6 +404,15 @@ class HymnRepository(
      */
     private suspend fun <R> userTransaction(block: suspend () -> R): R =
         userDb.useWriterConnection { transactor -> transactor.immediateTransaction { block() } }
+
+    // ---- the reader's own chords (a ChordPro document per entry; domain/ChordSheet) ----
+
+    fun userChords(key: EntryKey): Flow<String?> = userDb.user().userChords(key.bookId, key.number)
+
+    suspend fun saveUserChords(key: EntryKey, chordPro: String) =
+        userDb.user().saveUserChords(UserChordsEntity(key.bookId, key.number, chordPro, System.currentTimeMillis()))
+
+    suspend fun removeUserChords(key: EntryKey) = userDb.user().removeUserChords(key.bookId, key.number)
 
     // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
 

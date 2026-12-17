@@ -2227,3 +2227,22 @@ docs/PLAN.md §2.
   keeps ▶ at 56 dp and the other buttons at 48 dp; Split 3-Pod's three
   pods are one height, 64 dp, or 58 dp on a 320 dp screen;
   `SplitPodSizeTest`). Owner choice after the design review.
+- **D-135 (2026-12-17)** Readers keep their own chords on the phone,
+  step 1 of the chords plan (the owner's mockup: players add their
+  own; the book is never changed). user.db goes to version 4 with
+  `user_chords`, one row per entry (book + number) holding a ChordPro
+  document: `{key: …}`, then `{start_of_verse: n}` … `{end_of_verse}`
+  for each verse and `{start_of_chorus}` … `{end_of_chorus}`, a line
+  per lyric line with its chords in brackets and unchorded lines as
+  the plain words. One text is both what is stored and what a .cho
+  share will hold, so there is no second format to keep in step.
+  `domain/ChordSheet` writes it and reads it back only when its verses
+  and chorus strip to exactly the hymn's lines (another hymn's chords
+  or changed words read as none, as D-64 does for the book's chords);
+  short directives (`sov`, `eoc`), Windows line ends, a title and
+  comments are accepted, and a key of the wrong shape is dropped. The
+  key a new sheet starts in comes from the sol-fa line ("Doh is B♭.
+  sₗ" → B♭); 511 of 711 sol-fa lines name one. Migration 3→4 only
+  adds the table. Tests: `ChordSheetTest`, `UserDbMigrationTest`
+  (3→4 keeps favourites and setlists, adds an empty table). The
+  reader, the editor and sharing follow in their own changes.

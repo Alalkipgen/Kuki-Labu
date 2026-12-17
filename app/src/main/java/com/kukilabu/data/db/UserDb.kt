@@ -60,6 +60,18 @@ data class SetlistEntryEntity(
     val position: Int,
 )
 
+/**
+ * A reader's own chords for an entry, as one ChordPro document
+ * (domain/ChordSheet). They never change the book's text.
+ */
+@Entity(tableName = "user_chords", primaryKeys = ["bookId", "number"])
+data class UserChordsEntity(
+    val bookId: String,
+    val number: Int,
+    val chordPro: String,
+    val updatedAt: Long,
+)
+
 /** Projection for the setlist list: the row plus its entry count. */
 data class SetlistRow(
     val id: Long,
@@ -147,11 +159,28 @@ interface UserDao {
 
     @Query("DELETE FROM setlist_entries WHERE setlistId = :setlistId AND bookId = :bookId AND number = :number")
     suspend fun removeSetlistEntry(setlistId: Long, bookId: String, number: Int)
+
+    // ---- the reader's own chords ----
+
+    @Query("SELECT chordPro FROM user_chords WHERE bookId = :bookId AND number = :number")
+    fun userChords(bookId: String, number: Int): Flow<String?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveUserChords(c: UserChordsEntity)
+
+    @Query("DELETE FROM user_chords WHERE bookId = :bookId AND number = :number")
+    suspend fun removeUserChords(bookId: String, number: Int)
 }
 
 @Database(
-    entities = [FavouriteEntity::class, HistoryEntity::class, SetlistEntity::class, SetlistEntryEntity::class],
-    version = 3,
+    entities = [
+        FavouriteEntity::class,
+        HistoryEntity::class,
+        SetlistEntity::class,
+        SetlistEntryEntity::class,
+        UserChordsEntity::class,
+    ],
+    version = 4,
     exportSchema = true,
 )
 abstract class UserDb : RoomDatabase() {
@@ -193,6 +222,17 @@ abstract class UserDb : RoomDatabase() {
                     "CREATE TABLE IF NOT EXISTS setlist_entries " +
                         "(setlistId INTEGER NOT NULL, bookId TEXT NOT NULL, number INTEGER NOT NULL, " +
                         "position INTEGER NOT NULL, PRIMARY KEY(setlistId, bookId, number))"
+                )
+            }
+        }
+
+        /** Version 4 adds the reader's own chords; existing tables are untouched. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS user_chords " +
+                        "(bookId TEXT NOT NULL, number INTEGER NOT NULL, chordPro TEXT NOT NULL, " +
+                        "updatedAt INTEGER NOT NULL, PRIMARY KEY(bookId, number))"
                 )
             }
         }

@@ -73,7 +73,7 @@ assets/hymns-pack.json
       clear hymns+books, insert books, insert hymns
       (normalizedBody computed here: title + first line + all lines +
        writer/composer names and aliases, normalized)
-  → hymns.db (content)          user.db (favourites, history)
+  → hymns.db (content)          user.db (favourites, history, setlists, own chords)
   → HymnRepository flows/queries → ViewModels (StateFlow) → screens
     (collected with lifecycle-aware Compose adapters)
 ```
@@ -101,7 +101,7 @@ user database is the opposite: content updates never touch it (D-12).
   revisits this (D-22). Search queries it via `@RawQuery` — Room
   cannot validate a query against a table outside its schema.
 
-**user.db** (Room, version 3, BundledSQLiteDriver):
+**user.db** (Room, version 4, BundledSQLiteDriver):
 - `favourites(bookId, number, addedAt)` PK (bookId, number) —
   read in book + number order (the acceptance rule, D-19)
 - `history(bookId, number, viewedAt)` PK (bookId, number) —
@@ -110,11 +110,17 @@ user database is the opposite: content updates never touch it (D-12).
   bookId, number, position)` PK (setlistId, bookId, number) — play
   order is position order; ordering rules live in
   `domain/SetlistOrder`
+- `user_chords(bookId, number, chordPro, updatedAt)` PK (bookId,
+  number) — the reader's own chords for an entry as one ChordPro
+  document (`domain/ChordSheet`: key, then each verse and the chorus
+  between start/end markers). Read back only when every line strips
+  to the hymn's words, so chords never sit over the wrong syllables
 - Migration 1→2 drops and recreates both tables: v1 keyed rows by
   text ID, and the app had never been released, so no user data
   existed to preserve. That excuse expires at v1.0 — from then on,
   migrations preserve data and are tested (docs/HARNESS.md).
-  Migration 2→3 only adds the setlist tables.
+  Migration 2→3 only adds the setlist tables, and 3→4 only
+  `user_chords`.
 
 Both databases set `exportSchema = true`; CI uploads the generated
 schemas as an artifact (committing them is a standing task).
