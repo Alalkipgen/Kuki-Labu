@@ -574,7 +574,11 @@ fun ReaderScreen(
     // Verse 1, the chorus, verse 2… — what the verse and lyric card sheets share.
     val sectionParts = remember(e) { com.kukilabu.domain.ShareText.sections(e) }
     val lyricSections = sectionParts.map { part ->
-        LyricSection(part.verse?.let { stringResource(R.string.reader_verse, it) } ?: chorusLabelText, part.lines)
+        LyricSection(
+            label = part.verse?.let { stringResource(R.string.reader_verse, it) } ?: chorusLabelText,
+            lines = part.lines,
+            short = part.verse?.toString() ?: chorusLabelText,
+        )
     }
     val chorusSection = sectionParts.indexOfFirst { it.verse == null }
 

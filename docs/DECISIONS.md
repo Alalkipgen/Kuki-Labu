@@ -2150,3 +2150,16 @@ docs/PLAN.md §2.
   and still confirms in a dialog. The rest of D-56 stands. Test:
   `SettingsScreenTest` (the row has no caption and is as tall as the
   About row, at least 62 dp). Owner choice after the design review.
+- **D-130 (2026-12-17)** The lyric card's section chips show numbers.
+  Every chip said "Verse N", so a hymn of four verses and a chorus ran
+  past the sheet's edge and the later parts were only found by
+  dragging. Now only the chosen chip carries the word: Verse 1 · Chorus
+  · 2 · 3 · 4, then 1 · Chorus · Verse 2 · 3 · 4 once verse 2 is
+  chosen; the chorus keeps its name. Number chips are at least 48 dp
+  wide and tall, and each chip's content description is its whole label,
+  so TalkBack still says "Verse 2". When the parts still do not fit
+  (many verses, large text), the row scrolls itself, not the sheet, so
+  the chosen chip stands clear of the edge, and the edge it can scroll
+  on fades over 24 dp. Tests: `LyricCardSheetTest` (numbers until
+  chosen, the chorus's name, 48 dp chips, the last of ten parts opening
+  in view). Owner choice after the design review.

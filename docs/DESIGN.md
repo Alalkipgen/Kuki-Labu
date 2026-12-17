@@ -208,7 +208,11 @@ right-to-left language the slides mirror.
   colour (D-128). Under them a dot per colour in its own gradient (the
   chosen one a wider pill with a 2 dp accent ring; 48 dp tall targets,
   radio buttons named by colour for TalkBack) jumps on a tap, and the
-  colour's name sits below. Then a chip per section, the sizes 4:5 Post · 9:16
+  colour's name sits below. Then a chip per section: the chosen one
+  "Verse 2", the others only their number, the chorus always "Chorus",
+  so 1 · Chorus · Verse 2 · 3 · 4 fits across; TalkBack reads each
+  whole label, and a row that still overflows keeps the chosen chip in
+  view and fades the edge it scrolls on (D-130). Then the sizes 4:5 Post · 9:16
   Story · 1:1 Square (with large text the name, then the outline,
   steps aside; the chosen size's name is beside "Size"), then Share
   image. It
