@@ -2415,3 +2415,26 @@ docs/PLAN.md §2.
   setlist on a first sync is one; rows the file cannot carry stay on
   the phone; the phone's rows as the base take Drive's copy; a second
   sync right after changes nothing).
+- **D-143 (2026-12-17)** Setlists carry a shared ID, and the phone's
+  rows go in and out of a sync (D-141, D-142). user.db 5 adds
+  `setlists.syncId`, unique: a new setlist gets a random UUID, and
+  migration 4 → 5 gives each existing one 16 random bytes in hex, so a
+  setlist is the same one on every phone while each phone keeps its own
+  row ID. `data/SyncRows` reads favourites, setlists (hymns in order)
+  and chords from the user database and per-hymn auto-scroll times from
+  the settings, as the sync file holds them, and writes a merge's
+  changes back — only those, a setlist found by its shared ID and its
+  hymns rewritten in order — in one user-db transaction and one
+  settings edit. Each first checks its rows are still what the sync
+  read: when the reader changed something meanwhile, nothing more is
+  written and the sync starts again from a fresh read. Per-hymn times
+  from another phone go in as the oldest, so this phone's own count as
+  the most recent. A backup restore, a shared-setlist import and
+  folding collections into setlists make new setlists, with new shared
+  IDs. Tests: `UserDbMigrationTest` (4 → 5 keeps every row; each
+  setlist gets its own ID), `SyncRowsInstrumentedTest` (the rows read
+  as the file holds them; a merge's changes are written, a setlist
+  found by its shared ID; nothing is written when the reader changed
+  something meanwhile), `SyncFileTest` (per-hymn times as the file's
+  rows) and `SyncMergeTest` (a sync's times keep their place, new ones
+  go in first).

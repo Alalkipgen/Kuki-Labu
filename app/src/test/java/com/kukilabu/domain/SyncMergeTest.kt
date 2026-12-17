@@ -173,4 +173,15 @@ class SyncMergeTest {
         assertFalse(again.upload)
         assertTrue(again.phone.isEmpty)
     }
+
+    @Test
+    fun aSyncsTimesKeepTheirPlaceAndNewOnesGoInFirst() {
+        val phone = linkedMapOf("houbungla:1" to 100, "houbungla:2" to 200, "houbungla:3" to 300)
+        val changes = SyncMerge.PhoneChanges(
+            autoScrollSaved = listOf(time(2, 250), time(9, 90)),
+            autoScrollRemoved = listOf(EntryKey("houbungla", 1)),
+        )
+        val after = SyncMerge.perSongAfter(phone, changes)
+        assertEquals(listOf("houbungla:9" to 90, "houbungla:2" to 250, "houbungla:3" to 300), after.toList())
+    }
 }

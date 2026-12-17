@@ -448,7 +448,7 @@ and per-hymn auto-scroll times shared through the reader's Drive app
 folder. One branch per step, in this order.
 
 - [x] Sync file and three-way merge (domain, unit-tested)
-- [ ] Setlists carry a shared ID (user.db v5); the phone's rows read and written for a sync
+- [x] Setlists carry a shared ID (user.db v5); the phone's rows read and written for a sync
 - [ ] Drive app-folder client (REST, no Google Drive library)
 - [ ] Sign in with Google for the Drive app folder (AuthorizationClient)
 - [ ] Sync runs by itself (sign-in, leaving the app, opening it, daily, Sync now), waits for the network, retries
@@ -477,6 +477,14 @@ folder. One branch per step, in this order.
   * No lyric data copied from third-party apps
 
 ## 10. Open Questions
+
+Raised by Drive sync (D-141 – D-143):
+
+* **Reset to default and per-hymn auto-scroll times.** Reset to default
+  clears this phone's per-hymn auto-scroll times; once the reader is
+  signed in, Drive sync carries that removal to their other phones,
+  like any removal. Keep that, or leave per-hymn times out of Reset to
+  default?
 
 Raised by the production audit (docs/AUDIT.md):
 

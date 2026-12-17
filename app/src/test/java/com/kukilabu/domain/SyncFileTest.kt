@@ -67,4 +67,10 @@ class SyncFileTest {
             clean.autoScroll.map { it.seconds },
         )
     }
+
+    @Test
+    fun perHymnTimesAsTheSettingsKeepThemBecomeTheFilesRows() {
+        val rows = SyncFile.autoScrollRows(linkedMapOf("houbungla:2" to 200, "old:book:7" to 90, "nonumber" to 60, ":3" to 60, "x:0" to 60))
+        assertEquals(listOf(SyncFile.AutoScroll("houbungla", 2, 200), SyncFile.AutoScroll("old:book", 7, 90)), rows)
+    }
 }
