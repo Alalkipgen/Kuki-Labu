@@ -1,9 +1,11 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,18 +48,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -87,8 +97,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** A labelled part of the hymn for the verse and lyric card sheets: "Verse 2" or "Chorus". */
-internal data class LyricSection(val label: String, val lines: List<String>)
+/**
+ * A labelled part of the hymn for the verse and lyric card sheets:
+ * "Verse 2" or "Chorus". [short] is what its lyric card chip shows
+ * while another part is chosen ("2"; the chorus keeps its name).
+ */
+internal data class LyricSection(val label: String, val lines: List<String>, val short: String = label) {
+    /** The chip's text: the whole label once chosen, else the short one. */
+    fun chipText(chosen: Boolean): String = if (chosen) label else short
+}
 
 /**
  * The ⋮ › Add to setlist sheet: each setlist with its size and a ⊕,
@@ -343,28 +360,7 @@ internal fun LyricCardSheet(
                 modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
             )
             CardLabel(stringResource(R.string.lyric_card_section))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                sections.forEachIndexed { index, part ->
-                    CardChip(
-                        on = index == selected,
-                        onClick = { selected = index },
-                        modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 16.dp),
-                    ) { color ->
-                        Text(
-                            text = part.label,
-                            style = AppType.label,
-                            color = color,
-                            maxLines = 1,
-                        )
-                    }
-                }
-            }
+            SectionChips(sections = sections, selected = selected, onSelect = { selected = it })
             CardLabel(stringResource(R.string.lyric_card_size), value = stringResource(aspect.nameRes))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
@@ -487,6 +483,94 @@ private fun CardLabel(text: String, value: String? = null) {
 }
 
 /** A selectable pill: the accent gradient when [on], a soft accent tint otherwise. */
+/**
+ * A chip per section: the chosen one says "Verse 2", the others only
+ * their number, so a hymn's parts fit across the sheet; TalkBack reads
+ * every chip's whole label. When they still do not fit, the row keeps
+ * the chosen chip in view and fades the edge where more chips wait.
+ */
+@Composable
+private fun SectionChips(sections: List<LyricSection>, selected: Int, onSelect: (Int) -> Unit) {
+    val scroll = rememberScrollState()
+    val density = LocalDensity.current
+    // Where the row and each chip sit, to scroll the row alone (not the sheet).
+    val viewport = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    val chips = remember(sections.size) { arrayOfNulls<LayoutCoordinates>(sections.size) }
+    LaunchedEffect(selected) {
+        // A frame first, so the chosen chip has its whole label's width.
+        withFrameNanos { }
+        val view = viewport[0]?.takeIf { it.isAttached } ?: return@LaunchedEffect
+        val chip = chips.getOrNull(selected)?.takeIf { it.isAttached } ?: return@LaunchedEffect
+        val box = view.localBoundingBoxOf(chip, clipBounds = false)
+        val edge = with(density) { (ChipFadeWidth + 4.dp).toPx() }
+        val delta = when {
+            box.left < edge -> box.left - edge
+            box.right > view.size.width - edge -> box.right - (view.size.width - edge)
+            else -> 0f
+        }
+        if (delta != 0f) scroll.animateScrollBy(delta)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .onGloballyPositioned { viewport[0] = it }
+            .fadeScrollEdges(scroll)
+            .horizontalScroll(scroll)
+            .padding(horizontal = 20.dp)
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        sections.forEachIndexed { index, part ->
+            CardChip(
+                on = index == selected,
+                onClick = { onSelect(index) },
+                modifier = Modifier
+                    .onGloballyPositioned { chips[index] = it }
+                    .semantics { contentDescription = part.label }
+                    .heightIn(min = 48.dp)
+                    .widthIn(min = 48.dp)
+                    .padding(horizontal = 16.dp),
+            ) { color ->
+                Text(
+                    text = part.chipText(index == selected),
+                    style = AppType.label,
+                    color = color,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+private val ChipFadeWidth = 24.dp
+
+/** Fades the row's start or end where it can scroll further that way. */
+private fun Modifier.fadeScrollEdges(scroll: ScrollState): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val fade = ChipFadeWidth.toPx().coerceAtMost(size.width / 2)
+            if (scroll.canScrollBackward) {
+                drawRect(
+                    brush = Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), endX = fade),
+                    size = Size(fade, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+            if (scroll.canScrollForward) {
+                drawRect(
+                    brush = Brush.horizontalGradient(
+                        listOf(Color.Black, Color.Transparent),
+                        startX = size.width - fade,
+                        endX = size.width,
+                    ),
+                    topLeft = Offset(size.width - fade, 0f),
+                    size = Size(fade, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+        }
+
 @Composable
 private fun CardChip(
     on: Boolean,

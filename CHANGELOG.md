@@ -141,6 +141,10 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyric card sections:** the section chips show only the verse
+  number (1 · Chorus · Verse 2 · 3 · 4), the chosen one in full, so
+  every part fits across the sheet without dragging. A long hymn's row
+  keeps the chosen chip in view.
 - **Reset to default:** the row at the bottom of Settings is as tall
   as the rows above it, with the same size icon and title.
 - **Lyric card colours:** the eight colours are now cards side by side
