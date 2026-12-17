@@ -136,8 +136,7 @@ import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.Symbols
 
-/** The Customizer's tab track and the pager under it, for tests. */
-internal const val CUSTOMIZER_TABS_TEST_TAG = "customizer_tabs"
+/** The pager under the Customizer's tabs, for tests. */
 internal const val CUSTOMIZER_PAGER_TEST_TAG = "customizer_pager"
 
 private enum class CustomizerTab(val labelRes: Int) {
@@ -272,9 +271,7 @@ fun StyleCustomizerScreen(
                     onSelect = { activeTab = it },
                     large = true,
                     position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
-                    modifier = Modifier
-                        .padding(horizontal = 14.dp)
-                        .testTag(CUSTOMIZER_TABS_TEST_TAG),
+                    modifier = Modifier.padding(horizontal = 14.dp),
                 )
 
                 Spacer(Modifier.height(10.dp))
