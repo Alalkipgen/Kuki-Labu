@@ -45,6 +45,24 @@ object ChordPalette {
         return notes.zip(kinds) { note, kind -> note + kind }
     }
 
+    /** The Roman numerals of [inKey]'s chords, in the same order. */
+    fun numerals(key: String): List<String> = when {
+        !ChordPro.isKey(key) -> emptyList()
+        key.endsWith("m") -> listOf("i", "ii°", "III", "iv", "v", "VI", "VII")
+        else -> listOf("I", "ii", "iii", "IV", "V", "vi", "vii°")
+    }
+
+    /** [key]'s signature: how many sharps (more than 0) or flats (less than 0) its scale has. */
+    fun signature(key: String): Int {
+        val notes = scale(key) ?: return 0
+        val sharps = notes.count { it.endsWith("#") }
+        return if (sharps > 0) sharps else -notes.count { it.length > 1 && it.endsWith("b") }
+    }
+
+    /** A key or chord name as printed: "Bb" → "B♭", "F#m" → "F♯m". */
+    fun display(name: String): String =
+        name.replace('#', '♯').let { if (it.length > 1 && it[1] == 'b') it[0] + "♭" + it.substring(2) else it }
+
     /** The root of [chord] ("Ebmaj7" → "Eb", "D/F#" → "D"); null when it has none. */
     fun root(chord: String): String? = ROOT.find(chord)?.value
 
