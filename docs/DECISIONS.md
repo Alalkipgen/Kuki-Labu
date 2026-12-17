@@ -2141,3 +2141,12 @@ docs/PLAN.md §2.
   swipe picks the next one and Share hands it back, the dots are 48 dp
   and the last shared colour is selected). Owner choice after the
   design review.
+- **D-129 (2026-12-17)** Reset to default takes the other rows' size.
+  D-56 let the row hug its one line (a 36 dp tile, 8 dp above and
+  below, about 52 dp), which next to the 62 dp rows above it read as
+  a smaller, lesser control. It now has their minimum height (62 dp),
+  padding, 40 dp tile with a 22 dp icon and the row title style; it
+  stays red, alone on its card at the very bottom, without a chevron,
+  and still confirms in a dialog. The rest of D-56 stands. Test:
+  `SettingsScreenTest` (the row has no caption and is as tall as the
+  About row, at least 62 dp). Owner choice after the design review.
