@@ -35,7 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,7 +68,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 internal fun AccountCard(container: AppContainer, onNote: (String) -> Unit) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val state by container.syncAccounts.state.collectAsStateWithLifecycle(initialValue = null)
     val current = state ?: return
@@ -94,9 +94,9 @@ internal fun AccountCard(container: AppContainer, onNote: (String) -> Unit) {
         } catch (e: SignInException.Cancelled) {
             // The reader closed Google's screen: nothing to say.
         } catch (e: SignInException) {
-            onNote(context.getString(signInErrorText(e)))
+            onNote(resources.getString(signInErrorText(e)))
         } catch (e: IOException) {
-            onNote(context.getString(R.string.sync_error_offline))
+            onNote(resources.getString(R.string.sync_error_offline))
         } finally {
             busy = false
         }
@@ -120,7 +120,7 @@ internal fun AccountCard(container: AppContainer, onNote: (String) -> Unit) {
             scope.launch {
                 container.syncSignIn.signOut()
                 container.syncTriggers.signedOut()
-                onNote(context.getString(R.string.sync_signed_out))
+                onNote(resources.getString(R.string.sync_signed_out))
             }
         },
         onDeleteCloud = { confirmDelete = true },
@@ -153,7 +153,7 @@ internal fun AccountCard(container: AppContainer, onNote: (String) -> Unit) {
                     val deleted = container.driveSync.deleteCloudCopy() == DriveSync.Outcome.Synced
                     busy = false
                     if (deleted) container.syncTriggers.signedOut()
-                    onNote(context.getString(if (deleted) R.string.sync_deleted else R.string.sync_delete_failed))
+                    onNote(resources.getString(if (deleted) R.string.sync_deleted else R.string.sync_delete_failed))
                 }
             },
             onDismiss = { confirmDelete = false },
