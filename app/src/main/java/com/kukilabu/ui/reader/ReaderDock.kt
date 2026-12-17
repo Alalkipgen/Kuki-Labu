@@ -1,12 +1,16 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -46,10 +50,13 @@ import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -130,13 +137,29 @@ internal fun neighbourEdge(style: AppStyleSpec, backdrops: List<Color>): Color? 
     } ?: ink
 }
 
-/** The Tonal Squircle side buttons' accent tint. */
-internal const val NAV_TINT = 0.14f
+/** Connected's side segments: the accent's tint, and a stronger one while pressed. */
+internal const val NAV_TINT = 0.13f
+internal const val NAV_TINT_PRESSED = 0.22f
+
+/** Squircle's fill: the accent taken most of the way to a deep navy. */
+private val SquircleNavy = Color(0xFF0F172A)
+
+/** Connected's outer and inner corners, and its inner corner while pressed. */
+internal const val CONNECTED_OUTER_DP = 24
+internal const val CONNECTED_INNER_DP = 8
+private const val CONNECTED_INNER_PRESSED_DP = 14
+
+/** How much wider a pressed Connected side grows (into the room beside the group). */
+private const val CONNECTED_PRESS_GROW_DP = 8
+
+/** The gap between Connected's three parts. */
+internal const val CONNECTED_GAP_DP = 4
 
 /**
  * How a side button (⏮, ⏭, −, +) is drawn in a Next / Previous style:
  * its [fill] and [edge] (none where null), corner radius ([cornerDp];
- * null is a circle), icon colour and size.
+ * null is a circle), icon colour and size. [glyph] draws ⏮ ⏭ as bare
+ * double triangles; [connected] joins ⏮ ▶ ⏭ into one group.
  */
 internal data class SideLook(
     val fill: Color?,
@@ -145,14 +168,17 @@ internal data class SideLook(
     val cornerDp: Int?,
     val ink: Color,
     val iconDp: Int,
+    val glyph: Boolean = false,
+    val connected: Boolean = false,
 )
 
 /**
  * The side buttons' look on a dock showing [backdrops]. Soft Disc is the
- * white disc with its edge on a light dock; Ghost the bare icon, larger;
- * Accent Ring a ring and icon in the accent where it stands 3:1 from
- * every backdrop, else in [ink]; Tonal Squircle the accent's tint with
- * the accent on it where that reads, else [ink].
+ * white disc with its edge on a light dock; Glyph the bare double
+ * triangles, larger, in [ink]; Squircle a solid deep-navy squircle of the
+ * accent with a white icon;
+ * Connected the accent's tint in segments joined to ▶, the accent on it
+ * where that reads, else [ink].
  */
 internal fun sideButtonLook(
     style: AppStyleSpec,
@@ -162,14 +188,35 @@ internal fun sideButtonLook(
     ink: Color,
 ): SideLook = when (nav) {
     NavButtonStyle.SOFT_DISC -> SideLook(neighbourFill(style), neighbourEdge(style, backdrops), 1f, null, ink, 24)
-    NavButtonStyle.GHOST -> SideLook(null, null, 0f, null, ink, 28)
-    NavButtonStyle.ACCENT_RING -> {
-        val ring = if (backdrops.all { contrastRatio(accent, it) >= 3f }) accent else ink
-        SideLook(null, ring, 1.75f, null, ring, 24)
-    }
-    NavButtonStyle.TONAL_SQUIRCLE ->
-        SideLook(accent.copy(alpha = NAV_TINT), null, 0f, 14, accentOnOwnTint(accent, NAV_TINT, backdrops, ink).second, 24)
+    NavButtonStyle.GHOST -> SideLook(null, null, 0f, null, ink, 34, glyph = true)
+    NavButtonStyle.TONAL_SQUIRCLE -> SideLook(squircleFill(accent), null, 0f, 16, Color.White, 24)
+    NavButtonStyle.ACCENT_RING ->
+        SideLook(accent.copy(alpha = NAV_TINT), null, 0f, CONNECTED_OUTER_DP, accentOnOwnTint(accent, NAV_TINT, backdrops, ink).second, 26, connected = true)
 }
+
+/** Squircle's solid fill for [accent]: half way to navy, or further until its white icon reads 4.5:1. */
+internal fun squircleFill(accent: Color): Color {
+    val base = accent.copy(alpha = 1f)
+    return (5..10).map { lerp(base, SquircleNavy, it / 10f) }.first { contrastRatio(Color.White, it) >= 4.5f }
+}
+
+/** Glyph's ⏮ and ⏭: two rounded triangles each, no bar (as Apple Music draws them). */
+internal val GlyphPrevious: ImageVector by lazy { glyphIcon("GlyphPrevious", "M19 2 2 13l17 11zM38 2 21 13l17 11z") }
+internal val GlyphNext: ImageVector by lazy { glyphIcon("GlyphNext", "M2 2l17 11L2 24zM21 2l17 11-17 11z") }
+
+private fun glyphIcon(name: String, path: String): ImageVector =
+    ImageVector.Builder(name = name, defaultWidth = 34.dp, defaultHeight = 22.dp, viewportWidth = 40f, viewportHeight = 26f)
+        .addPath(
+            addPathNodes(path),
+            fill = SolidColor(Color.Black),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2.6f,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+        .build()
+
+/** Which side of ▶ a Connected segment is on (its outer corners are round). */
+internal enum class NavSide { START, END }
 
 /** Every Split 3-Pod pod is this tall, the side ones as wide: a circle beside the middle pill. */
 internal const val POD_DP = 64
@@ -274,6 +321,7 @@ internal fun ReaderDock(
             val running = shown == DockMode.RUNNING
             DockRow(
                 dockStyle = dockStyle,
+                grouped = side.connected,
                 progress = if (shown == DockMode.IDLE) null else progress,
                 start = {
                     if (running) {
@@ -303,6 +351,7 @@ internal fun ReaderDock(
                         enabled = prevNumber != null,
                         look = side,
                         onClick = onPrev,
+                        side = NavSide.START,
                     )
                     PlayButton(
                         playButtonStyle = playButtonStyle,
@@ -329,6 +378,7 @@ internal fun ReaderDock(
                         enabled = nextNumber != null,
                         look = side,
                         onClick = onNext,
+                        side = NavSide.END,
                     )
                 },
                 end = {
@@ -427,14 +477,21 @@ private fun DockRow(
     start: (@Composable () -> Unit)?,
     center: @Composable RowScope.() -> Unit,
     end: (@Composable () -> Unit)?,
+    /** Connected: ⏮ ▶ ⏭ sit together as one group instead of spread out. */
+    grouped: Boolean = false,
 ) {
+    val centerArrangement = if (grouped) {
+        Arrangement.spacedBy(CONNECTED_GAP_DP.dp, Alignment.CenterHorizontally)
+    } else {
+        Arrangement.SpaceEvenly
+    }
     val style = LocalAppStyle.current
     val accent = MaterialTheme.colorScheme.primary
     val content: @Composable RowScope.() -> Unit = {
         start?.invoke()
         Row(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            horizontalArrangement = centerArrangement,
             verticalAlignment = Alignment.CenterVertically,
             content = center,
         )
@@ -533,7 +590,7 @@ private fun DockRow(
                         }
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            horizontalArrangement = centerArrangement,
                             verticalAlignment = Alignment.CenterVertically,
                             content = center,
                         )
@@ -649,15 +706,50 @@ private fun DockCircleButton(
  * shortest or longest.
  */
 @Composable
-private fun SideButton(icon: ImageVector, description: String, enabled: Boolean, look: SideLook, onClick: () -> Unit) {
-    val shape = look.cornerDp?.let { RoundedCornerShape(it.dp) } ?: CircleShape
+private fun SideButton(
+    icon: ImageVector,
+    description: String,
+    enabled: Boolean,
+    look: SideLook,
+    onClick: () -> Unit,
+    side: NavSide? = null,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    // Connected: the segment beside ▶ has round outer corners and small inner
+    // ones; pressed, it widens outward and its inner corners round a little.
+    val joined = look.connected && side != null
+    val pressed by interaction.collectIsPressedAsState()
+    val grow by animateDpAsState(if (joined && pressed) CONNECTED_PRESS_GROW_DP.dp else 0.dp, label = "navGrow")
+    val inner by animateDpAsState(
+        (if (joined && pressed) CONNECTED_INNER_PRESSED_DP else CONNECTED_INNER_DP).dp,
+        label = "navInner",
+    )
+    val outer = CONNECTED_OUTER_DP.dp
+    val shape: Shape = when {
+        joined && side == NavSide.START -> RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner)
+        joined -> RoundedCornerShape(topStart = inner, bottomStart = inner, topEnd = outer, bottomEnd = outer)
+        else -> look.cornerDp?.let { RoundedCornerShape(it.dp) } ?: CircleShape
+    }
+    val fill = if (joined && pressed) look.fill?.copy(alpha = NAV_TINT_PRESSED) else look.fill
+    val glyph = when {
+        !look.glyph -> icon
+        icon == Symbols.SkipPreviousFilled -> GlyphPrevious
+        icon == Symbols.SkipNextFilled -> GlyphNext
+        else -> icon
+    }
     Box(
         modifier = Modifier
             .size(48.dp)
+            // The press grows the drawn segment away from ▶, never the 48 dp target.
+            .layout { measurable, constraints ->
+                val extra = grow.roundToPx()
+                val placeable = measurable.measure(constraints.copy(minWidth = constraints.minWidth + extra, maxWidth = constraints.maxWidth + extra))
+                layout(constraints.maxWidth, placeable.height) { placeable.placeRelative(if (side == NavSide.START) -extra else 0, 0) }
+            }
             .clip(shape)
-            .then(if (look.fill != null) Modifier.background(look.fill) else Modifier)
+            .then(if (fill != null) Modifier.background(fill) else Modifier)
             .then(if (look.edge != null) Modifier.border(look.edgeDp.dp, look.edge, shape) else Modifier)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .clickable(interactionSource = interaction, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
@@ -666,7 +758,7 @@ private fun SideButton(icon: ImageVector, description: String, enabled: Boolean,
             .alpha(if (enabled) 1f else 0.4f),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = look.ink, modifier = Modifier.size(look.iconDp.dp))
+        Icon(glyph, contentDescription = null, tint = look.ink, modifier = Modifier.size(look.iconDp.dp))
     }
 }
 
