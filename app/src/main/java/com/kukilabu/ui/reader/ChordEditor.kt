@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -310,7 +312,13 @@ private fun ChordPaletteSheet(
 ) {
     var bassFor by remember { mutableStateOf(false) }
     ReaderSheet(title = stringResource(R.string.chords_for_word, target.word.text), onDismiss = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
+        // Scrolls on a short screen, so Remove and Recent stay in reach.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+        ) {
             WordPreview(target, chordColor, key, onKey)
             PaletteLabel(stringResource(R.string.chords_in_key))
             ChordGrid(ChordPalette.inKey(key), ChordPalette.numerals(key), selected = target.chord, columns = 4, onPick = onChord, onNone = { onChord(null) })
@@ -420,7 +428,12 @@ private fun KeyChip(key: String, solid: Boolean, onClick: () -> Unit) {
 private fun KeySheet(key: String, onKey: (String) -> Unit, onDismiss: () -> Unit) {
     var minor by remember { mutableStateOf(key.endsWith("m")) }
     ReaderSheet(title = stringResource(R.string.chords_key_title), onDismiss = onDismiss) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+        ) {
             StyledSegmentedTrack(
                 options = listOf(false, true),
                 selected = minor,

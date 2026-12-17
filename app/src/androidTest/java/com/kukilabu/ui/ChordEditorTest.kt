@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -66,7 +67,8 @@ class ChordEditorTest {
         composeRule.waitUntilExactlyOneExists(hasContentDescription("chungnung, chord Eb7"))
 
         composeRule.onNodeWithContentDescription("chungnung, chord Eb7").performClick()
-        composeRule.onNodeWithText("Remove").performClick()
+        // Below the fold on a short screen: the palette scrolls to it.
+        composeRule.onNodeWithText("Remove").performScrollTo().performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("chungnung, no chord"))
         assertTrue("the last change leaves no chords", !ChordSheet.hasChords(saved.last().second))
 
