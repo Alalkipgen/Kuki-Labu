@@ -141,6 +141,11 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyrics dock buttons:** Customize › Lyrics has a new Next / Previous
+  style for the dock's side buttons (Soft Disc, Ghost, Accent Ring or
+  Tonal Squircle; also used for − and + during auto-scroll), and the
+  play button card is now Play / Pause / Stop: Stop takes the play
+  button's look.
 - **Icon packs:** all six packs now draw the same rounded icon style
   as the rest of the app; each pack keeps its own tab icons and
   favourite mark. The app is a little smaller without the old icon

@@ -50,10 +50,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
@@ -63,6 +65,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
@@ -82,6 +85,7 @@ import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.LyricsNumberStyle
 import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.NavButtonStyle
 import com.kukilabu.domain.PlayButtonStyle
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SliderStyleVariant
@@ -98,7 +102,9 @@ import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.reader.LyricsHeaderPicker
+import com.kukilabu.ui.reader.SideLook
 import com.kukilabu.ui.reader.TopBarNumber
+import com.kukilabu.ui.reader.sideButtonLook
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
@@ -1420,7 +1426,46 @@ private fun LyricsTabContent(
         }
     }
 
-    // 5. Auto-Scroll Play Button (4 Unmistakably Distinct Designs)
+    // Next / Previous: how ⏮ and ⏭ (and − / + during a run) are drawn.
+    CustomizerCard(title = stringResource(R.string.customizer_nav_buttons)) {
+        val ink = MaterialTheme.colorScheme.onSurface
+        NavButtonStyle.entries.chunked(customizerColumns()).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { option ->
+                    LyricsOptionTile(
+                        label = option.label,
+                        selected = overrides.navButtonStyle == option,
+                        onClick = { onUpdate { it.copy(navButtonStyle = option) } },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        val look = remember(style, option, primary, ink) {
+                            sideButtonLook(style, listOf(style.canvasBg), option, primary, ink)
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(44.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(style.canvasBg),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            NavPreviewButton(Symbols.SkipPreviousFilled, look, dimmed = false)
+                            NavPreviewButton(Symbols.SkipNextFilled, look, dimmed = false)
+                            // As it shows with no hymn that way.
+                            NavPreviewButton(Symbols.SkipNextFilled, look, dimmed = true)
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
+    // Play / Pause / Stop: ▶ and ❚❚, and the smaller ■ beside them.
     CustomizerCard(title = stringResource(R.string.customizer_auto_scroll_play_button)) {
         PlayButtonStyle.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
@@ -1428,71 +1473,23 @@ private fun LyricsTabContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 pair.forEach { option ->
-                    val selected = overrides.playButtonStyle == option
                     LyricsOptionTile(
                         label = option.label,
-                        selected = selected,
+                        selected = overrides.playButtonStyle == option,
                         onClick = { onUpdate { it.copy(playButtonStyle = option) } },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Box(
+                        Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(44.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(style.canvasBg),
-                            contentAlignment = Alignment.Center,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            when (option) {
-                                PlayButtonStyle.SPOTIFY_CIRCLE -> {
-                                    Box(
-                                        modifier = Modifier.size(32.dp).clip(CircleShape).background(style.pillActiveBg),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(Symbols.PlayArrowFilled, null, tint = style.pillActiveText, modifier = Modifier.size(20.dp))
-                                    }
-                                }
-                                PlayButtonStyle.APPLE_GLASS_ORB -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(32.dp)
-                                            .clip(CircleShape)
-                                            .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.25f), primary.copy(alpha = 0.10f))))
-                                            .border(1.25.dp, Color.White.copy(alpha = 0.9f), CircleShape),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(Symbols.PlayArrowFilled, null, tint = primary, modifier = Modifier.size(20.dp))
-                                    }
-                                }
-                                PlayButtonStyle.SQUIRCLE_STUDIO -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(32.dp)
-                                            .clip(RoundedCornerShape(9.dp))
-                                            .background(Color(0xFF0F172A))
-                                            .border(1.25.dp, primary.copy(alpha = 0.8f), RoundedCornerShape(9.dp)),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(Symbols.PlayArrowFilled, null, tint = Color.White, modifier = Modifier.size(20.dp))
-                                    }
-                                }
-                                PlayButtonStyle.NEON_VINYL -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(34.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0xFF090D16))
-                                            .border(
-                                                1.75.dp,
-                                                Brush.sweepGradient(listOf(primary, Color(0xFF38BDF8), Color(0xFFA855F7), primary)),
-                                                CircleShape,
-                                            ),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(Symbols.PlayArrowFilled, null, tint = Color(0xFF38BDF8), modifier = Modifier.size(19.dp))
-                                    }
-                                }
-                            }
+                            PlayStylePreview(option, Symbols.PlayArrowFilled, 32.dp)
+                            PlayStylePreview(option, Symbols.StopFilled, 26.dp)
                         }
                     }
                 }
@@ -1796,6 +1793,56 @@ private fun PresetChoiceAction(choice: PresetChoice) {
                 color = MaterialTheme.colorScheme.primary,
             )
         }
+    }
+}
+
+/** A Play / Pause / Stop tile's button, [size] across, in [option]'s look with [icon]. */
+@Composable
+private fun PlayStylePreview(option: PlayButtonStyle, icon: ImageVector, size: Dp) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    val squircle = RoundedCornerShape(size * 9 / 32)
+    val (shape, surface, tint) = when (option) {
+        PlayButtonStyle.SPOTIFY_CIRCLE -> Triple(CircleShape, Modifier.background(style.pillActiveBg), style.pillActiveText)
+        PlayButtonStyle.APPLE_GLASS_ORB -> Triple(
+            CircleShape,
+            Modifier
+                .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.25f), primary.copy(alpha = 0.10f))))
+                .border(1.25.dp, Color.White.copy(alpha = 0.9f), CircleShape),
+            primary,
+        )
+        PlayButtonStyle.SQUIRCLE_STUDIO -> Triple(
+            squircle,
+            Modifier.background(Color(0xFF0F172A)).border(1.25.dp, primary.copy(alpha = 0.8f), squircle),
+            Color.White,
+        )
+        PlayButtonStyle.NEON_VINYL -> Triple(
+            CircleShape,
+            Modifier
+                .background(Color(0xFF090D16))
+                .border(1.75.dp, Brush.sweepGradient(listOf(primary, Color(0xFF38BDF8), Color(0xFFA855F7), primary)), CircleShape),
+            Color(0xFF38BDF8),
+        )
+    }
+    Box(Modifier.size(size).clip(shape).then(surface), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(size * 5 / 8))
+    }
+}
+
+/** A Next / Previous tile's button at preview size in [look]; [dimmed] as with no hymn that way. */
+@Composable
+private fun NavPreviewButton(icon: ImageVector, look: SideLook, dimmed: Boolean) {
+    val shape = look.cornerDp?.let { RoundedCornerShape((it / 2).dp) } ?: CircleShape
+    Box(
+        modifier = Modifier
+            .size(28.dp)
+            .alpha(if (dimmed) 0.4f else 1f)
+            .clip(shape)
+            .then(look.fill?.let { Modifier.background(it) } ?: Modifier)
+            .then(look.edge?.let { Modifier.border(1.25.dp, it, shape) } ?: Modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, null, tint = look.ink, modifier = Modifier.size((look.iconDp * 0.6f).dp))
     }
 }
 

@@ -167,7 +167,13 @@ right-to-left language the slides mirror.
   (D-127): ⏮ / ⏭ open the adjacent **existing** hymn (the setlist's
   neighbours during a run) and TalkBack names its number, "Next hymn,
   3"; ▶ is a 56 dp circle (a squircle in Squircle Studio) and the side
-  buttons 48 dp; swipe and edge taps page too. A sideways
+  buttons 48 dp. Customize › Lyrics picks the side buttons' look apart
+  from the dock (Next / Previous: Soft Disc, the default; Ghost, a
+  28 dp icon alone; Accent Ring; Tonal Squircle, the accent's tint) —
+  it holds for − and + during a run too, and a side button with
+  nothing that way dims to 40 % — and ▶ / ❚❚ and ■ share one look
+  (Play / Pause / Stop), ■ at 48 dp (D-133). Swipe and edge taps page
+  too. A sideways
   drag moves the page with the finger and the neighbouring hymn
   (header and first verses) comes in beside it, 16 dp apart; past
   35 % of the width or on a fling the page slides on and that hymn

@@ -188,6 +188,15 @@ enum class PlayButtonStyle(val label: String) {
     NEON_VINYL("Neon Vinyl"),
 }
 
+/** How the lyrics dock draws ⏮ and ⏭ (and − / + while auto-scroll runs). */
+@Serializable
+enum class NavButtonStyle(val label: String) {
+    SOFT_DISC("Soft Disc"),
+    GHOST("Ghost"),
+    ACCENT_RING("Accent Ring"),
+    TONAL_SQUIRCLE("Tonal Squircle"),
+}
+
 @Serializable
 data class UiVariantOverrides(
     val cardStyle: CardStyleOverride? = null,
@@ -221,6 +230,7 @@ data class UiVariantOverrides(
     val hymnListLayout: HymnListLayout = HymnListLayout.ONE_PANEL,
     val bookBarStyle: BookBarStyle = BookBarStyle.BAR,
     val bookBarHeight: BookBarHeight = BookBarHeight.REGULAR,
+    val navButtonStyle: NavButtonStyle = NavButtonStyle.SOFT_DISC,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 

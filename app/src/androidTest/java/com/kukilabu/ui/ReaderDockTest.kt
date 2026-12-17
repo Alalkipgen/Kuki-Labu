@@ -3,22 +3,34 @@ package com.kukilabu.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.LyricsPlayerDockStyle
+import com.kukilabu.domain.NavButtonStyle
+import com.kukilabu.domain.PlayButtonStyle
+import com.kukilabu.ui.reader.DockMode
+import com.kukilabu.ui.reader.ReaderDock
 import com.kukilabu.ui.reader.ReaderScreen
 import com.kukilabu.ui.reader.SetlistAutoAdvance
 import com.kukilabu.ui.theme.KukiLabuTheme
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -31,6 +43,8 @@ import org.junit.runner.RunWith
  * run's length and show the new total for a moment; pausing shows
  * ♥ · ⏮ · ▶ · ⏭ · ■, and ■ Stop brings the normal dock back. ⏭ during a
  * run opens the next hymn, and the run starts there after the countdown.
+ * Every Next / Previous and Play / Pause / Stop style keeps the buttons'
+ * sizes, their dimmed state and their taps.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderDockTest {
@@ -137,6 +151,54 @@ class ReaderDockTest {
         }
     }
 
+    @Test
+    fun everyButtonStyleKeepsItsSizesAndTaps() {
+        var nav by mutableStateOf(NavButtonStyle.SOFT_DISC)
+        var play by mutableStateOf(PlayButtonStyle.SPOTIFY_CIRCLE)
+        var stops = 0
+        var nexts = 0
+        composeRule.setContent {
+            KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+                ReaderDock(
+                    mode = DockMode.PAUSED,
+                    dockStyle = LyricsPlayerDockStyle.FLOATING_GLASS,
+                    playButtonStyle = play,
+                    navButtonStyle = nav,
+                    isFavourite = false,
+                    prevNumber = null,
+                    nextNumber = 3,
+                    durationSec = 150,
+                    remainingSec = 90,
+                    countdownSec = 0,
+                    progress = { 0.4f },
+                    onToggleFavourite = {},
+                    onPrev = {},
+                    onNext = { nexts++ },
+                    onPlay = {},
+                    onPause = {},
+                    onStop = { stops++ },
+                    onFaster = {},
+                    onSlower = {},
+                    onEnterFocus = {},
+                )
+            }
+        }
+        for (n in NavButtonStyle.entries) for (p in PlayButtonStyle.entries) {
+            nav = n
+            play = p
+            composeRule.waitForIdle()
+            // No hymn before this one: ⏮ is dimmed and does nothing.
+            composeRule.onNodeWithContentDescription(PREV_NONE).assertIsNotEnabled().assertWidthIsEqualTo(48.dp)
+            composeRule.onNodeWithContentDescription(NEXT).assertIsEnabled().assertWidthIsEqualTo(48.dp).performClick()
+            composeRule.onNodeWithContentDescription(RESUME).assertWidthIsEqualTo(56.dp)
+            // ■ is the play button's smaller twin, still a 48 dp target.
+            composeRule.onNodeWithContentDescription(STOP).assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp).performClick()
+        }
+        val combinations = NavButtonStyle.entries.size * PlayButtonStyle.entries.size
+        assertEquals(combinations, nexts)
+        assertEquals(combinations, stops)
+    }
+
     private fun countOf(description: String): Int =
         composeRule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().size
 
@@ -164,6 +226,7 @@ class ReaderDockTest {
         const val SLOWER = "10 seconds slower"
         const val MORE = "More options"
         const val PREV = "Previous hymn, 1"
+        const val PREV_NONE = "Previous hymn"
         const val NEXT = "Next hymn, 3"
         const val FOCUS = "Focus mode"
         const val TOTAL = "Auto-scroll total"
