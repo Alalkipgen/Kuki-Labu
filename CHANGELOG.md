@@ -163,6 +163,9 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyrics text size:** the lyrics now open at 19 sp instead of 22 sp,
+  so a whole verse and its chorus fit on the screen. A size you already
+  chose in Text & spacing is kept.
 - **Lyrics dock styles:** Floating Glass floats on a soft shadow with a
   light top edge; Split 3-Pod's three pods are the same height (a
   little smaller on the narrowest phones, so the buttons keep their

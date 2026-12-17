@@ -425,7 +425,8 @@ Long content — a hymn title, a setlist's name — may still end in …
 where its row has a fixed height.
 
 **Reader scale.** 16 / 19 / 22 / 26 / 30 / 34 sp (six steps,
-user-selectable, live preview in Settings → Text & spacing), line height selectable
+user-selectable, live preview in Settings → Text & spacing; 19 sp
+until one is chosen, D-150), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
 control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale, times Settings → App text size (default 100 %; with the phone's font size it stops at twice the standard size, D-120), which the lyrics, their header title and the Text & spacing preview ignore (D-114). The app
 respects system font scale up to 200% without clipping — verified by
