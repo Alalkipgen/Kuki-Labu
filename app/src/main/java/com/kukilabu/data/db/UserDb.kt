@@ -170,6 +170,20 @@ interface UserDao {
 
     @Query("DELETE FROM user_chords WHERE bookId = :bookId AND number = :number")
     suspend fun removeUserChords(bookId: String, number: Int)
+
+    // ---- backup: every row, and rows put back without replacing any ----
+
+    @Query("SELECT * FROM favourites ORDER BY bookId, number")
+    suspend fun allFavourites(): List<FavouriteEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun restoreFavourites(entries: List<FavouriteEntity>)
+
+    @Query("SELECT * FROM history ORDER BY viewedAt DESC")
+    suspend fun allHistory(): List<HistoryEntity>
+
+    @Query("SELECT * FROM user_chords ORDER BY bookId, number")
+    suspend fun allUserChords(): List<UserChordsEntity>
 }
 
 @Database(

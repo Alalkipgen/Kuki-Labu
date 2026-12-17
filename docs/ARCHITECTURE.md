@@ -125,6 +125,23 @@ user database is the opposite: content updates never touch it (D-12).
 Both databases set `exportSchema = true`; CI uploads the generated
 schemas as an artifact (committing them is a standing task).
 
+**Backup file** (`domain/Backup`, `data/UserBackup`): everything the
+reader made, as one versioned JSON text (`app: "kuki-labu"`,
+`format: 1`) — favourites, history, setlists with their entries,
+`user_chords` and the backed-up settings (`SettingsStore.Keys.backedUp`;
+never import state). `HymnRepository.backupRows` / `restoreRows` read
+and add the rows in one user-db transaction; `SettingsStore`
+`backupValues` / `restoreBackupValues` do the settings. Parsing is
+pure and bounded (8 M characters, 20 000 rows, 64 KB per chord sheet)
+and drops unusable rows; a file from a newer format is refused, not
+half-read. A restore only adds: favourites and history the phone
+lacks, setlists it does not already have (same name and hymns), chord
+sheets newer than the phone's, and per-hymn auto-scroll times, saved
+themes and recent searches the phone has none of. Only the looks and
+reading settings, one value each, follow the backup — and only when it
+holds settings at all. No account and no network; where the file goes
+is the reader's choice.
+
 ## 5. Search pipeline
 
 1. **Number-jump first**: `domain/NumberJump` parses `[book-code]
