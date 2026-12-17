@@ -2283,3 +2283,21 @@ docs/PLAN.md §2.
   `ChordSheetTest` (words own the chords inside them; one chord per
   word, the chorus too), `ChordEditorTest` (a word takes Eb in B♭,
   then Eb7, then loses it; each change is handed back; Done closes).
+- **D-138 (2026-12-17)** Chords travel as a .cho file, step 4 of the
+  chords plan. The ⋮ sheet gets Share chords (.cho) whenever the hymn
+  shows chords (the reader's own, else the book's) and Import chords
+  (.cho) always. Sharing writes `ChordSheet`'s ChordPro text, with the
+  key and a `{title: 2. …}` line, to one cache file named by number and
+  title (only that file is kept) and hands it to the share sheet
+  through the app's FileProvider. Importing opens the system picker for
+  any file, because chord sheets arrive as .cho, .txt or untyped; it
+  reads at most 64 KB as UTF-8 (a byte-order mark dropped) and keeps
+  the chords only when `ChordSheet.read` lines them up with this
+  hymn's verses and chorus; otherwise it says they don't fit, and an
+  unreadable file says so. An import replaces the reader's own chords,
+  turns Show chords on and offers Undo, which puts the old sheet back
+  (or removes the new one). Tests: `ChordSheetTest` (a shared file is
+  named by number and title), `ChordFilesTest` (a picked file reads
+  back without its byte-order mark, a file over the limit or missing
+  gives nothing; ⋮ offers Share chords only when there are chords, and
+  Import chords always).

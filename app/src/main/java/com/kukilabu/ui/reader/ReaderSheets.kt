@@ -447,6 +447,10 @@ internal fun MoreSheet(
     onShare: () -> Unit,
     onCopy: () -> Unit,
     onDismiss: () -> Unit,
+    /** Shares the hymn's chords as a .cho file; null when it has none. */
+    onShareChords: (() -> Unit)? = null,
+    /** Picks a .cho file to read chords from; null hides the row. */
+    onImportChords: (() -> Unit)? = null,
 ) {
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
@@ -524,6 +528,24 @@ internal fun MoreSheet(
                     description = stringResource(R.string.reader_copy),
                     onClick = { close(onCopy) },
                 )
+                onShareChords?.let { share ->
+                    RowDivider()
+                    ActionRow(
+                        icon = Symbols.Piano,
+                        label = stringResource(R.string.reader_share_chords),
+                        description = stringResource(R.string.reader_share_chords),
+                        onClick = { close(share) },
+                    )
+                }
+                onImportChords?.let { import ->
+                    RowDivider()
+                    ActionRow(
+                        icon = Symbols.Download,
+                        label = stringResource(R.string.reader_import_chords),
+                        description = stringResource(R.string.reader_import_chords),
+                        onClick = { close(import) },
+                    )
+                }
             }
             HorizontalDivider(
                 modifier = Modifier.padding(vertical = 14.dp),
