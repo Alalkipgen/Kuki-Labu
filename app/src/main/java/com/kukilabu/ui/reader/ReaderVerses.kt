@@ -79,15 +79,8 @@ internal fun LyricLines(
     chords: List<ChordPro.Line>? = null,
     chordColor: Color = text.color,
 ) {
-    if (chords != null && chords.size == lines.size) {
-        Column(
-            modifier = modifier,
-            horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
-        ) {
-            chords.forEach { line -> ChordLyricLine(line, text, chordColor, centered) }
-        }
-        return
-    }
+    // A line gets a chord row only when it has chords; the others keep the plain spacing.
+    val lineChords = chords?.takeIf { it.size == lines.size }
     val indentStyle = LocalTextStyle.current.copy(
         textIndent = if (centered) TextIndent.None else TextIndent(restLine = 0.6.em),
     )
@@ -95,7 +88,12 @@ internal fun LyricLines(
         modifier = modifier,
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
     ) {
-        lines.forEach { line ->
+        lines.forEachIndexed { i, line ->
+            val chordLine = lineChords?.get(i)?.takeIf { it.marks.isNotEmpty() }
+            if (chordLine != null) {
+                ChordLyricLine(chordLine, text, chordColor, centered)
+                return@forEachIndexed
+            }
             Text(
                 text = line,
                 fontSize = text.fontSize,
