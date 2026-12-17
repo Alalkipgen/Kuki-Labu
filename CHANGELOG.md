@@ -13,6 +13,10 @@ Rename this section to the next version before tagging; the release
 workflow refuses any other top section.
 
 ### Added
+- **Your own chords:** Aa › Add chords opens a chord editor — tap a
+  word and pick a chord from the hymn's key (it starts from the sol-fa
+  "Doh is …"), add 7, sus4 or a bass note. Chords stay on your phone,
+  show above the lyrics with Show chords, and never change the book.
 - **Hymn list layout:** Customizer › Sliders › Hymn list shows every
   hymn list as one panel (as before) or each hymn on a card of its own.
   The choice stays when you switch theme presets.

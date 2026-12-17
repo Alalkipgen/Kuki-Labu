@@ -113,4 +113,45 @@ object ChordSheet {
             (chorus == null || readChorus!!.map { it.text } == chorus)
         return if (fits) Parsed(key, ChordPro.Hymn(readVerses, readChorus)) else null
     }
+
+    /** A word of a lyric line for the editor: its text, where it starts, and the span its chord may sit in. */
+    data class Word(val text: String, val at: Int, val span: IntRange)
+
+    private val WORD = Regex("""\S+""")
+
+    /**
+     * The words of [text] in order. A word's span runs to the next word, so
+     * a chord inside it (from an imported sheet) or after the line's last
+     * letter ("Amen[Em]") belongs to it.
+     */
+    fun words(text: String): List<Word> {
+        val found = WORD.findAll(text).toList()
+        return found.mapIndexed { i, m ->
+            val from = if (i == 0) 0 else m.range.first
+            val until = if (i == found.lastIndex) text.length + 1 else found[i + 1].range.first
+            Word(m.value, m.range.first, from until until)
+        }
+    }
+
+    /** The chord over [word] in [line] ("G", or "G D" for two), or null. */
+    fun chordOver(line: ChordPro.Line, word: Word): String? =
+        line.marks.filter { it.index in word.span }.takeIf { it.isNotEmpty() }?.joinToString(" ") { it.chord }
+
+    /**
+     * [chords] with [chord] over [word] of line [line] in verse [verse]
+     * (the chorus when −1), in place of any chord inside that word; null
+     * takes the word's chord off.
+     */
+    fun withChord(chords: ChordPro.Hymn, verse: Int, line: Int, word: Word, chord: String?): ChordPro.Hymn {
+        fun edit(l: ChordPro.Line): ChordPro.Line {
+            val kept = l.marks.filterNot { it.index in word.span }
+            return l.copy(marks = if (chord == null) kept else (kept + ChordPro.Mark(word.at, chord)).sortedBy { it.index })
+        }
+        fun List<ChordPro.Line>.editLine() = mapIndexed { i, l -> if (i == line) edit(l) else l }
+        return if (verse < 0) {
+            chords.copy(chorus = chords.chorus?.editLine())
+        } else {
+            chords.copy(verses = chords.verses.mapIndexed { v, stanza -> if (v == verse) stanza.editLine() else stanza })
+        }
+    }
 }
