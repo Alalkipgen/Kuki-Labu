@@ -458,7 +458,7 @@ folder. One branch per step, in this order.
 - [x] Settings › Account card: sign in, status, Sync now, sign out, delete cloud backup, switching account
 - [x] Privacy policy page (site/privacy.html on GitHub Pages, About › Privacy policy), owner setup guide (docs/DRIVE-SYNC-SETUP.md), final plan (docs/handoff/drive-sync-final-plan.md)
 - [ ] Two-phone test on devices; release
-- [ ] Owner: Google Cloud project, Drive API, scope, Android clients for the release and Test APK keys (done); Pages on, branding links, consent screen in production (docs/DRIVE-SYNC-SETUP.md)
+- [ ] Owner: Google Cloud project, Drive API, scope, Android clients for the release and Test APK keys, Pages on (done); branding links and brand verification (Search Console for alalkipgen.github.io), consent screen in production (docs/DRIVE-SYNC-SETUP.md)
 
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)
 
