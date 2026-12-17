@@ -2089,3 +2089,17 @@ docs/PLAN.md §2.
   only directional icons mirror; Music Studio is all Symbols with the
   filled tabs; the other packs unchanged). Owner choice after the design
   review.
+- **D-126 (2026-12-17)** The app's own controls draw Material Symbols
+  too, in every icon pack: close, back, the play and pause
+  buttons, the sheets, the setlist editor, the update sheet and the
+  Settings rows used Material Icons (Rounded, Filled and Outlined
+  mixed). They follow D-125: outlined, with play and pause filled. Four
+  icons change meaning to say what the row does: Chords & key becomes
+  a piano (it was the music library icon, now the open book of the
+  Library tab), App text size takes `format_size` (it had the text
+  field icon), Text & spacing takes `format_line_spacing` (it had the
+  text size icon) and Check for updates takes `system_update` (other
+  Refresh buttons keep refresh). The About badge keeps its music
+  library icon, filled. Test: `SymbolsTest` (no source file but
+  `AppIcons.kt` imports Material Icons). Owner choice after the design
+  review.

@@ -31,16 +31,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -105,6 +95,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.Symbols
 
 /** The list's padding: the bottom clears the floating dock the list runs under (D-52). */
 @Composable
@@ -147,13 +138,13 @@ fun SetlistsContent(
                 ActionPill(
                     text = stringResource(R.string.setlists_new),
                     onClick = { creating = true },
-                    icon = Icons.Filled.Add,
+                    icon = Symbols.Add,
                     kind = PillKind.PRIMARY,
                 )
                 ActionPill(
                     text = stringResource(R.string.setlists_import),
                     onClick = { importing = true },
-                    icon = Icons.Filled.Download,
+                    icon = Symbols.Download,
                 )
             }
         }
@@ -319,7 +310,7 @@ private fun SetlistCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.PlayArrow,
+                        imageVector = Symbols.PlayArrowFilled,
                         contentDescription = null,
                         tint = style.pillActiveText,
                         modifier = Modifier.size(26.dp),
@@ -509,7 +500,7 @@ fun SetlistDetailContent(
                         ActionPill(
                             text = stringResource(R.string.setlist_play),
                             onClick = { onPlayEntry(firstPlayable.bookId, firstPlayable.number) },
-                            icon = Icons.Filled.PlayArrow,
+                            icon = Symbols.PlayArrowFilled,
                             kind = PillKind.PRIMARY,
                         )
                     }
@@ -589,7 +580,7 @@ fun SetlistDetailContent(
                     )
                     ActionPill(
                         text = stringResource(R.string.setlist_rename),
-                        icon = Icons.Filled.Edit,
+                        icon = Symbols.Edit,
                         onClick = {
                             nameText = setlist?.name.orEmpty()
                             renaming = true
@@ -597,7 +588,7 @@ fun SetlistDetailContent(
                     )
                     ActionPill(
                         text = stringResource(R.string.setlist_delete_short),
-                        icon = Icons.Filled.Delete,
+                        icon = Symbols.Delete,
                         kind = PillKind.DANGER,
                         onClick = { confirmingDelete = true },
                     )
@@ -721,7 +712,7 @@ private fun SetlistEntryRow(
         Box(handleModifier) {
             IconButton(onClick = { menuOpen = true }) {
                 Icon(
-                    imageVector = Icons.Filled.DragHandle,
+                    imageVector = Symbols.DragHandle,
                     contentDescription = stringResource(R.string.setlist_entry_options, name),
                     tint = muted,
                 )
@@ -731,7 +722,7 @@ private fun SetlistEntryRow(
                 ProvideAppTextScale {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.setlist_move_up)) },
-                        leadingIcon = { Icon(Icons.Filled.KeyboardArrowUp, contentDescription = null) },
+                        leadingIcon = { Icon(Symbols.KeyboardArrowUp, contentDescription = null) },
                         enabled = index > 0,
                         onClick = {
                             menuOpen = false
@@ -740,7 +731,7 @@ private fun SetlistEntryRow(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.setlist_move_down)) },
-                        leadingIcon = { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null) },
+                        leadingIcon = { Icon(Symbols.KeyboardArrowDown, contentDescription = null) },
                         enabled = !isLast,
                         onClick = {
                             menuOpen = false
@@ -749,7 +740,7 @@ private fun SetlistEntryRow(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.setlist_remove_entry)) },
-                        leadingIcon = { Icon(Icons.Filled.Close, contentDescription = null) },
+                        leadingIcon = { Icon(Symbols.Close, contentDescription = null) },
                         onClick = {
                             menuOpen = false
                             onRemove()

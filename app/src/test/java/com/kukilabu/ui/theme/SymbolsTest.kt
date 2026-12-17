@@ -11,6 +11,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class SymbolsTest {
 
@@ -116,5 +117,18 @@ class SymbolsTest {
             assertSame(pack.name, icons.settings, icons.settingsSelected)
             icons.all().forEach { assertFalse("${pack.name} ${it.name}", it.name.startsWith("Symbols.")) }
         }
+    }
+
+    @Test
+    fun theAppsOwnControlsDrawMaterialSymbolsToo() {
+        val sources = File("src/main/java")
+        assertTrue(sources.absolutePath, sources.isDirectory)
+        val packs = File(sources, "com/kukilabu/ui/theme/AppIcons.kt")
+        val mixed = sources.walk()
+            .filter { it.isFile && it.extension == "kt" && it != packs }
+            .filter { "androidx.compose.material.icons" in it.readText() }
+            .map { it.name }
+            .toList()
+        assertEquals("only the icon packs use Material Icons", emptyList<String>(), mixed)
     }
 }

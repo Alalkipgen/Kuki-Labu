@@ -438,7 +438,9 @@ network). Icons are outlined; the filled twin marks a state that is
 on: the selected bottom tab, a saved heart and the play controls. The
 Library tab is an open book (`menu_book`). Arrows, back, Backspace,
 the queue and Open in new mirror in right-to-left layouts. The other
-five packs keep their own families (D-125).
+five packs keep their own families (D-125). The app's own controls
+(close, play, sheets, Settings rows) draw Symbols in every pack; only
+`AppIcons.kt` still imports Material Icons (D-126).
 
 **Icon and splash.** The logo is the owner-supplied open book with a
 music note: colourful pages and a white note on deep indigo

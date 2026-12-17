@@ -26,12 +26,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -94,6 +88,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.Symbols
 
 private val BackgroundNames = listOf(
     R.string.background_auto,
@@ -358,7 +353,7 @@ internal fun ReadingSheet(
             )
             if (hasChords) {
                 ToggleRow(
-                    icon = Icons.Rounded.LibraryMusic,
+                    icon = Symbols.Piano,
                     label = if (chordKey != null) {
                         stringResource(R.string.reader_show_chords_key, chordKey)
                     } else {
@@ -369,7 +364,7 @@ internal fun ReadingSheet(
                 )
             }
             ToggleRow(
-                icon = Icons.Rounded.Repeat,
+                icon = Symbols.Repeat,
                 label = stringResource(R.string.reader_repeat_chorus),
                 checked = settings.repeatChorusFull,
                 onChange = onRepeatChorus,
@@ -504,7 +499,7 @@ internal fun MoreSheet(
                 )
                 RowDivider()
                 ActionRow(
-                    icon = Icons.Rounded.Image,
+                    icon = Symbols.Image,
                     label = stringResource(R.string.reader_lyric_card),
                     description = stringResource(R.string.reader_lyric_card),
                     onClick = { close(onLyricCard) },
@@ -518,7 +513,7 @@ internal fun MoreSheet(
                 )
                 RowDivider()
                 ActionRow(
-                    icon = Icons.Rounded.ContentCopy,
+                    icon = Symbols.ContentCopy,
                     label = stringResource(R.string.reader_copy_short),
                     description = stringResource(R.string.reader_copy),
                     onClick = { close(onCopy) },
@@ -530,7 +525,7 @@ internal fun MoreSheet(
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.Info,
+                    imageVector = Symbols.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),

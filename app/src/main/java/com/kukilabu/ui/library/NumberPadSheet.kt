@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -80,6 +78,7 @@ import com.kukilabu.ui.theme.styleType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.Symbols
 
 const val NUMPAD_TEST_TAG = "numpad"
 const val NUMPAD_PREVIEW_TEST_TAG = "numpad_preview"
@@ -275,7 +274,7 @@ internal fun NumberPadContent(
                 modifier = Modifier.weight(1f).testTag(NUMPAD_BACKSPACE_TEST_TAG),
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.Backspace,
+                    imageVector = Symbols.Backspace,
                     contentDescription = stringResource(R.string.jump_backspace),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(26.dp),

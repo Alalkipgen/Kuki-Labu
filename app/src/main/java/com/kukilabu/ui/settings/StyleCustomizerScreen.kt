@@ -62,8 +62,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -122,6 +120,7 @@ import com.kukilabu.ui.theme.visibleBoundaryColor
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.theme.Symbols
 
 private enum class CustomizerTab(val labelRes: Int) {
     SURFACE(R.string.customizer_tab_surface),
@@ -1450,7 +1449,7 @@ private fun LyricsTabContent(
                                         modifier = Modifier.size(32.dp).clip(CircleShape).background(style.pillActiveBg),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(Icons.Rounded.PlayArrow, null, tint = style.pillActiveText, modifier = Modifier.size(20.dp))
+                                        Icon(Symbols.PlayArrowFilled, null, tint = style.pillActiveText, modifier = Modifier.size(20.dp))
                                     }
                                 }
                                 PlayButtonStyle.APPLE_GLASS_ORB -> {
@@ -1462,7 +1461,7 @@ private fun LyricsTabContent(
                                             .border(1.25.dp, Color.White.copy(alpha = 0.9f), CircleShape),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(Icons.Rounded.PlayArrow, null, tint = primary, modifier = Modifier.size(20.dp))
+                                        Icon(Symbols.PlayArrowFilled, null, tint = primary, modifier = Modifier.size(20.dp))
                                     }
                                 }
                                 PlayButtonStyle.SQUIRCLE_STUDIO -> {
@@ -1474,7 +1473,7 @@ private fun LyricsTabContent(
                                             .border(1.25.dp, primary.copy(alpha = 0.8f), RoundedCornerShape(9.dp)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(Icons.Rounded.PlayArrow, null, tint = Color.White, modifier = Modifier.size(20.dp))
+                                        Icon(Symbols.PlayArrowFilled, null, tint = Color.White, modifier = Modifier.size(20.dp))
                                     }
                                 }
                                 PlayButtonStyle.NEON_VINYL -> {
@@ -1490,7 +1489,7 @@ private fun LyricsTabContent(
                                             ),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(Icons.Rounded.PlayArrow, null, tint = Color(0xFF38BDF8), modifier = Modifier.size(19.dp))
+                                        Icon(Symbols.PlayArrowFilled, null, tint = Color(0xFF38BDF8), modifier = Modifier.size(19.dp))
                                     }
                                 }
                             }

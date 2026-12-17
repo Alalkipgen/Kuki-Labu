@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.shapes
 
 /** The touch size of a sheet header's × and ←. */
@@ -49,7 +47,7 @@ fun SheetTitleBar(
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null && backDescription != null) {
-            SheetIconButton(Icons.AutoMirrored.Rounded.ArrowBack, backDescription, onBack)
+            SheetIconButton(Symbols.ArrowBack, backDescription, onBack)
             Spacer(Modifier.width(8.dp))
         }
         Text(
@@ -61,7 +59,7 @@ fun SheetTitleBar(
                 .semantics { heading() },
         )
         Spacer(Modifier.width(8.dp))
-        SheetIconButton(Icons.Rounded.Close, closeDescription, onClose)
+        SheetIconButton(Symbols.Close, closeDescription, onClose)
     }
 }
 
