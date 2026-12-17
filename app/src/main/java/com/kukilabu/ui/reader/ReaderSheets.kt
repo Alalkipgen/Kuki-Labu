@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -31,7 +33,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -69,6 +70,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
+import com.kukilabu.domain.ChordPalette
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.ui.components.UndoSnackbar
@@ -158,12 +160,15 @@ internal fun ReaderSheet(
 }
 
 /**
- * The Aa sheet: every reading setting in one place — text size, line
- * spacing, this hymn's auto-scroll time (with the start delay, which is
- * for all hymns), sol-fa and chorus switches, then the look: header,
- * theme and page colour. It opens at half height. Each choice applies
- * at once (a slider when it is let go).
+ * The Aa sheet: every reading setting in four cards — Text (size: A−,
+ * slider, A+ and one-tap sizes; line spacing in words), Show (Sol-fa,
+ * Chords and Full chorus as filter chips; Add / Edit chords), Auto-scroll
+ * (this hymn's time, the start delay for all hymns, Reset) and Look
+ * (header, theme, page colour). The Text and Auto-scroll headers show
+ * the current value, so the half-open sheet tells the state. Each choice
+ * applies at once (a slider when it is let go).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReadingSheet(
     settings: UserSettings,
@@ -220,215 +225,307 @@ internal fun ReadingSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+                .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             val textSizeLabel = stringResource(R.string.settings_text_size)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel(textSizeLabel, Modifier.weight(1f))
-                ValueChip(sizeDraft.toString())
-            }
-            Row(
-                modifier = Modifier.padding(top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                val sizeBubble = stringResource(R.string.settings_text_size_value, sizeDraft)
-                StepPill(
-                    text = stringResource(R.string.reader_text_smaller_mark),
-                    description = stringResource(R.string.reader_text_smaller),
-                    enabled = sizeDraft > UserSettings.MIN_TEXT_SIZE_SP,
-                ) { saveSize(sizeDraft - 1) }
-                StyledSlider(
-                    value = sizeDraft.toFloat(),
-                    onValueChange = { v ->
-                        sizeDraft = v.roundToInt().coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP)
+            val spacingValue = stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(ReaderLineHeights[lineStep]))
+            SheetCard(Symbols.FormatSize, stringResource(R.string.reader_card_text), stringResource(R.string.reader_card_text_value, sizeDraft, spacingValue)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    val sizeBubble = stringResource(R.string.settings_text_size_value, sizeDraft)
+                    StepPill(
+                        text = stringResource(R.string.reader_text_smaller_mark),
+                        description = stringResource(R.string.reader_text_smaller),
+                        enabled = sizeDraft > UserSettings.MIN_TEXT_SIZE_SP,
+                    ) { saveSize(sizeDraft - 1) }
+                    StyledSlider(
+                        value = sizeDraft.toFloat(),
+                        onValueChange = { v ->
+                            sizeDraft = v.roundToInt().coerceIn(UserSettings.MIN_TEXT_SIZE_SP, UserSettings.MAX_TEXT_SIZE_SP)
+                        },
+                        onValueChangeFinished = { saveSize(sizeDraft) },
+                        valueRange = UserSettings.MIN_TEXT_SIZE_SP.toFloat()..UserSettings.MAX_TEXT_SIZE_SP.toFloat(),
+                        modifier = Modifier
+                            .weight(1f)
+                            .semantics { contentDescription = textSizeLabel },
+                        valueLabel = { sizeBubble },
+                    )
+                    StepPill(
+                        text = stringResource(R.string.reader_text_larger_mark),
+                        description = stringResource(R.string.reader_text_larger),
+                        enabled = sizeDraft < UserSettings.MAX_TEXT_SIZE_SP,
+                    ) { saveSize(sizeDraft + 1) }
+                }
+                // One tap to a size on the reader scale; the slider and A− / A+ stay for exact sizes.
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    ReaderTextSizes.map { it.roundToInt() }.forEach { sp ->
+                        ChoiceChip(
+                            label = sp.toString(),
+                            description = stringResource(R.string.settings_text_size_value, sp),
+                            selected = sp == sizeDraft,
+                            modifier = Modifier.weight(1f),
+                        ) { saveSize(sp) }
+                    }
+                }
+                val spacingWords = listOf(R.string.reader_spacing_tight, R.string.reader_spacing_normal, R.string.reader_spacing_relaxed)
+                StyledSegmentedTrack(
+                    options = ReaderLineHeights.indices.toList(),
+                    selected = lineStep,
+                    labelOf = { step -> stringResource(spacingWords[step.coerceIn(0, spacingWords.lastIndex)]) },
+                    contentDescriptionOf = { step ->
+                        stringResource(
+                            R.string.reader_spacing_description,
+                            stringResource(spacingWords[step.coerceIn(0, spacingWords.lastIndex)]),
+                            stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(ReaderLineHeights[step])),
+                        )
                     },
-                    onValueChangeFinished = { saveSize(sizeDraft) },
-                    valueRange = UserSettings.MIN_TEXT_SIZE_SP.toFloat()..UserSettings.MAX_TEXT_SIZE_SP.toFloat(),
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = textSizeLabel },
-                    valueLabel = { sizeBubble },
+                    onSelect = onLineStep,
+                    large = true,
                 )
-                StepPill(
-                    text = stringResource(R.string.reader_text_larger_mark),
-                    description = stringResource(R.string.reader_text_larger),
-                    enabled = sizeDraft < UserSettings.MAX_TEXT_SIZE_SP,
-                ) { saveSize(sizeDraft + 1) }
             }
 
-            SectionLabel(stringResource(R.string.settings_line_spacing), Modifier.padding(top = 14.dp, bottom = 10.dp))
-            StyledSegmentedTrack(
-                options = ReaderLineHeights.indices.toList(),
-                selected = lineStep,
-                labelOf = { step ->
-                    stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(ReaderLineHeights[step]))
-                },
-                onSelect = onLineStep,
-                large = true,
-            )
+            SheetCard(Symbols.Tune, stringResource(R.string.reader_card_show), value = null) {
+                val icons = LocalAppIcons.current
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChipToggle(icons.musicNote, stringResource(R.string.reader_chip_solfa), settings.showSolfa, onShowSolfa)
+                    if (hasChords) {
+                        FilterChipToggle(
+                            Symbols.Piano,
+                            if (chordKey != null) {
+                                stringResource(R.string.reader_chip_chords_key, ChordPalette.display(chordKey))
+                            } else {
+                                stringResource(R.string.reader_chip_chords)
+                            },
+                            settings.showChords,
+                            onShowChords,
+                        )
+                    }
+                    FilterChipToggle(Symbols.Repeat, stringResource(R.string.reader_chip_full_chorus), settings.repeatChorusFull, onRepeatChorus)
+                }
+                Spacer(Modifier.height(4.dp))
+                LinkRow(
+                    icon = if (hasChords) Symbols.Edit else Symbols.Piano,
+                    label = stringResource(if (hasChords) R.string.reader_edit_chords else R.string.reader_add_chords),
+                ) { close(onEditChords) }
+            }
 
             // This hymn's own auto-scroll time: −10s / +10s or the slider
-            // (saved when let go), and back to the Settings default.
+            // (saved when let go), the start delay, and back to the Settings default.
             val hymnTimeLabel = stringResource(R.string.reader_autoscroll_this_hymn)
             val durationText = AutoScrollMath.formatDuration(durationDraft)
-            Row(Modifier.padding(top = 22.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel(hymnTimeLabel, Modifier.weight(1f))
-                ValueChip(durationText)
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                StepPill(
-                    text = stringResource(R.string.reader_autoscroll_step_less, step),
-                    description = stringResource(R.string.reader_autoscroll_faster, step),
-                    enabled = durationDraft > minDuration,
-                    minWidth = 56.dp,
-                ) { saveDuration(durationDraft - step) }
-                StyledSlider(
-                    value = durationDraft.toFloat(),
-                    onValueChange = { v -> durationDraft = AutoScrollMath.snapDurationSec(v.roundToInt()) },
-                    onValueChangeFinished = { saveDuration(durationDraft) },
-                    valueRange = minDuration.toFloat()..maxDuration.toFloat(),
-                    valueLabel = { durationText },
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics {
-                            contentDescription = hymnTimeLabel
-                            stateDescription = durationText
-                        },
-                )
-                StepPill(
-                    text = stringResource(R.string.reader_autoscroll_step_more, step),
-                    description = stringResource(R.string.reader_autoscroll_slower, step),
-                    enabled = durationDraft < maxDuration,
-                    minWidth = 56.dp,
-                ) { saveDuration(durationDraft + step) }
-            }
-            Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 2.dp)) {
-                HintText(stringResource(R.string.reader_autoscroll_faster_short), Modifier.weight(1f))
-                HintText(stringResource(R.string.reader_autoscroll_slower_short))
-            }
-
-            Row(Modifier.padding(top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel(stringResource(R.string.settings_autoscroll_delay), Modifier.weight(1f))
-                HintText(stringResource(R.string.reader_all_hymns))
-            }
-            StyledSegmentedTrack(
-                options = DelayOptions,
-                selected = settings.autoScrollDelaySec,
-                labelOf = { delayLabel(it) },
-                onSelect = onDelay,
-                large = true,
-            )
-            val primary = MaterialTheme.colorScheme.primary
-            Box(
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .clickable(role = Role.Button) {
-                        durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
-                        onResetDuration()
-                    }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 4.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(
-                    text = stringResource(
-                        R.string.reader_autoscroll_reset,
-                        AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
-                    ),
-                    style = AppType.button,
-                    color = primary,
-                )
-            }
-
-            Spacer(Modifier.height(8.dp))
-            val icons = LocalAppIcons.current
-            ToggleRow(
-                icon = icons.musicNote,
-                label = stringResource(R.string.reader_show_solfa),
-                checked = settings.showSolfa,
-                onChange = onShowSolfa,
-            )
-            if (hasChords) {
-                ToggleRow(
-                    icon = Symbols.Piano,
-                    label = if (chordKey != null) {
-                        stringResource(R.string.reader_show_chords_key, chordKey)
-                    } else {
-                        stringResource(R.string.reader_show_chords)
-                    },
-                    checked = settings.showChords,
-                    onChange = onShowChords,
-                )
-            }
-            LinkRow(
-                icon = if (hasChords) Symbols.Edit else Symbols.Piano,
-                label = stringResource(if (hasChords) R.string.reader_edit_chords else R.string.reader_add_chords),
-            ) { close(onEditChords) }
-            ToggleRow(
-                icon = Symbols.Repeat,
-                label = stringResource(R.string.reader_repeat_chorus),
-                checked = settings.repeatChorusFull,
-                onChange = onRepeatChorus,
-            )
-
-            // The look: how the lyrics page is laid out and coloured.
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 20.dp),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-            )
-            Text(
-                text = stringResource(R.string.reader_look).uppercase(),
-                style = AppType.caps,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .padding(top = 16.dp)
-                    .semantics { heading() },
-            )
-
-            SectionLabel(stringResource(R.string.reader_header), Modifier.padding(top = 12.dp, bottom = 10.dp))
-            LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle)
-
-            SectionLabel(stringResource(R.string.reader_theme), Modifier.padding(top = 22.dp, bottom = 10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ReaderTheme.entries.forEach { theme ->
-                    ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }
+            SheetCard(Symbols.Timer, hymnTimeLabel, durationText) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    StepPill(
+                        text = stringResource(R.string.reader_autoscroll_step_less, step),
+                        description = stringResource(R.string.reader_autoscroll_faster, step),
+                        enabled = durationDraft > minDuration,
+                        minWidth = 54.dp,
+                    ) { saveDuration(durationDraft - step) }
+                    StyledSlider(
+                        value = durationDraft.toFloat(),
+                        onValueChange = { v -> durationDraft = AutoScrollMath.snapDurationSec(v.roundToInt()) },
+                        onValueChangeFinished = { saveDuration(durationDraft) },
+                        valueRange = minDuration.toFloat()..maxDuration.toFloat(),
+                        valueLabel = { durationText },
+                        modifier = Modifier
+                            .weight(1f)
+                            .semantics {
+                                contentDescription = hymnTimeLabel
+                                stateDescription = durationText
+                            },
+                    )
+                    StepPill(
+                        text = stringResource(R.string.reader_autoscroll_step_more, step),
+                        description = stringResource(R.string.reader_autoscroll_slower, step),
+                        enabled = durationDraft < maxDuration,
+                        minWidth = 54.dp,
+                    ) { saveDuration(durationDraft + step) }
                 }
-            }
-            if (themeResetKey != null) {
-                UndoSnackbar(
-                    message = stringResource(R.string.theme_customizations_reset),
-                    actionLabel = stringResource(R.string.undo),
-                    onAction = onUndoThemeReset,
-                    onTimeout = onThemeResetTimeout,
-                    key = themeResetKey,
-                )
-            }
-
-            val bgIndex = settings.readerBackground.coerceIn(0, ReaderBackgrounds.lastIndex)
-            Row(Modifier.padding(top = 22.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel(stringResource(R.string.reader_background), Modifier.weight(1f))
-                Text(
-                    text = stringResource(BackgroundNames[bgIndex]),
-                    style = AppType.rowTitle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                ReaderBackgrounds.forEachIndexed { index, colour ->
-                    BackgroundSwatch(
-                        colour = colour,
-                        name = stringResource(BackgroundNames[index]),
-                        selected = index == bgIndex,
-                        onClick = { onBackground(index) },
+                Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 2.dp)) {
+                    HintText(stringResource(R.string.reader_autoscroll_faster_short), Modifier.weight(1f))
+                    HintText(stringResource(R.string.reader_autoscroll_slower_short))
+                }
+                // The start delay, for all hymns: its label, then the chips sharing the rest of the line.
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.padding(end = 10.dp)) {
+                        Text(stringResource(R.string.settings_autoscroll_delay), style = AppType.supporting, color = MaterialTheme.colorScheme.onSurface)
+                        HintText(stringResource(R.string.reader_all_hymns))
+                    }
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        DelayOptions.forEach { sec ->
+                            ChoiceChip(
+                                label = delayLabel(sec),
+                                selected = settings.autoScrollDelaySec == sec,
+                                modifier = Modifier.weight(1f),
+                            ) { onDelay(sec) }
+                        }
+                    }
+                }
+                val primary = MaterialTheme.colorScheme.primary
+                Box(
+                    modifier = Modifier
+                        .padding(top = 6.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(role = Role.Button) {
+                            durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
+                            onResetDuration()
+                        }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.reader_autoscroll_reset,
+                            AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                        ),
+                        style = AppType.button,
+                        color = primary,
                     )
                 }
             }
+
+            // The look: how the lyrics page is laid out and coloured.
+            SheetCard(Symbols.Palette, stringResource(R.string.reader_look), value = null) {
+                LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle)
+                Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ReaderTheme.entries.forEach { theme ->
+                        ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }
+                    }
+                }
+                if (themeResetKey != null) {
+                    UndoSnackbar(
+                        message = stringResource(R.string.theme_customizations_reset),
+                        actionLabel = stringResource(R.string.undo),
+                        onAction = onUndoThemeReset,
+                        onTimeout = onThemeResetTimeout,
+                        key = themeResetKey,
+                    )
+                }
+                val bgIndex = settings.readerBackground.coerceIn(0, ReaderBackgrounds.lastIndex)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    ReaderBackgrounds.forEachIndexed { index, colour ->
+                        BackgroundSwatch(
+                            colour = colour,
+                            name = stringResource(BackgroundNames[index]),
+                            selected = index == bgIndex,
+                            onClick = { onBackground(index) },
+                        )
+                    }
+                }
+            }
         }
+    }
+}
+
+/**
+ * One of the Aa sheet's cards: an accent icon tile, its title (a heading
+ * for TalkBack) and, at the end, the current [value] when it has one.
+ */
+@Composable
+private fun SheetCard(icon: ImageVector, title: String, value: String?, content: @Composable ColumnScope.() -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    val style = LocalAppStyle.current
+    // The style's own card fill and outline, so a card stands out on the sheet in every theme.
+    val shape = styleCardShape(style, 20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(style.cardBg)
+            .then(if (style.cardBorderWidth > 0.dp) Modifier.border(style.cardBorderWidth, style.cardBorder, shape) else Modifier)
+            .padding(14.dp),
+    ) {
+        Row(Modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(primary.copy(alpha = 0.10f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = title,
+                style = AppType.rowTitleStrong,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            if (value != null) ValueChip(value)
+        }
+        content()
+    }
+}
+
+/** A one-tap choice (a text size, a start delay): a soft pill, outlined in the accent when chosen. */
+@Composable
+private fun ChoiceChip(label: String, selected: Boolean, modifier: Modifier = Modifier, description: String = label, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    val shape = RoundedCornerShape(50)
+    Box(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .padding(vertical = 6.dp)
+            .clip(shape)
+            .background(if (selected) primary.copy(alpha = 0.16f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .then(if (selected) Modifier.border(1.5.dp, primary, shape) else Modifier)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = description }
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = AppType.button, color = if (selected) primary else MaterialTheme.colorScheme.onSurface, maxLines = 1)
+    }
+}
+
+/** An on / off filter chip (Sol-fa, Chords, Full chorus): filled with a ✓ when on. */
+@Composable
+private fun FilterChipToggle(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    val style = LocalAppStyle.current
+    val haptics = rememberAppHaptics()
+    val shape = RoundedCornerShape(12.dp)
+    val ink = if (checked) style.pillActiveText else MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .padding(vertical = 4.dp)
+            .clip(shape)
+            .background(if (checked) style.pillActiveBg else MaterialTheme.colorScheme.surface)
+            .then(if (checked) Modifier else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape))
+            .toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                onValueChange = { on ->
+                    haptics.toggle(on)
+                    onChange(on)
+                },
+            )
+            .padding(start = 10.dp, end = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(if (checked) Symbols.Check else icon, contentDescription = null, tint = ink, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(label, style = AppType.button, color = ink, maxLines = 1)
     }
 }
 
@@ -570,37 +667,6 @@ internal fun MoreSheet(
 }
 
 /** A switch row: icon, label and a switch; the whole row toggles. */
-@Composable
-private fun ToggleRow(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    val haptics = rememberAppHaptics()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .toggleable(
-                value = checked,
-                role = Role.Switch,
-                onValueChange = { on ->
-                    haptics.toggle(on)
-                    onChange(on)
-                },
-            )
-            .heightIn(min = 52.dp)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.width(12.dp))
-        Text(
-            text = label,
-            style = AppType.rowTitle,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(checked = checked, onCheckedChange = null)
-    }
-}
-
 /** A row that opens something, its label in the accent: Add chords, Edit chords. */
 @Composable
 private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
@@ -617,17 +683,8 @@ private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
         Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(12.dp))
         Text(text = label, style = AppType.rowTitleStrong, color = primary, modifier = Modifier.weight(1f))
+        Icon(LocalAppIcons.current.chevronRight, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
     }
-}
-
-@Composable
-private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = AppType.section,
-        color = MaterialTheme.colorScheme.onSurface,
-        modifier = modifier,
-    )
 }
 
 /** The size readout ("22") in a soft accent pill. */

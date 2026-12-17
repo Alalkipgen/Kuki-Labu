@@ -2695,3 +2695,20 @@ docs/PLAN.md §2.
   ⏭. Tests: `ReaderDockColorsTest` (every icon 3:1 on its fill in every
   theme and dock; what each style draws), `ReaderDockTest` (48 / 56 dp
   sizes and taps in every pair of styles; Connected's 4 dp gaps).
+- **D-154 (2026-12-18)** The Aa sheet is four cards — Text, Show,
+  Auto-scroll, Look — like iOS Settings groups, instead of one long
+  column of labels and switches. Each card has a 30 dp accent icon
+  tile, a heading (TalkBack heading) and its current value at the end
+  ("19 sp · 1.5×", "3:00"). Text adds one-tap chips for the six reader
+  sizes; the sample showed 17 sp, but the chips use the reader's own
+  scale (16–34) so a chip and the Settings › Text & spacing steps
+  agree, and the slider and A− / A+ stay for any size. Line spacing is
+  named Tight · Normal · Relaxed (TalkBack adds the multiplier). Show
+  turns the three switches into filter chips (filled with a ✓ when on)
+  so the options read at a glance; the chords chip still appears only
+  on a hymn with chords and names its key. The Start delay becomes
+  chips on one line with "all hymns" under its label, and the "Page
+  colour" label is gone — the swatches explain themselves under Look.
+  Tests: `ReadingSheetCardsTest` (the four headings, 19 sp and Normal
+  chosen by default, chips save size, spacing and Full chorus),
+  `ReaderTopBarTest` (Aa opens the cards).
