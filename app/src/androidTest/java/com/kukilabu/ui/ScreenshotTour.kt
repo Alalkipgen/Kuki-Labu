@@ -325,11 +325,11 @@ class ScreenshotTour {
     fun t05_readerReadingSheet() {
         openReader()
         tapDescription("Reading settings")
-        await(hasText("Line spacing"))
+        await(hasText("Tight"))
         shot("05a_reader_aa_sheet")
-        scrollTo("Page colour")
-        shot("05b_reader_aa_sheet_middle")
         scrollTo("Start delay")
+        shot("05b_reader_aa_sheet_middle")
+        scrollTo("Look")
         shot("05c_reader_aa_sheet_end")
     }
 
