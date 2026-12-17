@@ -141,6 +141,10 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyrics dock styles:** Floating Glass floats on a soft shadow with a
+  light top edge; Split 3-Pod's three pods are the same height;
+  Neo-Brutal shows progress as a bold bar along its top; Frameless has
+  no dividing line, so the words fade out under the buttons.
 - **Lyrics dock buttons:** Customize › Lyrics has a new Next / Previous
   style for the dock's side buttons (Soft Disc, Ghost, Accent Ring or
   Tonal Squircle; also used for − and + during auto-scroll), and the

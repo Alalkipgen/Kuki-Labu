@@ -172,8 +172,15 @@ right-to-left language the slides mirror.
   28 dp icon alone; Accent Ring; Tonal Squircle, the accent's tint) —
   it holds for − and + during a run too, and a side button with
   nothing that way dims to 40 % — and ▶ / ❚❚ and ■ share one look
-  (Play / Pause / Stop), ■ at 48 dp (D-133). Swipe and edge taps page
-  too. A sideways
+  (Play / Pause / Stop), ■ at 48 dp (D-133). The four dock styles
+  (D-134): Floating Glass, a 36 dp-corner bar with a soft shadow just
+  outside it and a 1 dp light along its top, the progress line inside
+  its foot; Split 3-Pod, three 64 dp-tall pods (♥ and ⛶ / ■ in
+  circles, the player in a pill with the progress line along its
+  foot); Neo-Brutal, a 2 dp ink frame on a solid card with a 4 dp hard
+  shadow, the progress a 5 dp bar along its top; Frameless, no box and
+  no rule, the lyrics fading out under the buttons and a thin progress
+  line above them. Swipe and edge taps page too. A sideways
   drag moves the page with the finger and the neighbouring hymn
   (header and first verses) comes in beside it, 16 dp apart; past
   35 % of the width or on a fling the page slides on and that hymn
