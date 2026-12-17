@@ -50,8 +50,8 @@ class SyncSignInTest {
     private val access = FakeAccess()
     private var phoneHasRows = true
     private val accounts = mapOf(
-        "tok" to DriveAppFolder.Account("id-a", "a@example.com", "Lal Thang", null),
-        "tok-b" to DriveAppFolder.Account("id-b", "b@example.com", "", null),
+        "tok" to DriveAppFolder.Account("id-a", "a@example.com", "Lal Thang"),
+        "tok-b" to DriveAppFolder.Account("id-b", "b@example.com", ""),
     )
     private val signIn = SyncSignIn(access, store, { phoneHasRows }) { token ->
         accounts[token] ?: throw DriveAppFolder.DriveException.Unauthorized()

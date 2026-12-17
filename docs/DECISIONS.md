@@ -2588,3 +2588,41 @@ docs/PLAN.md §2.
   no Play services, account and Synced just now, the ⋮ menu, Reconnect
   replacing Sync now and Syncing disabling it, Merge first or
   Replace).
+- **D-149 (2026-12-17)** Drive sync's privacy policy and home page
+  are a two-page website in the repository, `site/`, published with
+  GitHub Pages at `https://alalkipgen.github.io/Kuki-Labu/` — Google's
+  consent screen needs a home page, a privacy policy link and an
+  authorized domain (`alalkipgen.github.io`) before the app can leave
+  Testing, and a page on github.com cannot be an authorized domain of
+  ours. No domain to buy or renew, and the policy changes through pull
+  requests like the code. About › Privacy policy opens
+  `privacy.html`. The policy says what stays on the phone, the two
+  uses of the internet (the update check; Drive sync only after
+  signing in), exactly what Google shares (name, email, account ID, the
+  app folder only) and what the file holds (never history or settings),
+  how to stop (Sign out, Delete cloud backup, or the Google account's
+  third-party access), and the Limited Use statement Google asks of
+  apps using its APIs. To match it, Drive's `about` call no longer
+  asks for the account's photo, which nothing showed (D-141 named it).
+  The pages load nothing from another site, and `tool/test_site.py`
+  (CI, and the Website workflow before each deploy) holds them to that
+  and to what the policy must name. The Website workflow
+  (`pages.yml`) may deploy Pages and nothing else, its actions pinned
+  by commit SHA. `docs/DRIVE-SYNC-SETUP.md` is the owner's Google
+  Cloud checklist with its status: project, Drive API, Pages, branding
+  without a logo (no brand review) with the three addresses, the
+  non-sensitive `drive.appdata` scope (no verification), one Android
+  client per signing key (release and Test APK SHA-1; debug builds,
+  `.dev`, need their own), Testing with test users until the branding
+  is in, then In production, keystore backups; and the snackbar that
+  means the SHA-1 does not match. `docs/handoff/drive-sync-final-plan.md`
+  keeps the plan the owner approved, what changed while building it,
+  and where each step stands. Open-source licences now credit
+  WorkManager (AndroidX) and Google Play services' sign-in, which is
+  under the Android SDK License rather than Apache 2.0, so the
+  credits' "all Apache 2.0" note became "unless the line says
+  otherwise". Tests: `PrivacyPolicyTest` (the About link is this
+  repository's Pages address; the setup guide gives Google the same
+  addresses, the scope and the package; the policy page names the sync
+  file and scope the code uses), `DriveAppFolderTest` (the account
+  call asks for name, email and ID only), `tool/test_site.py`.

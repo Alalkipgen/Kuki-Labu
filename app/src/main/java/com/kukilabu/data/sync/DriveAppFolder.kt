@@ -33,7 +33,8 @@ class DriveAppFolder(
 ) : SyncFolder {
     data class FileInfo(val id: String, val version: Long)
 
-    data class Account(val permissionId: String, val email: String, val name: String, val photoUrl: String?)
+    /** Whose Drive it is: what the Account card shows and what tells accounts apart — nothing more is asked. */
+    data class Account(val permissionId: String, val email: String, val name: String)
 
     /** The sync files and the server's clock when it listed them (for the sync's clock offset), if it said. */
     data class Listing(val files: List<FileInfo>, val serverTime: Long?)
@@ -92,10 +93,10 @@ class DriveAppFolder(
     }
 
     suspend fun account(): Account {
-        val fields = enc("user(displayName,emailAddress,photoLink,permissionId)")
+        val fields = enc("user(displayName,emailAddress,permissionId)")
         val reply = call("GET", "/drive/v3/about?fields=$fields")
         val user = json.decodeFromString(About.serializer(), reply.text()).user
-        return Account(user.permissionId, user.emailAddress, user.displayName, user.photoLink)
+        return Account(user.permissionId, user.emailAddress, user.displayName)
     }
 
     private fun fileInfo(reply: Reply): FileInfo {
@@ -168,7 +169,6 @@ class DriveAppFolder(
         val permissionId: String,
         val emailAddress: String = "",
         val displayName: String = "",
-        val photoLink: String? = null,
     )
     @Serializable private class ErrorReply(val error: ErrorBody)
     @Serializable private class ErrorBody(val status: String? = null, val errors: List<ErrorItem> = emptyList())

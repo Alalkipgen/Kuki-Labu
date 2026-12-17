@@ -227,6 +227,7 @@
     <string name="about_see_book">See book</string>
     <string name="about_see_book_named">See %1$s in the Library</string>
     <string name="about_source_code">Source code on GitHub</string>
+    <string name="about_privacy_policy">Privacy policy</string>
     <string name="about_credits_intro">These hymns were digitised from KBC\'s printed church hymnbooks: each page was scanned, read with OCR (optical character recognition) and checked by hand against the printed copy. If you spot a mistake, please let us know.</string>
     <string name="about_footnote">Hymn texts: see each book\'s rights in the Library.</string>
     <string name="rights_unsettled">Not yet settled</string>
