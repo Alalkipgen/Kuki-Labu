@@ -544,10 +544,10 @@ private fun RowDivider() {
 }
 
 /**
- * "Reset to default" as a card row at the very bottom (D-52): a red icon
- * tile and the red title; no chevron, it opens a confirm that says what
- * is reset. The row hugs its one line (D-56): a 36 dp tile, 8 dp above
- * and below, so about 52 dp, never under the 48 dp touch target.
+ * "Reset to default" as a card row at the very bottom: a red icon tile
+ * and the red title; no chevron, it opens a confirm that says what is
+ * reset. It has the other rows' height, tile and title size, so it reads
+ * as one of them (see docs/DESIGN.md).
  */
 @Composable
 private fun ResetRow(onClick: () -> Unit) {
@@ -557,13 +557,13 @@ private fun ResetRow(onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 48.dp)
-                .padding(start = 14.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                .heightIn(min = 62.dp)
+                .padding(start = 14.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(40.dp)
                     .clip(LocalAppStyle.current.shapes.settingsTile())
                     .background(danger.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center,
@@ -572,13 +572,13 @@ private fun ResetRow(onClick: () -> Unit) {
                     imageVector = Symbols.RestartAlt,
                     contentDescription = null,
                     tint = danger,
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(22.dp),
                 )
             }
             Spacer(Modifier.width(14.dp))
             Text(
                 text = stringResource(R.string.settings_reset),
-                style = AppType.button,
+                style = AppType.rowTitle,
                 color = danger,
                 modifier = Modifier.weight(1f),
             )

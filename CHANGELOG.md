@@ -141,6 +141,8 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Reset to default:** the row at the bottom of Settings is as tall
+  as the rows above it, with the same size icon and title.
 - **Lyric card colours:** the eight colours are now cards side by side
   in the preview: swipe to one and it is chosen, with a dot per colour
   below to see where you are or jump there. Section and size still

@@ -294,8 +294,9 @@ right-to-left language the slides mirror.
   moves under the title (14 sp) and the title wraps at word breaks —
   never "Auto-sc | roll" at a large font size. The small title bar
   gets a 1 px hairline and a soft shadow once it shows (D-52).
-  **Reset to default** is a card row at the very bottom: a 36 dp red
-  icon tile and the red title only, about 52 dp tall (D-56); it
+  **Reset to default** is a card row at the very bottom: a 40 dp red
+  icon tile and the red title only, at the other rows' 62 dp and title
+  size (D-129); it
   confirms in a dialog that says what goes back ("Theme, font,
   haptic feedback, reading and auto-scroll settings go back to
   default. Your favourites, setlists and history stay." · Cancel /
