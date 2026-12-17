@@ -17,6 +17,9 @@ workflow refuses any other top section.
   word and pick a chord from the hymn's key (it starts from the sol-fa
   "Doh is …"), add 7, sus4 or a bass note. Chords stay on your phone,
   show above the lyrics with Show chords, and never change the book.
+- **Share and import chords:** ⋮ › Share chords (.cho) sends a hymn's
+  chords as a ChordPro file; Import chords (.cho) brings a friend's
+  file in, with Undo.
 - **Hymn list layout:** Customizer › Sliders › Hymn list shows every
   hymn list as one panel (as before) or each hymn on a card of its own.
   The choice stays when you switch theme presets.

@@ -154,4 +154,11 @@ object ChordSheet {
             chords.copy(verses = chords.verses.mapIndexed { v, stanza -> if (v == verse) stanza.editLine() else stanza })
         }
     }
+
+    /** A shared file's name: "2 Eisem'a eihuhhing.cho", the title cut to 48 characters and kept to safe ones. */
+    fun fileName(number: Int, title: String): String {
+        val safe = title.filter { it.isLetterOrDigit() || it == ' ' || it == '-' || it == '\'' }
+            .replace(Regex(" +"), " ").trim().take(48).trim()
+        return if (safe.isEmpty()) "$number.cho" else "$number $safe.cho"
+    }
 }

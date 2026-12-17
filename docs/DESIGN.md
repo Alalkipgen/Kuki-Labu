@@ -174,7 +174,11 @@ right-to-left language the slides mirror.
   the word's chord, the last four used, and Remove. The first key is
   the sheet's, else the book's, else the sol-fa's ("Doh is B♭"), else
   C. Every change is saved at once, so Done and Back only close, and
-  closing turns Show chords on (D-137). Bottom dock (72 dp,
+  closing turns Show chords on (D-137). ⋮ › Share chords (.cho) sends
+  the chords on show as a ChordPro file named "2 Title.cho"; Import
+  chords (.cho) reads one back (64 KB at most) when its lines fit the
+  hymn's words, replaces the reader's own chords and offers Undo
+  (D-138). Bottom dock (72 dp,
   in the Player Dock Style, D-47): ♥ · ⏮ · ▶ · ⏭ · ⛶, icons only
   (D-127): ⏮ / ⏭ open the adjacent **existing** hymn (the setlist's
   neighbours during a run) and TalkBack names its number, "Next hymn,

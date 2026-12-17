@@ -110,4 +110,12 @@ class ChordSheetTest {
         assertEquals("[Bb]Pathen.", ChordSheet.lineText(sung.chorus!![1]))
         assertFalse(ChordSheet.hasChords(sung.copy(chorus = null)))
     }
+
+    @Test
+    fun aSharedFileIsNamedByNumberAndTitle() {
+        assertEquals("2 Eisem'a eihuhhing pau.cho", ChordSheet.fileName(2, "Eisem'a eihuhhing pau!"))
+        assertEquals("7 Pathen le.cho", ChordSheet.fileName(7, "Pathen / le?"))
+        assertEquals("9.cho", ChordSheet.fileName(9, "?!"))
+        assertTrue(ChordSheet.fileName(1, "a".repeat(100)).length <= 2 + 48 + 4)
+    }
 }

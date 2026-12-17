@@ -322,6 +322,11 @@
     <string name="chords_remove">Remove</string>
     <string name="chords_word_with">%1$s, chord %2$s</string>
     <string name="chords_word_none">%1$s, no chord</string>
+    <string name="reader_share_chords">Share chords (.cho)</string>
+    <string name="reader_import_chords">Import chords (.cho)</string>
+    <string name="chords_imported">Chords imported</string>
+    <string name="chords_import_mismatch">Those chords don’t fit this hymn’s words</string>
+    <string name="chords_import_failed">Couldn’t read that file</string>
     <string name="reader_repeat_chorus">Repeat chorus</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>
