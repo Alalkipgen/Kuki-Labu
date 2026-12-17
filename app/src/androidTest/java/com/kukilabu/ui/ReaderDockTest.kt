@@ -123,7 +123,8 @@ class ReaderDockTest {
         try {
             composeRule.mainClock.autoAdvance = false
             composeRule.onNodeWithContentDescription(START).performClick()
-            pumpUntil { !noneWith("Starting in 2") }
+            // Until the idle dock has faded out, ⏭ is on both docks.
+            pumpUntil { !noneWith("Starting in 2") && countOf(NEXT) == 1 }
             composeRule.onNodeWithContentDescription(NEXT).performClick()
             pumpUntil { number == 3 && !noneWith("Starting in") && !noneWith(PAUSE) }
             pumpUntil { noneWith("Starting in") }
@@ -135,6 +136,9 @@ class ReaderDockTest {
             SetlistAutoAdvance.pending = null
         }
     }
+
+    private fun countOf(description: String): Int =
+        composeRule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().size
 
     private fun noneWith(description: String): Boolean =
         composeRule.onAllNodesWithContentDescription(description, substring = true).fetchSemanticsNodes().isEmpty()
