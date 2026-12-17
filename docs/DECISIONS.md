@@ -2103,3 +2103,23 @@ docs/PLAN.md §2.
   library icon, filled. Test: `SymbolsTest` (no source file but
   `AppIcons.kt` imports Material Icons). Owner choice after the design
   review.
+- **D-127 (2026-12-17)** The lyrics page dock goes icons only. Its
+  pill (▶ Auto, ❚❚ 1:38 left, ▶ Resume), the ‹ n / n › number buttons,
+  the −10s / faster labels and the caption above it ("Auto-scroll ·
+  total 2:30", "Paused · 1:38 left") made the dock read like a form,
+  and the caption took a line of lyrics. Now: idle ♥ · ⏮ · ▶ · ⏭ · ⛶,
+  running − · ⏮ · ❚❚ · ⏭ · +, paused ♥ · ⏮ · ▶ · ⏭ · ■ (the paused ♥
+  stays; ■ takes ⛶'s place, where × used to take ♥'s). ▶ is a 56 dp
+  circle in every Play Button style (Squircle Studio a squircle); the
+  side buttons are 48 dp, ⏮ ⏭ − + on the soft disc with the edge of
+  D-53. ⏮ / ⏭ stay while a run goes: they open the neighbour and its
+  run starts after the start countdown, through the hand-off setlist
+  auto-advance already uses. TalkBack keeps the words the labels gave:
+  "Previous hymn, 1", "10 seconds faster", and ❚❚'s state "1:38 left"
+  or "Starting in 3". What still needs showing goes in a chip just
+  above the dock that takes no room: the countdown number, and for
+  1.5 s after − or + the new total with a timer icon (another tap
+  keeps it up); it is a polite live region. Tests: `ReaderDockTest`
+  (the three docks, the total coming and going, Stop; ⏭ during a run
+  carries it to the next hymn after its countdown). Owner choice after
+  the design review.

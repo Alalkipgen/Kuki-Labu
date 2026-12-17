@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -20,8 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -29,38 +26,39 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.PlayButtonStyle
-import com.kukilabu.ui.components.FitRow
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
@@ -70,6 +68,7 @@ import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.contrastRatio
 import com.kukilabu.ui.theme.frostedGlassColors
+import kotlinx.coroutines.delay
 
 /** Test tag on the lyrics page dock, so UI tests can keep taps clear of it. */
 const val READER_DOCK_TEST_TAG = "reader_dock"
@@ -97,7 +96,7 @@ internal fun readerDockBackdrops(style: AppStyleSpec, dockStyle: LyricsPlayerDoc
  */
 internal fun neoBrutalDockFill(style: AppStyleSpec): Color = style.cardBg.compositeOver(style.canvasBg)
 
-/** The soft fill of the dock's side buttons (‹ n, n ›, −10s, +10s). */
+/** The soft fill of the dock's side buttons (⏮, ⏭, −, +). */
 internal fun neighbourFill(style: AppStyleSpec): Color =
     if (style.isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.85f)
 
@@ -121,20 +120,25 @@ internal fun neighbourEdge(style: AppStyleSpec, backdrops: List<Color>): Color? 
     } ?: ink
 }
 
-/** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the label is measured on this. */
+/** The Glass Orb's accent tint at its top; it fades to a weaker one below, so the icon is measured on this. */
 internal const val ORB_TINT_TOP = 0.24f
 
 /** What the lyrics page dock shows: its everyday buttons, a running auto-scroll, or a paused one. */
 internal enum class DockMode { IDLE, RUNNING, PAUSED }
 
+/** How long the run's new total shows above the dock after − or +. */
+internal const val TOTAL_FLASH_MS = 1_500L
+
 /**
- * The lyrics page dock: ♥ · ‹ n · ▶ Auto · n › · ⛶. While auto-scroll
- * runs the dock itself turns into −10s · ❚❚ m:ss left · +10s (− a
- * shorter run, so faster; + a longer one, so slower) with a progress
- * line and "Auto-scroll · total 2:30" above it. Paused, it reads
- * ‹ · ▶ Resume · › · × (Stop) under "Paused · m:ss left", and ♥ steps
- * aside until the run ends. The container follows Customize › Lyrics ›
- * Player Dock Style and the play button its Play Button style.
+ * The lyrics page dock: ♥ · ⏮ · ▶ · ⏭ · ⛶. While auto-scroll runs it
+ * turns into − · ⏮ · ❚❚ · ⏭ · + (− a shorter run, so faster; + a longer
+ * one, so slower) with a progress line; paused, it reads ♥ · ⏮ · ▶ · ⏭ · ■
+ * (Stop). ⏮ and ⏭ open the neighbouring hymn; while a run is going it
+ * starts again there after the countdown. There is no caption: the
+ * countdown, and for a moment after − or + the run's new total, show just
+ * above the dock; the time left is spoken on the ❚❚ button. The container
+ * follows Customize › Lyrics › Player Dock Style and the play button its
+ * Play Button style.
  */
 @Composable
 internal fun ReaderDock(
@@ -165,173 +169,166 @@ internal fun ReaderDock(
     val playBackdrops = remember(style, dockStyle) { readerDockBackdrops(style, dockStyle) }
     val sideEdge = remember(style, playBackdrops) { neighbourEdge(style, playBackdrops) }
     val step = AutoScrollMath.DURATION_STEP_SEC
-    Column(
-        modifier = modifier.fillMaxWidth().testTag(READER_DOCK_TEST_TAG).navigationBarsPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    // − and + show the new total for a moment; another tap keeps it up.
+    var flashTotal by remember { mutableStateOf<Int?>(null) }
+    var lastTotal by remember { mutableIntStateOf(durationSec) }
+    LaunchedEffect(durationSec) {
+        if (durationSec == lastTotal) return@LaunchedEffect
+        lastTotal = durationSec
+        if (mode == DockMode.IDLE) return@LaunchedEffect
+        flashTotal = durationSec
+        delay(TOTAL_FLASH_MS)
+        flashTotal = null
+    }
+    Box(modifier.fillMaxWidth().testTag(READER_DOCK_TEST_TAG).navigationBarsPadding()) {
         AnimatedContent(
             targetState = mode,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             label = "readerDock",
         ) { shown ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                when (shown) {
-                    DockMode.RUNNING -> {
-                        DockCaption(R.string.reader_autoscroll_caption, AutoScrollMath.formatDuration(durationSec))
-                        DockRow(
-                            dockStyle = dockStyle,
-                            progress = progress,
-                            start = {
-                                StepButton(
-                                    value = stringResource(R.string.reader_autoscroll_step_less, step),
-                                    hint = stringResource(R.string.reader_autoscroll_faster_short),
-                                    description = stringResource(R.string.reader_autoscroll_faster, step),
-                                    enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
-                                    edge = sideEdge,
-                                    onClick = onFaster,
-                                )
-                            },
-                            center = {
-                                val label = if (countdownSec > 0) {
-                                    stringResource(R.string.reader_autoscroll_starting, countdownSec)
-                                } else {
-                                    stringResource(R.string.reader_autoscroll_left, AutoScrollMath.formatDuration(remainingSec))
-                                }
-                                PlayPill(
-                                    playButtonStyle = playButtonStyle,
-                                    icon = Symbols.PauseFilled,
-                                    label = label,
-                                    description = stringResource(R.string.reader_autoscroll_pause),
-                                    state = label,
-                                    backdrops = playBackdrops,
-                                    onClick = onPause,
-                                    modifier = Modifier.weight(1f),
-                                )
-                            },
-                            end = {
-                                StepButton(
-                                    value = stringResource(R.string.reader_autoscroll_step_more, step),
-                                    hint = stringResource(R.string.reader_autoscroll_slower_short),
-                                    description = stringResource(R.string.reader_autoscroll_slower, step),
-                                    enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
-                                    edge = sideEdge,
-                                    onClick = onSlower,
-                                )
-                            },
+            val running = shown == DockMode.RUNNING
+            DockRow(
+                dockStyle = dockStyle,
+                progress = if (shown == DockMode.IDLE) null else progress,
+                start = {
+                    if (running) {
+                        SideButton(
+                            icon = Symbols.Remove,
+                            description = stringResource(R.string.reader_autoscroll_faster, step),
+                            enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
+                            edge = sideEdge,
+                            onClick = onFaster,
+                        )
+                    } else {
+                        DockCircleButton(
+                            icon = if (isFavourite) icons.favourites else icons.favouriteBorder,
+                            description = stringResource(
+                                if (isFavourite) R.string.reader_fav_remove else R.string.reader_fav_add,
+                            ),
+                            tint = if (isFavourite) style.heartColor else onSurface,
+                            onClick = onToggleFavourite,
                         )
                     }
-                    DockMode.PAUSED, DockMode.IDLE -> {
-                        val paused = shown == DockMode.PAUSED
-                        if (paused) {
-                            DockCaption(R.string.reader_autoscroll_paused, AutoScrollMath.formatDuration(remainingSec))
-                        }
-                        DockRow(
-                            dockStyle = dockStyle,
-                            progress = if (paused) progress else null,
-                            // Paused, ♥ makes room for Stop; it is back when the run ends.
-                            start = if (paused) {
-                                null
-                            } else {
-                                {
-                                    DockCircleButton(
-                                        icon = if (isFavourite) icons.favourites else icons.favouriteBorder,
-                                        description = stringResource(
-                                            if (isFavourite) R.string.reader_fav_remove else R.string.reader_fav_add,
-                                        ),
-                                        tint = if (isFavourite) style.heartColor else onSurface,
-                                        size = 44.dp,
-                                        filled = false,
-                                        onClick = onToggleFavourite,
-                                    )
-                                }
+                },
+                center = {
+                    SideButton(
+                        icon = Symbols.SkipPreviousFilled,
+                        description = prevNumber?.let { stringResource(R.string.reader_prev_number, it) }
+                            ?: stringResource(R.string.reader_prev),
+                        enabled = prevNumber != null,
+                        edge = sideEdge,
+                        onClick = onPrev,
+                    )
+                    PlayButton(
+                        playButtonStyle = playButtonStyle,
+                        icon = if (running) Symbols.PauseFilled else Symbols.PlayArrowFilled,
+                        description = stringResource(
+                            when (shown) {
+                                DockMode.RUNNING -> R.string.reader_autoscroll_pause
+                                DockMode.PAUSED -> R.string.reader_autoscroll_resume_play
+                                DockMode.IDLE -> R.string.reader_autoscroll_play
                             },
-                            center = {
-                                NeighbourButton(
-                                    text = if (prevNumber != null) "‹ $prevNumber" else "‹",
-                                    description = if (prevNumber != null) {
-                                        stringResource(R.string.reader_prev_number, prevNumber)
-                                    } else {
-                                        stringResource(R.string.reader_prev)
-                                    },
-                                    enabled = prevNumber != null,
-                                    edge = sideEdge,
-                                    onClick = onPrev,
-                                )
-                                PlayPill(
-                                    playButtonStyle = playButtonStyle,
-                                    icon = Symbols.PlayArrowFilled,
-                                    label = stringResource(
-                                        if (paused) R.string.reader_autoscroll_resume else R.string.reader_autoscroll_short,
-                                    ),
-                                    description = stringResource(
-                                        if (paused) R.string.reader_autoscroll_resume_play else R.string.reader_autoscroll_play,
-                                    ),
-                                    state = null,
-                                    backdrops = playBackdrops,
-                                    onClick = onPlay,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                NeighbourButton(
-                                    text = if (nextNumber != null) "$nextNumber ›" else "›",
-                                    description = if (nextNumber != null) {
-                                        stringResource(R.string.reader_next_number, nextNumber)
-                                    } else {
-                                        stringResource(R.string.reader_next)
-                                    },
-                                    enabled = nextNumber != null,
-                                    edge = sideEdge,
-                                    onClick = onNext,
-                                )
-                            },
-                            end = {
-                                if (paused) {
-                                    DockCircleButton(
-                                        icon = Symbols.Close,
-                                        description = stringResource(R.string.reader_autoscroll_stop),
-                                        tint = onSurface,
-                                        size = 44.dp,
-                                        filled = false,
-                                        onClick = onStop,
-                                    )
-                                } else {
-                                    DockCircleButton(
-                                        icon = icons.fullscreen,
-                                        description = stringResource(R.string.reader_focus_enter),
-                                        tint = onSurface,
-                                        size = 44.dp,
-                                        filled = false,
-                                        onClick = onEnterFocus,
-                                    )
-                                }
-                            },
+                        ),
+                        state = when {
+                            shown == DockMode.IDLE -> null
+                            running && countdownSec > 0 -> stringResource(R.string.reader_autoscroll_starting, countdownSec)
+                            else -> stringResource(R.string.reader_autoscroll_left, AutoScrollMath.formatDuration(remainingSec))
+                        },
+                        backdrops = playBackdrops,
+                        onClick = if (running) onPause else onPlay,
+                    )
+                    SideButton(
+                        icon = Symbols.SkipNextFilled,
+                        description = nextNumber?.let { stringResource(R.string.reader_next_number, it) }
+                            ?: stringResource(R.string.reader_next),
+                        enabled = nextNumber != null,
+                        edge = sideEdge,
+                        onClick = onNext,
+                    )
+                },
+                end = {
+                    when (shown) {
+                        DockMode.RUNNING -> SideButton(
+                            icon = Symbols.Add,
+                            description = stringResource(R.string.reader_autoscroll_slower, step),
+                            enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
+                            edge = sideEdge,
+                            onClick = onSlower,
+                        )
+                        DockMode.PAUSED -> DockCircleButton(
+                            icon = Symbols.StopFilled,
+                            description = stringResource(R.string.reader_autoscroll_stop),
+                            tint = onSurface,
+                            onClick = onStop,
+                        )
+                        DockMode.IDLE -> DockCircleButton(
+                            icon = icons.fullscreen,
+                            description = stringResource(R.string.reader_focus_enter),
+                            tint = onSurface,
+                            onClick = onEnterFocus,
                         )
                     }
+                },
+            )
+        }
+        val note = when {
+            mode == DockMode.RUNNING && countdownSec > 0 -> DockNote(null, countdownSec.toString())
+            flashTotal != null -> DockNote(Symbols.Timer, AutoScrollMath.formatDuration(flashTotal!!))
+            else -> null
+        }
+        DockNoteChip(note, Modifier.align(Alignment.TopCenter).aboveParent())
+    }
+}
+
+/** What shows above the dock: the countdown (3 · 2 · 1) or the run's new total with a timer. */
+private data class DockNote(val icon: ImageVector?, val text: String)
+
+/** The countdown or the new total, in a small chip over the page; spoken as it changes. */
+@Composable
+private fun DockNoteChip(note: DockNote?, modifier: Modifier) {
+    AnimatedContent(
+        targetState = note,
+        transitionSpec = { fadeIn() togetherWith fadeOut() },
+        label = "dockNote",
+        modifier = modifier,
+    ) { shown ->
+        if (shown == null) return@AnimatedContent
+        val spoken = if (shown.icon == null) {
+            stringResource(R.string.reader_autoscroll_starting, shown.text.toInt())
+        } else {
+            stringResource(R.string.reader_autoscroll_total, shown.text)
+        }
+        Row(
+            modifier = Modifier
+                .padding(bottom = 6.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f))
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                .clearAndSetSemantics {
+                    contentDescription = spoken
+                    liveRegion = LiveRegionMode.Polite
                 }
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            shown.icon?.let {
+                Icon(it, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
             }
+            Text(
+                text = shown.text,
+                style = AppType.button,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+            )
         }
     }
 }
 
-/** "Auto-scroll · total 2:30" or "Paused · 0:19 left" above the dock, the time in bold. */
-@Composable
-private fun DockCaption(template: Int, value: String) {
-    val text = stringResource(template, value)
-    val strong = MaterialTheme.colorScheme.onSurface
-    val annotated = remember(text, value, strong) {
-        buildAnnotatedString {
-            append(text)
-            val at = text.lastIndexOf(value)
-            if (at >= 0) addStyle(SpanStyle(color = strong, fontWeight = FontWeight.SemiBold), at, at + value.length)
-        }
-    }
-    Text(
-        text = annotated,
-        style = AppType.supporting,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(top = 4.dp, start = 16.dp, end = 16.dp),
-    )
+/** Places this just above its parent's top edge, taking no room in it. */
+private fun Modifier.aboveParent(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+    layout(placeable.width, 0) { placeable.place(0, -placeable.height) }
 }
 
 /** The dock's container in the chosen Player Dock Style, with [start] · [center] · [end]. */
@@ -349,7 +346,7 @@ private fun DockRow(
         start?.invoke()
         Row(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
             content = center,
         )
@@ -419,8 +416,8 @@ private fun DockRow(
                     start?.let { Pod(CircleShape) { it() } }
                     Pod(RoundedCornerShape(34.dp), Modifier.weight(1f)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(6.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth().padding(4.dp),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
                             verticalAlignment = Alignment.CenterVertically,
                             content = center,
                         )
@@ -472,21 +469,18 @@ private fun Pod(shape: Shape, modifier: Modifier = Modifier, content: @Composabl
     ) { content() }
 }
 
-/** A round dock button (♥, ⛶, ×); [filled] gives it a soft disc. */
+/** A plain round dock button (♥, ⛶, ■), 48 dp. */
 @Composable
 private fun DockCircleButton(
     icon: ImageVector,
     description: String,
     tint: Color,
-    size: Dp,
-    filled: Boolean,
     onClick: () -> Unit,
 ) {
     Box(
         modifier = Modifier
-            .size(size)
+            .size(48.dp)
             .clip(CircleShape)
-            .then(if (filled) Modifier.background(neighbourFill(LocalAppStyle.current)) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -495,50 +489,33 @@ private fun DockCircleButton(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(if (filled) 26.dp else 24.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
     }
 }
 
 /**
- * −10s / +10s while auto-scroll runs: the change on top, what it does
- * ("faster", "slower") below; dimmed at the shortest or longest run.
+ * ⏮ and ⏭ (the neighbouring hymns; TalkBack names their numbers) and
+ * − / + while auto-scroll runs: a 48 dp soft disc, dimmed when there is
+ * no hymn that way or the run is at its shortest or longest.
  */
 @Composable
-private fun StepButton(value: String, hint: String, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
-    Column(
+private fun SideButton(icon: ImageVector, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
+    Box(
         modifier = Modifier
-            .heightIn(min = 56.dp)
-            .widthIn(min = 58.dp)
-            .clip(RoundedCornerShape(28.dp))
+            .size(48.dp)
+            .clip(CircleShape)
             .background(neighbourFill(LocalAppStyle.current))
-            .sideEdge(edge, RoundedCornerShape(28.dp))
+            .sideEdge(edge, CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
                 if (enabled) onClick { onClick(); true } else disabled()
             }
-            .alpha(if (enabled) 1f else 0.38f)
-            .padding(horizontal = 7.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+            .alpha(if (enabled) 1f else 0.4f),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = value,
-            fontSize = 15.sp,
-            lineHeight = 16.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-        )
-        Text(
-            text = hint,
-            fontSize = 11.sp,
-            lineHeight = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-        )
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp))
     }
 }
 
@@ -546,61 +523,29 @@ private fun StepButton(value: String, hint: String, description: String, enabled
 private fun Modifier.sideEdge(edge: Color?, shape: Shape): Modifier =
     if (edge != null) border(1.dp, edge, shape) else this
 
-/** "‹ 1" and "3 ›": the neighbouring hymns' numbers, at least 54 dp. */
+/** The dock's 56 dp play button (▶, ❚❚) in the chosen Play Button style: a circle, or Squircle Studio's squircle. */
 @Composable
-private fun NeighbourButton(text: String, description: String, enabled: Boolean, edge: Color?, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .heightIn(min = 54.dp)
-            .widthIn(min = 54.dp)
-            .clip(RoundedCornerShape(27.dp))
-            .background(neighbourFill(LocalAppStyle.current))
-            .sideEdge(edge, RoundedCornerShape(27.dp))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .clearAndSetSemantics {
-                contentDescription = description
-                role = Role.Button
-                if (enabled) onClick { onClick(); true } else disabled()
-            }
-            .alpha(if (enabled) 1f else 0.4f)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = text,
-            style = AppType.button,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-        )
-    }
-}
-
-/** The dock's main pill (▶ Auto, ▶ Resume, ❚❚ 1:38 left) in the chosen play button style. */
-@Composable
-private fun PlayPill(
+private fun PlayButton(
     playButtonStyle: PlayButtonStyle,
     icon: ImageVector,
-    label: String,
     description: String,
     state: String?,
     backdrops: List<Color>,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
     val onSurface = MaterialTheme.colorScheme.onSurface
-    val pill = RoundedCornerShape(27.dp)
     val (shape, surface, content) = when (playButtonStyle) {
         PlayButtonStyle.SPOTIFY_CIRCLE -> Triple(
-            pill,
+            CircleShape,
             Modifier.background(
                 Brush.verticalGradient(listOf(lerp(primary, Color.White, 0.12f), lerp(primary, Color.Black, 0.10f))),
             ),
             style.pillActiveText,
         )
         PlayButtonStyle.APPLE_GLASS_ORB -> Triple(
-            pill,
+            CircleShape,
             Modifier
                 .background(Brush.verticalGradient(listOf(primary.copy(alpha = ORB_TINT_TOP), primary.copy(alpha = 0.10f))))
                 .border(
@@ -608,13 +553,13 @@ private fun PlayPill(
                     brush = Brush.verticalGradient(
                         listOf(Color.White.copy(alpha = if (style.isDark) 0.55f else 0.95f), primary.copy(alpha = 0.45f)),
                     ),
-                    shape = pill,
+                    shape = CircleShape,
                 ),
             // The accent where it reads on its own tint, else the dock's text colour.
             remember(primary, onSurface, backdrops) { accentOnOwnTint(primary, ORB_TINT_TOP, backdrops, onSurface).second },
         )
         PlayButtonStyle.SQUIRCLE_STUDIO -> {
-            val squircle = RoundedCornerShape(14.dp)
+            val squircle = RoundedCornerShape(16.dp)
             Triple(
                 squircle,
                 Modifier
@@ -624,20 +569,20 @@ private fun PlayPill(
             )
         }
         PlayButtonStyle.NEON_VINYL -> Triple(
-            pill,
+            CircleShape,
             Modifier
                 .background(Color(0xFF090D16))
                 .border(
                     width = 2.dp,
                     brush = Brush.sweepGradient(listOf(primary, Color(0xFF38BDF8), Color(0xFFA855F7), primary)),
-                    shape = pill,
+                    shape = CircleShape,
                 ),
             Color(0xFF38BDF8),
         )
     }
-    Row(
-        modifier = modifier
-            .heightIn(min = 54.dp)
+    Box(
+        modifier = Modifier
+            .size(56.dp)
             .clip(shape)
             .then(surface)
             .clickable(role = Role.Button, onClick = onClick)
@@ -646,15 +591,9 @@ private fun PlayPill(
                 if (state != null) stateDescription = state
                 role = Role.Button
                 onClick { onClick(); true }
-            }
-            .padding(horizontal = 10.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+            },
+        contentAlignment = Alignment.Center,
     ) {
-        // At large text the label steps aside rather than showing "▶ A…".
-        FitRow(dropOrder = listOf(1)) {
-            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(24.dp))
-            Text(text = label, style = AppType.button, color = content, maxLines = 1, softWrap = false)
-        }
+        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(30.dp))
     }
 }

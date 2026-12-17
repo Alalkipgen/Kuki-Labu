@@ -274,16 +274,13 @@
     <string name="reader_text_larger">Larger text</string>
     <string name="reader_text_smaller_mark">A−</string>
     <string name="reader_text_larger_mark">A+</string>
-    <string name="reader_autoscroll_short">Auto</string>
-    <string name="reader_autoscroll_caption">Auto-scroll · total %1$s</string>
-    <string name="reader_autoscroll_paused">Paused · %1$s left</string>
     <string name="reader_autoscroll_play">Start auto-scroll</string>
     <string name="reader_autoscroll_pause">Pause auto-scroll</string>
     <string name="reader_autoscroll_left">%1$s left</string>
-    <string name="reader_autoscroll_resume">Resume</string>
     <string name="reader_autoscroll_resume_play">Resume auto-scroll</string>
     <string name="reader_autoscroll_stop">Stop auto-scroll</string>
     <string name="reader_autoscroll_starting">Starting in %1$d</string>
+    <string name="reader_autoscroll_total">Auto-scroll total %1$s</string>
     <!-- −10s / +10s: a shorter run scrolls faster, a longer one slower. -->
     <string name="reader_autoscroll_step_less">−%1$ds</string>
     <string name="reader_autoscroll_step_more">+%1$ds</string>

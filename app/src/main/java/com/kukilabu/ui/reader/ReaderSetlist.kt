@@ -93,9 +93,9 @@ internal fun SetlistBanner(
 }
 
 /**
- * The hand-off for setlist auto-advance (D-62): the hymn that should start
- * auto-scrolling when it opens. Set just before the next hymn is opened,
- * taken once by that hymn's lyrics page.
+ * The hand-off for setlist auto-advance (D-62), and for the dock's ⏮ / ⏭
+ * during a run: the hymn that should start auto-scrolling when it opens.
+ * Set just before that hymn is opened, taken once by its lyrics page.
  */
 internal object SetlistAutoAdvance {
     @Volatile

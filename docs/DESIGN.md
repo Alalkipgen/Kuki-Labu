@@ -163,10 +163,11 @@ right-to-left language the slides mirror.
   the text size over the syllable it falls on; whole words wrap
   together, and TalkBack reads the lyric line, never the chord names
   (D-64). Bottom dock (72 dp,
-  in the Player Dock Style, D-47): ♥ · ‹ 1 · ▶ Auto · 3 › · ⛶ (when
-  large text leaves no room for "Auto", the pill shows ▶ alone, D-79);
-  ‹ n / n › name the adjacent **existing** hymn (the setlist's
-  neighbours during a run); swipe and edge taps page too. A sideways
+  in the Player Dock Style, D-47): ♥ · ⏮ · ▶ · ⏭ · ⛶, icons only
+  (D-127): ⏮ / ⏭ open the adjacent **existing** hymn (the setlist's
+  neighbours during a run) and TalkBack names its number, "Next hymn,
+  3"; ▶ is a 56 dp circle (a squircle in Squircle Studio) and the side
+  buttons 48 dp; swipe and edge taps page too. A sideways
   drag moves the page with the finger and the neighbouring hymn
   (header and first verses) comes in beside it, 16 dp apart; past
   35 % of the width or on a fling the page slides on and that hymn
@@ -175,12 +176,14 @@ right-to-left language the slides mirror.
   animations on, the page holds still and a 96 dp drag turns it on
   release (D-68). ♥ answers
   with a snackbar "Added to favourites · Undo". While auto-scroll
-  runs the top bar steps aside and the dock becomes −10s / faster ·
-  ❚❚ 1:38 left · +10s / slower under "Auto-scroll · total 2:30"
-  (10 s a step, kept per hymn), with its progress line the only one
-  on screen; a touch or a drag pauses it and the dock reads ‹ ·
-  ▶ Resume · › · × under "Paused · 1:38 left" — ♥ steps aside and ×
-  stops the run (D-53).
+  runs the top bar steps aside and the dock becomes − · ⏮ · ❚❚ · ⏭ · +
+  (− shorter, so faster; + slower; 10 s a step, kept per hymn), with
+  its progress line the only one on screen and no caption: the start
+  countdown (3 · 2 · 1) and, for 1.5 s after − or +, the new total
+  ("⏱ 2:20") show in a chip just above the dock, and ❚❚ speaks the
+  time left. ⏮ / ⏭ during a run open that hymn and its run starts
+  after the countdown. A touch or a drag pauses it and the dock reads
+  ♥ · ⏮ · ▶ · ⏭ · ■ — ■ stops the run (D-53, D-127).
   Focus mode leaves only a 44 dp ⤡ at bottom right (16 dp in, above
   the navigation bar), which fades to 40 % after 3 s and comes back
   on any tap; the lyrics keep 80 dp clear under their last line, and
@@ -299,7 +302,7 @@ right-to-left language the slides mirror.
   phone's own Touch feedback setting still applies. Keypad digits,
   letters and ⌫ give a light key tick and Open a firm tap; ♥ (lyrics
   page, and removing a favourite in Saved), the auto-scroll ▶ / ❚❚ /
-  × / −10s / +10s and ‹ › to the previous or next hymn give a tap;
+  ■ / − / + and ⏮ ⏭ to the previous or next hymn give a tap;
   a long press on a verse or chorus (share) and on ⌫ (clear) gives a
   long-press buzz; switches give on / off feedback; another tab,
   filter chip or lyrics header picked gives a segment tick; a slider
@@ -422,7 +425,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Hymn number badge, every badge style and accent | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Verse badge number, every lyrics layout (default included) and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Swiss Mono top-bar number, open and collapsed, every layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
-| Glass Orb play label, every dock style | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Glass Orb play icon, every dock style | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Dock side-button edge on light docks, every dock style | 3.00:1 | ≥ 3:1 | ✓ |
 | Slider thumb dot on its track | 3.01:1 | ≥ 3:1 | ✓ |
 | Hymn of the Day title / subtitle / arrow on glass, every preset, accent and card style | 10.16 / 4.51 / 5.50:1 | ≥ 4.5:1 | ✓ |
