@@ -13,6 +13,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases). |
 | Chord rule | Optional ChordPro chords must strip back to their exact lyric lines (same stanzas, lines and words), keys look like G, Bb or F#m; the reader draws chords over the right syllables and TalkBack reads only the lyrics (D-64) | `tool/test_chord_rule.py` (fixture, CI) + `validate_data.py` + `ChordProTest` (JVM) + `ReaderChordsTest` (instrumented) | **Armed** (2026-12-14) — no book has chords yet; the corpus stays valid |
+| Website | `site/` — the home page and privacy policy Google's sign-in consent screen links to — loads nothing from another site, every local link and image exists, the home page links the policy, and the policy still names the `drive.appdata` scope, the sync file, history and settings never synced, Sign out, Delete cloud backup and the Limited Use statement | `tool/test_site.py` (with fixtures that must fail; CI and `pages.yml` before each deploy) | **Armed** (2026-12-17) |
 | Bundled fonts | Every font is subset to Latin (no letters of other scripts), has a notice in `res/raw/ofl_1_1.txt`, and has every Latin letter and punctuation mark the hymns and UI strings use; families with a Reserved Font Name stay as published (D-55) | `tool/subset_fonts.py --check` (CI) | **Armed** (2026-12-14) — the subset run itself also fails if a font loses a used character, a name record, or `tnum` / `kern` / `liga` |
 | Lint | Android lint, errors fail the build | CI `./gradlew lint` | **Armed** — and it has earned its keep (runs #7, #8) |
 | Golden search | Query → expected top-3 against the real ranking path | `test-data/golden-search.tsv` + JVM harness | **Armed** (2026-12-02) — `GoldenSearchTest` runs in CI with `./gradlew test`, 43 queries against the real development corpus (Houbungla / Ladeilhen / Lachom), ≥ 90% top-3 gate asserted. Since D-30 it also checks that broad queries (`jesu`, `pakai`, `pathen`) are uncapped and that every book filter returns exactly that book's matches in the unfiltered order. Limits: the SQLite FTS step is emulated — see §2 |
@@ -94,7 +95,8 @@ only they reference.
    including the D-28 `packMode`/`contentHash` checks, then the
    chord rule fixture (`tool/test_chord_rule.py`, D-64), then the
    instrumented test runner's rules with a fake Gradle and adb
-   (`tool/test_connected_tests.py`, D-119)
+   (`tool/test_connected_tests.py`, D-119), then the website rule
+   (`tool/test_site.py`)
 3. Bundled fonts: `tool/subset_fonts.py --check` (fontTools pinned,
    in a venv; D-55)
 4. `./gradlew lint test assembleDebug packReleaseHymns` (the wrapper,
@@ -163,6 +165,14 @@ hymn texts whose rights are unsettled: download, then delete the
 artifact. Normal `ui-tests` runs skip the class (it needs the
 instrumentation argument `tour=true`). Locally, with one emulator
 connected: `FONT_SCALES="1.0 2.0" bash tool/screenshot_tour.sh`.
+
+**pages.yml** (push to main touching `site/` + manual *Run workflow*):
+`tool/test_site.py`, then GitHub Pages publishes `site/` at
+<https://alalkipgen.github.io/Kuki-Labu/> — the home page and the
+privacy policy (`privacy.html`) on Google's sign-in consent screen.
+Token: `contents: read`, `pages: write`, `id-token: write`; actions
+pinned by commit SHA; never builds the app or reads a key. One-time
+setup: Settings → Pages → Source: GitHub Actions.
 
 Standing tasks: commit the CI-generated Room schemas under
 `app/schemas/` whenever the schema version changes; keep this
