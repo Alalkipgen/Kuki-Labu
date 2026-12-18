@@ -629,13 +629,12 @@ private fun SurfaceTabContent(
     // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
     CustomizerCard(
         title = stringResource(R.string.customizer_card_border_weight),
-        caption = stringResource(R.string.customizer_card_border_weight_scope),
-        presetChoice = PresetChoice(
-            overrides.cardBorderWeight == null,
-            PresetDefaults.borderWeight(draftSpec)?.label
-                ?: stringResource(R.string.customizer_size_value, PresetDefaults.formatDp(draftSpec.cardBorderWidth)),
-        ) { onUpdate { it.copy(cardBorderWeight = null) } },
+        presetChoice = PresetChoice(overrides.cardBorderWeight == null, showNote = false) {
+            onUpdate { it.copy(cardBorderWeight = null) }
+        },
     ) {
+        // On the preset's own weight, its tile shows as chosen.
+        val shownWeight = overrides.cardBorderWeight ?: PresetDefaults.borderWeight(draftSpec)
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -643,7 +642,7 @@ private fun SurfaceTabContent(
             maxItemsInEachRow = if (customizerColumns() == 1) 1 else 3,
         ) {
             CardBorderWeight.entries.forEach { weight ->
-                val selected = overrides.cardBorderWeight == weight
+                val selected = shownWeight == weight
                 val outerShape = styleCardShape(style, 14.dp)
                 val demoShape = RoundedCornerShape(10.dp)
                 Surface(
@@ -866,7 +865,6 @@ private fun SlidersAndLayoutTabContent(
     // 2. List Density
     CustomizerCard(
         title = stringResource(R.string.customizer_list_density),
-        caption = stringResource(R.string.customizer_hymn_lists_scope),
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -934,7 +932,6 @@ private fun SlidersAndLayoutTabContent(
     if (draftSpec.usesListPanel()) {
         CustomizerCard(
             title = stringResource(R.string.customizer_hymn_list),
-            caption = stringResource(R.string.customizer_hymn_lists_scope),
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -957,7 +954,6 @@ private fun SlidersAndLayoutTabContent(
     // Book bar: one track or a pill per book, 48 dp or a compact 40 dp.
     CustomizerCard(
         title = stringResource(R.string.customizer_book_bar_design),
-        caption = stringResource(R.string.customizer_book_bar_scope),
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -1062,74 +1058,6 @@ private fun SlidersAndLayoutTabContent(
             Spacer(Modifier.height(8.dp))
         }
     }
-
-    // 4. Home Visibility Toggles
-    CustomizerCard(
-        title = stringResource(R.string.customizer_home_sections),
-        selectableGroup = false,
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .toggleable(
-                    value = overrides.showHymnOfDay,
-                    role = Role.Switch,
-                    onValueChange = { on ->
-                        haptics.toggle(on)
-                        onUpdate { it.copy(showHymnOfDay = on) }
-                    },
-                )
-                .heightIn(min = 48.dp)
-                .padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = stringResource(R.string.customizer_show_hymn_of_day),
-                style = AppType.rowTitle,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f).padding(end = 12.dp),
-            )
-            Switch(
-                checked = overrides.showHymnOfDay,
-                onCheckedChange = null,
-            )
-        }
-        HorizontalDivider(
-            modifier = Modifier.padding(vertical = 6.dp),
-            thickness = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .toggleable(
-                    value = overrides.showContinueCard,
-                    role = Role.Switch,
-                    onValueChange = { on ->
-                        haptics.toggle(on)
-                        onUpdate { it.copy(showContinueCard = on) }
-                    },
-                )
-                .heightIn(min = 48.dp)
-                .padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = stringResource(R.string.customizer_show_continue_card),
-                style = AppType.rowTitle,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f).padding(end = 12.dp),
-            )
-            Switch(
-                checked = overrides.showContinueCard,
-                onCheckedChange = null,
-            )
-        }
-    }
 }
 
 @Composable
@@ -1208,9 +1136,8 @@ private fun IconsTabContent(
 
     CustomizerCard(
         title = stringResource(R.string.customizer_number_badge_style),
-        caption = stringResource(R.string.customizer_hymn_lists_scope),
         // Without a chosen badge, hymn lists show the plain number.
-        presetChoice = PresetChoice(overrides.badgeStyle == null, stringResource(R.string.customizer_badge_plain_number)) {
+        presetChoice = PresetChoice(overrides.badgeStyle == null, showNote = false) {
             onUpdate { it.copy(badgeStyle = null) }
         },
     ) {
@@ -1731,7 +1658,6 @@ private fun CustomizerCard(
     title: String,
     selectableGroup: Boolean = true,
     presetChoice: PresetChoice? = null,
-    caption: String? = null,
     content: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
@@ -1779,14 +1705,6 @@ private fun CustomizerCard(
                     )
                     if (presetChoice != null) PresetChoiceAction(presetChoice)
                 }
-                // Where the choice shows, when that is more than the cards.
-                if (caption != null) {
-                    Text(
-                        text = caption,
-                        style = AppType.supporting,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
                 Spacer(Modifier.height(10.dp))
                 content()
             }
@@ -1798,18 +1716,25 @@ private fun CustomizerCard(
 /**
  * A choice that falls back to the preset's own when nothing is picked
  * ([usingPreset]); [presetValue] names that choice when an option matches it.
+ * [showNote] = false leaves out the "Preset default" note.
  */
-private class PresetChoice(val usingPreset: Boolean, val presetValue: String? = null, val usePreset: () -> Unit)
+private class PresetChoice(
+    val usingPreset: Boolean,
+    val presetValue: String? = null,
+    val showNote: Boolean = true,
+    val usePreset: () -> Unit,
+)
 
 /**
  * The card's way back to the preset: a plain "Preset default · Soft"
  * (the preset's own choice, when an option matches it) while it is in
- * use, otherwise a "Use preset default" button.
- * The tiles below only select, like any radio group.
+ * use, unless the card leaves it out, otherwise a "Use preset default"
+ * button. The tiles below only select, like any radio group.
  */
 @Composable
 private fun PresetChoiceAction(choice: PresetChoice) {
     if (choice.usingPreset) {
+        if (!choice.showNote) return
         Text(
             text = choice.presetValue?.let { stringResource(R.string.customizer_preset_default_value, it) }
                 ?: stringResource(R.string.customizer_preset_default),
