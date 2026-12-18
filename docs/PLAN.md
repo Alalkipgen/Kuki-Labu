@@ -425,7 +425,7 @@ stacked in this order.
 
 - [x] Every sheet on the style's own page; Aa sheet: no size chips, Start delay inside Auto-scroll
 - [x] Sync with Google as one Settings row and a sheet; backup icons Save ↓ / Restore ↑
-- [ ] Customize: no mini book bar in the preview, no ✓ on the Lyrics and Slider tiles
+- [x] Customize: no mini book bar in the preview, no ✓ on the Lyrics and Slider tiles
 - [ ] Chord editor: Delete in place of the Edit pill; chord sheet Major / Minor → Key → In this key → Add, saved with OK
 - [ ] Auto-scroll dock: progress line on top; − / + or skip icons (Customize › Lyrics)
 

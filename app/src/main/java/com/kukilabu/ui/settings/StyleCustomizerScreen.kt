@@ -60,10 +60,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringArrayResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -412,20 +409,6 @@ private fun LiveMiniPreviewCard(
             LocalAppIcons provides appIconSetFor(overrides.iconPack),
         ) {
             MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
-                // A mini book bar, so Bar / Pills and 48 / 40 dp show at once;
-                // only a picture, so TalkBack skips it.
-                val books = stringArrayResource(R.array.customizer_preview_books).toList()
-                var previewBook by remember { mutableStateOf(books.first()) }
-                StyledSegmentedTrack(
-                    options = books,
-                    selected = previewBook,
-                    labelOf = { it },
-                    onSelect = { previewBook = it },
-                    bookBar = true,
-                    modifier = Modifier
-                        .padding(bottom = 8.dp)
-                        .clearAndSetSemantics {},
-                )
                 // The number column the Library gives a book of hundreds of hymns.
                 val numberWidth = rememberHymnNumberWidth(PREVIEW_BOOK_SIZE)
                 HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = numberWidth, onClick = null)
@@ -870,14 +853,6 @@ private fun SlidersAndLayoutTabContent(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            if (selected) {
-                                Icon(
-                                    imageVector = icons.check,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                            }
                         }
                         Spacer(Modifier.height(5.dp))
                         MiniSliderPreview(variant = sliderVariant)
@@ -1309,7 +1284,6 @@ private fun LyricsTabContent(
     onUpdate: ((UiVariantOverrides) -> UiVariantOverrides) -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
 
     // Where the number, book and sol-fa sit; the Aa sheet offers the same choice.
@@ -1541,7 +1515,7 @@ private fun LyricsTabContent(
     }
 
     // 6. Full-Page Lyrics Layouts (10 Designs)
-    CustomizerCard(title = pluralStringResource(R.plurals.customizer_lyrics_page_layout, ReaderLayoutVariant.entries.size, ReaderLayoutVariant.entries.size)) {
+    CustomizerCard(title = stringResource(R.string.customizer_lyrics_page_layout)) {
         ReaderLayoutVariant.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1580,9 +1554,6 @@ private fun LyricsTabContent(
                                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.weight(1f),
                                 )
-                                if (selected) {
-                                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
-                                }
                             }
                             Text(
                                 text = layout.subtitle,
@@ -1920,7 +1891,6 @@ private fun LyricsOptionTile(
     preview: @Composable () -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val icons = LocalAppIcons.current
     val shape = styleCardShape(style, 13.dp)
     Surface(
         modifier = modifier
@@ -1947,9 +1917,6 @@ private fun LyricsOptionTile(
                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                if (selected) {
-                    Icon(icons.check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(13.dp))
-                }
             }
         }
     }

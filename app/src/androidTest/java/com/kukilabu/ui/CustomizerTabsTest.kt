@@ -26,8 +26,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Customize's tabs: a sideways swipe moves to the next tab, and the
- * Bar / Pills choice reaches the tab track itself before Apply.
+ * Customize's tabs: a sideways swipe moves to the next tab, the
+ * Bar / Pills choice reaches the tab track itself before Apply, and the
+ * Lyrics tab's layout card is titled without a count.
  */
 @RunWith(AndroidJUnit4::class)
 class CustomizerTabsTest {
@@ -77,8 +78,19 @@ class CustomizerTabsTest {
         assertTrue("Pills: tabs stand apart ($pillGap dp)", pillGap >= StyleMetrics.bookPillGap.value - 0.5f)
     }
 
+    @Test
+    fun theLyricsTabNamesItsLayoutsWithoutACount() {
+        showCustomizer()
+        composeRule.onNode(tab(LYRICS)).performClick()
+        composeRule.waitUntilAtLeastOneExists(hasText(LAYOUTS), TIMEOUT_MS)
+        composeRule.onNodeWithText(LAYOUTS).performScrollTo()
+        composeRule.onNodeWithText("designs)", substring = true).assertDoesNotExist()
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
+        const val LYRICS = "Lyrics"
+        const val LAYOUTS = "Lyrics page layout"
         const val SURFACE = "Surface"
         const val SLIDERS = "Sliders"
         const val PILLS = "Pills"
