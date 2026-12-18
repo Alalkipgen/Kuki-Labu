@@ -2821,3 +2821,20 @@ docs/PLAN.md §2.
   `UiVariantModelsTest` (default, old saves, round trip),
   `ReaderDockTest` (Skip icons order and taps, − / + order, paused
   unchanged).
+- **D-161 (2026-12-18)** Customize loses its preview, and Apply stays
+  on the page. The "Preview" card with the example hymn's row took the
+  top of the screen while the tabs and every tile are already drawn in
+  the draft theme (D-155), so it said nothing new; it goes with its two
+  strings, and the tabs move up. Apply used to be filled at all times,
+  save, and leave Customize, so trying five things meant five trips in
+  and out. Now Apply wears Reset's quiet look and does nothing (TalkBack
+  "disabled") while the draft equals the saved choices; any change
+  fills it; a tap saves for the whole app — the app behind is the
+  preview now — and stays on the page, Apply going quiet again once
+  the saved settings come back (never flashing filled in between; a
+  second tap saves nothing twice). Back with unapplied picks still
+  asks "Discard theme changes?"; with nothing unapplied it leaves at
+  once. Reset is unchanged: it resets the draft, and Apply saves it.
+  Test: `SettingsScreenTest.customizerApplySavesAndStays` (no Preview,
+  Apply disabled → enabled → saved, still on Customize, disabled
+  again, Back leaves without the dialog).
