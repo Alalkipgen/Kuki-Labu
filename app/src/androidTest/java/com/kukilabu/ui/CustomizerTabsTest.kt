@@ -82,9 +82,10 @@ class CustomizerTabsTest {
     fun theLyricsTabNamesItsLayoutsWithoutACount() {
         showCustomizer()
         composeRule.onNode(tab(LYRICS)).performClick()
-        composeRule.waitUntilAtLeastOneExists(hasText(LAYOUTS), TIMEOUT_MS)
-        composeRule.onNodeWithText(LAYOUTS).performScrollTo()
-        composeRule.onNodeWithText("designs)", substring = true).assertDoesNotExist()
+        // Card titles show in capitals.
+        composeRule.waitUntilAtLeastOneExists(hasText(LAYOUTS, ignoreCase = true), TIMEOUT_MS)
+        composeRule.onNodeWithText(LAYOUTS, ignoreCase = true).performScrollTo()
+        composeRule.onNodeWithText("designs)", substring = true, ignoreCase = true).assertDoesNotExist()
     }
 
     private companion object {
