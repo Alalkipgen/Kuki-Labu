@@ -240,7 +240,7 @@ private fun CompactHeader(
             if (solfa != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (book != null) {
-                        Text("·", fontSize = size, color = looks.meta.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 7.dp))
+                        Text("·", fontSize = size, color = looks.meta.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(horizontal = 7.dp))
                     }
                     KeyLabel(solfa, looks.accent, size, iconSize = 14.5.dp, gap = 3.dp)
                 }
@@ -380,7 +380,7 @@ private fun ClassicHeader(
                 if (solfa != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (book != null) {
-                            Text("·", fontSize = 14.sp, color = looks.meta.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 8.dp))
+                            Text("·", fontSize = 14.sp, color = looks.meta.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp))
                         }
                         KeyLabel(solfa, looks.accent, cappedFontSize(13.5.sp))
                     }
