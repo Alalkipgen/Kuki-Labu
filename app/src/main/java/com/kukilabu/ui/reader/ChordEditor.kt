@@ -45,6 +45,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -63,14 +64,21 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPalette
 import com.kukilabu.domain.ChordPro
 import com.kukilabu.domain.ChordSheet
+import com.kukilabu.ui.components.AppDialog
+import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.StyledSegmentedTrack
+import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.Symbols
+import com.kukilabu.ui.theme.shapes
 
-/** The keys the palette's key menu offers: the twelve major keys, then the twelve minor ones. */
+/** The keys the palette offers: the twelve major keys, then the twelve minor ones from A minor. */
 internal val CHORD_KEYS = listOf("C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B") +
-    listOf("Cm", "C#m", "Dm", "Ebm", "Em", "Fm", "F#m", "Gm", "G#m", "Am", "Bbm", "Bm")
+    listOf("Am", "Bbm", "Bm", "Cm", "C#m", "Dm", "Ebm", "Em", "Fm", "F#m", "Gm", "G#m")
+
+/** The editor bar's Delete, for tests: the confirmation dialog has a Delete of its own. */
+internal const val CHORD_DELETE_TEST_TAG = "chord-editor-delete"
 
 /** How many chords the palette's Recent row keeps. */
 private const val RECENT_MAX = 4
@@ -81,33 +89,40 @@ private data class ChordTarget(val verse: Int, val line: Int, val word: ChordShe
 /**
  * Writing chords over a hymn (DESIGN.md, chords): a full-screen page of
  * its verses and chorus where every word is a button; a tap opens the
- * palette for that word. Each change goes to [onChange] at once, so Done
- * (and Back) only close.
+ * chord sheet for that word, and its OK hands the chord (and the key it
+ * was picked in) to [onChange] at once, so Done (and Back) only close.
+ * Delete, in the bar, removes every chord the reader added to the hymn
+ * after a confirmation ([onDeleteAll]); it is grey while the hymn has
+ * none of the reader's own ([hasOwnChords]). [bookHasChords] says the
+ * book's chords show again afterwards. [initialKey] is null when no key
+ * is known: the sheet then starts at Major / Minor.
  */
 @Composable
 internal fun ChordEditor(
     initial: ChordPro.Hymn,
-    initialKey: String,
+    initialKey: String?,
+    hasOwnChords: Boolean,
+    bookHasChords: Boolean,
     text: LyricTextStyle,
     chordColor: Color,
-    onChange: (key: String, chords: ChordPro.Hymn) -> Unit,
+    onChange: (key: String?, chords: ChordPro.Hymn) -> Unit,
+    onDeleteAll: () -> Unit,
     onDone: () -> Unit,
 ) {
     var chords by remember { mutableStateOf(initial) }
     var key by remember { mutableStateOf(initialKey) }
     var target by remember { mutableStateOf<ChordTarget?>(null) }
-    var choosingKey by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     val recent = remember { mutableStateListOf<String>() }
-    fun put(chord: String?) {
-        val t = target ?: return
+    fun apply(t: ChordTarget, chord: String?, newKey: String?) {
         chords = ChordSheet.withChord(chords, t.verse, t.line, t.word, chord)
+        if (newKey != null) key = newKey
         if (chord != null) {
             recent.remove(chord)
             recent.add(0, chord)
             while (recent.size > RECENT_MAX) recent.removeAt(recent.lastIndex)
         }
         onChange(key, chords)
-        target = null
     }
     Dialog(
         onDismissRequest = onDone,
@@ -115,7 +130,7 @@ internal fun ChordEditor(
     ) {
         Surface(Modifier.fillMaxSize(), color = LocalAppStyle.current.canvasBg) {
             Column(Modifier.fillMaxSize().systemBarsPadding()) {
-                EditorBar(key, onKey = { choosingKey = true }, onDone = onDone)
+                EditorBar(canDelete = hasOwnChords, onDelete = { confirmDelete = true }, onDone = onDone)
                 Text(
                     text = stringResource(R.string.chords_editor_hint),
                     style = AppType.supporting,
@@ -128,7 +143,7 @@ internal fun ChordEditor(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 40.dp),
                 ) {
                     itemsIndexed(stanzas, key = { _, (verse, _) -> verse }) { _, (verse, lines) ->
-                        // The key is named once, in the bar; a stanza is only labelled.
+                        // The key is chosen in the chord sheet; a stanza is only labelled.
                         Text(
                             text = if (verse < 0) {
                                 stringResource(R.string.reader_chorus)
@@ -154,53 +169,64 @@ internal fun ChordEditor(
                 key = key,
                 recent = recent,
                 chordColor = chordColor,
-                onKey = { choosingKey = true },
-                onChord = ::put,
+                onApply = { chord, newKey -> apply(t, chord, newKey) },
                 onDismiss = { target = null },
             )
         }
-        if (choosingKey) {
-            KeySheet(
-                key = key,
-                onKey = { next ->
-                    key = next
-                    onChange(key, chords)
+        if (confirmDelete) {
+            AppDialog(
+                title = stringResource(R.string.chords_delete_title),
+                body = stringResource(if (bookHasChords) R.string.chords_delete_body_book else R.string.chords_delete_body),
+                dismissLabel = stringResource(R.string.jump_cancel),
+                confirmLabel = stringResource(R.string.chords_delete),
+                danger = true,
+                onConfirm = {
+                    confirmDelete = false
+                    onDeleteAll()
                 },
-                onDismiss = { choosingKey = false },
+                onDismiss = { confirmDelete = false },
             )
         }
     }
 }
 
-/** The editor's top bar: "Editing chords" in an accent pill, the hymn's Key chip, and Done. */
+/**
+ * The editor's top bar: Delete (every chord the reader added to this
+ * hymn; a soft red pill, grey while there are none) and Done.
+ */
 @Composable
-private fun EditorBar(key: String, onKey: () -> Unit, onDone: () -> Unit) {
+private fun EditorBar(canDelete: Boolean, onDelete: () -> Unit, onDone: () -> Unit) {
     val style = LocalAppStyle.current
+    val red = dangerColor()
+    val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val shape = style.shapes.chip()
     Row(
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // The pill keeps its own width; a narrow phone or a large font gives it two lines.
-        Box(Modifier.weight(1f)) {
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(style.pillActiveBg)
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(R.string.chords_editing),
-                    style = AppType.button,
-                    fontWeight = FontWeight.Bold,
-                    color = style.pillActiveText,
-                    maxLines = 2,
-                )
-            }
+        Row(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clip(shape)
+                .background(if (canDelete) red.copy(alpha = 0.12f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                .then(if (canDelete) Modifier.border(1.dp, red.copy(alpha = 0.28f), shape) else Modifier)
+                .clickable(enabled = canDelete, role = Role.Button, onClick = onDelete)
+                .testTag(CHORD_DELETE_TEST_TAG)
+                .padding(start = 12.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Symbols.Delete, contentDescription = null, tint = if (canDelete) red else muted, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.chords_delete),
+                style = AppType.button,
+                fontWeight = FontWeight.Bold,
+                color = if (canDelete) red else muted,
+                maxLines = 1,
+            )
         }
-        KeyChip(key, solid = false, onClick = onKey)
+        Spacer(Modifier.weight(1f))
         Box(
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -295,188 +321,231 @@ private fun Modifier.dottedUnderline(color: Color): Modifier = drawBehind {
 }
 
 /**
- * The palette for one word: the word with its chord and the hymn's Key
- * chip, the key's seven chords with their numerals and None, endings
- * and a bass note for the word's chord, the last chords used, and Remove.
+ * The chord sheet for one word (DESIGN.md, chords). Nothing is saved
+ * until OK: the word with the chord picked so far over it; Major / Minor
+ * (the big segmented track, Bar or Pills as Customize sets it); the
+ * twelve keys of that kind; the key's chords with their numerals and
+ * None; once a chord is picked, its endings and a bass note; the last
+ * chords used. A known key is picked already, so a word opens at "In
+ * this key"; without one the sheet starts at Major / Minor and OK stays
+ * grey until a key is picked. A key alone means its I chord. The ×, a
+ * swipe down or Back cancel; Remove clears the word's chord and closes.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChordPaletteSheet(
     target: ChordTarget,
-    key: String,
+    key: String?,
     recent: List<String>,
     chordColor: Color,
-    onKey: () -> Unit,
-    onChord: (String?) -> Unit,
+    onApply: (chord: String?, key: String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var bassFor by remember { mutableStateOf(false) }
-    ReaderSheet(title = stringResource(R.string.chords_for_word, target.word.text), onDismiss = onDismiss) {
-        // Scrolls on a short screen, so Remove and Recent stay in reach.
+    var minor by remember { mutableStateOf(key?.endsWith("m")) }
+    var draftKey by remember { mutableStateOf(key) }
+    var base by remember { mutableStateOf(target.chord) }
+    var ending by remember { mutableStateOf<String?>(null) }
+    var bass by remember { mutableStateOf<String?>(null) }
+    var none by remember { mutableStateOf(false) }
+    var bassOpen by remember { mutableStateOf(false) }
+    fun clearChord() {
+        base = null
+        ending = null
+        bass = null
+        none = false
+        bassOpen = false
+    }
+    val chord: String? = when {
+        none -> null
+        base != null -> base?.let { b ->
+            val withEnding = ending?.let { ChordPalette.withEnding(b, it) } ?: b
+            bass?.let { ChordPalette.withBass(withEnding, it) } ?: withEnding
+        }
+        else -> draftKey?.let(ChordPalette::tonic)
+    }
+    ReaderSheet(title = stringResource(R.string.chords_for_word, target.word.text), onDismiss = onDismiss) { close ->
+        // Scrolls on a short screen; Remove and OK stay in reach under it.
         Column(
             Modifier
+                .weight(1f, fill = false)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+                .padding(start = 16.dp, end = 16.dp),
         ) {
-            WordPreview(target, chordColor, key, onKey)
-            PaletteLabel(stringResource(R.string.chords_in_key))
-            ChordGrid(ChordPalette.inKey(key), ChordPalette.numerals(key), selected = target.chord, columns = 4, onPick = onChord, onNone = { onChord(null) })
-            val current = target.chord?.substringBefore(' ')
-            PaletteLabel(current?.let { stringResource(R.string.chords_add_to, it) } ?: stringResource(R.string.chords_add))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ChordPalette.endings.forEach { ending ->
-                    PaletteChip(ending, enabled = current != null) { current?.let { ChordPalette.withEnding(it, ending) }?.let(onChord) }
-                }
-                PaletteChip(stringResource(R.string.chords_bass), selected = bassFor, enabled = current != null, outlined = true) { bassFor = !bassFor }
-            }
-            if (bassFor && current != null) {
-                PaletteLabel(stringResource(R.string.chords_bass_note))
-                PaletteRow(ChordPalette.scale(key).orEmpty(), selected = null) { bass -> onChord(ChordPalette.withBass(current, bass)) }
-            }
-            if (recent.isNotEmpty()) {
-                PaletteLabel(stringResource(R.string.chords_recent))
-                PaletteRow(recent, selected = target.chord, outlined = true, onPick = onChord)
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (target.chord != null) {
-                    Row(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(24.dp))
-                            .clickable(role = Role.Button) { onChord(null) }
-                            .padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Symbols.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.size(8.dp))
-                        Text(stringResource(R.string.chords_remove), style = AppType.button, color = MaterialTheme.colorScheme.error)
-                    }
-                }
-                Spacer(Modifier.weight(1f))
-                Text(
-                    text = stringResource(R.string.chords_tap_saves),
-                    style = AppType.supporting,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 12.dp),
-                )
-            }
-        }
-    }
-}
-
-/** The word being given a chord, with its chord over it, beside the hymn's Key chip. */
-@Composable
-private fun WordPreview(target: ChordTarget, chordColor: Color, key: String, onKey: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).clearAndSetSemantics {}) {
-            Text(
-                text = target.chord ?: "+",
-                fontSize = 15.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (target.chord != null) chordColor else chordColor.copy(alpha = 0.28f),
-                maxLines = 1,
-            )
-            Text(target.word.text, fontSize = 20.sp, lineHeight = 25.sp, color = MaterialTheme.colorScheme.onSurface)
-        }
-        KeyChip(key, solid = true, onClick = onKey)
-    }
-}
-
-/** "Key G ▾": opens the Key sheet. Solid in the palette, a soft tint in the editor's bar. */
-@Composable
-private fun KeyChip(key: String, solid: Boolean, onClick: () -> Unit) {
-    val style = LocalAppStyle.current
-    val primary = MaterialTheme.colorScheme.primary
-    val ink = if (solid) style.pillActiveText else primary
-    val name = ChordPalette.display(key)
-    val description = stringResource(R.string.chords_change_key, name)
-    Row(
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(if (solid) style.pillActiveBg else primary.copy(alpha = 0.12f))
-            .clickable(role = Role.Button, onClick = onClick)
-            .clearAndSetSemantics {
-                contentDescription = description
-                role = Role.Button
-                onClick { onClick(); true }
-            }
-            .padding(start = 14.dp, end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.chords_key, name), style = AppType.button, fontWeight = FontWeight.Bold, color = ink, maxLines = 1)
-        Icon(Symbols.ArrowDropDown, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
-    }
-}
-
-/**
- * The Key sheet: Major or Minor, the twelve keys of that kind in a 4 × 3
- * grid with their sharps or flats, and the chords of the hymn's key. A
- * tap on a key sets it and closes the sheet.
- */
-@Composable
-private fun KeySheet(key: String, onKey: (String) -> Unit, onDismiss: () -> Unit) {
-    var minor by remember { mutableStateOf(key.endsWith("m")) }
-    ReaderSheet(title = stringResource(R.string.chords_key_title), onDismiss = onDismiss) { close ->
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
-        ) {
+            WordPreview(target.word.text, chord, chordColor)
+            Spacer(Modifier.height(14.dp))
             StyledSegmentedTrack(
                 options = listOf(false, true),
                 selected = minor,
-                labelOf = { stringResource(if (it) R.string.chords_minor else R.string.chords_major) },
-                onSelect = { minor = it },
+                labelOf = { stringResource(if (it == true) R.string.chords_minor else R.string.chords_major) },
+                onSelect = { picked ->
+                    if (picked != minor) {
+                        minor = picked
+                        if (draftKey?.endsWith("m") != picked) {
+                            draftKey = null
+                            clearChord()
+                        }
+                    }
+                },
                 large = true,
             )
-            Spacer(Modifier.height(12.dp))
-            val keys = if (minor) CHORD_KEYS.drop(12) else CHORD_KEYS.take(12)
-            keys.chunked(4).forEach { row ->
-                Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    row.forEach { k ->
-                        KeyCell(k, selected = k == key, modifier = Modifier.weight(1f)) {
-                            onKey(k)
-                            close {}
+            val mode = minor
+            if (mode == null) {
+                Row(Modifier.padding(start = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Symbols.TouchApp, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.chords_pick_mode), style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                PaletteLabel(stringResource(R.string.chords_key_title))
+                val keys = if (mode) CHORD_KEYS.drop(12) else CHORD_KEYS.take(12)
+                keys.chunked(6).forEach { row ->
+                    Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        row.forEach { k ->
+                            KeyCell(k, selected = k == draftKey, modifier = Modifier.weight(1f)) {
+                                if (k != draftKey) {
+                                    draftKey = k
+                                    clearChord()
+                                }
+                            }
                         }
                     }
                 }
             }
-            PaletteLabel(stringResource(R.string.chords_in_named_key, ChordPalette.display(key)))
-            ChordGrid(ChordPalette.inKey(key).take(6), ChordPalette.numerals(key), selected = null, columns = 6, compact = true)
+            val inKey = draftKey
+            if (inKey != null) {
+                PaletteLabel(stringResource(R.string.chords_in_key))
+                ChordGrid(
+                    chords = ChordPalette.inKey(inKey),
+                    numerals = ChordPalette.numerals(inKey),
+                    selected = base.takeIf { !none },
+                    noneSelected = none,
+                    columns = 4,
+                    onPick = { picked ->
+                        clearChord()
+                        base = picked
+                    },
+                    onNone = {
+                        clearChord()
+                        none = true
+                    },
+                )
+            }
+            val picked = base
+            if (picked != null && !none) {
+                PaletteLabel(stringResource(R.string.chords_add_to, ChordPalette.display(picked)))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ChordPalette.endings.forEach { e ->
+                        PaletteChip(e, selected = ending == e) { ending = if (ending == e) null else e }
+                    }
+                    if (inKey != null) {
+                        PaletteChip(stringResource(R.string.chords_bass), selected = bassOpen || bass != null, outlined = true) { bassOpen = !bassOpen }
+                    }
+                }
+                if (bassOpen && inKey != null) {
+                    PaletteLabel(stringResource(R.string.chords_bass_note))
+                    PaletteRow(ChordPalette.scale(inKey).orEmpty(), selected = bass) { note -> bass = if (bass == note) null else note }
+                }
+            }
+            if (recent.isNotEmpty()) {
+                PaletteLabel(stringResource(R.string.chords_recent))
+                PaletteRow(recent, selected = base.takeIf { ending == null && bass == null && !none }, outlined = true) { r ->
+                    clearChord()
+                    base = r
+                }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (target.chord != null) {
+                Row(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(LocalAppStyle.current.shapes.chip())
+                        .clickable(role = Role.Button) { close { onApply(null, null) } }
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Symbols.Delete, contentDescription = null, tint = dangerColor(), modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.chords_remove), style = AppType.button, color = dangerColor())
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            OkButton(enabled = draftKey != null) { close { onApply(chord, draftKey) } }
         }
     }
 }
 
-/** One key in the Key sheet: its name and, under it, its sharps or flats (– for none). */
+/** The word in a card, with the chord picked so far over it (a faint "+" while there is none). */
+@Composable
+private fun WordPreview(word: String, chord: String?, chordColor: Color) {
+    StyledCard {
+        Column(
+            Modifier
+                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .clearAndSetSemantics {},
+        ) {
+            Text(
+                text = chord ?: "+",
+                fontSize = 16.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (chord != null) chordColor else chordColor.copy(alpha = 0.28f),
+                maxLines = 1,
+            )
+            Text(word, fontSize = 22.sp, lineHeight = 27.sp, color = MaterialTheme.colorScheme.onSurface)
+        }
+    }
+}
+
+/** OK at the sheet's end: the accent pill, or grey and still while no key is picked. */
+@Composable
+private fun OkButton(enabled: Boolean, onClick: () -> Unit) {
+    val style = LocalAppStyle.current
+    val shape = style.shapes.chip()
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .widthIn(min = 104.dp)
+            .clip(shape)
+            .background(if (enabled) style.pillActiveBg else onSurface.copy(alpha = 0.10f))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = stringResource(R.string.chords_ok),
+            style = AppType.button,
+            fontWeight = FontWeight.Bold,
+            color = if (enabled) style.pillActiveText else onSurface.copy(alpha = 0.38f),
+            maxLines = 1,
+        )
+    }
+}
+
+/** One key in the sheet's 2 × 6 grid: its name; TalkBack hears "G major". */
 @Composable
 private fun KeyCell(key: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val style = LocalAppStyle.current
-    val signature = ChordPalette.signature(key)
-    val name = ChordPalette.display(key)
     val minor = key.endsWith("m")
     val description = stringResource(
         if (minor) R.string.chords_key_minor else R.string.chords_key_major,
         ChordPalette.display(key.removeSuffix("m")),
     )
+    val shape = style.shapes.key(12.dp)
     val ink = if (selected) style.pillActiveText else MaterialTheme.colorScheme.onSurface
-    Column(
+    Box(
         modifier = modifier
-            .heightIn(min = 54.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .heightIn(min = 48.dp)
+            .clip(shape)
             .background(if (selected) style.pillActiveBg else MaterialTheme.colorScheme.surface)
-            .border(1.dp, if (selected) style.pillActiveBg else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
+            .border(1.dp, if (selected) style.pillActiveBg else MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
@@ -484,49 +553,35 @@ private fun KeyCell(key: String, selected: Boolean, modifier: Modifier, onClick:
                 this.selected = selected
                 onClick { onClick(); true }
             },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        contentAlignment = Alignment.Center,
     ) {
-        Text(name, style = AppType.button, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = ink, maxLines = 1)
-        Text(
-            text = when {
-                signature > 0 -> "$signature♯"
-                signature < 0 -> "${-signature}♭"
-                else -> "–"
-            },
-            style = AppType.supporting,
-            fontSize = 10.5.sp,
-            color = ink.copy(alpha = 0.7f),
-            maxLines = 1,
-        )
+        Text(ChordPalette.display(key), style = AppType.button, fontWeight = FontWeight.Bold, color = ink, maxLines = 1)
     }
 }
 
 /**
- * The key's chords in a grid of [columns], each with its Roman numeral;
- * [onNone] adds a None cell that clears the word's chord. Without
- * [onPick] the cells only show the chords (the Key sheet's preview).
+ * The key's chords in a grid of [columns], each with its Roman numeral,
+ * then a None cell: no chord over the word.
  */
 @Composable
 private fun ChordGrid(
     chords: List<String>,
     numerals: List<String>,
     selected: String?,
+    noneSelected: Boolean,
     columns: Int,
-    compact: Boolean = false,
-    onPick: ((String) -> Unit)? = null,
-    onNone: (() -> Unit)? = null,
+    onPick: (String) -> Unit,
+    onNone: () -> Unit,
 ) {
     // null is the None cell, after the chords.
-    val cells: List<Pair<String, String>?> = chords.mapIndexed { i, c -> c to numerals.getOrElse(i) { "" } } +
-        if (onNone != null) listOf(null) else emptyList()
+    val cells: List<Pair<String, String>?> = chords.mapIndexed { i, c -> c to numerals.getOrElse(i) { "" } } + listOf(null)
     cells.chunked(columns).forEach { row ->
-        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             row.forEach { cell ->
                 if (cell == null) {
-                    NoneCell(Modifier.weight(1f)) { onNone?.invoke() }
+                    NoneCell(noneSelected, Modifier.weight(1f), onNone)
                 } else {
-                    ChordCell(cell.first, cell.second, cell.first == selected, compact, Modifier.weight(1f), onPick?.let { pick -> { pick(cell.first) } })
+                    ChordCell(cell.first, cell.second, cell.first == selected, Modifier.weight(1f)) { onPick(cell.first) }
                 }
             }
             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -535,52 +590,47 @@ private fun ChordGrid(
 }
 
 @Composable
-private fun ChordCell(chord: String, numeral: String, selected: Boolean, compact: Boolean, modifier: Modifier, onClick: (() -> Unit)?) {
+private fun ChordCell(chord: String, numeral: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val style = LocalAppStyle.current
     val ink = if (selected) style.pillActiveText else MaterialTheme.colorScheme.onSurface
     Column(
         modifier = modifier
-            .heightIn(min = if (compact) 44.dp else 52.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .heightIn(min = 52.dp)
+            .clip(style.shapes.key(14.dp))
             .background(if (selected) style.pillActiveBg else MaterialTheme.colorScheme.primary.copy(alpha = 0.10f))
-            .then(
-                if (onClick != null) {
-                    Modifier
-                        .clickable(role = Role.Button, onClick = onClick)
-                        .clearAndSetSemantics {
-                            contentDescription = chord
-                            role = Role.Button
-                            this.selected = selected
-                            onClick { onClick(); true }
-                        }
-                } else {
-                    Modifier.clearAndSetSemantics { contentDescription = chord }
-                },
-            ),
+            .clickable(role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = chord
+                role = Role.Button
+                this.selected = selected
+                onClick { onClick(); true }
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(chord, style = AppType.button, fontWeight = FontWeight.Bold, fontSize = if (compact) 14.sp else 16.sp, color = ink, maxLines = 1)
+        Text(chord, style = AppType.button, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = ink, maxLines = 1)
         Text(numeral, style = AppType.supporting, fontSize = 10.5.sp, color = ink.copy(alpha = 0.7f), maxLines = 1)
     }
 }
 
-/** The grid's None cell: a dashed outline; it clears the word's chord. */
+/** The grid's None cell: a dashed outline, the accent's when picked; no chord over the word. */
 @Composable
-private fun NoneCell(modifier: Modifier, onClick: () -> Unit) {
-    val outline = MaterialTheme.colorScheme.outline
+private fun NoneCell(selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val style = LocalAppStyle.current
+    val outline = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     val label = stringResource(R.string.chords_none)
+    val radius = style.shapes.keyRadius(14.dp)
     Box(
         modifier = modifier
             .heightIn(min = 52.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(style.shapes.key(14.dp))
             .drawBehind {
-                val stroke = 1.25.dp.toPx()
+                val stroke = (if (selected) 2.dp else 1.25.dp).toPx()
                 drawRoundRect(
                     color = outline,
                     topLeft = Offset(stroke / 2, stroke / 2),
                     size = Size(size.width - stroke, size.height - stroke),
-                    cornerRadius = CornerRadius(14.dp.toPx()),
+                    cornerRadius = CornerRadius(radius.toPx()),
                     style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
                 )
             }
@@ -588,11 +638,18 @@ private fun NoneCell(modifier: Modifier, onClick: () -> Unit) {
             .clearAndSetSemantics {
                 contentDescription = label
                 role = Role.Button
+                this.selected = selected
                 onClick { onClick(); true }
             },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Text(
+            label,
+            style = AppType.supporting,
+            fontWeight = if (selected) FontWeight.Bold else null,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 
@@ -625,7 +682,7 @@ private fun PaletteChip(
     onClick: () -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val shape = RoundedCornerShape(24.dp)
+    val shape = style.shapes.chip()
     Box(
         modifier = Modifier
             .heightIn(min = 48.dp)

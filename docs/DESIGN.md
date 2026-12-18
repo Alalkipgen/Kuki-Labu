@@ -183,23 +183,33 @@ right-to-left language the slides mirror.
   "CHORUS" label, so it does not move. The reader's own chords (kept on the phone)
   take the place of the book's, and Show chords names their key
   (D-136). Aa offers Add chords (Edit chords once there are some),
-  which opens the chord editor full screen: a bar with an "Editing
-  chords" pill, the hymn's one Key chip ("Key G ▾") and Done; stanzas
+  which opens the chord editor full screen: a bar with Delete (a soft
+  red pill with the bin; grey while the hymn has none of the reader's
+  own chords) and Done (D-159); stanzas
   labelled VERSE 1 / CHORUS only; every word a 48 dp button with its
   chord above it, or a faint "+" over a dotted underline where none is
   yet, and the word being edited a solid accent pill. A tap opens the
-  palette for that word — "Chord for “word”", a card with the word and
-  its chord beside a solid Key chip, "In this key": the key's seven
-  chords with their Roman numerals (I ii iii IV V vi vii°; i ii° III iv
-  v VI VII in a minor key) in a 4 × 2 grid whose eighth cell, None,
-  clears the chord; "Add to G": endings (7, m7, maj7, sus4, add9) and
-  / bass; the last four used; and Remove, beside "A tap saves the
-  chord". Either Key chip opens the Key sheet: Major / Minor, the
-  twelve keys of that kind in a 4 × 3 grid with their sharps or flats
-  (G 1♯, B♭ 2♭, C –), and "Chords in G"; a tap on a key sets it and
-  closes the sheet, and the palette follows (D-152). The first key is
-  the sheet's, else the book's, else the sol-fa's ("Doh is B♭"), else
-  C. Every change is saved at once, so Done and Back only close, and
+  chord sheet for that word — "Chord for “word”", a card with the word
+  and the chord picked so far over it; Major / Minor (the big segmented
+  track, Bar or Pills as Customize sets it); "Key": the twelve keys of
+  that kind in a 2 × 6 grid (C D♭ D E♭ E F F♯ G A♭ A B♭ B; Am B♭m Bm Cm
+  C♯m Dm E♭m Em Fm F♯m Gm G♯m); "In this key": the key's chords with
+  their Roman numerals (I ii iii IV V vi vii°; i ii° III iv v V VI VII
+  in a minor key, its major V added — B in E minor) in a 4-column grid
+  ending in None; once a chord is picked, "Add to D": endings (7, m7,
+  maj7, sus4, add9) and / bass with its bass notes; the last four
+  used; then Remove (when the word has a chord) and OK at the end, no
+  ✓. Nothing is saved until OK; a key alone means its I chord; OK is
+  grey only while no key is picked. The ×, a swipe down or Back cancel.
+  The key comes first from the reader's sheet, else the book's, else the
+  sol-fa's ("Doh is B♭"), and is kept for the hymn once OK saves it, so
+  the next word opens at "In this key"; with none known the sheet starts
+  at Major / Minor ("Pick Major or Minor"). Delete asks "Delete all
+  chords in this hymn?" (the app's dialog; "Every chord you added to
+  this hymn is removed. This can't be undone.", or "… The book's own
+  chords show again." when the book has some) · Cancel / Delete in red,
+  then closes the editor with "Chords deleted"; sync carries the
+  removal. Every OK is saved at once, so Done and Back only close, and
   closing turns Show chords on (D-137). ⋮ › Share chords (.cho) sends
   the chords on show as a ChordPro file named "2 Title.cho"; Import
   chords (.cho) reads one back (64 KB at most) when its lines fit the

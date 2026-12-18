@@ -627,6 +627,7 @@ fun ReaderScreen(
     val mismatchLabel = stringResource(R.string.chords_import_mismatch)
     val unreadableLabel = stringResource(R.string.chords_import_failed)
     val chordUndoLabel = stringResource(R.string.undo)
+    val chordsDeletedLabel = stringResource(R.string.chords_deleted)
     val chordFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
@@ -1641,9 +1642,12 @@ fun ReaderScreen(
                 ownSheet?.let { ChordSheet.read(it, e.text.verses, e.text.chorus) }?.chords
                     ?: bookChords ?: ChordSheet.blank(e.text.verses, e.text.chorus)
             },
+            // No key known: the chord sheet starts at Major / Minor.
             initialKey = remember(e) {
-                ownChords?.key ?: e.text.key?.takeIf(ChordPro::isKey) ?: ChordSheet.keyFromSolfa(e.text.solfa) ?: "C"
+                ownChords?.key ?: e.text.key?.takeIf(ChordPro::isKey) ?: ChordSheet.keyFromSolfa(e.text.solfa)
             },
+            hasOwnChords = ownSheet != null,
+            bookHasChords = bookChords != null,
             text = lyricText,
             chordColor = lyricAccentColor,
             onChange = { chordKey, chords ->
@@ -1654,6 +1658,12 @@ fun ReaderScreen(
                         container.repository.removeUserChords(entryKey)
                     }
                 }
+            },
+            onDeleteAll = {
+                chordEditorOpen = false
+                // The book's own chords, if any, show again; sync carries the removal.
+                container.write { container.repository.removeUserChords(entryKey) }
+                showMessage(chordsDeletedLabel)
             },
             onDone = {
                 chordEditorOpen = false

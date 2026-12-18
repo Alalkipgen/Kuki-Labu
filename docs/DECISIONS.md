@@ -2782,3 +2782,26 @@ docs/PLAN.md §2.
   Accent colour, the nav dock and the badge keep theirs. "Lyrics page
   layout (10 designs)" is now just "Lyrics page layout", like the other
   card titles.
+- **D-159 (2026-12-18)** The chord editor gets Delete, and the chord
+  sheet is one flow saved by OK. The bar's "Editing chords" pill said
+  what the screen already shows, and the Key chips (bar and palette)
+  sent the reader to a second sheet. Now the bar holds Delete — every
+  chord the reader added to this hymn — and Done. Delete is grey while
+  the hymn has none of the reader's own chords; it asks first in the
+  app's dialog ("Delete all chords in this hymn?", Cancel / Delete in
+  red; the text says when the book's own chords show again), then
+  removes the reader's chords for the hymn, closes the editor and says
+  "Chords deleted". The row's removal reaches other phones like any
+  removed row (SyncMerge: removed on this phone, gone unless changed
+  elsewhere since). The chord sheet now holds the key too: Major /
+  Minor, the twelve keys of that kind (2 × 6), "In this key", then
+  "Add to X" once a chord is picked, Recent, and Remove / OK. A tap
+  only picks; OK saves the chord and the key with it, so a key alone
+  gives its I chord, and OK is grey only while no key is picked; ×,
+  swipe or Back cancel. A minor key also offers its major V (B in E
+  minor), the chord minor-key hymns resolve with; its numeral is V.
+  With no key known (the sheet's, the book's or the sol-fa's) the sheet
+  starts at Major / Minor instead of assuming C. The Key sheet, the Key
+  chips and "A tap saves the chord" are gone. Tests: `ChordPaletteTest`
+  (the minor V, the tonic), `ChordEditorTest` (OK saves chord and key,
+  × cancels, a key alone, the kept key, Delete grey / confirm).
