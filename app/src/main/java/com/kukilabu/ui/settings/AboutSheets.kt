@@ -255,9 +255,10 @@ private fun AboutChip(text: String, strong: Boolean = false, icon: ImageVector? 
  * sheet title is the short name, so it fits one line at double font size
  * (D-78); the rows that open it keep the full name.
  */
-internal enum class LicenceText(@RawRes val raw: Int, @StringRes val title: Int) {
-    APACHE(R.raw.apache_2_0, R.string.licence_apache_short),
-    OFL(R.raw.ofl_1_1, R.string.licence_ofl_short),
+internal enum class LicenceText(@RawRes val raw: Int, @StringRes val title: Int, @StringRes val fullName: Int) {
+    APACHE(R.raw.apache_2_0, R.string.licence_apache_short, R.string.licence_apache),
+    OFL(R.raw.ofl_1_1, R.string.licence_ofl_short, R.string.licence_ofl),
+    MIT(R.raw.mit, R.string.licence_mit_short, R.string.licence_mit),
 }
 
 /**
@@ -267,7 +268,11 @@ internal enum class LicenceText(@RawRes val raw: Int, @StringRes val title: Int)
 internal const val PRIVACY_POLICY_URL = "https://alalkipgen.github.io/Kuki-Labu/privacy.html"
 
 /** A library the app ships, its copyright line and its licence (Apache 2.0 unless the line says otherwise). */
-private data class LibraryCredit(val name: String, val copyright: String)
+private data class LibraryCredit(
+    val name: String,
+    val copyright: String,
+    val licence: LicenceText = LicenceText.APACHE,
+)
 
 private val LibraryCredits = listOf(
     LibraryCredit("Jetpack Compose · Material 3", "Copyright The Android Open Source Project."),
@@ -284,6 +289,11 @@ private val LibraryCredits = listOf(
     LibraryCredit("Haze (glass blur)", "Copyright Chris Banes."),
     LibraryCredit("Material Symbols (icons)", "Material Symbols Rounded, drawn as vectors — Copyright Google LLC."),
     LibraryCredit(
+        "Fluent UI System Icons (chorus icon)",
+        "Music Note 2, drawn as a vector — Copyright (c) 2020 Microsoft Corporation.",
+        LicenceText.MIT,
+    ),
+    LibraryCredit(
         "Kotlin · kotlinx.serialization",
         "Kotlin standard library, kotlinx.coroutines and kotlinx.serialization — Copyright JetBrains s.r.o. and " +
             "Kotlin contributors.",
@@ -295,7 +305,8 @@ internal val BundledFontFamilies: List<String> = FontPreset.entries.map { it.lab
 
 /**
  * Open-source licences (D-49), opened from About: the app (Apache 2.0),
- * the 20 font families (SIL OFL 1.1) and the libraries (Apache 2.0).
+ * the 20 font families (SIL OFL 1.1) and the libraries (Apache 2.0, the
+ * Fluent chorus icon MIT).
  * Read licence shows the full text from inside the app, so it works
  * offline; ← goes back to the list, or to About from the list.
  */
@@ -376,12 +387,14 @@ internal fun LicencesSheet(
                         val expanded = lib.name in libsOpen
                         ExpandableRow(
                             title = lib.name,
-                            subtitle = stringResource(R.string.licence_apache),
+                            subtitle = stringResource(lib.licence.fullName),
                             expanded = expanded,
                             onToggle = { if (expanded) libsOpen.remove(lib.name) else libsOpen.add(lib.name) },
                         ) {
                             Text(
-                                text = lib.copyright + " " + stringResource(R.string.licences_apache_note),
+                                text = lib.copyright + " " + stringResource(
+                                    if (lib.licence == LicenceText.MIT) R.string.licences_mit_note else R.string.licences_apache_note,
+                                ),
                                 style = AppType.supporting,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -389,7 +402,7 @@ internal fun LicencesSheet(
                             SoftPill(
                                 text = stringResource(R.string.licences_read),
                                 height = 32.dp,
-                                onClick = { reading = LicenceText.APACHE },
+                                onClick = { reading = lib.licence },
                             )
                         }
                     }

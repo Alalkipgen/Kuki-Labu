@@ -862,7 +862,6 @@ fun ReaderScreen(
     val splitCardFill = if (readerBgOverride != null) readerTintCardFill(readerBgOverride, lyricTextColor) else style.cardBg
     val verseBadgeBackdrop = if (isSplitCards) splitCardFill.compositeOver(lyricPage) else lyricPage
     val (verseBadgeFill, verseBadgeInk) = readerVerseBadgeColors(verseBadgeBackdrop, lyricAccentColor, lyricTextColor, lyricsOnDark)
-    val cardedBadgeInk = accentOnOwnTint(lyricAccentColor, CARDED_BADGE_TINT, lyricPage, lyricTextColor).second
     // The top of the page, under the top bar (the gradient pages start there).
     val topBarPage = readerTopBarPage(readerLayout, readerBgOverride, lyricPage, MaterialTheme.colorScheme.primary, style.isDark)
     // The theme's badge outline belongs on the theme's own page only.
@@ -898,17 +897,6 @@ fun ReaderScreen(
             fillColor = readerTintChorusFill(lyricAccentColor, isDarkBgOverride),
             borderColor = Color.Transparent,
             borderWidth = 0.dp,
-            barColor = if (readerLayout == ReaderLayoutVariant.CARDED) lyricAccentColor else Color.Transparent,
-        )
-        // The default layout: a light accent band with an accent bar down
-        // its start edge, visible even in the middle of a long chorus.
-        readerLayout == ReaderLayoutVariant.CARDED -> ChorusLook(
-            shape = styleCardShape(style, 20.dp),
-            foldedShape = styleCardShape(style, 24.dp),
-            fillColor = lyricAccentColor.copy(alpha = if (lyricsOnDark) 0.08f else 0.06f),
-            borderColor = Color.Transparent,
-            borderWidth = 0.dp,
-            barColor = lyricAccentColor,
         )
         readerLayout == ReaderLayoutVariant.SPOTIFY_FULL || readerLayout == ReaderLayoutVariant.STAGE_PRO || readerLayout == ReaderLayoutVariant.MANUSCRIPT -> ChorusLook(
             shape = chorusShape,
@@ -930,6 +918,10 @@ fun ReaderScreen(
         )
     }
     val headerStyle = variants.lyricsHeaderStyle
+    // The default layout's verse and chorus styles (Aa › Look, Customize › Lyrics).
+    val verseStyle = variants.lyricsVerseStyle
+    val chorusStyle = variants.lyricsChorusStyle
+    val verseStart = verseTextStart(verseStyle, lyricText, e.text.verses.size)
     val displayTitle = remember(e.text.title) { TitleCase.display(e.text.title) }
     val numberGoToLabel = stringResource(R.string.reader_number_go_to, e.number)
     val openNumberPad: () -> Unit = { numberPadOpen = true }
@@ -1185,13 +1177,16 @@ fun ReaderScreen(
                                     LyricLines(stanza, lyricText, chords = shownChords?.verses?.getOrNull(index), chordColor = lyricAccentColor, centered = false, modifier = Modifier.weight(1f))
                                 }
                             } else if (readerLayout == ReaderLayoutVariant.CARDED) {
-                                // The default layout: a verse disc beside the first line.
-                                CardedVerse(
+                                // The default layout: the verse in the chosen style.
+                                StyledVerse(
+                                    style = verseStyle,
                                     number = index + 1,
                                     lines = stanza,
                                     text = lyricText,
                                     accentColor = lyricAccentColor,
-                                    badgeInk = cardedBadgeInk,
+                                    metaColor = lyricMetaColor,
+                                    pageColor = lyricPage,
+                                    verseCount = e.text.verses.size,
                                     chords = shownChords?.verses?.getOrNull(index),
                                 )
                             } else {
@@ -1243,7 +1238,57 @@ fun ReaderScreen(
                             // The first chorus is shown in full; its repeats fold
                             // to a pill unless "Repeat chorus in full" is on.
                             val canFold = index > 0 && !settings.repeatChorusFull
-                            if (canFold && index !in expandedChoruses) {
+                            val chorusModifier = Modifier
+                                .sectionHighlight(chorusSection >= 0 && verseSheetFor == chorusSection, lyricAccentColor)
+                                .sectionLongPress {
+                                    if (chorusSection >= 0) {
+                                        haptics.longPress()
+                                        verseSheetFor = chorusSection
+                                    }
+                                }
+                                .semantics {
+                                    customActions = listOf(
+                                        CustomAccessibilityAction(shareSectionLabel) {
+                                            if (chorusSection >= 0) verseSheetFor = chorusSection
+                                            true
+                                        },
+                                    )
+                                }
+                            val onFold: (() -> Unit)? = if (canFold) {
+                                { expandedChoruses = expandedChoruses - index }
+                            } else {
+                                null
+                            }
+                            if (readerLayout == ReaderLayoutVariant.CARDED) {
+                                if (canFold && index !in expandedChoruses) {
+                                    StyledFoldedChorus(
+                                        style = chorusStyle,
+                                        label = chorusLabel,
+                                        firstLine = chorus.firstOrNull().orEmpty(),
+                                        text = lyricText,
+                                        accentColor = lyricAccentColor,
+                                        metaColor = lyricMetaColor,
+                                        pageColor = lyricPage,
+                                        verseTextStart = verseStart,
+                                        pageCard = headerCardColors,
+                                        onExpand = { expandedChoruses = expandedChoruses + index },
+                                    )
+                                } else {
+                                    StyledChorus(
+                                        style = chorusStyle,
+                                        label = chorusLabel,
+                                        lines = chorus,
+                                        chords = shownChords?.chorus,
+                                        text = lyricText,
+                                        accentColor = lyricAccentColor,
+                                        pageColor = lyricPage,
+                                        verseTextStart = verseStart,
+                                        pageCard = headerCardColors,
+                                        onFold = onFold,
+                                        modifier = chorusModifier,
+                                    )
+                                }
+                            } else if (canFold && index !in expandedChoruses) {
                                 FoldedChorus(
                                     label = chorusLabel,
                                     firstLine = chorus.firstOrNull().orEmpty(),
@@ -1261,27 +1306,8 @@ fun ReaderScreen(
                                     accentColor = lyricAccentColor,
                                     centered = isCenteredReader,
                                     look = chorusLook,
-                                    onFold = if (canFold) {
-                                        { expandedChoruses = expandedChoruses - index }
-                                    } else {
-                                        null
-                                    },
-                                    modifier = Modifier
-                                        .sectionHighlight(chorusSection >= 0 && verseSheetFor == chorusSection, lyricAccentColor)
-                                        .sectionLongPress {
-                                            if (chorusSection >= 0) {
-                                                haptics.longPress()
-                                                verseSheetFor = chorusSection
-                                            }
-                                        }
-                                        .semantics {
-                                            customActions = listOf(
-                                                CustomAccessibilityAction(shareSectionLabel) {
-                                                    if (chorusSection >= 0) verseSheetFor = chorusSection
-                                                    true
-                                                },
-                                            )
-                                        },
+                                    onFold = onFold,
+                                    modifier = chorusModifier,
                                 )
                             }
                         }
@@ -1410,13 +1436,20 @@ fun ReaderScreen(
                             showNumber = focusMode,
                             pageCard = headerCardColors,
                         )
+                        val peekVerseStart = verseTextStart(verseStyle, lyricText, peekText.verses.size)
                         peekText.verses.take(PEEK_VERSES).forEachIndexed { index, stanza ->
                             if (readerLayout == ReaderLayoutVariant.CARDED) {
-                                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
-                                    VerseBadge(index + 1, lyricAccentColor, cardedBadgeInk)
-                                    Spacer(Modifier.width(VerseBadgeGap))
-                                    LyricLines(stanza, lyricText, centered = false, modifier = Modifier.weight(1f))
-                                }
+                                StyledVerse(
+                                    style = verseStyle,
+                                    number = index + 1,
+                                    lines = stanza,
+                                    text = lyricText,
+                                    accentColor = lyricAccentColor,
+                                    metaColor = lyricMetaColor,
+                                    pageColor = lyricPage,
+                                    verseCount = peekText.verses.size,
+                                    modifier = Modifier.padding(horizontal = 4.dp),
+                                )
                             } else {
                                 LyricLines(
                                     stanza,
@@ -1426,7 +1459,20 @@ fun ReaderScreen(
                                 )
                             }
                             val chorus = peekText.chorus
-                            if (index == 0 && chorus != null) {
+                            if (index == 0 && chorus != null && readerLayout == ReaderLayoutVariant.CARDED) {
+                                Spacer(Modifier.height(verseGap))
+                                StyledChorus(
+                                    style = chorusStyle,
+                                    label = chorusLabelText,
+                                    lines = chorus,
+                                    text = lyricText,
+                                    accentColor = lyricAccentColor,
+                                    pageColor = lyricPage,
+                                    verseTextStart = peekVerseStart,
+                                    pageCard = headerCardColors,
+                                    onFold = null,
+                                )
+                            } else if (index == 0 && chorus != null) {
                                 Spacer(Modifier.height(verseGap))
                                 ChorusCard(
                                     label = chorusLabelText,
@@ -1609,10 +1655,19 @@ fun ReaderScreen(
         ReadingSheet(
             settings = settings,
             headerStyle = headerStyle,
+            verseStyle = verseStyle,
+            chorusStyle = chorusStyle,
+            showVerseChorusStyles = readerLayout == ReaderLayoutVariant.CARDED,
             onTextSize = { sp -> container.write { container.settingsStore.setCustomTextSizeSp(sp) } },
             onLineStep = { step -> container.write { container.settingsStore.setLineHeightStep(step) } },
             onHeaderStyle = { chosen ->
                 container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsHeaderStyle = chosen) } }
+            },
+            onVerseStyle = { chosen ->
+                container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsVerseStyle = chosen) } }
+            },
+            onChorusStyle = { chosen ->
+                container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsChorusStyle = chosen) } }
             },
             onTheme = { theme ->
                 scope.launch {

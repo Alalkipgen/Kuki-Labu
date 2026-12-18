@@ -438,6 +438,7 @@ stacked in this order.
 - [x] Aa sheet: one set of controls in the theme's shapes (40 dp, tints, quiet Reset); every sheet's choices (App text size, Line spacing, Start delay, Major / Minor) follow
 - [x] Show chips solid when on (no ✓); Text badge "19 sp" only; App text size 80 %; Customize picks work after Apply (D-163)
 - [x] Lyrics header: Compact = number chip (default), Card, Classic; new sketch picker with a Default badge; no Customize description (D-164)
+- [x] Default layout verse (Inline default, Drop, Label) and chorus (Indent default, Bracket, Card) styles; pickers in Aa › Look and Customize › Lyrics (D-165)
 
 ### Phase 3 — Production audit
 

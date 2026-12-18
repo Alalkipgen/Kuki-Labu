@@ -163,23 +163,44 @@ right-to-left language the slides mirror.
   under a divider the Start delay with its own hourglass heading and
   Off · 5s · 10s · 15s as a segmented track; "Reset to m:ss" as a
   quiet centred text button with its icon at the end of the card)
-  and **Look** (header and theme as tiles like the other choices —
+  and **Look** (header — and, in the default layout, Verse and
+  Chorus under their own small headings, D-165 — and theme as tiles
+  like the other choices —
   the accent tint and rim on the chosen one, D-162 —, theme Light ·
   Dark · Sepia · Aura, app-wide — and page colour Auto · Sky ·
   Lavender · Cream · Mint · Night, kept when the theme changes). **⋮** opens the More
   options sheet: the hymn's number and title (up to two lines), then list rows
   Add to setlist · Lyric card · Share · Copy (40 dp icon tile, label,
   ›), and a tip about long-pressing a verse. Body at the user's text
-  size; a line that wraps hangs 0.6 em in. In the default layout
-  each verse starts with a soft 24 dp accent number (TalkBack
-  "Verse 2"); stanzas are 1.15 × the text size apart. The chorus is
-  a light tinted band with a 4 dp accent bar down its start edge, 🔁
-  (Repeat) in the number column and a small "CHORUS" label (an icon
-  as well as colour; D-54). When the text repeats it after
+  size; a line that wraps hangs 0.6 em in. Stanzas are 1.15 × the
+  text size apart. In the default layout the verse and the chorus
+  each have three styles (Aa › Look and Customize › Lyrics, sketch
+  cards like the header's with the default marked; D-165). Verse:
+  **Inline** ("Number in line", default) — the bold accent number
+  starts the first line at the lyric size, on its baseline, an en
+  space before the words; **Drop** ("Big numeral") — a Playfair
+  Display accent numeral from the first line's cap top to the second
+  line's baseline (at most 64 sp; 0.78× in a hymn of ten verses or
+  more) in its own column, the verses after it; **Label** ("Verse
+  heading") — "— VERSE 2" in small spaced capitals over the lines.
+  TalkBack reads "Verse 2" in each. Chorus: **Indent** ("Set in,
+  tinted", default) — set in 1.2× the text size (at most 28 dp) past
+  the verse text under "CHORUS" and a hairline, its lines Medium in
+  the text colour mixed half way toward the accent (less where that
+  would fall under 7:1, or under the plain text's own contrast);
+  **Bracket** ("Side bracket") — a thin accent [ beside plain lines
+  under "CHORUS"; **Card** ("In a card") — the theme's card (glass,
+  clay, Neo-Brutal's border and hard shadow; on Night and the tints
+  the setlist card's colours) a little wider than the lyrics, under
+  "♫ CHORUS" (Fluent UI's Music Note 2, MIT). The verse number and
+  CHORUS take the accent while it reads 4.5:1 on the page or card,
+  else the lyric colour. The other layouts keep a verse badge and a
+  tinted chorus band with 🔁 (Repeat) in the number column. CHORUS is
+  a word as well as colour (D-54). When the text repeats it after
   each verse, only the first is in full: the repeats fold to a 48 dp
-  band "Chorus · first line… ⌄" (TalkBack "Chorus (folded)") that
-  opens in place and folds back with ⌃; Aa › "Repeat chorus" shows
-  every repeat in full. The lyrics end with the last
+  row "CHORUS first line… ⌄" in the chorus's style (TalkBack "Chorus
+  (folded)") that opens in place and folds back with ⌃; Aa › "Repeat
+  chorus" shows every repeat in full. The lyrics end with the last
   verse: no source line (D-56; it was "Source: Houbungla, hymn 2",
   D-46); the book and number are in the top bar and each book's
   source is in Settings › About. With Show chords on (off by
@@ -194,9 +215,10 @@ right-to-left language the slides mirror.
   height's leading beyond 1.25 em, plus 0.3 em before the next line's
   chords (0.55 em at the default 1.5), and 0.35 em between the rows of
   a line that wraps, so each chord + lyric pair reads as one unit. In
-  the default layout the verse disc stays centred on the first line's
-  words, under its chord row (D-151); the chorus's 🔁 sits beside its
-  "CHORUS" label, so it does not move. The reader's own chords (kept on the phone)
+  the default layout the verse number stays on the first line's
+  words, under its chord row (Inline on the lyric row, Drop's numeral
+  from that line's cap top; D-151, D-165); the chorus's label (with 🔁
+  in the other layouts) sits above its lines, so it does not move. The reader's own chords (kept on the phone)
   take the place of the book's, and Show chords names their key
   (D-136). Aa offers Add chords (Edit chords once there are some),
   which opens the chord editor full screen: a bar with Delete (a soft
@@ -413,7 +435,8 @@ right-to-left language the slides mirror.
   hymnbooks, scanned, read by OCR and checked by hand; D-131), then
   per-book credits with See book, Source code on GitHub,
   Open-source licences → the Licences sheet and offline licence
-  texts, titled SIL OFL 1.1 and Apache 2.0; import-failure
+  texts, titled SIL OFL 1.1, Apache 2.0 and MIT (the Fluent chorus
+  icon); import-failure
   message when present). Settings sheets share one style: 28 dp top
   corners, the shared sheet header, 54 dp buttons (two side by side
   at 1 : 1.45) (D-49). Rows measure instead of squeezing: when "title + 12 dp +
@@ -555,7 +578,10 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Primary with a chosen accent or card style, page / card | 5.04 / 5.48:1 | ≥ 4.5:1 | ✓ |
 | Lyrics / primary on a chosen accent's chorus band | 7.01 / 4.50:1 | ≥ 7 / 4.5:1 | ✓ |
 | Hymn number badge, every badge style and accent | 4.50:1 | ≥ 4.5:1 | ✓ |
-| Verse badge number, every lyrics layout (default included) and page | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Verse badge number, every other lyrics layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
+| Default layout verse number, CHORUS on page or card, Card chorus lines, every theme and page | 4.67:1 | ≥ 4.5:1 | ✓ |
+| Default layout Drop numeral (large text), every theme and page | 4.67:1 | ≥ 3:1 | ✓ |
+| Indent chorus lines, every theme and page | 8.18:1 | ≥ 7:1, or the lyrics' own | ✓ |
 | Swiss Mono top-bar number, open and collapsed, every layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Glass Orb play icon, every dock style | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Dock side-button edge on light docks, every dock style | 3.00:1 | ≥ 3:1 | ✓ |
@@ -617,7 +643,7 @@ takes the same colour; Legacy Dynamic colour keeps the phone's
 signature. The standard layer is shared by all 20 presets and equals
 Liquid Glass: the sizes, positions, insets, spacing and touch targets
 in `StyleMetrics` (screen title, list rows, dock, Hymn of the Day and
-Continue cards, verse disc) and the text roles in `AppType`. The
+Continue cards) and the text roles in `AppType`. The
 signature is each theme's own: control shapes and radii (one table,
 `StyleShapes`), borders, the surface material (glass, clay, brutal,
 sheen, flat), shadows, decorations and their fixed colours
