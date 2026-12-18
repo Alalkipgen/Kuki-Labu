@@ -153,13 +153,17 @@ class UiVariantModelsTest {
     }
 
     @Test
-    fun verseAndChorusDefaultToInlineAndIndentAndAreReadingChoices() {
+    fun verseAndChorusDefaultToInlineAndBandAndAreReadingChoices() {
         assertEquals(LyricsVerseStyle.INLINE, UiVariantOverrides().lyricsVerseStyle)
-        assertEquals(LyricsChorusStyle.INDENT, UiVariantOverrides().lyricsChorusStyle)
+        assertEquals(LyricsChorusStyle.BAND, UiVariantOverrides().lyricsChorusStyle)
         // Saved before they existed: still the defaults.
         val old = VariantCodec.parseOverrides("""{"lyricsHeaderStyle":"CLASSIC"}""")
         assertEquals(LyricsVerseStyle.INLINE, old.lyricsVerseStyle)
-        assertEquals(LyricsChorusStyle.INDENT, old.lyricsChorusStyle)
+        assertEquals(LyricsChorusStyle.BAND, old.lyricsChorusStyle)
+        // The Indent chorus is no longer offered: saved, it reads as Band and keeps the rest.
+        val indent = VariantCodec.parseOverrides("""{"lyricsVerseStyle":"DROP","lyricsChorusStyle":"INDENT"}""")
+        assertEquals(LyricsChorusStyle.BAND, indent.lyricsChorusStyle)
+        assertEquals(LyricsVerseStyle.DROP, indent.lyricsVerseStyle)
         val chosen = UiVariantOverrides(lyricsVerseStyle = LyricsVerseStyle.DROP, lyricsChorusStyle = LyricsChorusStyle.CARD)
         assertEquals(chosen, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(chosen)))
         // Reading choices, not theme changes: they survive a preset pick.

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
@@ -24,8 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.compositeOver
@@ -45,6 +47,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -98,8 +101,16 @@ internal object VerseChorusMetrics {
         return if (verseCount >= 10) twoLines * TWO_DIGIT_SCALE else twoLines
     }
 
-    /** How far the Indent chorus is set in past the verse text: 1.2 × the lyric size, at most 28 dp. */
-    fun chorusIndentDp(lyricDp: Float): Float = (lyricDp * 1.2f).coerceAtMost(28f)
+    /** The Band chorus's text start inside the band, in line with the verse text past the Drop numerals. */
+    const val BAND_TEXT_MIN_DP = 42f
+
+    /**
+     * Where the Band chorus's lines start inside the band, which reaches
+     * [bleedDp] past the lyrics column: [BAND_TEXT_MIN_DP], or in line
+     * with the verse text when that starts further in ([verseTextDp],
+     * from the column's edge).
+     */
+    fun bandTextStartDp(verseTextDp: Float, bleedDp: Float): Float = maxOf(verseTextDp + bleedDp, BAND_TEXT_MIN_DP)
 }
 
 /** The verse column's side padding in the default layout (ReaderScreen). */
@@ -108,9 +119,12 @@ private val VerseColumnPadding = 4.dp
 /** The gap between the Drop numeral and the verse. */
 private val DropGap = 12.dp
 
-/** The Card chorus's ♫ and the space after it; it hangs left of the lines when there is room. */
-private val ChorusIconSize = 14.dp
-private val ChorusIconGap = 5.dp
+/** The CHORUS label's size (capped at large font sizes). */
+private val ChorusTagSize = 13.5.sp
+
+/** The chorus icons (the Card's ♫, the Band's 🔁) and the space after them; ♫ hangs left of the lines when there is room. */
+private val ChorusIconSize = 18.dp
+private val ChorusIconGap = 6.dp
 
 private val DropNumeralFamily = FontFamily(Font(R.font.playfair_display_regular, FontWeight.Normal))
 
@@ -150,8 +164,9 @@ internal fun verseTextStart(style: LyricsVerseStyle, text: LyricTextStyle, verse
 /**
  * A verse in the default layout. Inline starts the first line with the
  * bold accent number; Drop sets a serif numeral two lines deep in its own
- * column; Label puts "— VERSE 2" over the lines. TalkBack reads the number
- * as "Verse 2". With chords, the number stays on the first line's words.
+ * column; Label puts "Verse 2" in italic accent over the lines. TalkBack
+ * reads the number as "Verse 2". With chords, the number stays on the
+ * first line's words.
  */
 @Composable
 internal fun StyledVerse(
@@ -170,7 +185,7 @@ internal fun StyledVerse(
     when (style) {
         LyricsVerseStyle.INLINE -> InlineVerse(number, lines, text, numberInk, accentColor, chords, modifier)
         LyricsVerseStyle.DROP -> DropVerse(number, lines, text, accentColor, rememberDropMetrics(text, verseCount), chords, modifier)
-        LyricsVerseStyle.LABEL -> LabelVerse(number, lines, text, numberInk, accentColor, metaColor, chords, modifier)
+        LyricsVerseStyle.LABEL -> LabelVerse(number, lines, text, numberInk, accentColor, chords, modifier)
     }
 }
 
@@ -322,53 +337,26 @@ private fun LabelVerse(
     text: LyricTextStyle,
     numberInk: Color,
     accentColor: Color,
-    metaColor: Color,
     chords: List<ChordPro.Line>?,
     modifier: Modifier,
 ) {
-    val label = stringResource(R.string.reader_verse, number)
-    val heading = remember(label, number, numberInk) {
-        val caps = label.uppercase()
-        val digits = number.toString()
-        val at = caps.lastIndexOf(digits)
-        buildAnnotatedString {
-            if (at < 0) {
-                append(caps)
-            } else {
-                append(caps.substring(0, at))
-                withStyle(SpanStyle(color = numberInk, fontWeight = FontWeight.Bold)) { append(digits) }
-                append(caps.substring(at + digits.length))
-            }
-        }
-    }
+    // "Verse 2" in italic (Inter has no italic file, so the face is slanted), 0.84 × the lyric size.
     Column(modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.clearAndSetSemantics { contentDescription = label },
-        ) {
-            Box(
-                Modifier
-                    .width(14.dp)
-                    .height(2.dp)
-                    .clip(RoundedCornerShape(1.dp))
-                    .background(accentColor),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = heading,
-                fontSize = cappedFontSize(11.5.sp),
-                letterSpacing = 1.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = metaColor,
-                maxLines = 1,
-            )
-        }
-        Spacer(Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.reader_verse, number),
+            fontSize = text.fontSize * 0.84f,
+            lineHeight = 1.25.em,
+            fontStyle = FontStyle.Italic,
+            fontWeight = FontWeight.SemiBold,
+            color = numberInk,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(1.dp))
         LyricLines(lines, text, centered = false, chords = chords, chordColor = accentColor, modifier = Modifier.fillMaxWidth())
     }
 }
 
-/** "CHORUS" in small spaced accent capitals, with ♫ before it on the Card chorus. TalkBack reads "Chorus". */
+/** "CHORUS" in spaced accent capitals, with ♫ before it on the Card chorus. TalkBack reads "Chorus". */
 @Composable
 private fun ChorusTag(label: String, ink: Color, icon: Boolean, modifier: Modifier = Modifier) {
     Row(
@@ -381,7 +369,7 @@ private fun ChorusTag(label: String, ink: Color, icon: Boolean, modifier: Modifi
         }
         Text(
             text = label.uppercase(),
-            fontSize = cappedFontSize(11.5.sp),
+            fontSize = cappedFontSize(ChorusTagSize),
             letterSpacing = 1.5.sp,
             fontWeight = FontWeight.SemiBold,
             color = ink,
@@ -404,7 +392,7 @@ private fun FoldedChorusLine(
     modifier: Modifier,
     tag: Boolean = true,
 ) {
-    val tagSize = cappedFontSize(11.5.sp)
+    val tagSize = cappedFontSize(ChorusTagSize)
     val preview = remember(label, firstLine, tagInk, tagSize, tag) {
         buildAnnotatedString {
             if (tag) {
@@ -466,13 +454,13 @@ private fun Modifier.chorusBracket(color: Color, lineX: Dp): Modifier = drawBehi
 }
 
 /**
- * The chorus in full in the default layout. Indent sets it in past the
- * verse text, its lines Medium in the text mixed toward the accent, under
- * "CHORUS" and a hairline; Bracket draws a thin [ beside plain lines;
- * Card puts it in the theme's card (the setlist card's colours off the
- * theme's own page, [pageCard]) under "♫ CHORUS". [verseTextStart] is
- * where the verse text starts in the verse column. [onFold] adds ⌃ to a
- * repeat the reader opened from its fold.
+ * The chorus in full in the default layout. Band sets it on the accent's
+ * light tint, a little wider than the lyrics, with a 4 dp accent bar down
+ * its start edge and 🔁 before "CHORUS"; Bracket draws a thin [ beside
+ * plain lines; Card puts it in the theme's card (the setlist card's
+ * colours off the theme's own page, [pageCard]) under "♫ CHORUS".
+ * [verseTextStart] is where the verse text starts in the verse column.
+ * [onFold] adds ⌃ to a repeat the reader opened from its fold.
  */
 @Composable
 internal fun StyledChorus(
@@ -488,30 +476,30 @@ internal fun StyledChorus(
     modifier: Modifier = Modifier,
     chords: List<ChordPro.Line>? = null,
 ) {
-    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, pageColor, pageCard)), text.color)
+    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, accentColor, pageColor, pageCard)), text.color)
     when (style) {
-        LyricsChorusStyle.INDENT -> {
-            val ink = remember(text.color, accentColor, pageColor) { chorusIndentInk(text.color, accentColor, pageColor) }
-            Column(modifier.fillMaxWidth().padding(start = indentChorusStart(text, verseTextStart), end = VerseColumnPadding)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        LyricsChorusStyle.BAND -> {
+            val textStart = bandTextStart(verseTextStart)
+            Column(
+                modifier
+                    .fillMaxWidth()
+                    .chorusBand(styleCardShape(LocalAppStyle.current, 20.dp), accentColor, pageColor)
+                    .padding(end = 12.dp, top = 10.dp, bottom = 14.dp),
+            ) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 30.dp), verticalAlignment = Alignment.CenterVertically) {
+                    BandRepeatMark(textStart, tagInk)
                     ChorusTag(label, tagInk, icon = false)
-                    Spacer(Modifier.width(10.dp))
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .height(1.dp)
-                            .background(accentColor.copy(alpha = 0.25f)),
-                    )
                     if (onFold != null) {
-                        Spacer(Modifier.width(4.dp))
+                        Spacer(Modifier.weight(1f))
                         ChorusFoldButton(onFold, accentColor, text.color)
                     }
                 }
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(2.dp))
                 LyricLines(
                     lines = lines,
-                    text = text.copy(fontWeight = FontWeight.Medium, color = ink),
+                    text = text,
                     centered = false,
+                    modifier = Modifier.padding(start = textStart),
                     chords = chords,
                     chordColor = accentColor,
                 )
@@ -563,15 +551,19 @@ internal fun StyledFoldedChorus(
     onExpand: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, pageColor, pageCard)), text.color)
+    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, accentColor, pageColor, pageCard)), text.color)
     when (style) {
-        LyricsChorusStyle.INDENT -> FoldedChorusLine(
-            label, firstLine, text, tagInk, metaColor,
+        LyricsChorusStyle.BAND -> Row(
             modifier
                 .fillMaxWidth()
-                .foldedChorusClick(onExpand)
-                .padding(start = indentChorusStart(text, verseTextStart), end = VerseColumnPadding),
-        )
+                .heightIn(min = 48.dp)
+                .chorusBand(styleCardShape(LocalAppStyle.current, 24.dp), accentColor, pageColor)
+                .foldedChorusClick(onExpand),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BandRepeatMark(bandTextStart(verseTextStart), tagInk)
+            FoldedChorusLine(label, firstLine, text, tagInk, metaColor, Modifier.weight(1f))
+        }
         LyricsChorusStyle.BRACKET -> {
             val (textAt, lineX) = bracketChorusPlace(verseTextStart)
             Box(
@@ -608,15 +600,51 @@ internal fun StyledFoldedChorus(
     }
 }
 
-/** What the CHORUS label sits on: the page, or the Card chorus's card over it. */
+/** What the CHORUS label sits on: the Band's tint or the Card chorus's card over the page, or the page. */
 @Composable
-private fun chorusBackdrop(style: LyricsChorusStyle, pageColor: Color, pageCard: PageCardColors?): Color =
-    if (style == LyricsChorusStyle.CARD) (pageCard?.fill ?: LocalAppStyle.current.cardBg).compositeOver(pageColor) else pageColor
+private fun chorusBackdrop(
+    style: LyricsChorusStyle,
+    accentColor: Color,
+    pageColor: Color,
+    pageCard: PageCardColors?,
+): Color = when (style) {
+    LyricsChorusStyle.BAND -> bandChorusFill(accentColor, pageColor).compositeOver(pageColor)
+    LyricsChorusStyle.BRACKET -> pageColor
+    LyricsChorusStyle.CARD -> (pageCard?.fill ?: LocalAppStyle.current.cardBg).compositeOver(pageColor)
+}
 
+/**
+ * The Band chorus's surface, [ChorusBleed] wider than the lyrics column:
+ * the accent's light tint in [shape] with a 4 dp accent bar down its start
+ * edge (mirrored right to left).
+ */
+private fun Modifier.chorusBand(shape: Shape, accentColor: Color, pageColor: Color): Modifier =
+    bleed(ChorusBleed)
+        .clip(shape)
+        .background(bandChorusFill(accentColor, pageColor))
+        .drawBehind {
+            val w = BandBarWidth.toPx()
+            val x = if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - w
+            drawRect(accentColor, topLeft = Offset(x, 0f), size = Size(w, size.height))
+        }
+
+private val BandBarWidth = 4.dp
+
+/** Where the Band chorus's lines start inside the band. */
+private fun bandTextStart(verseTextStart: Dp): Dp =
+    VerseChorusMetrics.bandTextStartDp((VerseColumnPadding + verseTextStart).value, ChorusBleed.value).dp
+
+/** The Band chorus's 🔁 (sung again), ending [ChorusIconGap] + 2 dp before the text at [textStart]. */
 @Composable
-private fun indentChorusStart(text: LyricTextStyle, verseTextStart: Dp): Dp {
-    val lyricDp = with(LocalDensity.current) { text.fontSize.toDp() }.value
-    return VerseColumnPadding + verseTextStart + VerseChorusMetrics.chorusIndentDp(lyricDp).dp
+private fun BandRepeatMark(textStart: Dp, tint: Color) {
+    Box(Modifier.width(textStart), contentAlignment = Alignment.CenterEnd) {
+        Icon(
+            imageVector = Symbols.Repeat,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.padding(end = ChorusIconGap + 2.dp).size(ChorusIconSize),
+        )
+    }
 }
 
 /** Where the Bracket chorus's text starts and where its [ stands, from the lyrics column's edge. */

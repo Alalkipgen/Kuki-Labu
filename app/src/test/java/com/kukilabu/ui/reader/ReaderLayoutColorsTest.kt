@@ -122,25 +122,23 @@ class ReaderLayoutColorsTest {
         report("CARDED_VERSE_CHORUS", failures, combinations, lowest)
     }
 
-    @Test fun indentChorusInkReadsLikeTheLyricsOnEveryPage() {
+    @Test fun bandChorusLyricsAndLabelReadOnItsTintOnEveryPage() {
         val failures = mutableListOf<String>()
         var combinations = 0
-        var tinted = 0
         var lowest = Float.MAX_VALUE
         for ((name, s) in everyTheme()) for (bgIndex in ReaderBackgrounds.indices) {
             val p = pageFor(ReaderLayoutVariant.CARDED, bgIndex, s)
-            val ink = chorusIndentInk(p.text, p.accent, p.page)
-            combinations++
-            if (ink != p.text) tinted++
-            val floor = minOf(7f, contrastRatio(p.text, p.page))
-            val ratio = contrastRatio(ink, p.page)
-            lowest = minOf(lowest, ratio)
-            if (ratio < floor) failures += "$name/bg$bgIndex=%.2f<%.2f".format(java.util.Locale.US, ratio, floor)
+            val band = bandChorusFill(p.accent, p.page).compositeOver(p.page)
+            // The lines keep the lyric colour; CHORUS and 🔁 take the accent while it reads.
+            val label = accentOnPage(p.accent, listOf(band), p.text)
+            for ((what, ink) in listOf("lyrics" to p.text, "label" to label)) {
+                combinations++
+                val ratio = contrastRatio(ink, band)
+                lowest = minOf(lowest, ratio)
+                if (ratio < 4.5f) failures += "$name/bg$bgIndex/$what=%.2f".format(java.util.Locale.US, ratio)
+            }
         }
-        println("CHORUS_INDENT combinations=$combinations tinted=$tinted failures=${failures.size} lowest=%.2f".format(java.util.Locale.US, lowest))
-        assertTrue("indent chorus under its floor: ${failures.take(20)}", failures.isEmpty())
-        // The tint shows on the pages where it can.
-        assertTrue("indent chorus never tinted", tinted > combinations / 2)
+        report("CHORUS_BAND", failures, combinations, lowest)
     }
 
     @Test fun swissMonoNumberReadsOnThePageTopAndTheCollapsedPill() {

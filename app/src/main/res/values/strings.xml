@@ -460,7 +460,6 @@
     <string name="header_compact">Compact</string>
     <string name="header_comfortable">Card</string>
     <string name="header_classic">Classic</string>
-    <string name="header_default">Default</string>
     <string name="header_number_chip">Number chip</string>
     <string name="header_title_card">Title in a card</string>
     <string name="header_big_number">Big number</string>
@@ -473,10 +472,10 @@
     <string name="verse_number_in_line">Number in line</string>
     <string name="verse_big_numeral">Big numeral</string>
     <string name="verse_heading">Verse heading</string>
-    <string name="chorus_indent">Indent</string>
+    <string name="chorus_band">Band</string>
     <string name="chorus_bracket">Bracket</string>
     <string name="chorus_card">Card</string>
-    <string name="chorus_set_in">Set in, tinted</string>
+    <string name="chorus_tinted_band">Tinted band</string>
     <string name="chorus_side_bracket">Side bracket</string>
     <string name="chorus_in_a_card">In a card</string>
     <plurals name="setlist_import_added">

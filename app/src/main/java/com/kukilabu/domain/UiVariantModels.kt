@@ -150,7 +150,7 @@ enum class LyricsHeaderStyle {
  * How the default lyrics layout marks each verse (see docs/DESIGN.md):
  * Inline, the default, starts the first line with the bold accent
  * number; Drop sets a serif numeral two lines deep beside the verse;
- * Label puts "— VERSE 1" over it.
+ * Label puts "Verse 1" in italic over it.
  */
 @Serializable
 enum class LyricsVerseStyle {
@@ -160,13 +160,14 @@ enum class LyricsVerseStyle {
 }
 
 /**
- * How the default lyrics layout sets the chorus: Indent, the default,
- * sets it in with tinted lines under "CHORUS" and a hairline; Bracket
- * draws a thin [ beside it; Card puts it in the theme's card with ♫.
+ * How the default lyrics layout sets the chorus: Band, the default, puts
+ * it on the accent's light tint with an accent bar and 🔁; Bracket draws
+ * a thin [ beside it; Card puts it in the theme's card with ♫. A saved
+ * "INDENT" (the old default, no longer offered) reads as Band.
  */
 @Serializable
 enum class LyricsChorusStyle {
-    INDENT,
+    BAND,
     BRACKET,
     CARD,
 }
@@ -251,7 +252,7 @@ data class UiVariantOverrides(
     val readerLayout: ReaderLayoutVariant = ReaderLayoutVariant.CARDED,
     val lyricsHeaderStyle: LyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
     val lyricsVerseStyle: LyricsVerseStyle = LyricsVerseStyle.INLINE,
-    val lyricsChorusStyle: LyricsChorusStyle = LyricsChorusStyle.INDENT,
+    val lyricsChorusStyle: LyricsChorusStyle = LyricsChorusStyle.BAND,
     // Title and sol-fa styles are no longer read (the lyrics header
     // decides both); the fields stay so saved overrides still parse.
     val lyricsTitleStyle: LyricsTitleStyle = LyricsTitleStyle.EDITORIAL_CLEAN,
@@ -280,7 +281,7 @@ data class UiVariantOverrides(
     fun hasThemeCustomizations(): Boolean = copy(
         lyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
         lyricsVerseStyle = LyricsVerseStyle.INLINE,
-        lyricsChorusStyle = LyricsChorusStyle.INDENT,
+        lyricsChorusStyle = LyricsChorusStyle.BAND,
         showHymnOfDay = false,
         showContinueCard = true,
         // No longer read, so an old saved value changes nothing on screen.
