@@ -91,7 +91,7 @@ import com.kukilabu.ui.theme.shapes
  * a pill per segment, one look app-wide.
  *
  * [sheet] is a choice inside a sheet (the Aa sheet's Line spacing and
- * Start delay, Settings' App text size, Line spacing and Start delay,
+ * Start delay, Settings' Line spacing and Start delay,
  * the chord sheet's Major / Minor): the sheets' own controls (D-162) —
  * 40 dp segments (the touch stays 48 dp), 14.5 sp labels with
  * even-width digits, SemiBold when chosen; as Pills 6 dp apart, each

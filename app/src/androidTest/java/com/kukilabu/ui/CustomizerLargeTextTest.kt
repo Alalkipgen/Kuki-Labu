@@ -21,10 +21,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Customizer › Surface at a 200 % phone font size. Each card's title
- * shares its line with the preset note ("Preset default · Liquid
- * Glass"); the note used to take the whole width and squeeze the title
- * to one letter a line. Now the note moves under the title.
+ * Customizer › Surface at a 200 % phone font size: each card's title
+ * keeps its words, in at most two lines. A note beside the title once
+ * took the whole width and squeezed it to one letter a line.
  */
 @RunWith(AndroidJUnit4::class)
 class CustomizerLargeTextTest {

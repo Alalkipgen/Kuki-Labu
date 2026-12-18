@@ -117,20 +117,20 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /** Where a row's text starts inside its card: 14 dp margin, a 40 dp icon tile, a 14 dp gap. */
-private val RowTextInset = 68.dp
+internal val RowTextInset = 68.dp
 
 /** How far the big title scrolls before the small title bar fades in. */
 private val CollapseAfter = 56.dp
 
 /** The sheet or dialog open on top of Settings (one at a time). */
-private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
+private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, SHOW_HIDE, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
  * Settings: the Sync group's one row, Sync with Google (Drive sync, its
  * own sheet), a live Preview
  * of the reading text, then Appearance (Theme ·
  * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
- * Keep screen on · Show sol-fa) and App (Check for updates › · About ›) groups, and
+ * Show & hide ›) and App (Check for updates › · About ›) groups, and
  * "Reset to default" as a red text button at the very bottom behind a
  * confirm sheet. Every › opens a bottom sheet (D-49).
  */
@@ -298,25 +298,10 @@ fun SettingsScreen(
                         leading = { IconTile(Symbols.Schedule) },
                     )
                     RowDivider()
-                    ToggleRow(
-                        icon = Symbols.StayCurrentPortrait,
-                        title = stringResource(R.string.settings_keep_screen_on),
-                        checked = settings.keepScreenOn,
-                        onCheckedChange = { on -> container.write { store.setKeepScreenOn(on) } },
-                    )
-                    RowDivider()
-                    ToggleRow(
-                        icon = icons.musicNote,
-                        title = stringResource(R.string.settings_show_solfa),
-                        checked = settings.showSolfa,
-                        onCheckedChange = { on -> container.write { store.setShowSolfa(on) } },
-                    )
-                    RowDivider()
-                    ToggleRow(
-                        icon = Symbols.Piano,
-                        title = stringResource(R.string.settings_show_chords),
-                        checked = settings.showChords,
-                        onCheckedChange = { on -> container.write { store.setShowChords(on) } },
+                    SettingsRow(
+                        title = stringResource(R.string.settings_show_hide),
+                        onClick = { popup = SettingsPopup.SHOW_HIDE },
+                        leading = { IconTile(Symbols.Visibility) },
                     )
                 }
 
@@ -417,6 +402,16 @@ fun SettingsScreen(
             onDuration = { sec -> container.write { store.setAutoScrollDurationSec(sec) } },
             onDelay = { sec -> container.write { store.setAutoScrollDelaySec(sec) } },
             onSetlistAutoAdvance = { on -> container.write { store.setSetlistAutoAdvance(on) } },
+            onDismiss = dismiss,
+        )
+        SettingsPopup.SHOW_HIDE -> ShowHideSheet(
+            settings = settings,
+            onKeepScreenOn = { on -> container.write { store.setKeepScreenOn(on) } },
+            onShowSolfa = { on -> container.write { store.setShowSolfa(on) } },
+            onShowChords = { on -> container.write { store.setShowChords(on) } },
+            onFullChorus = { on -> container.write { store.setRepeatChorusFull(on) } },
+            onShowHymnOfDay = { on -> container.write { store.updateVariantOverrides { it.copy(showHymnOfDay = on) } } },
+            onShowContinueCard = { on -> container.write { store.updateVariantOverrides { it.copy(showContinueCard = on) } } },
             onDismiss = dismiss,
         )
         SettingsPopup.UPDATES -> AppUpdateSheet(
@@ -662,7 +657,7 @@ private val AaTileGlyphSize = 17.dp
 
 /** A switch row; the whole row toggles, and TalkBack reads it as one switch. */
 @Composable
-private fun ToggleRow(
+internal fun ToggleRow(
     icon: ImageVector,
     title: String,
     checked: Boolean,

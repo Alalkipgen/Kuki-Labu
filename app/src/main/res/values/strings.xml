@@ -175,6 +175,12 @@
     <string name="settings_keep_screen_on">Keep screen on</string>
     <string name="settings_show_solfa">Show sol-fa</string>
     <string name="settings_show_chords">Show chords</string>
+    <string name="settings_show_hide">Show &amp; hide</string>
+    <string name="settings_show_hide_lyrics_page">Lyrics page</string>
+    <string name="settings_show_hide_home">Home</string>
+    <string name="settings_full_chorus">Full chorus</string>
+    <string name="settings_show_hymn_of_day">Show Hymn of the Day</string>
+    <string name="settings_show_continue_card">Show Continue card</string>
     <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_autoscroll_delay">Start delay</string>
     <string name="settings_delay_seconds">%1$ds</string>
@@ -206,9 +212,7 @@
     <string name="settings_text_spacing_value">%1$d sp · %2$s</string>
     <string name="settings_app_text_size">App text size</string>
     <string name="settings_app_text_size_value">%1$d%%</string>
-    <string name="settings_app_text_size_caption">Menus, lists, buttons and titles, on top of your phone\'s font size, up to twice the standard size. The lyrics keep their own size in Text &amp; spacing.</string>
     <string name="settings_text_size_value">%1$d sp</string>
-    <string name="settings_also_in_reader">Also on the lyrics page › Aa</string>
     <string name="settings_back">Back</string>
     <string name="settings_expanded">Expanded</string>
     <string name="settings_collapsed">Collapsed</string>
@@ -489,13 +493,6 @@
     <string name="customizer_title">Customize</string>
     <string name="customizer_base">Base: %1$s</string>
     <string name="customizer_reset">Reset</string>
-    <string name="customizer_preset_default">Preset default</string>
-    <!-- A card on its preset default, naming the preset's own choice, e.g. "Preset default · Soft". -->
-    <string name="customizer_preset_default_value">Preset default · %1$s</string>
-    <!-- A size in dp when no option matches the preset's own, e.g. "22 dp". -->
-    <string name="customizer_size_value">%1$s dp</string>
-    <!-- What hymn lists show without a chosen number badge. -->
-    <string name="customizer_badge_plain_number">Plain number</string>
     <string name="customizer_use_preset_default">Use preset default</string>
     <string name="customizer_discard_title">Discard theme changes?</string>
     <string name="customizer_discard_body">Your changes are not applied yet.</string>
@@ -509,31 +506,25 @@
     <string name="customizer_backdrop_blur_radius">Backdrop blur radius</string>
     <string name="customizer_blur_value">%1$d dp</string>
     <string name="customizer_corner_value">%1$d dp</string>
-    <string name="customizer_show_hymn_of_day">Show Hymn of the Day</string>
-    <string name="customizer_show_continue_card">Show Continue card</string>
     <string name="customizer_auto_scroll_buttons">Auto-scroll buttons</string>
     <string name="customizer_lyrics_page_layout">Lyrics page layout</string>
     <string name="customizer_card_architecture">Card architecture</string>
     <string name="customizer_corner_radius">Corner radius</string>
     <string name="customizer_card_border_weight">Card border weight</string>
-    <string name="customizer_card_border_weight_scope">Also the tab bar and the lyrics page bar</string>
     <string name="customizer_glass_blur_intensity">Glass blur intensity</string>
     <string name="customizer_accent_color">Accent color</string>
     <string name="customizer_slider_bar_style">Slider bar style</string>
     <string name="customizer_list_density">List density</string>
-    <string name="customizer_hymn_lists_scope">Every hymn list: Library, Search, Saved and setlists</string>
     <string name="customizer_hymn_list">Hymn list</string>
     <string name="customizer_hymn_list_one_panel">One panel</string>
     <string name="customizer_hymn_list_separate_cards">Separate cards</string>
     <string name="customizer_book_bar_design">Book bar design</string>
-    <string name="customizer_book_bar_scope">The book bar on Library, Go to hymn number, Search and Saved, and the big tabs in Customize and the Aa sheet</string>
     <!-- The preview's mini book bar: the books' own names. -->
     <string name="customizer_book_bar_bar">Bar</string>
     <string name="customizer_book_bar_pills">Pills</string>
     <string name="customizer_book_bar_height">Book bar height</string>
     <string name="customizer_book_bar_height_value">%1$d dp</string>
     <string name="customizer_navigation_dock">Navigation dock</string>
-    <string name="customizer_home_sections">Home sections</string>
     <string name="customizer_icon_pack">Icon pack</string>
     <string name="customizer_number_badge_style">Number badge style</string>
     <string name="customizer_top_bar_number">Top bar number</string>

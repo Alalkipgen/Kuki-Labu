@@ -1,22 +1,26 @@
 package com.kukilabu.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -34,6 +38,7 @@ import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.model.EntryKey
+import kotlin.math.abs
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -42,7 +47,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.math.abs
 
 /**
  * The Settings tab (see docs/DECISIONS.md D-49): the Text & spacing and
@@ -345,9 +349,13 @@ class SettingsScreenTest {
         }
     }
 
-    /** A card on its preset default names the preset's own choice; a flat theme has no blur slider. */
+    /**
+     * A card on its preset default shows the preset's own choice as the
+     * chosen tile, with no note and no Use preset default button; a flat
+     * theme has no blur slider.
+     */
     @Test
-    fun customizerPresetDefaultNamesThePresetsChoice() {
+    fun customizerShowsThePresetsOwnChoiceChosen() {
         val before = settingsNow()
         val store = container.settingsStore
         try {
@@ -358,7 +366,9 @@ class SettingsScreenTest {
             openSettings()
             composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
             composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
-            composeRule.onNodeWithText(NORDIC_CARD_DEFAULT).assertExists()
+            composeRule.onNode(hasText(NORDIC_CARD_STYLE) and isSelectable()).assertIsSelected()
+            composeRule.onAllNodesWithText(OLD_PRESET_NOTE, substring = true).assertCountEquals(0)
+            composeRule.onAllNodesWithText(USE_PRESET_DEFAULT).assertCountEquals(0)
             composeRule.onAllNodesWithText(GLASS_BLUR, ignoreCase = true).assertCountEquals(0)
         } finally {
             runBlocking {
@@ -449,23 +459,43 @@ class SettingsScreenTest {
         }
     }
 
+    /**
+     * Reading's Show & hide row opens one sheet of switches: a LYRICS PAGE
+     * card (Keep screen on, Show sol-fa, Show chords, Full chorus) over a
+     * HOME card (Show Hymn of the Day, Show Continue card); each saves at
+     * once.
+     */
     @Test
-    fun showChordsSwitchSitsUnderShowSolfaAndSaves() {
-        val before = settingsNow().showChords
+    fun showHideSheetGroupsTheSwitchesAndSaves() {
+        val before = settingsNow()
+        val store = container.settingsStore
         try {
             openSettings()
-            // Both tops at one scroll position (unclipped, so the dock does not matter).
-            val solfa = composeRule.onNodeWithText(SHOW_SOLFA).getUnclippedBoundsInRoot().top
-            val chords = composeRule.onNodeWithText(SHOW_CHORDS).getUnclippedBoundsInRoot().top
-            // Reading ends Show sol-fa → Show chords: the same setting as the lyrics page's Aa sheet.
-            assertTrue("Show sol-fa at $solfa, Show chords at $chords", solfa < chords)
+            composeRule.onNodeWithText(SHOW_HIDE).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(SHOW_CONTINUE_CARD) and isToggleable(), TIMEOUT_MS)
+            // Unclipped tops at one scroll position, top to bottom.
+            fun top(text: String) = composeRule.onNodeWithText(text).getUnclippedBoundsInRoot().top
+            val order = listOf(
+                LYRICS_PAGE_CAPS, KEEP_SCREEN_ON, SHOW_SOLFA, SHOW_CHORDS, FULL_CHORUS,
+                HOME_CAPS, SHOW_HYMN_OF_DAY, SHOW_CONTINUE_CARD,
+            ).map(::top)
+            assertEquals(order.sorted(), order)
 
-            composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule).performClick()
-            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().showChords == !before }
-            composeRule.onNodeWithText(SHOW_CHORDS).performScrollToAboveDock(composeRule).performClick()
-            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().showChords == before }
+            fun flip(title: String, now: () -> Boolean) {
+                val was = now()
+                composeRule.onNode(hasText(title) and isToggleable()).performSemanticsAction(SemanticsActions.OnClick)
+                composeRule.waitUntil(TIMEOUT_MS) { now() == !was }
+            }
+            flip(SHOW_CHORDS) { settingsNow().showChords }
+            flip(FULL_CHORUS) { settingsNow().repeatChorusFull }
+            flip(SHOW_HYMN_OF_DAY) { settingsNow().variantOverrides.showHymnOfDay }
+            flip(SHOW_CONTINUE_CARD) { settingsNow().variantOverrides.showContinueCard }
         } finally {
-            runBlocking { container.settingsStore.setShowChords(before) }
+            runBlocking {
+                store.setShowChords(before.showChords)
+                store.setRepeatChorusFull(before.repeatChorusFull)
+                store.setVariantOverrides(before.variantOverrides)
+            }
         }
     }
 
@@ -475,11 +505,11 @@ class SettingsScreenTest {
         // One scrolling column lays out every row; unclipped bounds at one scroll position compare
         // rows above, under and behind the dock alike.
         fun top(text: String) = composeRule.onNodeWithText(text).getUnclippedBoundsInRoot().top
-        val reading = top(SHOW_CHORDS)
+        val reading = top(SHOW_HIDE)
         val save = top(SAVE_BACKUP)
         val restore = top(RESTORE_BACKUP)
         val app = top(ABOUT)
-        // Reading › Show chords, then Backup › Save a backup · Restore a backup, then App.
+        // Reading › Show & hide, then Backup › Save a backup · Restore a backup, then App.
         assertTrue(reading < save && save < restore && restore < app)
     }
 
@@ -573,7 +603,8 @@ class SettingsScreenTest {
         const val CUSTOMIZE_THEME = "Customize theme"
         const val SECOND_STYLE = "Material 3 Expressive"
         const val CUSTOMIZATIONS_RESET = "Customizations reset"
-        const val NORDIC_CARD_DEFAULT = "Preset default · Editorial Book"
+        const val NORDIC_CARD_STYLE = "Editorial Book"
+        const val OLD_PRESET_NOTE = "Preset default"
         const val GLASS_BLUR = "Glass blur intensity"
         const val UNDO = "Undo"
         const val OLD_CUSTOMIZE_CARD = "Customize"
@@ -601,8 +632,15 @@ class SettingsScreenTest {
         const val KEEP_EDITING = "Keep editing"
         const val DISCARD = "Discard"
         const val TEXT_SPACING = "Text & spacing"
+        const val SHOW_HIDE = "Show & hide"
+        const val LYRICS_PAGE_CAPS = "LYRICS PAGE"
+        const val KEEP_SCREEN_ON = "Keep screen on"
         const val SHOW_SOLFA = "Show sol-fa"
         const val SHOW_CHORDS = "Show chords"
+        const val FULL_CHORUS = "Full chorus"
+        const val HOME_CAPS = "HOME"
+        const val SHOW_HYMN_OF_DAY = "Show Hymn of the Day"
+        const val SHOW_CONTINUE_CARD = "Show Continue card"
         const val SAVE_BACKUP = "Save a backup"
         const val RESTORE_BACKUP = "Restore a backup"
         const val APP_TEXT_SIZE = "App text size"
