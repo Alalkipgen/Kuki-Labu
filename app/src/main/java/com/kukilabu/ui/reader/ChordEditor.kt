@@ -387,7 +387,7 @@ private fun ChordPaletteSheet(
                         }
                     }
                 },
-                large = true,
+                sheet = true,
             )
             val mode = minor
             if (mode == null) {

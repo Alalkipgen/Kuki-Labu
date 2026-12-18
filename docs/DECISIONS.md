@@ -2838,3 +2838,32 @@ docs/PLAN.md §2.
   Test: `SettingsScreenTest.customizerApplySavesAndStays` (no Preview,
   Apply disabled → enabled → saved, still on Customize, disabled
   again, Back leaves without the dialog).
+- **D-162 (2026-12-18)** The Aa sheet gets one set of parts, and every
+  sheet's choices follow. It had five control heights (42 · 35 · 34 ·
+  31 dp), three fixed shapes, step buttons in hard-coded white (grey
+  boxes in dark themes), solid-accent on/off chips that fought the one
+  real choice, a blue-link Add chords and a full-width outlined Reset —
+  the loudest thing in the card. Same features in the same order; now
+  (`SheetControls.kt`) every control is 40 dp tall in the theme's own
+  shape from the shape table (round on most themes, Swiss / Brutal /
+  Cyber corners on theirs), labels 14.5 sp Medium (SemiBold when
+  chosen), card titles 16 sp SemiBold, values in a 26 dp badge with
+  even-width digits. Only the chosen option wears the solid accent;
+  unpicked ones are the text colour at 6 % (9 % in dark themes);
+  on/off chips are an accent tint with a ✓; the step buttons are a
+  small A / a big A (TalkBack still says Smaller / Larger text) and
+  −10s / +10s in the same quiet button; Add / Edit chords is a normal
+  row (icon tile · label · ›) under a divider; Reset to m:ss is a quiet
+  centred text button; the Look card's header and theme tiles share
+  the choices' tile (accent tint and 2 dp rim when chosen). Neo-Brutal
+  keeps its white controls, 2 dp ink rims and hard shadows, the chosen
+  option in its yellow (the dock's chosen tab) with ink text. Linear
+  and E-Ink stay round: their shape in the table is round, not the
+  sample's 10 dp.
+  The segmented choices take a `sheet` size in `StyledSegmentedTrack`
+  (40 dp pills 6 dp apart, or a 36 dp bar, following Book bar design),
+  used by Line spacing and Start delay here and by Settings › Text &
+  spacing, App text size and Auto-scroll and the chord sheet's Major /
+  Minor; Customize's tabs keep their size. The Customizer's header
+  cards keep their own look. Test: `ReadingSheetCardsTest` (small /
+  big A, no A− / A+, the Edit chords row, the saved steps).

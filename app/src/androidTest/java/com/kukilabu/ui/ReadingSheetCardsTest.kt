@@ -27,9 +27,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): A− / A+,
- * the line-spacing words, the Show chips, and the Start delay with its
- * own heading inside the Auto-scroll card, above Reset.
+ * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): a small
+ * and a big A for the text size (no A− / A+), the line-spacing words,
+ * the Show chips, an Edit chords row, and the Start delay with its own
+ * heading inside the Auto-scroll card, above Reset.
  */
 @RunWith(AndroidJUnit4::class)
 class ReadingSheetCardsTest {
@@ -82,6 +83,11 @@ class ReadingSheetCardsTest {
         composeRule.onNode(isHeading() and hasText("Text")).performScrollTo()
         composeRule.onNode(isSelectable() and hasText("Normal")).assertIsSelected()
         composeRule.onNodeWithText("19 sp · 1.5×").assertExists()
+        // Small A and big A, not the old A− / A+ marks (D-162).
+        composeRule.onNode(hasContentDescription("Smaller text")).assertExists()
+        composeRule.onNodeWithText("A−").assertDoesNotExist()
+        composeRule.onNodeWithText("A+").assertDoesNotExist()
+        composeRule.onNodeWithText("Edit chords").performScrollTo()
         // The one-tap sizes and the small notes are gone.
         composeRule.onNode(hasContentDescription("26 sp")).assertDoesNotExist()
         composeRule.onNodeWithText("faster").assertDoesNotExist()

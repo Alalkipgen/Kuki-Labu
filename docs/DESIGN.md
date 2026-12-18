@@ -72,9 +72,9 @@ right-to-left language the slides mirror.
   others go short (HBL, LDL, LCM), else all go short, and only then
   does the track scroll sideways (D-54, D-74); a screen reader always
   hears the full name — and pinned. Customizer › Book bar design
-  can show each book as a pill of its own, 8 dp apart — and so every
-  big track: Customize's tabs, the Aa sheet's and Settings' choices
-  (D-155) — and Book bar
+  can show each book as a pill of its own, 8 dp apart — and so
+  Customize's tabs (D-155) and the sheets' choices, 40 dp pills 6 dp
+  apart (D-162) — and Book bar
   height can make the segments a compact 40 dp — below the 48 dp
   touch size of principle 3, an owner's choice; 48 dp stays the
   default (D-113). Each book is a page: a sideways swipe on the
@@ -139,16 +139,25 @@ right-to-left language the slides mirror.
   all of it; every sheet is the style's own page — its canvas and
   backdrop — so nothing shows through, D-156) as four cards (the
   style's own card: fill, outline, corners, Brutal shadow), each with an
-  accent icon tile, a heading and its value at the end (D-154, D-156):
-  **Text** ("19 sp · 1.5×": A− / slider / A+, line spacing Tight ·
-  Normal · Relaxed = 1.3× · 1.5× · 1.8×), **Show** (filter chips
-  Sol-fa · Chords · G — only on a hymn with chords, D-64 — · Full
-  chorus, filled with a ✓ when on; then Add / Edit chords),
-  **Auto-scroll** (this hymn's m:ss, −10s / +10s and a 0:30–10:00
-  slider in 10 s steps, saved when released; under a divider the
-  Start delay with its own hourglass heading and Off · 5s · 10s · 15s
-  as a segmented track; "Reset to m:ss" as a full-width tonal button
-  at the end of the card) and **Look** (header, theme — Light ·
+  accent icon tile, a 16 sp SemiBold heading and its value at the end
+  in a 26 dp badge with even-width digits (D-154, D-156, D-162).
+  One set of parts in the whole sheet (D-162): every control 40 dp
+  tall in the theme's own shape, its label 14.5 sp Medium (SemiBold
+  when chosen); only the chosen option wears the solid accent
+  (Neo-Brutal: its yellow with the hard shadow), the others the text
+  colour at 6–9 %, never a hard-coded white. **Text** ("19 sp ·
+  1.5×": a small A / slider / a big A — TalkBack still says Smaller /
+  Larger text —, line spacing Tight · Normal · Relaxed = 1.3× · 1.5× ·
+  1.8×), **Show** (on/off chips Sol-fa · Chords · G — only on a hymn
+  with chords, D-64 — · Full chorus, an accent tint with a ✓ when on;
+  then, under a divider, an Add / Edit chords row like any other:
+  icon tile · label · ›), **Auto-scroll** (this hymn's m:ss, −10s /
+  +10s and a 0:30–10:00 slider in 10 s steps, saved when released;
+  under a divider the Start delay with its own hourglass heading and
+  Off · 5s · 10s · 15s as a segmented track; "Reset to m:ss" as a
+  quiet centred text button with its icon at the end of the card)
+  and **Look** (header and theme as tiles like the other choices —
+  the accent tint and rim on the chosen one, D-162 —, theme Light ·
   Dark · Sepia · Aura, app-wide — and page colour Auto · Sky ·
   Lavender · Cream · Mint · Night, kept when the theme changes). **⋮** opens the More
   options sheet: the hymn's number and title (up to two lines), then list rows
@@ -375,7 +384,7 @@ right-to-left language the slides mirror.
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
   1.5× · 1.8×; App text size → sheet: 90 % · 100 % · 115 % · 130 %
-  of the phone's font size for menus, lists, buttons and titles, the
+  (the sheets' 40 dp choices, D-162) of the phone's font size for menus, lists, buttons and titles, the
   lyrics keeping their own size, D-114; Auto-scroll → sheet: default duration −/m:ss/+ over a
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen

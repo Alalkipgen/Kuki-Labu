@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -89,6 +90,17 @@ import com.kukilabu.ui.theme.shapes
  * Aa sheet) — follows the Customizer's Bar / Pills choice: one track, or
  * a pill per segment, one look app-wide.
  *
+ * [sheet] is a choice inside a sheet (the Aa sheet's Line spacing and
+ * Start delay, Settings' App text size, Line spacing and Start delay,
+ * the chord sheet's Major / Minor): the sheets' own controls (D-162) —
+ * 40 dp segments (the touch stays 48 dp), 14.5 sp labels with
+ * even-width digits, SemiBold when chosen; as Pills 6 dp apart, each
+ * in the theme's text colour at 6 % (9 % on dark) and the chosen one
+ * in the accent with a soft glow, as Bar one such track; Neo-Brutal
+ * keeps its white, its ink rim and its hard shadow, the chosen one
+ * in its yellow. It follows Bar /
+ * Pills like [large].
+ *
  * [position] (a pager's page plus its offset fraction) slides the
  * selected fill with the finger between segments; it is read while
  * drawing, so a swipe redraws the track without recomposing it.
@@ -107,22 +119,27 @@ fun <T> StyledSegmentedTrack(
     shortLabelOf: (@Composable (T) -> String)? = null,
     bookBar: Boolean = false,
     position: (() -> Float)? = null,
+    sheet: Boolean = false,
 ) {
     val style = LocalAppStyle.current
     val variants = LocalUiVariants.current
-    val tall = large || bookBar
+    val tall = large || bookBar || sheet
     // Pills: no track behind the segments, each one its own pill with a gap.
     val pills = tall && variants.bookBarStyle == BookBarStyle.PILLS
     // A fill that slides under the labels; pills keep their own fill.
     val sliding = position != null && !pills
     val trackShape = style.shapes.track()
     val itemShape = style.shapes.segment()
+    // A sheet's chosen option: Neo-Brutal's yellow rather than its ink (D-162).
+    val activeFill = if (sheet) style.sheetChosenFill else style.pillActiveBg
+    val activeText = if (sheet) style.sheetChosenText else style.pillActiveText
     val verticalPad = when {
         tall -> 7.dp
         compact -> 3.5.dp
         else -> 5.dp
     }
     val labelFontSize = when {
+        sheet -> 14.5.sp
         tall -> 14.sp
         compact -> cappedFontSize(12.5.sp)
         else -> 12.5.sp
@@ -132,6 +149,8 @@ fun <T> StyledSegmentedTrack(
     // grows with its labels.
     val fixedHeight: Dp? = if (compact) 34.dp else null
     val minHeight: Dp = when {
+        // A Bar's segments sit inside its 2 dp frame: 40 dp in all.
+        sheet -> if (pills) SheetControlHeight else SheetControlHeight - 4.dp
         bookBar -> variants.bookBarHeight.heightDp.dp
         tall -> 48.dp
         else -> 0.dp
@@ -139,7 +158,11 @@ fun <T> StyledSegmentedTrack(
     // The track's own frame (2 dp padding a side) and the space between
     // segments; pills have no frame and stand further apart.
     val trackChrome: Dp = if (pills) 0.dp else 4.dp
-    val segmentGap: Dp = if (pills) StyleMetrics.bookPillGap else 2.dp
+    val segmentGap: Dp = when {
+        sheet && pills -> SheetPillGap
+        pills -> StyleMetrics.bookPillGap
+        else -> 2.dp
+    }
     val scroll = rememberScrollState()
     // Left edge of each segment in px, written by the layout, read to keep
     // the selected segment in view when the track scrolls.
@@ -151,7 +174,9 @@ fun <T> StyledSegmentedTrack(
     val fullLabels = options.map { labelOf(it) }
     val shortLabels = shortLabelOf?.let { short -> options.map { short(it) } }
     val measurer = rememberTextMeasurer()
-    val labelStyle = LocalTextStyle.current.merge(TextStyle(fontSize = labelFontSize, fontWeight = FontWeight.Medium))
+    val labelStyle = LocalTextStyle.current.merge(
+        TextStyle(fontSize = labelFontSize, fontWeight = if (sheet) FontWeight.SemiBold else FontWeight.Medium),
+    )
     val density = LocalDensity.current
 
     BoxWithConstraints(modifier = if (fillWidth) modifier.fillMaxWidth() else modifier) {
@@ -189,11 +214,14 @@ fun <T> StyledSegmentedTrack(
                 modifier = Modifier
                     .selectableGroup()
                     .then(
-                        if (pills) Modifier
-                        else Modifier.trackSurface(style, trackShape).padding(trackChrome / 2),
+                        when {
+                            pills -> Modifier
+                            sheet -> Modifier.sheetControlSurface(style, trackShape, chosen = false).padding(trackChrome / 2)
+                            else -> Modifier.trackSurface(style, trackShape).padding(trackChrome / 2)
+                        },
                     )
                     .then(
-                        if (sliding) Modifier.slidingFill(position, offsets, widthsPx, itemShape, style.pillActiveBg)
+                        if (sliding) Modifier.slidingFill(position, offsets, widthsPx, itemShape, activeFill)
                         else Modifier,
                     ),
                 content = {
@@ -207,9 +235,17 @@ fun <T> StyledSegmentedTrack(
                         val labelBox = remember { mutableStateOf(IntSize.Zero) }
                         Box(
                             modifier = Modifier
-                                .then(if (pills) Modifier.bookPill(style, trackShape) else Modifier)
+                                .then(
+                                    when {
+                                        sheet && pills -> Modifier.sheetControlSurface(style, trackShape, isSelected)
+                                        pills -> Modifier.bookPill(style, trackShape)
+                                        else -> Modifier
+                                    },
+                                )
                                 .clip(if (pills) trackShape else itemShape)
-                                .background(if (isSelected && !sliding) style.pillActiveBg else Color.Transparent)
+                                .background(
+                                    if (isSelected && !sliding && !(sheet && pills)) activeFill else Color.Transparent,
+                                )
                                 .then(if (dotColor != null) Modifier.segmentDot(dotColor, labelBox) else Modifier)
                                 .selectable(
                                     selected = isSelected,
@@ -242,8 +278,15 @@ fun <T> StyledSegmentedTrack(
                                     lineHeight = if (fixedHeight != null || tall) labelFontSize * 1.2f else TextUnit.Unspecified,
                                     // Medium whether selected or not (Material's segmented
                                     // buttons): the pill shows the choice, nothing shifts.
-                                    fontWeight = FontWeight.Medium,
-                                    color = if (isSelected) style.pillActiveText else style.pillInactiveText,
+                                    // A sheet's choice is SemiBold when chosen, its digits
+                                    // even-width (D-162).
+                                    fontWeight = if (sheet && isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                    color = when {
+                                        isSelected -> activeText
+                                        sheet -> MaterialTheme.colorScheme.onSurface
+                                        else -> style.pillInactiveText
+                                    },
+                                    style = if (sheet) LocalTextStyle.current.copy(fontFeatureSettings = "tnum") else LocalTextStyle.current,
                                     maxLines = 1,
                                     softWrap = false,
                                     textAlign = TextAlign.Center,
@@ -314,6 +357,9 @@ fun <T> StyledSegmentedTrack(
 }
 
 private val TrackBleed = 8.dp
+
+/** The gap between a sheet's choice pills. */
+private val SheetPillGap = 6.dp
 
 /**
  * The selected fill at a fractional [position]: between two segments it
