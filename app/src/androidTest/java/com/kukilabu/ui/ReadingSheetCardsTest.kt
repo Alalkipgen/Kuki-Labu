@@ -27,8 +27,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): the size
- * chips on the reader scale, the line-spacing words and the Show chips.
+ * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): A− / A+,
+ * the line-spacing words, the Show chips, and the Start delay with its
+ * own heading inside the Auto-scroll card, above Reset.
  */
 @RunWith(AndroidJUnit4::class)
 class ReadingSheetCardsTest {
@@ -39,6 +40,7 @@ class ReadingSheetCardsTest {
     private var settings by mutableStateOf(UserSettings())
     private var savedSize: Int? = null
     private var savedLineStep: Int? = null
+    private var savedDelay: Int? = null
 
     private fun showSheet() {
         composeRule.setContent {
@@ -63,7 +65,7 @@ class ReadingSheetCardsTest {
                     onEditChords = {},
                     onDuration = {},
                     onResetDuration = {},
-                    onDelay = {},
+                    onDelay = { sec -> savedDelay = sec; settings = settings.copy(autoScrollDelaySec = sec) },
                     onDismiss = {},
                 )
             }
@@ -72,25 +74,27 @@ class ReadingSheetCardsTest {
     }
 
     @Test
-    fun fourCardsWithTheDefaultSizeChosen() {
+    fun fourCardsAndTheStartDelayHeading() {
         showSheet()
-        listOf("Text", "Show", "Auto-scroll", "Look").forEach { title ->
+        listOf("Text", "Show", "Auto-scroll", "Start delay", "Look").forEach { title ->
             composeRule.onNode(isHeading() and hasText(title)).performScrollTo()
         }
         composeRule.onNode(isHeading() and hasText("Text")).performScrollTo()
-        composeRule.onNode(isSelectable() and hasContentDescription("19 sp")).assertIsSelected()
         composeRule.onNode(isSelectable() and hasText("Normal")).assertIsSelected()
         composeRule.onNodeWithText("19 sp · 1.5×").assertExists()
+        // The one-tap sizes and the small notes are gone.
+        composeRule.onNode(hasContentDescription("26 sp")).assertDoesNotExist()
+        composeRule.onNodeWithText("faster").assertDoesNotExist()
+        composeRule.onNodeWithText("all hymns").assertDoesNotExist()
     }
 
     @Test
-    fun chipsSaveSizeSpacingAndShow() {
+    fun stepsSaveSizeSpacingShowAndDelay() {
         showSheet()
-        // The sheet opens half way, so taps go through the chips' click action.
-        composeRule.onNode(isSelectable() and hasContentDescription("26 sp")).performSemanticsAction(SemanticsActions.OnClick)
+        // The sheet opens half way, so taps go through the controls' click action.
+        composeRule.onNode(hasContentDescription("Larger text")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
-        assertEquals(26, savedSize)
-        composeRule.onNode(isSelectable() and hasContentDescription("26 sp")).assertIsSelected()
+        assertEquals(20, savedSize)
 
         composeRule.onNode(isSelectable() and hasText("Relaxed")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
@@ -102,6 +106,13 @@ class ReadingSheetCardsTest {
         assertEquals(true, settings.repeatChorusFull)
         composeRule.onNodeWithText("Chords · G").assertIsOff()
         composeRule.onNodeWithText("Sol-fa").assertIsOn()
+
+        composeRule.onNode(isSelectable() and hasText("Off")).assertIsSelected()
+        composeRule.onNode(isSelectable() and hasText("10s")).performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertEquals(10, savedDelay)
+        composeRule.onNode(isSelectable() and hasText("10s")).assertIsSelected()
+        composeRule.onNodeWithText("Reset to 2:30").assertExists()
     }
 
     private companion object {

@@ -23,7 +23,6 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -56,14 +55,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.ui.components.SheetTitleBar
-import com.kukilabu.ui.components.styleSheetColor
+import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
-import com.kukilabu.ui.theme.ProvideAppTextScale
 import com.kukilabu.ui.theme.Symbols
 
 /*
@@ -95,7 +93,6 @@ internal fun SettingsSheet(
     onCloseRequest: (() -> Unit)? = null,
     content: @Composable ColumnScope.(close: () -> Unit) -> Unit,
 ) {
-    val style = LocalAppStyle.current
     val dismissAllowed by rememberUpdatedState(canDismiss)
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
@@ -105,25 +102,16 @@ internal fun SettingsSheet(
     val close: () -> Unit = {
         scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
     }
-    ModalBottomSheet(
-        onDismissRequest = { if (dismissAllowed) onDismiss() },
-        sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = styleSheetColor(style),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    ) {
-        // The sheet is a window of its own: App text size applies again inside it.
-        ProvideAppTextScale {
-            SheetTitleBar(
-                title = header.title,
-                closeDescription = stringResource(R.string.settings_close),
-                onClose = onCloseRequest ?: close,
-                onBack = header.onBack,
-                backDescription = header.backDescription ?: stringResource(R.string.settings_back),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-            )
-            content(close)
-        }
+    StyledBottomSheet(onDismissRequest = { if (dismissAllowed) onDismiss() }, sheetState = sheetState) {
+        SheetTitleBar(
+            title = header.title,
+            closeDescription = stringResource(R.string.settings_close),
+            onClose = onCloseRequest ?: close,
+            onBack = header.onBack,
+            backDescription = header.backDescription ?: stringResource(R.string.settings_back),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
+        content(close)
     }
 }
 
