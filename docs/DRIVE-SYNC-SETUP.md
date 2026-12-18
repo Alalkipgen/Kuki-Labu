@@ -85,7 +85,7 @@ repository's home page can simply link to `/Kuki-Labu/`.
 
 ## Check
 
-Install the Test APK, Settings › Sync › Sign in with Google. A
+Install the Test APK, Settings › Sync with Google › Sign in with Google. A
 snackbar "Sign-in isn't set up for this version of the app yet" means
 Google did not match the package and SHA-1 (step 6) — wait a few
 minutes after creating the client, then check the SHA-1. While the
