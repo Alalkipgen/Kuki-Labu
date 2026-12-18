@@ -110,7 +110,7 @@ right-to-left language the slides mirror.
   the titles and the sort
   toggle (D-52, replacing D-41's rail). Each book × order keeps its
   own scroll position (D-41). Hymn of the day is off
-  by default (Settings → Style → Home sections). Numbering gaps are
+  by default (Settings › Show & hide › Home, D-167). Numbering gaps are
   shown honestly (missing numbers are simply absent — never
   renumbered).
 - **Reader:** a floating top bar ← · number ▾ · Aa · ⋮ over the
@@ -200,14 +200,15 @@ right-to-left language the slides mirror.
   the page, band or card, else the lyric colour. The other layouts keep a verse badge and a
   tinted chorus band with 🔁 (Repeat) in the number column. CHORUS is
   a word as well as colour (D-54). When the text repeats it after
-  each verse, only the first is in full: the repeats fold to a 48 dp
-  row "CHORUS first line… ⌄" in the chorus's style (TalkBack "Chorus
-  (folded)") that opens in place and folds back with ⌃; Aa › "Repeat
-  chorus" shows every repeat in full. The lyrics end with the last
+  each verse, Full chorus (Aa › Show, or Settings › Show & hide; on
+  by default, D-167) shows every repeat in full; off, only the first
+  is in full and the repeats fold to a 48 dp row "CHORUS first line…
+  ⌄" in the chorus's style (TalkBack "Chorus (folded)") that opens in
+  place and folds back with ⌃. The lyrics end with the last
   verse: no source line (D-56; it was "Source: Houbungla, hymn 2",
   D-46); the book and number are in the top bar and each book's
-  source is in Settings › About. With Show chords on (off by
-  default, so the page stays as elders know it), a hymn whose data
+  source is in Settings › About. With Show chords on (on by
+  default, D-167; Aa › Show or Settings › Show & hide), a hymn whose data
   carries ChordPro chords shows each chord in bold accent at 0.72 ×
   the text size over the syllable it falls on; whole words wrap
   together, and TalkBack reads the lyric line, never the chord names
@@ -411,19 +412,31 @@ right-to-left language the slides mirror.
   changes, then filled; a tap saves for the whole app and stays on
   the page, Apply going quiet again; Back with unapplied picks asks
   "Discard theme changes?" (D-161); a chosen Lyrics or Slider bar style tile shows by its
-  accent outline, fill and label alone, no ✓ (D-158) ·
+  accent outline, fill and label alone, no ✓ (D-158); no card has a
+  caption under its title or a "Preset default · …" note: a card on
+  its preset shows the preset's own option chosen (none when the
+  preset's value is not a tile), and "Use preset default" shows by
+  the title once the card is changed; the Home sections are in
+  Settings › Show & hide (D-167) ·
   Font → font sheet · Haptic feedback switch, on by default, D-56),
   Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
-  1.5× · 1.8×; App text size → sheet: 80 % · 90 % · 100 % · 115 % · 130 %
-  (the sheets' 40 dp choices, D-162; without the % sign only when the
-  five do not fit, D-163) of the phone's font size for menus, lists, buttons and titles, the
+  1.5× · 1.8×, no caption; App text size → sheet: five tiles side by
+  side, 80 % · 90 % · 100 % · 115 % · 130 %, each an "Aa" drawn at a
+  fixed 15–29 dp over its number, the chosen one with the accent rim
+  and tint of the sheets' picture tiles (Neo-Brutal: its yellow), no
+  caption; the numbers drop their % sign only when they do not fit,
+  and shrink only on a phone too narrow even for that (D-167) — of the
+  phone's font size for menus, lists, buttons and titles, the
   lyrics keeping their own size, D-114; Auto-scroll → sheet: default duration −/m:ss/+ over a
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
-  hymn automatically switch with a caption, D-62; Keep screen
-  on; Show sol-fa; Show chords, the same switch as the lyrics page's
-  Aa sheet), Backup (filled download / upload icons, D-157; Save a backup → the phone's Save dialog with a
+  hymn automatically switch with a caption, D-62; Show & hide (an
+  eye icon) → sheet of switches in two captioned cards: LYRICS PAGE —
+  Keep screen on, Show sol-fa, Show chords, Full chorus (the last
+  three the same settings as the lyrics page's Aa › Show chips) —
+  and HOME — Show Hymn of the Day, Show Continue card; all on by
+  default but Show Hymn of the Day, D-167), Backup (filled download / upload icons, D-157; Save a backup → the phone's Save dialog with a
   dated name, "Kuki-Labu backup YYYY-MM-DD.json"; Restore a backup →
   pick a file → a dialog that says what the file holds ("It holds 12
   favourites, 2 setlists and your settings. Anything this phone

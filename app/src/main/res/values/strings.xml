@@ -176,6 +176,9 @@
     <string name="settings_show_solfa">Show sol-fa</string>
     <string name="settings_show_chords">Show chords</string>
     <string name="settings_show_hide">Show &amp; hide</string>
+    <string name="settings_show_hide_lyrics_page">Lyrics page</string>
+    <string name="settings_show_hide_home">Home</string>
+    <string name="settings_full_chorus">Full chorus</string>
     <string name="settings_show_hymn_of_day">Show Hymn of the Day</string>
     <string name="settings_show_continue_card">Show Continue card</string>
     <string name="settings_haptics">Haptic feedback</string>
@@ -490,11 +493,6 @@
     <string name="customizer_title">Customize</string>
     <string name="customizer_base">Base: %1$s</string>
     <string name="customizer_reset">Reset</string>
-    <string name="customizer_preset_default">Preset default</string>
-    <!-- A card on its preset default, naming the preset's own choice, e.g. "Preset default · Soft". -->
-    <string name="customizer_preset_default_value">Preset default · %1$s</string>
-    <!-- A size in dp when no option matches the preset's own, e.g. "22 dp". -->
-    <string name="customizer_size_value">%1$s dp</string>
     <string name="customizer_use_preset_default">Use preset default</string>
     <string name="customizer_discard_title">Discard theme changes?</string>
     <string name="customizer_discard_body">Your changes are not applied yet.</string>

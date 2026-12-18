@@ -2,6 +2,8 @@ package com.kukilabu.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,8 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,12 +33,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
@@ -45,14 +54,19 @@ import com.kukilabu.domain.SolfaLine
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.components.sheetChosenText
+import com.kukilabu.ui.components.sheetControlSurface
+import com.kukilabu.ui.components.sheetTileSurface
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
+import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.fontFamilyFor
-import kotlin.math.roundToInt
 import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
+import com.kukilabu.ui.theme.styleCardShape
+import kotlin.math.roundToInt
 
 /** The start delays offered, in seconds (0 = none). */
 internal val DelayOptions = listOf(0, 5, 10, 15)
@@ -189,7 +203,6 @@ internal fun TextSpacingSheet(
                 onSelect = onLineStep,
                 sheet = true,
             )
-
         }
     }
     if (typing) {
@@ -206,10 +219,9 @@ internal fun TextSpacingSheet(
 
 /**
  * Settings › App text size: 80 %, 90 %, 100 %, 115 % or 130 % of the
- * phone's font size for menus, lists, buttons and titles, applied at
- * once (this sheet grows with it). The lyrics keep their Text & spacing
- * size. When the five do not fit in one row (a very large phone font
- * size), the numbers drop their % sign; TalkBack still says it (D-163).
+ * phone's font size for menus, lists, buttons and titles, as five tiles
+ * (see [AppTextSizeTiles]), applied at once (this sheet grows with it).
+ * The lyrics keep their Text & spacing size.
  */
 @Composable
 internal fun AppTextSizeSheet(
@@ -224,22 +236,114 @@ internal fun AppTextSizeSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
         ) {
-            StyledSegmentedTrack(
-                options = UserSettings.APP_TEXT_SCALES,
-                selected = percent,
-                labelOf = { stringResource(R.string.settings_app_text_size_value, it) },
-                shortLabelOf = { it.toString() },
-                onSelect = onSelect,
-                sheet = true,
-            )
+            AppTextSizeTiles(percent = percent, onSelect = onSelect)
         }
     }
 }
 
+/** The "Aa" of each App text size tile, smallest to largest; drawn in dp, so it never grows with the text. */
+private val AppTextSizeGlyphs = listOf(15.dp, 18.dp, 21.dp, 25.dp, 29.dp)
+
 /**
- * Settings › Show & hide: the switches for what the lyrics page and Home
- * show (Keep screen on, Show sol-fa, Show chords, Show Hymn of the Day,
- * Show Continue card) in one card. Each saves at once.
+ * App text size's five tiles, one per step, side by side: an "Aa" drawn
+ * at the step's size over its number ("115%"), the chosen tile in the
+ * accent like the sheets' other picture tiles (Neo-Brutal: its yellow,
+ * like its other sheet choices). When the numbers do not fit under the
+ * tiles (a very large phone font size), they drop their % sign, and
+ * TalkBack still says it; on a phone too narrow even for that, they
+ * shrink.
+ */
+@Composable
+internal fun AppTextSizeTiles(percent: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    val density = LocalDensity.current
+    val haptics = rememberAppHaptics()
+    val shape = styleCardShape(style, 16.dp)
+    val brutal = style.brutalShadow != null
+    val chosenInk = if (brutal) style.sheetChosenText else primary
+    val scales = UserSettings.APP_TEXT_SCALES
+    val full = scales.map { stringResource(R.string.settings_app_text_size_value, it) }
+    val labelStyle = AppType.label.copy(fontFeatureSettings = "tnum")
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val gap = 8.dp
+        val labelRoom = with(density) {
+            ((maxWidth - gap * (scales.size - 1)) / scales.size - TileSidePad * 2).roundToPx()
+        }
+        val fits = full.all {
+            measurer.measure(
+                it,
+                labelStyle.copy(fontWeight = FontWeight.SemiBold),
+                maxLines = 1,
+                softWrap = false,
+            ).size.width <= labelRoom
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+        ) {
+            scales.forEachIndexed { index, step ->
+                val chosen = step == percent
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(
+                            if (brutal) Modifier.sheetControlSurface(style, shape, chosen)
+                            else Modifier.sheetTileSurface(style, shape, chosen),
+                        )
+                        .selectable(
+                            selected = chosen,
+                            role = Role.RadioButton,
+                            onClick = {
+                                if (!chosen) haptics.segment()
+                                onSelect(step)
+                            },
+                        )
+                        .padding(horizontal = TileSidePad, vertical = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(Modifier.height(40.dp), contentAlignment = Alignment.BottomCenter) {
+                        val glyph = AppTextSizeGlyphs[index]
+                        Text(
+                            text = "Aa",
+                            fontSize = with(density) { glyph.toSp() },
+                            lineHeight = with(density) { (glyph * 1.2f).toSp() },
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (chosen) chosenInk else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.clearAndSetSemantics { },
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = if (fits) full[index] else step.toString(),
+                        style = labelStyle,
+                        fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Medium,
+                        color = if (chosen) chosenInk else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = labelStyle.fontSize),
+                        modifier = if (fits) Modifier
+                        else Modifier.clearAndSetSemantics { text = AnnotatedString(full[index]) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The space each side of an App text size tile's number. */
+private val TileSidePad = 4.dp
+
+/**
+ * Settings › Show & hide: the switches for what the lyrics page shows
+ * (Keep screen on, Show sol-fa, Show chords, Full chorus) and what Home
+ * shows (Show Hymn of the Day, Show Continue card), in two captioned
+ * cards. Each saves at once.
  */
 @Composable
 internal fun ShowHideSheet(
@@ -247,54 +351,97 @@ internal fun ShowHideSheet(
     onKeepScreenOn: (Boolean) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
     onShowChords: (Boolean) -> Unit,
+    onFullChorus: (Boolean) -> Unit,
     onShowHymnOfDay: (Boolean) -> Unit,
     onShowContinueCard: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val icons = LocalAppIcons.current
     SettingsSheet(header = SheetHeader(stringResource(R.string.settings_show_hide)), onDismiss = onDismiss) {
-        Column(
+        ShowHideSwitches(
+            settings = settings,
+            onKeepScreenOn = onKeepScreenOn,
+            onShowSolfa = onShowSolfa,
+            onShowChords = onShowChords,
+            onFullChorus = onFullChorus,
+            onShowHymnOfDay = onShowHymnOfDay,
+            onShowContinueCard = onShowContinueCard,
+        )
+    }
+}
+
+/** The body of [ShowHideSheet]: a LYRICS PAGE card and a HOME card of switches. */
+@Composable
+internal fun ShowHideSwitches(
+    settings: UserSettings,
+    onKeepScreenOn: (Boolean) -> Unit,
+    onShowSolfa: (Boolean) -> Unit,
+    onShowChords: (Boolean) -> Unit,
+    onFullChorus: (Boolean) -> Unit,
+    onShowHymnOfDay: (Boolean) -> Unit,
+    onShowContinueCard: (Boolean) -> Unit,
+) {
+    val icons = LocalAppIcons.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
+    ) {
+        SheetCaps(
+            stringResource(R.string.settings_show_hide_lyrics_page),
             Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
-        ) {
-            SheetCard {
-                ToggleRow(
-                    icon = Symbols.StayCurrentPortrait,
-                    title = stringResource(R.string.settings_keep_screen_on),
-                    checked = settings.keepScreenOn,
-                    onCheckedChange = onKeepScreenOn,
-                )
-                SheetCardDivider(start = RowTextInset)
-                ToggleRow(
-                    icon = icons.musicNote,
-                    title = stringResource(R.string.settings_show_solfa),
-                    checked = settings.showSolfa,
-                    onCheckedChange = onShowSolfa,
-                )
-                SheetCardDivider(start = RowTextInset)
-                ToggleRow(
-                    icon = Symbols.Piano,
-                    title = stringResource(R.string.settings_show_chords),
-                    checked = settings.showChords,
-                    onCheckedChange = onShowChords,
-                )
-                SheetCardDivider(start = RowTextInset)
-                ToggleRow(
-                    icon = Symbols.Today,
-                    title = stringResource(R.string.settings_show_hymn_of_day),
-                    checked = settings.variantOverrides.showHymnOfDay,
-                    onCheckedChange = onShowHymnOfDay,
-                )
-                SheetCardDivider(start = RowTextInset)
-                ToggleRow(
-                    icon = icons.history,
-                    title = stringResource(R.string.settings_show_continue_card),
-                    checked = settings.variantOverrides.showContinueCard,
-                    onCheckedChange = onShowContinueCard,
-                )
-            }
+                .padding(start = 6.dp, top = 4.dp, bottom = 7.dp),
+        )
+        SheetCard {
+            ToggleRow(
+                icon = Symbols.StayCurrentPortrait,
+                title = stringResource(R.string.settings_keep_screen_on),
+                checked = settings.keepScreenOn,
+                onCheckedChange = onKeepScreenOn,
+            )
+            SheetCardDivider(start = RowTextInset)
+            ToggleRow(
+                icon = icons.musicNote,
+                title = stringResource(R.string.settings_show_solfa),
+                checked = settings.showSolfa,
+                onCheckedChange = onShowSolfa,
+            )
+            SheetCardDivider(start = RowTextInset)
+            ToggleRow(
+                icon = Symbols.Piano,
+                title = stringResource(R.string.settings_show_chords),
+                checked = settings.showChords,
+                onCheckedChange = onShowChords,
+            )
+            SheetCardDivider(start = RowTextInset)
+            ToggleRow(
+                icon = Symbols.Repeat,
+                title = stringResource(R.string.settings_full_chorus),
+                checked = settings.repeatChorusFull,
+                onCheckedChange = onFullChorus,
+            )
+        }
+        SheetCaps(
+            stringResource(R.string.settings_show_hide_home),
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 6.dp, top = 18.dp, bottom = 7.dp),
+        )
+        SheetCard {
+            ToggleRow(
+                icon = Symbols.Today,
+                title = stringResource(R.string.settings_show_hymn_of_day),
+                checked = settings.variantOverrides.showHymnOfDay,
+                onCheckedChange = onShowHymnOfDay,
+            )
+            SheetCardDivider(start = RowTextInset)
+            ToggleRow(
+                icon = icons.history,
+                title = stringResource(R.string.settings_show_continue_card),
+                checked = settings.variantOverrides.showContinueCard,
+                onCheckedChange = onShowContinueCard,
+            )
         }
     }
 }
