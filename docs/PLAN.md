@@ -435,7 +435,7 @@ From the owner's approved samples (2026-12-18). One branch per item,
 stacked in this order.
 
 - [x] Customize: no Preview / example hymn; Apply quiet until a change, saves and stays
-- [ ] Aa sheet: one set of controls in the theme's shapes (40 dp, tints, quiet Reset); every sheet's choices (App text size, Line spacing, Start delay, Major / Minor) follow
+- [x] Aa sheet: one set of controls in the theme's shapes (40 dp, tints, quiet Reset); every sheet's choices (App text size, Line spacing, Start delay, Major / Minor) follow
 
 ### Phase 3 — Production audit
 

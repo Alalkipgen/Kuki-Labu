@@ -39,6 +39,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.ui.components.sheetTileSurface
 
 /** The name and caption of a lyrics header style ("Compact", "Default"). */
 @Composable
@@ -63,12 +64,15 @@ private fun headerStyleCaption(style: LyricsHeaderStyle): String = stringResourc
  * The three lyrics header cards (Compact · Roomy · Classic), each
  * with a sketch of the top of the lyrics page. Shared by the lyrics
  * page's Aa sheet and the Customizer, which edit the same setting.
+ * [inSheet] gives the cards the Aa sheet's tile look (D-162); the
+ * Customizer keeps its own.
  */
 @Composable
 fun LyricsHeaderPicker(
     selected: LyricsHeaderStyle,
     onSelect: (LyricsHeaderStyle) -> Unit,
     modifier: Modifier = Modifier,
+    inSheet: Boolean = false,
 ) {
     val haptics = rememberAppHaptics()
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -76,6 +80,7 @@ fun LyricsHeaderPicker(
             HeaderStyleCard(
                 option = option,
                 selected = option == selected,
+                inSheet = inSheet,
                 onClick = {
                     if (option != selected) haptics.segment()
                     onSelect(option)
@@ -86,16 +91,28 @@ fun LyricsHeaderPicker(
 }
 
 @Composable
-private fun RowScope.HeaderStyleCard(option: LyricsHeaderStyle, selected: Boolean, onClick: () -> Unit) {
+private fun RowScope.HeaderStyleCard(
+    option: LyricsHeaderStyle,
+    selected: Boolean,
+    inSheet: Boolean,
+    onClick: () -> Unit,
+) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
     val shape = styleCardShape(style, 18.dp)
     Column(
         modifier = Modifier
             .weight(1f)
-            .clip(shape)
-            .background(if (selected) primary.copy(alpha = 0.07f) else style.cardBg)
-            .border(if (selected) 2.dp else 1.dp, if (selected) primary else style.cardBorder, shape)
+            .then(
+                if (inSheet) {
+                    Modifier.sheetTileSurface(style, shape, selected)
+                } else {
+                    Modifier
+                        .clip(shape)
+                        .background(if (selected) primary.copy(alpha = 0.07f) else style.cardBg)
+                        .border(if (selected) 2.dp else 1.dp, if (selected) primary else style.cardBorder, shape)
+                },
+            )
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
