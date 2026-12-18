@@ -48,7 +48,7 @@ class ReadingSheetCardsTest {
     private var savedLineStep: Int? = null
     private var savedDelay: Int? = null
     private var verseStyle by mutableStateOf(LyricsVerseStyle.INLINE)
-    private var chorusStyle by mutableStateOf(LyricsChorusStyle.INDENT)
+    private var chorusStyle by mutableStateOf(LyricsChorusStyle.BAND)
 
     private fun showSheet(showVerseChorusStyles: Boolean = true) {
         composeRule.setContent {
@@ -141,15 +141,16 @@ class ReadingSheetCardsTest {
     @Test
     fun lookCardPicksTheVerseAndChorus() {
         showSheet()
-        // Inline and Indent are the defaults, and say so.
-        composeRule.onNode(hasContentDescription("Inline, Number in line, Default")).performScrollTo().assertIsSelected()
-        composeRule.onNode(hasContentDescription("Indent, Set in, tinted, Default")).assertIsSelected()
+        // Inline and Band are the defaults; the selected cards' outline is the only mark (no "Default" pill).
+        composeRule.onNode(isSelectable() and hasText("Inline")).performScrollTo().assertIsSelected()
+        composeRule.onNode(isSelectable() and hasText("Band")).assertIsSelected()
+        composeRule.onNodeWithText("Default").assertDoesNotExist()
 
         composeRule.onNode(isSelectable() and hasText("Drop")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         assertEquals(LyricsVerseStyle.DROP, verseStyle)
         composeRule.onNode(isSelectable() and hasText("Drop")).assertIsSelected()
-        composeRule.onNode(hasContentDescription("Inline, Number in line, Default")).assertIsNotSelected()
+        composeRule.onNode(isSelectable() and hasText("Inline")).assertIsNotSelected()
 
         composeRule.onNode(isSelectable() and hasText("Bracket")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()

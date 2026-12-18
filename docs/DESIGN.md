@@ -117,7 +117,8 @@ right-to-left language the slides mirror.
   lyrics, which run edge to edge — under the status bar and under the
   floating dock, fading out beneath both (D-53). The **lyrics
   header** has three styles (Customize › Lyrics, or Aa; D-164), picked
-  from three sketch cards with Compact marked "Default":
+  from three sketch cards (no "Default" pill; the chosen card's outline
+  is the mark, D-166):
   **Compact** ("Number chip", default) — the number and ▾ in a 44 dp
   chip (the accent's tint; Neo-Brutal: its yellow with an ink border)
   with "Houbungla · ♪ Doh is C · m" beside it (13.5 sp, capped at
@@ -175,26 +176,28 @@ right-to-left language the slides mirror.
   size; a line that wraps hangs 0.6 em in. Stanzas are 1.15 × the
   text size apart. In the default layout the verse and the chorus
   each have three styles (Aa › Look and Customize › Lyrics, sketch
-  cards like the header's with the default marked; D-165). Verse:
+  cards like the header's; D-165, D-166). Verse:
   **Inline** ("Number in line", default) — the bold accent number
   starts the first line at the lyric size, on its baseline, an en
   space before the words; **Drop** ("Big numeral") — a Playfair
   Display accent numeral from the first line's cap top to the second
   line's baseline (at most 64 sp; 0.78× in a hymn of ten verses or
   more) in its own column, the verses after it; **Label** ("Verse
-  heading") — "— VERSE 2" in small spaced capitals over the lines.
-  TalkBack reads "Verse 2" in each. Chorus: **Indent** ("Set in,
-  tinted", default) — set in 1.2× the text size (at most 28 dp) past
-  the verse text under "CHORUS" and a hairline, its lines Medium in
-  the text colour mixed half way toward the accent (less where that
-  would fall under 7:1, or under the plain text's own contrast);
-  **Bracket** ("Side bracket") — a thin accent [ beside plain lines
-  under "CHORUS"; **Card** ("In a card") — the theme's card (glass,
-  clay, Neo-Brutal's border and hard shadow; on Night and the tints
-  the setlist card's colours) a little wider than the lyrics, under
-  "♫ CHORUS" (Fluent UI's Music Note 2, MIT). The verse number and
-  CHORUS take the accent while it reads 4.5:1 on the page or card,
-  else the lyric colour. The other layouts keep a verse badge and a
+  heading") — "Verse 2" in italic SemiBold accent at 0.84× the text
+  size over the lines (no rule). TalkBack reads "Verse 2" in each.
+  Chorus: **Band** ("Tinted band", default) — the accent's light tint
+  (6 %, 8 % on a dark page) in the theme's 20 dp card shape, 6 dp
+  wider than the lyrics each side, a 4 dp accent bar down its start
+  edge, 🔁 (Repeat) before "CHORUS" and the lines 42 dp in (in line
+  with the verse text past Drop numerals); **Bracket** ("Side
+  bracket") — a thin accent [ beside plain lines under "CHORUS";
+  **Card** ("In a card") — the theme's card (glass, clay,
+  Neo-Brutal's border and hard shadow; on Night and the tints the
+  setlist card's colours) a little wider than the lyrics, under
+  "♫ CHORUS" (Fluent UI's Music Note 2, MIT). CHORUS is 13.5 sp
+  spaced capitals (capped) and its icons, 🔁 and ♫, are 18 dp. The
+  verse number and CHORUS take the accent while it reads 4.5:1 on
+  the page, band or card, else the lyric colour. The other layouts keep a verse badge and a
   tinted chorus band with 🔁 (Repeat) in the number column. CHORUS is
   a word as well as colour (D-54). When the text repeats it after
   each verse, only the first is in full: the repeats fold to a 48 dp
@@ -581,7 +584,7 @@ accent, card style and badge style by `CustomThemeRegressionTest` and
 | Verse badge number, every other lyrics layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Default layout verse number, CHORUS on page or card, Card chorus lines, every theme and page | 4.67:1 | ≥ 4.5:1 | ✓ |
 | Default layout Drop numeral (large text), every theme and page | 4.67:1 | ≥ 3:1 | ✓ |
-| Indent chorus lines, every theme and page | 8.18:1 | ≥ 7:1, or the lyrics' own | ✓ |
+| Band chorus lyrics and CHORUS on its tint, every theme and page | 4.65:1 | ≥ 4.5:1 | ✓ |
 | Swiss Mono top-bar number, open and collapsed, every layout and page | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Glass Orb play icon, every dock style | 4.50:1 | ≥ 4.5:1 | ✓ |
 | Dock side-button edge on light docks, every dock style | 3.00:1 | ≥ 3:1 | ✓ |

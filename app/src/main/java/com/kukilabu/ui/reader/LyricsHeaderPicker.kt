@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,9 +29,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -44,7 +42,6 @@ import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.styleCardShape
-import com.kukilabu.ui.components.cappedFontSize
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.sheetTileSurface
 
@@ -69,9 +66,8 @@ private fun headerStyleCaption(style: LyricsHeaderStyle): String = stringResourc
 
 /**
  * The three lyrics header cards (Compact · Card · Classic), each with a
- * sketch of the top of the lyrics page and Compact marked "Default"
- * (D-164). Shared by the lyrics page's Aa sheet and the Customizer, which
- * edit the same setting.
+ * sketch of the top of the lyrics page. Shared by the lyrics page's Aa
+ * sheet and the Customizer, which edit the same setting.
  */
 @Composable
 fun LyricsHeaderPicker(
@@ -83,7 +79,6 @@ fun LyricsHeaderPicker(
     LyricsSketchPicker(
         options = LyricsHeaderStyle.entries,
         selected = selected,
-        default = LyricsHeaderStyle.COMPACT,
         onSelect = onSelect,
         modifier = modifier,
         inSheet = inSheet,
@@ -94,16 +89,15 @@ fun LyricsHeaderPicker(
 }
 
 /**
- * A row of sketch cards, one per option, with [default] marked "Default":
- * the lyrics header, verse and chorus pickers (the Aa sheet and the
- * Customizer). [inSheet] gives the cards the Aa sheet's tile look;
- * the Customizer keeps its own.
+ * A row of sketch cards, one per option: the lyrics header, verse and
+ * chorus pickers (the Aa sheet and the Customizer). The selected card's
+ * outline marks the choice. [inSheet] gives the cards the Aa sheet's
+ * tile look; the Customizer keeps its own.
  */
 @Composable
 internal fun <T> LyricsSketchPicker(
     options: List<T>,
     selected: T,
-    default: T,
     onSelect: (T) -> Unit,
     modifier: Modifier,
     inSheet: Boolean,
@@ -112,15 +106,13 @@ internal fun <T> LyricsSketchPicker(
     sketch: @Composable (T, Modifier) -> Unit,
 ) {
     val haptics = rememberAppHaptics()
-    // The top padding leaves room for the "Default" badge on the default card's top edge.
-    Row(modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         options.forEach { option ->
             SketchCard(
                 name = name(option),
                 caption = caption(option),
                 selected = option == selected,
                 inSheet = inSheet,
-                isDefault = option == default,
                 onClick = {
                     if (option != selected) haptics.segment()
                     onSelect(option)
@@ -137,15 +129,12 @@ private fun RowScope.SketchCard(
     caption: String,
     selected: Boolean,
     inSheet: Boolean,
-    isDefault: Boolean,
     onClick: () -> Unit,
     sketch: @Composable (Modifier) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
     val shape = styleCardShape(style, 18.dp)
-    // The badge sits outside the card, so the card says it: "Compact, Number chip, Default".
-    val defaultLabel = stringResource(R.string.header_default)
     Box(Modifier.weight(1f)) {
         Column(
             modifier = Modifier
@@ -161,7 +150,6 @@ private fun RowScope.SketchCard(
                     },
                 )
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-                .then(if (isDefault) Modifier.semantics { contentDescription = "$name, $caption, $defaultLabel" } else Modifier)
                 .padding(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -194,30 +182,7 @@ private fun RowScope.SketchCard(
                 }
             }
         }
-        if (isDefault) DefaultBadge(Modifier.align(Alignment.TopCenter).offset(y = (-8).dp))
     }
-}
-
-/** "Default", a small pill on the default card's top edge (Neo Brutal: its yellow, outlined). */
-@Composable
-private fun DefaultBadge(modifier: Modifier) {
-    val style = LocalAppStyle.current
-    val brutal = style.brutalShadow != null
-    val shape = RoundedCornerShape(50)
-    Text(
-        text = stringResource(R.string.header_default),
-        fontSize = cappedFontSize(10.5.sp),
-        lineHeight = 12.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = if (brutal) style.navActiveTint else MaterialTheme.colorScheme.onPrimary,
-        maxLines = 1,
-        modifier = modifier
-            .clip(shape)
-            .background(if (brutal) style.navActiveBg else MaterialTheme.colorScheme.primary)
-            .then(if (brutal) Modifier.border(1.5.dp, style.cardBorder, shape) else Modifier)
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-            .clearAndSetSemantics { },
-    )
 }
 
 /** A sketch of the top of the lyrics page in [option]'s layout; decorative, so TalkBack skips it. */
@@ -333,6 +298,7 @@ internal fun SketchNumber(
     lineHeight: TextUnit = size,
     text: String = "2",
     fontFamily: FontFamily? = null,
+    fontStyle: FontStyle? = null,
 ) {
     with(LocalDensity.current) {
         Text(
@@ -341,6 +307,7 @@ internal fun SketchNumber(
             lineHeight = lineHeight.value.dp.toSp(),
             fontWeight = weight,
             fontFamily = fontFamily,
+            fontStyle = fontStyle,
             color = color,
             maxLines = 1,
         )

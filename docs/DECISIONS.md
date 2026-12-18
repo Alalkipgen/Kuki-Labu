@@ -2994,3 +2994,36 @@ docs/PLAN.md §2.
   `ChordSpacingTest` (Inline and Drop on the first lyric, chords on and
   off) and `ReadingSheetCardsTest` (pickers save, Default read, hidden
   for other layouts).
+- **D-166 (2026-12-18)** Default lyrics layout, after the owner's
+  review of D-165 (approved sample: Verse (a), Chorus (a), the old
+  design, as the default).
+  (1) **Label** verse ("Verse heading") is now "Verse 2" in italic
+  SemiBold accent at 0.84× the lyric size over the lines, 1 dp above
+  them; the "—" rule and the small spaced capitals are gone. Inter has
+  no italic file, so the face is slanted. Inline and Drop are
+  unchanged.
+  (2) **Band** chorus ("Tinted band", `LyricsChorusStyle.BAND`)
+  replaces Indent and is the default: the old tinted band — the
+  accent at 6 % (8 % on a dark page) in the theme's 20 dp card shape
+  (24 dp folded), 6 dp wider than the lyrics column each side, a 4 dp
+  accent bar down its start edge (mirrored right to left), 🔁 (Repeat)
+  before "CHORUS" and the lines 42 dp in from the band's edge, or in
+  line with the verse text past wide Drop numerals. The folded repeat
+  is a 48 dp band "🔁 CHORUS first line… ⌄"; an opened repeat keeps
+  its ⌃. The lines keep the lyric colour. Indent (set in, tinted
+  lines) is no longer offered; a saved "INDENT" reads as Band (an
+  unknown value falls back to the default). Bracket and Card are
+  unchanged.
+  (3) CHORUS is 13.5 sp spaced capitals (was 11.5 sp; still capped at
+  large font sizes) in every chorus style and its folded row, and the
+  chorus icons, the Band's 🔁 and the Card's ♫, are 18 dp (♫ was
+  14 dp).
+  (4) Neither the Aa sheet nor Customize marks the default card with
+  a "Default" pill any more; the selected card's outline is the only
+  mark, and TalkBack reads each card's name and caption.
+  Tests: `ReaderLayoutColorsTest` (Band lyrics and CHORUS on its tint
+  ≥ 4.5:1 on every theme and page, replacing the Indent ink check),
+  `VerseChorusMetricsTest` (Band text start), `UiVariantModelsTest`
+  (Band default, saved "INDENT" reads as Band) and
+  `ReadingSheetCardsTest` (Inline and Band selected by default, no
+  "Default" pill).
