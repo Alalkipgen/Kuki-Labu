@@ -1,7 +1,6 @@
 package com.kukilabu.ui.settings
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.CardBorderWeight
@@ -12,12 +11,11 @@ import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.DockKind
 import com.kukilabu.ui.theme.SurfaceKind
-import java.util.Locale
 
 /**
- * What a preset uses itself, in the Customizer's own words, so a card's
- * "Preset default" can say which choice that is. Null when none of the
- * card's options is what the preset draws (its look is its own).
+ * What a preset uses itself, in the Customizer's own words, so a card on
+ * its preset default can show that option as chosen. Null when none of
+ * the card's options is what the preset draws (its look is its own).
  */
 internal object PresetDefaults {
     fun cardStyle(preset: AppStyleSpec): CardStyleOverride? = when (preset.surfaceKind) {
@@ -51,10 +49,6 @@ internal object PresetDefaults {
         DockKind.FLAT_EDITORIAL -> DockStyleOverride.FLAT_EDITORIAL
         else -> null
     }
-
-    /** A size as the Customizer writes it: "16", "1.25", "0.75". */
-    fun formatDp(size: Dp): String =
-        String.format(Locale.ROOT, "%.2f", size.value).trimEnd('0').trimEnd('.')
 }
 
 /**

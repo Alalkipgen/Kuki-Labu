@@ -16,7 +16,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The Customizer's "Preset default · …" names what the preset draws, and the blur slider shows wherever glass blurs. */
+/** A Customizer card on its preset default shows the option the preset draws, and the blur slider shows wherever glass blurs. */
 class PresetDefaultsTest {
 
     @Test fun cardStyleNamesThePresetsOwnSurface() {
@@ -45,13 +45,6 @@ class PresetDefaultsTest {
         }
         assertEquals(CornerRadiusVariant.SHARP, PresetDefaults.cornerRadius(styleSpecFor(UiStyle.LIQUID_GLASS).copy(cardRadius = 4.dp)))
         assertEquals(CardBorderWeight.NONE, PresetDefaults.borderWeight(styleSpecFor(UiStyle.LIQUID_GLASS).copy(cardBorderWidth = 0.dp)))
-    }
-
-    @Test fun sizesReadWithoutTrailingZeros() {
-        assertEquals("16", PresetDefaults.formatDp(16.dp))
-        assertEquals("1.25", PresetDefaults.formatDp(1.25.dp))
-        assertEquals("0.75", PresetDefaults.formatDp(0.75.dp))
-        assertEquals("1.35", PresetDefaults.formatDp(1.35.dp))
     }
 
     @Test fun dockIsNamedOnlyWhenDrawnInThatMaterial() {

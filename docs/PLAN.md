@@ -440,6 +440,7 @@ stacked in this order.
 - [x] Lyrics header: Compact = number chip (default), Card, Classic; new sketch picker with a Default badge; no Customize description (D-164)
 - [x] Default layout verse (Inline default, Drop, Label) and chorus (Indent default, Bracket, Card) styles; pickers in Aa › Look and Customize › Lyrics (D-165)
 - [x] Label verse = italic "Verse 1"; Band chorus (the old tinted band with 🔁) replaces Indent as the default; CHORUS 13.5 sp, icons 18 dp; no Default pill in either picker (D-166)
+- [x] Settings › Show & hide sheet (Lyrics page · Home switches, Full chorus added; all on by default but Hymn of the Day); App text size as five "Aa" tiles; Customize cards without captions or preset notes, the preset's own option shown chosen (D-167)
 
 ### Phase 3 — Production audit
 
