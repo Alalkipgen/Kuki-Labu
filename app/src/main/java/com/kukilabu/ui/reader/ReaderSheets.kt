@@ -1,5 +1,6 @@
 package com.kukilabu.ui.reader
 
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,7 +33,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -73,23 +73,25 @@ import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ChordPalette
 import com.kukilabu.domain.LyricsHeaderStyle
 import com.kukilabu.domain.ReadingFormat
+import com.kukilabu.ui.components.StyledBottomSheet
+import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
-import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.settings.DelayOptions
+import com.kukilabu.ui.settings.SheetCardDivider
 import com.kukilabu.ui.settings.delayLabel
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
 import com.kukilabu.ui.theme.ReaderTextSizes
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleCardShape
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
-import com.kukilabu.ui.theme.ProvideAppTextScale
 import com.kukilabu.ui.theme.Symbols
 
 private val BackgroundNames = listOf(
@@ -124,7 +126,6 @@ internal fun ReaderSheet(
     skipPartiallyExpanded: Boolean = true,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
 ) {
-    val style = LocalAppStyle.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
     val scope = rememberCoroutineScope()
     // A second tap while the sheet slides away is dropped, so an action
@@ -139,31 +140,23 @@ internal fun ReaderSheet(
             }
         }
     }
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = styleSheetColor(style),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    ) {
-        // The sheet is a window of its own: App text size applies again inside it.
-        ProvideAppTextScale {
-            SheetTitleBar(
-                title = title,
-                closeDescription = stringResource(R.string.reader_close),
-                onClose = { close {} },
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-            )
-            content(close)
-        }
+    StyledBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        SheetTitleBar(
+            title = title,
+            closeDescription = stringResource(R.string.reader_close),
+            onClose = { close {} },
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
+        content(close)
     }
 }
 
 /**
- * The Aa sheet: every reading setting in four cards — Text (size: A−,
- * slider, A+ and one-tap sizes; line spacing in words), Show (Sol-fa,
- * Chords and Full chorus as filter chips; Add / Edit chords), Auto-scroll
- * (this hymn's time, the start delay for all hymns, Reset) and Look
+ * The Aa sheet: every reading setting in four cards, each the style's
+ * own card on the style's page — Text (size: A−, slider, A+; line
+ * spacing in words), Show (Sol-fa, Chords and Full chorus as filter
+ * chips; Add / Edit chords), Auto-scroll (this hymn's time; under a
+ * divider the Start delay with its own heading, then Reset) and Look
  * (header, theme, page colour). The Text and Auto-scroll headers show
  * the current value, so the half-open sheet tells the state. Each choice
  * applies at once (a slider when it is let go).
@@ -259,20 +252,7 @@ internal fun ReadingSheet(
                         enabled = sizeDraft < UserSettings.MAX_TEXT_SIZE_SP,
                     ) { saveSize(sizeDraft + 1) }
                 }
-                // One tap to a size on the reader scale; the slider and A− / A+ stay for exact sizes.
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    ReaderTextSizes.map { it.roundToInt() }.forEach { sp ->
-                        ChoiceChip(
-                            label = sp.toString(),
-                            description = stringResource(R.string.settings_text_size_value, sp),
-                            selected = sp == sizeDraft,
-                            modifier = Modifier.weight(1f),
-                        ) { saveSize(sp) }
-                    }
-                }
+                Spacer(Modifier.height(12.dp))
                 val spacingWords = listOf(R.string.reader_spacing_tight, R.string.reader_spacing_normal, R.string.reader_spacing_relaxed)
                 StyledSegmentedTrack(
                     options = ReaderLineHeights.indices.toList(),
@@ -319,7 +299,7 @@ internal fun ReadingSheet(
             }
 
             // This hymn's own auto-scroll time: −10s / +10s or the slider
-            // (saved when let go), the start delay, and back to the Settings default.
+            // (saved when let go); then the start delay and back to the Settings default.
             val hymnTimeLabel = stringResource(R.string.reader_autoscroll_this_hymn)
             val durationText = AutoScrollMath.formatDuration(durationDraft)
             SheetCard(Symbols.Timer, hymnTimeLabel, durationText) {
@@ -353,50 +333,32 @@ internal fun ReadingSheet(
                         minWidth = 54.dp,
                     ) { saveDuration(durationDraft + step) }
                 }
-                Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 2.dp)) {
-                    HintText(stringResource(R.string.reader_autoscroll_faster_short), Modifier.weight(1f))
-                    HintText(stringResource(R.string.reader_autoscroll_slower_short))
-                }
-                // The start delay, for all hymns: its label, then the chips sharing the rest of the line.
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                // The start delay, inside the same card: its own heading, the four choices, then Reset.
+                Spacer(Modifier.height(16.dp))
+                SheetCardDivider()
+                SheetCardHeader(
+                    icon = Symbols.HourglassTop,
+                    title = stringResource(R.string.settings_autoscroll_delay),
+                    value = null,
+                    modifier = Modifier.padding(top = 14.dp),
+                )
+                StyledSegmentedTrack(
+                    options = DelayOptions,
+                    selected = settings.autoScrollDelaySec,
+                    labelOf = { delayLabel(it) },
+                    onSelect = onDelay,
+                    large = true,
+                )
+                TonalCardButton(
+                    icon = Symbols.RestartAlt,
+                    text = stringResource(
+                        R.string.reader_autoscroll_reset,
+                        AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
+                    ),
+                    modifier = Modifier.padding(top = 14.dp),
                 ) {
-                    Column(Modifier.padding(end = 10.dp)) {
-                        Text(stringResource(R.string.settings_autoscroll_delay), style = AppType.supporting, color = MaterialTheme.colorScheme.onSurface)
-                        HintText(stringResource(R.string.reader_all_hymns))
-                    }
-                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        DelayOptions.forEach { sec ->
-                            ChoiceChip(
-                                label = delayLabel(sec),
-                                selected = settings.autoScrollDelaySec == sec,
-                                modifier = Modifier.weight(1f),
-                            ) { onDelay(sec) }
-                        }
-                    }
-                }
-                val primary = MaterialTheme.colorScheme.primary
-                Box(
-                    modifier = Modifier
-                        .padding(top = 6.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable(role = Role.Button) {
-                            durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
-                            onResetDuration()
-                        }
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = 4.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    Text(
-                        text = stringResource(
-                            R.string.reader_autoscroll_reset,
-                            AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
-                        ),
-                        style = AppType.button,
-                        color = primary,
-                    )
+                    durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
+                    onResetDuration()
                 }
             }
 
@@ -437,64 +399,85 @@ internal fun ReadingSheet(
 }
 
 /**
- * One of the Aa sheet's cards: an accent icon tile, its title (a heading
- * for TalkBack) and, at the end, the current [value] when it has one.
+ * One of the Aa sheet's cards: the style's own card (fill, outline,
+ * corners, Brutal shadow), with its heading — see [SheetCardHeader].
  */
 @Composable
 private fun SheetCard(icon: ImageVector, title: String, value: String?, content: @Composable ColumnScope.() -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
-    val style = LocalAppStyle.current
-    // The style's own card fill and outline, so a card stands out on the sheet in every theme.
-    val shape = styleCardShape(style, 20.dp)
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(style.cardBg)
-            .then(if (style.cardBorderWidth > 0.dp) Modifier.border(style.cardBorderWidth, style.cardBorder, shape) else Modifier)
-            .padding(14.dp),
-    ) {
-        Row(Modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(30.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(primary.copy(alpha = 0.10f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = title,
-                style = AppType.rowTitleStrong,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            if (value != null) ValueChip(value)
+    StyledCard {
+        Column(Modifier.padding(14.dp)) {
+            SheetCardHeader(icon, title, value)
+            content()
         }
-        content()
     }
 }
 
-/** A one-tap choice (a text size, a start delay): a soft pill, outlined in the accent when chosen. */
+/**
+ * A card's heading: an accent icon tile, the title (a heading for
+ * TalkBack) and, at the end, the current [value] when it has one. The
+ * Start delay inside the Auto-scroll card uses the same heading.
+ */
 @Composable
-private fun ChoiceChip(label: String, selected: Boolean, modifier: Modifier = Modifier, description: String = label, onClick: () -> Unit) {
+private fun SheetCardHeader(icon: ImageVector, title: String, value: String?, modifier: Modifier = Modifier) {
     val primary = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(50)
-    Box(
-        modifier = modifier
-            .heightIn(min = 48.dp)
-            .padding(vertical = 6.dp)
-            .clip(shape)
-            .background(if (selected) primary.copy(alpha = 0.16f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
-            .then(if (selected) Modifier.border(1.5.dp, primary, shape) else Modifier)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = description }
-            .padding(horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, style = AppType.button, color = if (selected) primary else MaterialTheme.colorScheme.onSurface, maxLines = 1)
+    Row(modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(primary.copy(alpha = 0.10f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = title,
+            style = AppType.rowTitleStrong,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        if (value != null) ValueChip(value)
+    }
+}
+
+/**
+ * A full-width tonal button inside a card ("Reset to 2:30"): the accent
+ * at a tenth on the card, an accent outline, icon and label; in the
+ * style's own corners, with the Brutal shadow where the style has one.
+ */
+@Composable
+private fun TonalCardButton(icon: ImageVector, text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    val shape = style.shapes.actionButton()
+    Box(modifier.fillMaxWidth()) {
+        if (style.brutalShadow != null) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .offset(x = 3.dp, y = 3.dp)
+                    .clip(shape)
+                    .background(style.brutalShadow),
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clip(shape)
+                .background(style.cardBg)
+                .background(primary.copy(alpha = 0.10f))
+                .border(if (style.brutalShadow != null) 2.dp else 1.dp, if (style.brutalShadow != null) style.cardBorder else primary.copy(alpha = 0.18f), shape)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(text, style = AppType.button, color = primary)
+        }
     }
 }
 
@@ -740,17 +723,6 @@ private fun StepPill(
             maxLines = 1,
         )
     }
-}
-
-/** A small grey note: "faster", "slower", "all hymns". */
-@Composable
-private fun HintText(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = AppType.supporting,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier,
-    )
 }
 
 /** One of the ⋮ sheet's actions: an accent icon tile, the label and ›; at least 56 dp tall. */
