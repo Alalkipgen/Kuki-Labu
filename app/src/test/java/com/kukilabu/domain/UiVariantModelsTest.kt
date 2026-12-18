@@ -203,4 +203,15 @@ class UiVariantModelsTest {
         assertEquals(ring, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(ring)))
         assertEquals(NavButtonStyle.SOFT_DISC, ring.keptAcrossPresets().navButtonStyle)
     }
+
+    @Test
+    fun autoScrollButtonsAreMinusPlusUntilSkipIconsArePicked() {
+        assertEquals(AutoScrollButtons.PLUS_MINUS, UiVariantOverrides().autoScrollButtons)
+        // Saved before the option existed: − / + as before.
+        assertEquals(AutoScrollButtons.PLUS_MINUS, VariantCodec.parseOverrides("""{"navButtonStyle":"GHOST"}""").autoScrollButtons)
+        val skip = UiVariantOverrides(autoScrollButtons = AutoScrollButtons.SKIP)
+        assertTrue(skip.hasCustomizations())
+        assertEquals(skip, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(skip)))
+        assertEquals(listOf("− / +", "Skip icons"), AutoScrollButtons.entries.map { it.label })
+    }
 }

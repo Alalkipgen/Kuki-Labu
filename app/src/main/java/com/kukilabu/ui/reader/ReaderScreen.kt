@@ -1482,6 +1482,7 @@ fun ReaderScreen(
                 dockStyle = variants.lyricsPlayerDockStyle,
                 playButtonStyle = variants.playButtonStyle,
                 navButtonStyle = variants.navButtonStyle,
+                autoScrollButtons = variants.autoScrollButtons,
                 isFavourite = fav,
                 prevNumber = neighbours.first?.number,
                 nextNumber = neighbours.second?.number,

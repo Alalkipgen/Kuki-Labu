@@ -2805,3 +2805,19 @@ docs/PLAN.md §2.
   chips and "A tap saves the chord" are gone. Tests: `ChordPaletteTest`
   (the minor V, the tonic), `ChordEditorTest` (OK saves chord and key,
   × cancels, a key alone, the kept key, Delete grey / confirm).
+- **D-160 (2026-12-18)** The dock's progress line runs along its top,
+  and auto-scroll's − / + can be skip icons. At the foot the line sat
+  under the reader's thumb; now Floating Glass draws it inside the top
+  edge (Neo-Brutal and Frameless already did) with the buttons 3 dp
+  lower, and Split 3-Pod along the top of the player pill. Customize ›
+  Lyrics gets "Auto-scroll buttons" before Lyrics page layout: − / +
+  (the default) or Skip icons, which runs ⏮ · replay 10 · ❚❚ ·
+  forward 10 · ⏭ like a music player. The icons are new, the jobs are
+  not: replay 10 is − (10 s faster), forward 10 is + (10 s slower),
+  with the same TalkBack names and the same total chip; paused and
+  idle docks are the same in both. The choice is a Customize override
+  (`AutoScrollButtons` in `UiVariantOverrides`), saved, reset and
+  backed up with the others; saves from before it read − / +. Tests:
+  `UiVariantModelsTest` (default, old saves, round trip),
+  `ReaderDockTest` (Skip icons order and taps, − / + order, paused
+  unchanged).

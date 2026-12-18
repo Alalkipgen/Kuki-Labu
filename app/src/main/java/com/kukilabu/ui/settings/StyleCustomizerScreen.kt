@@ -73,6 +73,7 @@ import com.kukilabu.app.R
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AccentColorVariant
+import com.kukilabu.domain.AutoScrollButtons
 import com.kukilabu.domain.BadgeStyleOverride
 import com.kukilabu.domain.BookBarHeight
 import com.kukilabu.domain.BookBarStyle
@@ -1514,6 +1515,21 @@ private fun LyricsTabContent(
         }
     }
 
+    // Auto-scroll buttons: − / + or the same two jobs as 10-second skip icons.
+    CustomizerCard(title = stringResource(R.string.customizer_auto_scroll_buttons)) {
+        AutoScrollButtons.entries.forEach { option ->
+            LyricsOptionTile(
+                label = option.label,
+                selected = overrides.autoScrollButtons == option,
+                onClick = { onUpdate { it.copy(autoScrollButtons = option) } },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                MiniAutoScrollDock(option)
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+
     // 6. Full-Page Lyrics Layouts (10 Designs)
     CustomizerCard(title = stringResource(R.string.customizer_lyrics_page_layout)) {
         ReaderLayoutVariant.entries.chunked(customizerColumns()).forEach { pair ->
@@ -1879,6 +1895,65 @@ private fun NavPreviewPlay(accent: Color, connected: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(Symbols.PlayArrowFilled, null, tint = Color.White, modifier = Modifier.size(15.dp))
+    }
+}
+
+/** A running dock in miniature: the progress line on top, then the five buttons in [option]'s order. */
+@Composable
+private fun MiniAutoScrollDock(option: AutoScrollButtons) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    val ink = MaterialTheme.colorScheme.onSurface
+    // null is ❚❚ in the middle.
+    val icons = when (option) {
+        AutoScrollButtons.PLUS_MINUS -> listOf(Symbols.Remove, Symbols.SkipPreviousFilled, null, Symbols.SkipNextFilled, Symbols.Add)
+        AutoScrollButtons.SKIP -> listOf(Symbols.SkipPreviousFilled, Symbols.Replay10, null, Symbols.Forward10, Symbols.SkipNextFilled)
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(style.canvasBg)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(50))
+                .background(style.navBg)
+                .border(1.dp, style.navBorder, RoundedCornerShape(50)),
+        ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(start = 22.dp, end = 22.dp, top = 4.dp)
+                    .fillMaxWidth()
+                    .height(2.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(primary.copy(alpha = 0.18f)),
+            ) {
+                Box(Modifier.fillMaxWidth(0.4f).fillMaxHeight().background(primary))
+            }
+            Row(
+                modifier = Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, top = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                icons.forEach { icon ->
+                    if (icon == null) {
+                        Box(
+                            modifier = Modifier.size(28.dp).clip(CircleShape).background(primary),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Symbols.PauseFilled, contentDescription = null, tint = style.pillActiveText, modifier = Modifier.size(16.dp))
+                        }
+                    } else {
+                        Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(18.dp))
+                    }
+                }
+            }
+        }
     }
 }
 
