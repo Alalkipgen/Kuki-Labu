@@ -93,12 +93,9 @@ import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.domain.SliderStyleVariant
 import com.kukilabu.domain.UiVariantOverrides
 import com.kukilabu.domain.VariantCodec
-import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.CategoryPager
 import com.kukilabu.ui.components.HymnNumberBadge
-import com.kukilabu.ui.components.HymnPanelRow
-import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.components.MiniSliderPreview
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.StyledSegmentedTrack
@@ -117,7 +114,6 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalUiVariants
-import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.baseStyleFor
 import com.kukilabu.ui.theme.appIconSetFor
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
@@ -133,6 +129,11 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.Symbols
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 
 /** The pager under the Customizer's tabs, for tests. */
 internal const val CUSTOMIZER_PAGER_TEST_TAG = "customizer_pager"
@@ -157,6 +158,9 @@ private fun customizerColumns(): Int {
     return if (density.fontScale >= 1.5f || narrow) 1 else 2
 }
 
+/** How long Apply waits for the saved settings to come back before it goes quiet anyway. */
+private const val APPLY_SETTLE_MS = 1_000L
+
 @Composable
 fun StyleCustomizerScreen(
     container: AppContainer,
@@ -179,10 +183,15 @@ fun StyleCustomizerScreen(
         draft = transform(draft)
     }
 
-    // Leaving with unapplied changes asks first; Apply saves and leaves once.
+    // Apply saves and stays: the app behind is drawn in the new look at
+    // once, and Apply goes quiet (Reset's look) until the next change.
+    // [applying] holds from the tap until the saved settings come back,
+    // so Apply never flashes blue in between and a second tap saves
+    // nothing twice. Leaving with unapplied changes asks first.
     var applying by remember { mutableStateOf(false) }
+    val savedOverrides by rememberUpdatedState(settings.variantOverrides)
     var confirmDiscard by remember { mutableStateOf(false) }
-    val unapplied = draft != settings.variantOverrides
+    val unapplied = !applying && draft != settings.variantOverrides
     fun leave() {
         if (applying) return
         if (unapplied) confirmDiscard = true else onBack()
@@ -240,19 +249,12 @@ fun StyleCustomizerScreen(
             }
         }
 
-        // Sticky Live Mini Preview Card reflecting unsaved draft
-        LiveMiniPreviewCard(
-            previewSpec = previewSpec,
-            overrides = draft,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-        )
-
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
 
         // The tabs and their pages, drawn in the draft theme so the track,
-        // every sample and every tile show what Apply will give, like the
-        // preview above. A swipe moves between tabs, the selected fill
-        // following the finger; each tab keeps its own scroll position.
+        // every sample and every tile show what Apply will give — there is
+        // no separate preview. A swipe moves between tabs, the selected
+        // fill following the finger; each tab keeps its own scroll position.
         val tabs = CustomizerTab.entries
         val pagerState = rememberPagerState(initialPage = activeTab.ordinal) { tabs.size }
         val tabScrolls = tabs.map { rememberScrollState() }
@@ -319,23 +321,25 @@ fun StyleCustomizerScreen(
             }
         }
 
-        // Clean 2-Button Bottom Bar: Reset + Apply (no Save Theme popup!)
+        // Reset + Apply. Apply is filled only while there is something to
+        // apply; otherwise it wears Reset's quiet look and does nothing.
         val btnShape = style.shapes.actionButton()
+        // The outline is what shows Reset (and a quiet Apply) is a button,
+        // so it must read on the canvas and its own fill.
+        val quietBorder = style.visibleBoundaryColor(
+            preferred = style.cardBorder,
+            fills = listOf(style.pillInactiveBg),
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // The outline is what shows Reset is a button, so it must read on the canvas and its own fill.
-            val resetBorder = style.visibleBoundaryColor(
-                preferred = style.cardBorder,
-                fills = listOf(style.pillInactiveBg),
-            )
             Surface(
                 shape = btnShape,
                 color = style.pillInactiveBg,
-                border = BorderStroke(1.2.dp, resetBorder),
+                border = BorderStroke(1.2.dp, quietBorder),
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
@@ -355,20 +359,34 @@ fun StyleCustomizerScreen(
             }
             Button(
                 onClick = {
-                    if (!applying) {
+                    if (unapplied) {
                         applying = true
                         val toCommit = draft
+                        val before = savedOverrides
                         scope.launch {
-                            container.settingsStore.setVariantOverrides(toCommit)
-                            onBack()
+                            try {
+                                container.settingsStore.setVariantOverrides(toCommit)
+                                // The saved settings arrive a moment after the write.
+                                withTimeoutOrNull(APPLY_SETTLE_MS) {
+                                    snapshotFlow { savedOverrides }.first { it != before }
+                                }
+                            } catch (e: IOException) {
+                                // Not saved: Apply turns blue again for another try.
+                            } finally {
+                                applying = false
+                            }
                         }
                     }
                 },
+                enabled = unapplied,
                 shape = btnShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = style.pillActiveBg,
                     contentColor = style.pillActiveText,
+                    disabledContainerColor = style.pillInactiveBg,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
+                border = if (unapplied) null else BorderStroke(1.2.dp, quietBorder),
                 modifier = Modifier
                     .weight(1.5f)
                     .heightIn(min = 48.dp),
@@ -377,42 +395,6 @@ fun StyleCustomizerScreen(
                     text = stringResource(R.string.customizer_apply),
                     style = AppType.button,
                 )
-            }
-        }
-    }
-}
-
-/** The Library's biggest books run to hundreds of hymns: three digits. */
-private const val PREVIEW_BOOK_SIZE = 999
-
-@Composable
-private fun LiveMiniPreviewCard(
-    previewSpec: AppStyleSpec,
-    overrides: UiVariantOverrides,
-    modifier: Modifier = Modifier,
-) {
-    val title = stringResource(R.string.customizer_example_hymn)
-    val hymn = remember(title) { HymnSummary("preview", "preview", 1, title, "") }
-    Column(modifier = modifier.fillMaxWidth()) {
-        // Sentence case in strings.xml, capitals on screen, the word for TalkBack (like GroupHeader).
-        val previewLabel = stringResource(R.string.customizer_preview)
-        Text(
-            text = previewLabel.uppercase(),
-            style = AppType.caps,
-            color = previewSpec.colors.primary,
-            modifier = Modifier
-                .padding(start = 2.dp, bottom = 5.dp)
-                .semantics { contentDescription = previewLabel },
-        )
-        CompositionLocalProvider(
-            LocalAppStyle provides previewSpec,
-            LocalUiVariants provides overrides,
-            LocalAppIcons provides appIconSetFor(overrides.iconPack),
-        ) {
-            MaterialTheme(colorScheme = previewSpec.colors, typography = MaterialTheme.typography) {
-                // The number column the Library gives a book of hundreds of hymns.
-                val numberWidth = rememberHymnNumberWidth(PREVIEW_BOOK_SIZE)
-                HymnPanelRow(hymn = hymn, position = PanelPosition.ONLY, numberWidth = numberWidth, onClick = null)
             }
         }
     }
