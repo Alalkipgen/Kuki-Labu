@@ -57,15 +57,23 @@ fun AppStyleSpec.sheetControlFill(): Color =
     if (brutalShadow != null) cardBg
     else MaterialTheme.colorScheme.onSurface.copy(alpha = if (isDark) 0.09f else 0.06f)
 
+/** The chosen sheet control's fill: the accent; Neo-Brutal its yellow (the dock's chosen tab). */
+val AppStyleSpec.sheetChosenFill: Color
+    get() = if (brutalShadow != null) navActiveBg else pillActiveBg
+
+/** The label on [sheetChosenFill]. */
+val AppStyleSpec.sheetChosenText: Color
+    get() = if (brutalShadow != null) navActiveTint else pillActiveText
+
 /**
- * A sheet control's surface in [shape]: the accent fill with a soft
+ * A sheet control's surface in [shape]: [sheetChosenFill] with a soft
  * accent glow when [chosen] (Neo-Brutal: its hard shadow), else
  * [sheetControlFill]; Neo-Brutal draws its ink rim on both.
  */
 @Composable
 fun Modifier.sheetControlSurface(style: AppStyleSpec, shape: Shape, chosen: Boolean): Modifier {
     val hardShadow = style.brutalShadow
-    val fill = if (chosen) style.pillActiveBg else style.sheetControlFill()
+    val fill = if (chosen) style.sheetChosenFill else style.sheetControlFill()
     return this
         .then(
             when {

@@ -97,7 +97,8 @@ import com.kukilabu.ui.theme.shapes
  * even-width digits, SemiBold when chosen; as Pills 6 dp apart, each
  * in the theme's text colour at 6 % (9 % on dark) and the chosen one
  * in the accent with a soft glow, as Bar one such track; Neo-Brutal
- * keeps its white, its ink rim and its hard shadow. It follows Bar /
+ * keeps its white, its ink rim and its hard shadow, the chosen one
+ * in its yellow. It follows Bar /
  * Pills like [large].
  *
  * [position] (a pager's page plus its offset fraction) slides the
@@ -129,6 +130,9 @@ fun <T> StyledSegmentedTrack(
     val sliding = position != null && !pills
     val trackShape = style.shapes.track()
     val itemShape = style.shapes.segment()
+    // A sheet's chosen option: Neo-Brutal's yellow rather than its ink (D-162).
+    val activeFill = if (sheet) style.sheetChosenFill else style.pillActiveBg
+    val activeText = if (sheet) style.sheetChosenText else style.pillActiveText
     val verticalPad = when {
         tall -> 7.dp
         compact -> 3.5.dp
@@ -217,7 +221,7 @@ fun <T> StyledSegmentedTrack(
                         },
                     )
                     .then(
-                        if (sliding) Modifier.slidingFill(position, offsets, widthsPx, itemShape, style.pillActiveBg)
+                        if (sliding) Modifier.slidingFill(position, offsets, widthsPx, itemShape, activeFill)
                         else Modifier,
                     ),
                 content = {
@@ -240,7 +244,7 @@ fun <T> StyledSegmentedTrack(
                                 )
                                 .clip(if (pills) trackShape else itemShape)
                                 .background(
-                                    if (isSelected && !sliding && !(sheet && pills)) style.pillActiveBg else Color.Transparent,
+                                    if (isSelected && !sliding && !(sheet && pills)) activeFill else Color.Transparent,
                                 )
                                 .then(if (dotColor != null) Modifier.segmentDot(dotColor, labelBox) else Modifier)
                                 .selectable(
@@ -278,7 +282,7 @@ fun <T> StyledSegmentedTrack(
                                     // even-width (D-162).
                                     fontWeight = if (sheet && isSelected) FontWeight.SemiBold else FontWeight.Medium,
                                     color = when {
-                                        isSelected -> style.pillActiveText
+                                        isSelected -> activeText
                                         sheet -> MaterialTheme.colorScheme.onSurface
                                         else -> style.pillInactiveText
                                     },

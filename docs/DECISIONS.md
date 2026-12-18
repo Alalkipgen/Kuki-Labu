@@ -2856,8 +2856,10 @@ docs/PLAN.md §2.
   row (icon tile · label · ›) under a divider; Reset to m:ss is a quiet
   centred text button; the Look card's header and theme tiles share
   the choices' tile (accent tint and 2 dp rim when chosen). Neo-Brutal
-  keeps its white cards, 2 dp ink rims and hard shadows, the chosen
-  option in its own ink colours rather than the sample's yellow fill.
+  keeps its white controls, 2 dp ink rims and hard shadows, the chosen
+  option in its yellow (the dock's chosen tab) with ink text. Linear
+  and E-Ink stay round: their shape in the table is round, not the
+  sample's 10 dp.
   The segmented choices take a `sheet` size in `StyledSegmentedTrack`
   (40 dp pills 6 dp apart, or a 36 dp bar, following Book bar design),
   used by Line spacing and Start delay here and by Settings › Text &
