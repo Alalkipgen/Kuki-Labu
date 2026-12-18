@@ -34,6 +34,7 @@ class AppTextScaleCapTest {
     fun smallerAndStandardSizesAlwaysApply() {
         assertEquals(0.9f, cappedAppTextScale(2f, 0.9f), DELTA)
         assertEquals(0.9f, cappedAppTextScale(1f, 0.9f), DELTA)
+        assertEquals(0.8f, cappedAppTextScale(2f, 0.8f), DELTA)
         assertEquals(1f, cappedAppTextScale(2f, 1f), DELTA)
     }
 

@@ -211,9 +211,11 @@ internal fun TextSpacingSheet(
 }
 
 /**
- * Settings › App text size: 90 %, 100 %, 115 % or 130 % of the phone's
- * font size for menus, lists, buttons and titles, applied at once (this
- * sheet grows with it). The lyrics keep their Text & spacing size.
+ * Settings › App text size: 80 %, 90 %, 100 %, 115 % or 130 % of the
+ * phone's font size for menus, lists, buttons and titles, applied at
+ * once (this sheet grows with it). The lyrics keep their Text & spacing
+ * size. When the five do not fit in one row (a very large phone font
+ * size), the numbers drop their % sign; TalkBack still says it (D-163).
  */
 @Composable
 internal fun AppTextSizeSheet(
@@ -232,6 +234,7 @@ internal fun AppTextSizeSheet(
                 options = UserSettings.APP_TEXT_SCALES,
                 selected = percent,
                 labelOf = { stringResource(R.string.settings_app_text_size_value, it) },
+                shortLabelOf = { it.toString() },
                 onSelect = onSelect,
                 sheet = true,
             )

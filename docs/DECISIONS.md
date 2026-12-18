@@ -2867,3 +2867,40 @@ docs/PLAN.md §2.
   Minor; Customize's tabs keep their size. The Customizer's header
   cards keep their own look. Test: `ReadingSheetCardsTest` (small /
   big A, no A− / A+, the Edit chords row, the saved steps).
+- **D-163 (2026-12-18)** Show chips solid when on, the Text card's
+  value the size alone, App text size from 80 %, and Customize's picks
+  working after Apply. Owner's approved sample.
+  (1) The Aa sheet's Sol-fa · Chords · G · Full chorus chips are their
+  label only: on, the sheet's chosen fill with its glow, exactly like
+  Start delay's chosen Off (`sheetControlSurface`; Neo-Brutal: its
+  yellow and hard shadow), off, the quiet fill; no ✓ and no icon in
+  either state, so a chip never changes width when tapped (a hidden
+  SemiBold copy of the label holds the width). Several chips may be on
+  at once; the fill means "on", TalkBack still says checked / not
+  checked. This replaces D-162's accent tint with a ✓, and its
+  `sheetToggleSurface` goes.
+  (2) App text size gains 80 %: 80 · 90 · 100 (default) · 115 · 130,
+  in the same sheet and the same saved setting; sizes below 100 %
+  always apply (D-120). When the five do not fit in one row (a very
+  large phone font size at 130 %), the numbers drop their % sign, the
+  chosen one first keeping it (the bar's usual short names, D-74);
+  TalkBack still says the percent. At 80 % small captions draw about
+  11 sp.
+  (3) The Text card's badge reads "19 sp" only — Tight · Normal ·
+  Relaxed under it already says the spacing — and sits at the card's
+  end like Auto-scroll's 0:30 (one header part, so they line up).
+  Settings › Text & spacing keeps "19 sp · 1.5×".
+  (4) After Apply the next pick did nothing until Customize was left
+  and opened again. The draft was kept with the saved choices as its
+  key, so the save that Apply made threw it away and started a new
+  one, while the tiles kept writing into the old one, which nothing
+  drew. Now there is one draft for the whole visit; when the saved
+  choices change (Apply, a restore) they are copied into it — unless
+  it holds picks not yet applied, which stay — and unapplied picks
+  still survive a rotation.
+  Tests: `ReadingSheetCardsTest` (the badge "19 sp" with no "1.5×", a
+  chip keeping its width when turned on), `AppTextScaleSettingTest`
+  and `AppTextScaleCapTest` (80 %), and
+  `SettingsScreenTest.customizerPicksAfterApplyKeepWorking` (pick →
+  Apply → pick another → enabled → saved, five rounds on the Surface
+  and Sliders tabs, still on Customize).

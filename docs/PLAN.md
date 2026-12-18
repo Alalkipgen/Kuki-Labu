@@ -416,7 +416,7 @@ theme preset changes, and Reset clears them. One branch per option.
 
 - [x] Hymn lists as one panel or separate cards (Customizer › Sliders)
 - [x] Book bar as one bar or pills, 48 dp or a compact 40 dp (Customizer › Sliders)
-- [x] App text size 90–130 % in Settings › Reading, the lyrics keeping their own size
+- [x] App text size 80–130 % in Settings › Reading, the lyrics keeping their own size
 
 ### Phase 3 — Owner requests: sheets, sync, Customize, chords, dock
 
@@ -436,6 +436,7 @@ stacked in this order.
 
 - [x] Customize: no Preview / example hymn; Apply quiet until a change, saves and stays
 - [x] Aa sheet: one set of controls in the theme's shapes (40 dp, tints, quiet Reset); every sheet's choices (App text size, Line spacing, Start delay, Major / Minor) follow
+- [x] Show chips solid when on (no ✓); Text badge "19 sp" only; App text size 80 %; Customize picks work after Apply (D-163)
 
 ### Phase 3 — Production audit
 
