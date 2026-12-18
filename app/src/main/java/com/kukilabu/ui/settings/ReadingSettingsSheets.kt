@@ -187,7 +187,7 @@ internal fun TextSpacingSheet(
                 selected = step,
                 labelOf = { lineSpacingLabel(it) },
                 onSelect = onLineStep,
-                large = true,
+                sheet = true,
             )
 
             SheetCaption(
@@ -233,7 +233,7 @@ internal fun AppTextSizeSheet(
                 selected = percent,
                 labelOf = { stringResource(R.string.settings_app_text_size_value, it) },
                 onSelect = onSelect,
-                large = true,
+                sheet = true,
             )
             SheetCaption(
                 text = stringResource(R.string.settings_app_text_size_caption),
@@ -365,7 +365,7 @@ internal fun AutoScrollSheet(
                 selected = delaySec,
                 labelOf = { delayLabel(it) },
                 onSelect = onDelay,
-                large = true,
+                sheet = true,
             )
             SheetCaption(
                 stringResource(R.string.settings_delay_caption),
