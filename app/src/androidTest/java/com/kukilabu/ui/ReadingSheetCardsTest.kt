@@ -28,8 +28,9 @@ import org.junit.runner.RunWith
 
 /**
  * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): a small
- * and a big A for the text size (no A− / A+), the line-spacing words,
- * the Show chips, an Edit chords row, and the Start delay with its own
+ * and a big A for the text size (no A− / A+) with the size alone as the
+ * card's value, the line-spacing words, the Show chips (label only), an
+ * Edit chords row, and the Start delay with its own
  * heading inside the Auto-scroll card, above Reset.
  */
 @RunWith(AndroidJUnit4::class)
@@ -82,7 +83,9 @@ class ReadingSheetCardsTest {
         }
         composeRule.onNode(isHeading() and hasText("Text")).performScrollTo()
         composeRule.onNode(isSelectable() and hasText("Normal")).assertIsSelected()
-        composeRule.onNodeWithText("19 sp · 1.5×").assertExists()
+        // The size alone: the spacing words below already say it (D-163).
+        composeRule.onNodeWithText("19 sp").assertExists()
+        composeRule.onNodeWithText("1.5×", substring = true).assertDoesNotExist()
         // Small A and big A, not the old A− / A+ marks (D-162).
         composeRule.onNode(hasContentDescription("Smaller text")).assertExists()
         composeRule.onNodeWithText("A−").assertDoesNotExist()
@@ -106,9 +109,12 @@ class ReadingSheetCardsTest {
         composeRule.waitForIdle()
         assertEquals(2, savedLineStep)
 
+        // A chip is its label only, so it keeps its width when tapped (D-163).
+        val chorusWidth = composeRule.onNodeWithText("Full chorus").fetchSemanticsNode().size.width
         composeRule.onNodeWithText("Full chorus").assertIsOff().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Full chorus").assertIsOn()
+        assertEquals(chorusWidth, composeRule.onNodeWithText("Full chorus").fetchSemanticsNode().size.width)
         assertEquals(true, settings.repeatChorusFull)
         composeRule.onNodeWithText("Chords · G").assertIsOff()
         composeRule.onNodeWithText("Sol-fa").assertIsOn()

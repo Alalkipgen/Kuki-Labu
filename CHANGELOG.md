@@ -43,10 +43,10 @@ workflow refuses any other top section.
   per book, with segments 48 dp (as before) or a compact 40 dp. Both
   stay when you switch theme presets.
 - **App text size:** Settings › Reading › App text size makes menus,
-  lists, buttons and titles 90 %, 100 % (as before), 115 % or 130 % of
-  your phone's font size, up to twice the standard size in all (a phone
-  already at 200 % keeps its own size). The lyrics keep their Text &
-  spacing size.
+  lists, buttons and titles 80 %, 90 %, 100 % (as before), 115 % or
+  130 % of your phone's font size, up to twice the standard size in all
+  (a phone already at 200 % keeps its own size). The lyrics keep their
+  Text & spacing size.
 
 ### Fixed
 - **Chords over the lyrics:** each chord now sits right over its word,

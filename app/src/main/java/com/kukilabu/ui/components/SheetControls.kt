@@ -25,7 +25,8 @@ import com.kukilabu.ui.theme.AppType
  * buttons, chips, choices and tiles, and every sheet's segmented
  * choices (App text size, Line spacing, Start delay, Major / Minor).
  * One height, one label size, the theme's own shapes, and calm fills:
- * the accent fill marks the one chosen option only.
+ * the accent fill marks only the chosen option and a Show chip that is
+ * on (D-163).
  */
 
 /**
@@ -95,28 +96,6 @@ fun Modifier.sheetControlSurface(style: AppStyleSpec, shape: Shape, chosen: Bool
         .clip(shape)
         .background(fill)
         .then(if (hardShadow != null) Modifier.border(BrutalRim, style.cardBorder, shape) else Modifier)
-}
-
-/**
- * An on / off control's surface (a Show chip): on, the accent at 13 %
- * with a fine accent rim; off, [sheetControlFill]. Neo-Brutal: its
- * white card and ink rim, the accent tint added when on.
- */
-@Composable
-fun Modifier.sheetToggleSurface(style: AppStyleSpec, shape: Shape, on: Boolean): Modifier {
-    val accent = MaterialTheme.colorScheme.primary
-    val brutal = style.brutalShadow != null
-    return this
-        .clip(shape)
-        .then(if (brutal) Modifier.background(style.cardBg) else Modifier)
-        .background(if (on) accent.copy(alpha = 0.13f) else if (brutal) Color.Transparent else style.sheetControlFill())
-        .then(
-            when {
-                brutal -> Modifier.border(BrutalRim, style.cardBorder, shape)
-                on -> Modifier.border(1.dp, accent.copy(alpha = 0.32f), shape)
-                else -> Modifier
-            },
-        )
 }
 
 /**

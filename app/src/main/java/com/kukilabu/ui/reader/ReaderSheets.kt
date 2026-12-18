@@ -94,10 +94,10 @@ import com.kukilabu.ui.theme.Symbols
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import com.kukilabu.ui.components.SheetControlHeight
+import com.kukilabu.ui.components.sheetChosenText
 import com.kukilabu.ui.components.sheetControlLabel
 import com.kukilabu.ui.components.sheetControlSurface
 import com.kukilabu.ui.components.sheetTileSurface
-import com.kukilabu.ui.components.sheetToggleSurface
 
 private val BackgroundNames = listOf(
     R.string.background_auto,
@@ -230,8 +230,7 @@ internal fun ReadingSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val textSizeLabel = stringResource(R.string.settings_text_size)
-            val spacingValue = stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(ReaderLineHeights[lineStep]))
-            SheetCard(Symbols.FormatSize, stringResource(R.string.reader_card_text), stringResource(R.string.reader_card_text_value, sizeDraft, spacingValue)) {
+            SheetCard(Symbols.FormatSize, stringResource(R.string.reader_card_text), stringResource(R.string.settings_text_size_value, sizeDraft)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -281,13 +280,11 @@ internal fun ReadingSheet(
             }
 
             SheetCard(Symbols.Tune, stringResource(R.string.reader_card_show), value = null) {
-                val icons = LocalAppIcons.current
                 // Each chip is 40 dp inside a 48 dp touch, so wrapped rows sit 8 dp apart.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChipToggle(icons.musicNote, stringResource(R.string.reader_chip_solfa), settings.showSolfa, onShowSolfa)
+                    FilterChipToggle(stringResource(R.string.reader_chip_solfa), settings.showSolfa, onShowSolfa)
                     if (hasChords) {
                         FilterChipToggle(
-                            Symbols.Piano,
                             if (chordKey != null) {
                                 stringResource(R.string.reader_chip_chords_key, ChordPalette.display(chordKey))
                             } else {
@@ -297,7 +294,7 @@ internal fun ReadingSheet(
                             onShowChords,
                         )
                     }
-                    FilterChipToggle(Symbols.Repeat, stringResource(R.string.reader_chip_full_chorus), settings.repeatChorusFull, onRepeatChorus)
+                    FilterChipToggle(stringResource(R.string.reader_chip_full_chorus), settings.repeatChorusFull, onRepeatChorus)
                 }
                 Spacer(Modifier.height(10.dp))
                 SheetCardDivider()
@@ -488,24 +485,22 @@ private fun QuietTextButton(icon: ImageVector, text: String, modifier: Modifier 
 
 /**
  * An on / off chip (Sol-fa, Chords, Full chorus), 40 dp in the theme's
- * shape: on, the accent tint with a ✓ and an accent label; off, the
- * quiet fill with its own icon. The accent fill stays for the one
- * chosen option of a choice, so a chip that is on never competes with
- * it (D-162).
+ * shape, its label only: on, the sheet's chosen fill with its soft glow,
+ * just like Start delay's chosen option (Neo-Brutal: its yellow and hard
+ * shadow); off, the quiet fill. No ✓ and no icon, so a chip keeps its
+ * width when tapped (D-163).
  */
 @Composable
-private fun FilterChipToggle(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun FilterChipToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     val style = LocalAppStyle.current
     val haptics = rememberAppHaptics()
     val shape = style.shapes.track()
-    val primary = MaterialTheme.colorScheme.primary
-    val ink = if (checked) primary else MaterialTheme.colorScheme.onSurface
-    Row(
+    Box(
         modifier = Modifier
             .heightIn(min = 48.dp)
             .padding(vertical = 4.dp)
             .heightIn(min = SheetControlHeight)
-            .sheetToggleSurface(style, shape, on = checked)
+            .sheetControlSurface(style, shape, chosen = checked)
             .toggleable(
                 value = checked,
                 role = Role.Checkbox,
@@ -514,17 +509,24 @@ private fun FilterChipToggle(icon: ImageVector, label: String, checked: Boolean,
                     onChange(on)
                 },
             )
-            .padding(start = 11.dp, end = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            if (checked) Symbols.Check else icon,
-            contentDescription = null,
-            tint = if (checked) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(18.dp),
+        // The label is SemiBold when on; a hidden SemiBold copy holds
+        // that width, so the chip never shifts when tapped.
+        Text(
+            label,
+            style = sheetControlLabel(chosen = true),
+            color = Color.Transparent,
+            maxLines = 1,
+            modifier = Modifier.clearAndSetSemantics {},
         )
-        Spacer(Modifier.width(7.dp))
-        Text(label, style = sheetControlLabel(chosen = checked), color = ink, maxLines = 1)
+        Text(
+            label,
+            style = sheetControlLabel(chosen = checked),
+            color = if (checked) style.sheetChosenText else MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
     }
 }
 
@@ -700,7 +702,7 @@ private fun OpenRow(icon: ImageVector, label: String, onClick: () -> Unit) {
 }
 
 /**
- * A card's current value ("15 sp · 1.5×", "0:30") in a small accent
+ * A card's current value ("15 sp", "0:30") in a small accent
  * badge: 26 dp, 13 sp SemiBold with even-width digits, so it reads as a
  * value, not as a control; the theme's value-pill shape.
  */
