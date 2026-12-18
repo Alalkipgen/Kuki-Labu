@@ -2770,3 +2770,15 @@ docs/PLAN.md §2.
   clock. Tests: `AccountCardTest` (the row opens, shows no sign-in and a
   "Synced just now" badge once signed in; Sign out and Delete cloud
   backup are buttons in the sheet).
+- **D-158 (2026-12-18)** Customize's preview loses its mini book bar,
+  and the Lyrics and Slider tiles their ✓. The owner found the book bar
+  over the example hymn (D-155) more noise than help — the Library shows
+  the real one — so the preview is the example hymn's row alone, and the
+  "customizer_preview_books" names go. On the Lyrics tab (top-bar
+  number, player dock style, Next / Previous, Play / Pause / Stop, the
+  lyrics page layouts) and the Slider bar style tiles, the small ✓ next
+  to the chosen label is gone: the accent outline, the tinted fill and
+  the accent label already mark it, and TalkBack still hears "selected".
+  Accent colour, the nav dock and the badge keep theirs. "Lyrics page
+  layout (10 designs)" is now just "Lyrics page layout", like the other
+  card titles.
