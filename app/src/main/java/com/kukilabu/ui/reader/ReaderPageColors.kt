@@ -2,7 +2,7 @@ package com.kukilabu.ui.reader
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.ui.theme.contrastRatio
 
@@ -36,6 +36,9 @@ internal object ReaderPageColors {
 /** Subtle chorus band that stays on the selected page tint, rather than a theme's unrelated surface. */
 internal fun readerTintChorusFill(accent: Color, night: Boolean): Color =
     accent.copy(alpha = if (night) 0.08f else 0.06f)
+
+/** The default layout's Band chorus on [page]: the same light accent tint, a little stronger on a dark page. */
+internal fun bandChorusFill(accent: Color, page: Color): Color = readerTintChorusFill(accent, page.luminance() < 0.5f)
 
 /** The Manuscript layout's paper and the Stage and Spotify layouts' darkest page. */
 internal val ManuscriptPaper = Color(0xFFFAF3E3)
@@ -72,25 +75,6 @@ internal fun accentOnOwnTint(accent: Color, alpha: Float, backdrop: Color, fallb
  */
 internal fun accentOnPage(accent: Color, backdrops: List<Color>, text: Color): Color =
     accentOnOwnTint(accent, 0f, backdrops, text).second
-
-/** The Indent chorus's lines: the lyric text mixed this far toward the accent. */
-internal const val CHORUS_INK_MIX = 0.5f
-
-/**
- * The Indent chorus's lines on [page]: [text] mixed [CHORUS_INK_MIX] toward
- * [accent], or less while the mix falls under 7:1 (or under the plain
- * text's own contrast, where that is lower).
- */
-internal fun chorusIndentInk(text: Color, accent: Color, page: Color): Color {
-    val floor = minOf(7f, contrastRatio(text, page))
-    var mix = CHORUS_INK_MIX
-    while (mix > 0f) {
-        val ink = lerp(text, accent, mix)
-        if (contrastRatio(ink, page) >= floor) return ink
-        mix -= 0.05f
-    }
-    return text
-}
 
 /**
  * A verse number's badge in the layouts other than the default: the
