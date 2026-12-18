@@ -43,7 +43,7 @@ ICONS = [
     ("settings_heart", 0, 0), ("settings_heart", 1, 0), ("share", 0, 0), ("skip_next", 1, 0),
     ("skip_previous", 1, 0), ("star", 0, 0), ("star", 1, 0), ("stay_current_portrait", 0, 0),
     ("stop", 1, 0), ("swap_vert", 0, 0), ("sync", 0, 0), ("system_update", 0, 0), ("tag", 0, 0), ("timer", 0, 0),
-    ("travel_explore", 0, 0), ("travel_explore", 1, 0), ("tune", 0, 0), ("tune", 1, 0), ("upload", 1, 0),
+    ("touch_app", 0, 0), ("travel_explore", 0, 0), ("travel_explore", 1, 0), ("tune", 0, 0), ("tune", 1, 0), ("upload", 1, 0),
     ("verified_user", 0, 0), ("vibration", 0, 0), ("volunteer_activism", 0, 0),
     ("volunteer_activism", 1, 0), ("warning", 0, 0),
 ]
