@@ -409,6 +409,7 @@ fun SettingsScreen(
             onKeepScreenOn = { on -> container.write { store.setKeepScreenOn(on) } },
             onShowSolfa = { on -> container.write { store.setShowSolfa(on) } },
             onShowChords = { on -> container.write { store.setShowChords(on) } },
+            onFullChorus = { on -> container.write { store.setRepeatChorusFull(on) } },
             onShowHymnOfDay = { on -> container.write { store.updateVariantOverrides { it.copy(showHymnOfDay = on) } } },
             onShowContinueCard = { on -> container.write { store.updateVariantOverrides { it.copy(showContinueCard = on) } } },
             onDismiss = dismiss,

@@ -432,17 +432,17 @@ private fun SurfaceTabContent(
     // 1. Card Architecture (7 Dramatic Designs with Visual Mini-Samples)
     CustomizerCard(
         title = stringResource(R.string.customizer_card_architecture),
-        presetChoice = PresetChoice(overrides.cardStyle == null, PresetDefaults.cardStyle(draftSpec)?.label) {
-            onUpdate { it.copy(cardStyle = null) }
-        },
+        presetChoice = PresetChoice(overrides.cardStyle == null) { onUpdate { it.copy(cardStyle = null) } },
     ) {
+        // On the preset's own choice, its tile shows as chosen.
+        val shownCardStyle = overrides.cardStyle ?: PresetDefaults.cardStyle(draftSpec)
         CardStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 pair.forEach { option ->
-                    val selected = overrides.cardStyle == option
+                    val selected = shownCardStyle == option
                     val sampleSpec = remember(baseSpec, overrides, option) {
                         baseSpec.applyVariantOverrides(overrides.copy(cardStyle = option))
                     }
@@ -556,12 +556,9 @@ private fun SurfaceTabContent(
     // 2. Corner Radius
     CustomizerCard(
         title = stringResource(R.string.customizer_corner_radius),
-        presetChoice = PresetChoice(
-            overrides.cornerRadius == null,
-            PresetDefaults.cornerRadius(draftSpec)?.label
-                ?: stringResource(R.string.customizer_size_value, PresetDefaults.formatDp(draftSpec.cardRadius)),
-        ) { onUpdate { it.copy(cornerRadius = null) } },
+        presetChoice = PresetChoice(overrides.cornerRadius == null) { onUpdate { it.copy(cornerRadius = null) } },
     ) {
+        val shownCorner = overrides.cornerRadius ?: PresetDefaults.cornerRadius(draftSpec)
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -569,7 +566,7 @@ private fun SurfaceTabContent(
             maxItemsInEachRow = if (customizerColumns() == 1) 1 else 3,
         ) {
             CornerRadiusVariant.entries.forEach { corner ->
-                val selected = overrides.cornerRadius == corner
+                val selected = shownCorner == corner
                 val outerShape = styleCardShape(style, 14.dp)
                 val demoShape = RoundedCornerShape(corner.radiusDp.dp)
                 Surface(
@@ -629,11 +626,8 @@ private fun SurfaceTabContent(
     // 2b. Card Border Weight (Borderless | Hairline | Bold Frame)
     CustomizerCard(
         title = stringResource(R.string.customizer_card_border_weight),
-        presetChoice = PresetChoice(overrides.cardBorderWeight == null, showNote = false) {
-            onUpdate { it.copy(cardBorderWeight = null) }
-        },
+        presetChoice = PresetChoice(overrides.cardBorderWeight == null) { onUpdate { it.copy(cardBorderWeight = null) } },
     ) {
-        // On the preset's own weight, its tile shows as chosen.
         val shownWeight = overrides.cardBorderWeight ?: PresetDefaults.borderWeight(draftSpec)
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -746,17 +740,16 @@ private fun SurfaceTabContent(
     val swatchRing = style.visibleBoundaryColor(preferred = MaterialTheme.colorScheme.outlineVariant)
     CustomizerCard(
         title = stringResource(R.string.customizer_accent_color),
-        presetChoice = PresetChoice(overrides.accentColor == null, PresetDefaults.accent(draftSpec)?.label) {
-            onUpdate { it.copy(accentColor = null) }
-        },
+        presetChoice = PresetChoice(overrides.accentColor == null) { onUpdate { it.copy(accentColor = null) } },
     ) {
+        val shownAccent = overrides.accentColor ?: PresetDefaults.accent(draftSpec)
         AccentColorVariant.entries.chunked(if (customizerColumns() == 1) 1 else 3).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 row.forEach { swatch ->
-                    val selected = overrides.accentColor == swatch
+                    val selected = shownAccent == swatch
                     val color = Color(swatch.hexArgb)
                     val checkTint = if (contrastRatio(Color.Black, color) >= contrastRatio(Color.White, color)) Color.Black else Color.White
                     Column(
@@ -993,17 +986,16 @@ private fun SlidersAndLayoutTabContent(
     // 3. Navigation Dock
     CustomizerCard(
         title = stringResource(R.string.customizer_navigation_dock),
-        presetChoice = PresetChoice(overrides.dockStyle == null, PresetDefaults.dockStyle(draftSpec)?.label) {
-            onUpdate { it.copy(dockStyle = null) }
-        },
+        presetChoice = PresetChoice(overrides.dockStyle == null) { onUpdate { it.copy(dockStyle = null) } },
     ) {
+        val shownDock = overrides.dockStyle ?: PresetDefaults.dockStyle(draftSpec)
         DockStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 pair.forEach { dock ->
-                    val selected = overrides.dockStyle == dock
+                    val selected = shownDock == dock
                     val shape = styleCardShape(style, 14.dp)
                     Surface(
                         modifier = Modifier
@@ -1137,9 +1129,7 @@ private fun IconsTabContent(
     CustomizerCard(
         title = stringResource(R.string.customizer_number_badge_style),
         // Without a chosen badge, hymn lists show the plain number.
-        presetChoice = PresetChoice(overrides.badgeStyle == null, showNote = false) {
-            onUpdate { it.copy(badgeStyle = null) }
-        },
+        presetChoice = PresetChoice(overrides.badgeStyle == null) { onUpdate { it.copy(badgeStyle = null) } },
     ) {
         BadgeStyleOverride.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
@@ -1688,7 +1678,7 @@ private fun CustomizerCard(
                     .padding(14.dp)
                     .then(if (selectableGroup) Modifier.selectableGroup() else Modifier),
             ) {
-                // A flow, not a row: with large text the preset note moves
+                // A flow, not a row: with large text "Use preset default" moves
                 // under the title instead of squeezing it to a letter a line.
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
@@ -1715,47 +1705,32 @@ private fun CustomizerCard(
 
 /**
  * A choice that falls back to the preset's own when nothing is picked
- * ([usingPreset]); [presetValue] names that choice when an option matches it.
- * [showNote] = false leaves out the "Preset default" note.
+ * ([usingPreset]); [usePreset] goes back to it.
  */
-private class PresetChoice(
-    val usingPreset: Boolean,
-    val presetValue: String? = null,
-    val showNote: Boolean = true,
-    val usePreset: () -> Unit,
-)
+private class PresetChoice(val usingPreset: Boolean, val usePreset: () -> Unit)
 
 /**
- * The card's way back to the preset: a plain "Preset default · Soft"
- * (the preset's own choice, when an option matches it) while it is in
- * use, unless the card leaves it out, otherwise a "Use preset default"
- * button. The tiles below only select, like any radio group.
+ * The card's way back to the preset once something is picked: a "Use
+ * preset default" button. On the preset's own choice the card says
+ * nothing; its tile shows as chosen where one matches. The tiles only
+ * select, like any radio group.
  */
 @Composable
 private fun PresetChoiceAction(choice: PresetChoice) {
-    if (choice.usingPreset) {
-        if (!choice.showNote) return
+    if (choice.usingPreset) return
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .clickable(role = Role.Button, onClick = choice.usePreset)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
         Text(
-            text = choice.presetValue?.let { stringResource(R.string.customizer_preset_default_value, it) }
-                ?: stringResource(R.string.customizer_preset_default),
+            text = stringResource(R.string.customizer_use_preset_default),
             style = AppType.label,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = MaterialTheme.colorScheme.primary,
         )
-    } else {
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .clickable(role = Role.Button, onClick = choice.usePreset)
-                .heightIn(min = 48.dp)
-                .padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(R.string.customizer_use_preset_default),
-                style = AppType.label,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
     }
 }
 

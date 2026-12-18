@@ -27,9 +27,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Houbungla 2 repeats its chorus after every verse: the first is shown
- * in full, the repeats fold to a pill that opens (and folds again) in
- * place, and "Repeat chorus" shows every repeat in full. The
+ * Houbungla 2 repeats its chorus after every verse. With Full chorus
+ * off the first is shown in full and the repeats fold to a pill that
+ * opens (and folds again) in place; Full chorus (on by default) shows
+ * every repeat in full. The
  * lyrics end with the last verse, with no source line (D-56).
  */
 @RunWith(AndroidJUnit4::class)
@@ -60,7 +61,7 @@ class ReaderChorusTest {
 
     @Test
     fun repeatsFoldAndOpenInPlace() {
-        showHymn2(UserSettings(keepScreenOn = false))
+        showHymn2(UserSettings(keepScreenOn = false, repeatChorusFull = false))
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasContentDescription(FOLDED))
         // The dock floats over the lyrics, so keep the tap clear of it.
         composeRule.onAllNodesWithContentDescription(FOLDED).onFirst()

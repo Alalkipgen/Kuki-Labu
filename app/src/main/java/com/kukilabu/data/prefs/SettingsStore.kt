@@ -113,8 +113,8 @@ data class UserSettings(
     val showSolfa: Boolean = true,
     /** The lyrics page background: 0 follows the theme, 1..5 a fixed colour (see the reader's Aa sheet). */
     val readerBackground: Int = 0,
-    /** Every repeat of the chorus in full, instead of folded after the first. */
-    val repeatChorusFull: Boolean = false,
+    /** Every repeat of the chorus in full, instead of folded after the first. On by default. */
+    val repeatChorusFull: Boolean = true,
     /** Recent search queries, most recent first (domain/RecentSearches). */
     val recentSearches: List<String> = emptyList(),
     /** Default total duration (seconds) for Reader custom-time auto-scroll. */
@@ -129,8 +129,8 @@ data class UserSettings(
      * auto-scroll running (D-62). Opt-in.
      */
     val setlistAutoAdvance: Boolean = false,
-    /** Draw chord names above the lyrics of hymns that have chords (D-64). Off by default. */
-    val showChords: Boolean = false,
+    /** Draw chord names above the lyrics of hymns that have chords (D-64). On by default. */
+    val showChords: Boolean = true,
     /** User-created collections / mood tags. */
     val collections: List<SongCollection> = emptyList(),
     /** Layer 2: User-customized UI variant overrides layered on top of [uiStyle]. */
@@ -285,7 +285,7 @@ class SettingsStore(private val context: Context) {
             importedPackKey = p[Keys.packKey],
             showSolfa = p[Keys.showSolfa] ?: true,
             readerBackground = (p[Keys.readerBackground] ?: 0).coerceIn(0, MAX_READER_BACKGROUND),
-            repeatChorusFull = p[Keys.repeatChorusFull] ?: false,
+            repeatChorusFull = p[Keys.repeatChorusFull] ?: true,
             recentSearches = p[Keys.recentSearches]
                 ?.split('\n')
                 ?.filter { it.isNotBlank() }
@@ -297,7 +297,7 @@ class SettingsStore(private val context: Context) {
             autoScrollDelaySec = AutoScrollMath.clampDelaySec(p[Keys.autoScrollDelaySec] ?: 0),
             perSongAutoScrollSec = AutoScrollMath.parsePerSongDurations(p[Keys.perSongAutoScroll]),
             setlistAutoAdvance = p[Keys.setlistAutoAdvance] ?: false,
-            showChords = p[Keys.showChords] ?: false,
+            showChords = p[Keys.showChords] ?: true,
             collections = CollectionsCodec.parse(p[Keys.collections]),
             variantOverrides = VariantCodec.parseOverrides(p[Keys.variantOverrides]),
             savedCustomThemes = VariantCodec.parseSavedThemes(p[Keys.savedCustomThemes]),

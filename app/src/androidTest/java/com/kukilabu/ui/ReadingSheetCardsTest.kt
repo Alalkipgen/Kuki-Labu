@@ -122,12 +122,13 @@ class ReadingSheetCardsTest {
 
         // A chip is its label only, so it keeps its width when tapped (D-163).
         val chorusWidth = composeRule.onNodeWithText("Full chorus").fetchSemanticsNode().size.width
-        composeRule.onNodeWithText("Full chorus").assertIsOff().performSemanticsAction(SemanticsActions.OnClick)
+        // Full chorus and Chords are on by default.
+        composeRule.onNodeWithText("Full chorus").assertIsOn().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Full chorus").assertIsOn()
+        composeRule.onNodeWithText("Full chorus").assertIsOff()
         assertEquals(chorusWidth, composeRule.onNodeWithText("Full chorus").fetchSemanticsNode().size.width)
-        assertEquals(true, settings.repeatChorusFull)
-        composeRule.onNodeWithText("Chords · G").assertIsOff()
+        assertEquals(false, settings.repeatChorusFull)
+        composeRule.onNodeWithText("Chords · G").assertIsOn()
         composeRule.onNodeWithText("Sol-fa").assertIsOn()
 
         composeRule.onNode(isSelectable() and hasText("Off")).assertIsSelected()

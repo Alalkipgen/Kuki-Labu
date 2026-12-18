@@ -22,8 +22,9 @@ import com.kukilabu.ui.theme.AppType
 
 /*
  * The one set of controls inside a sheet (D-162): the Aa sheet's step
- * buttons, chips, choices and tiles, and every sheet's segmented
- * choices (App text size, Line spacing, Start delay, Major / Minor).
+ * buttons, chips, choices and tiles, Settings' App text size tiles,
+ * and every sheet's segmented choices (Line spacing, Start delay,
+ * Major / Minor).
  * One height, one label size, the theme's own shapes, and calm fills:
  * the accent fill marks only the chosen option and a Show chip that is
  * on (D-163).

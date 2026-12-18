@@ -515,7 +515,7 @@ class ScreenshotTour {
         scrollAndTap("Text & spacing")
         await(hasText("Line spacing"))
         shot("19a_settings_text_spacing_sheet")
-        scrollTo("Also on the lyrics page › Aa")
+        scrollTo("Relaxed")
         shot("19b_settings_text_spacing_sheet_end")
         tap(hasContentDescription("Type a size", substring = true))
         await(hasText("Custom size"))

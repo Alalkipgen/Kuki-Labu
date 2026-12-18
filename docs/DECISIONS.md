@@ -3027,3 +3027,37 @@ docs/PLAN.md §2.
   (Band default, saved "INDENT" reads as Band) and
   `ReadingSheetCardsTest` (Inline and Band selected by default, no
   "Default" pill).
+- **D-167 (2026-12-19)** Settings › Show & hide, App text size tiles
+  and a quieter Customize, after the owner's review of samples
+  (Show & hide B, App text size A).
+  (1) Settings › Reading's switches move into one **Show & hide ›**
+  row (an eye icon) that opens a sheet of two captioned cards:
+  LYRICS PAGE — Keep screen on, Show sol-fa, Show chords, Full chorus
+  (the Aa sheet's chip, now also here) — and HOME — Show Hymn of the
+  Day, Show Continue card (they were Customize › Surface's Home
+  sections card, which is gone). Each switch saves at once.
+  (2) **Defaults:** every switch is on but Show Hymn of the Day, so
+  Show chords (D-64) and Full chorus are now on by default. A
+  setting already saved keeps its value; Reset to default puts the
+  new defaults back.
+  (3) **App text size** is five tiles side by side, each an "Aa" drawn
+  at a fixed size (15–29 dp, so it shows the steps whatever the text
+  size) over its number; the chosen tile has the accent rim and tint
+  of the sheets' picture tiles, Neo-Brutal its yellow. When the
+  numbers do not fit they drop their % sign (TalkBack still says it),
+  and on a phone too narrow even for that they shrink.
+  (4) The captions under Text & spacing ("Also on the lyrics page ›
+  Aa") and App text size are gone.
+  (5) **Customize:** no card has a caption under its title (Card
+  border weight, List density, Hymn list, Book bar design, Number
+  badge style) or a "Preset default · …" note. A card on its preset
+  shows the preset's own option as the chosen tile (Number badge
+  style: none, a plain number); when the preset's value is not one of
+  the tiles (Liquid Glass's border weight, some corner radii and
+  accents), none is chosen. "Use preset default" still shows by the
+  title once the card is changed.
+  Tests: `ShowHideDefaultsTest` (the defaults), `SettingsScreenTest`
+  (Show & hide order, groups and saving; App text size tile saves;
+  the preset's tile chosen with no note), `ReadingSheetCardsTest`
+  (Full chorus and Chords on by default), `ReaderChorusTest` (folding
+  with Full chorus off), `PresetDefaultsTest`.
