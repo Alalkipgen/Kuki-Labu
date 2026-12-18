@@ -427,7 +427,7 @@ stacked in this order.
 - [x] Sync with Google as one Settings row and a sheet; backup icons Save ↓ / Restore ↑
 - [x] Customize: no mini book bar in the preview, no ✓ on the Lyrics and Slider tiles
 - [x] Chord editor: Delete in place of the Edit pill; chord sheet Major / Minor → Key → In this key → Add, saved with OK
-- [ ] Auto-scroll dock: progress line on top; − / + or skip icons (Customize › Lyrics)
+- [x] Auto-scroll dock: progress line on top; − / + or skip icons (Customize › Lyrics)
 
 ### Phase 3 — Production audit
 

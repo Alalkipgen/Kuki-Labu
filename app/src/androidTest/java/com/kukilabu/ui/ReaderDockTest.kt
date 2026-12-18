@@ -26,6 +26,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.AutoScrollButtons
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.NavButtonStyle
 import com.kukilabu.domain.PlayButtonStyle
@@ -51,7 +52,8 @@ import org.junit.runner.RunWith
  * run opens the next hymn, and the run starts there after the countdown.
  * Every Next / Previous and Play / Pause / Stop style keeps the buttons'
  * sizes, their dimmed state and their taps, and every dock style its
- * buttons; Split 3-Pod's pods are one height.
+ * buttons; Split 3-Pod's pods are one height. Skip icons put replay 10
+ * and forward 10 beside ❚❚ for the same − and + jobs.
  */
 @RunWith(AndroidJUnit4::class)
 class ReaderDockTest {
@@ -164,7 +166,7 @@ class ReaderDockTest {
         var play by mutableStateOf(PlayButtonStyle.SPOTIFY_CIRCLE)
         var stops = 0
         var nexts = 0
-        showPausedDock(nav = { nav }, play = { play }, onNext = { nexts++ }, onStop = { stops++ })
+        showDock(nav = { nav }, play = { play }, onNext = { nexts++ }, onStop = { stops++ })
         for (n in NavButtonStyle.entries) for (p in PlayButtonStyle.entries) {
             nav = n
             play = p
@@ -184,7 +186,7 @@ class ReaderDockTest {
     @Test
     fun connectedJoinsPreviousPlayAndNext() {
         var nav by mutableStateOf(NavButtonStyle.ACCENT_RING)
-        showPausedDock(nav = { nav }, width = { ORDINARY_SCREEN })
+        showDock(nav = { nav }, width = { ORDINARY_SCREEN })
         fun gaps(): Pair<Float, Float> {
             val prev = composeRule.onNodeWithContentDescription(PREV_NONE).fetchSemanticsNode().boundsInRoot
             val play = composeRule.onNodeWithContentDescription(RESUME).fetchSemanticsNode().boundsInRoot
@@ -207,7 +209,7 @@ class ReaderDockTest {
     fun everyDockStyleKeepsItsButtonsAndSplitPodsAreOneHeight() {
         var dock by mutableStateOf(LyricsPlayerDockStyle.FLOATING_GLASS)
         var width by mutableStateOf(NARROW_SCREEN)
-        showPausedDock(dock = { dock }, width = { width })
+        showDock(dock = { dock }, width = { width })
         // A 320 dp screen (Android's narrowest phone) shrinks the pods, never the buttons.
         for ((screen, podDp) in listOf(NARROW_SCREEN to 58.dp, ORDINARY_SCREEN to 64.dp)) {
             width = screen
@@ -230,13 +232,53 @@ class ReaderDockTest {
         }
     }
 
-    /** The paused dock alone: no hymn before this one, hymn 3 after it. */
-    private fun showPausedDock(
+    @Test
+    fun skipIconsPutReplayAndForwardBesidePause() {
+        var mode by mutableStateOf(DockMode.RUNNING)
+        var buttons by mutableStateOf(AutoScrollButtons.SKIP)
+        var fasters = 0
+        var slowers = 0
+        showDock(
+            mode = { mode },
+            buttons = { buttons },
+            onFaster = { fasters++ },
+            onSlower = { slowers++ },
+            width = { ORDINARY_SCREEN },
+        )
+        composeRule.waitForIdle()
+        fun leftToRight(vararg descriptions: String): List<String> =
+            descriptions.sortedBy { composeRule.onNodeWithContentDescription(it).fetchSemanticsNode().boundsInRoot.left }
+        // Music player order: ⏮ · replay 10 · ❚❚ · forward 10 · ⏭, the same − and + jobs.
+        val skip = listOf(PREV_NONE, FASTER, PAUSE, SLOWER, NEXT)
+        assertEquals(skip, leftToRight(*skip.toTypedArray()))
+        composeRule.onNodeWithContentDescription(FASTER).assertWidthIsEqualTo(48.dp).performClick()
+        composeRule.onNodeWithContentDescription(SLOWER).assertWidthIsEqualTo(48.dp).performClick()
+        assertEquals(1, fasters)
+        assertEquals(1, slowers)
+        // − / + stays − · ⏮ · ❚❚ · ⏭ · +.
+        buttons = AutoScrollButtons.PLUS_MINUS
+        composeRule.waitForIdle()
+        val plusMinus = listOf(FASTER, PREV_NONE, PAUSE, NEXT, SLOWER)
+        assertEquals(plusMinus, leftToRight(*plusMinus.toTypedArray()))
+        // Paused looks the same either way: ♥ · ⏮ · ▶ · ⏭ · ■.
+        buttons = AutoScrollButtons.SKIP
+        mode = DockMode.PAUSED
+        composeRule.waitForIdle()
+        composeRule.onNodeWithContentDescription(STOP).assertExists()
+        assertTrue("no faster / slower while paused", noneWith(FASTER) && noneWith(SLOWER))
+    }
+
+    /** The dock alone, paused unless [mode] says otherwise: no hymn before this one, hymn 3 after it. */
+    private fun showDock(
+        mode: () -> DockMode = { DockMode.PAUSED },
+        buttons: () -> AutoScrollButtons = { AutoScrollButtons.PLUS_MINUS },
         dock: () -> LyricsPlayerDockStyle = { LyricsPlayerDockStyle.FLOATING_GLASS },
         nav: () -> NavButtonStyle = { NavButtonStyle.SOFT_DISC },
         play: () -> PlayButtonStyle = { PlayButtonStyle.SPOTIFY_CIRCLE },
         onNext: () -> Unit = {},
         onStop: () -> Unit = {},
+        onFaster: () -> Unit = {},
+        onSlower: () -> Unit = {},
         width: () -> Dp? = { null },
     ) {
         composeRule.setContent {
@@ -244,10 +286,11 @@ class ReaderDockTest {
                 // A set width stands in for a screen that wide, whatever the test device is.
                 Box(width()?.let { Modifier.requiredWidth(it) } ?: Modifier) {
                     ReaderDock(
-                        mode = DockMode.PAUSED,
+                        mode = mode(),
                         dockStyle = dock(),
                         playButtonStyle = play(),
                         navButtonStyle = nav(),
+                        autoScrollButtons = buttons(),
                         isFavourite = false,
                         prevNumber = null,
                         nextNumber = 3,
@@ -261,8 +304,8 @@ class ReaderDockTest {
                         onPlay = {},
                         onPause = {},
                         onStop = onStop,
-                        onFaster = {},
-                        onSlower = {},
+                        onFaster = onFaster,
+                        onSlower = onSlower,
                         onEnterFocus = {},
                     )
                 }
