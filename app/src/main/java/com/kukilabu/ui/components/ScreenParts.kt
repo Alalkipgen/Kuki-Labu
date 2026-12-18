@@ -538,12 +538,12 @@ fun EmptyStateCard(
 }
 
 /**
- * The fill of a bottom sheet in the active style: on glass a solid sheet
- * in the theme's own tint, so lyrics and lists never show through it; the
- * style's raised surface otherwise.
+ * The fill of a bottom sheet in the active style: the style's own page
+ * colour, under the backdrop [StyledBottomSheet] draws, so the theme's
+ * cards stand out on a sheet as they do on a screen and nothing behind
+ * the sheet shows through.
  */
-fun styleSheetColor(style: AppStyleSpec): Color =
-    if (style.surfaceKind == SurfaceKind.GLASS) style.decor.sheetBg else style.colors.surfaceContainerHigh
+fun styleSheetColor(style: AppStyleSpec): Color = style.canvasBg
 
 /**
  * The small title bar that fades in at the top once the big

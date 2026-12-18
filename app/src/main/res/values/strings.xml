@@ -359,13 +359,10 @@
     <!-- −10s / +10s: a shorter run scrolls faster, a longer one slower. -->
     <string name="reader_autoscroll_step_less">−%1$ds</string>
     <string name="reader_autoscroll_step_more">+%1$ds</string>
-    <string name="reader_autoscroll_faster_short">faster</string>
-    <string name="reader_autoscroll_slower_short">slower</string>
     <string name="reader_autoscroll_faster">%1$d seconds faster</string>
     <string name="reader_autoscroll_slower">%1$d seconds slower</string>
     <string name="reader_autoscroll_this_hymn">Auto-scroll</string>
     <string name="reader_autoscroll_reset">Reset to %1$s</string>
-    <string name="reader_all_hymns">all hymns</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
     <!-- Lyrics page top bar and sheets -->

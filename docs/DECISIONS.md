@@ -2729,3 +2729,21 @@ docs/PLAN.md §2.
   Tests: `CustomizerTabsTest` (a swipe left selects Sliders; Pills parts
   the tab track before Apply), `BookBarOptionsTest` (other big tracks
   take Pills, stay 48 dp).
+- **D-156 (2026-12-18)** Every sheet is the style's own page, and the Aa
+  sheet is shorter. Sheets were filled with the glass sheet tint or the
+  raised surface colour, which on many themes equals the card fill, so
+  the Aa sheet's cards and the other sheets' cards could not be seen.
+  Now every bottom sheet (Aa, More, Chord, Key, the Settings sheets, Go
+  to number) goes through one `StyledBottomSheet`: the style's canvas
+  with its backdrop drawn behind the content and the drag handle, the
+  screen's blur switched off inside (a sheet is its own window, so
+  glass takes its frosted fill). The Aa sheet's cards are the style's
+  own card (`StyledCard`: fill, outline, corners, Brutal shadow). The
+  owner's sample also drops the one-tap size chips (A− / slider / A+
+  stay), the "faster" / "slower" notes and "all hymns"; the Start delay
+  moves inside the Auto-scroll card under a divider, with its own
+  hourglass heading (the cards' heading style) and the segmented track
+  Settings uses, and "Reset to m:ss" becomes a full-width tonal button
+  at the end of that card. Tests: `ReadingSheetCardsTest` (five
+  headings, no size chips or notes, A+ saves 20 sp, 10s saves the
+  delay, Reset shown).

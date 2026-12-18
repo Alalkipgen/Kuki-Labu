@@ -19,7 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -35,7 +34,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -63,12 +61,11 @@ import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.ui.components.SheetTitleBar
+import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberReduceMotion
-import com.kukilabu.ui.components.styleSheetColor
 import com.kukilabu.ui.settings.SheetButton
-import com.kukilabu.ui.theme.AppStyleSpec
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.PanelPosition
@@ -77,7 +74,6 @@ import com.kukilabu.ui.theme.shapes
 import com.kukilabu.ui.theme.styleType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import com.kukilabu.ui.theme.ProvideAppTextScale
 import com.kukilabu.ui.theme.Symbols
 
 const val NUMPAD_TEST_TAG = "numpad"
@@ -103,48 +99,37 @@ fun NumberPadSheet(
     onDismiss: () -> Unit,
     onOpen: (bookId: String, number: Int) -> Unit,
 ) {
-    val style = LocalAppStyle.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var bookId by rememberSaveable { mutableStateOf(initialBookId) }
     var input by rememberSaveable { mutableStateOf("") }
     val book = books.firstOrNull { it.id == bookId } ?: books.first()
     val hymns by remember(book.id) { hymnsInBook(book.id) }.collectAsStateWithLifecycle(initialValue = null)
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = numberPadSheetColor(style),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    ) {
-        // The sheet is a window of its own: App text size applies again inside it.
-        ProvideAppTextScale {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
-            ) {
-                SheetTitleBar(
-                    title = stringResource(R.string.jump_number_title),
-                    closeDescription = stringResource(R.string.jump_close),
-                    onClose = onDismiss,
-                )
-                Spacer(Modifier.height(12.dp))
-                NumberPadContent(
-                    books = books,
-                    book = book,
-                    onSelectBook = { bookId = it.id },
-                    hymns = hymns,
-                    input = input,
-                    onInput = { input = it },
-                    onOpen = onOpen,
-                )
-            }
+    StyledBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 22.dp),
+        ) {
+            SheetTitleBar(
+                title = stringResource(R.string.jump_number_title),
+                closeDescription = stringResource(R.string.jump_close),
+                onClose = onDismiss,
+            )
+            Spacer(Modifier.height(12.dp))
+            NumberPadContent(
+                books = books,
+                book = book,
+                onSelectBook = { bookId = it.id },
+                hymns = hymns,
+                input = input,
+                onInput = { input = it },
+                onOpen = onOpen,
+            )
         }
     }
 }
-
-internal fun numberPadSheetColor(style: AppStyleSpec): Color = styleSheetColor(style)
 
 /**
  * Book chips, the typed number, its title, the keypad, Open. With more
