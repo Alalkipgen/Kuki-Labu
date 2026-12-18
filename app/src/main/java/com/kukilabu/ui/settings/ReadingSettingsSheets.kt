@@ -190,12 +190,6 @@ internal fun TextSpacingSheet(
                 sheet = true,
             )
 
-            SheetCaption(
-                text = stringResource(R.string.settings_also_in_reader),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 18.dp, bottom = 14.dp),
-            )
         }
     }
     if (typing) {
@@ -238,12 +232,69 @@ internal fun AppTextSizeSheet(
                 onSelect = onSelect,
                 sheet = true,
             )
-            SheetCaption(
-                text = stringResource(R.string.settings_app_text_size_caption),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 18.dp, bottom = 14.dp),
-            )
+        }
+    }
+}
+
+/**
+ * Settings › Show & hide: the switches for what the lyrics page and Home
+ * show (Keep screen on, Show sol-fa, Show chords, Show Hymn of the Day,
+ * Show Continue card) in one card. Each saves at once.
+ */
+@Composable
+internal fun ShowHideSheet(
+    settings: UserSettings,
+    onKeepScreenOn: (Boolean) -> Unit,
+    onShowSolfa: (Boolean) -> Unit,
+    onShowChords: (Boolean) -> Unit,
+    onShowHymnOfDay: (Boolean) -> Unit,
+    onShowContinueCard: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val icons = LocalAppIcons.current
+    SettingsSheet(header = SheetHeader(stringResource(R.string.settings_show_hide)), onDismiss = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
+        ) {
+            SheetCard {
+                ToggleRow(
+                    icon = Symbols.StayCurrentPortrait,
+                    title = stringResource(R.string.settings_keep_screen_on),
+                    checked = settings.keepScreenOn,
+                    onCheckedChange = onKeepScreenOn,
+                )
+                SheetCardDivider(start = RowTextInset)
+                ToggleRow(
+                    icon = icons.musicNote,
+                    title = stringResource(R.string.settings_show_solfa),
+                    checked = settings.showSolfa,
+                    onCheckedChange = onShowSolfa,
+                )
+                SheetCardDivider(start = RowTextInset)
+                ToggleRow(
+                    icon = Symbols.Piano,
+                    title = stringResource(R.string.settings_show_chords),
+                    checked = settings.showChords,
+                    onCheckedChange = onShowChords,
+                )
+                SheetCardDivider(start = RowTextInset)
+                ToggleRow(
+                    icon = Symbols.Today,
+                    title = stringResource(R.string.settings_show_hymn_of_day),
+                    checked = settings.variantOverrides.showHymnOfDay,
+                    onCheckedChange = onShowHymnOfDay,
+                )
+                SheetCardDivider(start = RowTextInset)
+                ToggleRow(
+                    icon = icons.history,
+                    title = stringResource(R.string.settings_show_continue_card),
+                    checked = settings.variantOverrides.showContinueCard,
+                    onCheckedChange = onShowContinueCard,
+                )
+            }
         }
     }
 }
