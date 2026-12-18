@@ -69,7 +69,9 @@ import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ChordPalette
+import com.kukilabu.domain.LyricsChorusStyle
 import com.kukilabu.domain.LyricsHeaderStyle
+import com.kukilabu.domain.LyricsVerseStyle
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.components.StyledCard
@@ -78,6 +80,7 @@ import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.settings.DelayOptions
+import com.kukilabu.ui.settings.SheetCaps
 import com.kukilabu.ui.settings.SheetCardDivider
 import com.kukilabu.ui.settings.delayLabel
 import com.kukilabu.ui.theme.AppType
@@ -174,10 +177,16 @@ internal fun ReaderSheet(
 internal fun ReadingSheet(
     settings: UserSettings,
     headerStyle: LyricsHeaderStyle,
+    verseStyle: LyricsVerseStyle,
+    chorusStyle: LyricsChorusStyle,
+    /** The verse and chorus pickers, shown for the default layout (the one they change). */
+    showVerseChorusStyles: Boolean,
     durationSec: Int,
     onTextSize: (Int) -> Unit,
     onLineStep: (Int) -> Unit,
     onHeaderStyle: (LyricsHeaderStyle) -> Unit,
+    onVerseStyle: (LyricsVerseStyle) -> Unit,
+    onChorusStyle: (LyricsChorusStyle) -> Unit,
     onTheme: (UiStyle) -> Unit,
     /** Set while "Customizations reset · Undo" shows under the themes; a new value restarts its timer. */
     themeResetKey: Long?,
@@ -373,7 +382,15 @@ internal fun ReadingSheet(
 
             // The look: how the lyrics page is laid out and coloured.
             SheetCard(Symbols.Palette, stringResource(R.string.reader_look), value = null) {
+                // With the verse and chorus rows below, each row is named.
+                if (showVerseChorusStyles) SheetCaps(stringResource(R.string.customizer_lyrics_header))
                 LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle, inSheet = true)
+                if (showVerseChorusStyles) {
+                    SheetCaps(stringResource(R.string.customizer_lyrics_verse), Modifier.padding(top = 14.dp))
+                    LyricsVersePicker(selected = verseStyle, onSelect = onVerseStyle, inSheet = true)
+                    SheetCaps(stringResource(R.string.customizer_lyrics_chorus), Modifier.padding(top = 14.dp))
+                    LyricsChorusPicker(selected = chorusStyle, onSelect = onChorusStyle, inSheet = true)
+                }
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ReaderTheme.entries.forEach { theme ->
                         ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }

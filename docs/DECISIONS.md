@@ -2939,3 +2939,58 @@ docs/PLAN.md §2.
   Customize drops the Lyrics header description, and its Top bar number
   card shows only for Card, the one style with the number in the bar.
   The setting and its stored values are unchanged.
+- **D-165 (2026-12-18)** Default lyrics layout: three verse styles
+  and three chorus styles, picked like the lyrics header. Owner's
+  approved sample (Verse 3 and Chorus 3, A the default of each; the
+  Card chorus's icon Fluent UI's Music Note 2).
+  (1) **Verse** (`LyricsVerseStyle`): **Inline** (default, "Number in
+  line") — the bold accent number at the lyric size starts the first
+  line, on its baseline, an en space before the words, replacing the
+  24 dp verse disc; **Drop** ("Big numeral") — a Playfair Display
+  accent numeral from the first line's cap top to the second line's
+  baseline (at most 64 sp; every numeral 0.78× in a hymn of ten verses
+  or more) in a column as wide as the widest, the verse text after it;
+  **Label** ("Verse heading") — "— VERSE 2" in 11.5 sp spaced capitals
+  (capped), the number in the accent, over the lines. TalkBack reads
+  "Verse 2" in each; with chords the number stays on the first lyric
+  (Inline on the lyric row, read with the line; Drop from the lyric's
+  cap top under the chord row).
+  (2) **Chorus** (`LyricsChorusStyle`): **Indent** (default, "Set in,
+  tinted") — set in 1.2× the text size (at most 28 dp) past the verse
+  text under "CHORUS" and a 25 % accent hairline, its lines Medium in
+  the text colour mixed 50 % toward the accent, stepping back by 5 %
+  while that falls under 7:1 (or under the plain text's own contrast);
+  **Bracket** ("Side bracket") — a 1.75 dp accent [ with 9 dp hooks
+  beside plain lines under "CHORUS" (in the Drop numerals' column when
+  there is one; mirrored right to left); **Card** ("In a card") — the
+  theme's card (glass, clay, Neo-Brutal's border and hard shadow; the
+  setlist card's colours on Night and the tints) a little wider than
+  the lyrics, under "♫ CHORUS", the lines in line with the verses. The
+  folded repeat is a 48 dp row "CHORUS first line… ⌄" at 0.82× the
+  lyrics in the same style (TalkBack "Chorus (folded)", action "Show
+  chorus"); an opened repeat keeps its ⌃. The verse number and CHORUS
+  take the accent while it reads 4.5:1 on the page or card, else the
+  lyric colour. The old tinted band with its 4 dp accent bar is gone
+  from the default layout; the other layouts keep their badge and
+  band.
+  (3) The pickers: three sketch cards each, like the lyrics header's
+  (same card, sketch paper, Default pill, TalkBack "Inline, Number in
+  line, Default") — Inline · Drop · Label (Number in line · Big
+  numeral · Verse heading) and Indent · Bracket · Card (Set in, tinted
+  · Side bracket · In a card). In the Aa sheet's Look card under small
+  Lyrics header · Verse · Chorus headings; in Customize › Lyrics as
+  Verse and Chorus cards under Lyrics header. Both show for the
+  default layout only, the one they change. Like the header, they are
+  reading choices: kept when a preset theme is picked, not counted as
+  theme customizations; old saved settings read as Inline and Indent.
+  (4) The music note is drawn from Fluent UI System Icons (MIT,
+  Copyright (c) 2020 Microsoft Corporation); the Licences sheet lists
+  it with the MIT text. The unused verse disc metrics left
+  `StyleMetrics` and the parity fixture.
+  Tests: `ReaderLayoutColorsTest` (verse number and CHORUS on page and
+  card, Card chorus lines, Drop numeral 3:1, Indent ink ≥ its floor on
+  every theme and page), `VerseChorusMetricsTest`, `UiVariantModelsTest`
+  and `PresetPickTest` (defaults, old settings, kept on preset pick),
+  `ChordSpacingTest` (Inline and Drop on the first lyric, chords on and
+  off) and `ReadingSheetCardsTest` (pickers save, Default read, hidden
+  for other layouts).

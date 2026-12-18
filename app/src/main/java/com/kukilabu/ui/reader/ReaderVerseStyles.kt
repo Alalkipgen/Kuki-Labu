@@ -1,0 +1,692 @@
+package com.kukilabu.ui.reader
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextIndent
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.sp
+import com.kukilabu.app.R
+import com.kukilabu.domain.ChordPro
+import com.kukilabu.domain.LyricsChorusStyle
+import com.kukilabu.domain.LyricsVerseStyle
+import com.kukilabu.ui.components.cappedFontSize
+import com.kukilabu.ui.theme.FluentSymbols
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.Symbols
+import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.styleCardShape
+import kotlin.math.roundToInt
+
+/**
+ * The default lyrics layout's verses and choruses, in the style picked in
+ * Aa › Look and Customize › Lyrics (see docs/DESIGN.md). The other layouts
+ * keep their own (ReaderScreen, ReaderVerses.kt).
+ */
+internal object VerseChorusMetrics {
+    /** The lyric face's cap height, as a share of its size. */
+    const val LYRIC_CAP = 0.72f
+
+    /** Playfair Display's lining figures, as a share of their size. */
+    const val NUMERAL_CAP = 0.71f
+
+    /** The Drop numeral never grows past this, so large text keeps its width. */
+    const val DROP_MAX_SP = 64f
+
+    /** A hymn with ten verses or more sets its two-digit numerals smaller. */
+    const val TWO_DIGIT_SCALE = 0.78f
+
+    /**
+     * The Drop numeral's size: from the first line's cap top to the second
+     * line's baseline, at most [DROP_MAX_SP], scaled for two digits.
+     */
+    fun dropNumeralSp(lyricSp: Float, lineMultiplier: Float, verseCount: Int): Float {
+        val twoLines = (lyricSp * (LYRIC_CAP + lineMultiplier) / NUMERAL_CAP).coerceAtMost(DROP_MAX_SP)
+        return if (verseCount >= 10) twoLines * TWO_DIGIT_SCALE else twoLines
+    }
+
+    /** How far the Indent chorus is set in past the verse text: 1.2 × the lyric size, at most 28 dp. */
+    fun chorusIndentDp(lyricDp: Float): Float = (lyricDp * 1.2f).coerceAtMost(28f)
+}
+
+/** The verse column's side padding in the default layout (ReaderScreen). */
+private val VerseColumnPadding = 4.dp
+
+/** The gap between the Drop numeral and the verse. */
+private val DropGap = 12.dp
+
+/** The Card chorus's ♫ and the space after it; it hangs left of the lines when there is room. */
+private val ChorusIconSize = 14.dp
+private val ChorusIconGap = 5.dp
+
+private val DropNumeralFamily = FontFamily(Font(R.font.playfair_display_regular, FontWeight.Normal))
+
+/** The Drop numeral's size and the column the verse text starts after. */
+internal class DropMetrics(val numeralSize: TextUnit, val gutter: Dp)
+
+@Composable
+private fun dropNumeralStyle(size: TextUnit): TextStyle = LocalTextStyle.current.merge(
+    TextStyle(
+        fontSize = size,
+        lineHeight = 1.em,
+        fontFamily = DropNumeralFamily,
+        fontWeight = FontWeight.Normal,
+        fontFeatureSettings = "lnum",
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    ),
+)
+
+/** The Drop numerals of a hymn with [verseCount] verses: one size, and a column as wide as the widest. */
+@Composable
+internal fun rememberDropMetrics(text: LyricTextStyle, verseCount: Int): DropMetrics {
+    val size = VerseChorusMetrics.dropNumeralSp(text.fontSize.value, text.lineMultiplier(), verseCount).sp
+    val style = dropNumeralStyle(size)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(style, verseCount, density) {
+        val widest = (1..verseCount.coerceAtLeast(1)).maxOf { measurer.measure(it.toString(), style).size.width }
+        DropMetrics(size, with(density) { widest.toDp() } + DropGap)
+    }
+}
+
+/** Where the verse text starts inside the verse column: after the Drop numerals, else at its edge. */
+@Composable
+internal fun verseTextStart(style: LyricsVerseStyle, text: LyricTextStyle, verseCount: Int): Dp =
+    if (style == LyricsVerseStyle.DROP) rememberDropMetrics(text, verseCount).gutter else 0.dp
+
+/**
+ * A verse in the default layout. Inline starts the first line with the
+ * bold accent number; Drop sets a serif numeral two lines deep in its own
+ * column; Label puts "— VERSE 2" over the lines. TalkBack reads the number
+ * as "Verse 2". With chords, the number stays on the first line's words.
+ */
+@Composable
+internal fun StyledVerse(
+    style: LyricsVerseStyle,
+    number: Int,
+    lines: List<String>,
+    text: LyricTextStyle,
+    accentColor: Color,
+    metaColor: Color,
+    pageColor: Color,
+    verseCount: Int,
+    modifier: Modifier = Modifier,
+    chords: List<ChordPro.Line>? = null,
+) {
+    val numberInk = accentOnPage(accentColor, listOf(pageColor), text.color)
+    when (style) {
+        LyricsVerseStyle.INLINE -> InlineVerse(number, lines, text, numberInk, accentColor, chords, modifier)
+        LyricsVerseStyle.DROP -> DropVerse(number, lines, text, accentColor, rememberDropMetrics(text, verseCount), chords, modifier)
+        LyricsVerseStyle.LABEL -> LabelVerse(number, lines, text, numberInk, accentColor, metaColor, chords, modifier)
+    }
+}
+
+@Composable
+private fun InlineVerse(
+    number: Int,
+    lines: List<String>,
+    text: LyricTextStyle,
+    numberInk: Color,
+    chordColor: Color,
+    chords: List<ChordPro.Line>?,
+    modifier: Modifier,
+) {
+    val label = stringResource(R.string.reader_verse, number)
+    val lineChords = matchingChords(lines, chords)
+    val firstChords = lineChords?.firstOrNull()?.takeIf { it.marks.isNotEmpty() }
+    val numberStyle = LocalTextStyle.current.merge(
+        TextStyle(
+            fontSize = text.fontSize,
+            lineHeight = text.lineHeight,
+            fontWeight = FontWeight.Bold,
+            color = numberInk,
+            fontFeatureSettings = "tnum",
+        ),
+    )
+    // An en space after the number, as in a printed hymnal.
+    val gapEm = 0.5f
+    Column(modifier.fillMaxWidth()) {
+        if (firstChords != null) {
+            val metrics = chordRowMetrics(text)
+            val gap = with(LocalDensity.current) { (text.fontSize * gapEm).toDp() }
+            ChordLyricLine(
+                line = firstChords,
+                text = text,
+                chordColor = chordColor,
+                centered = false,
+                metrics = metrics,
+                modifier = Modifier.padding(bottom = metrics.extraLeading + if (lines.size > 1) metrics.after else 0.dp),
+                leading = {
+                    Text(
+                        text = number.toString(),
+                        style = numberStyle.copy(lineHeight = CHORD_LYRIC_LINE.em, lineHeightStyle = ChordLyricLineStyle),
+                        maxLines = 1,
+                        modifier = Modifier.padding(end = gap),
+                    )
+                },
+                leadingDescription = label,
+            )
+        } else {
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val indentEm = remember(number, numberStyle, density) {
+                val width = measurer.measure(number.toString(), numberStyle).size.width
+                width / with(density) { text.fontSize.toPx() } + gapEm
+            }
+            // The number in the first line's indent, on the same baseline (same size and line height).
+            Box {
+                Text(
+                    text = number.toString(),
+                    style = numberStyle,
+                    maxLines = 1,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+                )
+                Text(
+                    text = lines.firstOrNull().orEmpty(),
+                    fontSize = text.fontSize,
+                    lineHeight = text.lineHeight,
+                    color = text.color,
+                    fontWeight = text.fontWeight,
+                    style = LocalTextStyle.current.copy(textIndent = TextIndent(firstLine = indentEm.em, restLine = 0.6.em)),
+                )
+            }
+        }
+        if (lines.size > 1) {
+            LyricLines(lines.drop(1), text, centered = false, chords = lineChords?.drop(1), chordColor = chordColor)
+        }
+    }
+}
+
+@Composable
+private fun DropVerse(
+    number: Int,
+    lines: List<String>,
+    text: LyricTextStyle,
+    accentColor: Color,
+    drop: DropMetrics,
+    chords: List<ChordPro.Line>?,
+    modifier: Modifier,
+) {
+    val label = stringResource(R.string.reader_verse, number)
+    val density = LocalDensity.current
+    val numeralStyle = dropNumeralStyle(drop.numeralSize).copy(color = accentColor)
+    val firstChorded = matchingChords(lines, chords)?.firstOrNull()?.marks?.isNotEmpty() == true
+    // With chords, the first lyric's baseline sits under its chord row.
+    val chordedBaseline: Int? = if (firstChorded) {
+        val metrics = chordRowMetrics(text)
+        val measurer = rememberTextMeasurer()
+        val lyricStyle = LocalTextStyle.current.merge(
+            TextStyle(
+                fontSize = text.fontSize,
+                lineHeight = CHORD_LYRIC_LINE.em,
+                fontWeight = text.fontWeight,
+                lineHeightStyle = ChordLyricLineStyle,
+            ),
+        )
+        val baseline = remember(lyricStyle, density) { measurer.measure("H", lyricStyle).firstBaseline }
+        (with(density) { metrics.chordRow.toPx() } + baseline).roundToInt()
+    } else {
+        null
+    }
+    val lyricPx = with(density) { text.fontSize.toPx() }
+    val numeralPx = with(density) { drop.numeralSize.toPx() }
+    Layout(
+        modifier = modifier.fillMaxWidth(),
+        content = {
+            Text(
+                text = number.toString(),
+                style = numeralStyle,
+                maxLines = 1,
+                modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+            )
+            LyricLines(lines, text, centered = false, chords = chords, chordColor = accentColor)
+        },
+    ) { measurables, constraints ->
+        val gutter = drop.gutter.roundToPx()
+        val numeral = measurables[0].measure(Constraints())
+        val body = measurables[1].measure(
+            constraints.copy(minWidth = 0, maxWidth = (constraints.maxWidth - gutter).coerceAtLeast(0)),
+        )
+        val numeralBaseline = numeral[FirstBaseline].takeIf { it != AlignmentLine.Unspecified } ?: numeral.height
+        val bodyBaseline = chordedBaseline ?: body[FirstBaseline].takeIf { it != AlignmentLine.Unspecified } ?: 0
+        // The numeral's cap top on the first line's cap top; it may reach up
+        // into the gap above the verse but never pushes the verse down.
+        val numeralY = (bodyBaseline - (VerseChorusMetrics.LYRIC_CAP * lyricPx).roundToInt()) -
+            (numeralBaseline - (VerseChorusMetrics.NUMERAL_CAP * numeralPx).roundToInt())
+        val height = maxOf(body.height, numeralY + numeralBaseline)
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else gutter + body.width
+        layout(width, height) {
+            numeral.placeRelative(gutter - DropGap.roundToPx() - numeral.width, numeralY)
+            body.placeRelative(gutter, 0)
+        }
+    }
+}
+
+@Composable
+private fun LabelVerse(
+    number: Int,
+    lines: List<String>,
+    text: LyricTextStyle,
+    numberInk: Color,
+    accentColor: Color,
+    metaColor: Color,
+    chords: List<ChordPro.Line>?,
+    modifier: Modifier,
+) {
+    val label = stringResource(R.string.reader_verse, number)
+    val heading = remember(label, number, numberInk) {
+        val caps = label.uppercase()
+        val digits = number.toString()
+        val at = caps.lastIndexOf(digits)
+        buildAnnotatedString {
+            if (at < 0) {
+                append(caps)
+            } else {
+                append(caps.substring(0, at))
+                withStyle(SpanStyle(color = numberInk, fontWeight = FontWeight.Bold)) { append(digits) }
+                append(caps.substring(at + digits.length))
+            }
+        }
+    }
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+        ) {
+            Box(
+                Modifier
+                    .width(14.dp)
+                    .height(2.dp)
+                    .clip(RoundedCornerShape(1.dp))
+                    .background(accentColor),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = heading,
+                fontSize = cappedFontSize(11.5.sp),
+                letterSpacing = 1.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = metaColor,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        LyricLines(lines, text, centered = false, chords = chords, chordColor = accentColor, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** "CHORUS" in small spaced accent capitals, with ♫ before it on the Card chorus. TalkBack reads "Chorus". */
+@Composable
+private fun ChorusTag(label: String, ink: Color, icon: Boolean, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.clearAndSetSemantics { contentDescription = label },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon) {
+            Icon(FluentSymbols.MusicNote2, contentDescription = null, tint = ink, modifier = Modifier.size(ChorusIconSize))
+            Spacer(Modifier.width(ChorusIconGap))
+        }
+        Text(
+            text = label.uppercase(),
+            fontSize = cappedFontSize(11.5.sp),
+            letterSpacing = 1.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = ink,
+            maxLines = 1,
+        )
+    }
+}
+
+/**
+ * A folded repeat: "CHORUS   first line… ⌄" at 0.82 × the lyric size in
+ * a 48 dp row; [tag] false leaves "CHORUS" to the caller (the Card's ♫ row).
+ */
+@Composable
+private fun FoldedChorusLine(
+    label: String,
+    firstLine: String,
+    text: LyricTextStyle,
+    tagInk: Color,
+    metaColor: Color,
+    modifier: Modifier,
+    tag: Boolean = true,
+) {
+    val tagSize = cappedFontSize(11.5.sp)
+    val preview = remember(label, firstLine, tagInk, tagSize, tag) {
+        buildAnnotatedString {
+            if (tag) {
+                withStyle(SpanStyle(color = tagInk, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, fontSize = tagSize)) {
+                    append(label.uppercase())
+                }
+                append("   ")
+            }
+            append(firstLine.trimEnd(',', '.', ';', ':', ' ') + "…")
+        }
+    }
+    Row(modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = preview,
+            fontSize = text.fontSize * 0.82f,
+            color = metaColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            imageVector = Symbols.KeyboardArrowDown,
+            contentDescription = null,
+            tint = metaColor,
+            modifier = Modifier.padding(start = 8.dp, end = 10.dp).size(22.dp),
+        )
+    }
+}
+
+/** The folded repeat's tap: opens it in place. TalkBack: "Chorus (folded)", action "Show chorus". */
+@Composable
+private fun Modifier.foldedChorusClick(onExpand: () -> Unit): Modifier {
+    val foldedLabel = stringResource(R.string.reader_chorus_folded)
+    val showLabel = stringResource(R.string.reader_chorus_show)
+    return clickable(role = Role.Button, onClickLabel = showLabel, onClick = onExpand)
+        .clearAndSetSemantics {
+            contentDescription = foldedLabel
+            role = Role.Button
+            onClick(label = showLabel) { onExpand(); true }
+        }
+}
+
+/** A thin accent [ down the start of the chorus, [lineX] from its start edge (negative: in the gutter). */
+private fun Modifier.chorusBracket(color: Color, lineX: Dp): Modifier = drawBehind {
+    val stroke = 1.75.dp.toPx()
+    val hook = 9.dp.toPx()
+    val rtl = layoutDirection == LayoutDirection.Rtl
+    val x = if (rtl) size.width - lineX.toPx() else lineX.toPx()
+    val toward = if (rtl) -hook else hook
+    val top = stroke / 2
+    val bottom = size.height - stroke / 2
+    val path = Path().apply {
+        moveTo(x + toward, top)
+        lineTo(x, top)
+        lineTo(x, bottom)
+        lineTo(x + toward, bottom)
+    }
+    drawPath(path, color, style = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
+}
+
+/**
+ * The chorus in full in the default layout. Indent sets it in past the
+ * verse text, its lines Medium in the text mixed toward the accent, under
+ * "CHORUS" and a hairline; Bracket draws a thin [ beside plain lines;
+ * Card puts it in the theme's card (the setlist card's colours off the
+ * theme's own page, [pageCard]) under "♫ CHORUS". [verseTextStart] is
+ * where the verse text starts in the verse column. [onFold] adds ⌃ to a
+ * repeat the reader opened from its fold.
+ */
+@Composable
+internal fun StyledChorus(
+    style: LyricsChorusStyle,
+    label: String,
+    lines: List<String>,
+    text: LyricTextStyle,
+    accentColor: Color,
+    pageColor: Color,
+    verseTextStart: Dp,
+    pageCard: PageCardColors?,
+    onFold: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    chords: List<ChordPro.Line>? = null,
+) {
+    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, pageColor, pageCard)), text.color)
+    when (style) {
+        LyricsChorusStyle.INDENT -> {
+            val ink = remember(text.color, accentColor, pageColor) { chorusIndentInk(text.color, accentColor, pageColor) }
+            Column(modifier.fillMaxWidth().padding(start = indentChorusStart(text, verseTextStart), end = VerseColumnPadding)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    ChorusTag(label, tagInk, icon = false)
+                    Spacer(Modifier.width(10.dp))
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .height(1.dp)
+                            .background(accentColor.copy(alpha = 0.25f)),
+                    )
+                    if (onFold != null) {
+                        Spacer(Modifier.width(4.dp))
+                        ChorusFoldButton(onFold, accentColor, text.color)
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                LyricLines(
+                    lines = lines,
+                    text = text.copy(fontWeight = FontWeight.Medium, color = ink),
+                    centered = false,
+                    chords = chords,
+                    chordColor = accentColor,
+                )
+            }
+        }
+        LyricsChorusStyle.BRACKET -> {
+            val (textAt, lineX) = bracketChorusPlace(verseTextStart)
+            Box(modifier.fillMaxWidth().padding(start = textAt, end = VerseColumnPadding)) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .chorusBracket(accentColor, lineX - textAt)
+                        .padding(top = 2.dp, bottom = 8.dp),
+                ) {
+                    ChorusTagRow(label, tagInk, icon = false, hang = false, onFold, accentColor, text.color)
+                    Spacer(Modifier.height(4.dp))
+                    LyricLines(lines, text, centered = false, chords = chords, chordColor = accentColor)
+                }
+            }
+        }
+        LyricsChorusStyle.CARD -> ChorusCardFrame(pageCard, modifier) { surface ->
+            val padStart = cardChorusStart(verseTextStart)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .then(surface)
+                    .padding(start = padStart, end = 14.dp, top = 12.dp, bottom = 14.dp),
+            ) {
+                ChorusTagRow(label, tagInk, icon = true, hang = cardIconHangs(padStart), onFold, accentColor, text.color)
+                Spacer(Modifier.height(4.dp))
+                LyricLines(lines, text, centered = false, chords = chords, chordColor = accentColor)
+            }
+        }
+    }
+}
+
+/** A repeat of the chorus, folded, in the default layout's chorus style; tapping it opens it in place. */
+@Composable
+internal fun StyledFoldedChorus(
+    style: LyricsChorusStyle,
+    label: String,
+    firstLine: String,
+    text: LyricTextStyle,
+    accentColor: Color,
+    metaColor: Color,
+    pageColor: Color,
+    verseTextStart: Dp,
+    pageCard: PageCardColors?,
+    onExpand: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val tagInk = accentOnPage(accentColor, listOf(chorusBackdrop(style, pageColor, pageCard)), text.color)
+    when (style) {
+        LyricsChorusStyle.INDENT -> FoldedChorusLine(
+            label, firstLine, text, tagInk, metaColor,
+            modifier
+                .fillMaxWidth()
+                .foldedChorusClick(onExpand)
+                .padding(start = indentChorusStart(text, verseTextStart), end = VerseColumnPadding),
+        )
+        LyricsChorusStyle.BRACKET -> {
+            val (textAt, lineX) = bracketChorusPlace(verseTextStart)
+            Box(
+                modifier
+                    .fillMaxWidth()
+                    .foldedChorusClick(onExpand)
+                    .padding(start = textAt, end = VerseColumnPadding),
+            ) {
+                FoldedChorusLine(
+                    label, firstLine, text, tagInk, metaColor,
+                    Modifier
+                        .fillMaxWidth()
+                        .chorusBracket(accentColor, lineX - textAt)
+                        .padding(vertical = 2.dp),
+                )
+            }
+        }
+        LyricsChorusStyle.CARD -> ChorusCardFrame(pageCard, modifier) { surface ->
+            val padStart = cardChorusStart(verseTextStart)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .then(surface)
+                    .foldedChorusClick(onExpand)
+                    .heightIn(min = 48.dp)
+                    .padding(start = if (cardIconHangs(padStart)) padStart - ChorusIconSize - ChorusIconGap else padStart),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(FluentSymbols.MusicNote2, contentDescription = null, tint = tagInk, modifier = Modifier.size(ChorusIconSize))
+                Spacer(Modifier.width(ChorusIconGap))
+                FoldedChorusLine(label, firstLine, text, tagInk, metaColor, Modifier.weight(1f), tag = true)
+            }
+        }
+    }
+}
+
+/** What the CHORUS label sits on: the page, or the Card chorus's card over it. */
+@Composable
+private fun chorusBackdrop(style: LyricsChorusStyle, pageColor: Color, pageCard: PageCardColors?): Color =
+    if (style == LyricsChorusStyle.CARD) (pageCard?.fill ?: LocalAppStyle.current.cardBg).compositeOver(pageColor) else pageColor
+
+@Composable
+private fun indentChorusStart(text: LyricTextStyle, verseTextStart: Dp): Dp {
+    val lyricDp = with(LocalDensity.current) { text.fontSize.toDp() }.value
+    return VerseColumnPadding + verseTextStart + VerseChorusMetrics.chorusIndentDp(lyricDp).dp
+}
+
+/** Where the Bracket chorus's text starts and where its [ stands, from the lyrics column's edge. */
+private fun bracketChorusPlace(verseTextStart: Dp): Pair<Dp, Dp> =
+    if (verseTextStart > 0.dp) {
+        // In the Drop numerals' column, its text in line with the verses'.
+        val textAt = VerseColumnPadding + verseTextStart
+        textAt to textAt - 14.dp
+    } else {
+        // Verses that start at the edge: the chorus is set in a little past the [.
+        (VerseColumnPadding + 18.dp) to 5.dp
+    }
+
+/** The Card chorus's text start inside the card (the card reaches [ChorusBleed] past the column). */
+private fun cardChorusStart(verseTextStart: Dp): Dp = max(VerseColumnPadding + verseTextStart + ChorusBleed, 18.dp)
+
+/** With the Drop numerals' column there is room to hang ♫ left, so CHORUS and the lines share an edge. */
+private fun cardIconHangs(padStart: Dp): Boolean = padStart >= 36.dp
+
+@Composable
+private fun ChorusTagRow(
+    label: String,
+    tagInk: Color,
+    icon: Boolean,
+    hang: Boolean,
+    onFold: (() -> Unit)?,
+    accentColor: Color,
+    textColor: Color,
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        ChorusTag(
+            label, tagInk, icon,
+            if (hang) Modifier.offset(x = -(ChorusIconSize + ChorusIconGap)) else Modifier,
+        )
+        if (onFold != null) {
+            Spacer(Modifier.weight(1f))
+            ChorusFoldButton(onFold, accentColor, textColor)
+        }
+    }
+}
+
+/**
+ * The Card chorus's card, a little wider than the lyrics column: the
+ * theme's card (glass, clay, Neo-Brutal's border and hard shadow) on its
+ * own page, the setlist card's colours elsewhere. [content] draws the
+ * card's surface with the modifier it is given.
+ */
+@Composable
+private fun ChorusCardFrame(pageCard: PageCardColors?, modifier: Modifier, content: @Composable (Modifier) -> Unit) {
+    val appStyle = LocalAppStyle.current
+    val shape = styleCardShape(appStyle, appStyle.cardRadius)
+    val brutalShadow = appStyle.brutalShadow.takeIf { pageCard == null }
+    Box(modifier.fillMaxWidth().bleed(ChorusBleed)) {
+        if (brutalShadow != null) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .offset(x = 3.5.dp, y = 3.5.dp)
+                    .clip(shape)
+                    .background(brutalShadow),
+            )
+        }
+        val surface = if (pageCard == null) {
+            Modifier.applyGlassOrStyleSurface(style = appStyle, shape = shape)
+        } else {
+            Modifier
+                .clip(shape)
+                .background(pageCard.fill)
+                .border(1.dp, pageCard.border, shape)
+        }
+        content(surface)
+    }
+}

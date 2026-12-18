@@ -18,9 +18,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The verse badges, split cards and accent-on-tint numbers of the lyrics
- * page on every page they can sit on (see docs/DECISIONS.md). The page, text and
- * accent per layout mirror ReaderScreen's lyric colours.
+ * The verse badges, split cards, accent-on-tint numbers and the default
+ * layout's verse numbers and chorus inks of the lyrics page on every page
+ * they can sit on (see docs/DECISIONS.md). The page, text and accent per
+ * layout mirror ReaderScreen's lyric colours.
  */
 class ReaderLayoutColorsTest {
     private data class Page(val page: Color, val text: Color, val accent: Color, val onDark: Boolean, val tinted: Boolean)
@@ -81,19 +82,65 @@ class ReaderLayoutColorsTest {
         assertTrue("$name under 4.5:1: ${failures.take(20)}", failures.isEmpty())
     }
 
-    @Test fun defaultLayoutVerseDiscReadsOnThePageAndEveryTint() {
+    /** The default layout's chorus card on [p]: the theme's card, or the page card on a tint or Night. */
+    private fun chorusCardBackdrop(p: Page, s: AppStyleSpec): Color {
+        val fill = when {
+            p.page == s.canvasBg -> s.cardBg
+            p.onDark -> Color.White.copy(alpha = 0.08f)
+            else -> Color.White.copy(alpha = 0.55f)
+        }
+        return fill.compositeOver(p.page)
+    }
+
+    @Test fun defaultLayoutVerseNumbersAndChorusLabelsReadOnThePageAndTheCard() {
         val failures = mutableListOf<String>()
         var combinations = 0
         var lowest = Float.MAX_VALUE
+        var dropLowest = Float.MAX_VALUE
         for ((name, s) in everyTheme()) for (bgIndex in ReaderBackgrounds.indices) {
             val p = pageFor(ReaderLayoutVariant.CARDED, bgIndex, s)
-            val (fill, ink) = accentOnOwnTint(p.accent, CARDED_BADGE_TINT, p.page, p.text)
+            val card = chorusCardBackdrop(p, s)
+            for ((where, backdrop) in listOf("page" to p.page, "card" to card)) {
+                val ink = accentOnPage(p.accent, listOf(backdrop), p.text)
+                combinations++
+                val ratio = contrastRatio(ink, backdrop)
+                lowest = minOf(lowest, ratio)
+                if (ratio < 4.5f) failures += "$name/bg$bgIndex/$where=%.2f".format(java.util.Locale.US, ratio)
+            }
+            // The Drop numeral is large text (3:1) in the accent.
             combinations++
-            val ratio = contrastRatio(ink, fill)
-            lowest = minOf(lowest, ratio)
-            if (ratio < 4.5f) failures += "$name/bg$bgIndex=%.2f".format(java.util.Locale.US, ratio)
+            val numeral = contrastRatio(p.accent, p.page)
+            dropLowest = minOf(dropLowest, numeral)
+            if (numeral < 3f) failures += "$name/bg$bgIndex/drop=%.2f".format(java.util.Locale.US, numeral)
+            // The Card chorus keeps the lyric text colour.
+            combinations++
+            val onCard = contrastRatio(p.text, card)
+            lowest = minOf(lowest, onCard)
+            if (onCard < 4.5f) failures += "$name/bg$bgIndex/cardText=%.2f".format(java.util.Locale.US, onCard)
         }
-        report("CARDED_BADGE", failures, combinations, lowest)
+        println("CARDED_DROP_NUMERAL lowest=%.2f".format(java.util.Locale.US, dropLowest))
+        report("CARDED_VERSE_CHORUS", failures, combinations, lowest)
+    }
+
+    @Test fun indentChorusInkReadsLikeTheLyricsOnEveryPage() {
+        val failures = mutableListOf<String>()
+        var combinations = 0
+        var tinted = 0
+        var lowest = Float.MAX_VALUE
+        for ((name, s) in everyTheme()) for (bgIndex in ReaderBackgrounds.indices) {
+            val p = pageFor(ReaderLayoutVariant.CARDED, bgIndex, s)
+            val ink = chorusIndentInk(p.text, p.accent, p.page)
+            combinations++
+            if (ink != p.text) tinted++
+            val floor = minOf(7f, contrastRatio(p.text, p.page))
+            val ratio = contrastRatio(ink, p.page)
+            lowest = minOf(lowest, ratio)
+            if (ratio < floor) failures += "$name/bg$bgIndex=%.2f<%.2f".format(java.util.Locale.US, ratio, floor)
+        }
+        println("CHORUS_INDENT combinations=$combinations tinted=$tinted failures=${failures.size} lowest=%.2f".format(java.util.Locale.US, lowest))
+        assertTrue("indent chorus under its floor: ${failures.take(20)}", failures.isEmpty())
+        // The tint shows on the pages where it can.
+        assertTrue("indent chorus never tinted", tinted > combinations / 2)
     }
 
     @Test fun swissMonoNumberReadsOnThePageTopAndTheCollapsedPill() {
@@ -137,12 +184,11 @@ class ReaderLayoutColorsTest {
 
     @Test fun accentStaysWhereItAlreadyReads() {
         val lg = styleSpecFor(UiStyle.LIQUID_GLASS)
-        val (_, ink) = accentOnOwnTint(lg.colors.primary, CARDED_BADGE_TINT, lg.canvasBg, lg.colors.onSurface)
-        assertEquals("Liquid Glass verse disc keeps its accent digit", lg.colors.primary, ink)
-        // Lavender, the one pale tint where the accent fell short (4.38:1), takes the lyric text.
-        val lavender = ReaderBackgrounds[2]!!
-        val onLavender = accentOnOwnTint(ReaderPageColors.TintAccent, CARDED_BADGE_TINT, lavender, ReaderPageColors.TintText).second
-        assertEquals(ReaderPageColors.TintText, onLavender)
+        assertEquals("Liquid Glass verse number keeps its accent", lg.colors.primary, accentOnPage(lg.colors.primary, listOf(lg.canvasBg), lg.colors.onSurface))
+        val night = ReaderBackgrounds[NIGHT_BACKGROUND]!!
+        assertEquals(ReaderPageColors.NightAccent, accentOnPage(ReaderPageColors.NightAccent, listOf(night), ReaderPageColors.NightText))
+        // An accent that falls short takes the lyric text.
+        assertEquals(Color.Black, accentOnPage(Color(0xFFFFEB3B), listOf(Color.White), Color.Black))
     }
 
     @Test fun splitCardsStandOutFromEveryPageTint() {

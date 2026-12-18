@@ -8,7 +8,9 @@ import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.DockStyleOverride
 import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
+import com.kukilabu.domain.LyricsChorusStyle
 import com.kukilabu.domain.LyricsHeaderStyle
+import com.kukilabu.domain.LyricsVerseStyle
 import com.kukilabu.domain.UiVariantOverrides
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -19,6 +21,8 @@ class PresetPickTest {
     private val custom = UiVariantOverrides(
         accentColor = AccentColorVariant.CORAL,
         lyricsHeaderStyle = LyricsHeaderStyle.CLASSIC,
+        lyricsVerseStyle = LyricsVerseStyle.LABEL,
+        lyricsChorusStyle = LyricsChorusStyle.BRACKET,
         listDensity = ListDensityVariant.COMPACT,
         cardStyle = CardStyleOverride.BRUTAL,
         cornerRadius = CornerRadiusVariant.SHARP,
@@ -35,6 +39,8 @@ class PresetPickTest {
     @Test fun pickingAnotherThemeKeepsTheReadingChoicesAndDensity() {
         val kept = overridesAfterPresetPick(UiStyle.LIQUID_GLASS, UiStyle.SOFT_CLAY, custom)!!
         assertEquals(LyricsHeaderStyle.CLASSIC, kept.lyricsHeaderStyle)
+        assertEquals(LyricsVerseStyle.LABEL, kept.lyricsVerseStyle)
+        assertEquals(LyricsChorusStyle.BRACKET, kept.lyricsChorusStyle)
         assertEquals(ListDensityVariant.COMPACT, kept.listDensity)
         assertEquals(HymnListLayout.SEPARATE_CARDS, kept.hymnListLayout)
         assertEquals(BookBarStyle.PILLS, kept.bookBarStyle)

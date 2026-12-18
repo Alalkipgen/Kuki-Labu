@@ -132,8 +132,9 @@ class ReaderChordsTest {
                     )
                 }
             }
-            // The chorded line reads as its words alone; the chord is not spoken.
-            composeRule.waitUntilExactlyOneExists(hasContentDescription(firstLine), TIMEOUT_MS)
+            // The chorded line reads as the verse number and its words (the default
+            // Inline verse keeps its number on the line); the chord is not spoken.
+            composeRule.waitUntilExactlyOneExists(hasContentDescription("Verse 1, $firstLine"), TIMEOUT_MS)
             assertTrue(composeRule.onAllNodes(hasText("G")).fetchSemanticsNodes().isEmpty())
         } finally {
             runBlocking { container.repository.removeUserChords(key) }
