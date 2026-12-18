@@ -121,9 +121,10 @@ private val CenterInset = BarInset + BarButton + BarGap + BarButton + 4.dp
  * lyrics; once the title scrolls under it ([collapsed]) it turns into a
  * glass pill with the number and the title on one line and a thin
  * reading progress line along its bottom edge ([showProgress]: not
- * while auto-scroll is paused, when the dock has its own). In Classic
- * the number lives in the header, so the middle stays empty until the
- * pill shows. The number (and the collapsed line) opens the
+ * while auto-scroll is paused, when the dock has its own). Only the Card
+ * header leaves the number to the bar; Compact (its chip) and Classic
+ * (its big number) show it in the header, so the middle stays empty until
+ * the pill shows (D-164). The number (and the collapsed line) opens the
  * go-to-number keypad.
  */
 @Composable
@@ -223,7 +224,7 @@ internal fun ReaderTopBar(
             )
         }
 
-        if (headerStyle != LyricsHeaderStyle.CLASSIC) {
+        if (headerStyle == LyricsHeaderStyle.COMFORTABLE) {
             AnimatedVisibility(
                 visible = !collapsed,
                 enter = fadeIn(),
