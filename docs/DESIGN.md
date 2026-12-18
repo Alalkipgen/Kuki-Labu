@@ -144,7 +144,7 @@ right-to-left language the slides mirror.
   One set of parts in the whole sheet (D-162): every control 40 dp
   tall in the theme's own shape, its label 14.5 sp Medium (SemiBold
   when chosen); only the chosen option wears the solid accent
-  (Neo-Brutal: its ink with the hard shadow), the others the text
+  (Neo-Brutal: its yellow with the hard shadow), the others the text
   colour at 6–9 %, never a hard-coded white. **Text** ("19 sp ·
   1.5×": a small A / slider / a big A — TalkBack still says Smaller /
   Larger text —, line spacing Tight · Normal · Relaxed = 1.3× · 1.5× ·
