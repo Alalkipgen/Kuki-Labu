@@ -129,6 +129,7 @@
     </plurals>
     <!-- Drive sync: the Account card at the top of Settings -->
     <string name="settings_group_sync">Sync</string>
+    <string name="sync_row_title">Sync with Google</string>
     <string name="sync_title">Sync with Google Drive</string>
     <string name="sync_pitch">Keep your favourites, setlists and chords the same on all your phones.</string>
     <string name="sync_sign_in">Sign in with Google</string>
@@ -143,9 +144,9 @@
     <string name="sync_status_update_app">Update the app to keep syncing</string>
     <string name="sync_status_storage_full">Your Google Drive is full</string>
     <string name="sync_status_failed">Couldn\'t sync</string>
+    <string name="sync_what">Favourites · Setlists · Chords</string>
     <string name="sync_now">Sync now</string>
     <string name="sync_reconnect">Reconnect</string>
-    <string name="sync_more">More account options</string>
     <string name="sync_sign_out">Sign out</string>
     <string name="sync_signed_out">Signed out. This phone keeps everything.</string>
     <string name="sync_delete_cloud">Delete cloud backup</string>

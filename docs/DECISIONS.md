@@ -2747,3 +2747,26 @@ docs/PLAN.md §2.
   at the end of that card. Tests: `ReadingSheetCardsTest` (five
   headings, no size chips or notes, A+ saves 20 sp, 10s saves the
   delay, Reset shown).
+- **D-157 (2026-12-18)** Sync with Google is one Settings row, and the
+  rest moves into its own sheet. The Account card took a third of the
+  Settings page with a pitch and a big button. Now the Sync group is a
+  Settings row like the others: Google's four-colour "G" on a white tile
+  and "Sync with Google", with a small badge on the G once signed in (a
+  green ✓ synced, the accent's sync symbol while syncing or waiting, a
+  red ! when sync needs the reader; TalkBack reads the status line). The
+  row opens the "Sync with Google" sheet. Signed out: a card with the
+  pitch (or "needs Google Play services") and Google's own "Sign in with
+  Google" button as its branding asks — white, a 1 dp #747775 rim, the
+  colour G, Roboto Medium (the system font) in #1F1F1F, a pill, at the
+  sheet buttons' 54 dp. Signed in: the account card (initial, name,
+  email, a small G), a status card (cloud ✓ / sync / warning icon, the
+  status line, "Favourites · Setlists · Chords"), Sync now (Reconnect
+  when Google needs the reader) beside Sign out, and a red Delete cloud
+  backup under them; the ⋮ menu is gone. Sign-in, Merge / Replace and
+  the delete confirmation work as before. A message (signed out,
+  deleted, a sign-in error) slides the sheet away first, so its snackbar
+  is seen. The Backup rows take filled download / upload icons (Save a
+  backup ↓, Restore a backup ↑) for the floppy disk and the restore
+  clock. Tests: `AccountCardTest` (the row opens, shows no sign-in and a
+  "Synced just now" badge once signed in; Sign out and Delete cloud
+  backup are buttons in the sheet).
