@@ -104,7 +104,9 @@ import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.StyledValuePill
 import com.kukilabu.ui.reader.GlyphNext
 import com.kukilabu.ui.reader.GlyphPrevious
+import com.kukilabu.ui.reader.LyricsChorusPicker
 import com.kukilabu.ui.reader.LyricsHeaderPicker
+import com.kukilabu.ui.reader.LyricsVersePicker
 import com.kukilabu.ui.reader.NavSide
 import com.kukilabu.ui.reader.SideLook
 import com.kukilabu.ui.reader.TopBarNumber
@@ -1290,6 +1292,20 @@ private fun LyricsTabContent(
         LyricsHeaderPicker(selected = overrides.lyricsHeaderStyle, onSelect = { chosen ->
             onUpdate { it.copy(lyricsHeaderStyle = chosen) }
         })
+    }
+
+    // The verse and chorus styles change the default layout only; the Aa sheet offers the same choices.
+    if (overrides.readerLayout == ReaderLayoutVariant.CARDED) {
+        CustomizerCard(title = stringResource(R.string.customizer_lyrics_verse)) {
+            LyricsVersePicker(selected = overrides.lyricsVerseStyle, onSelect = { chosen ->
+                onUpdate { it.copy(lyricsVerseStyle = chosen) }
+            })
+        }
+        CustomizerCard(title = stringResource(R.string.customizer_lyrics_chorus)) {
+            LyricsChorusPicker(selected = overrides.lyricsChorusStyle, onSelect = { chosen ->
+                onUpdate { it.copy(lyricsChorusStyle = chosen) }
+            })
+        }
     }
 
     // The number in the top bar: only the Card header leaves it there;

@@ -153,6 +153,22 @@ class UiVariantModelsTest {
     }
 
     @Test
+    fun verseAndChorusDefaultToInlineAndIndentAndAreReadingChoices() {
+        assertEquals(LyricsVerseStyle.INLINE, UiVariantOverrides().lyricsVerseStyle)
+        assertEquals(LyricsChorusStyle.INDENT, UiVariantOverrides().lyricsChorusStyle)
+        // Saved before they existed: still the defaults.
+        val old = VariantCodec.parseOverrides("""{"lyricsHeaderStyle":"CLASSIC"}""")
+        assertEquals(LyricsVerseStyle.INLINE, old.lyricsVerseStyle)
+        assertEquals(LyricsChorusStyle.INDENT, old.lyricsChorusStyle)
+        val chosen = UiVariantOverrides(lyricsVerseStyle = LyricsVerseStyle.DROP, lyricsChorusStyle = LyricsChorusStyle.CARD)
+        assertEquals(chosen, VariantCodec.parseOverrides(VariantCodec.serializeOverrides(chosen)))
+        // Reading choices, not theme changes: they survive a preset pick.
+        assertTrue(chosen.hasCustomizations())
+        assertFalse(chosen.hasThemeCustomizations())
+        assertEquals(chosen, chosen.copy(accentColor = AccentColorVariant.CORAL).readerChoicesOnly())
+    }
+
+    @Test
     fun aPresetThemeKeepsOnlyTheReadingChoices() {
         val custom = UiVariantOverrides(
             accentColor = AccentColorVariant.VIOLET,

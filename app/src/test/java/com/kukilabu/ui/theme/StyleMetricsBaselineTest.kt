@@ -33,7 +33,6 @@ class StyleMetricsBaselineTest {
             listOf(64.dp, 12.dp, 10.dp, 44.dp, 24.dp, 22.dp, 12.dp, 10.dp),
             listOf(m.continueMinHeight, m.continueHorizontal, m.continueVertical, m.continueButton, m.continueIcon, m.continuePlayIcon, m.continueGap, m.continueEndGap),
         )
-        assertEquals(listOf(24.dp, 13.dp), listOf(m.verseBadge, m.verseBadgeDigits))
     }
 
     /** Text() with sizes set by hand merged them over the body style it inherits; the roles must give the same style. */

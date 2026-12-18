@@ -146,6 +146,31 @@ enum class LyricsHeaderStyle {
     CLASSIC,
 }
 
+/**
+ * How the default lyrics layout marks each verse (see docs/DESIGN.md):
+ * Inline, the default, starts the first line with the bold accent
+ * number; Drop sets a serif numeral two lines deep beside the verse;
+ * Label puts "— VERSE 1" over it.
+ */
+@Serializable
+enum class LyricsVerseStyle {
+    INLINE,
+    DROP,
+    LABEL,
+}
+
+/**
+ * How the default lyrics layout sets the chorus: Indent, the default,
+ * sets it in with tinted lines under "CHORUS" and a hairline; Bracket
+ * draws a thin [ beside it; Card puts it in the theme's card with ♫.
+ */
+@Serializable
+enum class LyricsChorusStyle {
+    INDENT,
+    BRACKET,
+    CARD,
+}
+
 /** No longer offered: the lyrics header decides the title's look. Kept so stored settings still parse. */
 @Serializable
 enum class LyricsTitleStyle(val label: String) {
@@ -225,6 +250,8 @@ data class UiVariantOverrides(
     val dockStyle: DockStyleOverride? = null,
     val readerLayout: ReaderLayoutVariant = ReaderLayoutVariant.CARDED,
     val lyricsHeaderStyle: LyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
+    val lyricsVerseStyle: LyricsVerseStyle = LyricsVerseStyle.INLINE,
+    val lyricsChorusStyle: LyricsChorusStyle = LyricsChorusStyle.INDENT,
     // Title and sol-fa styles are no longer read (the lyrics header
     // decides both); the fields stay so saved overrides still parse.
     val lyricsTitleStyle: LyricsTitleStyle = LyricsTitleStyle.EDITORIAL_CLEAN,
@@ -252,6 +279,8 @@ data class UiVariantOverrides(
     /** Reading and Home preferences are not theme changes. */
     fun hasThemeCustomizations(): Boolean = copy(
         lyricsHeaderStyle = LyricsHeaderStyle.COMPACT,
+        lyricsVerseStyle = LyricsVerseStyle.INLINE,
+        lyricsChorusStyle = LyricsChorusStyle.INDENT,
         showHymnOfDay = false,
         showContinueCard = true,
         // No longer read, so an old saved value changes nothing on screen.
@@ -261,10 +290,13 @@ data class UiVariantOverrides(
 
     /**
      * What survives picking a preset theme: the reading choices made
-     * from the lyrics page (its header), not the theme customizations.
+     * from the lyrics page (its header, verse and chorus), not the theme
+     * customizations.
      */
     fun readerChoicesOnly(): UiVariantOverrides = UiVariantOverrides(
         lyricsHeaderStyle = lyricsHeaderStyle,
+        lyricsVerseStyle = lyricsVerseStyle,
+        lyricsChorusStyle = lyricsChorusStyle,
         showHymnOfDay = showHymnOfDay,
         showContinueCard = showContinueCard,
     )

@@ -13,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -40,7 +39,6 @@ import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.library.ContinueCard
 import com.kukilabu.ui.library.DailyHymnHeroCard
-import com.kukilabu.ui.reader.VerseBadge
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.PanelPosition
@@ -54,8 +52,8 @@ import kotlin.math.abs
 
 /**
  * Every theme shares Liquid Glass's standard layer: titles, rows, the
- * segmented track, the dock, the Hymn of the Day and Continue cards, the
- * sheet title and the verse disc sit where Liquid Glass puts them and are
+ * segmented track, the dock, the Hymn of the Day and Continue cards and
+ * the sheet title sit where Liquid Glass puts them and are
  * as tall, within half a dp, at font scale 1 and 2. A theme may change
  * how a box is painted, never the box. Text widths are not compared: a
  * theme may use a monospace number font.
@@ -169,10 +167,6 @@ class PresetMetricsParityTest {
         val sheetTitle = text(SHEET_TITLE)
         m["sheet.titleStart"] = dp(sheetTitle.left - sheet.left)
         m["sheet.titleTop"] = dp(sheetTitle.top - sheet.top)
-
-        val badge = bounds(node(hasTestTag(VERSE_TAG)))
-        m["verse.width"] = dp(badge.width)
-        m["verse.height"] = dp(badge.height)
         return m
     }
 
@@ -197,8 +191,6 @@ class PresetMetricsParityTest {
                 ContinueCard(HymnSummary("c", "b", 93, CONTINUE_TITLE, ""), bookTitle = null, onClick = {}, modifier = Modifier.testTag(CONTINUE_TAG))
                 Spacer(Modifier.height(12.dp))
                 Column(Modifier.testTag(SHEET_TAG)) { SheetTitleBar(SHEET_TITLE, closeDescription = "Close", onClose = {}) }
-                Spacer(Modifier.height(12.dp))
-                VerseBadge(3, accentColor = Color(0xFF3355AA), ink = Color.Black, modifier = Modifier.testTag(VERSE_TAG))
             }
             Spacer(Modifier.height(24.dp))
             StyledBottomDock(
@@ -247,7 +239,6 @@ class PresetMetricsParityTest {
         const val HERO_TAG = "parity_hero"
         const val CONTINUE_TAG = "parity_continue"
         const val SHEET_TAG = "parity_sheet"
-        const val VERSE_TAG = "parity_verse"
         const val CHOSEN_TAB = 1
         val TAB_ROUTES = listOf("t0", "t1", "t2", "t3")
         val TAB_LABELS = listOf("Library", "Search", "Saved", "Settings")

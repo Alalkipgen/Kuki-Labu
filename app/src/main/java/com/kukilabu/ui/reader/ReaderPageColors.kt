@@ -2,6 +2,7 @@ package com.kukilabu.ui.reader
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import com.kukilabu.domain.ReaderLayoutVariant
 import com.kukilabu.ui.theme.contrastRatio
 
@@ -64,8 +65,32 @@ internal fun accentOnOwnTint(accent: Color, alpha: Float, backdrops: List<Color>
 internal fun accentOnOwnTint(accent: Color, alpha: Float, backdrop: Color, fallbackInk: Color): Pair<Color, Color> =
     accentOnOwnTint(accent, alpha, listOf(backdrop), fallbackInk)
 
-/** The default layout's verse disc: the accent at this alpha behind the digit. */
-internal const val CARDED_BADGE_TINT = 0.16f
+/**
+ * Accent text straight on what it sits on (the default layout's verse
+ * numbers and CHORUS labels, on the page or the chorus card): the accent
+ * while it reads 4.5:1 on every one of [backdrops], else [text].
+ */
+internal fun accentOnPage(accent: Color, backdrops: List<Color>, text: Color): Color =
+    accentOnOwnTint(accent, 0f, backdrops, text).second
+
+/** The Indent chorus's lines: the lyric text mixed this far toward the accent. */
+internal const val CHORUS_INK_MIX = 0.5f
+
+/**
+ * The Indent chorus's lines on [page]: [text] mixed [CHORUS_INK_MIX] toward
+ * [accent], or less while the mix falls under 7:1 (or under the plain
+ * text's own contrast, where that is lower).
+ */
+internal fun chorusIndentInk(text: Color, accent: Color, page: Color): Color {
+    val floor = minOf(7f, contrastRatio(text, page))
+    var mix = CHORUS_INK_MIX
+    while (mix > 0f) {
+        val ink = lerp(text, accent, mix)
+        if (contrastRatio(ink, page) >= floor) return ink
+        mix -= 0.05f
+    }
+    return text
+}
 
 /**
  * A verse number's badge in the layouts other than the default: the

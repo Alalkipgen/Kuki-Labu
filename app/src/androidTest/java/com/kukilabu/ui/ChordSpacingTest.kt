@@ -20,9 +20,10 @@ import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.domain.ChordPro
-import com.kukilabu.ui.reader.CardedVerse
+import com.kukilabu.domain.LyricsVerseStyle
 import com.kukilabu.ui.reader.LyricLines
 import com.kukilabu.ui.reader.LyricTextStyle
+import com.kukilabu.ui.reader.StyledVerse
 import com.kukilabu.ui.theme.KukiLabuTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -31,7 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * A chorded line's spacing (DESIGN.md, chords): the verse disc stays on
+ * A chorded line's spacing (DESIGN.md, chords): the verse number stays on
  * the first sung line's words with chords on or off, and the space opens
  * after each chord + lyric pair rather than between a chord and its words.
  */
@@ -45,26 +46,58 @@ class ChordSpacingTest {
     private val chords = listOf("[G]Tonsot a [C]Pathen", "Halle[D7]lujah").map { ChordPro.parse(it)!! }
     private val text = LyricTextStyle(22.sp, 1.5.em, Color.Black, FontWeight.Normal)
 
-    @Test
-    fun theVerseDiscStaysOnTheFirstLyricLine() {
-        var showChords by mutableStateOf(false)
+    private fun setVerse(style: LyricsVerseStyle, showChords: () -> Boolean) {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
                 Column(Modifier.width(320.dp)) {
-                    CardedVerse(1, lines, text, Color.Blue, Color.Blue, chords = if (showChords) chords else null)
+                    StyledVerse(
+                        style = style,
+                        number = 1,
+                        lines = lines,
+                        text = text,
+                        accentColor = Color.Blue,
+                        metaColor = Color.DarkGray,
+                        pageColor = Color.White,
+                        verseCount = 3,
+                        chords = if (showChords()) chords else null,
+                    )
                 }
             }
         }
-        val disc = hasContentDescription("Verse 1")
+    }
+
+    @Test
+    fun theInlineNumberStaysOnTheFirstLyricLine() {
+        var showChords by mutableStateOf(false)
+        setVerse(LyricsVerseStyle.INLINE) { showChords }
+        val number = hasContentDescription("Verse 1")
         composeRule.waitUntilExactlyOneExists(hasText(lines[0]))
-        assertCentred(bounds(disc).center.y, bounds(hasText(lines[0])).center.y)
+        // In the first line's indent, on its line.
+        assertCentred(bounds(number).center.y, bounds(hasText(lines[0])).center.y)
+        assertEquals("number at the line's start", bounds(hasText(lines[0])).left, bounds(number).left, px(1f))
+
+        composeRule.runOnIdle { showChords = true }
+        // With chords it is read with the line, and sits on the lyric row: the line is no taller than a chorded line.
+        val first = hasContentDescription("Verse 1, ${lines[0]}")
+        composeRule.waitUntilExactlyOneExists(first)
+        assertEquals("number adds no row", bounds(hasContentDescription(lines[1])).height, bounds(first).height, px(1f))
+    }
+
+    @Test
+    fun theDropNumeralHangsBesideTheVerseAndFollowsTheChords() {
+        var showChords by mutableStateOf(false)
+        setVerse(LyricsVerseStyle.DROP) { showChords }
+        val numeral = hasContentDescription("Verse 1")
+        composeRule.waitUntilExactlyOneExists(hasText(lines[0]))
+        val plain = bounds(numeral)
+        val firstLine = bounds(hasText(lines[0]))
+        assertTrue("numeral beside the verse", plain.right <= firstLine.left)
+        assertTrue("numeral two lines deep", plain.bottom > firstLine.bottom)
 
         composeRule.runOnIdle { showChords = true }
         composeRule.waitUntilExactlyOneExists(hasContentDescription(lines[0]))
-        // The words are the bottom of the chorded line (its chord row is above them).
-        val line = bounds(hasContentDescription(lines[0]))
-        val lyricBox = px(22f * 1.25f)
-        assertCentred(bounds(disc).center.y, line.bottom - lyricBox / 2)
+        // It moves down with the first lyric, under its chord row.
+        assertTrue("numeral under the chord row", bounds(numeral).top - plain.top > px(22f * 0.4f))
     }
 
     @Test
@@ -91,6 +124,6 @@ class ChordSpacingTest {
 
     private fun px(dp: Float): Float = with(composeRule.density) { dp.dp.toPx() }
 
-    private fun assertCentred(disc: Float, lyric: Float) =
-        assertEquals("disc centre vs first lyric line centre", lyric, disc, px(2f))
+    private fun assertCentred(number: Float, lyric: Float) =
+        assertEquals("number centre vs first lyric line centre", lyric, number, px(2f))
 }
