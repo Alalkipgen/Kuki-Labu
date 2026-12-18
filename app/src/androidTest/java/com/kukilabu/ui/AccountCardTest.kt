@@ -14,17 +14,18 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.sync.SyncAccount
-import com.kukilabu.ui.settings.AccountCardContent
 import com.kukilabu.ui.settings.AccountStatus
 import com.kukilabu.ui.settings.AccountStatus.Line
 import com.kukilabu.ui.settings.SwitchAccountDialog
+import com.kukilabu.ui.settings.SyncRowContent
+import com.kukilabu.ui.settings.SyncSheetContent
 import com.kukilabu.ui.theme.KukiLabuTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Settings' Account card for Drive sync, from its status alone, and the switch-account question. */
+/** Settings' Sync with Google row and sheet, from the status alone, and the switch-account question. */
 @RunWith(AndroidJUnit4::class)
 class AccountCardTest {
 
@@ -37,7 +38,7 @@ class AccountCardTest {
     private fun show(status: AccountStatus, now: Long = NOW) {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
-                AccountCardContent(
+                SyncSheetContent(
                     status = status,
                     now = now,
                     busy = false,
@@ -77,14 +78,32 @@ class AccountCardTest {
     }
 
     @Test
-    fun theMenuSignsOutOrDeletesTheCloudBackup() {
+    fun signOutAndDeleteTheCloudBackupAreButtonsInTheSheet() {
         show(AccountStatus.SignedIn(account, Line.NOT_YET, lastSyncAt = null))
         composeRule.onNodeWithText("Not synced yet").assertExists()
-        composeRule.onNodeWithContentDescription("More account options").performClick()
+        composeRule.onNodeWithText("Favourites · Setlists · Chords").assertExists()
         composeRule.onNodeWithText("Sign out").performClick()
-        composeRule.onNodeWithContentDescription("More account options").performClick()
         composeRule.onNodeWithText("Delete cloud backup").performClick()
         assertEquals(listOf("sign out", "delete"), tapped)
+    }
+
+    @Test
+    fun theRowIsOneLineWithABadgeOnceSignedIn() {
+        var status by mutableStateOf<AccountStatus>(AccountStatus.SignedOut(deletedElsewhere = false))
+        composeRule.setContent {
+            KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+                SyncRowContent(status = status, now = NOW, onClick = { tapped += "open" })
+            }
+        }
+        composeRule.onNodeWithText("Sync with Google").performClick()
+        assertEquals(listOf("open"), tapped)
+        composeRule.onNodeWithText("Sign in with Google").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Synced just now").assertDoesNotExist()
+
+        status = AccountStatus.SignedIn(account, Line.SYNCED, lastSyncAt = NOW - 20_000)
+        composeRule.onNodeWithText("Sync with Google").assertExists()
+        composeRule.onNodeWithText("Lal Thang").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Synced just now", useUnmergedTree = true).assertExists()
     }
 
     @Test
@@ -92,7 +111,7 @@ class AccountCardTest {
         var status by mutableStateOf<AccountStatus>(AccountStatus.SignedIn(account, Line.RECONNECT, NOW))
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
-                AccountCardContent(status, NOW, false, { tapped += "sign in" }, { tapped += "sync now" }, {}, {})
+                SyncSheetContent(status, NOW, false, { tapped += "sign in" }, { tapped += "sync now" }, {}, {})
             }
         }
         composeRule.onNodeWithText("Reconnect Google to keep syncing").assertExists()

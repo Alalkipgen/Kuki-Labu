@@ -334,7 +334,14 @@ right-to-left language the slides mirror.
   scroll sideways as a last resort (D-40, D-43).
 - **Settings:** big "Settings" title (a small title bar fades in on
   scroll), then the groups straight away — no Preview card; the Text &
-  spacing sheet has its own (D-86). Groups: Appearance (Theme
+  spacing sheet has its own (D-86). Groups: Sync (one row: Google's
+  colour G on a white tile and "Sync with Google", a small badge on the
+  G once signed in — green ✓ synced, accent sync symbol syncing, red !
+  needs attention — → the Sync with Google sheet: signed out, a pitch
+  card and Google's white "Sign in with Google" button; signed in, the
+  account card, a status card with "Favourites · Setlists · Chords",
+  Sync now / Reconnect beside Sign out, red Delete cloud backup under
+  them; D-157), Appearance (Theme
   → the style grid alone (D-65) · Customize theme → the Style
   Customizer — its only entry — with a "Custom" pill once something
   is changed (D-54, D-65); its preview shows a mini book bar over the
@@ -352,7 +359,7 @@ right-to-left language the slides mirror.
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen
   on; Show sol-fa; Show chords, the same switch as the lyrics page's
-  Aa sheet), Backup (Save a backup → the phone's Save dialog with a
+  Aa sheet), Backup (filled download / upload icons, D-157; Save a backup → the phone's Save dialog with a
   dated name, "Kuki-Labu backup YYYY-MM-DD.json"; Restore a backup →
   pick a file → a dialog that says what the file holds ("It holds 12
   favourites, 2 setlists and your settings. Anything this phone
