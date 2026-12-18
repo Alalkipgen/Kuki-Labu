@@ -499,6 +499,7 @@
     <string name="customizer_corner_value">%1$d dp</string>
     <string name="customizer_show_hymn_of_day">Show Hymn of the Day</string>
     <string name="customizer_show_continue_card">Show Continue card</string>
+    <string name="customizer_auto_scroll_buttons">Auto-scroll buttons</string>
     <string name="customizer_lyrics_page_layout">Lyrics page layout</string>
     <string name="customizer_card_architecture">Card architecture</string>
     <string name="customizer_corner_radius">Corner radius</string>

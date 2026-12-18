@@ -200,6 +200,17 @@ enum class NavButtonStyle(val label: String) {
     ACCENT_RING("Connected"),
 }
 
+/**
+ * The two buttons beside ❚❚ while auto-scroll runs: − / + (the default),
+ * or the same two jobs drawn as 10-second skip icons in music player
+ * order (⏮ · replay 10 · ❚❚ · forward 10 · ⏭).
+ */
+@Serializable
+enum class AutoScrollButtons(val label: String) {
+    PLUS_MINUS("− / +"),
+    SKIP("Skip icons"),
+}
+
 @Serializable
 data class UiVariantOverrides(
     val cardStyle: CardStyleOverride? = null,
@@ -234,6 +245,7 @@ data class UiVariantOverrides(
     val bookBarStyle: BookBarStyle = BookBarStyle.BAR,
     val bookBarHeight: BookBarHeight = BookBarHeight.REGULAR,
     val navButtonStyle: NavButtonStyle = NavButtonStyle.SOFT_DISC,
+    val autoScrollButtons: AutoScrollButtons = AutoScrollButtons.PLUS_MINUS,
 ) {
     fun hasCustomizations(): Boolean = this != UiVariantOverrides()
 

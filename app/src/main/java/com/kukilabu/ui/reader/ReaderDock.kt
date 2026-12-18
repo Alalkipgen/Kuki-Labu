@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kukilabu.app.R
+import com.kukilabu.domain.AutoScrollButtons
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.LyricsPlayerDockStyle
 import com.kukilabu.domain.NavButtonStyle
@@ -260,7 +261,9 @@ internal const val TOTAL_FLASH_MS = 1_500L
 /**
  * The lyrics page dock: ♥ · ⏮ · ▶ · ⏭ · ⛶. While auto-scroll runs it
  * turns into − · ⏮ · ❚❚ · ⏭ · + (− a shorter run, so faster; + a longer
- * one, so slower) with a progress line; paused, it reads ♥ · ⏮ · ▶ · ⏭ · ■
+ * one, so slower) with a progress line along its top; with Customize ›
+ * Lyrics › Auto-scroll buttons on Skip icons it reads ⏮ · replay 10 · ❚❚ ·
+ * forward 10 · ⏭ instead (the same − and + jobs). Paused, it reads ♥ · ⏮ · ▶ · ⏭ · ■
  * (Stop). ⏮ and ⏭ open the neighbouring hymn; while a run is going it
  * starts again there after the countdown. There is no caption: the
  * countdown, and for a moment after − or + the run's new total, show just
@@ -274,6 +277,7 @@ internal fun ReaderDock(
     dockStyle: LyricsPlayerDockStyle,
     playButtonStyle: PlayButtonStyle,
     navButtonStyle: NavButtonStyle,
+    autoScrollButtons: AutoScrollButtons,
     isFavourite: Boolean,
     prevNumber: Int?,
     nextNumber: Int?,
@@ -319,21 +323,60 @@ internal fun ReaderDock(
             label = "readerDock",
         ) { shown ->
             val running = shown == DockMode.RUNNING
+            // Skip icons: the same − and + jobs as replay 10 / forward 10
+            // beside ❚❚, with ⏮ and ⏭ at the ends (music player order).
+            val skip = running && autoScrollButtons == AutoScrollButtons.SKIP
+            val prevButton: @Composable (NavSide?) -> Unit = { navSide ->
+                SideButton(
+                    icon = Symbols.SkipPreviousFilled,
+                    description = prevNumber?.let { stringResource(R.string.reader_prev_number, it) }
+                        ?: stringResource(R.string.reader_prev),
+                    enabled = prevNumber != null,
+                    look = side,
+                    onClick = onPrev,
+                    side = navSide,
+                )
+            }
+            val nextButton: @Composable (NavSide?) -> Unit = { navSide ->
+                SideButton(
+                    icon = Symbols.SkipNextFilled,
+                    description = nextNumber?.let { stringResource(R.string.reader_next_number, it) }
+                        ?: stringResource(R.string.reader_next),
+                    enabled = nextNumber != null,
+                    look = side,
+                    onClick = onNext,
+                    side = navSide,
+                )
+            }
+            val fasterButton: @Composable (NavSide?) -> Unit = { navSide ->
+                SideButton(
+                    icon = if (skip) Symbols.Replay10 else Symbols.Remove,
+                    description = stringResource(R.string.reader_autoscroll_faster, step),
+                    enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
+                    look = side,
+                    onClick = onFaster,
+                    side = navSide,
+                )
+            }
+            val slowerButton: @Composable (NavSide?) -> Unit = { navSide ->
+                SideButton(
+                    icon = if (skip) Symbols.Forward10 else Symbols.Add,
+                    description = stringResource(R.string.reader_autoscroll_slower, step),
+                    enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
+                    look = side,
+                    onClick = onSlower,
+                    side = navSide,
+                )
+            }
             DockRow(
                 dockStyle = dockStyle,
                 grouped = side.connected,
                 progress = if (shown == DockMode.IDLE) null else progress,
                 start = {
-                    if (running) {
-                        SideButton(
-                            icon = Symbols.Remove,
-                            description = stringResource(R.string.reader_autoscroll_faster, step),
-                            enabled = durationSec > AutoScrollMath.MIN_DURATION_SEC,
-                            look = side,
-                            onClick = onFaster,
-                        )
-                    } else {
-                        DockCircleButton(
+                    when {
+                        skip -> prevButton(null)
+                        running -> fasterButton(null)
+                        else -> DockCircleButton(
                             icon = if (isFavourite) icons.favourites else icons.favouriteBorder,
                             description = stringResource(
                                 if (isFavourite) R.string.reader_fav_remove else R.string.reader_fav_add,
@@ -344,15 +387,7 @@ internal fun ReaderDock(
                     }
                 },
                 center = {
-                    SideButton(
-                        icon = Symbols.SkipPreviousFilled,
-                        description = prevNumber?.let { stringResource(R.string.reader_prev_number, it) }
-                            ?: stringResource(R.string.reader_prev),
-                        enabled = prevNumber != null,
-                        look = side,
-                        onClick = onPrev,
-                        side = NavSide.START,
-                    )
+                    if (skip) fasterButton(NavSide.START) else prevButton(NavSide.START)
                     PlayButton(
                         playButtonStyle = playButtonStyle,
                         icon = if (running) Symbols.PauseFilled else Symbols.PlayArrowFilled,
@@ -371,26 +406,13 @@ internal fun ReaderDock(
                         backdrops = playBackdrops,
                         onClick = if (running) onPause else onPlay,
                     )
-                    SideButton(
-                        icon = Symbols.SkipNextFilled,
-                        description = nextNumber?.let { stringResource(R.string.reader_next_number, it) }
-                            ?: stringResource(R.string.reader_next),
-                        enabled = nextNumber != null,
-                        look = side,
-                        onClick = onNext,
-                        side = NavSide.END,
-                    )
+                    if (skip) slowerButton(NavSide.END) else nextButton(NavSide.END)
                 },
                 end = {
-                    when (shown) {
-                        DockMode.RUNNING -> SideButton(
-                            icon = Symbols.Add,
-                            description = stringResource(R.string.reader_autoscroll_slower, step),
-                            enabled = durationSec < AutoScrollMath.MAX_DURATION_SEC,
-                            look = side,
-                            onClick = onSlower,
-                        )
-                        DockMode.PAUSED -> PlayButton(
+                    when {
+                        skip -> nextButton(null)
+                        running -> slowerButton(null)
+                        shown == DockMode.PAUSED -> PlayButton(
                             playButtonStyle = playButtonStyle,
                             icon = Symbols.StopFilled,
                             description = stringResource(R.string.reader_autoscroll_stop),
@@ -399,7 +421,7 @@ internal fun ReaderDock(
                             onClick = onStop,
                             size = 48.dp,
                         )
-                        DockMode.IDLE -> DockCircleButton(
+                        else -> DockCircleButton(
                             icon = icons.fullscreen,
                             description = stringResource(R.string.reader_focus_enter),
                             tint = onSurface,
@@ -533,8 +555,9 @@ private fun DockRow(
                             },
                         ),
                 ) {
+                    // The buttons sit a little low, under the progress line on top.
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(72.dp).padding(horizontal = 9.dp),
+                        modifier = Modifier.fillMaxWidth().height(72.dp).padding(start = 9.dp, end = 9.dp, top = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         content = content,
@@ -552,8 +575,8 @@ private fun DockRow(
                             progress = progress,
                             color = accent,
                             modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(horizontal = 30.dp, vertical = 3.dp)
+                                .align(Alignment.TopCenter)
+                                .padding(start = 30.dp, end = 30.dp, top = 7.dp)
                                 .fillMaxWidth()
                                 .height(3.dp),
                         )
@@ -563,7 +586,7 @@ private fun DockRow(
         }
         LyricsPlayerDockStyle.SPLIT_THREE_POD -> {
             // Three pods of one height: the side buttons in circles, the
-            // middle in a pill with the progress line along its foot.
+            // middle in a pill with the progress line along its top.
             BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)) {
                 val pod = if (constraints.hasBoundedWidth) {
                     splitPodDp(maxWidth.value, listOfNotNull(start, end).size).dp
@@ -582,7 +605,7 @@ private fun DockRow(
                                 progress = progress,
                                 color = accent,
                                 modifier = Modifier
-                                    .align(Alignment.BottomCenter)
+                                    .align(Alignment.TopCenter)
                                     .padding(horizontal = 26.dp, vertical = 3.dp)
                                     .fillMaxWidth()
                                     .height(3.dp),

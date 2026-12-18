@@ -232,11 +232,12 @@ right-to-left language the slides mirror.
   (Play / Pause / Stop), ■ at 48 dp (D-133). The four dock styles
   (D-134): Floating Glass, a 36 dp-corner bar with a soft shadow just
   outside it and a 1 dp light along its top, the progress line inside
-  its foot; Split 3-Pod, three 64 dp-tall pods (♥ and ⛶ / ■ in
+  its top edge and the buttons 3 dp lower; Split 3-Pod, three 64 dp-tall pods (♥ and ⛶ / ■ in
   circles, the player in a pill with the progress line along its
-  foot), all three shrinking together to as little as 52 dp on a
+  top), all three shrinking together to as little as 52 dp on a
   320 dp screen so the buttons keep their size; Neo-Brutal, a 2 dp ink frame on a solid card with a 4 dp hard
-  shadow, the progress a 5 dp bar along its top; Frameless, no box and
+  shadow, the progress a 5 dp bar along its top and the buttons 3 dp
+  lower; Frameless, no box and
   no rule, the lyrics fading out under the buttons and a thin progress
   line above them. Swipe and edge taps page too. A sideways
   drag moves the page with the finger and the neighbouring hymn
@@ -253,8 +254,13 @@ right-to-left language the slides mirror.
   countdown (3 · 2 · 1) and, for 1.5 s after − or +, the new total
   ("⏱ 2:20") show in a chip just above the dock, and ❚❚ speaks the
   time left. ⏮ / ⏭ during a run open that hymn and its run starts
-  after the countdown. A touch or a drag pauses it and the dock reads
-  ♥ · ⏮ · ▶ · ⏭ · ■ — ■ stops the run (D-53, D-127).
+  after the countdown. Customize › Lyrics › Auto-scroll buttons keeps
+  − / + (the default) or picks Skip icons: ⏮ · replay 10 · ❚❚ ·
+  forward 10 · ⏭, music player order, replay 10 doing −'s job and
+  forward 10 +'s, with the same names for TalkBack and the same total
+  chip; its two tiles show a running dock in miniature, the progress
+  line on top (D-160). A touch or a drag pauses it and the dock reads
+  ♥ · ⏮ · ▶ · ⏭ · ■ in both — ■ stops the run (D-53, D-127).
   Focus mode leaves only a 44 dp ⤡ at bottom right (16 dp in, above
   the navigation bar), which fades to 40 % after 3 s and comes back
   on any tap; the lyrics keep 80 dp clear under their last line, and
