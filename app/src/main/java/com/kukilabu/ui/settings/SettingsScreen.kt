@@ -126,7 +126,8 @@ private val CollapseAfter = 56.dp
 private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
- * Settings: the Sync group's Account card (Drive sync), a live Preview
+ * Settings: the Sync group's one row, Sync with Google (Drive sync, its
+ * own sheet), a live Preview
  * of the reading text, then Appearance (Theme ·
  * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
  * Keep screen on · Show sol-fa) and App (Check for updates › · About ›) groups, and
@@ -215,7 +216,7 @@ fun SettingsScreen(
             ScreenTitle(stringResource(R.string.settings_title))
             Column(Modifier.padding(horizontal = 14.dp)) {
                 GroupLabel(stringResource(R.string.settings_group_sync))
-                AccountCard(container, onNote = { note(BackupNote.Message(it)) })
+                SyncRow(container, onNote = { note(BackupNote.Message(it)) })
 
                 GroupLabel(stringResource(R.string.settings_group_appearance))
                 StyledCard {
@@ -324,14 +325,14 @@ fun SettingsScreen(
                     SettingsRow(
                         title = stringResource(R.string.settings_backup_save),
                         onClick = { saveBackup.launch(BackupFiles.fileName()) },
-                        leading = { IconTile(Symbols.Save) },
+                        leading = { IconTile(Symbols.DownloadFilled) },
                     )
                     RowDivider()
                     SettingsRow(
                         title = stringResource(R.string.settings_backup_restore),
                         // Any file: a backup sent by chat or mail often arrives untyped.
                         onClick = { pickBackup.launch(arrayOf("*/*")) },
-                        leading = { IconTile(Symbols.SettingsBackupRestore) },
+                        leading = { IconTile(Symbols.UploadFilled) },
                     )
                 }
 
@@ -469,7 +470,7 @@ fun SettingsScreen(
     }
 }
 
-/** What saving or restoring a backup file, or the Account card, said, shown in a snackbar. */
+/** What saving or restoring a backup file, or Sync with Google, said, shown in a snackbar. */
 private sealed interface BackupNote {
     data class Message(val text: String) : BackupNote
     data object Saved : BackupNote
@@ -549,7 +550,7 @@ private fun GroupLabel(text: String) {
 
 /** The 40 dp soft accent tile at the start of a row. */
 @Composable
-private fun Tile(content: @Composable () -> Unit) {
+internal fun Tile(content: @Composable () -> Unit) {
     val shape = LocalAppStyle.current.shapes.settingsTile()
     Box(
         modifier = Modifier
@@ -561,7 +562,7 @@ private fun Tile(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun IconTile(icon: ImageVector) {
+internal fun IconTile(icon: ImageVector) {
     Tile {
         Icon(
             imageVector = icon,
@@ -578,7 +579,7 @@ private fun IconTile(icon: ImageVector) {
  * chevron (the size pill).
  */
 @Composable
-private fun SettingsRow(
+internal fun SettingsRow(
     title: String,
     onClick: (() -> Unit)?,
     leading: @Composable () -> Unit,
