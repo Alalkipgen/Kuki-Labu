@@ -418,6 +418,17 @@ theme preset changes, and Reset clears them. One branch per option.
 - [x] Book bar as one bar or pills, 48 dp or a compact 40 dp (Customizer › Sliders)
 - [x] App text size 90–130 % in Settings › Reading, the lyrics keeping their own size
 
+### Phase 3 — Owner requests: sheets, sync, Customize, chords, dock
+
+From the owner's approved samples (2026-12-18). One branch per item,
+stacked in this order.
+
+- [x] Every sheet on the style's own page; Aa sheet: no size chips, Start delay inside Auto-scroll
+- [ ] Sync with Google as one Settings row and a sheet; backup icons Save ↓ / Restore ↑
+- [ ] Customize: no mini book bar in the preview, no ✓ on the Lyrics and Slider tiles
+- [ ] Chord editor: Delete in place of the Edit pill; chord sheet Major / Minor → Key → In this key → Add, saved with OK
+- [ ] Auto-scroll dock: progress line on top; − / + or skip icons (Customize › Lyrics)
+
 ### Phase 3 — Production audit
 
 Senior-engineer audit before v1.0; the plan, findings and progress live

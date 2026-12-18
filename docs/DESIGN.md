@@ -136,16 +136,19 @@ right-to-left language the slides mirror.
   away, in the Library's order (D-67, D-84; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
   one. **Aa** opens the Reading sheet at half height (drag up for
-  all of it; sheets are opaque) as four cards (the style's card fill), each with an
-  accent icon tile, a heading and its value at the end (D-154):
-  **Text** ("19 sp · 1.5×": A− / slider / A+, the six reader sizes
-  16 · 19 · 22 · 26 · 30 · 34 as one-tap chips, line spacing Tight ·
+  all of it; every sheet is the style's own page — its canvas and
+  backdrop — so nothing shows through, D-156) as four cards (the
+  style's own card: fill, outline, corners, Brutal shadow), each with an
+  accent icon tile, a heading and its value at the end (D-154, D-156):
+  **Text** ("19 sp · 1.5×": A− / slider / A+, line spacing Tight ·
   Normal · Relaxed = 1.3× · 1.5× · 1.8×), **Show** (filter chips
   Sol-fa · Chords · G — only on a hymn with chords, D-64 — · Full
   chorus, filled with a ✓ when on; then Add / Edit chords),
   **Auto-scroll** (this hymn's m:ss, −10s / +10s and a 0:30–10:00
-  slider in 10 s steps, saved when released; Start delay · all hymns
-  as chips; "Reset to m:ss") and **Look** (header, theme — Light ·
+  slider in 10 s steps, saved when released; under a divider the
+  Start delay with its own hourglass heading and Off · 5s · 10s · 15s
+  as a segmented track; "Reset to m:ss" as a full-width tonal button
+  at the end of the card) and **Look** (header, theme — Light ·
   Dark · Sepia · Aura, app-wide — and page colour Auto · Sky ·
   Lavender · Cream · Mint · Night, kept when the theme changes). **⋮** opens the More
   options sheet: the hymn's number and title (up to two lines), then list rows

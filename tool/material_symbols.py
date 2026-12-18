@@ -29,7 +29,7 @@ ICONS = [
     ("expand_more", 0, 0), ("explore", 0, 0), ("explore", 1, 0), ("favorite", 0, 0),
     ("favorite", 1, 0), ("find_in_page", 0, 0), ("find_in_page", 1, 0),
     ("format_line_spacing", 0, 0), ("format_size", 0, 0), ("fullscreen", 0, 0),
-    ("fullscreen_exit", 0, 0), ("grid_view", 0, 0), ("grid_view", 1, 0), ("history", 0, 0),
+    ("fullscreen_exit", 0, 0), ("grid_view", 0, 0), ("grid_view", 1, 0), ("history", 0, 0), ("hourglass_top", 0, 0),
     ("image", 0, 0), ("info", 0, 0), ("keyboard_arrow_down", 0, 0), ("keyboard_arrow_right", 0, 1),
     ("keyboard_arrow_up", 0, 0), ("kid_star", 0, 0), ("kid_star", 1, 0), ("library_books", 0, 0),
     ("library_books", 1, 0), ("library_music", 0, 0), ("library_music", 1, 0),
