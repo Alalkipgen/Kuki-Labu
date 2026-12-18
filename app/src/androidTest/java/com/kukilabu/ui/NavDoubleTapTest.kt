@@ -50,7 +50,7 @@ class NavDoubleTapTest {
         composeRule.onNode(row).performClick()
         composeRule.mainClock.autoAdvance = true
 
-        composeRule.waitUntilExactlyOneExists(hasText(BOOK_LABEL), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(READER_NUMBER), TIMEOUT_MS)
         composeRule.waitForIdle()
         composeRule.onNode(hasContentDescription(BACK)).performClick()
         composeRule.waitUntilExactlyOneExists(row, TIMEOUT_MS)
@@ -60,14 +60,15 @@ class NavDoubleTapTest {
         composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
         composeRule.waitUntilExactlyOneExists(row, TIMEOUT_MS)
         composeRule.onNode(row).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText(BOOK_LABEL), TIMEOUT_MS)
+        composeRule.waitUntilExactlyOneExists(hasContentDescription(READER_NUMBER), TIMEOUT_MS)
     }
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
         const val HYMN_TITLE = "Leiset Chunga Cheng Mijousen" // shown in Title Case
-        const val BOOK_LABEL = "HOUBUNGLA"
+        // The open reader's hymn number (the header's number chip, D-164): one reader, one chip.
+        const val READER_NUMBER = "Hymn 1, go to number"
         const val BACK = "Back"
     }
 }

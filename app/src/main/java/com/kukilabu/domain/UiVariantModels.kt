@@ -133,11 +133,11 @@ enum class ReaderLayoutVariant(val label: String, val subtitle: String) {
 }
 
 /**
- * Where the hymn number, book and sol-fa sit at the top of the lyrics
- * page. Compact puts the number in the top bar and the book and sol-fa
- * on one line (the most lyrics on the first screen); Comfortable (shown
- * as "Roomy") gives the sol-fa its own line; Classic shows a big number
- * above the title.
+ * The top of the lyrics page (D-164). Compact, the default, puts the
+ * number in a small chip beside the book and sol-fa, with the title under
+ * them; Comfortable (shown as "Card") puts the book, title and sol-fa in
+ * a card and leaves the number to the top bar; Classic centres a big
+ * number above the title.
  */
 @Serializable
 enum class LyricsHeaderStyle {
