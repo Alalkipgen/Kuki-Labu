@@ -1287,19 +1287,14 @@ private fun LyricsTabContent(
 
     // Where the number, book and sol-fa sit; the Aa sheet offers the same choice.
     CustomizerCard(title = stringResource(R.string.customizer_lyrics_header)) {
-        Text(
-            text = stringResource(R.string.customizer_lyrics_header_desc),
-            style = AppType.supporting,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(10.dp))
         LyricsHeaderPicker(selected = overrides.lyricsHeaderStyle, onSelect = { chosen ->
             onUpdate { it.copy(lyricsHeaderStyle = chosen) }
         })
     }
 
-    // The number in the top bar; Classic shows it big in the header instead.
-    if (overrides.lyricsHeaderStyle != LyricsHeaderStyle.CLASSIC) CustomizerCard(title = stringResource(R.string.customizer_top_bar_number)) {
+    // The number in the top bar: only the Card header leaves it there;
+    // Compact and Classic show it in the header instead (D-164).
+    if (overrides.lyricsHeaderStyle == LyricsHeaderStyle.COMFORTABLE) CustomizerCard(title = stringResource(R.string.customizer_top_bar_number)) {
         LyricsNumberStyle.entries.chunked(customizerColumns()).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),

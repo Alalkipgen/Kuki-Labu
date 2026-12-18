@@ -867,6 +867,11 @@ fun ReaderScreen(
     val topBarPage = readerTopBarPage(readerLayout, readerBgOverride, lyricPage, MaterialTheme.colorScheme.primary, style.isDark)
     // The theme's badge outline belongs on the theme's own page only.
     val verseBadgeBorder = style.badgeBorder.takeIf { lyricPage == style.canvasBg }
+    // Elsewhere the Card header takes the setlist card's colours (D-164).
+    val headerCardColors = if (lyricPage == style.canvasBg) null else PageCardColors(
+        fill = if (lyricsOnDark) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.55f),
+        border = if (lyricsOnDark) Color.White.copy(alpha = 0.16f) else style.cardBorder,
+    )
     val lyricFontWeight = when (readerLayout) {
         ReaderLayoutVariant.SPOTIFY_FULL, ReaderLayoutVariant.STAGE_PRO -> FontWeight.Bold
         else -> FontWeight.Normal
@@ -1096,7 +1101,7 @@ fun ReaderScreen(
                         )
                     }
 
-                    // The header: number (Classic), book, title, tune and sol-fa.
+                    // The header: number, book, title, tune and sol-fa.
                     item(key = "header") {
                         val tuneLabel = e.text.tune?.let { stringResource(R.string.reader_tune, it) }
                         val solfa = e.text.solfa
@@ -1116,6 +1121,7 @@ fun ReaderScreen(
                             onNumberClick = openNumberPad,
                             onTitleBottom = { titleBottomPx = it },
                             showNumber = focusMode,
+                            pageCard = headerCardColors,
                         )
                     }
 
@@ -1402,6 +1408,7 @@ fun ReaderScreen(
                             onNumberClick = {},
                             onTitleBottom = {},
                             showNumber = focusMode,
+                            pageCard = headerCardColors,
                         )
                         peekText.verses.take(PEEK_VERSES).forEachIndexed { index, stanza ->
                             if (readerLayout == ReaderLayoutVariant.CARDED) {

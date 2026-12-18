@@ -116,22 +116,27 @@ right-to-left language the slides mirror.
 - **Reader:** a floating top bar ← · number ▾ · Aa · ⋮ over the
   lyrics, which run edge to edge — under the status bar and under the
   floating dock, fading out beneath both (D-53). The **lyrics
-  header** has three styles (Customize ›
-  Lyrics, or Aa): **Compact** (default) — the number in the top bar,
-  then a row with the book in spaced capitals and the sol-fa chip
-  (an outlined "♪ Doh is C · m" at the row's end, 32 dp, 12.5 sp
-  SemiBold capped at 1.15× — 34 dp and 13.5 sp in Roomy — with a quiet
-  25 % outline, D-54), the big title and
-  the tune/meter/scripture line; **Roomy** ("More space"; called
-  Comfortable before D-53) — the same with the sol-fa chip on its own
-  line under the meta; **Classic** — a big accent number with the
-  book beside it heads the page and the bar's middle stays empty.
-  The top-bar number has four styles (Customize › Lyrics, Compact
-  and Roomy only). Once the title scrolls under the bar it becomes a
-  glass pill: one row with a 16 sp number and the title (every
-  style), and a reading-progress line that shows only while
-  auto-scroll is not active. The number
-  (Classic: the big number and the pill) opens the go-to-number
+  header** has three styles (Customize › Lyrics, or Aa; D-164), picked
+  from three sketch cards with Compact marked "Default":
+  **Compact** ("Number chip", default) — the number and ▾ in a 44 dp
+  chip (the accent's tint; Neo-Brutal: its yellow with an ink border)
+  with "Houbungla · ♪ Doh is C · m" beside it (13.5 sp, capped at
+  1.15×), then the title across the full width and the
+  tune/meter/scripture line; **Card** ("Title in a card"; stored as
+  Comfortable, "Roomy" before D-164) — the book in spaced capitals, the
+  title, the meta line and a "♪ Doh is C · m" tag in a card in the
+  theme's card look (on Night, the tints, Manuscript and the dark
+  layouts the setlist card's colours); **Classic** ("Big number") —
+  centred: a big accent number ▾ between two hairlines, BOOK · ♪ key,
+  the title and a small ◆ ornament. The title is always larger than the
+  lyrics (Compact 1.15×, Card 1.26×, Classic 1.2×, at most 42 sp).
+  Only Card keeps the number in the top bar, so the top-bar number's
+  four styles (Customize › Lyrics) show for Card only; in Compact and
+  Classic the bar's middle stays empty. Once the title scrolls under
+  the bar it becomes a glass pill: one row with a 16 sp number and the
+  title (every style), and a reading-progress line that shows only
+  while auto-scroll is not active. The number
+  (Compact: the chip; Classic: the big number; and the pill) opens the go-to-number
   same keypad sheet, on this book with every book a tab or a swipe
   away, in the Library's order (D-67, D-84; "No hymn 600" when missing; TalkBack
   "Hymn 2, go to number"); the picked hymn opens in place of this
@@ -276,7 +281,8 @@ right-to-left language the slides mirror.
   the navigation bar), which fades to 40 % after 3 s and comes back
   on any tap; the lyrics keep 80 dp clear under their last line, and
   with the top bar gone the book label leads with the number,
-  "2 · HOUBUNGLA" (Compact and Roomy; D-54). A setlist run shows
+  "2 · HOUBUNGLA" (Card; Compact's chip and Classic already show it;
+  D-54, D-164). A setlist run shows
   "2 of 5 · Sunday Service · Exit" above the header (the place first,
   so a long name never hides it, D-79) and, after the lyrics, "Next
   in setlist · 7 Title · 3 of 5 · Houbungla · Next ›" (on the last
