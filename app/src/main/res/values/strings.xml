@@ -488,8 +488,6 @@
     <string name="customizer_discard_action">Discard</string>
     <string name="customizer_keep_editing">Keep editing</string>
     <string name="customizer_apply">Apply</string>
-    <string name="customizer_preview">Preview</string>
-    <string name="customizer_example_hymn">Example hymn</string>
     <string name="customizer_tab_surface">Surface</string>
     <string name="customizer_tab_sliders">Sliders</string>
     <string name="customizer_tab_icons">Icons</string>

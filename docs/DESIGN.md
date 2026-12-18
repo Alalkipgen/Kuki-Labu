@@ -360,11 +360,15 @@ right-to-left language the slides mirror.
   them; D-157), Appearance (Theme
   → the style grid alone (D-65) · Customize theme → the Style
   Customizer — its only entry — with a "Custom" pill once something
-  is changed (D-54, D-65); its preview shows the example hymn's row
-  alone (D-158), and its tabs Surface · Sliders · Icons · Lyrics are
-  pages a sideways swipe turns, the selected fill sliding with the
-  finger, each tab keeping its scroll, the track drawn in the draft
-  theme (D-155); a chosen Lyrics or Slider bar style tile shows by its
+  is changed (D-54, D-65); no separate preview — its tabs and every
+  tile are drawn in the draft theme (D-161) — and its tabs Surface ·
+  Sliders · Icons · Lyrics are pages a sideways swipe turns, the
+  selected fill sliding with the finger, each tab keeping its scroll,
+  the track drawn in the draft theme (D-155); Reset · Apply at the
+  foot: Apply is quiet (Reset's look, does nothing) until something
+  changes, then filled; a tap saves for the whole app and stays on
+  the page, Apply going quiet again; Back with unapplied picks asks
+  "Discard theme changes?" (D-161); a chosen Lyrics or Slider bar style tile shows by its
   accent outline, fill and label alone, no ✓ (D-158) ·
   Font → font sheet · Haptic feedback switch, on by default, D-56),
   Reading
