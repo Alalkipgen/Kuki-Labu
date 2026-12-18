@@ -348,8 +348,7 @@
     <string name="reader_tune">Tune: %1$s</string>
     <string name="reader_text_smaller">Smaller text</string>
     <string name="reader_text_larger">Larger text</string>
-    <string name="reader_text_smaller_mark">A−</string>
-    <string name="reader_text_larger_mark">A+</string>
+    <string name="reader_text_size_mark">A</string>
     <string name="reader_autoscroll_play">Start auto-scroll</string>
     <string name="reader_autoscroll_pause">Pause auto-scroll</string>
     <string name="reader_autoscroll_left">%1$s left</string>

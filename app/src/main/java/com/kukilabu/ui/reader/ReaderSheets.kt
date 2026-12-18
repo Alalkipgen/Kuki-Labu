@@ -1,6 +1,5 @@
 package com.kukilabu.ui.reader
 
-import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -93,6 +91,13 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.Symbols
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
+import com.kukilabu.ui.components.SheetControlHeight
+import com.kukilabu.ui.components.sheetControlLabel
+import com.kukilabu.ui.components.sheetControlSurface
+import com.kukilabu.ui.components.sheetTileSurface
+import com.kukilabu.ui.components.sheetToggleSurface
 
 private val BackgroundNames = listOf(
     R.string.background_auto,
@@ -153,13 +158,16 @@ internal fun ReaderSheet(
 
 /**
  * The Aa sheet: every reading setting in four cards, each the style's
- * own card on the style's page — Text (size: A−, slider, A+; line
- * spacing in words), Show (Sol-fa, Chords and Full chorus as filter
- * chips; Add / Edit chords), Auto-scroll (this hymn's time; under a
- * divider the Start delay with its own heading, then Reset) and Look
- * (header, theme, page colour). The Text and Auto-scroll headers show
- * the current value, so the half-open sheet tells the state. Each choice
- * applies at once (a slider when it is let go).
+ * own card on the style's page — Text (size: a small A, slider, a big
+ * A; line spacing in words), Show (Sol-fa, Chords and Full chorus as
+ * on / off chips; Add / Edit chords as a row), Auto-scroll (this
+ * hymn's time; under a divider the Start delay with its own heading,
+ * then Reset as a quiet text button) and Look (header, theme, page
+ * colour). The Text and Auto-scroll headers show the current value, so
+ * the half-open sheet tells the state. Each choice applies at once (a
+ * slider when it is let go). Every control is one of the sheets' own
+ * (D-162): 40 dp, 14.5 sp labels, the theme's shapes, a quiet fill,
+ * and the accent fill for the one chosen option only.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -219,7 +227,7 @@ internal fun ReadingSheet(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val textSizeLabel = stringResource(R.string.settings_text_size)
             val spacingValue = stringResource(R.string.settings_line_spacing_value, ReadingFormat.lineSpacing(ReaderLineHeights[lineStep]))
@@ -230,9 +238,10 @@ internal fun ReadingSheet(
                 ) {
                     val sizeBubble = stringResource(R.string.settings_text_size_value, sizeDraft)
                     StepPill(
-                        text = stringResource(R.string.reader_text_smaller_mark),
+                        text = stringResource(R.string.reader_text_size_mark),
                         description = stringResource(R.string.reader_text_smaller),
                         enabled = sizeDraft > UserSettings.MIN_TEXT_SIZE_SP,
+                        fontSize = 13.sp,
                     ) { saveSize(sizeDraft - 1) }
                     StyledSlider(
                         value = sizeDraft.toFloat(),
@@ -247,12 +256,13 @@ internal fun ReadingSheet(
                         valueLabel = { sizeBubble },
                     )
                     StepPill(
-                        text = stringResource(R.string.reader_text_larger_mark),
+                        text = stringResource(R.string.reader_text_size_mark),
                         description = stringResource(R.string.reader_text_larger),
                         enabled = sizeDraft < UserSettings.MAX_TEXT_SIZE_SP,
+                        fontSize = 19.sp,
                     ) { saveSize(sizeDraft + 1) }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
                 val spacingWords = listOf(R.string.reader_spacing_tight, R.string.reader_spacing_normal, R.string.reader_spacing_relaxed)
                 StyledSegmentedTrack(
                     options = ReaderLineHeights.indices.toList(),
@@ -266,16 +276,14 @@ internal fun ReadingSheet(
                         )
                     },
                     onSelect = onLineStep,
-                    large = true,
+                    sheet = true,
                 )
             }
 
             SheetCard(Symbols.Tune, stringResource(R.string.reader_card_show), value = null) {
                 val icons = LocalAppIcons.current
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
+                // Each chip is 40 dp inside a 48 dp touch, so wrapped rows sit 8 dp apart.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChipToggle(icons.musicNote, stringResource(R.string.reader_chip_solfa), settings.showSolfa, onShowSolfa)
                     if (hasChords) {
                         FilterChipToggle(
@@ -291,8 +299,10 @@ internal fun ReadingSheet(
                     }
                     FilterChipToggle(Symbols.Repeat, stringResource(R.string.reader_chip_full_chorus), settings.repeatChorusFull, onRepeatChorus)
                 }
-                Spacer(Modifier.height(4.dp))
-                LinkRow(
+                Spacer(Modifier.height(10.dp))
+                SheetCardDivider()
+                Spacer(Modifier.height(6.dp))
+                OpenRow(
                     icon = if (hasChords) Symbols.Edit else Symbols.Piano,
                     label = stringResource(if (hasChords) R.string.reader_edit_chords else R.string.reader_add_chords),
                 ) { close(onEditChords) }
@@ -311,7 +321,8 @@ internal fun ReadingSheet(
                         text = stringResource(R.string.reader_autoscroll_step_less, step),
                         description = stringResource(R.string.reader_autoscroll_faster, step),
                         enabled = durationDraft > minDuration,
-                        minWidth = 54.dp,
+                        minWidth = 58.dp,
+                        fontSize = 13.5.sp,
                     ) { saveDuration(durationDraft - step) }
                     StyledSlider(
                         value = durationDraft.toFloat(),
@@ -330,11 +341,12 @@ internal fun ReadingSheet(
                         text = stringResource(R.string.reader_autoscroll_step_more, step),
                         description = stringResource(R.string.reader_autoscroll_slower, step),
                         enabled = durationDraft < maxDuration,
-                        minWidth = 54.dp,
+                        minWidth = 58.dp,
+                        fontSize = 13.5.sp,
                     ) { saveDuration(durationDraft + step) }
                 }
                 // The start delay, inside the same card: its own heading, the four choices, then Reset.
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(18.dp))
                 SheetCardDivider()
                 SheetCardHeader(
                     icon = Symbols.HourglassTop,
@@ -347,15 +359,15 @@ internal fun ReadingSheet(
                     selected = settings.autoScrollDelaySec,
                     labelOf = { delayLabel(it) },
                     onSelect = onDelay,
-                    large = true,
+                    sheet = true,
                 )
-                TonalCardButton(
+                QuietTextButton(
                     icon = Symbols.RestartAlt,
                     text = stringResource(
                         R.string.reader_autoscroll_reset,
                         AutoScrollMath.formatDuration(settings.autoScrollDurationSec),
                     ),
-                    modifier = Modifier.padding(top = 14.dp),
+                    modifier = Modifier.padding(top = 10.dp),
                 ) {
                     durationDraft = settings.autoScrollDurationSec.coerceIn(minDuration, maxDuration)
                     onResetDuration()
@@ -364,7 +376,7 @@ internal fun ReadingSheet(
 
             // The look: how the lyrics page is laid out and coloured.
             SheetCard(Symbols.Palette, stringResource(R.string.reader_look), value = null) {
-                LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle)
+                LyricsHeaderPicker(selected = headerStyle, onSelect = onHeaderStyle, inSheet = true)
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ReaderTheme.entries.forEach { theme ->
                         ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }
@@ -405,7 +417,7 @@ internal fun ReadingSheet(
 @Composable
 private fun SheetCard(icon: ImageVector, title: String, value: String?, content: @Composable ColumnScope.() -> Unit) {
     StyledCard {
-        Column(Modifier.padding(14.dp)) {
+        Column(Modifier.padding(16.dp)) {
             SheetCardHeader(icon, title, value)
             content()
         }
@@ -413,27 +425,19 @@ private fun SheetCard(icon: ImageVector, title: String, value: String?, content:
 }
 
 /**
- * A card's heading: an accent icon tile, the title (a heading for
- * TalkBack) and, at the end, the current [value] when it has one. The
- * Start delay inside the Auto-scroll card uses the same heading.
+ * A card's heading: an accent icon tile, the title (16 sp SemiBold, a
+ * heading for TalkBack) and, at the end, the current [value] when it
+ * has one. The Start delay inside the Auto-scroll card uses the same
+ * heading.
  */
 @Composable
 private fun SheetCardHeader(icon: ImageVector, title: String, value: String?, modifier: Modifier = Modifier) {
-    val primary = MaterialTheme.colorScheme.primary
-    Row(modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(primary.copy(alpha = 0.10f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(8.dp))
+    Row(modifier.padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconTile(icon)
+        Spacer(Modifier.width(10.dp))
         Text(
             text = title,
-            style = AppType.rowTitleStrong,
+            style = AppType.section,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
@@ -441,60 +445,67 @@ private fun SheetCardHeader(icon: ImageVector, title: String, value: String?, mo
     }
 }
 
-/**
- * A full-width tonal button inside a card ("Reset to 2:30"): the accent
- * at a tenth on the card, an accent outline, icon and label; in the
- * style's own corners, with the Brutal shadow where the style has one.
- */
+/** A 30 dp accent icon tile in the theme's tile shape: a card's heading and the Add chords row. */
 @Composable
-private fun TonalCardButton(icon: ImageVector, text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun IconTile(icon: ImageVector) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
-    val shape = style.shapes.actionButton()
-    Box(modifier.fillMaxWidth()) {
-        if (style.brutalShadow != null) {
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .offset(x = 3.dp, y = 3.dp)
-                    .clip(shape)
-                    .background(style.brutalShadow),
-            )
-        }
+    Box(
+        modifier = Modifier
+            .size(30.dp)
+            .clip(style.shapes.settingsTile())
+            .background(primary.copy(alpha = 0.10f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(18.dp))
+    }
+}
+
+/**
+ * A quiet text button inside a card ("Reset to 2:30"): the accent icon
+ * and label, no fill and no outline, centred, 40 dp tall (the touch
+ * stays 48 dp) — the least-used action reads as the quietest.
+ */
+@Composable
+private fun QuietTextButton(icon: ImageVector, text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val style = LocalAppStyle.current
+    val primary = MaterialTheme.colorScheme.primary
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clip(shape)
-                .background(style.cardBg)
-                .background(primary.copy(alpha = 0.10f))
-                .border(if (style.brutalShadow != null) 2.dp else 1.dp, if (style.brutalShadow != null) style.cardBorder else primary.copy(alpha = 0.18f), shape)
+                .heightIn(min = SheetControlHeight)
+                .clip(style.shapes.actionButton())
                 .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(text, style = AppType.button, color = primary)
+            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(19.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(text, style = sheetControlLabel(chosen = true), color = primary)
         }
     }
 }
 
-/** An on / off filter chip (Sol-fa, Chords, Full chorus): filled with a ✓ when on. */
+/**
+ * An on / off chip (Sol-fa, Chords, Full chorus), 40 dp in the theme's
+ * shape: on, the accent tint with a ✓ and an accent label; off, the
+ * quiet fill with its own icon. The accent fill stays for the one
+ * chosen option of a choice, so a chip that is on never competes with
+ * it (D-162).
+ */
 @Composable
 private fun FilterChipToggle(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     val style = LocalAppStyle.current
     val haptics = rememberAppHaptics()
-    val shape = RoundedCornerShape(12.dp)
-    val ink = if (checked) style.pillActiveText else MaterialTheme.colorScheme.onSurface
+    val shape = style.shapes.track()
+    val primary = MaterialTheme.colorScheme.primary
+    val ink = if (checked) primary else MaterialTheme.colorScheme.onSurface
     Row(
         modifier = Modifier
             .heightIn(min = 48.dp)
             .padding(vertical = 4.dp)
-            .clip(shape)
-            .background(if (checked) style.pillActiveBg else MaterialTheme.colorScheme.surface)
-            .then(if (checked) Modifier else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape))
+            .heightIn(min = SheetControlHeight)
+            .sheetToggleSurface(style, shape, on = checked)
             .toggleable(
                 value = checked,
                 role = Role.Checkbox,
@@ -503,12 +514,17 @@ private fun FilterChipToggle(icon: ImageVector, label: String, checked: Boolean,
                     onChange(on)
                 },
             )
-            .padding(start = 10.dp, end = 14.dp),
+            .padding(start = 11.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (checked) Symbols.Check else icon, contentDescription = null, tint = ink, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(label, style = AppType.button, color = ink, maxLines = 1)
+        Icon(
+            if (checked) Symbols.Check else icon,
+            contentDescription = null,
+            tint = if (checked) primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(Modifier.width(7.dp))
+        Text(label, style = sheetControlLabel(chosen = checked), color = ink, maxLines = 1)
     }
 }
 
@@ -649,76 +665,105 @@ internal fun MoreSheet(
     }
 }
 
-/** A switch row: icon, label and a switch; the whole row toggles. */
-/** A row that opens something, its label in the accent: Add chords, Edit chords. */
+/**
+ * A row that opens something (Add chords, Edit chords), like every
+ * other row in the app: the accent icon tile, the label in the text
+ * colour and a muted ›.
+ */
 @Composable
-private fun LinkRow(icon: ImageVector, label: String, onClick: () -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
+private fun OpenRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val style = LocalAppStyle.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(style.shapes.settingsTile())
             .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 52.dp)
+            .heightIn(min = 48.dp)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
+        IconTile(icon)
         Spacer(Modifier.width(12.dp))
-        Text(text = label, style = AppType.rowTitleStrong, color = primary, modifier = Modifier.weight(1f))
-        Icon(LocalAppIcons.current.chevronRight, contentDescription = null, tint = primary, modifier = Modifier.size(20.dp))
-    }
-}
-
-/** The size readout ("22") in a soft accent pill. */
-@Composable
-private fun ValueChip(text: String) {
-    Box(
-        modifier = Modifier
-            .sizeIn(minWidth = 52.dp, minHeight = 32.dp)
-            .clip(RoundedCornerShape(50))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = AppType.button, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+        Text(
+            text = label,
+            style = AppType.rowTitleStrong.copy(fontSize = 15.sp),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            LocalAppIcons.current.chevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+        )
     }
 }
 
 /**
- * A small pill step button beside a slider: "A−" / "A+" (one sp) or
- * "−10s" / "+10s" (ten seconds); dimmed at the end of the range.
+ * A card's current value ("15 sp · 1.5×", "0:30") in a small accent
+ * badge: 26 dp, 13 sp SemiBold with even-width digits, so it reads as a
+ * value, not as a control; the theme's value-pill shape.
+ */
+@Composable
+private fun ValueChip(text: String) {
+    val style = LocalAppStyle.current
+    Box(
+        modifier = Modifier
+            .heightIn(min = 26.dp)
+            .clip(style.shapes.valuePill())
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f))
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = AppType.label.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+        )
+    }
+}
+
+/**
+ * A step button beside a slider, 40 dp in the theme's shape and quiet
+ * fill: a small "A" / a big "A" (one sp smaller / larger; TalkBack says
+ * which) or "−10s" / "+10s" (ten seconds); dimmed at the end of the
+ * range.
  */
 @Composable
 private fun StepPill(
     text: String,
     description: String,
     enabled: Boolean,
-    minWidth: Dp = 48.dp,
+    minWidth: Dp = SheetControlHeight,
+    fontSize: TextUnit,
     onClick: () -> Unit,
 ) {
     val style = LocalAppStyle.current
-    val shape = RoundedCornerShape(19.dp)
+    val shape = style.shapes.track()
     Box(
         modifier = Modifier
-            .heightIn(min = 38.dp)
+            .heightIn(min = SheetControlHeight)
             .widthIn(min = minWidth)
-            .clip(shape)
-            .background(if (style.isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.85f))
-            .border(1.dp, style.cardBorder, shape)
+            .alpha(if (enabled) 1f else 0.38f)
+            .sheetControlSurface(style, shape, chosen = false)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
                 if (enabled) onClick { onClick(); true } else disabled()
             }
-            .alpha(if (enabled) 1f else 0.4f)
             .padding(horizontal = 10.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            style = AppType.button,
+            style = AppType.label.copy(
+                fontSize = fontSize,
+                lineHeight = fontSize * 1.25f,
+                fontWeight = FontWeight.SemiBold,
+                fontFeatureSettings = "tnum",
+            ),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
         )
@@ -781,9 +826,7 @@ private fun RowScope.ThemeCard(theme: ReaderTheme, selected: Boolean, onClick: (
     Column(
         modifier = Modifier
             .weight(1f)
-            .clip(shape)
-            .background(if (selected) primary.copy(alpha = 0.07f) else style.cardBg)
-            .border(if (selected) 2.dp else 1.dp, if (selected) primary else style.cardBorder, shape)
+            .sheetTileSurface(style, shape, chosen = selected)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
