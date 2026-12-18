@@ -143,13 +143,15 @@ right-to-left language the slides mirror.
   in a 26 dp badge with even-width digits (D-154, D-156, D-162).
   One set of parts in the whole sheet (D-162): every control 40 dp
   tall in the theme's own shape, its label 14.5 sp Medium (SemiBold
-  when chosen); only the chosen option wears the solid accent
-  (Neo-Brutal: its yellow with the hard shadow), the others the text
-  colour at 6–9 %, never a hard-coded white. **Text** ("19 sp ·
-  1.5×": a small A / slider / a big A — TalkBack still says Smaller /
+  when chosen); only the chosen option and a Show chip that is on wear
+  the solid accent (Neo-Brutal: its yellow with the hard shadow), the
+  others the text colour at 6–9 %, never a hard-coded white. **Text**
+  ("19 sp", at the card's end like Auto-scroll's 0:30, D-163: a small A / slider / a big A — TalkBack still says Smaller /
   Larger text —, line spacing Tight · Normal · Relaxed = 1.3× · 1.5× ·
   1.8×), **Show** (on/off chips Sol-fa · Chords · G — only on a hymn
-  with chords, D-64 — · Full chorus, an accent tint with a ✓ when on;
+  with chords, D-64 — · Full chorus, label only: solid accent when on
+  like Start delay's chosen Off, the quiet fill when off, no ✓ and no
+  icon, D-163;
   then, under a divider, an Add / Edit chords row like any other:
   icon tile · label · ›), **Auto-scroll** (this hymn's m:ss, −10s /
   +10s and a 0:30–10:00 slider in 10 s steps, saved when released;
@@ -383,8 +385,9 @@ right-to-left language the slides mirror.
   Reading
   (Text & spacing → sheet: its own preview, text-size slider 10–40 sp
   between −/A and A/+, value pill → type a size, line spacing 1.3× ·
-  1.5× · 1.8×; App text size → sheet: 90 % · 100 % · 115 % · 130 %
-  (the sheets' 40 dp choices, D-162) of the phone's font size for menus, lists, buttons and titles, the
+  1.5× · 1.8×; App text size → sheet: 80 % · 90 % · 100 % · 115 % · 130 %
+  (the sheets' 40 dp choices, D-162; without the % sign only when the
+  five do not fit, D-163) of the phone's font size for menus, lists, buttons and titles, the
   lyrics keeping their own size, D-114; Auto-scroll → sheet: default duration −/m:ss/+ over a
   0:30–10:00 slider, Start delay Off · 5s · 10s · 15s, Next setlist
   hymn automatically switch with a caption, D-62; Keep screen

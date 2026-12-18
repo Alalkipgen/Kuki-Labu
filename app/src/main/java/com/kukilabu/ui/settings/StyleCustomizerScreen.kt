@@ -44,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -171,10 +172,25 @@ fun StyleCustomizerScreen(
     val icons = LocalAppIcons.current
     val scope = rememberCoroutineScope()
     var activeTab by rememberSaveable { mutableStateOf(CustomizerTab.SURFACE) }
-    var draft by rememberSaveable(
-        settings.variantOverrides,
-        stateSaver = Saver(save = { VariantCodec.serializeOverrides(it) }, restore = { VariantCodec.parseOverrides(it) }),
-    ) { mutableStateOf(settings.variantOverrides) }
+    // One draft for the whole visit, so every tile, Reset and Apply
+    // always talk to the same one (D-163). [draftBase] is the saved look
+    // it started from: when the saved look changes (Apply, a restore),
+    // the draft takes it, unless it holds picks not yet applied, which
+    // stay. A new draft per saved look left the tiles writing into the
+    // old one after Apply.
+    val overridesSaver = Saver<UiVariantOverrides, String>(
+        save = { VariantCodec.serializeOverrides(it) },
+        restore = { VariantCodec.parseOverrides(it) },
+    )
+    var draft by rememberSaveable(stateSaver = overridesSaver) { mutableStateOf(settings.variantOverrides) }
+    var draftBase by rememberSaveable(stateSaver = overridesSaver) { mutableStateOf(settings.variantOverrides) }
+    LaunchedEffect(settings.variantOverrides) {
+        val saved = settings.variantOverrides
+        if (saved != draftBase) {
+            if (draft == draftBase) draft = saved
+            draftBase = saved
+        }
+    }
 
     val basePresetSpec = baseStyleFor(settings.uiStyle, settings.theme)
     val previewSpec = remember(basePresetSpec, draft) { basePresetSpec.applyVariantOverrides(draft) }
