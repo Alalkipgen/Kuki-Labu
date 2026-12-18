@@ -164,7 +164,7 @@ data class UserSettings(
         const val DEFAULT_READER_TEXT_STEP = 1
 
         /** The App text size steps, in percent. */
-        val APP_TEXT_SCALES = listOf(90, 100, 115, 130)
+        val APP_TEXT_SCALES = listOf(80, 90, 100, 115, 130)
 
         /** A stored App text size, or 100 % for none or a value that is not a step. */
         fun appTextScaleFromStored(stored: Int?): Int =

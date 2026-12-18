@@ -28,6 +28,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AccentColorVariant
 import com.kukilabu.domain.BookBarHeight
 import com.kukilabu.domain.BookBarStyle
+import com.kukilabu.domain.CornerRadiusVariant
 import com.kukilabu.domain.HymnListLayout
 import com.kukilabu.domain.ListDensityVariant
 import com.kukilabu.domain.LyricsHeaderStyle
@@ -311,6 +312,39 @@ class SettingsScreenTest {
         }
     }
 
+    /**
+     * After Apply the next pick still works: it is drawn at once and
+     * turns Apply blue, and Apply saves it — round after round, on two
+     * tabs, without leaving Customize (D-163). It once stopped after the
+     * first Apply.
+     */
+    @Test
+    fun customizerPicksAfterApplyKeepWorking() {
+        val before = settingsNow().variantOverrides
+        try {
+            runBlocking { container.settingsStore.setVariantOverrides(UiVariantOverrides()) }
+            openCustomizerTab(SURFACE_TAB)
+            fun pickAndApply(label: String, saved: (UiVariantOverrides) -> Boolean) {
+                composeRule.onNodeWithText(APPLY).assertIsNotEnabled()
+                composeRule.onNodeWithText(label).performScrollTo().performClick()
+                composeRule.onNodeWithText(APPLY).assertIsEnabled().performClick()
+                composeRule.waitUntil(TIMEOUT_MS) { saved(settingsNow().variantOverrides) }
+                composeRule.waitUntil(TIMEOUT_MS) {
+                    runCatching { composeRule.onNodeWithText(APPLY).assertIsNotEnabled() }.isSuccess
+                }
+            }
+            pickAndApply(SHARP_CORNERS) { it.cornerRadius == CornerRadiusVariant.SHARP }
+            pickAndApply(SOFT_CORNERS) { it.cornerRadius == CornerRadiusVariant.SOFT }
+            pickAndApply(SHARP_CORNERS) { it.cornerRadius == CornerRadiusVariant.SHARP }
+            composeRule.onNode(hasText(SLIDERS_TAB) and isSelectable()).performClick()
+            pickAndApply(PILLS) { it.bookBarStyle == BookBarStyle.PILLS }
+            pickAndApply(COMPACT_BAR) { it.bookBarHeight == BookBarHeight.COMPACT && it.cornerRadius == CornerRadiusVariant.SHARP }
+            composeRule.onNode(hasText(CUSTOMIZER_TITLE) and isHeading()).assertExists()
+        } finally {
+            runBlocking { container.settingsStore.setVariantOverrides(before) }
+        }
+    }
+
     /** A card on its preset default names the preset's own choice; a flat theme has no blur slider. */
     @Test
     fun customizerPresetDefaultNamesThePresetsChoice() {
@@ -557,6 +591,8 @@ class SettingsScreenTest {
         const val OLD_PREVIEW_CAPS = "PREVIEW"
         const val OLD_EXAMPLE_HYMN = "Example hymn"
         const val SHARP_CORNERS = "Sharp"
+        const val SOFT_CORNERS = "Soft"
+        const val SURFACE_TAB = "Surface"
         const val USE_PRESET_DEFAULT = "Use preset default"
         const val CUSTOM_PILL = "Custom"
         const val OLD_MODIFIED_PILL = "MODIFIED"
