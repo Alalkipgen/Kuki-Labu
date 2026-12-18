@@ -2904,3 +2904,38 @@ docs/PLAN.md §2.
   `SettingsScreenTest.customizerPicksAfterApplyKeepWorking` (pick →
   Apply → pick another → enabled → saved, five rounds on the Surface
   and Sliders tabs, still on Customize).
+- **D-164 (2026-12-18)** Lyrics header: three new designs, one
+  picker. Owner's approved sample (Design 1 default).
+  (1) **Compact** (default, "Number chip"): the hymn number and ▾ in a
+  44 dp chip — the accent's tint (20 % on a dark page, 12 % on a light
+  one), Neo-Brutal on its own page its yellow with a 2 dp ink border —
+  that opens the keypad (48 dp touch target, TalkBack "Hymn 2, go to
+  number"), with "Houbungla · ♪ Doh is C · m" beside it (book in
+  sentence case, 13.5 sp, capped at 1.15×; wraps under the chip when
+  narrow), then the title at 1.15× the lyrics across the full width
+  and the tune/meter/scripture line. The top bar no longer shows the
+  number in Compact, so verse 1 starts about as high as before.
+  (2) **Card** (`COMFORTABLE`, "Title in a card"; was Roomy): BOOK in
+  spaced capitals, the title at 1.26×, the meta line and a "♪ Doh is
+  C · m" tag inside a card. On the theme's own page the card is the
+  theme's card (glass, clay, Neo-Brutal's border and hard shadow, its
+  yellow tag); on Night, the tints, Manuscript and the dark layouts it
+  takes the setlist card's colours. The number stays in the top bar;
+  in focus mode the book line reads "2 · HOUBUNGLA".
+  (3) **Classic** ("Big number"): always centred — a big accent number
+  ▾ (2.6× the lyrics, 46–72 sp; it opens the keypad) between two
+  hairlines that give way to a long number, BOOK · ♪ key, the title at
+  1.2× and a small ◆ ornament.
+  (4) Every title is larger than the lyrics at every text size
+  (capped at 42 sp, the largest lyrics being 40 sp); the header uses
+  the page's own text, accent and meta colours and the layout's
+  centring (Compact and Card follow Worship Centered and Stage).
+  (5) The picker (Aa sheet and Customize › Lyrics): three sketch cards
+  — Compact (bar without a number, the tinted "2" chip), Card ("2" in
+  the bar, a framed box) and Classic (── 2 ──, ornament dot) — named
+  Compact · Card · Classic with the captions Number chip · Title in a
+  card · Big number, and a "Default" pill on Compact's top edge
+  (Neo-Brutal: yellow, ink border; TalkBack reads it with the card).
+  Customize drops the Lyrics header description, and its Top bar number
+  card shows only for Card, the one style with the number in the bar.
+  The setting and its stored values are unchanged.

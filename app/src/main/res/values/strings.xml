@@ -455,13 +455,13 @@
     <string name="background_mint">Mint</string>
     <string name="background_night">Night</string>
     <string name="header_compact">Compact</string>
-    <string name="header_comfortable">Roomy</string>
+    <string name="header_comfortable">Card</string>
     <string name="header_classic">Classic</string>
     <string name="header_default">Default</string>
-    <string name="header_roomier">More space</string>
+    <string name="header_number_chip">Number chip</string>
+    <string name="header_title_card">Title in a card</string>
     <string name="header_big_number">Big number</string>
     <string name="customizer_lyrics_header">Lyrics header</string>
-    <string name="customizer_lyrics_header_desc">Where the hymn number, book and sol-fa sit on the lyrics page. Also on the lyrics page › Aa.</string>
     <plurals name="setlist_import_added">
         <item quantity="one">%1$d hymn added</item>
         <item quantity="other">%1$d hymns added</item>
