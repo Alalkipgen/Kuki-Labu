@@ -1,9 +1,9 @@
 package com.kukilabu.domain
 
 /**
- * The chords offered when a reader writes chords over a hymn: the seven
- * chords of its key, spelt as the key spells them (B♭ major: Bb Cm Dm Eb
- * F Gm Adim), and the endings and bass notes to add to one.
+ * The chords offered when a reader writes chords over a hymn: the chords
+ * of its key, spelt as the key spells them (B♭ major: Bb Cm Dm Eb F Gm
+ * Adim), and the endings and bass notes to add to one.
  */
 object ChordPalette {
 
@@ -38,19 +38,27 @@ object ChordPalette {
         }
     }
 
-    /** The chords of [key]: I ii iii IV V vi vii° in a major key, i ii° III iv v VI VII in a minor one. */
+    /**
+     * The chords of [key]: I ii iii IV V vi vii° in a major key; in a minor
+     * one i ii° III iv v, then V — the major chord on the fifth that
+     * hymns in a minor key lean on (B in E minor) — and VI VII.
+     */
     fun inKey(key: String): List<String> {
         val notes = scale(key) ?: return emptyList()
-        val kinds = if (key.endsWith("m")) MINOR_KINDS else MAJOR_KINDS
-        return notes.zip(kinds) { note, kind -> note + kind }
+        if (!key.endsWith("m")) return notes.zip(MAJOR_KINDS) { note, kind -> note + kind }
+        val chords = notes.zip(MINOR_KINDS) { note, kind -> note + kind }
+        return chords.take(5) + notes[4] + chords.drop(5)
     }
 
     /** The Roman numerals of [inKey]'s chords, in the same order. */
     fun numerals(key: String): List<String> = when {
         !ChordPro.isKey(key) -> emptyList()
-        key.endsWith("m") -> listOf("i", "ii°", "III", "iv", "v", "VI", "VII")
+        key.endsWith("m") -> listOf("i", "ii°", "III", "iv", "v", "V", "VI", "VII")
         else -> listOf("I", "ii", "iii", "IV", "V", "vi", "vii°")
     }
+
+    /** The chord a key starts from, its I or i: "G" for G, "Em" for E minor; null for a key of another shape. */
+    fun tonic(key: String): String? = inKey(key).firstOrNull()
 
     /** [key]'s signature: how many sharps (more than 0) or flats (less than 0) its scale has. */
     fun signature(key: String): Int {
