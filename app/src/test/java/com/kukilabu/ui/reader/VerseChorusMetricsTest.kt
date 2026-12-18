@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The default layout's Drop numeral and Indent chorus sizes. */
+/** The default layout's Drop numeral sizes and Band chorus text start. */
 class VerseChorusMetricsTest {
     @Test fun dropNumeralSpansTwoLinesFromCapTopToBaseline() {
         val sp = VerseChorusMetrics.dropNumeralSp(lyricSp = 18f, lineMultiplier = 1.5f, verseCount = 4)
@@ -24,8 +24,10 @@ class VerseChorusMetricsTest {
         assertTrue(VerseChorusMetrics.dropNumeralSp(34f, 1.6f, 12) <= VerseChorusMetrics.DROP_MAX_SP)
     }
 
-    @Test fun indentChorusSetsInWithTheTextUpTo28dp() {
-        assertEquals(21.6f, VerseChorusMetrics.chorusIndentDp(18f), 0.01f)
-        assertEquals(28f, VerseChorusMetrics.chorusIndentDp(34f), 0f)
+    @Test fun bandChorusLinesStartAt42dpOrInLineWithTheVerses() {
+        // Inline and Label verses start at the column's edge (4 dp in): the band's 42 dp column.
+        assertEquals(VerseChorusMetrics.BAND_TEXT_MIN_DP, VerseChorusMetrics.bandTextStartDp(verseTextDp = 4f, bleedDp = 6f), 0f)
+        // Past wide Drop numerals, the chorus lines start where the verse text does.
+        assertEquals(60f, VerseChorusMetrics.bandTextStartDp(verseTextDp = 54f, bleedDp = 6f), 0f)
     }
 }
