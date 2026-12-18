@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -82,8 +83,9 @@ class ChordEditorTest {
         open("chungnung")
         // A known key opens at "In this key".
         listOf("Bb", "Cm", "Dm", "Eb", "F", "Gm", "Adim").forEach { composeRule.onNodeWithContentDescription(it).assertExists() }
-        composeRule.onNodeWithContentDescription("Eb").performClick()
-        composeRule.onNodeWithContentDescription("7").performClick()
+        // The sheet scrolls on a short screen; Remove and OK stay under it.
+        composeRule.onNodeWithContentDescription("Eb").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("7").performScrollTo().performClick()
         composeRule.runOnIdle { assertTrue("nothing is saved before OK", saved.isEmpty()) }
         composeRule.onNode(ok).performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("chungnung, chord Eb7"))
@@ -108,7 +110,7 @@ class ChordEditorTest {
 
         // Minor: the twelve minor keys; E minor's chords add the major V (B).
         composeRule.onNodeWithText("Minor").performClick()
-        composeRule.onNodeWithContentDescription("E minor").performClick()
+        composeRule.onNodeWithContentDescription("E minor").performScrollTo().performClick()
         listOf("Em", "F#dim", "G", "Am", "Bm", "B", "C", "D", "None").forEach { composeRule.onNodeWithContentDescription(it).assertExists() }
         // × cancels: nothing saved, no key kept.
         composeRule.onNodeWithContentDescription("Close").performClick()
@@ -118,7 +120,7 @@ class ChordEditorTest {
         open("chungnung")
         composeRule.onNodeWithText("Pick Major or Minor").assertExists()
         composeRule.onNodeWithText("Major").performClick()
-        composeRule.onNodeWithContentDescription("G major").performClick()
+        composeRule.onNodeWithContentDescription("G major").performScrollTo().performClick()
         composeRule.onNode(ok).assertIsEnabled().performClick()
         composeRule.waitUntilExactlyOneExists(hasContentDescription("chungnung, chord G"))
         assertEquals("G", saved.last().first)
