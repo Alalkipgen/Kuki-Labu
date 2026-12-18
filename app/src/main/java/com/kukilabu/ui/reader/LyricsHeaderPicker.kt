@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -70,8 +71,7 @@ private fun headerStyleCaption(style: LyricsHeaderStyle): String = stringResourc
  * The three lyrics header cards (Compact · Card · Classic), each with a
  * sketch of the top of the lyrics page and Compact marked "Default"
  * (D-164). Shared by the lyrics page's Aa sheet and the Customizer, which
- * edit the same setting. [inSheet] gives the cards the Aa sheet's tile
- * look (D-162); the Customizer keeps its own.
+ * edit the same setting.
  */
 @Composable
 fun LyricsHeaderPicker(
@@ -80,37 +80,70 @@ fun LyricsHeaderPicker(
     modifier: Modifier = Modifier,
     inSheet: Boolean = false,
 ) {
+    LyricsSketchPicker(
+        options = LyricsHeaderStyle.entries,
+        selected = selected,
+        default = LyricsHeaderStyle.COMPACT,
+        onSelect = onSelect,
+        modifier = modifier,
+        inSheet = inSheet,
+        name = { headerStyleName(it) },
+        caption = { headerStyleCaption(it) },
+        sketch = { option, sketchModifier -> HeaderSketch(option, sketchModifier) },
+    )
+}
+
+/**
+ * A row of sketch cards, one per option, with [default] marked "Default":
+ * the lyrics header, verse and chorus pickers (the Aa sheet and the
+ * Customizer). [inSheet] gives the cards the Aa sheet's tile look;
+ * the Customizer keeps its own.
+ */
+@Composable
+internal fun <T> LyricsSketchPicker(
+    options: List<T>,
+    selected: T,
+    default: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier,
+    inSheet: Boolean,
+    name: @Composable (T) -> String,
+    caption: @Composable (T) -> String,
+    sketch: @Composable (T, Modifier) -> Unit,
+) {
     val haptics = rememberAppHaptics()
-    // The top padding leaves room for the "Default" badge on Compact's top edge.
+    // The top padding leaves room for the "Default" badge on the default card's top edge.
     Row(modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        LyricsHeaderStyle.entries.forEach { option ->
-            HeaderStyleCard(
-                option = option,
+        options.forEach { option ->
+            SketchCard(
+                name = name(option),
+                caption = caption(option),
                 selected = option == selected,
                 inSheet = inSheet,
-                isDefault = option == LyricsHeaderStyle.COMPACT,
+                isDefault = option == default,
                 onClick = {
                     if (option != selected) haptics.segment()
                     onSelect(option)
                 },
+                sketch = { sketch(option, it) },
             )
         }
     }
 }
 
 @Composable
-private fun RowScope.HeaderStyleCard(
-    option: LyricsHeaderStyle,
+private fun RowScope.SketchCard(
+    name: String,
+    caption: String,
     selected: Boolean,
     inSheet: Boolean,
     isDefault: Boolean,
     onClick: () -> Unit,
+    sketch: @Composable (Modifier) -> Unit,
 ) {
     val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
     val shape = styleCardShape(style, 18.dp)
-    val name = headerStyleName(option)
-    val caption = headerStyleCaption(option)
     // The badge sits outside the card, so the card says it: "Compact, Number chip, Default".
     val defaultLabel = stringResource(R.string.header_default)
     Box(Modifier.weight(1f)) {
@@ -132,7 +165,7 @@ private fun RowScope.HeaderStyleCard(
                 .padding(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            HeaderSketch(option, Modifier.fillMaxWidth().height(92.dp))
+            sketch(Modifier.fillMaxWidth().height(92.dp))
             Spacer(Modifier.height(6.dp))
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 // The names fit a 100 dp card on a 360 dp phone; the captions
@@ -196,13 +229,8 @@ private fun HeaderSketch(option: LyricsHeaderStyle, modifier: Modifier) {
     val faint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.32f)
     val tint = primary.copy(alpha = if (style.isDark) 0.30f else 0.20f)
     val brutal = style.brutalShadow != null
-    val paper = if (style.isDark) Color.White.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.78f)
     Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(paper)
-            .padding(horizontal = 8.dp, vertical = 7.dp)
-            .clearAndSetSemantics { },
+        modifier = modifier.sketchPaper(),
         verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalAlignment = if (option == LyricsHeaderStyle.CLASSIC) Alignment.CenterHorizontally else Alignment.Start,
     ) {
@@ -283,14 +311,39 @@ private fun HeaderSketch(option: LyricsHeaderStyle, modifier: Modifier) {
     }
 }
 
+/** A sketch's frame: a pale page in the card; decorative, so TalkBack skips it. */
+@Composable
+internal fun Modifier.sketchPaper(): Modifier {
+    val paper = if (LocalAppStyle.current.isDark) Color.White.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.78f)
+    return clip(RoundedCornerShape(12.dp))
+        .background(paper)
+        .padding(horizontal = 8.dp, vertical = 7.dp)
+        .clearAndSetSemantics { }
+}
+
 /**
- * The sketch's "2": a fixed size like the rest of the drawing, so a large
- * phone font size does not push the sketch's lines out of its frame.
+ * The sketch's number ("2"): a fixed size like the rest of the drawing,
+ * so a large phone font size does not push the sketch's lines out of its frame.
  */
 @Composable
-private fun SketchNumber(size: TextUnit, weight: FontWeight, color: Color, lineHeight: TextUnit = size) {
+internal fun SketchNumber(
+    size: TextUnit,
+    weight: FontWeight,
+    color: Color,
+    lineHeight: TextUnit = size,
+    text: String = "2",
+    fontFamily: FontFamily? = null,
+) {
     with(LocalDensity.current) {
-        Text("2", fontSize = size.value.dp.toSp(), lineHeight = lineHeight.value.dp.toSp(), fontWeight = weight, color = color)
+        Text(
+            text,
+            fontSize = size.value.dp.toSp(),
+            lineHeight = lineHeight.value.dp.toSp(),
+            fontWeight = weight,
+            fontFamily = fontFamily,
+            color = color,
+            maxLines = 1,
+        )
     }
 }
 
@@ -301,7 +354,7 @@ private fun Dot(color: Color) {
 
 /** A rounded bar: [width] wide, or [fraction] of the row when [width] is null. */
 @Composable
-private fun Bar(color: Color, width: Dp?, height: Dp, fraction: Float = 1f) {
+internal fun Bar(color: Color, width: Dp?, height: Dp, fraction: Float = 1f) {
     Box(
         modifier = Modifier
             .then(if (width != null) Modifier.width(width) else Modifier.fillMaxWidth(fraction))

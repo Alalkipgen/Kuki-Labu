@@ -25,9 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.layout
@@ -47,14 +44,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPro
-import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.Symbols
 
 /** How the lyric text is set: size, line height, colour and weight. */
@@ -79,7 +74,7 @@ private const val CHORD_LINE = 1.15f
 private const val CHORD_PULL = 0.12f
 
 /** A chorded lyric's own line box (a plain line keeps the chosen line height). */
-private const val CHORD_LYRIC_LINE = 1.25f
+internal const val CHORD_LYRIC_LINE = 1.25f
 
 /** More space after a chorded line, before the next line's chords. */
 private const val CHORD_AFTER = 0.30f
@@ -87,21 +82,21 @@ private const val CHORD_AFTER = 0.30f
 /** The gap between the rows of a chorded line that wraps. */
 private const val CHORD_WRAP_GAP = 0.35f
 
-private val ChordLyricLineStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+internal val ChordLyricLineStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
 /** The line height as a share of the lyric size, whether it is given in em or in sp. */
-private fun LyricTextStyle.lineMultiplier(): Float = when {
+internal fun LyricTextStyle.lineMultiplier(): Float = when {
     lineHeight.isEm -> lineHeight.value
     lineHeight.isSp && fontSize.isSp && fontSize.value > 0f -> lineHeight.value / fontSize.value
     else -> 1.5f
 }
 
 /** The chords of each line when they match the lines one for one (D-64), else none. */
-private fun matchingChords(lines: List<String>, chords: List<ChordPro.Line>?): List<ChordPro.Line>? =
+internal fun matchingChords(lines: List<String>, chords: List<ChordPro.Line>?): List<ChordPro.Line>? =
     chords?.takeIf { it.size == lines.size }
 
 /** The heights of a chorded line's parts, in dp as drawn. */
-private class ChordRowMetrics(
+internal class ChordRowMetrics(
     /** The chord row, less what it reaches into the lyric's leading. */
     val chordRow: Dp,
     val lyricBox: Dp,
@@ -113,7 +108,7 @@ private class ChordRowMetrics(
 )
 
 @Composable
-private fun chordRowMetrics(text: LyricTextStyle): ChordRowMetrics = with(LocalDensity.current) {
+internal fun chordRowMetrics(text: LyricTextStyle): ChordRowMetrics = with(LocalDensity.current) {
     val drawn = text.fontSize.toDp()
     val chordDrawn = (text.fontSize * CHORD_SCALE).toDp()
     ChordRowMetrics(
@@ -182,23 +177,41 @@ internal fun LyricLines(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChordLyricLine(
+internal fun ChordLyricLine(
     line: ChordPro.Line,
     text: LyricTextStyle,
     chordColor: Color,
     centered: Boolean,
     metrics: ChordRowMetrics,
     modifier: Modifier = Modifier,
+    /** Set before the words on the lyric row, under an empty chord row (the Inline verse number). */
+    leading: (@Composable () -> Unit)? = null,
+    /** What TalkBack reads before the line ("Verse 2"), when [leading] says it. */
+    leadingDescription: String? = null,
 ) {
     val words = remember(line) { ChordPro.words(line) }
     val chordSize = text.fontSize * CHORD_SCALE
     FlowRow(
         modifier = modifier
             .then(if (centered) Modifier.fillMaxWidth() else Modifier)
-            .clearAndSetSemantics { contentDescription = line.text },
+            .clearAndSetSemantics {
+                contentDescription = if (leadingDescription != null) "$leadingDescription, ${line.text}" else line.text
+            },
         horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
         verticalArrangement = Arrangement.spacedBy(metrics.wrapGap),
     ) {
+        if (leading != null) {
+            Column {
+                Text(
+                    text = "\u00A0",
+                    fontSize = chordSize,
+                    lineHeight = CHORD_LINE.em,
+                    maxLines = 1,
+                    modifier = Modifier.pullUp(metrics.pull),
+                )
+                leading()
+            }
+        }
         words.forEach { word ->
             Row {
                 word.forEach { piece ->
@@ -237,87 +250,14 @@ private fun Modifier.pullUp(amount: Dp): Modifier = layout { measurable, constra
     layout(placeable.width, height) { placeable.place(0, 0) }
 }
 
-/**
- * The default layout's verse: the verse disc beside the stanza, centred
- * on the first sung line — on its words, under the chord row, when that
- * line has chords.
- */
-@Composable
-internal fun CardedVerse(
-    number: Int,
-    lines: List<String>,
-    text: LyricTextStyle,
-    accentColor: Color,
-    badgeInk: Color,
-    modifier: Modifier = Modifier,
-    chords: List<ChordPro.Line>? = null,
-) {
-    val firstChorded = matchingChords(lines, chords)?.firstOrNull()?.marks?.isNotEmpty() == true
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        if (firstChorded) {
-            val metrics = chordRowMetrics(text)
-            val centre = metrics.chordRow + metrics.lyricBox / 2
-            VerseBadge(
-                number,
-                accentColor,
-                badgeInk,
-                Modifier.padding(top = (centre - VerseBadgeSize / 2).coerceAtLeast(0.dp)),
-            )
-        } else {
-            val firstLine = with(LocalDensity.current) { text.fontSize.toDp() } * text.lineMultiplier()
-            Box(
-                modifier = Modifier.height(firstLine.coerceAtLeast(VerseBadgeSize)),
-                contentAlignment = Alignment.Center,
-            ) {
-                VerseBadge(number, accentColor, badgeInk)
-            }
-        }
-        Spacer(Modifier.width(VerseBadgeGap))
-        LyricLines(lines, text, chords = chords, chordColor = accentColor, centered = false, modifier = Modifier.weight(1f))
-    }
-}
-
-/** The verse number's disc, and the gap between it and the verse. */
-internal val VerseBadgeSize = StyleMetrics.verseBadge
-internal val VerseBadgeGap = 8.dp
-
 /** Where the chorus band's text starts: in line with the verse text (badge column + gap). */
 private val ChorusTextStart = 42.dp
 
 /** How far the chorus band reaches past the lyrics column on each side. */
-private val ChorusBleed = 6.dp
-
-/**
- * The verse number: a soft 24 dp accent disc beside the first line, the
- * digit in [ink] (the accent where it reads on the disc, see
- * [accentOnOwnTint]). TalkBack reads "Verse 2". The digits keep their
- * size at large font scales so they stay inside the disc.
- */
-@Composable
-internal fun VerseBadge(number: Int, accentColor: Color, ink: Color, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.reader_verse, number)
-    val digitSize = with(LocalDensity.current) { StyleMetrics.verseBadgeDigits.toSp() }
-    Box(
-        modifier = modifier
-            .size(VerseBadgeSize)
-            .clip(CircleShape)
-            .background(accentColor.copy(alpha = CARDED_BADGE_TINT))
-            .clearAndSetSemantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = number.toString(),
-            fontSize = digitSize,
-            lineHeight = digitSize,
-            fontWeight = FontWeight.Bold,
-            color = ink,
-            maxLines = 1,
-        )
-    }
-}
+internal val ChorusBleed = 6.dp
 
 /** Widens a full-width item by [bleed] on both sides (the lyrics list clips only top and bottom). */
-private fun Modifier.bleed(bleed: Dp): Modifier = layout { measurable, constraints ->
+internal fun Modifier.bleed(bleed: Dp): Modifier = layout { measurable, constraints ->
     val extra = (bleed * 2).roundToPx()
     if (!constraints.hasBoundedWidth) {
         val placeable = measurable.measure(constraints)
@@ -351,33 +291,18 @@ internal data class ChorusLook(
     val fillColor: Color,
     val borderColor: Color,
     val borderWidth: Dp,
-    /** A 4 dp bar down the chorus's start edge; transparent = none. */
-    val barColor: Color = Color.Transparent,
 )
-
-private val ChorusBarWidth = 4.dp
 
 private fun Modifier.chorusSurface(look: ChorusLook, shape: Shape): Modifier =
     clip(shape)
         .background(look.fillColor)
-        .then(
-            if (look.barColor.alpha > 0f) {
-                Modifier.drawBehind {
-                    val w = ChorusBarWidth.toPx()
-                    val x = if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - w
-                    drawRect(look.barColor, topLeft = Offset(x, 0f), size = Size(w, size.height))
-                }
-            } else {
-                Modifier
-            },
-        )
         .then(if (look.borderWidth > 0.dp) Modifier.border(look.borderWidth, look.borderColor, shape) else Modifier)
 
 /**
- * The chorus in full: a soft band reaching a little past the verses,
- * a 4 dp accent bar down its start edge in the default layout, 🔁 in
- * the verse-number column and a small "CHORUS" over lines
- * that start where the verse text does. [onFold] adds a ⌃ button for
+ * The chorus in full in the other lyrics layouts (the default layout's
+ * three are in ReaderVerseStyles.kt): a soft band reaching a little past
+ * the verses, 🔁 in the verse-number column and a small "CHORUS" over
+ * lines that start where the verse text does. [onFold] adds a ⌃ button for
  * a repeat the reader opened from its folded pill.
  */
 @Composable
@@ -421,38 +346,44 @@ internal fun ChorusCard(
                 )
                 if (onFold != null) {
                     Spacer(Modifier.weight(1f))
-                    val foldLabel = stringResource(R.string.reader_chorus_fold)
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .clickable(role = Role.Button, onClick = onFold)
-                            .clearAndSetSemantics {
-                                contentDescription = foldLabel
-                                role = Role.Button
-                                onClick { onFold(); true }
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(accentColor.copy(alpha = 0.10f)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = Symbols.KeyboardArrowUp,
-                                contentDescription = null,
-                                tint = text.color.copy(alpha = 0.75f),
-                                modifier = Modifier.size(22.dp),
-                            )
-                        }
-                    }
+                    ChorusFoldButton(onFold, accentColor, text.color)
                 }
             }
             Spacer(Modifier.height(2.dp))
             LyricLines(lines = lines, text = text, centered = centered, chords = chords, chordColor = accentColor)
+        }
+    }
+}
+
+/** ⌃ on a repeat the reader opened from its fold (TalkBack "Fold chorus"): a 32 dp disc in a 44 dp target. */
+@Composable
+internal fun ChorusFoldButton(onFold: () -> Unit, accentColor: Color, textColor: Color) {
+    val foldLabel = stringResource(R.string.reader_chorus_fold)
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onFold)
+            .clearAndSetSemantics {
+                contentDescription = foldLabel
+                role = Role.Button
+                onClick { onFold(); true }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(accentColor.copy(alpha = 0.10f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Symbols.KeyboardArrowUp,
+                contentDescription = null,
+                tint = textColor.copy(alpha = 0.75f),
+                modifier = Modifier.size(22.dp),
+            )
         }
     }
 }

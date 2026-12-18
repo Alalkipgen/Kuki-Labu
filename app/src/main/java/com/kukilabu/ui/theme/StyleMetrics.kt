@@ -93,8 +93,4 @@ object StyleMetrics {
     val continuePlayIcon: Dp = 22.dp
     val continueGap: Dp = 12.dp
     val continueEndGap: Dp = 10.dp
-
-    // The default lyrics layout's verse disc and its digits (fixed, so they stay inside at any font size).
-    val verseBadge: Dp = 24.dp
-    val verseBadgeDigits: Dp = 13.dp
 }

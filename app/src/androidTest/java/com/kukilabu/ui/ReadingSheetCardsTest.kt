@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -18,7 +19,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UserSettings
+import com.kukilabu.domain.LyricsChorusStyle
 import com.kukilabu.domain.LyricsHeaderStyle
+import com.kukilabu.domain.LyricsVerseStyle
 import com.kukilabu.ui.reader.ReadingSheet
 import com.kukilabu.ui.theme.KukiLabuTheme
 import org.junit.Assert.assertEquals
@@ -30,8 +33,9 @@ import org.junit.runner.RunWith
  * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): a small
  * and a big A for the text size (no A− / A+) with the size alone as the
  * card's value, the line-spacing words, the Show chips (label only), an
- * Edit chords row, and the Start delay with its own
- * heading inside the Auto-scroll card, above Reset.
+ * Edit chords row, the Start delay with its own heading inside the
+ * Auto-scroll card, above Reset, and the Look card's verse and chorus
+ * pickers for the default layout.
  */
 @RunWith(AndroidJUnit4::class)
 class ReadingSheetCardsTest {
@@ -43,17 +47,24 @@ class ReadingSheetCardsTest {
     private var savedSize: Int? = null
     private var savedLineStep: Int? = null
     private var savedDelay: Int? = null
+    private var verseStyle by mutableStateOf(LyricsVerseStyle.INLINE)
+    private var chorusStyle by mutableStateOf(LyricsChorusStyle.INDENT)
 
-    private fun showSheet() {
+    private fun showSheet(showVerseChorusStyles: Boolean = true) {
         composeRule.setContent {
             KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
                 ReadingSheet(
                     settings = settings,
                     headerStyle = LyricsHeaderStyle.COMPACT,
+                    verseStyle = verseStyle,
+                    chorusStyle = chorusStyle,
+                    showVerseChorusStyles = showVerseChorusStyles,
                     durationSec = 180,
                     onTextSize = { sp -> savedSize = sp; settings = settings.copy(customTextSizeSp = sp) },
                     onLineStep = { step -> savedLineStep = step; settings = settings.copy(readerLineHeightStep = step) },
                     onHeaderStyle = {},
+                    onVerseStyle = { verseStyle = it },
+                    onChorusStyle = { chorusStyle = it },
                     onTheme = {},
                     themeResetKey = null,
                     onUndoThemeReset = {},
@@ -125,6 +136,33 @@ class ReadingSheetCardsTest {
         assertEquals(10, savedDelay)
         composeRule.onNode(isSelectable() and hasText("10s")).assertIsSelected()
         composeRule.onNodeWithText("Reset to 2:30").assertExists()
+    }
+
+    @Test
+    fun lookCardPicksTheVerseAndChorus() {
+        showSheet()
+        // Inline and Indent are the defaults, and say so.
+        composeRule.onNode(hasContentDescription("Inline, Number in line, Default")).performScrollTo().assertIsSelected()
+        composeRule.onNode(hasContentDescription("Indent, Set in, tinted, Default")).assertIsSelected()
+
+        composeRule.onNode(isSelectable() and hasText("Drop")).performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertEquals(LyricsVerseStyle.DROP, verseStyle)
+        composeRule.onNode(isSelectable() and hasText("Drop")).assertIsSelected()
+        composeRule.onNode(hasContentDescription("Inline, Number in line, Default")).assertIsNotSelected()
+
+        composeRule.onNode(isSelectable() and hasText("Bracket")).performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertEquals(LyricsChorusStyle.BRACKET, chorusStyle)
+        composeRule.onNode(isSelectable() and hasText("Bracket")).assertIsSelected()
+    }
+
+    @Test
+    fun otherLayoutsShowNoVerseOrChorusPicker() {
+        showSheet(showVerseChorusStyles = false)
+        composeRule.onNode(isHeading() and hasText("Look")).performScrollTo()
+        composeRule.onNode(isSelectable() and hasText("Drop")).assertDoesNotExist()
+        composeRule.onNode(isSelectable() and hasText("Bracket")).assertDoesNotExist()
     }
 
     private companion object {
