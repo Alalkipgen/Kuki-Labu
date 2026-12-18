@@ -2,6 +2,8 @@ package com.kukilabu.ui
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -276,6 +278,39 @@ class SettingsScreenTest {
         }
     }
 
+    /**
+     * Customize has no preview card; Apply is quiet until something
+     * changes, saves without leaving, goes quiet again, and Back then
+     * leaves without asking (D-161).
+     */
+    @Test
+    fun customizerApplySavesAndStays() {
+        val before = settingsNow().variantOverrides
+        try {
+            runBlocking { container.settingsStore.setVariantOverrides(UiVariantOverrides()) }
+            openSettings()
+            composeRule.onNodeWithText(CUSTOMIZE_THEME).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(CUSTOMIZER_TITLE), TIMEOUT_MS)
+            composeRule.onAllNodesWithText(OLD_PREVIEW_CAPS).assertCountEquals(0)
+            composeRule.onAllNodesWithText(OLD_EXAMPLE_HYMN).assertCountEquals(0)
+            composeRule.onNodeWithText(APPLY).assertIsNotEnabled()
+
+            composeRule.onNodeWithText(SHARP_CORNERS).performScrollTo().performClick()
+            composeRule.onNodeWithText(APPLY).assertIsEnabled().performClick()
+            composeRule.waitUntil(TIMEOUT_MS) { settingsNow().variantOverrides != UiVariantOverrides() }
+            composeRule.waitUntil(TIMEOUT_MS) {
+                runCatching { composeRule.onNodeWithText(APPLY).assertIsNotEnabled() }.isSuccess
+            }
+            composeRule.onNode(hasText(CUSTOMIZER_TITLE) and isHeading()).assertExists()
+
+            composeRule.onAllNodes(hasContentDescription(BACK) and hasClickAction()).onFirst().performClick()
+            composeRule.waitUntilDoesNotExist(hasText(CUSTOMIZER_TITLE) and isHeading(), TIMEOUT_MS)
+            composeRule.onAllNodesWithText(DISCARD_TITLE).assertCountEquals(0)
+        } finally {
+            runBlocking { container.settingsStore.setVariantOverrides(before) }
+        }
+    }
+
     /** A card on its preset default names the preset's own choice; a flat theme has no blur slider. */
     @Test
     fun customizerPresetDefaultNamesThePresetsChoice() {
@@ -519,6 +554,8 @@ class SettingsScreenTest {
         const val PILLS = "Pills"
         const val COMPACT_BAR = "40 dp"
         const val APPLY = "Apply"
+        const val OLD_PREVIEW_CAPS = "PREVIEW"
+        const val OLD_EXAMPLE_HYMN = "Example hymn"
         const val SHARP_CORNERS = "Sharp"
         const val USE_PRESET_DEFAULT = "Use preset default"
         const val CUSTOM_PILL = "Custom"
