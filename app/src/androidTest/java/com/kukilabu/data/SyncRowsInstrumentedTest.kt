@@ -13,6 +13,7 @@ import com.kukilabu.domain.SyncFile
 import com.kukilabu.domain.SyncMerge
 import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -116,5 +117,42 @@ class SyncRowsInstrumentedTest {
         val changes = SyncMerge.PhoneChanges(favouritesAdded = listOf(SyncFile.Favourite("houbungla", 3)))
         assertFalse(rows.write(read, changes))
         assertEquals(listOf(8), rows.read().favourites.map { it.number })
+    }
+
+    @Test
+    fun collectionsSyncByTheirSharedIdAndKeepTheirHymnsFavourites(): Unit = withRows { repo, rows ->
+        val christmas = repo.createCollection("Christmas")!!
+        assertEquals(christmas, repo.createCollection(" christmas "))
+        repo.addToCollection(christmas, key(4))
+        assertTrue(repo.isFavourite(key(4)).first())
+
+        val read = rows.read()
+        val c = read.collections.single()
+        assertEquals("Christmas", c.name)
+        assertEquals(listOf(e(4)), c.entries)
+
+        // Another phone renamed it and added hymn 9: written by shared ID, and 9 is a favourite.
+        val changes = SyncMerge.PhoneChanges(collectionsSaved = listOf(c.copy(name = "Advent", entries = listOf(e(4), e(9)))))
+        assertTrue(rows.write(read, changes))
+        val after = rows.read()
+        assertEquals(listOf(c.id), after.collections.map { it.id })
+        assertEquals("Advent", after.collections.single().name)
+        assertEquals(listOf(4, 9), after.favourites.map { it.number })
+
+        // Un-favouriting leaves every collection; Undo puts it back.
+        val removed = repo.removeFavourite(key(9))!!
+        assertEquals(listOf(e(4)), rows.read().collections.single().entries)
+        repo.restoreFavourite(removed)
+        assertEquals(listOf(e(4), e(9)), rows.read().collections.single().entries)
+
+        // Deleting the collection keeps its hymns as favourites; Undo brings back the same collection.
+        val deleted = repo.deleteCollection(christmas)!!
+        assertTrue(rows.read().collections.isEmpty())
+        assertEquals(listOf(4, 9), rows.read().favourites.map { it.number })
+        repo.restoreCollection(deleted)
+        assertEquals(listOf(c.id), rows.read().collections.map { it.id })
+
+        assertTrue(rows.write(rows.read(), SyncMerge.PhoneChanges(collectionsRemoved = listOf(c.id))))
+        assertTrue(rows.read().collections.isEmpty())
     }
 }

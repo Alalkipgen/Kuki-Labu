@@ -119,6 +119,8 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
+import com.kukilabu.domain.model.FavouriteCollection
+import com.kukilabu.domain.model.RemovedFavourite
 import com.kukilabu.ui.components.StyledCircleIconButton
 import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.components.rememberReduceMotion
@@ -311,6 +313,11 @@ class ReaderViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val setlists: StateFlow<List<Setlist>> = container.repository.setlists()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val collections: StateFlow<List<FavouriteCollection>> = container.repository.collections()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    /** The collections this hymn is in. */
+    val inCollections: StateFlow<Set<Long>> = container.repository.collectionIdsOf(key)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val setlistEntries: StateFlow<List<EntryKey>> = if (setlistId > 0) {
         container.repository.setlistEntries(setlistId)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -380,6 +387,28 @@ class ReaderViewModel(
         container.write { container.repository.setFavourite(key, favourite) }
     }
 
+    /** Un-favourites the hymn, which also takes it out of its collections; [then] gets what Undo puts back. */
+    fun removeFavourite(then: (RemovedFavourite) -> Unit) {
+        container.write { container.repository.removeFavourite(key)?.let(then) }
+    }
+
+    fun restoreFavourite(removed: RemovedFavourite) {
+        container.write { container.repository.restoreFavourite(removed) }
+    }
+
+    fun setInCollection(collectionId: Long, on: Boolean) {
+        container.write {
+            if (on) container.repository.addToCollection(collectionId, key)
+            else container.repository.removeFromCollection(collectionId, key)
+        }
+    }
+
+    fun createCollectionAndAdd(name: String) {
+        container.write {
+            container.repository.createCollection(name)?.let { container.repository.addToCollection(it, key) }
+        }
+    }
+
     fun addToSetlist(setlistId: Long) {
         container.write { container.repository.addToSetlist(setlistId, key) }
     }
@@ -432,6 +461,7 @@ fun ReaderScreen(
     val books by vm.books.collectAsStateWithLifecycle()
     var nextSummary by remember { mutableStateOf<HymnSummary?>(null) }
     var setlistPickerOpen by remember { mutableStateOf(false) }
+    var collectionPickerOpen by remember { mutableStateOf(false) }
     // The part of the hymn (an index into its sections) whose long-press sheet is open.
     var verseSheetFor by remember { mutableStateOf<Int?>(null) }
     var lyricCardFor by remember { mutableStateOf<Int?>(null) }
@@ -666,8 +696,18 @@ fun ReaderScreen(
     val toggleFavourite: () -> Unit = {
         val nowFavourite = !fav
         haptics.toggle(nowFavourite)
-        vm.setFavourite(nowFavourite)
-        showMessage(if (nowFavourite) favAddedLabel else favRemovedLabel, undoLabel) { vm.setFavourite(!nowFavourite) }
+        if (nowFavourite) {
+            vm.setFavourite(true)
+            showMessage(favAddedLabel, undoLabel) { vm.setFavourite(false) }
+        } else {
+            // Un-favouriting also leaves every collection; the message says how many, and Undo puts all back.
+            vm.removeFavourite { removed ->
+                val left = removed.collectionIds.size
+                val message = if (left == 0) favRemovedLabel
+                else resources.getQuantityString(R.plurals.favourites_removed_with_collections, left, left)
+                showMessage(message, undoLabel) { vm.restoreFavourite(removed) }
+            }
+        }
     }
 
     // ⏮ / ⏭ on the dock; a run going here starts again there, after the countdown.
@@ -1578,6 +1618,21 @@ fun ReaderScreen(
         }
     }
 
+    if (collectionPickerOpen) {
+        val allCollections by vm.collections.collectAsStateWithLifecycle()
+        val inCollections by vm.inCollections.collectAsStateWithLifecycle()
+        AddToCollectionSheet(
+            collections = allCollections,
+            memberOf = inCollections,
+            onToggle = { collection, on -> vm.setInCollection(collection.id, on) },
+            onCreate = { name ->
+                vm.createCollectionAndAdd(name)
+                showMessage(resources.getString(R.string.reader_added_to_setlist, name))
+            },
+            onDismiss = { collectionPickerOpen = false },
+        )
+    }
+
     if (setlistPickerOpen) {
         AddToSetlistSheet(
             setlists = allSetlists,
@@ -1742,6 +1797,7 @@ fun ReaderScreen(
             title = displayTitle,
             bookTitle = bookTitle,
             onAddToSetlist = { setlistPickerOpen = true },
+            onAddToCollection = { collectionPickerOpen = true },
             onLyricCard = { lyricCardFor = 0 },
             onShare = { shareText(hymnShareText) },
             onCopy = { copyText(fullLyricsText) },

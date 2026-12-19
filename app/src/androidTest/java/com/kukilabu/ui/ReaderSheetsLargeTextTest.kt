@@ -60,6 +60,7 @@ class ReaderSheetsLargeTextTest {
                     title = "Kipahin Naijun Thanomin Vahchoijun Amintheng Chungnung Ibolding",
                     bookTitle = "Houbungla",
                     onAddToSetlist = {},
+                    onAddToCollection = {},
                     onLyricCard = {},
                     onShare = {},
                     onCopy = {},

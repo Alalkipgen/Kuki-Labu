@@ -6,24 +6,30 @@ import kotlinx.serialization.json.Json
 
 /**
  * The one file the reader's phones share in their own Google Drive app
- * folder (Drive sync; see docs/DECISIONS.md): favourites, setlists, their
- * own chords and per-hymn auto-scroll times. History and the looks and
+ * folder (Drive sync; see docs/DECISIONS.md): favourites, their
+ * collections, setlists, their own chords and per-hymn auto-scroll times. History and the looks and
  * reading settings stay on each phone. Pure text in, text out — Drive,
  * the database and the settings are the data layer's job.
  *
- * A setlist carries an ID every phone shares. The times a value last
- * changed (a setlist's `nameAt` and `entriesAt`, a chord sheet's
+ * A setlist and a collection carry an ID every phone shares. The times a
+ * value last changed (a setlist's or collection's `nameAt` and `entriesAt`, a chord sheet's
  * `updatedAt`, an auto-scroll time's `at`) only decide between two
  * phones that changed the same thing (domain/SyncMerge).
  */
 object SyncFile {
     const val APP = "kuki-labu-sync"
-    const val FORMAT = 1
+    const val FORMAT = 2
+
+    /**
+     * The format a file is written in: 2 only when it holds collections,
+     * so an app that predates them keeps syncing until the reader makes one.
+     */
+    fun formatFor(collections: List<Collection>): Int = if (collections.isEmpty()) 1 else FORMAT
 
     /** The file's name in the Drive app folder. */
     const val NAME = "kuki-labu-sync.json"
 
-    /** A setlist ID longer than this is not one the app made. */
+    /** A setlist or collection ID longer than this is not one the app made. */
     const val MAX_ID_CHARS = 64
 
     @Serializable
@@ -41,6 +47,17 @@ object SyncFile {
 
     @Serializable
     data class Chords(val book: String, val number: Int, val chordPro: String, val updatedAt: Long = 0)
+
+    /** A group inside Favourites: its hymns have no order (kept in book + number order). Format 2. */
+    @Serializable
+    data class Collection(
+        val id: String,
+        val name: String,
+        val createdAt: Long = 0,
+        val entries: List<Backup.Entry> = emptyList(),
+        val nameAt: Long = 0,
+        val entriesAt: Long = 0,
+    )
 
     @Serializable
     data class AutoScroll(val book: String, val number: Int, val seconds: Int, val at: Long = 0)
@@ -60,12 +77,14 @@ object SyncFile {
         val setlists: List<Setlist> = emptyList(),
         val chords: List<Chords> = emptyList(),
         val autoScroll: List<AutoScroll> = emptyList(),
+        val collections: List<Collection> = emptyList(),
     ) {
         val isWiped: Boolean get() = wipedAt != null
 
-        /** Whether there is anything to sync: a favourite, setlist, chord or per-hymn time. */
+        /** Whether there is anything to sync: a favourite, collection, setlist, chord or per-hymn time. */
         val hasRows: Boolean
-            get() = favourites.isNotEmpty() || setlists.isNotEmpty() || chords.isNotEmpty() || autoScroll.isNotEmpty()
+            get() = favourites.isNotEmpty() || collections.isNotEmpty() || setlists.isNotEmpty() ||
+                chords.isNotEmpty() || autoScroll.isNotEmpty()
     }
 
     fun of(
@@ -73,10 +92,11 @@ object SyncFile {
         setlists: List<Setlist> = emptyList(),
         chords: List<Chords> = emptyList(),
         autoScroll: List<AutoScroll> = emptyList(),
-    ) = Contents(APP, FORMAT, null, favourites, setlists, chords, autoScroll)
+        collections: List<Collection> = emptyList(),
+    ) = Contents(APP, formatFor(collections), null, favourites, setlists, chords, autoScroll, collections)
 
     /** What the Drive copy becomes when the reader deletes it. */
-    fun wiped(at: Long) = Contents(APP, FORMAT, wipedAt = at)
+    fun wiped(at: Long) = Contents(APP, formatFor(emptyList()), wipedAt = at)
 
     /** What reading the file gave. */
     sealed interface Decoded {
@@ -105,12 +125,15 @@ object SyncFile {
         if (raw.app != APP || raw.format < 1) return Decoded.NotASyncFile
         if (raw.format > FORMAT) return Decoded.TooNew
         val rows = raw.favourites.size + raw.chords.size + raw.autoScroll.size +
-            raw.setlists.size + raw.setlists.sumOf { it.entries.size }
+            raw.setlists.size + raw.setlists.sumOf { it.entries.size } +
+            raw.collections.size + raw.collections.sumOf { it.entries.size }
         if (rows > Backup.MAX_ROWS) return Decoded.TooLarge
         return Decoded.Ok(clean(raw))
     }
 
     private fun usable(book: String, number: Int) = book.isNotBlank() && number > 0
+
+    private val entryOrder = compareBy<Backup.Entry>({ it.book }, { it.number })
 
     /**
      * Unusable rows and repeats dropped, names bounded, times clamped and
@@ -124,6 +147,15 @@ object SyncFile {
         setlists = raw.setlists.filter { it.id.isNotBlank() && it.id.length <= MAX_ID_CHARS }
             .distinctBy { it.id }
             .map { s -> s.copy(name = SetlistShare.boundedName(s.name), entries = s.entries.filter { usable(it.book, it.number) }.distinct()) }
+            .sortedWith(compareBy({ it.createdAt }, { it.id })),
+        collections = raw.collections.filter { it.id.isNotBlank() && it.id.length <= MAX_ID_CHARS }
+            .distinctBy { it.id }
+            .map { c ->
+                c.copy(
+                    name = SetlistShare.boundedName(c.name),
+                    entries = c.entries.filter { usable(it.book, it.number) }.distinct().sortedWith(entryOrder),
+                )
+            }
             .sortedWith(compareBy({ it.createdAt }, { it.id })),
         chords = raw.chords
             .filter { usable(it.book, it.number) && it.chordPro.isNotBlank() && it.chordPro.length <= Backup.MAX_CHORD_CHARS }

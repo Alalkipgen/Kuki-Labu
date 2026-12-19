@@ -193,7 +193,7 @@ class DriveSyncTest {
     }
 
     @Test fun `a file from a newer app stops the sync and touches nothing`() = runBlocking {
-        val newer = """{"app":"kuki-labu-sync","format":2}"""
+        val newer = """{"app":"kuki-labu-sync","format":3}"""
         folder.add(newer)
         val a = Device("a", 1).apply { signIn() }
 

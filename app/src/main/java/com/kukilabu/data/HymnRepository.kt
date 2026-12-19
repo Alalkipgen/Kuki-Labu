@@ -7,6 +7,8 @@ import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
 import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.data.db.UserDb
+import com.kukilabu.data.db.CollectionEntity
+import com.kukilabu.data.db.CollectionEntryEntity
 import com.kukilabu.data.db.FavouriteEntity
 import com.kukilabu.data.db.HistoryEntity
 import com.kukilabu.data.db.SetlistEntity
@@ -31,12 +33,15 @@ import com.kukilabu.domain.Snippet
 import com.kukilabu.domain.SyncFile
 import com.kukilabu.domain.SyncMerge
 import com.kukilabu.domain.model.BookInfo
+import com.kukilabu.domain.model.DeletedCollection
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.EntryRow
+import com.kukilabu.domain.model.FavouriteCollection
 import com.kukilabu.domain.model.HistoryItem
 import com.kukilabu.domain.model.HymnEntry
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.HymnText
+import com.kukilabu.domain.model.RemovedFavourite
 import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.domain.model.SetlistImport
@@ -343,9 +348,35 @@ class HymnRepository(
 
     fun isFavourite(key: EntryKey): Flow<Boolean> = userDb.user().isFavourite(key.bookId, key.number)
 
+    /** Turning a favourite off also takes the hymn out of every collection (see [removeFavourite]). */
     suspend fun setFavourite(key: EntryKey, on: Boolean) {
         if (on) userDb.user().addFavourite(FavouriteEntity(key.bookId, key.number, System.currentTimeMillis()))
-        else userDb.user().removeFavourite(key.bookId, key.number)
+        else removeFavourite(key)
+    }
+
+    /**
+     * Un-favourites [key] and takes it out of every collection, in one
+     * transaction (every hymn in a collection is a favourite). Null when it
+     * was not a favourite; otherwise what [restoreFavourite] puts back.
+     */
+    suspend fun removeFavourite(key: EntryKey): RemovedFavourite? = userTransaction {
+        val dao = userDb.user()
+        val addedAt = dao.favouriteAddedAt(key.bookId, key.number) ?: return@userTransaction null
+        val collectionIds = dao.collectionIdsOfNow(key.bookId, key.number)
+        dao.removeFromAllCollections(key.bookId, key.number)
+        dao.removeFavourite(key.bookId, key.number)
+        RemovedFavourite(key, addedAt, collectionIds)
+    }
+
+    /** Undo of [removeFavourite]: the favourite with its old time, back in the collections that still exist. */
+    suspend fun restoreFavourite(removed: RemovedFavourite) = userTransaction {
+        val dao = userDb.user()
+        val key = removed.key
+        dao.restoreFavourites(listOf(FavouriteEntity(key.bookId, key.number, removed.addedAt)))
+        val existing = dao.collectionsList().map { it.id }.toSet()
+        dao.addCollectionEntries(
+            removed.collectionIds.filter { it in existing }.map { CollectionEntryEntity(it, key.bookId, key.number) },
+        )
     }
 
     suspend fun recordView(key: EntryKey) {
@@ -421,20 +452,94 @@ class HymnRepository(
 
     suspend fun removeUserChords(key: EntryKey) = userDb.user().removeUserChords(key.bookId, key.number)
 
+    // ---- collections: groups inside Favourites; every hymn in one is a favourite ----
+
+    fun collections(): Flow<List<FavouriteCollection>> =
+        userDb.user().collectionsWithCounts().map { rows -> rows.map { FavouriteCollection(it.id, it.name, it.entryCount) } }
+
+    /** A collection's hymns in book + number order, like Favourites. */
+    fun collectionEntries(collectionId: Long): Flow<List<EntryKey>> =
+        userDb.user().collectionEntryKeys(collectionId).map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
+
+    /** The collections [key] is in. */
+    fun collectionIdsOf(key: EntryKey): Flow<Set<Long>> =
+        userDb.user().collectionIdsOf(key.bookId, key.number).map { it.toSet() }
+
+    /** A new collection named [name], or the one already named so (ignoring case); null for a blank name. */
+    suspend fun createCollection(name: String): Long? = userTransaction {
+        val dao = userDb.user()
+        val bounded = SetlistShare.boundedName(name)
+        if (bounded.isEmpty()) return@userTransaction null
+        CollectionsMove.targetFor(bounded, dao.collectionsList().map { it.id to it.name })
+            ?: dao.createCollection(CollectionEntity(name = bounded, createdAt = System.currentTimeMillis()))
+    }
+
+    /** False when the name is blank or another collection has it (ignoring case). */
+    suspend fun renameCollection(collectionId: Long, name: String): Boolean = userTransaction {
+        val dao = userDb.user()
+        val bounded = SetlistShare.boundedName(name)
+        val other = CollectionsMove.targetFor(bounded, dao.collectionsList().map { it.id to it.name })
+        if (bounded.isEmpty() || (other != null && other != collectionId)) return@userTransaction false
+        dao.renameCollection(collectionId, bounded)
+        true
+    }
+
+    /** Deletes the collection; its hymns stay favourites. What [restoreCollection] puts back. */
+    suspend fun deleteCollection(collectionId: Long): DeletedCollection? = userTransaction {
+        val dao = userDb.user()
+        val c = dao.collection(collectionId) ?: return@userTransaction null
+        val entries = dao.collectionEntriesList(collectionId).map { EntryKey(it.bookId, it.number) }
+        dao.clearCollectionEntries(collectionId)
+        dao.deleteCollection(collectionId)
+        DeletedCollection(c.name, c.createdAt, c.syncId, entries)
+    }
+
+    /** Undo of [deleteCollection]: the same collection (same shared ID), its hymns favourited again if needed. */
+    suspend fun restoreCollection(deleted: DeletedCollection): Long = userTransaction {
+        val dao = userDb.user()
+        val id = dao.collectionBySyncId(deleted.syncId)?.id
+            ?: dao.createCollection(CollectionEntity(name = deleted.name, createdAt = deleted.createdAt, syncId = deleted.syncId))
+        dao.addCollectionEntries(deleted.entries.map { CollectionEntryEntity(id, it.bookId, it.number) })
+        dao.favouriteCollectionEntries(System.currentTimeMillis())
+        id
+    }
+
+    /** Adds [key] to the collection, and to Favourites when it is not one yet. */
+    suspend fun addToCollection(collectionId: Long, key: EntryKey) = userTransaction {
+        val dao = userDb.user()
+        if (dao.collection(collectionId) == null) return@userTransaction
+        dao.restoreFavourites(listOf(FavouriteEntity(key.bookId, key.number, System.currentTimeMillis())))
+        dao.addCollectionEntries(listOf(CollectionEntryEntity(collectionId, key.bookId, key.number)))
+    }
+
+    /** Takes [key] out of the collection only; it stays a favourite. */
+    suspend fun removeFromCollection(collectionId: Long, key: EntryKey) =
+        userDb.user().removeCollectionEntry(collectionId, key.bookId, key.number)
+
     // ---- backup (domain/Backup): the user's rows out, and added back ----
 
-    /** Favourites, history, setlists and chords as a backup's lists (no settings). */
+    /** Favourites, collections, history, setlists and chords as a backup's lists (no settings). */
     suspend fun backupRows(createdAt: Long): Backup.Contents {
         val dao = userDb.user()
+        val collections = backupCollections()
         return Backup.Contents(
             app = Backup.APP,
-            format = Backup.FORMAT,
+            format = Backup.formatFor(collections),
             createdAt = createdAt,
             favourites = dao.allFavourites().map { Backup.Favourite(it.bookId, it.number, it.addedAt) },
             history = dao.allHistory().map { Backup.Viewed(it.bookId, it.number, it.viewedAt) },
             setlists = backupSetlists(),
             chords = dao.allUserChords().map { Backup.Chords(it.bookId, it.number, it.chordPro, it.updatedAt) },
+            collections = collections,
         )
+    }
+
+    private suspend fun backupCollections(): List<Backup.Collection> {
+        val dao = userDb.user()
+        val entries = dao.allCollectionEntries().groupBy { it.collectionId }
+        return dao.collectionsList().map { c ->
+            Backup.Collection(c.name, c.createdAt, entries[c.id].orEmpty().map { Backup.Entry(it.bookId, it.number) })
+        }
     }
 
     private suspend fun backupSetlists(): List<Backup.Setlist> {
@@ -447,7 +552,9 @@ class HymnRepository(
     /**
      * Adds a backup's rows in one transaction: favourites and history the
      * phone lacks, setlists it does not already have, and chord sheets
-     * newer than the phone's. Nothing is removed. Hymns not in this
+     * newer than the phone's. A collection goes into the phone's one with
+     * the same name (ignoring case), or a new one, and its hymns become
+     * favourites too. Nothing is removed. Hymns not in this
      * corpus are kept, like a favourite whose hymn was withdrawn.
      */
     suspend fun restoreRows(contents: Backup.Contents): Backup.Restored = userTransaction {
@@ -469,8 +576,20 @@ class HymnRepository(
         val chordsAt = dao.allUserChords().associate { EntryKey(it.bookId, it.number) to it.updatedAt }
         val newChords = Backup.chordsToSave(chordsAt, contents.chords)
         newChords.forEach { dao.saveUserChords(UserChordsEntity(it.book, it.number, it.chordPro, it.updatedAt)) }
+        val favouritesBefore = dao.allFavourites().size
+        var collectionsAdded = 0
+        contents.collections.forEach { c ->
+            val existing = CollectionsMove.targetFor(c.name, dao.collectionsList().map { it.id to it.name })
+            val id = existing ?: dao.createCollection(CollectionEntity(name = c.name, createdAt = c.createdAt))
+            val had = dao.collectionEntriesList(id).map { EntryKey(it.bookId, it.number) }.toSet()
+            val add = c.entries.filter { EntryKey(it.book, it.number) !in had }
+            dao.addCollectionEntries(add.map { CollectionEntryEntity(id, it.book, it.number) })
+            if (existing == null || add.isNotEmpty()) collectionsAdded++
+        }
+        dao.favouriteCollectionEntries(System.currentTimeMillis())
         Backup.Restored(
-            favourites = newFavourites.size,
+            favourites = newFavourites.size + (dao.allFavourites().size - favouritesBefore),
+            collections = collectionsAdded,
             history = newHistory.size,
             setlists = newSetlists.size,
             chords = newChords.size,
@@ -479,16 +598,20 @@ class HymnRepository(
 
     // ---- Drive sync (domain/SyncMerge): the phone's rows out, a merge's changes in ----
 
-    /** Favourites, setlists and chords as the sync file holds them; per-hymn times live in the settings. */
+    /** Favourites, collections, setlists and chords as the sync file holds them; per-hymn times live in the settings. */
     suspend fun syncRows(): SyncFile.Contents {
         val dao = userDb.user()
         val entries = dao.allSetlistEntries().groupBy { it.setlistId }
+        val inCollections = dao.allCollectionEntries().groupBy { it.collectionId }
         return SyncFile.of(
             favourites = dao.allFavourites().map { SyncFile.Favourite(it.bookId, it.number, it.addedAt) },
             setlists = dao.setlistsList().map { s ->
                 SyncFile.Setlist(s.syncId, s.name, s.createdAt, entries[s.id].orEmpty().map { Backup.Entry(it.bookId, it.number) })
             },
             chords = dao.allUserChords().map { SyncFile.Chords(it.bookId, it.number, it.chordPro, it.updatedAt) },
+            collections = dao.collectionsList().map { c ->
+                SyncFile.Collection(c.syncId, c.name, c.createdAt, inCollections[c.id].orEmpty().map { Backup.Entry(it.bookId, it.number) })
+            },
         )
     }
 
@@ -496,12 +619,16 @@ class HymnRepository(
      * Writes a sync's [changes] in one transaction, unless the rows are no
      * longer what [read] held (the reader changed something while the sync
      * was out): then nothing is written, and false says to sync again.
-     * A setlist is found by its shared ID; its hymns are written in order.
+     * A setlist or collection is found by its shared ID; a setlist's
+     * hymns are written in order. Afterwards every hymn in a collection
+     * is a favourite, as the merge left it.
      */
     suspend fun applySyncChanges(read: SyncFile.Contents, changes: SyncMerge.PhoneChanges): Boolean = userTransaction {
         val was = SyncFile.clean(read)
         val now = SyncFile.clean(syncRows())
-        if (now.favourites != was.favourites || now.setlists != was.setlists || now.chords != was.chords) {
+        if (now.favourites != was.favourites || now.setlists != was.setlists || now.chords != was.chords ||
+            now.collections != was.collections
+        ) {
             return@userTransaction false
         }
         val dao = userDb.user()
@@ -519,6 +646,19 @@ class HymnRepository(
             dao.clearSetlistEntries(id)
             s.entries.forEachIndexed { position, e -> dao.addSetlistEntry(SetlistEntryEntity(id, e.book, e.number, position)) }
         }
+        changes.collectionsRemoved.forEach { syncId ->
+            dao.collectionBySyncId(syncId)?.let {
+                dao.clearCollectionEntries(it.id)
+                dao.deleteCollection(it.id)
+            }
+        }
+        changes.collectionsSaved.forEach { c ->
+            val id = dao.collectionBySyncId(c.id)?.also { dao.renameCollection(it.id, c.name) }?.id
+                ?: dao.createCollection(CollectionEntity(name = c.name, createdAt = c.createdAt, syncId = c.id))
+            dao.clearCollectionEntries(id)
+            dao.addCollectionEntries(c.entries.map { CollectionEntryEntity(id, it.book, it.number) })
+        }
+        dao.favouriteCollectionEntries(System.currentTimeMillis())
         changes.chordsRemoved.forEach { dao.removeUserChords(it.bookId, it.number) }
         changes.chordsSaved.forEach { dao.saveUserChords(UserChordsEntity(it.book, it.number, it.chordPro, it.updatedAt)) }
         true

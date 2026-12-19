@@ -34,6 +34,7 @@ LOADING = {("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"
 POLICY_MUST_SAY = [
     "drive.appdata",
     "kuki-labu-sync.json",
+    "favourites and their collections",
     "Never your history or your settings",
     "Sign out",
     "Delete cloud backup",

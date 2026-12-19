@@ -45,7 +45,7 @@ class SyncFileTest {
 
     @Test
     fun aNewerFormatOrAHugeFileIsRefused() {
-        assertEquals(SyncFile.Decoded.TooNew, SyncFile.parse("""{"app":"kuki-labu-sync","format":2}"""))
+        assertEquals(SyncFile.Decoded.TooNew, SyncFile.parse("""{"app":"kuki-labu-sync","format":3}"""))
         val many = (1..Backup.MAX_ROWS + 1).joinToString(",") { """{"book":"b","number":$it}""" }
         assertEquals(SyncFile.Decoded.TooLarge, SyncFile.parse("""{"app":"kuki-labu-sync","format":1,"favourites":[$many]}"""))
         assertEquals(SyncFile.Decoded.TooLarge, SyncFile.parse(" ".repeat(Backup.MAX_TEXT_CHARS + 1)))

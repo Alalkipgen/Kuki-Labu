@@ -138,6 +138,8 @@ class ScreenshotTour {
         HISTORY_SEED.forEach { repository.recordView(it) }
         val setlist = repository.createSetlist(SETLIST)
         SETLIST_HYMNS.forEach { repository.addToSetlist(setlist, it) }
+        val collection = repository.createCollection(COLLECTION)!!
+        COLLECTION_HYMNS.forEach { repository.addToCollection(collection, it) }
         RECENT_SEARCHES.forEach { container.settingsStore.recordRecentSearch(it) }
     }
 
@@ -342,6 +344,11 @@ class ScreenshotTour {
         tapDescription("Add to setlist")
         await(hasText(SETLIST))
         shot("06b_reader_add_to_setlist")
+        back()
+        tapDescription("More options")
+        tapDescription("Add to collection")
+        await(hasText(COLLECTION))
+        shot("06c_reader_add_to_collection")
     }
 
     @Test
@@ -444,6 +451,13 @@ class ScreenshotTour {
         await(hasText("Removed from favourites"))
         shot("14c_saved_favourite_removed_undo")
         tapText("Undo")
+        tap(hasText(COLLECTION) and hasClickAction())
+        await(hasContentDescription("Remove from $COLLECTION"))
+        shot("14d_saved_collection")
+        composeRule.onNode(hasText(COLLECTION) and hasClickAction()).performTouchInput { longClick() }
+        await(hasText("Delete collection"))
+        shot("14e_saved_collection_menu")
+        back()
     }
 
     @Test
@@ -615,6 +629,8 @@ class ScreenshotTour {
         const val HISTORY = "History"
         const val SEARCH_START_HINT = "Type a number, a title, or any lyric line to search."
         const val SETLIST = "Sunday service"
+        const val COLLECTION = "Christmas"
+        val COLLECTION_HYMNS = listOf(EntryKey("houbungla", 7), EntryKey("houbungla", 93))
         val FAVOURITE_SEED = listOf(
             EntryKey("houbungla", 1),
             EntryKey("houbungla", 7),

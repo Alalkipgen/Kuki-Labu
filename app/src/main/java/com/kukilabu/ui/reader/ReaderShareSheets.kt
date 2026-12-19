@@ -1,6 +1,10 @@
 package com.kukilabu.ui.reader
 
 import androidx.compose.foundation.Image
+import com.kukilabu.ui.components.rememberAppHaptics
+import com.kukilabu.domain.model.FavouriteCollection
+import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -213,6 +217,120 @@ internal fun AddToSetlistSheet(
             } else {
                 SheetButton(
                     text = "+ " + stringResource(R.string.setlists_new),
+                    filled = false,
+                    onClick = { naming = true },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The ⋮ › Add to collection sheet: each collection with a checkbox that
+ * puts the hymn in it or takes it out at once (the sheet stays open),
+ * then "+ New collection" with a name field and Create. A hymn in a
+ * collection is a favourite too, so the reader's heart fills.
+ */
+@Composable
+internal fun AddToCollectionSheet(
+    collections: List<FavouriteCollection>,
+    memberOf: Set<Long>,
+    onToggle: (FavouriteCollection, Boolean) -> Unit,
+    onCreate: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val haptics = rememberAppHaptics()
+    var naming by rememberSaveable { mutableStateOf(collections.isEmpty()) }
+    var name by rememberSaveable { mutableStateOf("") }
+    val taken = collections.any { it.name.equals(name.trim(), ignoreCase = true) }
+    ReaderSheet(title = stringResource(R.string.reader_add_to_collection), onDismiss = onDismiss) { close ->
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+        ) {
+            if (collections.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.collections_hint),
+                    style = AppType.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 2.dp, top = 4.dp, bottom = 12.dp),
+                )
+            } else {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 320.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    collections.forEachIndexed { index, collection ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(start = 52.dp),
+                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                            )
+                        }
+                        val checked = collection.id in memberOf
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .toggleable(value = checked, role = Role.Checkbox) { on ->
+                                    haptics.toggle(on)
+                                    onToggle(collection, on)
+                                }
+                                .padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(horizontal = 4.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = collection.name,
+                                    style = AppType.rowTitleStrong,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    text = pluralStringResource(R.plurals.setlist_hymn_count, collection.entryCount, collection.entryCount),
+                                    style = AppType.supporting,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(14.dp))
+            }
+            if (naming) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text(stringResource(R.string.setlists_name_label)) },
+                    supportingText = if (taken) {
+                        { Text(stringResource(R.string.collection_name_taken)) }
+                    } else {
+                        null
+                    },
+                    isError = taken,
+                    singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { if (name.isNotBlank() && !taken) close { onCreate(name.trim()) } }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(12.dp))
+                SheetButton(
+                    text = stringResource(R.string.setlists_create),
+                    filled = true,
+                    enabled = name.isNotBlank() && !taken,
+                    onClick = { close { onCreate(name.trim()) } },
+                )
+            } else {
+                SheetButton(
+                    text = "+ " + stringResource(R.string.collections_new),
                     filled = false,
                     onClick = { naming = true },
                 )

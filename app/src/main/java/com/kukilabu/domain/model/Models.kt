@@ -62,6 +62,28 @@ data class HistoryItem(
     val viewedAt: Long,
 )
 
+/** A named group inside Favourites; every hymn in it is a favourite. */
+data class FavouriteCollection(
+    val id: Long,
+    val name: String,
+    val entryCount: Int = 0,
+)
+
+/** What un-favouriting a hymn removed, for Undo: when it was added and the collections it left. */
+data class RemovedFavourite(
+    val key: EntryKey,
+    val addedAt: Long,
+    val collectionIds: List<Long>,
+)
+
+/** A deleted collection, for Undo. */
+data class DeletedCollection(
+    val name: String,
+    val createdAt: Long,
+    val syncId: String,
+    val entries: List<EntryKey>,
+)
+
 /** A named, ordered list of entries for a service (docs/PLAN.md §5.2). */
 data class Setlist(
     val id: Long,

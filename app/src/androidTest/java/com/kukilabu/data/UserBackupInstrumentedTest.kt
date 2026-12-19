@@ -63,6 +63,7 @@ class UserBackupInstrumentedTest {
                 val id = old.createSetlist("Sunday")
                 sunday.forEach { old.addToSetlist(id, it) }
                 old.saveUserChords(EntryKey("houbungla", 2), "{key: G}\n[G]Amen\n")
+                old.addToCollection(old.createCollection("Christmas")!!, EntryKey("houbungla", 9))
                 UserBackup(old, settingsStore, clock = { 1_000 }).write()
             }
             settingsStore.setTheme(ThemeChoice.LIGHT)
@@ -70,12 +71,16 @@ class UserBackupInstrumentedTest {
             withRepository { fresh ->
                 val backup = UserBackup(fresh, settingsStore)
                 val first = backup.restore(text) as UserBackup.Outcome.Done
-                assertEquals(1, first.restored.favourites)
+                assertEquals(2, first.restored.favourites)
+                assertEquals(1, first.restored.collections)
                 assertEquals(1, first.restored.history)
                 assertEquals(1, first.restored.setlists)
                 assertEquals(1, first.restored.chords)
                 assertTrue(first.restored.settings >= 1)
-                assertEquals(listOf(EntryKey("houbungla", 2)), fresh.favouriteKeys().first())
+                assertEquals(listOf(EntryKey("houbungla", 2), EntryKey("houbungla", 9)), fresh.favouriteKeys().first())
+                val christmas = fresh.collections().first().single()
+                assertEquals("Christmas", christmas.name)
+                assertEquals(listOf(EntryKey("houbungla", 9)), fresh.collectionEntries(christmas.id).first())
                 assertEquals(listOf(EntryKey("houbungla", 7)), fresh.historyKeys().first())
                 val setlist = fresh.setlists().first().single()
                 assertEquals("Sunday", setlist.name)
@@ -86,6 +91,14 @@ class UserBackupInstrumentedTest {
                 val again = backup.restore(text) as UserBackup.Outcome.Done
                 assertEquals(Backup.Restored(settings = again.restored.settings), again.restored)
                 assertEquals(1, fresh.setlists().first().size)
+                assertEquals(1, fresh.collections().first().size)
+                // A collection's hymns become favourites even when the file lists them only there.
+                val handMade = """{"app":"kuki-labu","format":2,"collections":[{"name":"CHRISTMAS","entries":[{"book":"houbungla","number":11}]}]}"""
+                val third = backup.restore(handMade) as UserBackup.Outcome.Done
+                assertEquals(1, third.restored.collections)
+                assertEquals(1, third.restored.favourites)
+                assertTrue(EntryKey("houbungla", 11) in fresh.favouriteKeys().first())
+                assertEquals(listOf(christmas.id), fresh.collections().first().map { it.id })
                 assertEquals(UserBackup.Outcome.NotABackup, backup.restore("{}"))
             }
         } finally {
