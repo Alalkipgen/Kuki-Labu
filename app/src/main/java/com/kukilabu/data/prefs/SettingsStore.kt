@@ -312,11 +312,24 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { it[Keys.uiStyle] = style.name }
 
     /**
-     * Select one of the curated presets. Another preset resets the theme
-     * customizations but keeps the choices made from the lyrics page (its
-     * header) and the list density; picking the preset already in use
-     * keeps everything. Returns what to restore for Undo when
-     * customizations were reset, or null when nothing was lost.
+     * A theme picked in the lyrics page's Aa sheet (Light · Dark · Sepia ·
+     * Aura): only the preset changes, and every customization stays
+     * (D-177). Like the theme grid, it turns the old Dynamic colour off,
+     * which would otherwise keep the phone's colours and light or dark,
+     * so the page would not change.
+     */
+    suspend fun selectReaderTheme(style: UiStyle) =
+        context.dataStore.edit { p ->
+            p[Keys.uiStyle] = style.name
+            if (p[Keys.theme] == ThemeChoice.DYNAMIC.name) p[Keys.theme] = ThemeChoice.SYSTEM.name
+        }
+
+    /**
+     * Select one of the curated presets in Settings' theme grid. Another
+     * preset resets the theme customizations but keeps the choices made
+     * from the lyrics page (its header) and the list density; picking the
+     * preset already in use keeps everything. Returns what to restore for
+     * Undo when customizations were reset, or null when nothing was lost.
      */
     suspend fun selectPresetStyle(style: UiStyle): PresetUndo? {
         var undo: PresetUndo? = null
