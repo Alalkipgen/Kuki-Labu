@@ -1,5 +1,6 @@
 package com.kukilabu.ui
 
+import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredWidth
@@ -43,6 +44,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -165,6 +167,9 @@ class ReaderDockTest {
 
     @Test
     fun nextKeepsItsSoftDiscWhenTheNextHymnTurnsUp() {
+        // Reading the button's pixels needs PixelCopy for a window (API 26);
+        // the API 24 emulator skips this check.
+        assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
         // The lyrics page knows its neighbours a moment after it opens:
         // ⏭ starts dimmed and turns on, and must keep its disc.
         var next by mutableStateOf<Int?>(null)
