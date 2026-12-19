@@ -3099,3 +3099,19 @@ docs/PLAN.md §2.
   themed icons, and square and round PNGs for Android 7.x.
   Tests: `AppIconTest`, `AppIconManifestTest`, `LaunchThemeBarsTest`,
   `AppIconLauncherTest` and `AppIconSheetTest` (device).
+- **D-169 (2026-12-19)** Workflow hardening before hymn data leaves the
+  public repository.
+  (1) **Every action is pinned to a commit SHA**, in every workflow;
+  the comment beside it names the tag the SHA came from. A moved tag
+  can no longer change what a job runs. Bump a pin by looking up the
+  new tag's commit (`gh api repos/<owner>/<action>/commits/<tag>`).
+  (2) **The release job runs in the `release` environment.** Only
+  `main` and `v*` tags may deploy to it, and the owner approves every
+  run on the run's page. The production signing secrets (`KEYSTORE_B64`,
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) belong in that
+  environment, not at repository level, so no other workflow or branch
+  can read them; the owner moves them (secret values cannot be read
+  back, only entered again).
+  (3) **Release tags are protected:** a ruleset stops anyone moving or
+  deleting a `v*` tag once it is pushed. Merged work branches are
+  deleted automatically.

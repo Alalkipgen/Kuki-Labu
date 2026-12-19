@@ -11,6 +11,10 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # The production signing secrets live in the "release" environment:
+    # only main and v* tags may deploy to it, and the owner approves each
+    # run, so no other workflow or branch can read them (docs/DECISIONS.md).
+    environment: release
     steps:
       # Actions are pinned to commit SHAs because this job holds the
       # signing secrets. The comment names the tag each SHA came from.
@@ -77,7 +81,7 @@ jobs:
         run: |
           for name in KEYSTORE_B64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
-              echo "::error::Repository secret $name is not set."
+              echo "::error::Secret $name is not set in the release environment."
               exit 1
             fi
           done
