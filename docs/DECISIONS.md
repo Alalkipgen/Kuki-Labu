@@ -3413,3 +3413,29 @@ docs/PLAN.md §2.
   button's label and a disabled label read on it, Liquid Glass's and
   AMOLED Mint's off switch reads on its track, and wallpaper colours
   drop the style's control outline.
+- **D-182 (2026-12-19)** The lyrics page's action sheets, from the
+  owner's approved Round 2 samples (More options, verse sheet, Add to
+  setlist). More options' row read "Share" while the verse sheet's
+  same action read "Share text", next to Lyric card, which also
+  shares; both now say "Share text" (TalkBack still hears "Share
+  hymn"). "Import chords (.cho)" and "Share chords (.cho)" put the
+  file type in the label; the label is now "Import chords" / "Share
+  chords" with ".cho file (ChordPro)" under it, and TalkBack keeps the
+  full name. The verse sheet's Lyric card · Share text · Copy were
+  three tiles whose labels broke onto two lines at large text; they
+  are now More options' rows (40 dp tile, label, ›), and the rows'
+  hairlines in both sheets start at the label, like Settings'. The
+  tile composable they used is gone. Add to setlist showed ⊕ on every
+  setlist, so there was no telling whether the hymn was already in
+  one, and a tap on such a setlist silently did nothing (the
+  repository skips a repeat); such a setlist now shows ✓ Added
+  in the accent instead of ⊕ and is not a button. The sheet learns
+  the setlists from a new `setlistIdsOf` query, as Add to collection
+  learns its collections. ⊕, "+ New setlist" and the "Added to …"
+  message are unchanged.
+  Test: `AddToSetlistSheetTest` (device) checks a setlist the hymn is
+  in says Added and has no tap action while another still adds;
+  `SetlistTransactionsInstrumentedTest` that `setlistIdsOf` names
+  every setlist holding the hymn; `ReaderSheetsLargeTextTest` and
+  `ChordFilesTest` (device) still reach Copy and the chord rows by
+  their names.

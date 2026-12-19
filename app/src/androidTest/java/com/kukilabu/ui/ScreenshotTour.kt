@@ -367,7 +367,7 @@ class ScreenshotTour {
         openReader()
         composeRule.waitUntilAtLeastOneExists(hasText(FIRST_VERSE_LINE, substring = true), TIMEOUT_MS)
         composeRule.onAllNodes(hasText(FIRST_VERSE_LINE, substring = true)).onFirst().performTouchInput { longClick() }
-        await(hasText("Share text"))
+        await(hasContentDescription("Share this section"))
         shot("08a_reader_verse_sheet")
     }
 

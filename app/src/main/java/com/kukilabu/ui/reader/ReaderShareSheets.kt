@@ -117,7 +117,8 @@ internal data class LyricSection(val label: String, val lines: List<String>, val
 }
 
 /**
- * The ⋮ › Add to setlist sheet: each setlist with its size and a ⊕,
+ * The ⋮ › Add to setlist sheet: each setlist with its size and a ⊕ — or
+ * ✓ Added, not tappable, when the hymn is already in it ([memberOf]) —
  * then "+ New setlist", which opens a name field and Create in place.
  */
 @Composable
@@ -126,6 +127,7 @@ internal fun AddToSetlistSheet(
     onAdd: (Setlist) -> Unit,
     onCreate: (String) -> Unit,
     onDismiss: () -> Unit,
+    memberOf: Set<Long> = emptySet(),
 ) {
     val icons = LocalAppIcons.current
     val primary = MaterialTheme.colorScheme.primary
@@ -161,11 +163,18 @@ internal fun AddToSetlistSheet(
                             )
                         }
                         val count = pluralStringResource(R.plurals.setlist_hymn_count, setlist.entryCount, setlist.entryCount)
+                        val added = setlist.id in memberOf
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .clickable(role = Role.Button) { close { onAdd(setlist) } }
+                                .then(
+                                    if (added) {
+                                        Modifier
+                                    } else {
+                                        Modifier.clickable(role = Role.Button) { close { onAdd(setlist) } }
+                                    },
+                                )
                                 .padding(vertical = 10.dp)
                                 .semantics(mergeDescendants = true) {},
                             verticalAlignment = Alignment.CenterVertically,
@@ -190,12 +199,28 @@ internal fun AddToSetlistSheet(
                                 )
                                 Text(text = count, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Icon(
-                                imageVector = Symbols.AddCircle,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(28.dp),
-                            )
+                            if (added) {
+                                Icon(
+                                    imageVector = Symbols.CheckCircleFilled,
+                                    contentDescription = null,
+                                    tint = primary,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    text = stringResource(R.string.reader_in_setlist),
+                                    style = AppType.rowTitleStrong,
+                                    color = primary,
+                                    maxLines = 1,
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Symbols.AddCircle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(28.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -348,7 +373,8 @@ internal fun AddToCollectionSheet(
 
 /**
  * The long-press sheet for one verse or the chorus: its lines, then
- * Lyric card · Share text · Copy for just that section.
+ * Lyric card · Share text · Copy for just that section, as rows like
+ * More options'.
  */
 @Composable
 internal fun VerseSheet(
@@ -374,27 +400,30 @@ internal fun VerseSheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.height(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionTile(
-                    icon = Symbols.Image,
-                    label = stringResource(R.string.reader_lyric_card),
-                    description = stringResource(R.string.reader_lyric_card),
-                    onClick = { close(onLyricCard) },
-                )
-                ActionTile(
-                    icon = icons.share,
-                    label = stringResource(R.string.reader_share_text),
-                    description = stringResource(R.string.reader_share_section),
-                    onClick = { close(onShareText) },
-                )
-                ActionTile(
-                    icon = Symbols.ContentCopy,
-                    label = stringResource(R.string.reader_copy_short),
-                    description = stringResource(R.string.reader_copy),
-                    onClick = { close(onCopy) },
-                )
-            }
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 14.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+            )
+            ActionRow(
+                icon = Symbols.Image,
+                label = stringResource(R.string.reader_lyric_card),
+                description = stringResource(R.string.reader_lyric_card),
+                onClick = { close(onLyricCard) },
+            )
+            ActionRowDivider()
+            ActionRow(
+                icon = icons.share,
+                label = stringResource(R.string.reader_share_text),
+                description = stringResource(R.string.reader_share_section),
+                onClick = { close(onShareText) },
+            )
+            ActionRowDivider()
+            ActionRow(
+                icon = Symbols.ContentCopy,
+                label = stringResource(R.string.reader_copy_short),
+                description = stringResource(R.string.reader_copy),
+                onClick = { close(onCopy) },
+            )
         }
     }
 }

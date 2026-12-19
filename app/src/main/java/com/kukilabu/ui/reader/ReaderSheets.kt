@@ -58,7 +58,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -613,28 +612,28 @@ internal fun MoreSheet(
                     description = stringResource(R.string.reader_add_to_setlist),
                     onClick = { close(onAddToSetlist) },
                 )
-                RowDivider()
+                ActionRowDivider()
                 ActionRow(
                     icon = Symbols.CollectionsBookmark,
                     label = stringResource(R.string.reader_add_to_collection),
                     description = stringResource(R.string.reader_add_to_collection),
                     onClick = { close(onAddToCollection) },
                 )
-                RowDivider()
+                ActionRowDivider()
                 ActionRow(
                     icon = Symbols.Image,
                     label = stringResource(R.string.reader_lyric_card),
                     description = stringResource(R.string.reader_lyric_card),
                     onClick = { close(onLyricCard) },
                 )
-                RowDivider()
+                ActionRowDivider()
                 ActionRow(
                     icon = icons.share,
-                    label = stringResource(R.string.reader_share_short),
+                    label = stringResource(R.string.reader_share_text),
                     description = stringResource(R.string.reader_share),
                     onClick = { close(onShare) },
                 )
-                RowDivider()
+                ActionRowDivider()
                 ActionRow(
                     icon = Symbols.ContentCopy,
                     label = stringResource(R.string.reader_copy_short),
@@ -642,19 +641,21 @@ internal fun MoreSheet(
                     onClick = { close(onCopy) },
                 )
                 onShareChords?.let { share ->
-                    RowDivider()
+                    ActionRowDivider()
                     ActionRow(
                         icon = Symbols.Piano,
-                        label = stringResource(R.string.reader_share_chords),
+                        label = stringResource(R.string.reader_share_chords_short),
+                        supporting = stringResource(R.string.reader_chord_file),
                         description = stringResource(R.string.reader_share_chords),
                         onClick = { close(share) },
                     )
                 }
                 onImportChords?.let { import ->
-                    RowDivider()
+                    ActionRowDivider()
                     ActionRow(
                         icon = Symbols.Download,
-                        label = stringResource(R.string.reader_import_chords),
+                        label = stringResource(R.string.reader_import_chords_short),
+                        supporting = stringResource(R.string.reader_chord_file),
                         description = stringResource(R.string.reader_import_chords),
                         onClick = { close(import) },
                     )
@@ -787,9 +788,19 @@ private fun StepPill(
     }
 }
 
-/** One of the ⋮ sheet's actions: an accent icon tile, the label and ›; at least 56 dp tall. */
+/**
+ * One action in the ⋮ sheet and the verse sheet: an accent icon tile, the
+ * label with an optional line under it (".cho file (ChordPro)") and ›;
+ * at least 56 dp tall.
+ */
 @Composable
-private fun ActionRow(icon: ImageVector, label: String, description: String, onClick: () -> Unit) {
+internal fun ActionRow(
+    icon: ImageVector,
+    label: String,
+    description: String,
+    onClick: () -> Unit,
+    supporting: String? = null,
+) {
     val primary = MaterialTheme.colorScheme.primary
     Row(
         modifier = Modifier
@@ -802,25 +813,33 @@ private fun ActionRow(icon: ImageVector, label: String, description: String, onC
                 role = Role.Button
                 onClick { onClick(); true }
             }
-            .padding(horizontal = 2.dp, vertical = 4.dp),
+            .padding(horizontal = ActionRowPad, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(ActionRowTile)
                 .clip(RoundedCornerShape(13.dp))
                 .background(primary.copy(alpha = 0.13f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
         }
-        Spacer(Modifier.width(14.dp))
-        Text(
-            text = label,
-            style = AppType.rowTitleStrong,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
+        Spacer(Modifier.width(ActionRowGap))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = AppType.rowTitleStrong,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (supporting != null) {
+                Text(
+                    text = supporting,
+                    style = AppType.supporting,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Icon(
             imageVector = LocalAppIcons.current.chevronRight,
             contentDescription = null,
@@ -830,9 +849,19 @@ private fun ActionRow(icon: ImageVector, label: String, description: String, onC
     }
 }
 
+/** An [ActionRow]'s side padding, tile and gap: its label starts this far in. */
+private val ActionRowPad = 2.dp
+private val ActionRowTile = 40.dp
+private val ActionRowGap = 14.dp
+
+/** The hairline between [ActionRow]s, from the label start to the edge. */
 @Composable
-private fun RowDivider() {
-    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+internal fun ActionRowDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = ActionRowPad + ActionRowTile + ActionRowGap),
+        thickness = 1.dp,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+    )
 }
 
 @Composable
@@ -905,41 +934,6 @@ private fun BackgroundSwatch(colour: Color?, name: String, selected: Boolean, on
                 .clip(CircleShape)
                 .background(fill)
                 .border(1.dp, if (style.isDark) Color.White.copy(alpha = 0.25f) else Color(0x1F0E1B4D), CircleShape),
-        )
-    }
-}
-
-/** One of the ⋮ sheet's four tiles: a soft accent box with an icon, the label below. */
-@Composable
-internal fun RowScope.ActionTile(icon: ImageVector, label: String, description: String, onClick: () -> Unit) {
-    val primary = MaterialTheme.colorScheme.primary
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .clearAndSetSemantics { contentDescription = description }
-            .padding(bottom = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(primary.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(26.dp))
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = label,
-            style = AppType.label,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

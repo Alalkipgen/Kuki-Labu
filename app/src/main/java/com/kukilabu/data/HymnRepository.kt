@@ -672,6 +672,10 @@ class HymnRepository(
     fun setlistEntries(setlistId: Long): Flow<List<EntryKey>> =
         userDb.user().setlistEntries(setlistId).map { rows -> rows.map { EntryKey(it.bookId, it.number) } }
 
+    /** The setlists this hymn is already in. */
+    fun setlistIdsOf(key: EntryKey): Flow<Set<Long>> =
+        userDb.user().setlistIdsOf(key.bookId, key.number).map { it.toSet() }
+
     suspend fun createSetlist(name: String): Long =
         userDb.user().createSetlist(
             SetlistEntity(name = SetlistShare.boundedName(name), createdAt = System.currentTimeMillis()),

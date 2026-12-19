@@ -317,6 +317,9 @@ class ReaderViewModel(
     /** The collections this hymn is in. */
     val inCollections: StateFlow<Set<Long>> = container.repository.collectionIdsOf(key)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+    /** The setlists this hymn is already in. */
+    val inSetlists: StateFlow<Set<Long>> = container.repository.setlistIdsOf(key)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val setlistEntries: StateFlow<List<EntryKey>> = if (setlistId > 0) {
         container.repository.setlistEntries(setlistId)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -1631,8 +1634,10 @@ fun ReaderScreen(
     }
 
     if (setlistPickerOpen) {
+        val inSetlists by vm.inSetlists.collectAsStateWithLifecycle()
         AddToSetlistSheet(
             setlists = allSetlists,
+            memberOf = inSetlists,
             onAdd = { setlist ->
                 vm.addToSetlist(setlist.id)
                 showMessage(resources.getString(R.string.reader_added_to_setlist, setlist.name))

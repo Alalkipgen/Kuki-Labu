@@ -485,6 +485,12 @@
     <string name="chords_none">None</string>
     <string name="reader_share_chords">Share chords (.cho)</string>
     <string name="reader_import_chords">Import chords (.cho)</string>
+    <!-- More options row labels; the file type sits under them as reader_chord_file. -->
+    <string name="reader_share_chords_short">Share chords</string>
+    <string name="reader_import_chords_short">Import chords</string>
+    <string name="reader_chord_file">.cho file (ChordPro)</string>
+    <!-- Add to setlist: shown on a setlist the hymn is already in. -->
+    <string name="reader_in_setlist">Added</string>
     <string name="chords_imported">Chords imported</string>
     <string name="chords_import_mismatch">Those chords don’t fit this hymn’s words</string>
     <string name="chords_import_failed">Couldn’t read that file</string>
