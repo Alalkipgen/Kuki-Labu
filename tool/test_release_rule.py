@@ -9,13 +9,15 @@ and another stays unsettled. Then checks that:
 1. pack_data.py --release keeps only the settled book and its songs;
 2. pack_data.py (dev mode) keeps both books;
 3. check_release_pack.py passes the release pack and fails the dev pack;
-4. check_release_pack.py reads the pack inside an APK-shaped zip, and
-   fails a doctored APK that carries an unsettled book;
+4. check_release_pack.py opens the sealed pack inside an APK-shaped zip
+   (tool/PackSeal.java, a throwaway key) and fails a doctored APK that
+   carries an unsettled book, a plain pack, the wrong key or key id;
 5. each pack records packMode and a deterministic contentHash that
    differs between the release and dev packs (the re-import key).
 
-Runs offline with the standard library only; exit 0 = pass.
+Runs offline with the standard library and a JDK (for PackSeal); exit 0 = pass.
 """
+import base64
 import json
 import os
 import shutil
@@ -33,8 +35,28 @@ from data_root import data_root  # noqa: E402
 CLEAN_ENV = {k: v for k, v in os.environ.items() if k != "KUKI_DATA_ROOT"}
 
 
+KEY_ENV, OTHER_KEY_ENV = "KUKI_TEST_PACK_KEY", "KUKI_TEST_OTHER_KEY"
+CLEAN_ENV[KEY_ENV] = base64.b64encode(os.urandom(32)).decode()
+CLEAN_ENV[OTHER_KEY_ENV] = base64.b64encode(os.urandom(32)).decode()
+
+
 def run(*cmd: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, *cmd], capture_output=True, text=True, env=CLEAN_ENV)
+
+
+def java() -> str:
+    home = os.environ.get("JAVA_HOME")
+    return str(Path(home) / "bin" / "java") if home else "java"
+
+
+def seal(tool_dir: Path, pack_json: Path, out: Path, key_id: str = "test-1") -> None:
+    pack = json.loads(pack_json.read_text(encoding="utf-8"))
+    r = subprocess.run([java(), str(tool_dir / "PackSeal.java"), "seal", "--key-env", KEY_ENV,
+                        "--key-id", key_id, "--data-version", str(pack["dataVersion"]),
+                        "--content-hash", pack["contentHash"], "--pack-mode", pack["packMode"],
+                        str(pack_json), str(out)], capture_output=True, text=True, env=CLEAN_ENV)
+    if r.returncode != 0:
+        raise RuntimeError(f"PackSeal seal failed: {r.stderr}")
 
 
 def main() -> int:
@@ -53,7 +75,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "tool").mkdir()
-        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py"):
+        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py", "PackSeal.java"):
             shutil.copy(ROOT / "tool" / name, root / "tool" / name)
         # The copied layout is its own data root: private-data/ in the throwaway repo.
         data = root / "private-data" / "data"
@@ -104,15 +126,39 @@ def main() -> int:
                 failures.append("check_release_pack rejected the settled-only release pack")
             if run(check, str(dev)).returncode == 0:
                 failures.append("check_release_pack accepted a pack with an unsettled book")
-            good_apk, bad_apk = root / "good.apk", root / "bad.apk"
-            for apk, src in ((good_apk, rel), (bad_apk, dev)):
+            tool = root / "tool"
+            sealed_rel, sealed_dev = root / "release.klp", root / "dev.klp"
+            seal(tool, rel, sealed_rel)
+            seal(tool, dev, sealed_dev)
+            apks = {}
+            for name, entries in (("good", {"assets/hymns-pack.klp": sealed_rel}),
+                                  ("bad", {"assets/hymns-pack.klp": sealed_dev}),
+                                  ("plain", {"assets/hymns-pack.klp": sealed_rel,
+                                             "assets/hymns-pack.json": rel}),
+                                  ("aab", {"base/assets/hymns-pack.klp": sealed_rel})):
+                apk = root / (f"{name}.aab" if name == "aab" else f"{name}.apk")
                 with zipfile.ZipFile(apk, "w") as z:
                     z.writestr("AndroidManifest.xml", b"")
-                    z.write(src, "assets/hymns-pack.json")
-            if run(check, str(good_apk)).returncode != 0:
-                failures.append("check_release_pack rejected a compliant APK")
-            if run(check, str(bad_apk)).returncode == 0:
+                    for entry, src in entries.items():
+                        z.write(src, entry)
+                apks[name] = str(apk)
+            key = ("--key-env", KEY_ENV)
+            if run(check, apks["good"], *key).returncode != 0:
+                failures.append("check_release_pack rejected a compliant sealed APK")
+            if run(check, apks["good"], *key, "--key-id", "test-1").returncode != 0:
+                failures.append("check_release_pack rejected a sealed APK with the expected key id")
+            if run(check, apks["aab"], *key).returncode != 0:
+                failures.append("check_release_pack rejected a compliant sealed AAB")
+            if run(check, apks["bad"], *key).returncode == 0:
                 failures.append("check_release_pack accepted a doctored APK with an unsettled book")
+            if run(check, apks["plain"], *key).returncode == 0:
+                failures.append("check_release_pack accepted an APK that also carries a plain pack")
+            if run(check, apks["good"]).returncode == 0:
+                failures.append("check_release_pack accepted a sealed APK without a key")
+            if run(check, apks["good"], "--key-env", OTHER_KEY_ENV).returncode == 0:
+                failures.append("check_release_pack opened a sealed APK with the wrong key")
+            if run(check, apks["good"], *key, "--key-id", "prod-1").returncode == 0:
+                failures.append("check_release_pack accepted a pack sealed for another key id")
             # The re-import key.
             if rp.get("packMode") != "release" or dp.get("packMode") != "dev":
                 failures.append(f"packMode = {rp.get('packMode')}/{dp.get('packMode')}, want release/dev")
@@ -138,11 +184,12 @@ def main() -> int:
                     failures.append(f"meta sidecar {sorted(mt)} does not mirror its pack")
                 if run(check, str(mpack)).returncode != 0:
                     failures.append("check_release_pack rejected a pack with a matching meta sidecar")
-                meta_apk = root / "meta.apk"
+                meta_apk, mklp = root / "meta.apk", meta_dir / "hymns-pack.klp"
+                seal(tool, mpack, mklp)
                 with zipfile.ZipFile(meta_apk, "w") as z:
-                    z.write(mpack, "assets/hymns-pack.json")
+                    z.write(mklp, "assets/hymns-pack.klp")
                     z.write(mmeta, "assets/hymns-pack.meta.json")
-                if run(check, str(meta_apk)).returncode != 0:
+                if run(check, str(meta_apk), *key).returncode != 0:
                     failures.append("check_release_pack rejected an APK with a matching meta sidecar")
                 mt["contentHash"] = "0" * 64
                 mmeta.write_text(json.dumps(mt), encoding="utf-8")

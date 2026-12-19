@@ -32,6 +32,12 @@ feature names.
    fixture; never copy real hymn texts into this repository, its
    tests, logs or artifacts (short titles the device tests already
    name are the exception). See docs/DATA.md.
+5. Apps carry the pack sealed (`hymns-pack.klp`, tool/PackSeal.java);
+   never put a plain hymns-pack.json into an APK or a data update. The
+   only pack key in this repository is the public dev key in
+   `tool/keys/`; the test and production pack keys and the signing
+   private keys live only in GitHub secrets — never in code, logs,
+   artifacts or chat (docs/DATA.md, "Sealed packs").
 
 ## Workflow
 - Feature work: one task = one branch (work/<feature-name>) = one PR,

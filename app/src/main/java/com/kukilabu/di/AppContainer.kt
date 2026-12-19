@@ -9,6 +9,7 @@ import com.kukilabu.data.SyncRows
 import com.kukilabu.data.UserBackup
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
+import com.kukilabu.data.pack.BundledPack
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
@@ -148,7 +149,7 @@ class AppContainer(context: Context) {
      * the caller then decides from the full pack, as before the sidecar existed.
      */
     private fun loadBundledPackMeta(): HymnPackMeta? = try {
-        val text = appContext.assets.open("hymns-pack.meta.json").bufferedReader().use { it.readText() }
+        val text = appContext.assets.open(BundledPack.META_ASSET).bufferedReader().use { it.readText() }
         json.decodeFromString(HymnPackMeta.serializer(), text)
     } catch (_: FileNotFoundException) {
         null
@@ -158,11 +159,8 @@ class AppContainer(context: Context) {
         null
     }
 
-    /** Reads the bundled pack asset (built per variant by the pack<Variant>Hymns Gradle tasks). */
-    fun loadBundledPack(): HymnPack {
-        val text = appContext.assets.open("hymns-pack.json").bufferedReader().use { it.readText() }
-        return json.decodeFromString(HymnPack.serializer(), text)
-    }
+    /** Reads the bundled pack asset (built and sealed per variant by the pack<Variant>Hymns Gradle tasks). */
+    fun loadBundledPack(): HymnPack = BundledPack.read(appContext.assets, json)
 
     /**
      * The startup import (see docs/DECISIONS.md): imports the bundled pack when its content or

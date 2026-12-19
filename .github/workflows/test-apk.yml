@@ -87,12 +87,16 @@ jobs:
           TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
           TEST_KEY_ALIAS: ${{ secrets.TEST_KEY_ALIAS }}
           TEST_KEY_PASSWORD: ${{ secrets.TEST_KEY_PASSWORD }}
+          # The staging pack key: the APK reads staging data updates.
+          TEST_PACK_KEY_B64: ${{ secrets.TEST_PACK_KEY_B64 }}
         run: ./gradlew assembleRelease -PtestApk=true -PtestBuildNumber="$GITHUB_RUN_NUMBER"
       - name: Remove the decoded keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/test.jks"
       # Every book of the real data must be inside, with all of its hymns.
       - name: Check the hymns inside the APK
+        env:
+          TEST_PACK_KEY_B64: ${{ secrets.TEST_PACK_KEY_B64 }}
         run: |
           shopt -s nullglob
           apks=(app/build/outputs/apk/release/*.apk)
@@ -101,9 +105,12 @@ jobs:
             exit 1
           fi
           python3 - "${apks[0]}" <<'PY'
-          import json, sys, zipfile
+          import json, sys
           from pathlib import Path
-          pack = json.loads(zipfile.ZipFile(sys.argv[1]).read("assets/hymns-pack.json"))
+          sys.path.insert(0, "tool")
+          from check_release_pack import read_pack
+          # Opens the sealed pack; refuses a plain one or another key id.
+          pack, _ = read_pack(Path(sys.argv[1]), "TEST_PACK_KEY_B64", "test-1")
           manifest = json.loads(Path("private-data/data/manifest.json").read_text(encoding="utf-8"))
           if manifest.get("fixture"):
               sys.exit("::error::private-data/ holds the synthetic fixture, not the real hymns.")

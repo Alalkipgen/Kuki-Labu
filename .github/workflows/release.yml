@@ -111,13 +111,18 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          # The production pack key (release environment): a versioned
+          # release refuses to build without it.
+          PROD_PACK_KEY_B64: ${{ secrets.PROD_PACK_KEY_B64 }}
         run: ./gradlew assembleRelease -PappVersionName="$VERSION_NAME"
       # Defence in depth: check the pack inside the APK that will ship,
       # not just the pack we generated before the build (see docs/DECISIONS.md).
       - name: Check the shipped pack
+        env:
+          PROD_PACK_KEY_B64: ${{ secrets.PROD_PACK_KEY_B64 }}
         run: |
           for apk in app/build/outputs/apk/release/*.apk; do
-            python3 tool/check_release_pack.py "$apk"
+            python3 tool/check_release_pack.py "$apk" --key-env PROD_PACK_KEY_B64 --key-id prod-1
           done
       - name: Check package, version and signing certificate
         # The APK must be the production app ID, carry the tag's version,

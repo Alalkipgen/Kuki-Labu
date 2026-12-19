@@ -23,7 +23,8 @@ in docs/DECISIONS.md and the PLAN.md decision table.
 | data-packs | Downloadable hymn data updates (v1.2) |
 | tunes | Solfa display + contributed tune audio (v1.2) |
 | web-pwa | Former static web version sharing the same data (Phase 7); discontinued and removed (D-37) |
-| pack-data | Build step packing data/ into hymns-pack.json |
+| pack-data | Build step packing the data root's data/ into hymns-pack.json |
+| sealed-pack | The pack as an app carries it: hymns-pack.klp, AES-GCM sealed with the variant's pack key (tool/PackSeal.java, docs/DATA.md) |
 | ocr-import | OCR text → draft song files tool (dry-run by default) |
 | validate-data | Corpus validation gate (CI) |
 | golden-search | Fixed query→expected-results test set for search |

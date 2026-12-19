@@ -3156,3 +3156,32 @@ docs/PLAN.md §2.
   owner approves rewriting it; the paths are `data/`,
   `test-data/golden-search.tsv`, `app/src/main/assets/hymns-pack.json`
   and `web-pwa/hymns-pack.json`.
+- **D-171 (2026-12-19)** Apps carry the hymn pack sealed (pack format 2).
+  Moving the texts to a private repository (D-170) still left every
+  text in plain JSON inside each APK, and data updates (planned next)
+  would put a plain pack on a public download page.
+  (1) **Format.** `hymns-pack.klp`: "KLP2", a uint16 header length, a
+  JSON header (format, keyId, dataVersion, contentHash, packMode), a
+  12-byte nonce, AES-256-GCM of the gzipped pack JSON with the header
+  as additional data. Written by `tool/PackSeal.java` (one file, the JDK
+  only, no new dependency), read by `data/pack/PackCipher.kt`; a
+  committed test vector keeps the two in step.
+  (2) **Keys per channel.** `dev-1` (public, `tool/keys/dev-pack.key`)
+  for debug and local builds; `test-1` (secret `TEST_PACK_KEY_B64`) for
+  test APKs and staging updates; `prod-1` (secret `PROD_PACK_KEY_B64`
+  in the release environment) for releases and production updates. A
+  versioned release or a test APK refuses to build without its key.
+  The build generates `PackKeys` (key id, channel, the key split into
+  two masked halves).
+  (3) **What it is not.** The key ships inside the app, so this is
+  obfuscation: it keeps the texts out of plain sight in an unzipped APK
+  and in downloadable updates, not away from someone who takes the app
+  apart. Authenticity of downloaded updates comes from signed manifests
+  (ECDSA P-256; public keys in `tool/keys/`, private keys only in
+  GitHub secrets), not from the pack key.
+  (4) **Guards.** The plain pack stays in
+  `app/build/generated/hymnpack-plain/` for tests and checks only. CI
+  runs `tool/test_pack_seal.py` (round trip, every tampered region,
+  signatures), checks the debug APK has no plain pack and opens to the
+  built pack, and `check_release_pack.py` opens the sealed pack inside
+  test and release APKs with their key and key id.
