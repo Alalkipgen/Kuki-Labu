@@ -133,6 +133,7 @@ fun DialogTextField(
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 4,
         shape = styleCardShape(LocalAppStyle.current, 14.dp),
+        colors = appFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )
 }

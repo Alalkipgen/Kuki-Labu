@@ -76,6 +76,7 @@ import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
 import com.kukilabu.ui.theme.bentoTileColors
 import com.kukilabu.ui.theme.brutalTileBg
+import com.kukilabu.ui.theme.dialogFill
 import com.kukilabu.ui.theme.styleCardShape
 import com.kukilabu.ui.theme.numberBadgeStyle
 import com.kukilabu.ui.theme.OpenWindowAtPhoneDensity
@@ -420,7 +421,7 @@ fun StyledDialogSurface(
     val style = LocalAppStyle.current
     val shape = styleCardShape(style, style.heroRadius)
     val glass = style.surfaceKind == SurfaceKind.GLASS
-    val dialogFill = if (glass) style.decor.dialogBg else style.colors.surfaceContainerHigh
+    val dialogFill = style.dialogFill()
     val dialogBorder = if (glass) Brush.linearGradient(style.decor.dialogRim) else null
 
     // The same window whatever App text size is chosen (D-179).

@@ -61,6 +61,9 @@ import com.kukilabu.ui.theme.PanelPosition
 import com.kukilabu.ui.theme.StyleMetrics
 import com.kukilabu.ui.theme.SurfaceKind
 import com.kukilabu.ui.theme.applyGlassOrStyleSurface
+import com.kukilabu.ui.theme.disabledContent
+import com.kukilabu.ui.theme.disabledFill
+import com.kukilabu.ui.theme.onDangerFill
 import com.kukilabu.ui.theme.panelDividerColor
 import com.kukilabu.ui.theme.panelDividerWidth
 import com.kukilabu.ui.theme.panelSegment
@@ -439,21 +442,27 @@ fun ActionPill(
     val style = LocalAppStyle.current
     val shape = style.shapes.chip()
     val danger = dangerColor()
-    val content = when (kind) {
-        PillKind.PRIMARY -> style.pillActiveText
-        PillKind.SECONDARY -> MaterialTheme.colorScheme.primary
-        PillKind.DANGER -> danger
-        PillKind.DANGER_FILLED -> Color.White
+    val filled = kind == PillKind.PRIMARY || kind == PillKind.DANGER_FILLED
+    // A filled button that cannot be pressed yet turns a quiet grey pill
+    // rather than a see-through accent one.
+    val asleep = filled && !enabled
+    val content = when {
+        asleep -> style.disabledContent()
+        kind == PillKind.PRIMARY -> style.pillActiveText
+        kind == PillKind.SECONDARY -> MaterialTheme.colorScheme.primary
+        kind == PillKind.DANGER -> danger
+        else -> style.onDangerFill()
     }
     Row(
         modifier = modifier
-            .alpha(if (enabled) 1f else 0.45f)
+            .alpha(if (enabled || filled) 1f else 0.45f)
             .heightIn(min = 46.dp)
             .clip(shape)
             .then(
-                when (kind) {
-                    PillKind.PRIMARY -> Modifier.background(style.pillActiveBg, shape)
-                    PillKind.DANGER_FILLED -> Modifier.background(danger, shape)
+                when {
+                    asleep -> Modifier.background(style.disabledFill(), shape)
+                    kind == PillKind.PRIMARY -> Modifier.background(style.pillActiveBg, shape)
+                    kind == PillKind.DANGER_FILLED -> Modifier.background(danger, shape)
                     else ->
                         Modifier.applyGlassOrStyleSurface(
                             style = style,

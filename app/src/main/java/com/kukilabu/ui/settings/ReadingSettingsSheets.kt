@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,6 +50,7 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.domain.SolfaLine
+import com.kukilabu.ui.components.AppSwitch
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
 import com.kukilabu.ui.components.rememberAppHaptics
@@ -602,7 +602,7 @@ internal fun AutoScrollSheet(
                         .weight(1f)
                         .padding(end = 12.dp),
                 )
-                Switch(checked = setlistAutoAdvance, onCheckedChange = null)
+                AppSwitch(checked = setlistAutoAdvance)
             }
             SheetCaption(
                 stringResource(R.string.settings_setlist_auto_advance_caption),
