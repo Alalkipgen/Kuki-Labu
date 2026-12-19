@@ -168,7 +168,8 @@ right-to-left language the slides mirror.
   Chorus under their own small headings, D-165 — and theme as tiles
   like the other choices —
   the accent tint and rim on the chosen one, D-162 —, theme Light ·
-  Dark · Sepia · Aura, app-wide — and page colour Auto · Sky ·
+  Dark · Sepia · Aura, app-wide; a tile changes the theme only and
+  keeps every customization, with no Undo to offer, D-177 — and page colour Auto · Sky ·
   Lavender · Cream · Mint · Night, kept when the theme changes). **⋮** opens the More
   options sheet: the hymn's number and title (up to two lines), then list rows
   Add to setlist · Lyric card · Share · Copy (40 dp icon tile, label,

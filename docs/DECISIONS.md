@@ -3315,3 +3315,20 @@ docs/PLAN.md §2.
   offers Rename · Delete (Undo); a collection's rows add Remove from
   <name> beside the heart. Un-favouriting says "Removed from favourites
   and 2 collections", and Undo puts it back in them.
+- **D-177 (2026-12-19)** The lyrics page's Aa sheet changes the theme
+  only. Its Look card's Light · Dark · Sepia · Aura tiles went through
+  the theme grid's preset pick (D-109), so choosing Dark for an evening
+  service reset the reader's card style, accent, corners, dock and the
+  rest of the Customizer's theme options, with only a short Undo under
+  the tiles. A tile now switches the preset and keeps every
+  customization, so there is nothing to undo and the sheet's
+  "Customizations reset" Undo is gone. Every pairing of a preset and
+  customizations could already be made in the Customizer, and the
+  accent's contrast is still checked against the new preset's
+  background (D-90), so no new look appears. Like the theme grid and
+  saved themes, a tile turns the old Dynamic colour off, which kept the
+  phone's colours and light or dark so the tile seemed to do nothing,
+  and with Dynamic colour on no tile shows as chosen. The theme grid in
+  Settings is unchanged (D-99, D-109). Supersedes D-109 for the Aa sheet.
+  Test: `PresetPickInstrumentedTest` (device) checks that a reader theme
+  keeps every customization and turns Dynamic colour off.

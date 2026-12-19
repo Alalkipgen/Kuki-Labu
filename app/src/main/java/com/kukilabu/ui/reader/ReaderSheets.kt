@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
+import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollMath
@@ -75,7 +76,6 @@ import com.kukilabu.domain.LyricsVerseStyle
 import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.components.StyledCard
-import com.kukilabu.ui.components.UndoSnackbar
 import com.kukilabu.ui.components.SheetTitleBar
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.StyledSlider
@@ -111,7 +111,7 @@ private val BackgroundNames = listOf(
     R.string.background_night,
 )
 
-/** The four reader themes and the app style each one picks. */
+/** The four reader themes and the app style each one picks (only the style: customizations stay, D-177). */
 private enum class ReaderTheme(val label: Int, val uiStyle: UiStyle, val paper: Brush, val ink: Color) {
     LIGHT(R.string.theme_light, UiStyle.LIQUID_GLASS, Brush.linearGradient(listOf(Color.White, Color.White)), Color(0xFFB8C2D6)),
     DARK(R.string.theme_dark, UiStyle.LINEAR_DARK, Brush.linearGradient(listOf(Color(0xFF1E2340), Color(0xFF1E2340))), Color(0xFF8B93B8)),
@@ -187,11 +187,8 @@ internal fun ReadingSheet(
     onHeaderStyle: (LyricsHeaderStyle) -> Unit,
     onVerseStyle: (LyricsVerseStyle) -> Unit,
     onChorusStyle: (LyricsChorusStyle) -> Unit,
+    /** Switches the theme only; the reader's customizations stay (D-177). */
     onTheme: (UiStyle) -> Unit,
-    /** Set while "Customizations reset · Undo" shows under the themes; a new value restarts its timer. */
-    themeResetKey: Long?,
-    onUndoThemeReset: () -> Unit,
-    onThemeResetTimeout: () -> Unit,
     onBackground: (Int) -> Unit,
     onShowSolfa: (Boolean) -> Unit,
     onRepeatChorus: (Boolean) -> Unit,
@@ -393,17 +390,10 @@ internal fun ReadingSheet(
                 }
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ReaderTheme.entries.forEach { theme ->
-                        ThemeCard(theme, selected = settings.uiStyle == theme.uiStyle) { onTheme(theme.uiStyle) }
+                        // With the old Dynamic colour on, none is the look in use (as in the theme grid).
+                        val chosen = settings.uiStyle == theme.uiStyle && settings.theme != ThemeChoice.DYNAMIC
+                        ThemeCard(theme, selected = chosen) { onTheme(theme.uiStyle) }
                     }
-                }
-                if (themeResetKey != null) {
-                    UndoSnackbar(
-                        message = stringResource(R.string.theme_customizations_reset),
-                        actionLabel = stringResource(R.string.undo),
-                        onAction = onUndoThemeReset,
-                        onTimeout = onThemeResetTimeout,
-                        key = themeResetKey,
-                    )
                 }
                 val bgIndex = settings.readerBackground.coerceIn(0, ReaderBackgrounds.lastIndex)
                 Row(

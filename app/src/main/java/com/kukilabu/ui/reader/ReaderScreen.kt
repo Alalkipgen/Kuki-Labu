@@ -104,7 +104,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kukilabu.app.R
-import com.kukilabu.data.prefs.PresetUndo
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.di.AppContainer
 import com.kukilabu.domain.AutoScrollMath
@@ -469,8 +468,6 @@ fun ReaderScreen(
     var moreSheetOpen by remember { mutableStateOf(false) }
     var readingSheetOpen by remember { mutableStateOf(false) }
     var chordEditorOpen by rememberSaveable(bookId, number) { mutableStateOf(false) }
-    // What a theme picked in the Aa sheet reset, while its Undo shows there.
-    var themeUndo by remember { mutableStateOf<Pair<PresetUndo, Long>?>(null) }
     var numberPadOpen by remember { mutableStateOf(false) }
     val readerBgOverride = ReaderBackgrounds.getOrNull(settings.readerBackground)
 
@@ -1724,17 +1721,8 @@ fun ReaderScreen(
             onChorusStyle = { chosen ->
                 container.write { container.settingsStore.updateVariantOverrides { it.copy(lyricsChorusStyle = chosen) } }
             },
-            onTheme = { theme ->
-                scope.launch {
-                    container.settingsStore.selectPresetStyle(theme)?.let { themeUndo = it to System.nanoTime() }
-                }
-            },
-            themeResetKey = themeUndo?.second,
-            onUndoThemeReset = {
-                themeUndo?.first?.let { undo -> container.write { container.settingsStore.undoPresetPick(undo) } }
-                themeUndo = null
-            },
-            onThemeResetTimeout = { themeUndo = null },
+            // Only the theme changes: the reader's customizations stay (D-177).
+            onTheme = { theme -> container.write { container.settingsStore.selectReaderTheme(theme) } },
             onBackground = { index -> container.write { container.settingsStore.setReaderBackground(index) } },
             onShowSolfa = { on -> container.write { container.settingsStore.setShowSolfa(on) } },
             chordKey = chordKeyShown,
@@ -1746,10 +1734,7 @@ fun ReaderScreen(
             onDuration = setDuration,
             onResetDuration = resetDuration,
             onDelay = { sec -> container.write { container.settingsStore.setAutoScrollDelaySec(sec) } },
-            onDismiss = {
-                readingSheetOpen = false
-                themeUndo = null
-            },
+            onDismiss = { readingSheetOpen = false },
         )
     }
 
