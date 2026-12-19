@@ -458,7 +458,7 @@ AMOLED Cyber-Mint). One branch per item, stacked in this order.
 - [x] Search & Saved: no-match card with Did you mean as its button; setlist rows "No. 93 · Houbungla"; opaque menus, Delete collection in red (D-180)
 - [x] Dialogs, fields, switches and buttons: opaque dialogs; field and off-switch outline tokens; quiet disabled buttons; readable Delete on dark themes (D-181)
 - [x] Action sheets: Share text, Import chords with ".cho file (ChordPro)"; verse sheet rows; ✓ Added in Add to setlist (D-182)
-- [ ] Reader dock: the idle ⏭ gets the soft disc ⏮ has
+- [x] Reader dock: the idle ⏭ gets the soft disc ⏮ has (D-183)
 
 ### Phase 3 — Production audit
 

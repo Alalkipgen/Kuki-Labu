@@ -62,6 +62,8 @@ workflow refuses any other top section.
   Text & spacing size.
 
 ### Fixed
+- **Lyrics page dock:** ⏭ has its soft circle again, like ⏮; it went
+  missing once the next hymn was found a moment after the page opened.
 - **Themes in the lyrics page's Aa sheet:** Light, Dark, Sepia and Aura
   now change only the theme and keep your customizations (card style,
   accent, corners and the rest); they used to reset them, with a short

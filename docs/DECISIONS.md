@@ -3439,3 +3439,20 @@ docs/PLAN.md §2.
   every setlist holding the hymn; `ReaderSheetsLargeTextTest` and
   `ChordFilesTest` (device) still reach Copy and the chord rows by
   their names.
+- **D-183 (2026-12-19)** The lyrics dock's ⏭ lost its Soft Disc (the
+  owner's Round 2 QA note on screenshot 03a, Liquid Glass and AMOLED
+  Mint): with the page at rest ⏮ had its disc and ⏭ showed a bare
+  icon, while during a run and when paused both had theirs. The side
+  buttons dimmed with `alpha()`, which adds a layer at 40 % and none at
+  full strength. The page learns its neighbours a moment after it
+  opens, so ⏭ is composed dimmed and turns on; dropping that layer then
+  left its disc and edge undrawn (⏮ on hymn 1 stays dimmed, and a run's
+  or a pause's dock is composed with ⏭ already on, so they kept
+  theirs). The side buttons now keep one layer whose alpha changes, so
+  nothing in the button's drawing comes or goes; the dimmed look (the
+  whole button at 40 %) is unchanged, and so is every other Next /
+  Previous style.
+  Test: `ReaderDockTest.nextKeepsItsSoftDiscWhenTheNextHymnTurnsUp`
+  (device) shows the dock at rest with no next hymn, then hymn 3, and
+  checks AMOLED Mint's ⏭ is lighter inside its disc than the dock
+  around it.

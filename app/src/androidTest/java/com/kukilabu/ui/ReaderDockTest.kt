@@ -8,10 +8,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -25,6 +27,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.data.prefs.ThemeChoice
+import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.AutoScrollButtons
 import com.kukilabu.domain.LyricsPlayerDockStyle
@@ -161,6 +164,26 @@ class ReaderDockTest {
     }
 
     @Test
+    fun nextKeepsItsSoftDiscWhenTheNextHymnTurnsUp() {
+        // The lyrics page knows its neighbours a moment after it opens:
+        // ⏭ starts dimmed and turns on, and must keep its disc.
+        var next by mutableStateOf<Int?>(null)
+        showDock(mode = { DockMode.IDLE }, next = { next }, uiStyle = UiStyle.AMOLED_MINT)
+        composeRule.waitForIdle()
+        next = 3
+        composeRule.waitForIdle()
+        val button = composeRule.onNodeWithContentDescription(NEXT).assertIsEnabled().captureToImage().toPixelMap()
+        val px = with(composeRule.density) { 1.dp.toPx() }
+        // Inside the disc, beside the icon, against the dock in the button's corner.
+        val inside = button[(6 * px).toInt(), (24 * px).toInt()]
+        val dock = button[(1 * px).toInt(), (1 * px).toInt()]
+        assertTrue(
+            "⏭ has no disc: %s inside, %s on the dock".format(inside, dock),
+            inside.red - dock.red > DISC_STEP && inside.green - dock.green > DISC_STEP,
+        )
+    }
+
+    @Test
     fun everyButtonStyleKeepsItsSizesAndTaps() {
         var nav by mutableStateOf(NavButtonStyle.SOFT_DISC)
         var play by mutableStateOf(PlayButtonStyle.SPOTIFY_CIRCLE)
@@ -280,9 +303,11 @@ class ReaderDockTest {
         onFaster: () -> Unit = {},
         onSlower: () -> Unit = {},
         width: () -> Dp? = { null },
+        next: () -> Int? = { 3 },
+        uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     ) {
         composeRule.setContent {
-            KukiLabuTheme(choice = ThemeChoice.LIGHT, systemDark = false) {
+            KukiLabuTheme(uiStyle = uiStyle, choice = ThemeChoice.LIGHT, systemDark = false) {
                 // A set width stands in for a screen that wide, whatever the test device is.
                 Box(width()?.let { Modifier.requiredWidth(it) } ?: Modifier) {
                     ReaderDock(
@@ -293,7 +318,7 @@ class ReaderDockTest {
                         autoScrollButtons = buttons(),
                         isFavourite = false,
                         prevNumber = null,
-                        nextNumber = 3,
+                        nextNumber = next(),
                         durationSec = 150,
                         remainingSec = 90,
                         countdownSec = 0,
@@ -330,6 +355,8 @@ class ReaderDockTest {
 
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        /** Soft Disc's white at 10 % lifts AMOLED Mint's near-black dock by about 0.1. */
+        const val DISC_STEP = 0.04f
         const val STEP_MS = 1_000L
         const val FIRST_LINE = "Eisem'a eihuhhing pau chu vahchoijun"
         const val START = "Start auto-scroll"
