@@ -458,6 +458,7 @@ in docs/AUDIT.md (each step's plan pushed before the step starts).
 - [ ] Step 1: every UI file read, findings fixed and tested
 - [ ] Step 2: core, data, security, build and CI read, findings fixed and tested
 - [ ] Step 3: repo quality report and plan (docs/REPO-QUALITY-REPORT.md)
+- [x] Step 4: delta audit of #157–#209 before hymn updates ship, findings fixed and tested (docs/AUDIT.md)
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 

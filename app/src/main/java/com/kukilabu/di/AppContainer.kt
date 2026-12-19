@@ -43,6 +43,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -229,15 +230,22 @@ class AppContainer(context: Context) {
 
     /**
      * Imports a downloaded, verified hymn update and keeps it for the next
-     * starts. The import is one transaction: when it fails the hymns stay
-     * as they were and the download is dropped.
+     * starts. The import is one transaction: when it fails (it throws) the
+     * hymns stay as they were, any earlier kept update stays, and the
+     * download is dropped. Once imported, failing to keep the copy does not
+     * undo the update; the next start then uses the bundled pack (or an
+     * earlier kept update) and the reader can download it again.
      */
     suspend fun installHymnUpdate(update: DownloadedUpdate) = importLock.withLock {
         try {
             val current = settingsStore.settings.first()
             val key = repository.importIfChanged(update.pack, current.importedPackKey)
-            hymnData.save(update.part, update.meta)
             if (key != null) settingsStore.setImportedPack(key, update.pack.dataVersion)
+            try {
+                hymnData.save(update.part, update.meta)
+            } catch (e: IOException) {
+                Log.w(LOG_TAG, "Could not keep the hymn update for the next start", e)
+            }
         } finally {
             hymnUpdater.discard(update) // gone already when saved
         }
