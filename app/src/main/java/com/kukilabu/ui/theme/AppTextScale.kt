@@ -60,6 +60,23 @@ fun ProvideAppTextScale(content: @Composable () -> Unit) {
 }
 
 /**
+ * Opens a window of its own (a sheet, a dialog) from the phone's density
+ * rather than the app's text size. Compose and Material keep such a
+ * window for as long as the density it is opened with stays the same;
+ * opened at the app's text size, a new size closed the window and opened
+ * another, and the whole screen flashed as the App text size sheet saved
+ * each choice. Inside, the window starts from the phone's density anyway
+ * and [ProvideAppTextScale] applies the size again, so its text still
+ * follows App text size.
+ */
+@Composable
+fun OpenWindowAtPhoneDensity(content: @Composable () -> Unit) {
+    val current = LocalDensity.current
+    val phone = if (current is AppTextDensity) current.phone else current
+    CompositionLocalProvider(LocalDensity provides phone, content = content)
+}
+
+/**
  * A lyric size in sp that ignores App text size: the lyrics page and
  * its preview keep the size the reader chose in Text & spacing, still
  * following the phone's own font size. It is the size that draws, at

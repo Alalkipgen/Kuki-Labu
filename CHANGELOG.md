@@ -66,6 +66,8 @@ workflow refuses any other top section.
   now change only the theme and keep your customizations (card style,
   accent, corners and the rest); they used to reset them, with a short
   Undo. With the old Dynamic colour on, a tile now changes the page too.
+- **App text size:** choosing a size no longer makes the whole screen
+  flash; the sheet stays open and its text changes size in place.
 - **About › Hymn books:** a public-domain book now shows its rights
   label instead of none, and a book the owner publishes with credit to
   its publisher says so.
