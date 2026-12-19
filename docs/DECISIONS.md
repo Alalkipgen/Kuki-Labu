@@ -3281,3 +3281,30 @@ docs/PLAN.md §2.
   phones as hymn updates without an app release.
   (3) If KBC or a rights holder objects, the book goes back to
   `unsettled` and the next hymn update and release leave it out.
+- **D-176 (2026-12-19)** Collections come back, as groups inside
+  Favourites (the owner's v1 plan, option A). D-43 folded the old
+  collections into setlists; that move stays as it is, and its old
+  stored collections are not reused.
+  (1) **Model.** user.db 6 adds `collections(id, name, createdAt,
+  syncId)` and `collection_entries(collectionId, bookId, number)`.
+  Every hymn in a collection is a favourite: adding one to a collection
+  favourites it, un-favouriting takes it out of every collection (Undo
+  puts both back), removing it from a collection keeps the favourite,
+  and deleting a collection keeps its hymns as favourites. Names are
+  unique ignoring case. Saved stays Favourites · Setlists · History.
+  (2) **Sync.** The sync file carries `collections` (ID, name, hymns,
+  the times the name and hymns changed); a collection merges like a
+  setlist, by ID, except that its hymns have no order and two with the
+  same name become the older one, with both sets of hymns. After every
+  merge, any hymn a collection still holds is a favourite again, so
+  adding a hymn to a collection on one phone wins over un-favouriting it
+  on another (an edit outlives a removal, as for setlists).
+  (3) **Format.** The sync file and the backup file go to format 2 for
+  collections, but are written as format 1 while there are none, so a
+  phone on an older app keeps syncing and restoring until the reader
+  makes a collection (it then stops and asks for an app update, D-146). Both
+  readers take formats 1 and 2; collections and their hymns count
+  toward the row limit.
+  (4) **Restore.** A backup's collection goes into the phone's one with
+  the same name, or a new one; nothing is removed, and its hymns become
+  favourites. Reset to defaults does not touch collections.

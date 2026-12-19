@@ -77,7 +77,7 @@ assets/hymns-pack.klp
       clear hymns+books, insert books, insert hymns
       (normalizedBody computed here: title + first line + all lines +
        writer/composer names and aliases, normalized)
-  → hymns.db (content)          user.db (favourites, history, setlists, own chords)
+  → hymns.db (content)          user.db (favourites + collections, history, setlists, own chords)
   → HymnRepository flows/queries → ViewModels (StateFlow) → screens
     (collected with lifecycle-aware Compose adapters)
 ```
@@ -105,7 +105,7 @@ user database is the opposite: content updates never touch it (D-12).
   revisits this (D-22). Search queries it via `@RawQuery` — Room
   cannot validate a query against a table outside its schema.
 
-**user.db** (Room, version 4, BundledSQLiteDriver):
+**user.db** (Room, version 6, BundledSQLiteDriver):
 - `favourites(bookId, number, addedAt)` PK (bookId, number) —
   read in book + number order (the acceptance rule, D-19)
 - `history(bookId, number, viewedAt)` PK (bookId, number) —
@@ -114,6 +114,12 @@ user database is the opposite: content updates never touch it (D-12).
   bookId, number, position)` PK (setlistId, bookId, number) — play
   order is position order; ordering rules live in
   `domain/SetlistOrder`
+- `collections(id, name, createdAt, syncId)` + `collection_entries(
+  collectionId, bookId, number)` PK (collectionId, bookId, number) —
+  groups inside Favourites, without an order of their own. Every hymn
+  in a collection is a favourite: `HymnRepository` favourites a hymn
+  added to one, un-favouriting takes it out of all of them, and a sync
+  or restore favourites any it left without
 - `user_chords(bookId, number, chordPro, updatedAt)` PK (bookId,
   number) — the reader's own chords for an entry as one ChordPro
   document (`domain/ChordSheet`: key, then each verse and the chorus
@@ -124,15 +130,17 @@ user database is the opposite: content updates never touch it (D-12).
   existed to preserve. That excuse expires at v1.0 — from then on,
   migrations preserve data and are tested (docs/HARNESS.md).
   Migration 2→3 only adds the setlist tables, 3→4 only
-  `user_chords`, and 4→5 only `setlists.syncId`, the ID a setlist
-  shares across the reader's phones (Drive sync).
+  `user_chords`, 4→5 only `setlists.syncId`, the ID a setlist
+  shares across the reader's phones (Drive sync), and 5→6 only the
+  collection tables.
 
 Both databases set `exportSchema = true`; CI uploads the generated
 schemas as an artifact (committing them is a standing task).
 
 **Backup file** (`domain/Backup`, `data/UserBackup`): everything the
 reader made, as one versioned JSON text (`app: "kuki-labu"`,
-`format: 1`) — favourites, history, setlists with their entries,
+`format: 1`, or 2 when it holds collections) — favourites, their
+collections, history, setlists with their entries,
 `user_chords` and the backed-up settings (`SettingsStore.Keys.backedUp`;
 never import state). `HymnRepository.backupRows` / `restoreRows` read
 and add the rows in one user-db transaction; `SettingsStore`
@@ -153,7 +161,8 @@ past `Backup`'s size limit before parsing.
 
 **Drive sync** (`domain/SyncFile`, `domain/SyncMerge`; D-141, D-142):
 the reader's phones share one file, `kuki-labu-sync.json`, in their
-Google Drive app folder — favourites, setlists (each with an ID every
+Google Drive app folder (`format` 1, or 2 when it holds collections) —
+favourites, their collections and setlists (each with an ID every
 phone shares), `user_chords` and per-hymn auto-scroll times; never
 history or the looks and reading settings. A sync merges three copies:
 the phone's rows, the Drive file and the base, the copy this phone and

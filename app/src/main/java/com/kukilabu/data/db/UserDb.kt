@@ -80,6 +80,36 @@ data class UserChordsEntity(
     val updatedAt: Long,
 )
 
+/**
+ * A named group inside Favourites: every hymn in a collection is also a
+ * favourite (the repository keeps it so). Entries live in their own
+ * table; [syncId] names the collection on all the reader's phones, like
+ * a setlist's.
+ */
+@Entity(tableName = "collections", indices = [Index(value = ["syncId"], unique = true)])
+data class CollectionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val createdAt: Long,
+    val syncId: String = UUID.randomUUID().toString(),
+)
+
+/** One hymn in a collection, keyed like favourites; a collection has no order of its own. */
+@Entity(tableName = "collection_entries", primaryKeys = ["collectionId", "bookId", "number"])
+data class CollectionEntryEntity(
+    val collectionId: Long,
+    val bookId: String,
+    val number: Int,
+)
+
+/** Projection for the collection chips: the row plus its entry count. */
+data class CollectionRow(
+    val id: Long,
+    val name: String,
+    val createdAt: Long,
+    val entryCount: Int,
+)
+
 /** Projection for the setlist list: the row plus its entry count. */
 data class SetlistRow(
     val id: Long,
@@ -174,6 +204,70 @@ interface UserDao {
     @Query("DELETE FROM setlist_entries WHERE setlistId = :setlistId AND bookId = :bookId AND number = :number")
     suspend fun removeSetlistEntry(setlistId: Long, bookId: String, number: Int)
 
+    // ---- collections (groups inside Favourites) ----
+
+    @Query(
+        "SELECT c.id, c.name, c.createdAt, COUNT(e.collectionId) AS entryCount " +
+            "FROM collections c LEFT JOIN collection_entries e ON e.collectionId = c.id " +
+            "GROUP BY c.id ORDER BY c.createdAt, c.id"
+    )
+    fun collectionsWithCounts(): Flow<List<CollectionRow>>
+
+    @Query("SELECT * FROM collections ORDER BY createdAt, id")
+    suspend fun collectionsList(): List<CollectionEntity>
+
+    @Query("SELECT * FROM collections WHERE id = :collectionId")
+    suspend fun collection(collectionId: Long): CollectionEntity?
+
+    @Query("SELECT * FROM collections WHERE syncId = :syncId")
+    suspend fun collectionBySyncId(syncId: String): CollectionEntity?
+
+    @Insert
+    suspend fun createCollection(c: CollectionEntity): Long
+
+    @Query("UPDATE collections SET name = :name WHERE id = :collectionId")
+    suspend fun renameCollection(collectionId: Long, name: String)
+
+    @Query("DELETE FROM collections WHERE id = :collectionId")
+    suspend fun deleteCollection(collectionId: Long)
+
+    @Query("DELETE FROM collection_entries WHERE collectionId = :collectionId")
+    suspend fun clearCollectionEntries(collectionId: Long)
+
+    @Query("SELECT bookId, number FROM collection_entries WHERE collectionId = :collectionId ORDER BY bookId, number")
+    fun collectionEntryKeys(collectionId: Long): Flow<List<EntryKeyRow>>
+
+    @Query("SELECT * FROM collection_entries WHERE collectionId = :collectionId ORDER BY bookId, number")
+    suspend fun collectionEntriesList(collectionId: Long): List<CollectionEntryEntity>
+
+    @Query("SELECT * FROM collection_entries ORDER BY collectionId, bookId, number")
+    suspend fun allCollectionEntries(): List<CollectionEntryEntity>
+
+    @Query("SELECT collectionId FROM collection_entries WHERE bookId = :bookId AND number = :number")
+    fun collectionIdsOf(bookId: String, number: Int): Flow<List<Long>>
+
+    @Query("SELECT collectionId FROM collection_entries WHERE bookId = :bookId AND number = :number")
+    suspend fun collectionIdsOfNow(bookId: String, number: Int): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addCollectionEntries(entries: List<CollectionEntryEntity>)
+
+    @Query("DELETE FROM collection_entries WHERE collectionId = :collectionId AND bookId = :bookId AND number = :number")
+    suspend fun removeCollectionEntry(collectionId: Long, bookId: String, number: Int)
+
+    @Query("DELETE FROM collection_entries WHERE bookId = :bookId AND number = :number")
+    suspend fun removeFromAllCollections(bookId: String, number: Int)
+
+    /** Every hymn in a collection is a favourite: adds the missing ones, keeping the rest as they are. */
+    @Query(
+        "INSERT OR IGNORE INTO favourites (bookId, number, addedAt) " +
+            "SELECT DISTINCT bookId, number, :now FROM collection_entries"
+    )
+    suspend fun favouriteCollectionEntries(now: Long)
+
+    @Query("SELECT addedAt FROM favourites WHERE bookId = :bookId AND number = :number")
+    suspend fun favouriteAddedAt(bookId: String, number: Int): Long?
+
     // ---- the reader's own chords ----
 
     @Query("SELECT chordPro FROM user_chords WHERE bookId = :bookId AND number = :number")
@@ -207,8 +301,10 @@ interface UserDao {
         SetlistEntity::class,
         SetlistEntryEntity::class,
         UserChordsEntity::class,
+        CollectionEntity::class,
+        CollectionEntryEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class UserDb : RoomDatabase() {
@@ -275,6 +371,23 @@ abstract class UserDb : RoomDatabase() {
                 connection.execSQL("ALTER TABLE setlists ADD COLUMN syncId TEXT NOT NULL DEFAULT ''")
                 connection.execSQL("UPDATE setlists SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
                 connection.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_setlists_syncId ON setlists (syncId)")
+            }
+        }
+
+        /** Version 6 adds collections (groups inside Favourites), empty; existing tables are untouched. */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS collections " +
+                        "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, name TEXT NOT NULL, " +
+                        "createdAt INTEGER NOT NULL, syncId TEXT NOT NULL)"
+                )
+                connection.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_collections_syncId ON collections (syncId)")
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS collection_entries " +
+                        "(collectionId INTEGER NOT NULL, bookId TEXT NOT NULL, number INTEGER NOT NULL, " +
+                        "PRIMARY KEY(collectionId, bookId, number))"
+                )
             }
         }
     }

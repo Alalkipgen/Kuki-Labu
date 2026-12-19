@@ -9,7 +9,8 @@ import kotlinx.serialization.json.intOrNull
 
 /**
  * Everything the reader made, as one JSON file they keep themselves:
- * favourites, history, setlists, their own chords and their settings.
+ * favourites and their collections, history, setlists, their own chords
+ * and their settings.
  * Pure text in, text out — reading and writing the database and the
  * settings is the data layer's job. A restore adds to what the phone
  * has; it never removes a favourite, a setlist, a chord sheet, a saved
@@ -18,7 +19,10 @@ import kotlinx.serialization.json.intOrNull
  */
 object Backup {
     const val APP = "kuki-labu"
-    const val FORMAT = 1
+    const val FORMAT = 2
+
+    /** 2 only when the backup holds collections, so an app that predates them can still restore it. */
+    fun formatFor(collections: List<Collection>): Int = if (collections.isEmpty()) 1 else FORMAT
 
     /** A backup longer than this is refused before parsing. */
     const val MAX_TEXT_CHARS = 8 * 1024 * 1024
@@ -44,6 +48,10 @@ object Backup {
     @Serializable
     data class Chords(val book: String, val number: Int, val chordPro: String, val updatedAt: Long = 0)
 
+    /** A group inside Favourites; its hymns have no order. Format 2. */
+    @Serializable
+    data class Collection(val name: String, val createdAt: Long = 0, val entries: List<Entry> = emptyList())
+
     /** The file. `app` and `format` have no defaults, so other JSON is not taken for a backup. */
     @Serializable
     data class Contents(
@@ -55,6 +63,7 @@ object Backup {
         val setlists: List<Setlist> = emptyList(),
         val chords: List<Chords> = emptyList(),
         val settings: Map<String, JsonPrimitive> = emptyMap(),
+        val collections: List<Collection> = emptyList(),
     )
 
     /** What a restore added, for the message that follows it; also what a file holds, before restoring it. */
@@ -64,9 +73,10 @@ object Backup {
         val setlists: Int = 0,
         val chords: Int = 0,
         val settings: Int = 0,
+        val collections: Int = 0,
     ) {
-        /** Nothing but settings: no favourite, hymn viewed, setlist or chord sheet. */
-        val noRows: Boolean get() = favourites == 0 && history == 0 && setlists == 0 && chords == 0
+        /** Nothing but settings: no favourite, collection, hymn viewed, setlist or chord sheet. */
+        val noRows: Boolean get() = favourites == 0 && collections == 0 && history == 0 && setlists == 0 && chords == 0
     }
 
     /** What [contents] holds, for "Restore this backup?". */
@@ -76,6 +86,7 @@ object Backup {
         setlists = contents.setlists.size,
         chords = contents.chords.size,
         settings = contents.settings.size,
+        collections = contents.collections.size,
     )
 
     /** What reading a file gave. */
@@ -107,7 +118,8 @@ object Backup {
         if (raw.app != APP || raw.format < 1) return Decoded.NotABackup
         if (raw.format > FORMAT) return Decoded.TooNew
         val rows = raw.favourites.size + raw.history.size + raw.chords.size +
-            raw.setlists.size + raw.setlists.sumOf { it.entries.size } + raw.settings.size
+            raw.setlists.size + raw.setlists.sumOf { it.entries.size } + raw.settings.size +
+            raw.collections.size + raw.collections.sumOf { it.entries.size }
         if (rows > MAX_ROWS) return Decoded.TooLarge
         return Decoded.Ok(cleaned(raw))
     }
@@ -125,6 +137,10 @@ object Backup {
         chords = raw.chords
             .filter { usable(it.book, it.number) && it.chordPro.isNotBlank() && it.chordPro.length <= MAX_CHORD_CHARS }
             .distinctBy { it.book to it.number },
+        collections = raw.collections.mapNotNull { c ->
+            val name = SetlistShare.boundedName(c.name)
+            if (name.isEmpty()) null else c.copy(name = name, entries = c.entries.filter { usable(it.book, it.number) }.distinct())
+        },
     )
 
     /** Settings as stored (true/false, whole numbers, text) to JSON values; anything else is left out. */

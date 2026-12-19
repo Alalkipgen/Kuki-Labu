@@ -17,11 +17,27 @@ class BackupTest {
         setlists = listOf(Backup.Setlist("Sunday", 30, listOf(Backup.Entry("houbungla", 2), Backup.Entry("ladeilhen", 3)))),
         chords = listOf(Backup.Chords("houbungla", 2, "{key: G}\n[G]Amen\n", 40)),
         settings = mapOf("theme" to JsonPrimitive("DARK"), "keep_screen_on" to JsonPrimitive(false)),
+        collections = listOf(Backup.Collection("Christmas", 50, listOf(Backup.Entry("houbungla", 2)))),
     )
 
     @Test
     fun aBackupReadsBackAsItWasWritten() {
         assertEquals(Backup.Decoded.Ok(full), Backup.parse(Backup.encode(full)))
+    }
+
+    @Test
+    fun collectionsNeedFormat2AndABackupWithoutThemStaysReadableByOlderApps() {
+        assertEquals(2, Backup.formatFor(full.collections))
+        assertEquals(1, Backup.formatFor(emptyList()))
+        val counts = Backup.countsOf(full)
+        assertEquals(1, counts.collections)
+        assertTrue(!Backup.Restored(collections = 1).noRows)
+        val old = """{"app":"kuki-labu","format":1,"favourites":[{"book":"houbungla","number":2}]}"""
+        val parsed = Backup.parse(old) as Backup.Decoded.Ok
+        assertTrue(parsed.contents.collections.isEmpty())
+        val blank = """{"app":"kuki-labu","format":2,"collections":[{"name":"  "},{"name":"Youth","entries":[{"book":"","number":1},{"book":"b","number":1},{"book":"b","number":1}]}]}"""
+        val cleaned = (Backup.parse(blank) as Backup.Decoded.Ok).contents.collections
+        assertEquals(listOf(Backup.Collection("Youth", 0, listOf(Backup.Entry("b", 1)))), cleaned)
     }
 
     @Test
@@ -34,7 +50,7 @@ class BackupTest {
 
     @Test
     fun aNewerFormatOrAHugeFileIsRefused() {
-        assertEquals(Backup.Decoded.TooNew, Backup.parse("""{"app":"kuki-labu","format":2}"""))
+        assertEquals(Backup.Decoded.TooNew, Backup.parse("""{"app":"kuki-labu","format":3}"""))
         val many = (1..Backup.MAX_ROWS + 1).joinToString(",") { """{"book":"b","number":$it}""" }
         assertEquals(Backup.Decoded.TooLarge, Backup.parse("""{"app":"kuki-labu","format":1,"favourites":[$many]}"""))
         assertEquals(Backup.Decoded.TooLarge, Backup.parse(" ".repeat(Backup.MAX_TEXT_CHARS + 1)))
@@ -105,7 +121,7 @@ class BackupTest {
     @Test
     fun countsSayWhatAFileHolds() {
         val counts = Backup.countsOf(full)
-        assertEquals(Backup.Restored(favourites = 1, history = 1, setlists = 1, chords = 1, settings = 2), counts)
+        assertEquals(Backup.Restored(favourites = 1, history = 1, setlists = 1, chords = 1, settings = 2, collections = 1), counts)
         assertTrue(!counts.noRows)
         assertTrue(Backup.Restored(settings = 3).noRows)
     }

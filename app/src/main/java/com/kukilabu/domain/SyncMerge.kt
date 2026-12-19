@@ -27,6 +27,12 @@ import com.kukilabu.domain.model.EntryKey
  *   (Drive's order first), and Drive's name or auto-scroll time stays. A
  *   setlist the phone made with the same name and hymns as one on Drive
  *   is that setlist.
+ * - Collections merge like setlists, by ID, but their hymns have no
+ *   order, and two with the same name (in any case) are one: the older
+ *   keeps its ID and gets the other's hymns. Every hymn in a collection
+ *   is a favourite: one a collection still holds after the merge is
+ *   favourited again, so adding a hymn to a collection on one phone wins
+ *   over un-favouriting it on another.
  *
  * The phone's own changes are stamped `max(now, latest stamp in the base
  * + 1)`: they came after everything the phone had seen, so a phone whose
@@ -46,9 +52,13 @@ object SyncMerge {
         val chordsRemoved: List<EntryKey> = emptyList(),
         val autoScrollSaved: List<AutoScroll> = emptyList(),
         val autoScrollRemoved: List<EntryKey> = emptyList(),
+        /** Created or changed, by ID. */
+        val collectionsSaved: List<SyncFile.Collection> = emptyList(),
+        val collectionsRemoved: List<String> = emptyList(),
     ) {
         val isEmpty: Boolean
             get() = favouritesAdded.isEmpty() && favouritesRemoved.isEmpty() &&
+                collectionsSaved.isEmpty() && collectionsRemoved.isEmpty() &&
                 setlistsSaved.isEmpty() && setlistsRemoved.isEmpty() &&
                 chordsSaved.isEmpty() && chordsRemoved.isEmpty() &&
                 autoScrollSaved.isEmpty() && autoScrollRemoved.isEmpty()
@@ -79,6 +89,10 @@ object SyncMerge {
         val own = maxOf(now, seen + 1)
         val merging = maxOf(own, latest(theirs) + 1)
         val phoneSetlists = if (b == null) asDriveSetlists(p.setlists, theirs.setlists) else p.setlists
+        val collections = setlists(
+            b?.collections?.map { it.asSetlist() }, p.collections.map { it.asSetlist() },
+            theirs.collections.map { it.asSetlist() }, own, merging,
+        ).map { it.asCollection() }.let { oneByName(it, merging) }
         val merged = SyncFile.clean(
             SyncFile.of(
                 favourites = threeWay(
@@ -101,7 +115,8 @@ object SyncMerge {
                     own = { it.copy(at = own) },
                     conflict = { phones, drives -> if (b != null && phones.at > drives.at) phones else drives },
                 ),
-            ),
+                collections = collections,
+            ).let { favouritingCollected(it, own) },
         )
         return Result(merged, upload = merged != d, phone = changes(p, merged))
     }
@@ -237,9 +252,41 @@ object SyncMerge {
         }
     }
 
+    /** A collection merges like a setlist whose order does not count (SyncFile.clean sorts its hymns). */
+    private fun SyncFile.Collection.asSetlist() = Setlist(id, name, createdAt, entries, nameAt, entriesAt)
+
+    private fun Setlist.asCollection() =
+        SyncFile.Collection(id, name, createdAt, entries.sortedWith(compareBy({ it.book }, { it.number })), nameAt, entriesAt)
+
+    /**
+     * Collections with the same name (ignoring case) as one: the oldest
+     * keeps its ID and name and gets all their hymns. Two phones that each
+     * made "Christmas" then end up with one.
+     */
+    private fun oneByName(collections: List<SyncFile.Collection>, merging: Long): List<SyncFile.Collection> {
+        val groups = collections.sortedWith(compareBy({ it.createdAt }, { it.id }))
+            .groupBy { it.name.trim().lowercase() }
+        return groups.values.map { same ->
+            val keep = same.first()
+            if (same.size == 1) return@map keep
+            val entries = same.flatMap { it.entries }.distinct().sortedWith(compareBy({ it.book }, { it.number }))
+            if (entries == keep.entries) keep else keep.copy(entries = entries, entriesAt = merging)
+        }
+    }
+
+    /** Every hymn in a collection is a favourite: the missing ones are added, stamped [at]. */
+    private fun favouritingCollected(c: Contents, at: Long): Contents {
+        val have = c.favourites.map { it.key }.toSet()
+        val missing = c.collections.flatMap { it.entries }.distinct()
+            .filter { EntryKey(it.book, it.number) !in have }
+        if (missing.isEmpty()) return c
+        return c.copy(favourites = c.favourites + missing.map { Favourite(it.book, it.number, at) })
+    }
+
     private fun latest(c: Contents?): Long {
         if (c == null) return 0
         return maxOf(
+            c.collections.maxOfOrNull { maxOf(it.nameAt, it.entriesAt) } ?: 0,
             c.setlists.maxOfOrNull { maxOf(it.nameAt, it.entriesAt) } ?: 0,
             c.chords.maxOfOrNull { it.updatedAt } ?: 0,
             c.autoScroll.maxOfOrNull { it.at } ?: 0,
@@ -255,6 +302,8 @@ object SyncMerge {
         val mergedChords = merged.chords.map { it.key }.toSet()
         val times = phone.autoScroll.associateBy { it.key }
         val mergedTimes = merged.autoScroll.map { it.key }.toSet()
+        val collections = phone.collections.associateBy { it.id }
+        val mergedCollections = merged.collections.map { it.id }.toSet()
         return PhoneChanges(
             favouritesAdded = merged.favourites.filter { it.key !in favourites },
             favouritesRemoved = favourites.filter { it !in mergedFavourites },
@@ -264,6 +313,10 @@ object SyncMerge {
             chordsRemoved = chords.keys.filter { it !in mergedChords },
             autoScrollSaved = merged.autoScroll.filter { a -> times[a.key]?.seconds != a.seconds },
             autoScrollRemoved = times.keys.filter { it !in mergedTimes },
+            collectionsSaved = merged.collections.filter { c ->
+                collections[c.id]?.let { it.name == c.name && it.entries == c.entries } != true
+            },
+            collectionsRemoved = collections.keys.filter { it !in mergedCollections },
         )
     }
 }
