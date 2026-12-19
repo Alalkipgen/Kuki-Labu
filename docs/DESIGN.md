@@ -621,33 +621,44 @@ families. The app's own controls (close, play, sheets, Settings rows)
 are the same in every pack. The Material Icons library is no longer a
 dependency.
 
-**Icon and splash.** The logo is the owner-supplied open book with a
-music note: colourful pages and a white note on deep indigo
-(`#2B3A9E` → `#2A1F7A` → `#3B1660`, chosen by the owner from five
-mockups, D-124; before it a light sky `#E4F0FF` → `#F4EEFF` →
-`#FFF4F8` that blended into light wallpapers, and first a glowing art
-on navy `#00031F`). Its
-source is `docs/brand/kuki-labu-logo.svg` (1024 × 1024), with a 512 px
-PNG for store listings. The launcher icon is generated from that SVG:
-an adaptive icon whose background is the indigo gradient (a vector
-drawable) and whose foreground is the book and note scaled into the
-safe zone, a flat monochrome silhouette for Android 13 themed icons,
-and square and round PNG fallbacks for Android 7.x. Regenerate every
-size from the SVG when the logo changes — never hand-edit the PNGs.
+**Icon and splash.** The app icon is the Lyre (D-168): a neon lyre
+over an open book, magenta to cyan, on midnight navy `#02031A` with a
+violet glow. Its source is `docs/brand/kuki-labu-lyre.svg` (1024 ×
+1024, the lyre optically centred), with a 512 px PNG for store
+listings. The launcher icon is generated from that SVG: an adaptive
+icon whose foreground is the whole logo in the middle two thirds (a
+PNG per density — its glow cannot be a vector drawable), whose
+background is the navy and its glows (a vector drawable), a flat
+monochrome silhouette for Android 13 themed icons, and square and
+round PNG fallbacks for Android 7.x.
+The second icon, picked in Settings › App icon, is Book & Music: the
+owner-supplied open book with a music note, colourful pages and a
+white note on deep indigo (`#2B3A9E` → `#2A1F7A` → `#3B1660`, chosen
+by the owner from five mockups, D-124; before it a light sky
+`#E4F0FF` → `#F4EEFF` → `#FFF4F8` that blended into light wallpapers,
+and first a glowing art on navy `#00031F`). Its source is
+`docs/brand/kuki-labu-logo.svg`, generated the same way with the
+indigo gradient as its background. Each icon is a launcher entry of
+its own (an activity-alias of MainActivity) and exactly one is on; the
+launcher switches when the reader leaves the app. Regenerate every
+size from the SVG when a logo changes — never hand-edit the PNGs.
 Splash = icon on the theme background, no text. All artwork original
 or public-domain — no stock hymn art. *Status: icon done (D-38, light
-sky D-66, deep indigo D-124); splash done (D-58).*
-The launch theme (`Theme.KukiLabu.Starting`) shows the logo centred
-on its indigo disc (`launch_icon_disc`, `#2A2A8A`) on a pale sky
+sky D-66, deep indigo D-124, Lyre D-168); splash done (D-58).*
+The launch theme (`Theme.KukiLabu.Starting`) shows the Lyre centred
+on its disc (`launch_icon_disc_lyre`, `#0B052E`) on a pale sky
 (`#F2F0FF`) with dark bar icons —
 Android 12+ draws it as the system splash, older phones as the window
-background. Nothing is composed until the saved settings are read (at
+background. From Android 13, with Book & Music picked, the launch
+screen shows its logo on its indigo disc (`launch_icon_disc`,
+`#2A2A8A`); before that Android draws the launch screen before the
+app runs, so it shows the Lyre whatever the pick. Nothing is composed until the saved settings are read (at
 most 1 s, then the defaults), so the splash shows through until the
 first screen draws in the chosen theme instead
 of flashing the default one; then the window takes the style's canvas.
 On a phone in dark mode the launch screen is night blue (`#14172A`,
-from the logo's navy) with light bar icons and the logo on the same
-disc (D-121, D-124). Up to
+from the book logo's navy) with light bar icons and the logo on the
+same disc (D-121, D-124). Up to
 Android 12L it follows the phone's dark mode, which Android reads
 before the app starts; the app's own light or dark comes from the
 chosen style. From Android 13 the app asks Android for the style's

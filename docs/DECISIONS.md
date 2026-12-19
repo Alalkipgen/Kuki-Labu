@@ -3061,3 +3061,41 @@ docs/PLAN.md §2.
   the preset's tile chosen with no note), `ReadingSheetCardsTest`
   (Full chorus and Chords on by default), `ReaderChorusTest` (folding
   with Full chorus off), `PresetDefaultsTest`.
+- **D-168 (2026-12-19)** App icon: the Lyre by default, Book & Music
+  as a choice in Settings, after the owner's review of the sample.
+  (1) **Two launcher icons.** The Midnight Neon Psalm Lyre
+  (`docs/brand/kuki-labu-lyre.svg`) becomes the app icon; the open
+  book with a music note (D-124) stays as the second, Book & Music.
+  Each is a launcher entry of its own — an `activity-alias` of
+  MainActivity with its icon, round icon and launcher shortcuts — and
+  exactly one is on: the Lyre's until the reader picks the other.
+  MainActivity keeps the deep links and is no launcher entry itself.
+  Moving the launcher entry off MainActivity can drop a home-screen
+  shortcut once, with the update that brings it; the app stays in the
+  launcher's list.
+  (2) **Settings › App › App icon ›**, above Check for updates: its
+  tile shows the icon in use (no value text) and it opens a sheet of
+  two picture tiles, Lyre and Book & Music — no captions, no ✓; the
+  chosen one has the accent rim and tint of the sheets' picture
+  tiles, and TalkBack says each name.
+  (3) **When it applies.** The pick is saved and shown in Settings at
+  once; the launcher switches when the reader leaves the app
+  (MainActivity.onStop), because switching launcher entries while the
+  app is on screen can close it on some phones. A launcher may take a
+  few seconds to redraw.
+  (4) **The launch screen follows** from Android 13: the app asks for
+  the style's light or dark launch screen with the picked logo on its
+  disc (the Lyre's midnight violet `#0B052E`, Book & Music's indigo
+  `#2A2A8A`). Up to Android 12L Android draws the launch screen from
+  the launch theme before the app runs, so it shows the Lyre whatever
+  the pick.
+  (5) **Kept on this phone only:** not in the backup, Drive sync or
+  Reset to default — another phone keeps its own launcher, and the
+  launcher entry itself is never backed up.
+  (6) The Lyre icon is generated from its SVG like the book's (D-38):
+  a foreground PNG per density with the whole logo in the middle two
+  thirds (its glow cannot be a vector drawable), a vector background
+  (the navy and its violet glows), a flat monochrome silhouette for
+  themed icons, and square and round PNGs for Android 7.x.
+  Tests: `AppIconTest`, `AppIconManifestTest`, `LaunchThemeBarsTest`,
+  `AppIconLauncherTest` (device).

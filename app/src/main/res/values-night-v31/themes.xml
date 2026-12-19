@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Android 12+ system splash when the phone is in dark mode: the night
-         blue, with the logo on its indigo disc. -->
+         blue, with the Lyre logo on its disc. -->
     <style name="Theme.KukiLabu.Starting">
         <item name="android:windowBackground">@color/launch_night</item>
         <item name="android:statusBarColor">@color/launch_night</item>
@@ -9,7 +9,7 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowSplashScreenBackground">@color/launch_night</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_lyre_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc_lyre</item>
     </style>
 </resources>

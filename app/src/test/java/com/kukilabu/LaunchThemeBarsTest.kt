@@ -14,8 +14,9 @@ import java.io.File
  * the base theme (Android 7.0–8.0, white buttons) must not put the bar
  * on the light splash sky; values-v27 and later do, with dark buttons.
  * A phone in dark mode gets the night launch screen: night blue with
- * light bar icons. On both launch screens the logo sits on its indigo
- * disc, so its white note shows.
+ * light bar icons. On both launch screens the logo sits on its own disc:
+ * the Lyre's, or from Android 13 Book & Music's when that is the app
+ * icon (Settings › App icon).
  * Checked as text, like the backup rules.
  */
 class LaunchThemeBarsTest {
@@ -50,15 +51,15 @@ class LaunchThemeBarsTest {
         val system = startingTheme("values-night-v31")
         assertEquals("@color/launch_night", item(system, "windowBackground"))
         assertEquals("@color/launch_night", item(system, "windowSplashScreenBackground"))
-        assertEquals("@drawable/ic_launcher_foreground", item(system, "windowSplashScreenAnimatedIcon"))
+        assertEquals("@drawable/ic_launcher_lyre_foreground", item(system, "windowSplashScreenAnimatedIcon"))
     }
 
     @Test
-    fun fromAndroid12TheLogoSitsOnItsIndigoDisc() {
+    fun fromAndroid12TheLyreSitsOnItsDisc() {
         for (values in listOf("values-v31", "values-night-v31")) {
             assertEquals(
                 "$values: the logo's disc",
-                "@color/launch_icon_disc",
+                "@color/launch_icon_disc_lyre",
                 item(startingTheme(values), "windowSplashScreenIconBackgroundColor"),
             )
         }
@@ -69,8 +70,8 @@ class LaunchThemeBarsTest {
         for ((dir, ground) in listOf("drawable" to "@color/ic_launcher_background", "drawable-night" to "@color/launch_night")) {
             val splash = File(repoRoot(), "app/src/main/res/$dir/splash.xml").readText()
             val back = splash.indexOf(ground)
-            val disc = splash.indexOf("@color/launch_icon_disc")
-            val logo = splash.indexOf("@drawable/ic_launcher_foreground")
+            val disc = splash.indexOf("@color/launch_icon_disc_lyre")
+            val logo = splash.indexOf("@drawable/ic_launcher_lyre_foreground")
             assertTrue("$dir: the ground first, then the disc, then the logo", back in 0 until disc && disc < logo)
             assertTrue("$dir: the disc is round", splash.contains("android:shape=\"oval\""))
         }
@@ -95,10 +96,12 @@ class LaunchThemeBarsTest {
     }
 
     @Test
-    fun theDiscCarriesTheWhiteNoteAndStandsOutOnTheLightSky() {
-        val disc = colour("launch_icon_disc")
-        assertTrue("the white note on the disc", contrast(0xFFFFFF, disc) >= 4.5)
-        assertTrue("the disc on the light sky", contrast(disc, colour("ic_launcher_background")) >= 3.0)
+    fun theDiscsCarryTheWhiteArtAndStandOutOnTheLightSky() {
+        for (name in listOf("launch_icon_disc_lyre", "launch_icon_disc")) {
+            val disc = colour(name)
+            assertTrue("$name: the white strings and note on the disc", contrast(0xFFFFFF, disc) >= 4.5)
+            assertTrue("$name: the disc on the light sky", contrast(disc, colour("ic_launcher_background")) >= 3.0)
+        }
     }
 
     private fun style(values: String, name: String): String {
@@ -116,6 +119,18 @@ class LaunchThemeBarsTest {
     fun theLaunchScreensAskedForByStyleMatchThePhoneOnes() {
         assertEquals(items(startingTheme("values-v31")), items(style("values-v31", "Theme.KukiLabu.SplashDay")))
         assertEquals(items(startingTheme("values-night-v31")), items(style("values-v31", "Theme.KukiLabu.SplashNight")))
+    }
+
+    @Test
+    fun theBookMusicLaunchScreensChangeOnlyTheLogoAndItsDisc() {
+        val bookMusic = mapOf(
+            "windowSplashScreenAnimatedIcon" to "@drawable/ic_launcher_foreground",
+            "windowSplashScreenIconBackgroundColor" to "@color/launch_icon_disc",
+        )
+        for (base in listOf("Starting", "SplashDay", "SplashNight")) {
+            // The dotted name makes the plain look its parent: every other item is inherited.
+            assertEquals(base, bookMusic, items(style("values-v31", "Theme.KukiLabu.$base.BookMusic")))
+        }
     }
 
     @Test
