@@ -1,0 +1,39 @@
+{
+ "id": "t0629",
+ "work": {
+  "title": "NGULDOUZIN LAM JING"
+ },
+ "language": "thadou",
+ "title": "NGULDOUZIN LAM JING",
+ "firstLine": "Nguldouzin lam jing khovel",
+ "verses": [
+  [
+   "Nguldouzin lam jing khovel",
+   "Itna lhung nikho gam",
+   "Kom hallelujah hoi pathen le nang hinna khovel",
+   "Khat nung thu pan thei gam le"
+  ],
+  [
+   "Hi lhung kom chang sung itna",
+   "Chungnung eiho mun jong kom gam",
+   "Semhendim pa gam kipa",
+   "Lungset nung thei a hallelujah khovel khovel"
+  ],
+  [
+   "Jong jing sem a lungset lhagao sem",
+   "Eiho vah hinna lungset jong khat",
+   "Amin ka nang kipa mun Jesu hi sung",
+   "Pakai a pa chungnung kei nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 112",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset le kom gam Jesu nasa khat mi",
+  "Pa hung a amin hallelujah vai",
+  "Itna khat pakai Jesu vai"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0235",
+ "work": {
+  "title": "LUNPHALDOU LHAH"
+ },
+ "language": "thadou",
+ "title": "LUNPHALDOU LHAH",
+ "firstLine": "Lunphaldou lhah pan",
+ "verses": [
+  [
+   "Lunphaldou lhah pan",
+   "Jing hung Jesu pen sung ka vang",
+   "Mi lhagao nasa chang",
+   "Nang pan itna sem"
+  ],
+  [
+   "Lam na le chang hinna lhagao le",
+   "Pen jong mi khovel le kei",
+   "Paomolbung hinna pakai jong",
+   "Hung na jong hat kipa pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 235",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai mun lhah pan chate amin",
+  "Eiho sung mun Jesu chang pa lhah"
+ ],
+ "chorusAfterEachVerse": false
+}

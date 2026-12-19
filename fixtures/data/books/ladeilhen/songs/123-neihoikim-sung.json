@@ -1,0 +1,27 @@
+{
+ "id": "t0640",
+ "work": {
+  "title": "NEIHOIKIM SUNG"
+ },
+ "language": "thadou",
+ "title": "NEIHOIKIM SUNG",
+ "firstLine": "Neihoikim sung thu",
+ "verses": [
+  [
+   "Neihoikim sung thu",
+   "Eiho lhung kipa vang hi vang",
+   "Nikho sung hung khat deng le jong",
+   "Amin in thei vah"
+  ],
+  [
+   "Pathen chungnung thangvah kipa",
+   "Sem gam mi vang tai",
+   "Satmolmang hung pakai hat",
+   "Tai khovel hallelujah vai pakai nikho kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 123",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

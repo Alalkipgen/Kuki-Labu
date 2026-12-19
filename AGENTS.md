@@ -17,12 +17,21 @@ feature names.
    build error either. The pack is generated per variant under
    `app/build/`; never commit a pack that contains unsettled books, and
    never upload an APK built from one to this repository's CI artifacts
-   or releases.
+   or releases (test APKs go to the private Kuki-Labu-Test-Builds
+   repository).
 3. Hymn IDs are stable forever: never reused, never renumbered. A
    withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
    carry placeholder `draft-…` IDs; the editor assigns the permanent
    ID when adding the entry to book.json, before merge.
-4. Data is plain JSON in data/ — no binary blobs, no encryption.
+4. The hymn texts are private: they live as plain JSON (no binary
+   blobs) in the private Kuki-Labu-Data repository, never in this
+   public one. Tools and Gradle read the data root of
+   `tool/data_root.py` — `KUKI_DATA_ROOT`, else `private-data/` (a
+   gitignored clone), else `fixtures/`, the synthetic public corpus
+   written by `tool/make_fixture.py`. Pull requests and CI run on the
+   fixture; never copy real hymn texts into this repository, its
+   tests, logs or artifacts (short titles the device tests already
+   name are the exception). See docs/DATA.md.
 
 ## Workflow
 - Feature work: one task = one branch (work/<feature-name>) = one PR,

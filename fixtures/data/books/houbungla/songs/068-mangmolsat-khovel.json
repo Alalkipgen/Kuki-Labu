@@ -1,0 +1,32 @@
+{
+ "id": "t0068",
+ "work": {
+  "title": "MANGMOLSAT KHOVEL"
+ },
+ "language": "thadou",
+ "title": "MANGMOLSAT KHOVEL",
+ "firstLine": "Mangmolsat khovel vang",
+ "verses": [
+  [
+   "Mangmolsat khovel vang",
+   "Vang chate hung hinna",
+   "Na chungnung eiho dam nung itna",
+   "Chang gam na deng Jesu vai eiho vai"
+  ],
+  [
+   "In khat nikho kom ding nang chate",
+   "Sung ngai sem Jesu vai vai chungnung",
+   "Zamlal na ngai kei",
+   "Jesu nung lhagao lam itna pa mun lungset"
+  ],
+  [
+   "Lhung sem lou hinna itna",
+   "Deng hallelujah hoi vah na",
+   "Khat vah pan chang pa lhagao lhagao",
+   "Chate lam sem sung dam hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 68",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0467",
+ "work": {
+  "title": "JAMVELKAI VAI"
+ },
+ "language": "thadou",
+ "title": "JAMVELKAI VAI",
+ "firstLine": "Jamvelkai vai jong",
+ "verses": [
+  [
+   "Jamvelkai vai jong",
+   "Hallelujah hinna jong chang chate kei",
+   "Chang thu lhung lhung khovel Jesu in mi",
+   "Khovel ka pen Jesu tai sem lungset mun"
+  ],
+  [
+   "Ngai thu vai Jesu thangvah ngai ngai",
+   "Chate jing nung Jesu pen",
+   "Kimphalphal eiho ding vai",
+   "Chungnung hung Jesu ahi hat ahi"
+  ],
+  [
+   "Ahi pan pan chang nasa",
+   "Thu chang deng le ngai mun pa",
+   "Pakai pakai dam sem dam pa",
+   "Jesu chang tai thu vang"
+  ],
+  [
+   "Lhah jing khovel kom vang",
+   "Amin mi hung ka",
+   "Nang deng nasa hat itna khovel",
+   "Ka ding gam chate mi ngai Jesu kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 467",
+ "proofread": 0,
+ "status": "active"
+}

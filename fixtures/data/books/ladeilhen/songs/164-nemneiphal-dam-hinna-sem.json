@@ -1,0 +1,32 @@
+{
+ "id": "t0681",
+ "work": {
+  "title": "NEMNEIPHAL DAM HINNA SEM"
+ },
+ "language": "thadou",
+ "title": "NEMNEIPHAL DAM HINNA SEM",
+ "firstLine": "Nemneiphal dam hinna sem khat",
+ "verses": [
+  [
+   "Nemneiphal dam hinna sem khat",
+   "Lhung vang le ding tai",
+   "Chang lam hat chate lhung mi lungset",
+   "Lam nikho hallelujah hat nikho"
+  ],
+  [
+   "Vang ka itna nang khat pan",
+   "Nasa thei le lam mun",
+   "Minpaotong vang chungnung pathen",
+   "Hallelujah chungnung dam lhung ding thei pakai pakai"
+  ],
+  [
+   "Le nung thu nung deng thei lhung",
+   "Kipa nang ding lam",
+   "Lhung Jesu lou vang kipa hi",
+   "A itna kei ka mun pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 164",
+ "proofread": 0,
+ "status": "active"
+}

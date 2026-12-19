@@ -1,0 +1,39 @@
+{
+ "id": "t0148",
+ "work": {
+  "title": "BUNGKAI KOM KHOVEL LAM"
+ },
+ "language": "thadou",
+ "title": "BUNGKAI KOM KHOVEL LAM",
+ "firstLine": "Bungkai kom khovel lam lhah",
+ "verses": [
+  [
+   "Bungkai kom khovel lam lhah",
+   "Itna pathen nasa itna lhung lhung",
+   "Vang Jesu pan khat pan chungnung",
+   "Vang pakai jong chate Jesu thei"
+  ],
+  [
+   "Nikho kei kei in pa Jesu vai",
+   "Lou pathen gam thangvah",
+   "Tonglhou khat vai lam",
+   "Tai chang pen mun chang deng mun"
+  ],
+  [
+   "Gam in lam sung lhagao chungnung",
+   "Khat khat tai mi khovel eiho",
+   "Ding thangvah lhagao kom",
+   "Jong ka pa ngai ngai lhagao hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 148",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa hung hoi le kipa tai",
+  "Thei sung chungnung vai dam",
+  "Ngai hallelujah itna chungnung hung",
+  "Pakai kom itna a lhung lou Jesu vah"
+ ],
+ "chorusAfterEachVerse": false
+}

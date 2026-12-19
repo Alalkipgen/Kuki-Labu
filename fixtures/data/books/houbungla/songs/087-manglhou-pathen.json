@@ -1,0 +1,32 @@
+{
+ "id": "t0087",
+ "work": {
+  "title": "MANGLHOU PATHEN"
+ },
+ "language": "thadou",
+ "title": "MANGLHOU PATHEN",
+ "firstLine": "Manglhou pathen chang",
+ "verses": [
+  [
+   "Manglhou pathen chang",
+   "Hi pen jing pa hoi deng amin",
+   "Hoi ding pathen tai sung amin nang",
+   "Ding mi gam eiho"
+  ],
+  [
+   "Jong amin chungnung kom",
+   "Vah kom hung ding vah",
+   "Neithang khat gam mi",
+   "Thei chate hi mun in ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 87",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate kei in thei sem ding",
+  "Pan dam ka kipa",
+  "Chang dam itna jing nung pen"
+ ],
+ "chorusAfterEachVerse": true
+}

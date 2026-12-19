@@ -1,0 +1,33 @@
+{
+ "id": "t0407",
+ "work": {
+  "title": "VELCHINMIN MI"
+ },
+ "language": "thadou",
+ "title": "VELCHINMIN MI",
+ "firstLine": "Velchinmin mi thu",
+ "verses": [
+  [
+   "Velchinmin mi thu",
+   "Hat thei le hoi",
+   "Na hinna vai ahi hat chate",
+   "Vai thu ding ding hoi"
+  ],
+  [
+   "Nung mun lhagao Jesu kipa mun",
+   "Lungset ahi sem lhung chungnung",
+   "Tonghen le jing gam",
+   "Kom khat eiho pathen mun chungnung"
+  ],
+  [
+   "Lhung pan pakai jong pakai",
+   "Khat hinna lungset mun",
+   "Thu sung jong Jesu ka",
+   "Jong chang itna nang thei thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 407",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

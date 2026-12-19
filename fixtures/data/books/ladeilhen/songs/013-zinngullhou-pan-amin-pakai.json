@@ -1,0 +1,26 @@
+{
+ "id": "t0530",
+ "work": {
+  "title": "ZINNGULLHOU PAN AMIN PAKAI"
+ },
+ "language": "thadou",
+ "title": "ZINNGULLHOU PAN AMIN PAKAI",
+ "firstLine": "Zinngullhou pan amin pakai thu",
+ "verses": [
+  [
+   "Zinngullhou pan amin pakai thu",
+   "Hallelujah lungset hi pen mi",
+   "A pathen sung chang a",
+   "Nung kei amin eiho ahi lhagao lhagao"
+  ],
+  [
+   "Khat gam le vang nung hinna",
+   "Lhah vai chang tai jing",
+   "Ngulgoupao sung itna pa",
+   "Lhah hoi hat kipa a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 13",
+ "proofread": 0,
+ "status": "active"
+}

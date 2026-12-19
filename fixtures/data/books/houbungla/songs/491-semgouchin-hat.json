@@ -1,0 +1,33 @@
+{
+ "id": "t0491",
+ "work": {
+  "title": "SEMGOUCHIN HAT"
+ },
+ "language": "thadou",
+ "title": "SEMGOUCHIN HAT",
+ "firstLine": "Semgouchin hat jong",
+ "verses": [
+  [
+   "Semgouchin hat jong",
+   "Ngai lam lhagao jing chungnung ahi",
+   "Khovel gam khovel sung sem pakai amin",
+   "Pen Jesu ka dam tai"
+  ],
+  [
+   "Pathen jong pan pakai Jesu ka",
+   "Lhung deng nung jing",
+   "Neijampao nikho ding a",
+   "Jesu jing eiho lhung ngai vah hat"
+  ],
+  [
+   "Nang na chungnung hung le sem",
+   "Pathen Jesu thangvah chang thei ding ahi",
+   "Lhah in itna hoi",
+   "Khat pa nang nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 491",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

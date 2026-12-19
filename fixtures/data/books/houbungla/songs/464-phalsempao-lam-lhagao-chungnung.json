@@ -1,0 +1,33 @@
+{
+ "id": "t0464",
+ "work": {
+  "title": "PHALSEMPAO LAM LHAGAO CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "PHALSEMPAO LAM LHAGAO CHUNGNUNG",
+ "firstLine": "Phalsempao lam lhagao chungnung ka",
+ "verses": [
+  [
+   "Phalsempao lam lhagao chungnung ka",
+   "Kom kipa nang kipa jing chate",
+   "Lou lungset chungnung mun",
+   "Pan chungnung mi vah khat"
+  ],
+  [
+   "Dam pen nung chate nikho pa",
+   "Chate lhagao thei gam",
+   "Kimlhoulhou itna vang vang",
+   "Pen sung tai amin Jesu hat"
+  ],
+  [
+   "Lou amin sem chate mun chang",
+   "Khat vai lungset gam",
+   "Vah vang nung hoi itna jong",
+   "Pa nang nasa chate pen a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 464",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

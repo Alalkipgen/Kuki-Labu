@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Release-rule fixture test (see docs/DECISIONS.md).
 
-Builds a throwaway repo layout with two real books from data/: the
+Builds a throwaway repo layout with two books from the data root (the
+private data when present, else the public fixture; tool/data_root.py): the
 smallest one is marked settled (public-domain, every song proofread=2)
 and another stays unsettled. Then checks that:
 
@@ -16,6 +17,7 @@ and another stays unsettled. Then checks that:
 Runs offline with the standard library only; exit 0 = pass.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -24,37 +26,44 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tool"))
+from data_root import data_root  # noqa: E402
+
+# The copied tools must read the throwaway layout, never the caller's data root.
+CLEAN_ENV = {k: v for k, v in os.environ.items() if k != "KUKI_DATA_ROOT"}
 
 
 def run(*cmd: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, *cmd], capture_output=True, text=True)
+    return subprocess.run([sys.executable, *cmd], capture_output=True, text=True, env=CLEAN_ENV)
 
 
 def main() -> int:
-    manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
+    source = data_root() / "data"
+    manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
     sizes = []
     for meta in manifest["books"]:
-        book = json.loads((ROOT / "data" / "books" / meta["id"] / "book.json").read_text(encoding="utf-8"))
+        book = json.loads((source / "books" / meta["id"] / "book.json").read_text(encoding="utf-8"))
         sizes.append((len(book["entries"]), meta["id"]))
     sizes.sort()
     if len(sizes) < 2:
-        print("test_release_rule: need at least two books in data/", file=sys.stderr)
+        print(f"test_release_rule: need at least two books in {source}", file=sys.stderr)
         return 1
     settled_id, unsettled_id = sizes[0][1], sizes[1][1]
     failures = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "tool").mkdir()
-        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py"):
+        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py"):
             shutil.copy(ROOT / "tool" / name, root / "tool" / name)
-        data = root / "data"
-        data.mkdir()
-        for f in (ROOT / "data").iterdir():
+        # The copied layout is its own data root: private-data/ in the throwaway repo.
+        data = root / "private-data" / "data"
+        data.mkdir(parents=True)
+        for f in source.iterdir():
             if f.is_file():
                 shutil.copy(f, data / f.name)
         (data / "books").mkdir()
         for book_id in (settled_id, unsettled_id):
-            shutil.copytree(ROOT / "data" / "books" / book_id, data / "books" / book_id)
+            shutil.copytree(source / "books" / book_id, data / "books" / book_id)
         m = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
         m["books"] = [b for b in m["books"] if b["id"] in (settled_id, unsettled_id)]
         for b in m["books"]:

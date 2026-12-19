@@ -1,0 +1,27 @@
+{
+ "id": "t0625",
+ "work": {
+  "title": "ZINPHALLUN HUNG AHI VAH"
+ },
+ "language": "thadou",
+ "title": "ZINPHALLUN HUNG AHI VAH",
+ "firstLine": "Zinphallun hung ahi vah kei",
+ "verses": [
+  [
+   "Zinphallun hung ahi vah kei",
+   "Nikho vai thangvah a",
+   "Amin itna kipa chang thei",
+   "Le hinna lhagao vai"
+  ],
+  [
+   "Gam amin vang itna le lam pa",
+   "Thangvah Jesu chungnung eiho hat hi kei",
+   "Phallunkim deng pa thei",
+   "Lhagao a vai kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 108",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

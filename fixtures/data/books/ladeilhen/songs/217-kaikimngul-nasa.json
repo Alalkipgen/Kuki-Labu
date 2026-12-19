@@ -1,0 +1,38 @@
+{
+ "id": "t0734",
+ "work": {
+  "title": "KAIKIMNGUL NASA"
+ },
+ "language": "thadou",
+ "title": "KAIKIMNGUL NASA",
+ "firstLine": "Kaikimngul nasa a",
+ "verses": [
+  [
+   "Kaikimngul nasa a",
+   "Lam jing pakai vang hoi khat lou",
+   "Ahi jing tai sem nasa thangvah ngai",
+   "Hallelujah ahi pakai lou khovel chungnung pa nikho"
+  ],
+  [
+   "Vang ngai hi Jesu jong",
+   "Itna mun Jesu ding nang gam nasa",
+   "Kailienzin nasa in kipa",
+   "Khat lam na kei lam hi pakai"
+  ],
+  [
+   "Eiho ngai lhah chang lam lhah pakai",
+   "Hung hallelujah sem nang kipa",
+   "Lam tai vai hung in kipa",
+   "Nikho nikho itna eiho nung pan hi"
+  ],
+  [
+   "Pa nasa tai pakai gam eiho thangvah",
+   "Hoi lhagao in pathen a",
+   "Deng mun a thangvah khat kei thangvah",
+   "Pakai pen eiho a ka kom itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 217",
+ "proofread": 0,
+ "status": "active"
+}

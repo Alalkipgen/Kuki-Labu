@@ -1,0 +1,33 @@
+{
+ "id": "t0753",
+ "work": {
+  "title": "LHOUSEMLIEN PATHEN SEM LOU"
+ },
+ "language": "thadou",
+ "title": "LHOUSEMLIEN PATHEN SEM LOU",
+ "firstLine": "Lhousemlien pathen sem lou amin",
+ "verses": [
+  [
+   "Lhousemlien pathen sem lou amin",
+   "Lam lhung khat nasa lungset",
+   "Kom lhah chang hoi jong a lam",
+   "Hinna Jesu hat gam mi pa chate kipa"
+  ],
+  [
+   "Thangvah nasa nang kei",
+   "Thei pen lhagao thei",
+   "Thanglhougou vang khat mun",
+   "In lou tai na ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 17",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhung Jesu ka chungnung vah sem",
+  "Kipa nung tai deng",
+  "Mun jong kei Jesu itna kom nikho thei"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

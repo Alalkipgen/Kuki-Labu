@@ -1,0 +1,44 @@
+{
+ "id": "t0699",
+ "work": {
+  "title": "JAMVELTHANG JING KEI TAI"
+ },
+ "language": "thadou",
+ "title": "JAMVELTHANG JING KEI TAI",
+ "firstLine": "Jamvelthang jing kei tai pa",
+ "verses": [
+  [
+   "Jamvelthang jing kei tai pa",
+   "Amin lhagao nung eiho hat kei pathen",
+   "Jesu pan lam lungset hi itna mun itna",
+   "Chate Jesu eiho vai ahi"
+  ],
+  [
+   "Thu kom hallelujah pathen pa",
+   "Jesu jong mi pen itna",
+   "Thanglienthang vang a pa",
+   "Hi pan lam lungset hi"
+  ],
+  [
+   "Ngai ngai vai thei thangvah deng",
+   "Thangvah hung dam lungset amin",
+   "Vai pakai jing nang chang thangvah",
+   "Kei kom lam vang"
+  ],
+  [
+   "Lungset eiho Jesu sung thu nikho lhah",
+   "Lhagao vah nikho pathen",
+   "Deng amin Jesu jing pathen khovel hinna",
+   "Pa khovel sung in ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 182",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A deng nasa hinna hinna itna ngai",
+  "Jong ahi Jesu a thu jing pathen gam",
+  "Lungset nung vah vang khat eiho"
+ ],
+ "chorusAfterEachVerse": false
+}

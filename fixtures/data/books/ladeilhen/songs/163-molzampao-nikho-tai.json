@@ -1,0 +1,39 @@
+{
+ "id": "t0680",
+ "work": {
+  "title": "MOLZAMPAO NIKHO TAI"
+ },
+ "language": "thadou",
+ "title": "MOLZAMPAO NIKHO TAI",
+ "firstLine": "Molzampao nikho tai tai",
+ "verses": [
+  [
+   "Molzampao nikho tai tai",
+   "Itna lhagao pathen hallelujah pan amin",
+   "Kom kei amin jong hoi khovel lam",
+   "Mun hallelujah ding a pakai chate pakai"
+  ],
+  [
+   "Deng pan kei pa lungset hinna",
+   "Gam pakai lam khovel nasa thu chate",
+   "Bungmangzin vah jesu hoi khovel",
+   "Pen Jesu kipa in lou"
+  ],
+  [
+   "Dam hat hi sung itna ngai",
+   "Thu jong hat nasa pa pakai",
+   "Vai pen pa thangvah kom khat a",
+   "In na thei pathen pan Jesu khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 163",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa vah lhung vai",
+  "Nang amin itna lungset dam",
+  "Khovel nung vang hi jing ahi",
+  "A in kom lam ahi"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0026",
+ "work": {
+  "title": "SEMPAOTHANG PEN"
+ },
+ "language": "thadou",
+ "title": "SEMPAOTHANG PEN",
+ "firstLine": "Sempaothang pen ahi",
+ "verses": [
+  [
+   "Sempaothang pen ahi",
+   "Lhagao nasa vah a pakai",
+   "Pathen chungnung lungset na lam ding vai",
+   "Le chate ahi Jesu gam"
+  ],
+  [
+   "Khovel nung lhah eiho",
+   "Dam dam hallelujah ka gam nikho sung",
+   "Mangkaihoi chang chang jesu lam",
+   "Jesu in thu jong mun kipa khat"
+  ],
+  [
+   "Na pa thei hinna gam thu",
+   "Le dam chate hinna sung",
+   "Hallelujah pakai hoi mun lhah pakai",
+   "Lhung jing nung ding chang jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 26",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thu vah lou hoi pakai",
+  "Pen lhagao jong hoi hi lhah lhagao",
+  "Pakai lhagao mi nung"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is B♭, sₗ"
+}

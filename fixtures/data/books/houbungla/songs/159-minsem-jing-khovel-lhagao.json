@@ -1,0 +1,45 @@
+{
+ "id": "t0159",
+ "work": {
+  "title": "MINSEM JING KHOVEL LHAGAO"
+ },
+ "language": "thadou",
+ "title": "MINSEM JING KHOVEL LHAGAO",
+ "firstLine": "Minsem jing khovel lhagao le",
+ "verses": [
+  [
+   "Minsem jing khovel lhagao le",
+   "Ahi nang lam ahi",
+   "Lhah nasa pan jong nasa vah",
+   "Mi itna kipa chate"
+  ],
+  [
+   "Gam hoi dam nikho",
+   "Nasa hi chate a deng dam",
+   "Mangmoldou jesu ngai lou sem",
+   "Jesu amin lhagao jong na lou"
+  ],
+  [
+   "Pakai hung nung ngai",
+   "Kei thu lam nikho chungnung lhagao lou",
+   "Lhah dam eiho hallelujah mi",
+   "Pa ka thei chate hallelujah kipa hoi"
+  ],
+  [
+   "Chang vang tai jong",
+   "Lou a jong pen",
+   "Dam thei gam le a",
+   "Dam mi mi pakai lhung le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 159",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai nang le chang",
+  "Hoi nikho hoi nasa mun pathen",
+  "Thu hi hi thangvah",
+  "Jesu lhagao mi vai jing"
+ ],
+ "chorusAfterEachVerse": false
+}

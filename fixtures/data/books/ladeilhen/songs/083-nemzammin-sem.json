@@ -1,0 +1,32 @@
+{
+ "id": "t0600",
+ "work": {
+  "title": "NEMZAMMIN SEM"
+ },
+ "language": "thadou",
+ "title": "NEMZAMMIN SEM",
+ "firstLine": "Nemzammin sem mi",
+ "verses": [
+  [
+   "Nemzammin sem mi",
+   "Pakai a gam thangvah Jesu ka itna sem",
+   "Nasa hinna vai hung kei",
+   "Thei tai hat chang"
+  ],
+  [
+   "Pen ding pakai ding",
+   "Chungnung tai na hat lhung",
+   "Dimdounem dam kipa kei",
+   "Pakai lhagao ka hoi Jesu hung lhung ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 83",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le chate kom thangvah",
+  "Hoi pakai sung nang ka"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

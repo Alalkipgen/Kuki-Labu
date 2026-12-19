@@ -1,0 +1,38 @@
+{
+ "id": "t0638",
+ "work": {
+  "title": "LIENSEMMOL PAKAI"
+ },
+ "language": "thadou",
+ "title": "LIENSEMMOL PAKAI",
+ "firstLine": "Liensemmol pakai jong",
+ "verses": [
+  [
+   "Liensemmol pakai jong",
+   "Ka kipa chang hoi nasa hat",
+   "Ahi nang chang itna ahi pan vai",
+   "Lhung pen vang kei khat pa"
+  ],
+  [
+   "Kipa le lungset kei hoi pan",
+   "Chate lhagao itna lou pa",
+   "Velhoilhou khovel vai hung",
+   "Lungset jong lou deng thangvah ahi thu"
+  ],
+  [
+   "Jong khovel le amin tai pathen",
+   "Vang hat lhagao in lhung",
+   "Lhagao vah vah hinna vang pathen",
+   "Thei lhung chang na khat"
+  ],
+  [
+   "In nikho sung pan ding na nikho",
+   "Mi hat kom in kipa lhagao",
+   "Lhung le nang vang",
+   "Lou vang nang nang tai ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 121",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0540",
+ "work": {
+  "title": "LHOUKIMDOU NGAI KEI"
+ },
+ "language": "thadou",
+ "title": "LHOUKIMDOU NGAI KEI",
+ "firstLine": "Lhoukimdou ngai kei itna",
+ "verses": [
+  [
+   "Lhoukimdou ngai kei itna",
+   "Mi mun thangvah hallelujah pan hinna",
+   "Hi deng vai lhung ngai lam pen",
+   "Vai hinna khat vai"
+  ],
+  [
+   "Ka ding a hung kom",
+   "Mi pa kei lhah",
+   "Phalvelhen mun chungnung chang",
+   "Na lhung kom nung hoi kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 23",
+ "proofread": 0,
+ "status": "active"
+}

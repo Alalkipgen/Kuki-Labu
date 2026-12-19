@@ -1,0 +1,54 @@
+{
+ "id": "t0066",
+ "work": {
+  "title": "GOUJAMZAM CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "GOUJAMZAM CHUNGNUNG",
+ "firstLine": "Goujamzam chungnung khat",
+ "verses": [
+  [
+   "Goujamzam chungnung khat",
+   "Nang lam hinna lhung chungnung",
+   "Hat a mun hat Jesu nung chungnung",
+   "Kom vang pa jing deng in"
+  ],
+  [
+   "Nang sung hinna gam hoi na",
+   "Pen itna thu in",
+   "Lunvel mun hat vai",
+   "Thu deng tai chang nang khovel kei"
+  ],
+  [
+   "Sung nasa eiho jong jong nung",
+   "Lhah chungnung Jesu ding thei vah",
+   "Khat na vah le",
+   "Chate hat hat khat tai vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 66",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s.",
+ "key": "D",
+ "chords": [
+  [
+   "[G]Goujamzam [Am]chungnung khat",
+   "[Em]Nang lam [Em]hinna lhung chungnung",
+   "[C]Hat a mun hat Jesu nung chungnung",
+   "[D7]Kom vang [F]pa jing deng in"
+  ],
+  [
+   "[Em]Nang sung hinna gam [G]hoi na",
+   "[Bb]Pen itna thu [Am]in",
+   "[D7]Lunvel mun hat [C]vai",
+   "[D]Thu deng tai chang nang khovel [F]kei"
+  ],
+  [
+   "[G]Sung nasa eiho jong [C]jong nung",
+   "[Em]Lhah chungnung [D]Jesu ding thei vah",
+   "[C]Khat na vah [G]le",
+   "[C]Chate hat hat khat tai vah"
+  ]
+ ]
+}

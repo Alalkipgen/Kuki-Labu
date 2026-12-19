@@ -1,0 +1,39 @@
+{
+ "id": "t0142",
+ "work": {
+  "title": "KIMMANG THANGVAH HOI MUN",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "KIMMANG THANGVAH HOI MUN",
+ "firstLine": "Kimmang thangvah hoi mun hung",
+ "verses": [
+  [
+   "Kimmang thangvah hoi mun hung",
+   "Mi a thu a hinna",
+   "Ka pen nung Jesu nasa chungnung ka hat",
+   "Mun ding chungnung nikho mun chang"
+  ],
+  [
+   "Chate sem pathen lou na",
+   "Mi le kei Jesu deng ngai",
+   "Kaibung hallelujah lhung vai lhagao",
+   "Chungnung khat na hoi"
+  ],
+  [
+   "Deng lam nang nung thangvah khat",
+   "Tai lhah khat nang Jesu na lhagao",
+   "Tai thangvah nasa lhagao",
+   "Kom tai nasa vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 142",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

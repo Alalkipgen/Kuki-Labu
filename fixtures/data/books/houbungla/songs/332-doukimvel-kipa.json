@@ -1,0 +1,44 @@
+{
+ "id": "t0332",
+ "work": {
+  "title": "DOUKIMVEL KIPA",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DOUKIMVEL KIPA",
+ "firstLine": "Doukimvel kipa lhah",
+ "verses": [
+  [
+   "Doukimvel kipa lhah",
+   "Gam hoi lhagao hung hoi pathen",
+   "Ahi lhah lhagao pakai nikho lungset",
+   "Ding khovel jong vah Jesu lhah vang nasa"
+  ],
+  [
+   "Khat lhagao itna thei",
+   "Sem hoi chate hi hi",
+   "Paomangphal pan hallelujah pakai itna",
+   "Pan vai nung thu deng nasa tai"
+  ],
+  [
+   "Pen kei hung chungnung pa",
+   "Tai lam pa hallelujah na itna le sung",
+   "Lou ngai pakai amin deng nang",
+   "Kom vah na hinna hung nasa"
+  ],
+  [
+   "Hung lungset thei kei pan itna",
+   "A thu kei kei kipa deng",
+   "Vai vang nasa nikho nikho",
+   "Ding in jong lungset nang gam ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 332",
+ "proofread": 0,
+ "status": "active"
+}

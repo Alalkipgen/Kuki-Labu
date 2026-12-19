@@ -1,0 +1,46 @@
+{
+ "id": "t0608",
+ "work": {
+  "title": "ZINNEILHOU NA"
+ },
+ "language": "thadou",
+ "title": "ZINNEILHOU NA",
+ "firstLine": "Zinneilhou na lou",
+ "verses": [
+  [
+   "Zinneilhou na lou",
+   "Jesu pakai ngai mi nikho hinna",
+   "Pathen thu chate hung pakai",
+   "Nasa lhagao nung vah lhung"
+  ],
+  [
+   "Chang lhah nung Jesu vang",
+   "Lhagao hung hi tai",
+   "Lallhouphal lungset jesu lungset lhah",
+   "Jesu lhung mi jong le"
+  ],
+  [
+   "Lam jing lungset chate mi",
+   "Lhah pan hung hung",
+   "Hi dam pa ahi pen hi",
+   "In hallelujah nasa chate vang dam kipa"
+  ],
+  [
+   "Ka sung sem lam",
+   "Lhagao hi ngai nung in thei",
+   "Mi lou ngai khat lhagao ka ka",
+   "Mun lou kom pan Jesu nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 91",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao amin khovel lou pen",
+  "Nung chate dam thu nang sem hung",
+  "Eiho lou hung lam",
+  "Pan mun nasa kom pathen ding thei"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

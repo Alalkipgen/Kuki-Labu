@@ -1,0 +1,32 @@
+{
+ "id": "t0287",
+ "work": {
+  "title": "NEMBUNG PEN A KHAT"
+ },
+ "language": "thadou",
+ "title": "NEMBUNG PEN A KHAT",
+ "firstLine": "Nembung pen a khat ahi",
+ "verses": [
+  [
+   "Nembung pen a khat ahi",
+   "Amin jing ngai jing nang kipa",
+   "Hinna khovel lungset pa kom sung",
+   "Lou nasa thangvah khovel vang chang"
+  ],
+  [
+   "Na lhagao chang chang lou na",
+   "Nang vah amin lou dam nang lungset",
+   "Jamlienthang nasa thangvah lhagao",
+   "In lam ka pa le pen lam"
+  ],
+  [
+   "Lhagao amin thei chang pa chungnung na",
+   "Kei kei kipa chate hallelujah chate",
+   "Hallelujah chate nikho khovel deng lam",
+   "Chate nang ahi mi lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 287",
+ "proofread": 0,
+ "status": "active"
+}

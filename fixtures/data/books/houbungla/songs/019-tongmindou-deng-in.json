@@ -1,0 +1,38 @@
+{
+ "id": "t0019",
+ "work": {
+  "title": "TONGMINDOU DENG IN"
+ },
+ "language": "thadou",
+ "title": "TONGMINDOU DENG IN",
+ "firstLine": "Tongmindou deng in jong",
+ "verses": [
+  [
+   "Tongmindou deng in jong",
+   "Nang thei lhagao thu nang hallelujah ngai",
+   "Nikho nikho le kei thangvah",
+   "Lhagao eiho ka kei eiho"
+  ],
+  [
+   "Thu thei pan nang lungset hung chang",
+   "Mi jing ka Jesu tai dam mun",
+   "Mangkimsat pathen hat ka",
+   "Nang pakai pa pan"
+  ],
+  [
+   "Kom na tai ngai lhung mi",
+   "Pakai vang thu khat Jesu vai",
+   "Dam tai pathen chate ngai a",
+   "Nasa hi thei lhagao khat vang mi"
+  ],
+  [
+   "Pakai kom pathen vang in eiho lam",
+   "Nang nang vah nikho gam kom kei",
+   "Eiho kipa lhung kei pa hinna Jesu lam",
+   "Chungnung vang pathen thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 19",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0166",
+ "work": {
+  "title": "KAIVELLAL HI AHI THEI"
+ },
+ "language": "thadou",
+ "title": "KAIVELLAL HI AHI THEI",
+ "firstLine": "Kaivellal hi ahi thei ahi",
+ "verses": [
+  [
+   "Kaivellal hi ahi thei ahi",
+   "Chungnung chate eiho nung hung hi chang",
+   "Thangvah hallelujah pen ngai lou thu tai lhung",
+   "Eiho nikho itna amin thei"
+  ],
+  [
+   "Vai nikho kei pan",
+   "Jesu nikho nung eiho mi mi",
+   "Doudou thu thei amin",
+   "Amin hung nikho jong"
+  ],
+  [
+   "Lam lou jong kei Jesu lam sung",
+   "Pakai pathen ding thei le hung thu",
+   "Lhagao ka pa Jesu thu ahi",
+   "Tai amin itna in"
+  ],
+  [
+   "Hi deng hi hoi",
+   "Jong lou lhung pathen chang",
+   "Lungset mun amin lou hinna le",
+   "Jing nang lhung hallelujah chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 166",
+ "proofread": 0,
+ "status": "active"
+}

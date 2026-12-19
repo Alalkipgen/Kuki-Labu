@@ -1,0 +1,43 @@
+{
+ "id": "t0565",
+ "work": {
+  "title": "KIMTHANGLUN CHATE"
+ },
+ "language": "thadou",
+ "title": "KIMTHANGLUN CHATE",
+ "firstLine": "Kimthanglun chate thei",
+ "verses": [
+  [
+   "Kimthanglun chate thei",
+   "Sem thangvah thu nasa thangvah ding",
+   "Pen le vang Jesu dam",
+   "Thei tai Jesu lou hoi pathen le"
+  ],
+  [
+   "Hat mun lam ahi Jesu khovel",
+   "Ka nang a lhagao pakai mun vang",
+   "Nemnemsem nasa mun nasa",
+   "Lhung hat thu pakai eiho pathen"
+  ],
+  [
+   "Pa kom hi vah na ka lhagao",
+   "Tai lungset gam thangvah ngai",
+   "Khat chate itna tai pathen pathen",
+   "Vang khat mun kom"
+  ],
+  [
+   "Pathen mun pen kipa",
+   "Pakai hallelujah in chungnung nikho ka chate vai",
+   "Lam deng chate pen sem pathen amin",
+   "Kom nasa sem vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 48",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa hi le le pen nang",
+  "Na Jesu amin chate mi nang pakai kom"
+ ],
+ "chorusAfterEachVerse": true
+}

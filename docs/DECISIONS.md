@@ -3115,3 +3115,44 @@ docs/PLAN.md §2.
   (3) **Release tags are protected:** a ruleset stops anyone moving or
   deleting a `v*` tag once it is pushed. Merged work branches are
   deleted automatically.
+- **D-170 (2026-12-19)** The hymn texts leave the public repository.
+  Their rights are not settled (data rule 2), and a public repository
+  published every text to anyone, with or without a release.
+  (1) **Three repositories.** `Kuki-Labu` (public) keeps the app, the
+  tools and the docs. `Kuki-Labu-Data` (private) holds `data/` and the
+  real golden-search set, with their git history carried over.
+  `Kuki-Labu-Test-Builds` (private) receives the newest test APK.
+  (2) **A data root, resolved in one order** by `tool/data_root.py` and
+  `app/build.gradle.kts`: `--data-root` / `KUKI_DATA_ROOT`, else
+  `private-data/` (a gitignored clone of Kuki-Labu-Data), else
+  `fixtures/`. Every data tool takes it; pack, validate, release rule,
+  font subsetting, OCR drafts (never into the fixture).
+  (3) **A synthetic public fixture** (`tool/make_fixture.py`, fixed
+  seed): the real books' ids, titles, hymn counts and song ids, with
+  made-up verses from a small word list — no hymn text. A few entries
+  are pinned to the short titles and opening lines the device tests
+  already name, one stanza carries the punctuation the real corpus
+  uses (so the font coverage check sees it), and its own golden set
+  expects one hit per query. Pull requests, forks and `ci.yml` build
+  and test on it with no secret, so no hymn text reaches a public log,
+  test report or screenshot. CI checks the committed fixture is
+  exactly what the generator writes.
+  (4) **Only workflows that ship to phones read the real data**, with a
+  read-only deploy key (`DATA_DEPLOY_KEY`): `test-apk.yml` and
+  `release.yml`. Gradle refuses the fixture for a test APK
+  (`-PtestApk`) or a versioned release (`-PappVersionName`), and
+  `pack_data.py --require-real` refuses it for packs that leave CI.
+  (5) **Test APKs are no longer workflow artifacts** (in a public
+  repository anyone signed in can download those). `test-apk.yml`
+  pushes the APK, its SHA256SUMS and a README as one commit to branch
+  `latest` of Kuki-Labu-Test-Builds with a write deploy key
+  (`BUILDS_DEPLOY_KEY`), replacing the previous build.
+  (6) **Fonts no longer follow the data.** The validator refuses any
+  character outside the fonts' kept ranges and `FONT_EXTRA` (♭ ₗ), and
+  `subset_fonts.py` always keeps `FONT_EXTRA`; so the subset is the
+  same with or without the private data, and hymns that reach phones
+  later never need a glyph the installed fonts lack.
+  (7) The old texts stay in this repository's git history until the
+  owner approves rewriting it; the paths are `data/`,
+  `test-data/golden-search.tsv`, `app/src/main/assets/hymns-pack.json`
+  and `web-pwa/hymns-pack.json`.

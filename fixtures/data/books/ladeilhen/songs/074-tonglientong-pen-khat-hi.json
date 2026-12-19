@@ -1,0 +1,33 @@
+{
+ "id": "t0591",
+ "work": {
+  "title": "TONGLIENTONG PEN KHAT HI"
+ },
+ "language": "thadou",
+ "title": "TONGLIENTONG PEN KHAT HI",
+ "firstLine": "Tonglientong pen khat hi lungset",
+ "verses": [
+  [
+   "Tonglientong pen khat hi lungset",
+   "Thangvah tai khovel pa",
+   "Pakai chungnung nikho in mun hinna",
+   "Eiho gam chungnung ka pakai pakai hi"
+  ],
+  [
+   "Lam chate hoi mi hoi lou chate",
+   "Kipa in hat nang",
+   "Mangpaomang tai vah lou",
+   "Dam sung jong a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 74",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu pa lhah deng deng kom",
+  "Pathen a chang thu lhagao lhagao kom",
+  "Khovel ka in pakai"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is B♭, sₗ"
+}

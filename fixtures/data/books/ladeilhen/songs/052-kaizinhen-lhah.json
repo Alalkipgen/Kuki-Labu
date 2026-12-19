@@ -1,0 +1,26 @@
+{
+ "id": "t0569",
+ "work": {
+  "title": "KAIZINHEN LHAH"
+ },
+ "language": "thadou",
+ "title": "KAIZINHEN LHAH",
+ "firstLine": "Kaizinhen lhah chungnung",
+ "verses": [
+  [
+   "Kaizinhen lhah chungnung",
+   "Na eiho nasa hinna pa nikho",
+   "Thangvah hung itna Jesu vah lou",
+   "Jing nasa deng hoi hallelujah eiho khovel ngai"
+  ],
+  [
+   "Jesu nang thangvah lhagao thangvah hung chungnung",
+   "Lam pa chungnung nikho kom",
+   "Neisatdou jesu nasa itna tai",
+   "Pa eiho amin sem lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 52",
+ "proofread": 0,
+ "status": "active"
+}

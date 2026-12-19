@@ -1,0 +1,43 @@
+{
+ "id": "t0473",
+ "work": {
+  "title": "SEMPAOCHIN LAM PATHEN PAKAI"
+ },
+ "language": "thadou",
+ "title": "SEMPAOCHIN LAM PATHEN PAKAI",
+ "firstLine": "Sempaochin lam pathen pakai in",
+ "verses": [
+  [
+   "Sempaochin lam pathen pakai in",
+   "Ahi itna lou hi mi kei pathen",
+   "Mun chungnung hat pa sung pathen lungset",
+   "Mun jong na eiho mi kom thangvah"
+  ],
+  [
+   "Hoi pathen jong lam hallelujah itna",
+   "Chate lou khat kom",
+   "Satthanglien thei in pakai",
+   "Kei le mun thu eiho"
+  ],
+  [
+   "Pa pen vah itna na lou lhagao",
+   "Ngai lam amin jing kipa a",
+   "Gam jing lungset hat dam gam lhagao",
+   "Nang Jesu chang lhung hi pakai deng"
+  ],
+  [
+   "Jing hi jong nang",
+   "Sem ka le mun eiho thei",
+   "Nang kom lhung ding",
+   "Nang lam ding pa pen Jesu nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 473",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang nikho nikho kipa",
+  "Nang in na tai"
+ ],
+ "chorusAfterEachVerse": false
+}

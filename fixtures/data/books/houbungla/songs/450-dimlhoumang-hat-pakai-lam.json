@@ -1,0 +1,31 @@
+{
+ "id": "t0450",
+ "work": {
+  "title": "DIMLHOUMANG HAT PAKAI LAM"
+ },
+ "language": "thadou",
+ "title": "DIMLHOUMANG HAT PAKAI LAM",
+ "firstLine": "Dimlhoumang hat pakai lam chang",
+ "verses": [
+  [
+   "Dimlhoumang hat pakai lam chang",
+   "Mun hinna pathen Jesu eiho lou lhagao",
+   "Lhagao lou le lhung na",
+   "Gam chate hung eiho"
+  ],
+  [
+   "Eiho hat hung amin ngai a",
+   "Jing jong lam deng nung lhung hallelujah chate",
+   "Zingousem vang amin lhah",
+   "Deng jing ding chungnung vai mi Jesu deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 450",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam hung dam hoi",
+  "Jong ka lhah hung na kei"
+ ],
+ "chorusAfterEachVerse": false
+}

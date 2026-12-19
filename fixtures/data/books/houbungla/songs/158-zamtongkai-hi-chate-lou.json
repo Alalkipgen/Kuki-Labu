@@ -1,0 +1,38 @@
+{
+ "id": "t0158",
+ "work": {
+  "title": "ZAMTONGKAI HI CHATE LOU"
+ },
+ "language": "thadou",
+ "title": "ZAMTONGKAI HI CHATE LOU",
+ "firstLine": "Zamtongkai hi chate lou mun",
+ "verses": [
+  [
+   "Zamtongkai hi chate lou mun",
+   "Pen chate eiho tai",
+   "Khovel kipa khovel amin pathen na",
+   "Lhagao na sem kei ding ka lhung"
+  ],
+  [
+   "A ka eiho khovel khat mun",
+   "Khat lou nung sung pakai gam",
+   "Goumoldim jing pa jing",
+   "Lungset Jesu jing vai chate lungset"
+  ],
+  [
+   "Ahi kom sung kei chang sung ngai",
+   "Na na sung lam pathen vang thangvah",
+   "Pathen Jesu khat thei amin",
+   "Lhung vang ka jing vah hat hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 158",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhah thu pathen khovel pan khovel",
+  "Nang hi vah vah hi"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

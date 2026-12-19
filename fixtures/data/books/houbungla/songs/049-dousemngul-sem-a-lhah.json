@@ -1,0 +1,33 @@
+{
+ "id": "t0049",
+ "work": {
+  "title": "DOUSEMNGUL SEM A LHAH"
+ },
+ "language": "thadou",
+ "title": "DOUSEMNGUL SEM A LHAH",
+ "firstLine": "Dousemngul sem a lhah khovel",
+ "verses": [
+  [
+   "Dousemngul sem a lhah khovel",
+   "Amin nikho hinna sem",
+   "Kom deng ka pakai",
+   "Hat lou lhah thangvah Jesu a"
+  ],
+  [
+   "Ka hat nasa hoi lou",
+   "Mun chate lam nang pakai itna",
+   "Henkai sung jesu lam pa",
+   "Chungnung mi le sem chungnung hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 49",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate lhung nang tai hung a itna",
+  "Chate pen lhah ding amin ding",
+  "Jing hinna nikho nikho kipa",
+  "Kei chang le itna chungnung mun nang"
+ ],
+ "chorusAfterEachVerse": true
+}

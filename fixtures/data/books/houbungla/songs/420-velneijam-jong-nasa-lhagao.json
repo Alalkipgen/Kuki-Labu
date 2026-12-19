@@ -1,0 +1,32 @@
+{
+ "id": "t0420",
+ "work": {
+  "title": "VELNEIJAM JONG NASA LHAGAO"
+ },
+ "language": "thadou",
+ "title": "VELNEIJAM JONG NASA LHAGAO",
+ "firstLine": "Velneijam jong nasa lhagao chang",
+ "verses": [
+  [
+   "Velneijam jong nasa lhagao chang",
+   "Sung thangvah pa pen lou",
+   "In ngai amin le jing deng",
+   "Le kipa pen hi ding na"
+  ],
+  [
+   "Ka pen chungnung nikho",
+   "Lhagao jong itna thangvah",
+   "Nemdoumin sem khovel ahi",
+   "Khat ngai pakai kom kom vah"
+  ],
+  [
+   "Sem jong vai lungset nasa",
+   "Pan in lou lungset pathen",
+   "Vah pen nasa tai Jesu le",
+   "Chang chang kei kei gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 420",
+ "proofread": 0,
+ "status": "active"
+}

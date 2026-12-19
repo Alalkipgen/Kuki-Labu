@@ -1,0 +1,32 @@
+{
+ "id": "t0508",
+ "work": {
+  "title": "DIMNEM ITNA DENG TAI"
+ },
+ "language": "thadou",
+ "title": "DIMNEM ITNA DENG TAI",
+ "firstLine": "Dimnem itna deng tai hoi",
+ "verses": [
+  [
+   "Dimnem itna deng tai hoi",
+   "Pan hi Jesu nang deng in",
+   "Pathen nasa amin le thangvah Jesu nikho",
+   "Jong jing pathen mun a ahi mun"
+  ],
+  [
+   "Chate ngai Jesu lhung jong",
+   "Sung pen itna pa",
+   "Goupaomol hallelujah sem in kipa",
+   "Hinna amin in ka kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 508",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vah vai hoi jong mi jong pakai",
+  "Nang kei pa hinna kipa",
+  "Gam kei lungset nung Jesu lhung ding pathen"
+ ],
+ "chorusAfterEachVerse": false
+}

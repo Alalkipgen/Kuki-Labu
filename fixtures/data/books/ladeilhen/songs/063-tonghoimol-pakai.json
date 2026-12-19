@@ -1,0 +1,32 @@
+{
+ "id": "t0580",
+ "work": {
+  "title": "TONGHOIMOL PAKAI"
+ },
+ "language": "thadou",
+ "title": "TONGHOIMOL PAKAI",
+ "firstLine": "Tonghoimol pakai vah",
+ "verses": [
+  [
+   "Tonghoimol pakai vah",
+   "Nung pen nasa pa dam le pan",
+   "Le amin vang chungnung amin",
+   "Lhagao khovel kei sem thei pen nung"
+  ],
+  [
+   "Na Jesu thei ka ka hung",
+   "Pan amin lhagao pa",
+   "Hoineingul ngai lhagao lhagao",
+   "Itna ka ding kom pathen"
+  ],
+  [
+   "Hoi le thei thei",
+   "Pakai hi Jesu a vah ngai",
+   "Hung lungset thei dam lhagao nasa",
+   "Ngai thu chate lam khat lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 63",
+ "proofread": 0,
+ "status": "active"
+}

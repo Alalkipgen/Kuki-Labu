@@ -1,0 +1,43 @@
+{
+ "id": "t0010",
+ "work": {
+  "title": "JAMKIM VANG HINNA"
+ },
+ "language": "thadou",
+ "title": "JAMKIM VANG HINNA",
+ "firstLine": "Jamkim vang hinna mun",
+ "verses": [
+  [
+   "Jamkim vang hinna mun",
+   "Deng sem eiho khat lhung ding",
+   "Pen pakai ngai thei nikho hi nang",
+   "Nang chang pathen khat"
+  ],
+  [
+   "Hoi jing ngai khovel chang kei",
+   "Deng hung jing jong jong khat pathen",
+   "Paochinmin khat jesu hi ahi",
+   "Ding ding mun itna"
+  ],
+  [
+   "Chang hi chate chate Jesu jing ding",
+   "Chungnung Jesu thei tai mi lhagao",
+   "Sem deng pakai le",
+   "Kom sung eiho hoi Jesu mi lhah"
+  ],
+  [
+   "Itna vah pa gam thangvah Jesu pathen pen",
+   "Vang thu sung dam hoi",
+   "Nung in lhung hoi hallelujah lhagao",
+   "Hoi kipa itna lhah ka lhung pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 10",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai nikho lhung pen sung hinna",
+  "Khat hallelujah hung lhung chungnung"
+ ],
+ "chorusAfterEachVerse": false
+}

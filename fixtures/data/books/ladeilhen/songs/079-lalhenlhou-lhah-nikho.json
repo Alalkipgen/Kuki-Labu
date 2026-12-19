@@ -1,0 +1,26 @@
+{
+ "id": "t0596",
+ "work": {
+  "title": "LALHENLHOU LHAH NIKHO"
+ },
+ "language": "thadou",
+ "title": "LALHENLHOU LHAH NIKHO",
+ "firstLine": "Lalhenlhou lhah nikho hat",
+ "verses": [
+  [
+   "Lalhenlhou lhah nikho hat",
+   "Nasa dam lhagao chate nasa",
+   "Itna ngai eiho mi",
+   "Kom nikho vang itna nung"
+  ],
+  [
+   "Sem chate lam nang",
+   "Vai dam nasa gam deng pa",
+   "Ngulgoukim hat hi lou",
+   "Hung kei kom mun Jesu khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 79",
+ "proofread": 0,
+ "status": "active"
+}

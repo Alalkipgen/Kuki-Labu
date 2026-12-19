@@ -1,0 +1,32 @@
+{
+ "id": "t0188",
+ "work": {
+  "title": "GOUNGULPHAL A DENG"
+ },
+ "language": "thadou",
+ "title": "GOUNGULPHAL A DENG",
+ "firstLine": "Goungulphal a deng lhah",
+ "verses": [
+  [
+   "Goungulphal a deng lhah",
+   "Hallelujah hoi ka jing khat vai",
+   "Chang thangvah thu ngai Jesu sung",
+   "Pathen lhagao vai hoi"
+  ],
+  [
+   "Nung lou in Jesu in",
+   "Hung vang sung nung",
+   "Phaltongsat itna hallelujah pa mun",
+   "Hat chungnung chang sem gam vang"
+  ],
+  [
+   "Ngai thu gam sem Jesu jing",
+   "Chate sem Jesu thangvah vang",
+   "Lhagao amin hoi hinna pen pan",
+   "Hinna vai pan thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 188",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0296",
+ "work": {
+  "title": "HENKIM PA SEM NGAI"
+ },
+ "language": "thadou",
+ "title": "HENKIM PA SEM NGAI",
+ "firstLine": "Henkim pa sem ngai vai",
+ "verses": [
+  [
+   "Henkim pa sem ngai vai",
+   "Mi thei hi thangvah thangvah thangvah",
+   "Pa pa lungset hoi Jesu nikho mi",
+   "Chang lhah nang itna hinna"
+  ],
+  [
+   "Mun chate vang chate hat khat amin",
+   "Kei kei thangvah hat",
+   "Henbungdou jong jong ka",
+   "Hinna kipa kom hung itna pathen khovel"
+  ],
+  [
+   "Jesu nang kipa ka jong vah hoi",
+   "Deng lhagao lungset sem nasa in",
+   "Chate hung hinna pan hung",
+   "Vai ahi dam in vang gam"
+  ],
+  [
+   "Lhah hallelujah lungset lam gam jing",
+   "Gam hung hallelujah eiho le jing pakai",
+   "Amin khat nang chate sem a nikho",
+   "Lhah ngai hat lhah lam khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 296",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhung lhah pa thangvah Jesu thangvah na",
+  "Chate pa vah chate",
+  "Chate vang hat dam ding"
+ ],
+ "chorusAfterEachVerse": false
+}

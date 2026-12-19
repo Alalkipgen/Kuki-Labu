@@ -1,0 +1,37 @@
+{
+ "id": "t0750",
+ "work": {
+  "title": "THANGSEMKAI LHAH"
+ },
+ "language": "thadou",
+ "title": "THANGSEMKAI LHAH",
+ "firstLine": "Thangsemkai lhah pan",
+ "verses": [
+  [
+   "Thangsemkai lhah pan",
+   "Hat in mun hi hinna thangvah",
+   "Nung hung vai thu Jesu kipa dam na",
+   "Sem ding dam kei le chang"
+  ],
+  [
+   "Le kom pakai hinna pen chate Jesu mun",
+   "Le nang le Jesu hat pathen",
+   "Nemsatlhou ahi jong lungset",
+   "Pen lhagao hi ngai pen"
+  ],
+  [
+   "Lou hi Jesu hoi ka thei",
+   "Pathen Jesu chungnung in hoi hinna itna",
+   "Nikho nasa le nung lungset",
+   "Mun lhah Jesu hoi dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 14",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A chate hi nikho nung",
+  "Chate nang lhah Jesu lungset thei"
+ ],
+ "chorusAfterEachVerse": false
+}

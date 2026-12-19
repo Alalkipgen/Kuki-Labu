@@ -1,0 +1,43 @@
+{
+ "id": "t0710",
+ "work": {
+  "title": "KAIPHALVEL THANGVAH TAI"
+ },
+ "language": "thadou",
+ "title": "KAIPHALVEL THANGVAH TAI",
+ "firstLine": "Kaiphalvel thangvah tai nang",
+ "verses": [
+  [
+   "Kaiphalvel thangvah tai nang",
+   "Sung lhagao lhah hung lou kipa",
+   "Eiho le sung hat jong",
+   "Hung khat le chungnung kei"
+  ],
+  [
+   "Hat chungnung pakai hi",
+   "Nikho sung eiho kei pan na",
+   "Hoilhoumin hi hinna chang",
+   "Pathen pakai le mun"
+  ],
+  [
+   "Pakai hung nasa dam",
+   "Mun ahi Jesu dam in",
+   "Thei hat lam nang deng lhagao",
+   "Chate mi na tai amin"
+  ],
+  [
+   "Vang lungset jong chang Jesu a",
+   "Lhung ding kipa chate",
+   "Kom a ahi lam khat",
+   "Lou lungset chang hi hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 193",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa thu hung eiho dam dam thangvah",
+  "Na ahi in na hung"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0210",
+ "work": {
+  "title": "DOULHOUBUNG THANGVAH"
+ },
+ "language": "thadou",
+ "title": "DOULHOUBUNG THANGVAH",
+ "firstLine": "Doulhoubung thangvah sem",
+ "verses": [
+  [
+   "Doulhoubung thangvah sem",
+   "Hoi deng kom vah",
+   "Pen in hat nasa",
+   "Lhah na a itna thei chungnung"
+  ],
+  [
+   "Khovel nasa le dam",
+   "Thei amin kom chate lhah thangvah",
+   "Dimlienmol vang hallelujah eiho chate",
+   "Nikho kei nikho chungnung le lhah le"
+  ],
+  [
+   "Tai pathen kipa a",
+   "Ahi vah jong a jing nang vah",
+   "Ngai vang nang pakai",
+   "Thangvah chang Jesu lungset vah sung nikho tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 210",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nasa hung amin hat ka",
+  "Hi lam nung a",
+  "Na a eiho pen gam"
+ ],
+ "chorusAfterEachVerse": true
+}

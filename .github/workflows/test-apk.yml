@@ -1,13 +1,19 @@
 name: Test APK
-# A phone-installable build for checking changes (docs/DECISIONS.md D-50, D-51).
+# A phone-installable build for checking changes (docs/DECISIONS.md D-50,
+# D-51, D-170).
 #
 # - The RELEASE build type (minified, like a real release, so the APK stays
 #   small), signed with a separate TEST key from the TEST_* secrets. The
 #   production key and its secrets are never read here.
-# - Hymns: every book in data/ — the real texts, like a debug build (owner
-#   decision D-51). The texts are already public in this repository; their
-#   rights are still unsettled, so test APKs are for checking only, not
-#   for handing out. Release builds stay settled-only.
+# - Hymns: every book of the real hymn data, checked out from the private
+#   Kuki-Labu-Data repository with a read-only deploy key
+#   (DATA_DEPLOY_KEY). Their rights are still unsettled, so test APKs are
+#   for checking only, not for handing out. Release builds stay
+#   settled-only.
+# - The APK is NOT a workflow artifact (anyone signed in to GitHub can
+#   download those from a public repository). It is pushed to the private
+#   Kuki-Labu-Test-Builds repository, branch "latest", with a write
+#   deploy key (BUILDS_DEPLOY_KEY); only the newest build is kept.
 # - Every test APK is signed with the same test key, so a newer test APK
 #   installs over an older one and keeps favourites and settings.
 # - A test-signed install CANNOT be updated by a production release (the
@@ -16,7 +22,7 @@ name: Test APK
 #
 # The Test Release Build workflow stays disabled, and release.yml is not
 # involved. Run it from Actions → Test APK → Run workflow (any branch);
-# every push to main also builds one. The APK is kept for 7 days.
+# every push to main also builds one.
 on:
   workflow_dispatch:
   push:
@@ -42,6 +48,24 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Deploy keys are set
+        env:
+          DATA_DEPLOY_KEY: ${{ secrets.DATA_DEPLOY_KEY }}
+          BUILDS_DEPLOY_KEY: ${{ secrets.BUILDS_DEPLOY_KEY }}
+        run: |
+          for name in DATA_DEPLOY_KEY BUILDS_DEPLOY_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is not set (docs/DATA.md)."
+              exit 1
+            fi
+          done
+      # The real hymns, read-only, into private-data/ (the build's data root).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Alalkipgen/Kuki-Labu-Data
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
+          path: private-data
+          persist-credentials: false
       - name: Decode test keystore
         env:
           TEST_KEYSTORE_B64: ${{ secrets.TEST_KEYSTORE_B64 }}
@@ -57,7 +81,7 @@ jobs:
           done
           printf '%s' "$TEST_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/test.jks"
           test -s "$RUNNER_TEMP/test.jks"
-      - name: Build test APK (release build type, test key, all books)
+      - name: Build test APK (release build type, test key, every real book)
         env:
           TEST_KEYSTORE_PATH: ${{ runner.temp }}/test.jks
           TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
@@ -67,7 +91,7 @@ jobs:
       - name: Remove the decoded keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/test.jks"
-      # Every book in data/ must be inside, with all of its hymns.
+      # Every book of the real data must be inside, with all of its hymns.
       - name: Check the hymns inside the APK
         run: |
           shopt -s nullglob
@@ -80,11 +104,13 @@ jobs:
           import json, sys, zipfile
           from pathlib import Path
           pack = json.loads(zipfile.ZipFile(sys.argv[1]).read("assets/hymns-pack.json"))
-          manifest = json.loads(Path("data/manifest.json").read_text(encoding="utf-8"))
+          manifest = json.loads(Path("private-data/data/manifest.json").read_text(encoding="utf-8"))
+          if manifest.get("fixture"):
+              sys.exit("::error::private-data/ holds the synthetic fixture, not the real hymns.")
           want = [b["id"] for b in manifest["books"]]
           got = [b["id"] for b in pack["books"]]
           if got != want:
-              sys.exit(f"::error::Books in the APK {got}, expected every book in data/ {want}")
+              sys.exit(f"::error::Books in the APK {got}, expected every book of the data {want}")
           entries = sum(len(b["entries"]) for b in pack["books"])
           if not pack["songs"] or entries == 0:
               sys.exit("::error::The test APK has no hymns.")
@@ -122,20 +148,46 @@ jobs:
           cp "$apk" "$RUNNER_TEMP/out/kuki-labu-$version.apk"
           echo "APK_FILE=kuki-labu-$version.apk" >> "$GITHUB_ENV"
           echo "Signer OK (test key): $actual"
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        with:
-          name: kuki-labu-test-apk-${{ github.run_number }}
-          path: ${{ runner.temp }}/out/${{ env.APK_FILE }}
-          if-no-files-found: error
-          retention-days: 7
+      # Deliver to the private builds repository: one commit on "latest",
+      # replaced by every run, so only the newest test APK is kept.
+      - name: Push the APK to Kuki-Labu-Test-Builds (private)
+        env:
+          BUILDS_DEPLOY_KEY: ${{ secrets.BUILDS_DEPLOY_KEY }}
+        run: |
+          key="$RUNNER_TEMP/builds_key"
+          printf '%s\n' "$BUILDS_DEPLOY_KEY" > "$key"
+          chmod 600 "$key"
+          trap 'rm -f "$key"' EXIT
+          out="$RUNNER_TEMP/out"
+          sha256sum "$out/$APK_FILE" | sed "s|  .*/|  |" > "$out/SHA256SUMS.txt"
+          cat > "$out/README.md" <<EOF
+          # Kuki-Labu test APK
+
+          **$APK_FILE** — built from [\`${GITHUB_SHA:0:7}\`](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)
+          (run [#$GITHUB_RUN_NUMBER](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)).
+
+          Open the APK above → *Download raw file*, then open it on the phone.
+
+          - Signed with the **test key**: a newer test APK installs over this one.
+          - A production install and a test install cannot update each other — **uninstall first** when switching.
+          - Hymns: every book of the real data. Their rights are still unsettled — for checking only, please do not share the APK.
+          EOF
+          cd "$out"
+          git init -q -b latest
+          git -c user.name="Kuki-Labu CI" -c user.email="actions@users.noreply.github.com" add .
+          git -c user.name="Kuki-Labu CI" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "Test APK $APK_FILE from ${GITHUB_SHA:0:7}"
+          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/github_known_hosts" \
+            git push -q --force git@github.com:Alalkipgen/Kuki-Labu-Test-Builds.git latest
       - name: How to install
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<EOF
           ## Test APK: $APK_FILE
 
-          Download **kuki-labu-test-apk-$GITHUB_RUN_NUMBER** under *Artifacts* below (kept 7 days), unzip it and open the APK on the phone.
+          Pushed to the private repository **Alalkipgen/Kuki-Labu-Test-Builds**, branch \`latest\`:
+          https://github.com/Alalkipgen/Kuki-Labu-Test-Builds/blob/latest/$APK_FILE (sign in, then *Download raw file*).
 
           - Signed with the **test key**: a newer test APK installs over this one.
           - A production (release) install cannot be updated by a test APK, and a test install cannot be updated by a production release — **uninstall first** when switching.
-          - Hymns: every book in data/ (the real texts). Their rights are still unsettled — for checking only, please do not share the APK.
+          - Hymns: every book of the real data. Their rights are still unsettled — for checking only, please do not share the APK.
           EOF

@@ -1,0 +1,31 @@
+{
+ "id": "t0592",
+ "work": {
+  "title": "HOIMOLPHAL AHI NANG NASA"
+ },
+ "language": "thadou",
+ "title": "HOIMOLPHAL AHI NANG NASA",
+ "firstLine": "Hoimolphal ahi nang nasa lhung",
+ "verses": [
+  [
+   "Hoimolphal ahi nang nasa lhung",
+   "Amin ngai a sem",
+   "Pakai nikho amin itna",
+   "Kipa lhah amin na"
+  ],
+  [
+   "Mun itna ahi chungnung nasa",
+   "Itna hat ahi eiho lhung hallelujah pen deng",
+   "Lhouminphal amin pen lungset",
+   "Pathen thei lhung mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 75",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan ka hinna gam",
+  "Vang nang hat nasa lou hung"
+ ],
+ "chorusAfterEachVerse": true
+}

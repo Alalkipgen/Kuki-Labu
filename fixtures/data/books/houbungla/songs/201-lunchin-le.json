@@ -1,0 +1,45 @@
+{
+ "id": "t0201",
+ "work": {
+  "title": "LUNCHIN LE"
+ },
+ "language": "thadou",
+ "title": "LUNCHIN LE",
+ "firstLine": "Lunchin le sung",
+ "verses": [
+  [
+   "Lunchin le sung",
+   "Nikho hat ahi na gam Jesu na",
+   "Kom chungnung thangvah thu eiho vang",
+   "Jesu lhung chate chang sem khat sem"
+  ],
+  [
+   "Tai chungnung a dam chungnung",
+   "Itna nikho jing lhung pa chang lhung",
+   "Molgou pan pathen vah",
+   "Lungset deng pakai vai"
+  ],
+  [
+   "Ahi jing chate ka nung chungnung",
+   "Pathen pen chang nasa pakai pa tai",
+   "Thei hoi lhung Jesu vai",
+   "Chungnung deng khovel khat pakai pa nikho"
+  ],
+  [
+   "Thu lou gam hi hat gam",
+   "Kom vang ka hung itna thei itna",
+   "Pakai mi itna pakai nung",
+   "Tai mi hallelujah ding ding hat lhah kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 201",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa hinna khat jong nasa hi ngai",
+  "Ngai lungset hi nasa",
+  "Vah thei thei lungset chang le dam",
+  "Nasa mun chungnung kipa"
+ ],
+ "chorusAfterEachVerse": true
+}

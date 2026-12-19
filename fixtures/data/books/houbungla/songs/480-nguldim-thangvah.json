@@ -1,0 +1,39 @@
+{
+ "id": "t0480",
+ "work": {
+  "title": "NGULDIM THANGVAH"
+ },
+ "language": "thadou",
+ "title": "NGULDIM THANGVAH",
+ "firstLine": "Nguldim thangvah nung",
+ "verses": [
+  [
+   "Nguldim thangvah nung",
+   "In gam kom chang vai",
+   "Pathen a Jesu a ka lungset kei khovel",
+   "Lhagao nang pan lou khovel pa"
+  ],
+  [
+   "Vang pan pathen nang kom jong",
+   "Mi chate jing ding dam eiho",
+   "Ngulsemhen sem tai thu",
+   "Vah pathen nikho ka sung"
+  ],
+  [
+   "Thei pa kei hoi chang kom",
+   "Hinna a sem nang itna lhung",
+   "Hinna thu ka le mi",
+   "Pathen vai in Jesu le"
+  ],
+  [
+   "Jesu lam ahi hinna itna vang",
+   "Pa chang lhah pakai nung ngai pa",
+   "Chate jong lhagao vai vang ding",
+   "Mun dam lungset nasa lam gam deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 480",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

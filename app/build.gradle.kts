@@ -26,8 +26,8 @@ fun signingValue(propKey: String, envKey: String): String? =
 // release build type signed with the separate TEST key (environment
 // variables TEST_KEYSTORE_PATH, TEST_KEYSTORE_PASSWORD, TEST_KEY_ALIAS,
 // TEST_KEY_PASSWORD) instead of the production key, adds "-test[.N]" to
-// the version name (N from -PtestBuildNumber) and packs every book in
-// data/, like a debug build. Only .github/workflows/test-apk.yml sets
+// the version name (N from -PtestBuildNumber) and packs every book of
+// the real hymn data, like a debug build. Only .github/workflows/test-apk.yml sets
 // it; without it nothing changes and release builds stay settled-only.
 val testApk: Boolean = providers.gradleProperty("testApk").orNull.toBoolean()
 val testBuildNumber: String? = providers.gradleProperty("testBuildNumber").orNull?.also {
@@ -45,6 +45,33 @@ val appVersionCode: Int = run {
         ?: throw GradleException("appVersionName '$appVersionName' is not MAJOR.MINOR.PATCH")
     val (major, minor, patch) = m.destructured
     maxOf(1, major.toInt() * 10000 + minor.toInt() * 100 + patch.toInt())
+}
+
+// Hymn data root (docs/DATA.md; the same order as tool/data_root.py): the
+// directory holding data/ and test-data/golden-search.tsv. KUKI_DATA_ROOT,
+// else private-data/ (a clone of the private Kuki-Labu-Data repository),
+// else fixtures/ - the synthetic public corpus every pull request uses.
+val hymnDataRoot: File = run {
+    fun hasData(dir: File) = File(dir, "data/manifest.json").isFile
+    val explicit = providers.environmentVariable("KUKI_DATA_ROOT").orNull?.takeIf { it.isNotBlank() }
+    val private = rootProject.file("private-data")
+    when {
+        explicit != null -> File(explicit).absoluteFile.also {
+            if (!hasData(it)) throw GradleException("KUKI_DATA_ROOT $it has no data/manifest.json")
+        }
+        hasData(private) -> private
+        else -> rootProject.file("fixtures")
+    }
+}
+val hymnDataIsFixture: Boolean =
+    (groovy.json.JsonSlurper().parse(File(hymnDataRoot, "data/manifest.json")) as Map<*, *>)["fixture"] == true
+// What leaves CI for phones - a published release or a test APK - carries
+// the real hymns, never the synthetic fixture.
+if (hymnDataIsFixture && (testApk || providers.gradleProperty("appVersionName").isPresent)) {
+    throw GradleException(
+        "This build needs the real hymn data: clone Kuki-Labu-Data into private-data/ or set KUKI_DATA_ROOT " +
+            "(found only the synthetic fixture at $hymnDataRoot).",
+    )
 }
 
 android {
@@ -113,14 +140,16 @@ android {
         compose = true
     }
 
-    // Instrumented tests read two committed inputs as test-APK assets:
-    // the exported Room schemas (MigrationTestHelper loads
-    // <db-class>/<version>.json) and test-data/golden-search.tsv (the
-    // on-device FTS test runs the same golden set as the JVM harness).
+    // Instrumented tests read committed inputs as test-APK assets: the
+    // exported Room schemas (MigrationTestHelper loads
+    // <db-class>/<version>.json), test-data/ and the data root's
+    // golden-search.tsv (the on-device FTS test runs the same golden set
+    // as the JVM harness, against the same corpus).
     sourceSets {
         getByName("androidTest").assets.srcDirs(
             "$projectDir/schemas",
             rootProject.file("test-data").absolutePath,
+            File(hymnDataRoot, "test-data").absolutePath,
         )
     }
 
@@ -217,6 +246,8 @@ abstract class PackHymnsTask : DefaultTask() {
                 buildList {
                     add("python3")
                     add(script.absolutePath)
+                    add("--data-root")
+                    add(dataDir.get().asFile.parentFile.absolutePath)
                     if (releaseMode.get()) add("--release")
                     add("--output")
                     add(File(outDir, "hymns-pack.json").absolutePath)
@@ -235,10 +266,11 @@ androidComponents {
         val packTask = tasks.register<PackHymnsTask>("pack${name}Hymns") {
             group = "build"
             description = "Validate data/ and pack the ${variant.name} hymn pack."
-            dataDir.set(rootProject.layout.projectDirectory.dir("data"))
+            dataDir.set(File(hymnDataRoot, "data"))
             scripts.from(
                 rootProject.file("tool/pack_data.py"),
                 rootProject.file("tool/validate_data.py"),
+                rootProject.file("tool/data_root.py"),
             )
             releaseMode.set(variant.buildType == "release" && !testApk)
             outputDir.set(layout.buildDirectory.dir("generated/hymnpack/${variant.name}"))
@@ -248,10 +280,14 @@ androidComponents {
     }
 }
 
-// JVM tests (GoldenSearchTest) read the dev pack, whichever variant they run for.
+// JVM tests (GoldenSearchTest) read the dev pack, whichever variant they
+// run for, and the golden set of the same data root.
 tasks.withType<Test>().configureEach {
     dependsOn("packDebugHymns")
     val devPack = layout.buildDirectory.file("generated/hymnpack/debug/hymns-pack.json")
     inputs.file(devPack).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("kukilabu.devPack", devPack.get().asFile.absolutePath)
+    val golden = File(hymnDataRoot, "test-data/golden-search.tsv")
+    inputs.file(golden).withPathSensitivity(PathSensitivity.NONE)
+    systemProperty("kukilabu.goldenSearch", golden.absolutePath)
 }

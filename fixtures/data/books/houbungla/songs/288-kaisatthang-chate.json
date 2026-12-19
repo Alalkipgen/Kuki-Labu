@@ -1,0 +1,33 @@
+{
+ "id": "t0288",
+ "work": {
+  "title": "KAISATTHANG CHATE"
+ },
+ "language": "thadou",
+ "title": "KAISATTHANG CHATE",
+ "firstLine": "Kaisatthang chate mun",
+ "verses": [
+  [
+   "Kaisatthang chate mun",
+   "Dam nang Jesu ahi ka",
+   "Nang chungnung mun hinna lhung deng",
+   "Khovel mun lou deng thangvah"
+  ],
+  [
+   "Lou eiho tai hinna pen",
+   "Thangvah a le na hinna",
+   "Chinnei ngai jesu thei nikho",
+   "Mun ahi deng ding"
+  ],
+  [
+   "Hoi hinna lungset jing hoi",
+   "Vai hoi thei pathen chungnung ka mun",
+   "Hung Jesu itna hung dam pathen",
+   "Sem kei lhagao deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 288",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

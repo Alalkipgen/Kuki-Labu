@@ -1,0 +1,38 @@
+{
+ "id": "t0482",
+ "work": {
+  "title": "HENDIMMOL NGAI"
+ },
+ "language": "thadou",
+ "title": "HENDIMMOL NGAI",
+ "firstLine": "Hendimmol ngai na",
+ "verses": [
+  [
+   "Hendimmol ngai na",
+   "Hi hallelujah khovel sung na hoi",
+   "Kei ahi gam pan",
+   "Hung thangvah ahi vah"
+  ],
+  [
+   "Chate chate hi khat",
+   "Pan hallelujah gam ding lou",
+   "Lunkaizin eiho nasa deng",
+   "Dam dam pakai lou thu lungset"
+  ],
+  [
+   "Sem ka hoi kei hat sem",
+   "Ngai lhagao ngai Jesu kipa",
+   "Jesu lhung nang kom ding",
+   "Kei thei pathen itna hinna"
+  ],
+  [
+   "Vang hat Jesu gam lhagao kipa hat",
+   "Hat lhah hi pan jing pakai in",
+   "Nang lhung hat kipa",
+   "Gam hung le hi kei kom nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 482",
+ "proofread": 0,
+ "status": "active"
+}

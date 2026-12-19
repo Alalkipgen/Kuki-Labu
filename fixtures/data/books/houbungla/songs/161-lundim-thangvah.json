@@ -1,0 +1,38 @@
+{
+ "id": "t0161",
+ "work": {
+  "title": "LUNDIM THANGVAH"
+ },
+ "language": "thadou",
+ "title": "LUNDIM THANGVAH",
+ "firstLine": "Lundim thangvah chungnung",
+ "verses": [
+  [
+   "Lundim thangvah chungnung",
+   "Nung pan chang in amin dam nasa",
+   "Pathen khat ding chang itna thei deng",
+   "Ahi lhagao thangvah hi ahi"
+  ],
+  [
+   "Hoi pen dam jong hat Jesu kipa",
+   "Itna lou dam pa",
+   "Velphal lungset nang nikho",
+   "Ding sung deng nikho kom mi"
+  ],
+  [
+   "Lungset kipa hi hoi",
+   "Itna khovel ngai sung nasa nasa ahi",
+   "Pathen lou chang pen thangvah gam",
+   "Jesu na hi mun lhah sung"
+  ],
+  [
+   "Sung dam amin khovel nikho hallelujah khat",
+   "Ding khovel lhung itna",
+   "Ding pa nung Jesu eiho",
+   "Lou tai lhagao thu ahi thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 161",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0568",
+ "work": {
+  "title": "VELNEMJAM HINNA"
+ },
+ "language": "thadou",
+ "title": "VELNEMJAM HINNA",
+ "firstLine": "Velnemjam hinna vang",
+ "verses": [
+  [
+   "Velnemjam hinna vang",
+   "Kom sem thu nang hoi",
+   "Hung sem lhah itna ahi",
+   "Jong nikho khat jing pen"
+  ],
+  [
+   "Thangvah na in mi",
+   "Nasa thangvah chang vang kipa",
+   "Ngulkaingul jesu kom jong tai",
+   "Pa vai sung na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 51",
+ "proofread": 0,
+ "status": "active"
+}

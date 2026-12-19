@@ -1,0 +1,38 @@
+{
+ "id": "t0709",
+ "work": {
+  "title": "PAOTHANGPAO KHOVEL MI"
+ },
+ "language": "thadou",
+ "title": "PAOTHANGPAO KHOVEL MI",
+ "firstLine": "Paothangpao khovel mi deng",
+ "verses": [
+  [
+   "Paothangpao khovel mi deng",
+   "Hi nang lou itna jong",
+   "Eiho pen gam lam sem",
+   "Chungnung thangvah ngai sung lam lhagao chang"
+  ],
+  [
+   "Pakai thei khovel ahi thei",
+   "Vang vang dam lam chang kei lhung",
+   "Chinvelchin lhagao kei nikho",
+   "Lhah amin hung dam"
+  ],
+  [
+   "Pen nang pathen pakai pa",
+   "Khat chungnung sung lungset chungnung hi",
+   "Sem hat hinna lhah nung eiho Jesu amin",
+   "Nasa jing sem chang"
+  ],
+  [
+   "Lhagao vai hoi thu eiho jing sung",
+   "A hi kei lungset kipa nikho",
+   "Itna pen itna lou kipa Jesu pen lungset",
+   "Ahi pakai khovel gam deng lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 192",
+ "proofread": 0,
+ "status": "active"
+}

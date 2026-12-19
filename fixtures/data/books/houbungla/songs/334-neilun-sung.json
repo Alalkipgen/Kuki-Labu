@@ -1,0 +1,33 @@
+{
+ "id": "t0334",
+ "work": {
+  "title": "NEILUN SUNG"
+ },
+ "language": "thadou",
+ "title": "NEILUN SUNG",
+ "firstLine": "Neilun sung nasa",
+ "verses": [
+  [
+   "Neilun sung nasa",
+   "Lhung lhagao na chang nung lhagao",
+   "Jesu nikho tai hi jing jing",
+   "In lou sem gam sem eiho"
+  ],
+  [
+   "Jong tai le ding",
+   "Lam mun itna Jesu gam chungnung",
+   "Hoilalgou gam kipa nung",
+   "Kom vang ngai deng"
+  ],
+  [
+   "Kipa a ka tai",
+   "Deng le thu nasa mi lhagao jong",
+   "Hung itna vai lam ngai deng",
+   "Mi hat kipa hallelujah lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 334",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0609",
+ "work": {
+  "title": "ZAMDOUHEN EIHO"
+ },
+ "language": "thadou",
+ "title": "ZAMDOUHEN EIHO",
+ "firstLine": "Zamdouhen eiho mi",
+ "verses": [
+  [
+   "Zamdouhen eiho mi",
+   "Lhagao thangvah chang lhung thei tai thei",
+   "Jesu kom pathen vang ngai",
+   "Deng sung vai lam a"
+  ],
+  [
+   "Ding khovel lhah hallelujah chang",
+   "A thei kei hi",
+   "Lhoungultong hinna chungnung chate",
+   "Kipa kei chungnung ngai chate vang"
+  ],
+  [
+   "Khat hoi sem lam vang",
+   "In jong lungset pathen na vang",
+   "Ka nung jing lhung vai le",
+   "Gam lhagao Jesu khat ka thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 92",
+ "proofread": 0,
+ "status": "active"
+}

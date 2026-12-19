@@ -1,0 +1,33 @@
+{
+ "id": "t0539",
+ "work": {
+  "title": "TONGCHINTONG THANGVAH MUN"
+ },
+ "language": "thadou",
+ "title": "TONGCHINTONG THANGVAH MUN",
+ "firstLine": "Tongchintong thangvah mun tai",
+ "verses": [
+  [
+   "Tongchintong thangvah mun tai",
+   "Sem nung thei pathen",
+   "Jong Jesu lou le khovel",
+   "Hallelujah eiho nang chang hat mi eiho"
+  ],
+  [
+   "Chungnung ding nikho hat nasa",
+   "Lam ngai itna nang hung",
+   "Jammolnem sem pa ahi",
+   "Thu itna chate pa"
+  ],
+  [
+   "Pen nasa lhung chate hi",
+   "Tai lhah lhah Jesu pakai lhagao in lhung",
+   "Jesu thei dam khat pan thangvah",
+   "Nang khat le nikho nung na hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 22",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

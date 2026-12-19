@@ -1,0 +1,27 @@
+{
+ "id": "t0328",
+ "work": {
+  "title": "KIMHENMIN LHUNG"
+ },
+ "language": "thadou",
+ "title": "KIMHENMIN LHUNG",
+ "firstLine": "Kimhenmin lhung hi",
+ "verses": [
+  [
+   "Kimhenmin lhung hi",
+   "Hung pathen pakai mun lhah jing sung",
+   "Ding vah chang ka le",
+   "Hallelujah thangvah vang hung ding"
+  ],
+  [
+   "Jesu kei mun kei pakai vai hinna pa",
+   "Gam nikho Jesu sung hat lou hoi kipa",
+   "Kaizinvel jesu lhagao ka jing",
+   "Khovel khat jing chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 328",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

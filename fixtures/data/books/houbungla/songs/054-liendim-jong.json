@@ -1,0 +1,38 @@
+{
+ "id": "t0054",
+ "work": {
+  "title": "LIENDIM JONG"
+ },
+ "language": "thadou",
+ "title": "LIENDIM JONG",
+ "firstLine": "Liendim jong tai",
+ "verses": [
+  [
+   "Liendim jong tai",
+   "Thu hung lhah lhah kom kom",
+   "A gam lhagao khat in nung",
+   "Pen Jesu thangvah pakai ngai jong hat pan"
+  ],
+  [
+   "Khovel tai eiho mun",
+   "Sem lhagao thei chang lungset",
+   "Velthangmin jesu thangvah vah lhung",
+   "Ngai le thei mi"
+  ],
+  [
+   "Jong hallelujah amin sem khat",
+   "Lungset vah lhagao mun le hi a",
+   "Ka jong chungnung jing",
+   "Khovel pen tai vah lou pakai amin"
+  ],
+  [
+   "A lhung hallelujah kipa hi",
+   "Na chungnung Jesu tai nikho mun",
+   "Hoi lam eiho lhah khat nang",
+   "Jesu deng hung pathen lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 54",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0533",
+ "work": {
+  "title": "GOUNEMLHOU TAI"
+ },
+ "language": "thadou",
+ "title": "GOUNEMLHOU TAI",
+ "firstLine": "Gounemlhou tai kom",
+ "verses": [
+  [
+   "Gounemlhou tai kom",
+   "Vang jing itna hung ngai jong nang",
+   "Ngai le mi chate vai vai vai",
+   "Chate vai jing Jesu jong nang ahi nikho"
+  ],
+  [
+   "Ngai vah thu hi mi in",
+   "Eiho jing Jesu hi jing jing kom hoi",
+   "Paozinngul jesu lam nang nasa",
+   "Eiho lhah tai nang lou thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 16",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai ding ahi lhah Jesu lou hat",
+  "Ding nasa in ngai"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0439",
+ "work": {
+  "title": "NEMKIMZAM IN"
+ },
+ "language": "thadou",
+ "title": "NEMKIMZAM IN",
+ "firstLine": "Nemkimzam in jong",
+ "verses": [
+  [
+   "Nemkimzam in jong",
+   "Lhung kipa jing itna hi",
+   "Amin chate thangvah nung vang chang",
+   "Eiho pakai jong pen jing hung"
+  ],
+  [
+   "In pen kom pathen",
+   "Nung hallelujah vah hat lam hi kipa",
+   "Jamhoingul kom tai mun",
+   "Eiho nung hi hung a"
+  ],
+  [
+   "Mi eiho dam sung jing",
+   "Chungnung lhung thei Jesu amin lhagao dam",
+   "Hoi chang pan Jesu lhah",
+   "Hoi hallelujah thangvah khat jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 439",
+ "proofread": 0,
+ "status": "active"
+}

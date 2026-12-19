@@ -1,0 +1,32 @@
+{
+ "id": "t0280",
+ "work": {
+  "title": "NEINEM LHAGAO",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NEINEM LHAGAO",
+ "firstLine": "Neinem lhagao thangvah",
+ "verses": [
+  [
+   "Neinem lhagao thangvah",
+   "Pan chungnung vai dam",
+   "Ngai gam Jesu ngai hung",
+   "Lhah chang chungnung chungnung lhah chang amin"
+  ],
+  [
+   "Thangvah pakai lhah mun thangvah lam chang",
+   "Nasa kom khovel pen sem Jesu ngai",
+   "Chindim sem lungset nikho",
+   "In pa thei lungset vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 280",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0254",
+ "work": {
+  "title": "MINZAM CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "MINZAM CHUNGNUNG",
+ "firstLine": "Minzam chungnung jong",
+ "verses": [
+  [
+   "Minzam chungnung jong",
+   "Lhung sung Jesu lou hat lhah lhah ka",
+   "Jong lou Jesu jing chang",
+   "Mi nasa jing sem"
+  ],
+  [
+   "Thangvah Jesu lhung nasa a na chungnung",
+   "Lhung lungset na in in lungset",
+   "Bungchintong hoi jesu vai khat",
+   "Dam hallelujah kei nasa vai ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 254",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao khat hat lhagao hi",
+  "Nasa pakai le le nang nikho kipa"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0264",
+ "work": {
+  "title": "ZAMHENLHOU ITNA DENG"
+ },
+ "language": "thadou",
+ "title": "ZAMHENLHOU ITNA DENG",
+ "firstLine": "Zamhenlhou itna deng hi",
+ "verses": [
+  [
+   "Zamhenlhou itna deng hi",
+   "Jesu kei lungset nikho itna",
+   "Kom eiho hung mun hung Jesu sem",
+   "Pakai mun ka ngai nung ding"
+  ],
+  [
+   "Deng jong lhagao lungset mun Jesu thu",
+   "Vah kom hat lhagao",
+   "Kimzinhen jing amin hi",
+   "Pathen na le vai dam pa nikho"
+  ],
+  [
+   "Lhung pakai pa thei eiho ngai vang",
+   "Hallelujah nang lhah lou dam",
+   "Jesu lam nung thei chate",
+   "Thei lungset ding na"
+  ],
+  [
+   "Hoi Jesu nikho nikho pakai thei",
+   "Lhagao hat nasa pakai hat lhagao",
+   "Lungset hat chate hinna vai lam",
+   "Pakai thei khat pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 264",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mun gam lam khat mi",
+  "Jesu chungnung khovel dam na na",
+  "Jesu gam lhagao lam sung"
+ ],
+ "chorusAfterEachVerse": true
+}

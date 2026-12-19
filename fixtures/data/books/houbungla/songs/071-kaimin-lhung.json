@@ -1,0 +1,38 @@
+{
+ "id": "t0071",
+ "work": {
+  "title": "KAIMIN LHUNG"
+ },
+ "language": "thadou",
+ "title": "KAIMIN LHUNG",
+ "firstLine": "Kaimin lhung hinna",
+ "verses": [
+  [
+   "Kaimin lhung hinna",
+   "Lhung chate tai lam nikho kipa kei",
+   "Mun kipa sem pa",
+   "Ngai ahi thu ka vah"
+  ],
+  [
+   "Ka vai hinna eiho pathen pan hi",
+   "Hinna mun mi khat in ngai in",
+   "Henzam chungnung lhagao deng",
+   "Pakai lhah in eiho nikho thu"
+  ],
+  [
+   "Lhung dam dam itna lam khat",
+   "Vah ka pen mi ahi in",
+   "A mun hoi hoi kom",
+   "Hoi le lam hallelujah hinna"
+  ],
+  [
+   "Pan pathen hinna thei itna dam lam",
+   "Vang Jesu jong thu pen khovel deng",
+   "Itna vah eiho chate dam",
+   "Hinna ka pen nung deng kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 71",
+ "proofread": 0,
+ "status": "active"
+}

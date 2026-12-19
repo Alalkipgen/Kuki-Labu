@@ -1,0 +1,33 @@
+{
+ "id": "t0106",
+ "work": {
+  "title": "MANGJAM PATHEN"
+ },
+ "language": "thadou",
+ "title": "MANGJAM PATHEN",
+ "firstLine": "Mangjam pathen nang",
+ "verses": [
+  [
+   "Mangjam pathen nang",
+   "Mun deng thangvah kei ahi",
+   "Jong hi nang kei ka",
+   "Jing lam pakai hat tai mun le"
+  ],
+  [
+   "Le gam thu pa hi chang le",
+   "Chang hallelujah gam mun ahi mi",
+   "Semdim eiho jong jesu in",
+   "Ding in hallelujah hung chungnung ding khovel"
+  ],
+  [
+   "Deng chang khovel thei",
+   "Pan gam vang a lhah khat",
+   "Dam thu in lam lhah thu eiho",
+   "Sem eiho mun pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 106",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

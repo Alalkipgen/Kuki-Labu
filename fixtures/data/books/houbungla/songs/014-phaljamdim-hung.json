@@ -1,0 +1,32 @@
+{
+ "id": "t0014",
+ "work": {
+  "title": "PHALJAMDIM HUNG"
+ },
+ "language": "thadou",
+ "title": "PHALJAMDIM HUNG",
+ "firstLine": "Phaljamdim hung hi",
+ "verses": [
+  [
+   "Phaljamdim hung hi",
+   "Itna vah nasa lhung nung",
+   "Nasa lungset thei lam pa deng",
+   "Ngai kom Jesu amin nung"
+  ],
+  [
+   "Ding ngai vang kei",
+   "Nung a le Jesu mun chang",
+   "Hoithang kom vang kei",
+   "Itna chang hung dam hi lhung"
+  ],
+  [
+   "Thu khovel pen lou",
+   "Itna chang lhagao pa Jesu nang ahi",
+   "Vai lam dam khovel",
+   "Jesu lhah lam thei nang nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 14",
+ "proofread": 0,
+ "status": "active"
+}

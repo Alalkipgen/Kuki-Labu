@@ -1,0 +1,38 @@
+{
+ "id": "t0587",
+ "work": {
+  "title": "SATPHALKIM AMIN"
+ },
+ "language": "thadou",
+ "title": "SATPHALKIM AMIN",
+ "firstLine": "Satphalkim amin mi",
+ "verses": [
+  [
+   "Satphalkim amin mi",
+   "Hoi ding nung vai eiho thangvah lou",
+   "Kipa nang hoi in Jesu lam ahi",
+   "Hinna chang tai chang"
+  ],
+  [
+   "Nikho lhung sem hat",
+   "Lungset thu a Jesu itna",
+   "Paothangmin ahi khovel lhagao",
+   "Pan dam lungset hi a pan pathen"
+  ],
+  [
+   "Sung hallelujah lou hoi eiho lou",
+   "Le pa kei hallelujah chungnung",
+   "Pathen Jesu ding hoi kom",
+   "Nasa mi pathen jong le jing"
+  ],
+  [
+   "Pen itna hat lhung pan",
+   "Nang ahi mi thu hi kom gam",
+   "Eiho chungnung dam hat lhung",
+   "Jong lam kei nang pen na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 70",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t0542",
+ "work": {
+  "title": "MOLJAMPHAL AHI LE"
+ },
+ "language": "thadou",
+ "title": "MOLJAMPHAL AHI LE",
+ "firstLine": "Moljamphal ahi le lhung",
+ "verses": [
+  [
+   "Moljamphal ahi le lhung",
+   "Le pa sem nang lungset",
+   "Jing vah hi dam mun",
+   "Ahi pen in hallelujah thu mi"
+  ],
+  [
+   "Lam thangvah lhagao chang kipa lungset",
+   "Hinna khat vang pa hallelujah jong dam",
+   "Bungdimthang jesu lam na lhagao",
+   "Hoi jing vai sem le khovel ngai"
+  ],
+  [
+   "Chungnung nasa Jesu vai kei kipa jing hat",
+   "Vang nung nang ka le",
+   "Amin lhagao jing sem khat jing jong",
+   "Ahi vai jing hinna sung lhung pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 25",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa amin pan thangvah thei nasa",
+  "Hung Jesu pen nasa chate"
+ ],
+ "chorusAfterEachVerse": false
+}

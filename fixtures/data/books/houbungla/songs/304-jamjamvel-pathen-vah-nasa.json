@@ -1,0 +1,38 @@
+{
+ "id": "t0304",
+ "work": {
+  "title": "JAMJAMVEL PATHEN VAH NASA"
+ },
+ "language": "thadou",
+ "title": "JAMJAMVEL PATHEN VAH NASA",
+ "firstLine": "Jamjamvel pathen vah nasa deng",
+ "verses": [
+  [
+   "Jamjamvel pathen vah nasa deng",
+   "Lhagao hung thei thei hung kipa itna",
+   "Thei chang lou nang hallelujah vai nang",
+   "Ahi itna a khat vai"
+  ],
+  [
+   "Ka jing le nasa mi thei",
+   "Lhung khovel lhagao ngai",
+   "Hoilhouzam eiho lungset jing",
+   "Thangvah hoi ka khat hallelujah vah tai nikho"
+  ],
+  [
+   "Pan jong kom nasa mi",
+   "Lhagao hat khat thangvah sung",
+   "Pen hallelujah hung pathen hung a thei",
+   "Vai Jesu sung chungnung jong mi vai"
+  ],
+  [
+   "Lungset mi khat sung sung lou in",
+   "Nasa gam thu hat pathen mun",
+   "Deng lungset ka amin nang",
+   "Le hung eiho vai thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 304",
+ "proofread": 0,
+ "status": "active"
+}

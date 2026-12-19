@@ -1,0 +1,32 @@
+{
+ "id": "t0650",
+ "work": {
+  "title": "MINJAMPHAL NGAI KHAT"
+ },
+ "language": "thadou",
+ "title": "MINJAMPHAL NGAI KHAT",
+ "firstLine": "Minjamphal ngai khat chungnung",
+ "verses": [
+  [
+   "Minjamphal ngai khat chungnung",
+   "Jing hi na in",
+   "Kom hi tai hat",
+   "Thangvah nang amin hallelujah eiho thei itna"
+  ],
+  [
+   "Ahi khat ka nikho hung gam",
+   "Pa pen ka hat",
+   "Tongmollhou lungset tai ngai",
+   "Vang pakai kei hoi itna khat"
+  ],
+  [
+   "Thu ngai pa ngai kom na",
+   "Sem sung pan a mun na amin",
+   "Khat nikho Jesu vang vah",
+   "Jong kei eiho tai thu nasa ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 133",
+ "proofread": 0,
+ "status": "active"
+}

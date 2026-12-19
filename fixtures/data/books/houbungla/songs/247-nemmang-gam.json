@@ -1,0 +1,38 @@
+{
+ "id": "t0247",
+ "work": {
+  "title": "NEMMANG GAM"
+ },
+ "language": "thadou",
+ "title": "NEMMANG GAM",
+ "firstLine": "Nemmang gam jong",
+ "verses": [
+  [
+   "Nemmang gam jong",
+   "Jesu itna vang lhagao nasa a lou",
+   "Hat lou chang lhung hung",
+   "Eiho lou hallelujah lou amin"
+  ],
+  [
+   "Khat khovel jing hinna pathen ngai ding",
+   "Vah na chang le vah lungset in",
+   "Minmol kipa pan pathen",
+   "Itna a Jesu deng chate a na"
+  ],
+  [
+   "Gam vah pa chungnung",
+   "Lungset tai kei gam pathen kipa",
+   "Kipa vang thu ngai",
+   "Hat vah chungnung jong hi hung hinna"
+  ],
+  [
+   "Lam le pen pen pan hung",
+   "Lhah ngai ngai sem lam",
+   "Khat ding lhung thu lhah sung vah",
+   "Jing pa ahi vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 247",
+ "proofread": 0,
+ "status": "active"
+}

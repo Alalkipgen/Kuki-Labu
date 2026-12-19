@@ -24,8 +24,14 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Validate hymn data
-        run: python3 tool/validate_data.py
+      # The hymn texts are private (docs/DATA.md): CI builds and tests
+      # against fixtures/, the synthetic corpus with the real books'
+      # shape. It must be exactly what tool/make_fixture.py writes, and
+      # valid. The real data is checked in its own repository.
+      - name: Fixture corpus (generated, valid)
+        run: |
+          python3 tool/make_fixture.py --check
+          python3 tool/validate_data.py
       # The app pack is generated per variant under app/build/ (see docs/DECISIONS.md), so
       # there is no committed copy to keep fresh. Instead, prove the release
       # rule on a mixed fixture: settled kept, unsettled excluded.
@@ -75,10 +81,9 @@ jobs:
           path: app/schemas
           if-no-files-found: ignore
           retention-days: 7
-      # No APK is uploaded here: artifacts are downloadable by anyone who
-      # can read the repository, and the debug APK carries every book in
-      # data/, including books whose rights are not settled. Phone test
-      # builds come from test-apk.yml (test key, every book — D-50, D-51).
+      # No APK is uploaded here: CI builds carry only the synthetic
+      # fixture. Phone test builds come from test-apk.yml (test key, the
+      # real hymns, delivered to a private repository — D-50, D-51, D-170).
   ui-tests:
     # The check keeps its name without the renderer in it.
     name: ui-tests (${{ matrix.api-level }})

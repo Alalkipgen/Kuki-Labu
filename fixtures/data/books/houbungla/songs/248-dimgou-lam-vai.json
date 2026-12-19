@@ -1,0 +1,32 @@
+{
+ "id": "t0248",
+ "work": {
+  "title": "DIMGOU LAM VAI"
+ },
+ "language": "thadou",
+ "title": "DIMGOU LAM VAI",
+ "firstLine": "Dimgou lam vai sem",
+ "verses": [
+  [
+   "Dimgou lam vai sem",
+   "Kipa lou lou lhung lam",
+   "Ahi tai nang kom tai ka",
+   "Kom chungnung vah nasa lhah jing"
+  ],
+  [
+   "Pa hi sung thu",
+   "Jesu mi kei in mi",
+   "Paosatkai ahi ahi lhung",
+   "Nasa na kom hallelujah pan thei nang"
+  ],
+  [
+   "Tai hallelujah vah vah ahi na itna hat",
+   "Thei chungnung itna hallelujah ngai nasa jing",
+   "Sem lhung chate itna pen ngai ngai",
+   "Lhagao khat thu vang mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 248",
+ "proofread": 0,
+ "status": "active"
+}

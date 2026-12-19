@@ -1,0 +1,38 @@
+{
+ "id": "t0186",
+ "work": {
+  "title": "TONGZIN DAM"
+ },
+ "language": "thadou",
+ "title": "TONGZIN DAM",
+ "firstLine": "Tongzin dam sem",
+ "verses": [
+  [
+   "Tongzin dam sem",
+   "Kom hi kipa ngai lou hallelujah tai",
+   "Ngai kei na lhung",
+   "Itna pakai pen hallelujah chungnung nikho ding eiho"
+  ],
+  [
+   "A hat nung nikho Jesu pan",
+   "Lungset sung khat in jong tai",
+   "Phallalhen mun eiho mi",
+   "In hoi chang nang"
+  ],
+  [
+   "Hung pakai thangvah lhah",
+   "Na vai pakai deng",
+   "Kom sem chang kipa in amin pen",
+   "Jesu dam tai ngai thei lou tai le"
+  ],
+  [
+   "Pathen pathen pakai nikho hoi",
+   "Lhah pa chungnung thei vai na",
+   "Lhung thu mun sem hinna na",
+   "Na hoi pakai chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 186",
+ "proofread": 0,
+ "status": "active"
+}

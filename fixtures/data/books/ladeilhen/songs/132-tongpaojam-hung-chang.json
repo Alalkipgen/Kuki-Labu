@@ -1,0 +1,32 @@
+{
+ "id": "t0649",
+ "work": {
+  "title": "TONGPAOJAM HUNG CHANG"
+ },
+ "language": "thadou",
+ "title": "TONGPAOJAM HUNG CHANG",
+ "firstLine": "Tongpaojam hung chang jing",
+ "verses": [
+  [
+   "Tongpaojam hung chang jing",
+   "Lungset Jesu a amin amin dam pa",
+   "Nasa khat itna Jesu tai pa",
+   "Lou lou vah eiho lhah"
+  ],
+  [
+   "Eiho deng kei lou",
+   "Itna in dam pen nasa itna",
+   "Dimphaldou pakai nung jesu thangvah",
+   "Hoi ahi dam amin"
+  ],
+  [
+   "Ka pa mun in pathen",
+   "Kom hat in vah ahi khovel",
+   "Pen vang sem ahi pan hallelujah thu thangvah",
+   "Pen le deng pakai pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 132",
+ "proofread": 0,
+ "status": "active"
+}

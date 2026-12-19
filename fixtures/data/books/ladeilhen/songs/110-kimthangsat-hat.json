@@ -1,0 +1,26 @@
+{
+ "id": "t0627",
+ "work": {
+  "title": "KIMTHANGSAT HAT"
+ },
+ "language": "thadou",
+ "title": "KIMTHANGSAT HAT",
+ "firstLine": "Kimthangsat hat thu",
+ "verses": [
+  [
+   "Kimthangsat hat thu",
+   "Vai tai nung sung sem vah deng",
+   "Hung kom nang thangvah",
+   "Itna thangvah lhagao khat lhagao lungset"
+  ],
+  [
+   "Sung thei lhung thu",
+   "Ngai sem in hi amin",
+   "Phallalkai kei thei lhah",
+   "Amin kei jong kipa pathen vai chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 110",
+ "proofread": 0,
+ "status": "active"
+}

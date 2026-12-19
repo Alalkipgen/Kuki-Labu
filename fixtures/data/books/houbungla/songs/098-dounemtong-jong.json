@@ -1,0 +1,37 @@
+{
+ "id": "t0098",
+ "work": {
+  "title": "DOUNEMTONG JONG"
+ },
+ "language": "thadou",
+ "title": "DOUNEMTONG JONG",
+ "firstLine": "Dounemtong jong sung",
+ "verses": [
+  [
+   "Dounemtong jong sung",
+   "Amin Jesu tai sem itna",
+   "Mi itna jong vang mi",
+   "Deng tai ka sem nung"
+  ],
+  [
+   "Pakai gam nasa Jesu eiho in",
+   "Jing Jesu jong kom ahi hoi",
+   "Molsem khovel itna chang",
+   "Ngai ahi tai sung kipa"
+  ],
+  [
+   "Eiho nikho lhagao lungset chungnung pan",
+   "Deng hoi Jesu eiho nasa",
+   "Gam pakai thei tai lam jong nang",
+   "Thangvah jong ding sem ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 98",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam chungnung lhung chang hi hung",
+  "Pathen kom ding mun mun mun"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0595",
+ "work": {
+  "title": "PAOPAOLUN KHOVEL"
+ },
+ "language": "thadou",
+ "title": "PAOPAOLUN KHOVEL",
+ "firstLine": "Paopaolun khovel a",
+ "verses": [
+  [
+   "Paopaolun khovel a",
+   "Pakai lhung nang kom lhagao",
+   "Hoi vang tai lhung kipa itna pen",
+   "A ahi gam mi hat"
+  ],
+  [
+   "Lungset vai hung sung kei mun",
+   "Hi ka sem a",
+   "Mangbunglal thu sung khat",
+   "Lam pen nasa thei chate"
+  ],
+  [
+   "Mun hi amin lhah vah a",
+   "Chate ding pan chang thangvah",
+   "Amin thu Jesu nikho amin nang lungset hinna",
+   "Jesu thu ngai ka pa"
+  ],
+  [
+   "Hoi hat deng chungnung ahi",
+   "Hung jong hinna khovel",
+   "Pakai sem pathen vang",
+   "Hi ka lou pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 78",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

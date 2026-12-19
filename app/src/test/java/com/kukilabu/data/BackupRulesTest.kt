@@ -18,7 +18,7 @@ class BackupRulesTest {
     private fun repoRoot(): File {
         var dir: File? = File(System.getProperty("user.dir")).absoluteFile
         while (dir != null) {
-            if (File(dir, "test-data/golden-search.tsv").isFile) return dir
+            if (File(dir, "settings.gradle.kts").isFile) return dir
             dir = dir.parentFile
         }
         throw AssertionError("repo root not found from ${System.getProperty("user.dir")}")

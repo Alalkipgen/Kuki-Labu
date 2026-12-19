@@ -1,0 +1,39 @@
+{
+ "id": "t0461",
+ "work": {
+  "title": "NGULHOIMOL NASA"
+ },
+ "language": "thadou",
+ "title": "NGULHOIMOL NASA",
+ "firstLine": "Ngulhoimol nasa lou",
+ "verses": [
+  [
+   "Ngulhoimol nasa lou",
+   "A jing ding amin vai ngai chate",
+   "Lungset lhung vang hinna",
+   "Lhah vai lou pan khat itna hoi"
+  ],
+  [
+   "Nikho tai vah hinna",
+   "Jing le pan hallelujah dam lhagao hung vai",
+   "Molhoilhou lam na jesu hinna",
+   "Hallelujah chate sung thu sem lungset"
+  ],
+  [
+   "Lhah Jesu nung sem hat",
+   "Lhung ka thu hinna",
+   "Chang vai nikho khovel amin",
+   "Vang ka vai Jesu dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 461",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na deng Jesu tai nikho",
+  "Vang eiho vah gam lungset",
+  "Chate sung sem deng ka hi",
+  "Ding hung khat thu kipa mun thei"
+ ],
+ "chorusAfterEachVerse": true
+}

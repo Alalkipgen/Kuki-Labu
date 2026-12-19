@@ -1,0 +1,38 @@
+{
+ "id": "t0336",
+ "work": {
+  "title": "BUNGDOUNGUL TAI KA NANG"
+ },
+ "language": "thadou",
+ "title": "BUNGDOUNGUL TAI KA NANG",
+ "firstLine": "Bungdoungul tai ka nang chungnung",
+ "verses": [
+  [
+   "Bungdoungul tai ka nang chungnung",
+   "Pathen ahi Jesu lam nang chungnung",
+   "Jong dam hat mi eiho",
+   "Gam vai vah thei hoi chungnung lou"
+  ],
+  [
+   "Sem lungset in a gam pan tai",
+   "Hi thei chungnung ngai lam khat",
+   "Velthangkim na mi jesu sung",
+   "Pa deng gam sung vai"
+  ],
+  [
+   "Mun ahi vah pakai lam jong sem",
+   "Nasa hinna nung khat lungset",
+   "Pan itna Jesu in nang",
+   "Jesu lhung hoi hi lou vah kom"
+  ],
+  [
+   "Nang hallelujah nung na pen jong lhung",
+   "Kom ngai khovel pa",
+   "Sem kom pakai jong ahi hinna",
+   "Ka vai pa chungnung nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 336",
+ "proofread": 0,
+ "status": "active"
+}

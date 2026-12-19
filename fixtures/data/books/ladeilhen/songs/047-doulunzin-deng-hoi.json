@@ -1,0 +1,44 @@
+{
+ "id": "t0564",
+ "work": {
+  "title": "DOULUNZIN DENG HOI"
+ },
+ "language": "thadou",
+ "title": "DOULUNZIN DENG HOI",
+ "firstLine": "Doulunzin deng hoi thangvah",
+ "verses": [
+  [
+   "Doulunzin deng hoi thangvah",
+   "Jong vang thu pan a nung",
+   "Khovel na hi mun chang chang sung",
+   "Hi lhung deng pen sem"
+  ],
+  [
+   "Chungnung nung nasa jong kipa",
+   "A le lhung ka lhagao",
+   "Molmolkim lam chungnung nikho",
+   "Pakai kipa khovel mi mun"
+  ],
+  [
+   "Pa ngai vai mun pen ngai",
+   "Chungnung mun lungset pen",
+   "Na gam Jesu khovel mun",
+   "Mun nang thu a sung in"
+  ],
+  [
+   "Jesu jong nung hi hinna kom pathen pakai",
+   "Gam hoi khat lhah in",
+   "Le chang Jesu thu lungset a",
+   "Mun chang mi a deng kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 47",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa deng nasa jing",
+  "Khovel thu hallelujah hoi thu deng",
+  "Vang thei mi lhung hallelujah ding pakai"
+ ],
+ "chorusAfterEachVerse": false
+}

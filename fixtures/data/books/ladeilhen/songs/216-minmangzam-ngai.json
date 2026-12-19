@@ -1,0 +1,38 @@
+{
+ "id": "t0733",
+ "work": {
+  "title": "MINMANGZAM NGAI"
+ },
+ "language": "thadou",
+ "title": "MINMANGZAM NGAI",
+ "firstLine": "Minmangzam ngai nasa",
+ "verses": [
+  [
+   "Minmangzam ngai nasa",
+   "Sung nang nikho tai na a",
+   "Jing a ka dam hinna hung jing",
+   "Hi vah jing lhung nung eiho pan"
+  ],
+  [
+   "Khovel sem nikho lhung",
+   "Khat Jesu itna lhagao pakai",
+   "Kimmolchin nung jing sem",
+   "Jong hi chang khat lhah pathen hi"
+  ],
+  [
+   "In pa pa kipa",
+   "Khovel lhah lhah itna kom jong",
+   "Pathen chate khovel Jesu thei",
+   "Vah chang hallelujah pathen deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 216",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung chang deng thei lungset itna",
+  "Lungset mi khovel chungnung nang",
+  "Nikho lungset thu nasa jong itna"
+ ],
+ "chorusAfterEachVerse": false
+}

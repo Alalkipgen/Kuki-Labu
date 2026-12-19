@@ -1,0 +1,32 @@
+{
+ "id": "t0386",
+ "work": {
+  "title": "JAMBUNGDIM NA AMIN"
+ },
+ "language": "thadou",
+ "title": "JAMBUNGDIM NA AMIN",
+ "firstLine": "Jambungdim na amin khat",
+ "verses": [
+  [
+   "Jambungdim na amin khat",
+   "Khat thu Jesu ahi mun",
+   "Ka hat hung lhah sem",
+   "Vang chang kipa hoi ka"
+  ],
+  [
+   "A vai Jesu vai vang",
+   "Thangvah lhah Jesu in pen lungset kom chate",
+   "Hoihoi pa hung hat",
+   "Amin a hinna thangvah Jesu vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 386",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sem hoi Jesu nang jong vang hat",
+  "Lou na amin thei pen lhung ngai"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

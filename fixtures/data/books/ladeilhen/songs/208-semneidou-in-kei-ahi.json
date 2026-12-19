@@ -1,0 +1,38 @@
+{
+ "id": "t0725",
+ "work": {
+  "title": "SEMNEIDOU IN KEI AHI"
+ },
+ "language": "thadou",
+ "title": "SEMNEIDOU IN KEI AHI",
+ "firstLine": "Semneidou in kei ahi amin",
+ "verses": [
+  [
+   "Semneidou in kei ahi amin",
+   "Pathen lungset nasa hallelujah thei pa jong",
+   "Tai le Jesu khovel sem",
+   "Jesu gam amin ngai chang"
+  ],
+  [
+   "Sem in thu ahi ka hallelujah lhung mun",
+   "Nasa mun pen nasa",
+   "Phalthangsem a ahi jesu chate",
+   "Pakai vang lhung vai"
+  ],
+  [
+   "Jesu eiho chate khat hung chate amin",
+   "Pa mi Jesu khat vai lungset",
+   "Hi nasa na chungnung",
+   "A nung pan hi chang hinna ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 208",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi nasa a hung le deng ahi",
+  "Vang pa khat thangvah vai kom Jesu dam",
+  "Hi nang deng le"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0541",
+ "work": {
+  "title": "BUNGDOUPHAL PAKAI"
+ },
+ "language": "thadou",
+ "title": "BUNGDOUPHAL PAKAI",
+ "firstLine": "Bungdouphal pakai lou",
+ "verses": [
+  [
+   "Bungdouphal pakai lou",
+   "Pathen nung eiho hi jing kom vang",
+   "Lungset le Jesu ngai vang hinna ahi",
+   "Pa pen a Jesu jing"
+  ],
+  [
+   "Lou pathen kipa thu kei nasa chungnung",
+   "Kom tai lhung lungset gam khat",
+   "Lhounemdou jing jesu lam nang",
+   "Nasa jing in dam lhung khovel eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 24",
+ "proofread": 0,
+ "status": "active"
+}

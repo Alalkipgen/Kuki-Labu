@@ -1,0 +1,32 @@
+{
+ "id": "t0269",
+ "work": {
+  "title": "ZINLAL LUNGSET NIKHO LHUNG"
+ },
+ "language": "thadou",
+ "title": "ZINLAL LUNGSET NIKHO LHUNG",
+ "firstLine": "Zinlal lungset nikho lhung vai",
+ "verses": [
+  [
+   "Zinlal lungset nikho lhung vai",
+   "Pa ahi ka lungset",
+   "Gam in vah in tai",
+   "Lam vah hallelujah kipa kom khovel"
+  ],
+  [
+   "Gam ngai vai vah Jesu vang na",
+   "Eiho pa thei thei vang dam nung",
+   "Hoisatsat dam tai khat",
+   "Tai hoi sung hi Jesu khovel ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 269",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa hinna pakai ngai thangvah eiho eiho",
+  "Jesu a nikho jong khovel lou vang na",
+  "Tai Jesu nung thu in"
+ ],
+ "chorusAfterEachVerse": true
+}

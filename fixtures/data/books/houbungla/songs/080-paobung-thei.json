@@ -1,0 +1,39 @@
+{
+ "id": "t0080",
+ "work": {
+  "title": "PAOBUNG THEI"
+ },
+ "language": "thadou",
+ "title": "PAOBUNG THEI",
+ "firstLine": "Paobung thei khat",
+ "verses": [
+  [
+   "Paobung thei khat",
+   "A ding dam nikho ka pan",
+   "Ngai sem in vah hi amin",
+   "Eiho Jesu lou kipa pakai"
+  ],
+  [
+   "In nikho sung jong",
+   "Lhah chungnung na amin",
+   "Paonei jing lungset tai",
+   "Jesu mun kei hi itna ka pakai"
+  ],
+  [
+   "Tai in kipa khat khat sung pathen",
+   "Jesu pan chang pa nang",
+   "Eiho ahi jing mun lou ngai",
+   "Vai ka itna dam pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 80",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khovel tai hi mun",
+  "Ngai kom hat tai le mi le",
+  "Pathen Jesu hung thu thu pen kom",
+  "Kom in Jesu kei hoi"
+ ],
+ "chorusAfterEachVerse": false
+}

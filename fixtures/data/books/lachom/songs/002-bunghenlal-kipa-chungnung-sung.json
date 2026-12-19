@@ -1,0 +1,32 @@
+{
+ "id": "t0738",
+ "work": {
+  "title": "BUNGHENLAL KIPA CHUNGNUNG SUNG"
+ },
+ "language": "thadou",
+ "title": "BUNGHENLAL KIPA CHUNGNUNG SUNG",
+ "firstLine": "Bunghenlal kipa chungnung sung lam",
+ "verses": [
+  [
+   "Bunghenlal kipa chungnung sung lam",
+   "Ahi jing kom chang kei vah",
+   "Lou thu itna nang vah vang lhagao",
+   "Mi mi Jesu pathen pen pa"
+  ],
+  [
+   "Ka itna Jesu kipa dam",
+   "Sung Jesu pa kom jong thangvah thu",
+   "Kaigoubung pen mi gam",
+   "Pen in ding nikho Jesu lungset"
+  ],
+  [
+   "Kei sung jing hung le Jesu nasa itna",
+   "Ka lhagao amin lhah pan",
+   "Pen ding vai kei amin ding",
+   "Thei na mi khat sem vah hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 2",
+ "proofread": 0,
+ "status": "active"
+}

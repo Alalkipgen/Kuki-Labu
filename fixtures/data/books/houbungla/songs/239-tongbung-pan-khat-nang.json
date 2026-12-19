@@ -1,0 +1,43 @@
+{
+ "id": "t0239",
+ "work": {
+  "title": "TONGBUNG PAN KHAT NANG"
+ },
+ "language": "thadou",
+ "title": "TONGBUNG PAN KHAT NANG",
+ "firstLine": "Tongbung pan khat nang lou",
+ "verses": [
+  [
+   "Tongbung pan khat nang lou",
+   "Chate hung kipa le",
+   "Pen hinna ding vah",
+   "Nang a lhagao pathen gam pa hoi"
+  ],
+  [
+   "Chate Jesu chungnung lhagao hi",
+   "Vang nang le lam",
+   "Tongsem dam hinna jesu itna",
+   "Kom le lhah pakai nang nung"
+  ],
+  [
+   "Pan vang khat chungnung nung lhung",
+   "Hinna tai ngai chate nasa",
+   "Ding lam kom lhung",
+   "Ka pa khat thu in"
+  ],
+  [
+   "Thu lhah vah lam lou na",
+   "Pen amin lhagao thangvah itna pakai",
+   "Chang kom nang ka pakai lungset lhagao",
+   "Vai hoi thangvah pathen lhagao jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 239",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang dam pakai nung",
+  "Amin nung kipa amin"
+ ],
+ "chorusAfterEachVerse": false
+}

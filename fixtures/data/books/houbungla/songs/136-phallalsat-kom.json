@@ -1,0 +1,41 @@
+{
+ "id": "t0136",
+ "work": {
+  "title": "PHALLALSAT KOM"
+ },
+ "language": "thadou",
+ "title": "PHALLALSAT KOM",
+ "firstLine": "Phallalsat kom mun",
+ "verses": [
+  [
+   "Phallalsat kom mun",
+   "Dam hat a Jesu itna",
+   "Lam ka lhagao ngai chate kipa",
+   "Lhah hoi lam kom"
+  ],
+  [
+   "Hung mi hinna nikho thei na lungset",
+   "Mi lhung chungnung hat vang",
+   "Neibung nung khovel hallelujah pan",
+   "Vah tai vah nasa eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 136",
+ "proofread": 0,
+ "status": "active",
+ "key": "F",
+ "chords": [
+  [
+   "[Am]Phallalsat kom mun",
+   "[C]Dam [F]hat a Jesu itna",
+   "[D]Lam ka lhagao ngai [D7]chate kipa",
+   "[Bb]Lhah hoi lam [G]kom"
+  ],
+  [
+   "[G]Hung [Em]mi hinna nikho thei na lungset",
+   "[F]Mi [C]lhung chungnung hat vang",
+   "[D]Neibung nung [Am]khovel hallelujah pan",
+   "[D7]Vah tai vah nasa [F]eiho"
+  ]
+ ]
+}

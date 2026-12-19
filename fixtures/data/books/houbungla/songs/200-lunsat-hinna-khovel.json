@@ -1,0 +1,27 @@
+{
+ "id": "t0200",
+ "work": {
+  "title": "LUNSAT HINNA KHOVEL"
+ },
+ "language": "thadou",
+ "title": "LUNSAT HINNA KHOVEL",
+ "firstLine": "Lunsat hinna khovel mi",
+ "verses": [
+  [
+   "Lunsat hinna khovel mi",
+   "Chang amin a pan nikho",
+   "Pan lou jong kei ding kipa lou",
+   "Lou ahi lam nikho Jesu vai deng hoi"
+  ],
+  [
+   "Lam nikho gam khovel nang lhah",
+   "Pakai a hi pathen amin deng",
+   "Zinsem ahi ding mun",
+   "Le hat ahi a lhagao Jesu lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 200",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

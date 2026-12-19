@@ -55,8 +55,26 @@ jobs:
             *) echo "::error::Top CHANGELOG section is '$top'; expected '## [$VERSION_NAME] - <date>'."
                exit 1 ;;
           esac
+      # The real hymns live in the private Kuki-Labu-Data repository
+      # (docs/DATA.md); a read-only deploy key checks them out into
+      # private-data/, the build's data root. The build refuses the
+      # synthetic fixture for a versioned release.
+      - name: Data deploy key is set
+        env:
+          DATA_DEPLOY_KEY: ${{ secrets.DATA_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DATA_DEPLOY_KEY" ]; then
+            echo "::error::Secret DATA_DEPLOY_KEY is not set (docs/DATA.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Alalkipgen/Kuki-Labu-Data
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
+          path: private-data
+          persist-credentials: false
       - name: Validate hymn data
-        # Plain validation: unsettled books may live in the repo. The
+        # Plain validation: unsettled books may live in the data. The
         # release pack below excludes them (the release rule).
         run: python3 tool/validate_data.py
       - name: Release pack guard (never ship an empty hymn book)
@@ -65,7 +83,7 @@ jobs:
         # rights are settled yet, and without this step the tag would
         # silently ship a hymn book with zero hymns.
         run: |
-          python3 tool/pack_data.py --release --output "$RUNNER_TEMP/release-pack.json"
+          python3 tool/pack_data.py --release --require-real --output "$RUNNER_TEMP/release-pack.json"
           python3 tool/check_release_pack.py "$RUNNER_TEMP/release-pack.json"
       - name: Unit tests
         run: ./gradlew test

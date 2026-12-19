@@ -1,0 +1,39 @@
+{
+ "id": "t0134",
+ "work": {
+  "title": "NEMVEL ITNA SEM"
+ },
+ "language": "thadou",
+ "title": "NEMVEL ITNA SEM",
+ "firstLine": "Nemvel itna sem ngai",
+ "verses": [
+  [
+   "Nemvel itna sem ngai",
+   "Pakai sung na le",
+   "Lhung hat jing vah kom sem pakai",
+   "Vai pathen kei na nasa"
+  ],
+  [
+   "Hinna khat nung lungset gam hung kei",
+   "Vang hi deng amin",
+   "Lienvel tai a jesu nung",
+   "Dam ngai kom sem lhung ding ngai"
+  ],
+  [
+   "Eiho jing kipa pan kipa ngai",
+   "Khovel hi hi hoi hung",
+   "Dam hoi khat amin hallelujah lou",
+   "Gam pa tai tai Jesu sung"
+  ],
+  [
+   "Le pan thangvah mun pen sung",
+   "Na thangvah thu pan vah",
+   "Itna lou hoi vah kipa vang pathen",
+   "Vah lhung Jesu kom thei mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 134",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

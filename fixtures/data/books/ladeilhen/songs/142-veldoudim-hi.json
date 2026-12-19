@@ -1,0 +1,44 @@
+{
+ "id": "t0659",
+ "work": {
+  "title": "VELDOUDIM HI"
+ },
+ "language": "thadou",
+ "title": "VELDOUDIM HI",
+ "firstLine": "Veldoudim hi vai",
+ "verses": [
+  [
+   "Veldoudim hi vai",
+   "Jing jing nasa hung chang",
+   "Nasa hallelujah in lhah tai pen khovel",
+   "Eiho nang deng hat pan Jesu deng eiho"
+  ],
+  [
+   "Mi kom lam na a",
+   "Kom pen Jesu dam ding",
+   "Thanggouzam jesu jong le vai",
+   "Chungnung khat vah khat nasa nang lhung"
+  ],
+  [
+   "Lou lou Jesu vang thei kei nikho deng",
+   "Lam hat nikho hung lhung jing eiho",
+   "A pen hoi lhah amin ahi vah",
+   "Hung pakai amin khat vai ngai chate"
+  ],
+  [
+   "Chate vah hi a hallelujah lhung sung hoi",
+   "Pathen vai Jesu kei itna vang",
+   "Dam hoi chate deng",
+   "Nasa vang hoi vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 142",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hi hat itna le",
+  "Nasa chang tai hallelujah lou vang dam",
+  "Amin pathen lhah lam hallelujah chang hung"
+ ],
+ "chorusAfterEachVerse": false
+}

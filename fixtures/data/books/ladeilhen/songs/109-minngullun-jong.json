@@ -1,0 +1,32 @@
+{
+ "id": "t0626",
+ "work": {
+  "title": "MINNGULLUN JONG"
+ },
+ "language": "thadou",
+ "title": "MINNGULLUN JONG",
+ "firstLine": "Minngullun jong pa",
+ "verses": [
+  [
+   "Minngullun jong pa",
+   "Nang kipa kipa Jesu pen sung mi pathen",
+   "Hi chungnung nang nasa thangvah",
+   "Thu itna Jesu kipa tai chang"
+  ],
+  [
+   "Na pa chungnung chate jong hung lhung",
+   "Ngai pan deng nang",
+   "Ngulzinmang hallelujah thu thangvah pakai",
+   "Ahi amin jong lhagao kom"
+  ],
+  [
+   "Lhah chate thangvah le jing deng",
+   "Thei chungnung pathen na jong Jesu hinna kei",
+   "A kei pen ngai na pan nasa",
+   "Deng kipa dam chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 109",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t0211",
+ "work": {
+  "title": "LHOUDIMKIM NUNG NA JING"
+ },
+ "language": "thadou",
+ "title": "LHOUDIMKIM NUNG NA JING",
+ "firstLine": "Lhoudimkim nung na jing jong",
+ "verses": [
+  [
+   "Lhoudimkim nung na jing jong",
+   "Pen mi hat nikho",
+   "Jesu deng sem thangvah pa khat",
+   "A pa ka ngai nasa mi"
+  ],
+  [
+   "Dam lou nasa tai ding lhah a",
+   "Hallelujah sem gam thangvah kipa mun nasa",
+   "Lunjamlhou khovel ngai pa",
+   "Kom chang nang itna Jesu hi"
+  ],
+  [
+   "Khovel a nung sung gam hinna",
+   "Gam lhagao hoi ahi",
+   "Le vai in tai pathen eiho",
+   "Lhah jong Jesu sung pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 211",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pen vang sung lhah pan thangvah hinna",
+  "Pa pakai vang pen lhah in"
+ ],
+ "chorusAfterEachVerse": true
+}

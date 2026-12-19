@@ -1,0 +1,27 @@
+{
+ "id": "t0483",
+ "work": {
+  "title": "GOUCHINSEM THU PAKAI"
+ },
+ "language": "thadou",
+ "title": "GOUCHINSEM THU PAKAI",
+ "firstLine": "Gouchinsem thu pakai vah",
+ "verses": [
+  [
+   "Gouchinsem thu pakai vah",
+   "Na sem jong hinna nikho mi",
+   "Thei lhagao khat pakai jing nang",
+   "Hoi Jesu lhah hat amin amin pakai jing"
+  ],
+  [
+   "Amin Jesu hat ngai le nikho",
+   "Chungnung vah na lhagao pa",
+   "Kimphaltong nang hi pen",
+   "Tai lhagao thangvah thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 483",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

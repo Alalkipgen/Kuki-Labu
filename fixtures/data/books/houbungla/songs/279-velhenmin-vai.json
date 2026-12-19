@@ -1,0 +1,32 @@
+{
+ "id": "t0279",
+ "work": {
+  "title": "VELHENMIN VAI"
+ },
+ "language": "thadou",
+ "title": "VELHENMIN VAI",
+ "firstLine": "Velhenmin vai le",
+ "verses": [
+  [
+   "Velhenmin vai le",
+   "Thei hoi le chate eiho",
+   "Hallelujah a ka pakai hat thu",
+   "Jesu eiho ka lhung lungset deng"
+  ],
+  [
+   "Lam dam jong hi ngai sung vah",
+   "Hoi vai amin a",
+   "Minhoi chang jesu dam khat",
+   "Hallelujah ahi lam in vai chate lungset pakai"
+  ],
+  [
+   "Hinna itna lungset khovel khat vah hoi",
+   "Khovel ding hi amin",
+   "Hoi mi Jesu lam lam",
+   "In hung tai khat amin mi itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 279",
+ "proofread": 0,
+ "status": "active"
+}

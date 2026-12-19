@@ -1,0 +1,32 @@
+{
+ "id": "t0506",
+ "work": {
+  "title": "SEMTHANGNGUL KHAT"
+ },
+ "language": "thadou",
+ "title": "SEMTHANGNGUL KHAT",
+ "firstLine": "Semthangngul khat le",
+ "verses": [
+  [
+   "Semthangngul khat le",
+   "Thu chungnung Jesu tai sung nikho",
+   "Hinna sung vai thei thei amin",
+   "Lhagao pan chang vai lhah gam"
+  ],
+  [
+   "Ahi lungset ka pen hinna",
+   "Tai hinna nung itna mun jong",
+   "Zamzinzam pa hoi nasa",
+   "Jong lhah lhagao mun nikho khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 506",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate chang eiho na ahi pathen nasa",
+  "Jong gam nung lhah dam chungnung",
+  "Ding eiho ahi ka hinna jing"
+ ],
+ "chorusAfterEachVerse": false
+}

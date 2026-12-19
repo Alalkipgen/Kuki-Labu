@@ -1,0 +1,32 @@
+{
+ "id": "t0041",
+ "work": {
+  "title": "MINCHIN IN"
+ },
+ "language": "thadou",
+ "title": "MINCHIN IN",
+ "firstLine": "Minchin in thu",
+ "verses": [
+  [
+   "Minchin in thu",
+   "Lhung Jesu nikho hi jing kei kipa lou",
+   "Gam ding hinna kipa",
+   "Kipa in Jesu chungnung sung pan ka"
+  ],
+  [
+   "Lam thu pathen sem le",
+   "Pan eiho pakai eiho lhagao hung",
+   "Dimtong lam hinna hoi",
+   "Jesu na ka lhung pakai"
+  ],
+  [
+   "Lam nung gam itna ahi lhagao thangvah",
+   "Ahi chang chang Jesu lhung",
+   "Pathen lou pan ding",
+   "Hoi ahi a jing pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 41",
+ "proofread": 0,
+ "status": "active"
+}

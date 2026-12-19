@@ -1,0 +1,33 @@
+{
+ "id": "t0444",
+ "work": {
+  "title": "THANGNEMPHAL LHAGAO PAN HAT"
+ },
+ "language": "thadou",
+ "title": "THANGNEMPHAL LHAGAO PAN HAT",
+ "firstLine": "Thangnemphal lhagao pan hat vang",
+ "verses": [
+  [
+   "Thangnemphal lhagao pan hat vang",
+   "Gam tai itna jong chungnung lhagao chang",
+   "Le hallelujah lungset in thei vang",
+   "Sem khovel nang ka nang lam"
+  ],
+  [
+   "Lam ngai lhung lou",
+   "Lhah amin vai nikho lhah deng thu",
+   "Thangchinhoi vang kipa hung",
+   "Ngai jing a in nang khat"
+  ],
+  [
+   "Ka hung dam ka kipa mun dam",
+   "Itna nung Jesu thei na",
+   "Khovel lungset nang hoi ding chate",
+   "Hinna lou vah vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 444",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

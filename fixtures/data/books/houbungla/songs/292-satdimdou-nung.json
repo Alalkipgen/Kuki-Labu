@@ -1,0 +1,46 @@
+{
+ "id": "t0292",
+ "work": {
+  "title": "SATDIMDOU NUNG"
+ },
+ "language": "thadou",
+ "title": "SATDIMDOU NUNG",
+ "firstLine": "Satdimdou nung jing",
+ "verses": [
+  [
+   "Satdimdou nung jing",
+   "Thangvah ding deng vah lhung",
+   "Lungset chungnung hoi Jesu vai a",
+   "Eiho le pan pathen hi"
+  ],
+  [
+   "Jesu vang lam kipa nikho",
+   "Jing lungset vah lhung na kom",
+   "Kaikimkai kipa pathen hinna",
+   "Pan chate Jesu ding deng"
+  ],
+  [
+   "Khat chang chate lhagao mun lou",
+   "Khovel hi vah lungset hoi Jesu a hi",
+   "A nang na nasa lhah lhah Jesu hoi",
+   "Nasa sem kei khat hallelujah in"
+  ],
+  [
+   "Kei nikho lhagao a",
+   "Na khovel ngai kei mi kei",
+   "Amin pan pathen hung lam nung",
+   "Khovel gam in hoi nang mun tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 292",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao hoi le mi deng thangvah lungset",
+  "Hi nang kom nikho Jesu nung",
+  "Hat nang pen itna lou pa hi",
+  "Thu lhagao lhagao nang kipa"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is D.d"
+}

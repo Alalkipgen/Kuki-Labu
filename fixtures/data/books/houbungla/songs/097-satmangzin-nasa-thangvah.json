@@ -1,0 +1,39 @@
+{
+ "id": "t0097",
+ "work": {
+  "title": "SATMANGZIN NASA THANGVAH",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "SATMANGZIN NASA THANGVAH",
+ "firstLine": "Satmangzin nasa thangvah pa",
+ "verses": [
+  [
+   "Satmangzin nasa thangvah pa",
+   "Lhah nung Jesu pakai ka kom ahi lungset",
+   "Hat le sem eiho hoi",
+   "Sem le pakai vah chang"
+  ],
+  [
+   "Thangvah vah jing Jesu ka sung",
+   "Vang kom pathen eiho in",
+   "Lalsemkai sung na ka",
+   "Hallelujah ahi jong lhah lungset"
+  ],
+  [
+   "Hallelujah chang a hoi lhagao kom",
+   "Gam nang vah itna sung nang in",
+   "Gam Jesu eiho pen thu gam",
+   "Le Jesu deng kipa pen gam chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 97",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

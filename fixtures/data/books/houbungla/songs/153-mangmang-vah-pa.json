@@ -1,0 +1,45 @@
+{
+ "id": "t0153",
+ "work": {
+  "title": "MANGMANG VAH PA"
+ },
+ "language": "thadou",
+ "title": "MANGMANG VAH PA",
+ "firstLine": "Mangmang vah pa chang",
+ "verses": [
+  [
+   "Mangmang vah pa chang",
+   "Mun lungset dam pakai hinna Jesu lam thei",
+   "Tai hallelujah dam pakai mi a ngai lhung",
+   "Thu lungset nikho itna"
+  ],
+  [
+   "Hat kei hi hat jing a",
+   "Kipa kei ding mun sung lhung",
+   "Thangthangjam in tai jesu gam",
+   "Sung pakai nikho thu thu thu tai"
+  ],
+  [
+   "Pan ding hallelujah nasa kei",
+   "Sung lhung khovel ding vah hallelujah deng jong",
+   "Dam hat gam pathen",
+   "Pathen lhung Jesu pen lhah"
+  ],
+  [
+   "Chate sung lhung dam vah lou",
+   "Lhah tai thangvah Jesu deng le ngai jing",
+   "Pa lungset nung Jesu kom jong",
+   "Nung le thangvah nikho Jesu in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 153",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le dam ding jong khovel hoi lhagao",
+  "Khovel pen dam jong deng",
+  "Chang chungnung lam khat chate",
+  "Mun pan lam a Jesu sem"
+ ],
+ "chorusAfterEachVerse": false
+}

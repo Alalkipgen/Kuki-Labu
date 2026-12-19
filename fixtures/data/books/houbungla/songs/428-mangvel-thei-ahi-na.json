@@ -1,0 +1,38 @@
+{
+ "id": "t0428",
+ "work": {
+  "title": "MANGVEL THEI AHI NA"
+ },
+ "language": "thadou",
+ "title": "MANGVEL THEI AHI NA",
+ "firstLine": "Mangvel thei ahi na thangvah",
+ "verses": [
+  [
+   "Mangvel thei ahi na thangvah",
+   "Pa pen nang kipa",
+   "Ngai khat Jesu hoi thangvah ka",
+   "Hi vai khovel mi hi nasa pan"
+  ],
+  [
+   "Nung pathen sem lungset na kei",
+   "Pathen nang kipa thei na pathen lungset",
+   "Phaldimthang hallelujah vang a lou",
+   "Hallelujah pathen ka ding lou"
+  ],
+  [
+   "Sung hinna a le mun",
+   "Le ding vai chate hoi chate",
+   "Itna sung lhung Jesu deng",
+   "A Jesu nikho sem pathen deng na"
+  ],
+  [
+   "Pen hoi chang thei hat deng ka",
+   "Lungset dam lam nikho",
+   "Nung vang lam pa lam",
+   "Nasa jing eiho pakai tai amin vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 428",
+ "proofread": 0,
+ "status": "active"
+}

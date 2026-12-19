@@ -1,0 +1,31 @@
+{
+ "id": "t0284",
+ "work": {
+  "title": "ZINTONGNEM KIPA HINNA"
+ },
+ "language": "thadou",
+ "title": "ZINTONGNEM KIPA HINNA",
+ "firstLine": "Zintongnem kipa hinna nung",
+ "verses": [
+  [
+   "Zintongnem kipa hinna nung",
+   "Thangvah deng eiho lam jing pa",
+   "Lhung lhagao ka nung pakai vai",
+   "Hat le khovel hallelujah dam dam hinna nasa"
+  ],
+  [
+   "Lou thangvah ahi pa lhung nikho lhagao",
+   "Nasa ding ding khovel nikho vang ka",
+   "Semnemkim a deng nasa",
+   "Gam khat a jing jong tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 284",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pathen na khat eiho na Jesu lhung",
+  "Thei jing khat in jong"
+ ],
+ "chorusAfterEachVerse": false
+}

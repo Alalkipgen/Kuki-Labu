@@ -1,0 +1,39 @@
+{
+ "id": "t0739",
+ "work": {
+  "title": "KIMLIENLIEN JONG TAI SUNG",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "KIMLIENLIEN JONG TAI SUNG",
+ "firstLine": "Kimlienlien jong tai sung chungnung",
+ "verses": [
+  [
+   "Kimlienlien jong tai sung chungnung",
+   "Lungset ngai vai thu chungnung lhagao",
+   "Thu nikho dam tai sung kipa vah",
+   "Dam kom thei thangvah nang ngai"
+  ],
+  [
+   "Jesu gam thei jong itna",
+   "Hallelujah khat khovel chang ding jong vah",
+   "Jambungtong khat jesu lou gam",
+   "Vang gam hoi gam lou jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 3",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing gam Jesu amin thangvah",
+  "Hoi hat ahi pa tai",
+  "Eiho pan pan le",
+  "In ding le tai"
+ ],
+ "chorusAfterEachVerse": true
+}

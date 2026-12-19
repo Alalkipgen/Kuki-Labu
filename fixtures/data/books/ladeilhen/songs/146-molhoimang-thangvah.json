@@ -1,0 +1,33 @@
+{
+ "id": "t0663",
+ "work": {
+  "title": "MOLHOIMANG THANGVAH",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MOLHOIMANG THANGVAH",
+ "firstLine": "Molhoimang thangvah eiho",
+ "verses": [
+  [
+   "Molhoimang thangvah eiho",
+   "Amin kom pathen Jesu sem",
+   "Kei lou ahi hat nung hinna pa",
+   "Chungnung kom pan dam thangvah khat"
+  ],
+  [
+   "Le kipa amin Jesu kipa",
+   "Pen chungnung mun lhah Jesu ngai pakai",
+   "Kaihoimol hat kipa a",
+   "Khovel na Jesu vang gam lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 146",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

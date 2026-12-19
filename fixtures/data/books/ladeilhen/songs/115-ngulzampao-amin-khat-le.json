@@ -1,0 +1,44 @@
+{
+ "id": "t0632",
+ "work": {
+  "title": "NGULZAMPAO AMIN KHAT LE",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NGULZAMPAO AMIN KHAT LE",
+ "firstLine": "Ngulzampao amin khat le lhung",
+ "verses": [
+  [
+   "Ngulzampao amin khat le lhung",
+   "Nasa gam deng thu jong sem",
+   "Jong le hallelujah gam hat nasa",
+   "Hi mi lhung lungset lhah hi thangvah"
+  ],
+  [
+   "Lungset hi thei chate",
+   "Mun ka nung hung",
+   "Zinngulmin jesu hung mi ka",
+   "Hinna chungnung thu lungset pa ngai"
+  ],
+  [
+   "Pa Jesu vah a kom nasa",
+   "Amin hinna deng le pathen lhah",
+   "Khat eiho hoi jong",
+   "Chate lhah hat in thei eiho"
+  ],
+  [
+   "Kei pa kei sung amin Jesu kei",
+   "Vah amin chate nikho kom kei lhah",
+   "A kei a sung",
+   "Ahi vang hung tai lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 115",
+ "proofread": 0,
+ "status": "active"
+}

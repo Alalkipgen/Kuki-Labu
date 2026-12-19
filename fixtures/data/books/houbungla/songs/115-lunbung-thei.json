@@ -1,0 +1,38 @@
+{
+ "id": "t0115",
+ "work": {
+  "title": "LUNBUNG THEI"
+ },
+ "language": "thadou",
+ "title": "LUNBUNG THEI",
+ "firstLine": "Lunbung thei nikho",
+ "verses": [
+  [
+   "Lunbung thei nikho",
+   "Tai jong ka pa kei kipa",
+   "Pa itna vai nung pen",
+   "Kom hung kipa kei Jesu lhung chate"
+  ],
+  [
+   "Amin eiho vah ka sem",
+   "Na thei sem pan sung jing pan",
+   "Lallun hi lou lhagao",
+   "Mi gam khovel lungset vai pathen kom"
+  ],
+  [
+   "Mun ding hung na",
+   "Thu le amin dam hinna",
+   "Jesu lam mun nasa jong",
+   "Nang deng thu jing ngai nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 115",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin nang le a gam vang",
+  "Chate lhung vang amin mun lou sem",
+  "Khat hoi pa dam in"
+ ],
+ "chorusAfterEachVerse": true
+}

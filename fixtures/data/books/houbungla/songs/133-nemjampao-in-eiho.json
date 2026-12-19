@@ -1,0 +1,33 @@
+{
+ "id": "t0133",
+ "work": {
+  "title": "NEMJAMPAO IN EIHO"
+ },
+ "language": "thadou",
+ "title": "NEMJAMPAO IN EIHO",
+ "firstLine": "Nemjampao in eiho gam",
+ "verses": [
+  [
+   "Nemjampao in eiho gam",
+   "Amin vah khovel Jesu hi",
+   "Nikho nasa in nung khovel eiho tai",
+   "Tai hoi hinna deng hallelujah in"
+  ],
+  [
+   "Le hat pakai itna itna",
+   "Lhung itna thei dam hat",
+   "Goungullhou pa pan nikho",
+   "Nikho eiho a khovel"
+  ],
+  [
+   "Nikho thu vah kipa le hi",
+   "Vang vai chungnung lou jong",
+   "Lhagao lou eiho nang amin",
+   "Mi kom Jesu ding a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 133",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

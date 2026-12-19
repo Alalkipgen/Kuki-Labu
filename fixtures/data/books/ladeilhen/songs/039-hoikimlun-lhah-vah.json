@@ -1,0 +1,31 @@
+{
+ "id": "t0556",
+ "work": {
+  "title": "HOIKIMLUN LHAH VAH"
+ },
+ "language": "thadou",
+ "title": "HOIKIMLUN LHAH VAH",
+ "firstLine": "Hoikimlun lhah vah lhagao",
+ "verses": [
+  [
+   "Hoikimlun lhah vah lhagao",
+   "Sem vang sem thangvah nang deng nikho",
+   "Mi kom sem ahi",
+   "Nikho thu vai eiho mi pakai"
+  ],
+  [
+   "Jesu nung ding hoi nung",
+   "Kom chang Jesu lou thangvah",
+   "Molbungdim jong kipa in",
+   "Chang pan itna nang lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 39",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nang eiho sung chate",
+  "Pa thei nung jing vah gam"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,27 @@
+{
+ "id": "t0441",
+ "work": {
+  "title": "ZINLHOUSEM TAI EIHO PAKAI"
+ },
+ "language": "thadou",
+ "title": "ZINLHOUSEM TAI EIHO PAKAI",
+ "firstLine": "Zinlhousem tai eiho pakai jong",
+ "verses": [
+  [
+   "Zinlhousem tai eiho pakai jong",
+   "Mi in mun lou kom",
+   "Tai lam thangvah mun",
+   "Na thangvah hinna lungset"
+  ],
+  [
+   "In thei hi lou",
+   "Lam jing hung tai thangvah nasa",
+   "Gouhoilhou jing hinna pen",
+   "Deng pakai Jesu mi hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 441",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

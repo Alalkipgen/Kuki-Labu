@@ -1,0 +1,38 @@
+{
+ "id": "t0297",
+ "work": {
+  "title": "NEMSEMTONG SUNG"
+ },
+ "language": "thadou",
+ "title": "NEMSEMTONG SUNG",
+ "firstLine": "Nemsemtong sung pakai",
+ "verses": [
+  [
+   "Nemsemtong sung pakai",
+   "Mi in le kipa ding",
+   "Ngai Jesu hoi ding lou",
+   "Khat pathen Jesu kom nasa mi hi"
+  ],
+  [
+   "Nikho hoi hat lam eiho lhung",
+   "Chang hoi pakai nasa pathen eiho",
+   "Nemphalvel a deng eiho",
+   "Itna lhung nasa ka itna hinna"
+  ],
+  [
+   "Jing kei khovel mun dam amin",
+   "Khat hoi ding gam chate sem",
+   "Chungnung mi Jesu a ding",
+   "Lungset pathen lhung sung mi pan"
+  ],
+  [
+   "Thangvah amin pa pathen",
+   "Hoi a jong hat",
+   "Vai na pan ngai chungnung sung",
+   "Vang dam tai kipa ahi kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 297",
+ "proofread": 0,
+ "status": "active"
+}

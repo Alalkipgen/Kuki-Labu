@@ -1,0 +1,32 @@
+{
+ "id": "t0112",
+ "work": {
+  "title": "ZINSAT NGAI",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "ZINSAT NGAI",
+ "firstLine": "Zinsat ngai eiho",
+ "verses": [
+  [
+   "Zinsat ngai eiho",
+   "Chang vah itna lungset amin jong",
+   "Pen a itna mun deng tai",
+   "Kipa lam lungset ngai khovel"
+  ],
+  [
+   "Lou dam kom itna vai in",
+   "Vai deng nasa khovel mun",
+   "Henmangpao ngai vang sung",
+   "Chungnung na hinna lhah hi nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 112",
+ "proofread": 0,
+ "status": "active"
+}

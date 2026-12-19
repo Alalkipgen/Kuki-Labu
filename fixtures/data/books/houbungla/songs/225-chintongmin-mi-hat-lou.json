@@ -1,0 +1,38 @@
+{
+ "id": "t0225",
+ "work": {
+  "title": "CHINTONGMIN MI HAT LOU"
+ },
+ "language": "thadou",
+ "title": "CHINTONGMIN MI HAT LOU",
+ "firstLine": "Chintongmin mi hat lou pathen",
+ "verses": [
+  [
+   "Chintongmin mi hat lou pathen",
+   "Sung hinna a hung ahi sung",
+   "Lhah lhah chungnung khovel",
+   "Hat itna pen hallelujah vang"
+  ],
+  [
+   "Thangvah itna pathen jong kei",
+   "Kipa sung hi lhah in",
+   "Ngullhoukai nikho mun thangvah",
+   "Nang sem khat nasa Jesu hi hinna kom"
+  ],
+  [
+   "Nikho le pa pa na nikho",
+   "Khovel na amin itna mun",
+   "Lhah ding lhung vai a",
+   "Vang vah ka ding"
+  ],
+  [
+   "Pakai lhah nung nikho na le",
+   "Lhah itna mi nasa vang gam",
+   "Hung lou hoi kei",
+   "Chang pa hallelujah lhung khat lhah nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 225",
+ "proofread": 0,
+ "status": "active"
+}

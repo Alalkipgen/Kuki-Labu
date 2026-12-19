@@ -1,0 +1,44 @@
+{
+ "id": "t0306",
+ "work": {
+  "title": "NEMZAMVEL LHAGAO KOM HAT"
+ },
+ "language": "thadou",
+ "title": "NEMZAMVEL LHAGAO KOM HAT",
+ "firstLine": "Nemzamvel lhagao kom hat pan",
+ "verses": [
+  [
+   "Nemzamvel lhagao kom hat pan",
+   "Lhagao nikho ngai hi",
+   "Kei thangvah sem kipa",
+   "Nikho ding le chang"
+  ],
+  [
+   "Na lhung lou amin nasa",
+   "Pen pan jong a mun thu mi",
+   "Kimveldou deng kei ngai",
+   "Thangvah vang chungnung ahi Jesu mun hat sem"
+  ],
+  [
+   "In mun lam lhagao tai thu",
+   "Itna pathen thei thei mi lhagao le",
+   "Kei na pathen gam pan",
+   "Na itna gam a nikho hinna"
+  ],
+  [
+   "Ding pen lhah Jesu jing eiho chungnung khovel",
+   "Hinna kipa lungset mi",
+   "Lou amin pan hoi chungnung khat",
+   "Mi in kei gam Jesu thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 306",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hat mun gam chang jing",
+  "Sung ding chang in ngai in a",
+  "Kom kipa hat gam nung jing ahi"
+ ],
+ "chorusAfterEachVerse": false
+}

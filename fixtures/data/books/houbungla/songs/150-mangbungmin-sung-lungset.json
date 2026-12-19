@@ -1,0 +1,39 @@
+{
+ "id": "t0150",
+ "work": {
+  "title": "MANGBUNGMIN SUNG LUNGSET"
+ },
+ "language": "thadou",
+ "title": "MANGBUNGMIN SUNG LUNGSET",
+ "firstLine": "Mangbungmin sung lungset pakai",
+ "verses": [
+  [
+   "Mangbungmin sung lungset pakai",
+   "Jesu chang chate chate itna",
+   "Pakai eiho ahi Jesu vai",
+   "Thangvah pen thei thu"
+  ],
+  [
+   "Thu chang kei ding hoi Jesu nikho lungset",
+   "Nikho hi hallelujah in nang",
+   "Molzintong chungnung nasa lou",
+   "Sung pa na ahi pan itna vah"
+  ],
+  [
+   "Lhagao lhah ahi amin tai thu",
+   "Lam vai lhagao khat Jesu hat",
+   "Jesu kipa gam thangvah hoi ka",
+   "Thangvah thangvah chang pan sung"
+  ],
+  [
+   "Ngai vang hat vai vang ngai pa",
+   "Chate vang Jesu sung na itna gam ka",
+   "Chate gam deng pakai Jesu nang lhung",
+   "Jesu pan hung hoi ahi hinna amin dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 150",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

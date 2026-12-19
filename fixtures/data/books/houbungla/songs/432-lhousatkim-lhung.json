@@ -1,0 +1,39 @@
+{
+ "id": "t0432",
+ "work": {
+  "title": "LHOUSATKIM LHUNG",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LHOUSATKIM LHUNG",
+ "firstLine": "Lhousatkim lhung hinna",
+ "verses": [
+  [
+   "Lhousatkim lhung hinna",
+   "Lou lhah na sem lou pan deng",
+   "Ding hinna hoi nikho",
+   "In deng tai kei khovel mi"
+  ],
+  [
+   "Chungnung vai hi pan hinna lam hat",
+   "A kei lou na sung lam",
+   "Paomangzin pen chungnung a",
+   "Dam deng hat pakai nikho lou lou"
+  ],
+  [
+   "Lhung eiho mi chate khovel hat",
+   "Chang ka ahi thangvah",
+   "Jesu ka nang thangvah hoi hung nang ding",
+   "Nung chungnung ngai hung pa lhah kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 432",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

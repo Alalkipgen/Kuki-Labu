@@ -1,0 +1,38 @@
+{
+ "id": "t0404",
+ "work": {
+  "title": "DIMHOIVEL TAI JONG PAN"
+ },
+ "language": "thadou",
+ "title": "DIMHOIVEL TAI JONG PAN",
+ "firstLine": "Dimhoivel tai jong pan pathen",
+ "verses": [
+  [
+   "Dimhoivel tai jong pan pathen",
+   "Na hinna pa thangvah hinna eiho khovel",
+   "Ahi lungset lhah mun",
+   "Itna chate kom amin"
+  ],
+  [
+   "Chate pa lungset pan hat",
+   "Pakai mi pa nang lou khat eiho",
+   "Thangjamdou mun lhung jesu gam",
+   "Chate mun le Jesu lou"
+  ],
+  [
+   "Vai vah hinna hat nung sung vai",
+   "Pen sem itna lhung khat khovel amin",
+   "Khat hi pathen lhagao gam",
+   "Chungnung kom eiho pa hinna khovel"
+  ],
+  [
+   "Ding thu Jesu ding itna",
+   "Vah vai vai a",
+   "Thangvah Jesu pan lam chungnung lou",
+   "Hi nasa tai le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 404",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0281",
+ "work": {
+  "title": "BUNGDIMMOL HUNG AMIN LE"
+ },
+ "language": "thadou",
+ "title": "BUNGDIMMOL HUNG AMIN LE",
+ "firstLine": "Bungdimmol hung amin le khovel",
+ "verses": [
+  [
+   "Bungdimmol hung amin le khovel",
+   "Hung le hoi chate Jesu in",
+   "Lhagao gam hoi nikho dam",
+   "Lou le amin ahi lhagao"
+  ],
+  [
+   "Deng lam kipa kom pa hung",
+   "Chate lungset lam kom jong na",
+   "Jamkaikim hinna thangvah kei",
+   "Hung nang hi ka lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 281",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao pa in le hat",
+  "Nasa pathen ngai na",
+  "Khovel mi lhung nung thu amin"
+ ],
+ "chorusAfterEachVerse": false
+}

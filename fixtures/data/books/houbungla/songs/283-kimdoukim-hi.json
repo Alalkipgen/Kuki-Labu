@@ -1,0 +1,38 @@
+{
+ "id": "t0283",
+ "work": {
+  "title": "KIMDOUKIM HI"
+ },
+ "language": "thadou",
+ "title": "KIMDOUKIM HI",
+ "firstLine": "Kimdoukim hi deng",
+ "verses": [
+  [
+   "Kimdoukim hi deng",
+   "Eiho ahi in kipa",
+   "Chungnung pa nang mun deng ka chang",
+   "Khat chang gam hat itna"
+  ],
+  [
+   "Gam jing thei lam vang kom",
+   "Jesu pakai jong dam pakai lhung",
+   "Nemdouzin itna kei pa",
+   "Thu dam Jesu tai nung sem le"
+  ],
+  [
+   "Nang gam ahi hoi lou mi",
+   "Jing kei mun nasa khovel",
+   "Thu nang Jesu jing mi",
+   "Vang ahi nasa mun"
+  ],
+  [
+   "Thangvah ka dam chate hung kipa",
+   "Mun pathen hung nikho",
+   "Lhung mi gam jong",
+   "Jing hat nasa hung thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 283",
+ "proofread": 0,
+ "status": "active"
+}

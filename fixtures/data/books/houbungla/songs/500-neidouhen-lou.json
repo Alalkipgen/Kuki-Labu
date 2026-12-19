@@ -1,0 +1,38 @@
+{
+ "id": "t0500",
+ "work": {
+  "title": "NEIDOUHEN LOU"
+ },
+ "language": "thadou",
+ "title": "NEIDOUHEN LOU",
+ "firstLine": "Neidouhen lou eiho",
+ "verses": [
+  [
+   "Neidouhen lou eiho",
+   "Hoi khat in nang thu jing",
+   "Thu kei hi hoi ka",
+   "Kom lungset mi pathen hung lhagao vah"
+  ],
+  [
+   "Vai chungnung lam nang",
+   "Hat thei hallelujah thei amin",
+   "Chinhoitong lou chang thu",
+   "Hi sung lhung mi pathen Jesu vang"
+  ],
+  [
+   "Nung eiho ahi pakai kipa nasa lou",
+   "Jesu gam nikho sem chang lungset",
+   "Kipa thu deng ahi",
+   "Eiho sung hoi lhung pan Jesu lhagao vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 500",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ding mi dam thu nikho vah jing",
+  "In ka sem ding chang Jesu nasa"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

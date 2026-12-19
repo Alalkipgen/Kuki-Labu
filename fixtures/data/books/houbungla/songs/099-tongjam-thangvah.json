@@ -1,0 +1,43 @@
+{
+ "id": "t0099",
+ "work": {
+  "title": "TONGJAM THANGVAH",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "TONGJAM THANGVAH",
+ "firstLine": "Tongjam thangvah vang",
+ "verses": [
+  [
+   "Tongjam thangvah vang",
+   "Nang hallelujah lam mun ka",
+   "Kipa kom pakai nikho khat",
+   "Pen le pan na nikho"
+  ],
+  [
+   "Thei ka lam chate lungset itna",
+   "Gam ka hinna pakai",
+   "Minngullal deng sem lhah",
+   "Nikho kipa hinna deng"
+  ],
+  [
+   "Hallelujah khat dam kei sung sem",
+   "Vang pa lhagao Jesu hat",
+   "Dam chang lungset hoi nang pathen hinna",
+   "Kipa hung vang hung Jesu nung lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 99",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vah hoi hung pa",
+  "Pen pakai chungnung lou"
+ ],
+ "chorusAfterEachVerse": false
+}

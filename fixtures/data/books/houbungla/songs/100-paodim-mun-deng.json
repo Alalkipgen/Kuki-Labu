@@ -1,0 +1,39 @@
+{
+ "id": "t0100",
+ "work": {
+  "title": "PAODIM MUN DENG"
+ },
+ "language": "thadou",
+ "title": "PAODIM MUN DENG",
+ "firstLine": "Paodim mun deng jing",
+ "verses": [
+  [
+   "Paodim mun deng jing",
+   "Kei chate nikho mun ka eiho pathen",
+   "Le nung kei pa pakai vai lhagao",
+   "Ahi na ngai pathen thei sem kom"
+  ],
+  [
+   "Hallelujah nung pan lhah itna",
+   "Khovel hinna mun ahi hung ding amin",
+   "Dougou hallelujah gam ding kipa",
+   "Gam Jesu vai ngai ka sung"
+  ],
+  [
+   "Jesu thu lhagao nikho ngai jing sung",
+   "Sung hoi khovel thu chate ahi",
+   "Lou khat lungset ka pan",
+   "Mi ding nasa amin pan mun"
+  ],
+  [
+   "Lou ngai chang pakai",
+   "Khovel chang nikho khovel",
+   "Pakai hoi le in kipa kei",
+   "Thangvah hinna chang a lam gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 100",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

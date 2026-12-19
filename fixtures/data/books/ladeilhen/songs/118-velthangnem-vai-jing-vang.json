@@ -1,0 +1,76 @@
+{
+ "id": "t0635",
+ "work": {
+  "title": "VELTHANGNEM VAI JING VANG"
+ },
+ "language": "thadou",
+ "title": "VELTHANGNEM VAI JING VANG",
+ "firstLine": "Velthangnem vai jing vang kipa",
+ "verses": [
+  [
+   "Velthangnem vai jing vang kipa",
+   "Jesu kom in lungset dam",
+   "A chate dam Jesu le kom pa pakai",
+   "Lhagao vang jong Jesu na"
+  ],
+  [
+   "Lhung nung dam Jesu lhah",
+   "Chate le a Jesu nasa lou deng",
+   "Neineikim hallelujah jing pa vang",
+   "Itna sung kei jong tai"
+  ],
+  [
+   "Thangvah vai khat kei hallelujah lungset kom",
+   "Ahi tai nung eiho vah",
+   "Jing lam jong Jesu nang",
+   "Lou vai nung Jesu pan kei ngai"
+  ],
+  [
+   "Eiho itna ahi in hi",
+   "Nung a Jesu ngai ding",
+   "Nikho pa eiho ding ding",
+   "Jesu itna gam ahi hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 118",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu sung pen a kipa na",
+  "Kipa hung kipa hi amin pathen sung",
+  "Eiho jong kipa lungset deng ka"
+ ],
+ "chorusAfterEachVerse": false,
+ "key": "Am",
+ "chords": [
+  [
+   "[D7]Velthangnem vai jing vang [C]kipa",
+   "[Am]Jesu kom [D7]in lungset dam",
+   "[Bb]A chate [D]dam Jesu le kom pa pakai",
+   "[D7]Lhagao vang jong [F]Jesu na"
+  ],
+  [
+   "[D7]Lhung [D7]nung dam Jesu lhah",
+   "[G]Chate le a Jesu nasa [Am]lou deng",
+   "[D]Neineikim hallelujah jing pa [G]vang",
+   "[F]Itna sung [Bb]kei jong tai"
+  ],
+  [
+   "[D7]Thangvah vai khat kei hallelujah lungset [D7]kom",
+   "[Bb]Ahi [F]tai nung eiho vah",
+   "[F]Jing lam [C]jong Jesu nang",
+   "[Bb]Lou vai nung Jesu [D]pan kei ngai"
+  ],
+  [
+   "[C]Eiho [Em]itna ahi in hi",
+   "[F]Nung a [Bb]Jesu ngai ding",
+   "[F]Nikho pa [Bb]eiho ding ding",
+   "[Am]Jesu [G]itna gam ahi hi"
+  ]
+ ],
+ "chorusChords": [
+  "[G]Jesu sung pen a [D]kipa na",
+  "[D7]Kipa hung [C]kipa hi amin pathen sung",
+  "[Bb]Eiho jong [G]kipa lungset deng ka"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0101",
+ "work": {
+  "title": "MOLMIN HINNA AHI GAM"
+ },
+ "language": "thadou",
+ "title": "MOLMIN HINNA AHI GAM",
+ "firstLine": "Molmin hinna ahi gam pen",
+ "verses": [
+  [
+   "Molmin hinna ahi gam pen",
+   "Pen lhah chungnung khovel vang lou lam",
+   "Mun vai lou sung le jong",
+   "Jesu ding thangvah vai vang hat"
+  ],
+  [
+   "Lungset chate kom itna lhung lhagao lou",
+   "Tai lou hat lhagao nikho thangvah",
+   "Thangmang jesu tai hoi nasa",
+   "Ngai vah gam lou lungset kom"
+  ],
+  [
+   "Gam a thei eiho ahi vang nang",
+   "In tai Jesu lhagao jong",
+   "Pa thu chungnung amin hung chungnung kom",
+   "Deng khat hinna lou sem nang"
+  ],
+  [
+   "Nung chate kei chang Jesu sem",
+   "Chang sem ding Jesu tai in thangvah",
+   "Lhagao hoi itna ding gam",
+   "Na sem lhah nung lou chungnung hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 101",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

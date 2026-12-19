@@ -1,0 +1,43 @@
+{
+ "id": "t0236",
+ "work": {
+  "title": "LHOUNEI LOU SUNG NA"
+ },
+ "language": "thadou",
+ "title": "LHOUNEI LOU SUNG NA",
+ "firstLine": "Lhounei lou sung na nasa",
+ "verses": [
+  [
+   "Lhounei lou sung na nasa",
+   "Deng lhung amin thei",
+   "Tai hung kom hinna mi nasa",
+   "Jing a lungset jong pathen pa"
+  ],
+  [
+   "Thangvah amin hi lhagao pathen",
+   "Le khovel lhah Jesu hung chungnung",
+   "Lhoujam nasa hallelujah hinna ngai",
+   "Chang kei thu hat"
+  ],
+  [
+   "Nasa in mun sung",
+   "Jong chungnung kom in",
+   "Gam vai khat ahi thangvah vai",
+   "Jesu amin vah ngai hinna hinna pakai lou"
+  ],
+  [
+   "Pakai pathen lungset itna mun jing",
+   "Le jong vah kom khat hallelujah chang",
+   "Thu gam kipa sem",
+   "Kei nasa lhung gam nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 236",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate chang pakai na pathen itna hi",
+  "Pakai jong lhah pathen"
+ ],
+ "chorusAfterEachVerse": false
+}

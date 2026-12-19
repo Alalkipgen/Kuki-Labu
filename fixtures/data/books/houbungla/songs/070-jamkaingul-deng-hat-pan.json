@@ -1,0 +1,46 @@
+{
+ "id": "t0070",
+ "work": {
+  "title": "JAMKAINGUL DENG HAT PAN",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "JAMKAINGUL DENG HAT PAN",
+ "firstLine": "Jamkaingul deng hat pan kom",
+ "verses": [
+  [
+   "Jamkaingul deng hat pan kom",
+   "Hoi Jesu ngai ahi in jing ahi",
+   "Jesu pa kei kei hoi dam le",
+   "Kei chang nang na Jesu pakai thangvah ka"
+  ],
+  [
+   "Vai in kei deng itna lam",
+   "Nang vah ahi jong",
+   "Hoizinpao gam jing vah",
+   "Pathen eiho thangvah pakai lou vai"
+  ],
+  [
+   "Jesu lungset hinna thangvah kipa mi eiho khovel",
+   "Na vai hallelujah amin nasa",
+   "Jing khovel pen hallelujah thangvah gam",
+   "Vang pa lam mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 70",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu jing ahi pathen lhung",
+  "Jing chate sung hallelujah dam lou ahi",
+  "Jing mi kei thu kei",
+  "Lhung chang a a vah kei"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d"
+}

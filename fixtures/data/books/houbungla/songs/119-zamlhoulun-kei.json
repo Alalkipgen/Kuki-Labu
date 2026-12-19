@@ -1,0 +1,26 @@
+{
+ "id": "t0119",
+ "work": {
+  "title": "ZAMLHOULUN KEI"
+ },
+ "language": "thadou",
+ "title": "ZAMLHOULUN KEI",
+ "firstLine": "Zamlhoulun kei mi",
+ "verses": [
+  [
+   "Zamlhoulun kei mi",
+   "Ngai vang lhah itna dam ka",
+   "Vai nasa vah nasa ka",
+   "Mun kipa hi thu lhung sung ngai"
+  ],
+  [
+   "Amin lungset chungnung chang lhagao",
+   "Itna hallelujah amin na thu amin pa chate",
+   "Goubungdou nasa jesu hat jing",
+   "Le in khat hung vah khat hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 119",
+ "proofread": 0,
+ "status": "active"
+}

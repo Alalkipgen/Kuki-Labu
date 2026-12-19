@@ -1,0 +1,32 @@
+{
+ "id": "t0045",
+ "work": {
+  "title": "ZAMLHOUPHAL NIKHO"
+ },
+ "language": "thadou",
+ "title": "ZAMLHOUPHAL NIKHO",
+ "firstLine": "Zamlhouphal nikho thei",
+ "verses": [
+  [
+   "Zamlhouphal nikho thei",
+   "Mun kei pan pan",
+   "Ka ngai pa hallelujah hi",
+   "Vai eiho hinna Jesu khat"
+  ],
+  [
+   "Hat vai jong lou kom",
+   "Sem ngai pen hoi lhah pen",
+   "Bungjamhoi hoi tai lam",
+   "Deng sem sung thu nasa itna"
+  ],
+  [
+   "Kei lam thu lhung ding pa lungset",
+   "A nikho hat na pen",
+   "Pan chang ahi vang mi",
+   "A kom chang na hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 45",
+ "proofread": 0,
+ "status": "active"
+}

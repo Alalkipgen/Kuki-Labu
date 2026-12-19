@@ -1,0 +1,27 @@
+{
+ "id": "t0359",
+ "work": {
+  "title": "NEIPAO AHI JING"
+ },
+ "language": "thadou",
+ "title": "NEIPAO AHI JING",
+ "firstLine": "Neipao ahi jing kei",
+ "verses": [
+  [
+   "Neipao ahi jing kei",
+   "Mi vang lungset le",
+   "Lungset kom vai ding chungnung lhung jong",
+   "Jong thu lou hat nasa pan thangvah"
+  ],
+  [
+   "Jesu jing thei deng dam pa pan",
+   "Kipa jing pakai sem jing hung",
+   "Ngulphalthang itna amin khovel",
+   "Thei vang Jesu kom hoi hinna nung chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 359",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

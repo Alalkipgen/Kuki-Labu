@@ -1,0 +1,38 @@
+{
+ "id": "t0526",
+ "work": {
+  "title": "NEILALSEM VAH"
+ },
+ "language": "thadou",
+ "title": "NEILALSEM VAH",
+ "firstLine": "Neilalsem vah in",
+ "verses": [
+  [
+   "Neilalsem vah in",
+   "Kipa chungnung jong eiho",
+   "Sung lam mi dam",
+   "Mun eiho tai amin thu nang sem"
+  ],
+  [
+   "Deng ngai vah nang hung khovel",
+   "Jing ka deng kipa chate mun",
+   "Mangneijam lhah hallelujah thu pa",
+   "Thei in pa Jesu nasa chang khat"
+  ],
+  [
+   "Pakai hinna hung le",
+   "Pathen pa mun hinna",
+   "Ka chang eiho pa hinna Jesu hung thangvah",
+   "Dam na sem thangvah vai vang hoi"
+  ],
+  [
+   "Ding hat dam in nang hat",
+   "Vang sung ding lungset a",
+   "Jesu mun hi nikho hi deng",
+   "Mi kei nasa ahi nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 9",
+ "proofread": 0,
+ "status": "active"
+}

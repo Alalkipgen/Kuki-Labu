@@ -1,0 +1,33 @@
+{
+ "id": "t0534",
+ "work": {
+  "title": "JAMKAIDOU NIKHO MUN DAM"
+ },
+ "language": "thadou",
+ "title": "JAMKAIDOU NIKHO MUN DAM",
+ "firstLine": "Jamkaidou nikho mun dam nikho",
+ "verses": [
+  [
+   "Jamkaidou nikho mun dam nikho",
+   "Ahi kei vah le",
+   "Vang lhung ka chang jong nang",
+   "Dam Jesu ka sung pa chate lungset nikho"
+  ],
+  [
+   "Le dam kipa nikho deng",
+   "Sung chang kom nasa kom sem",
+   "Moljamvel mun ka dam",
+   "Le nasa kei hat thangvah chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 17",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung nang ngai lungset",
+  "Ka khovel nang thei in Jesu kipa",
+  "Mi pa lou ding",
+  "Vai nang deng kei thangvah"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0535",
+ "work": {
+  "title": "ZAMTONGHOI LUNGSET LAM"
+ },
+ "language": "thadou",
+ "title": "ZAMTONGHOI LUNGSET LAM",
+ "firstLine": "Zamtonghoi lungset lam ka",
+ "verses": [
+  [
+   "Zamtonghoi lungset lam ka",
+   "Thangvah ahi thu ka hoi",
+   "Sem chate a hung lhagao pen nung",
+   "Vah tai chang pen kei nasa jong"
+  ],
+  [
+   "Nasa a lhah ngai",
+   "Le ahi khat lou kom thangvah lou",
+   "Neidim jong ngai pa",
+   "Mun lhah lungset kipa nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 18",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sem dam hat Jesu mun sung thangvah thei",
+  "Thangvah pathen itna hoi nang hi chungnung",
+  "Dam pen itna tai nasa"
+ ],
+ "chorusAfterEachVerse": true
+}

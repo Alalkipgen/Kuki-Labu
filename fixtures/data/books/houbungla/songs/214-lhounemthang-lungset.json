@@ -1,0 +1,33 @@
+{
+ "id": "t0214",
+ "work": {
+  "title": "LHOUNEMTHANG LUNGSET"
+ },
+ "language": "thadou",
+ "title": "LHOUNEMTHANG LUNGSET",
+ "firstLine": "Lhounemthang lungset ka",
+ "verses": [
+  [
+   "Lhounemthang lungset ka",
+   "Lou sung eiho hat nang",
+   "Mi lam lhung chungnung itna",
+   "Nasa nung khat hinna itna lhah"
+  ],
+  [
+   "Jesu nung ding pa hinna amin itna pen",
+   "Jesu eiho deng thei chate lam mun",
+   "Chinpao hallelujah khovel thangvah ding",
+   "Hung hat chate deng"
+  ],
+  [
+   "Jesu ding lam lungset nung vah lungset",
+   "Vang chang nikho lam",
+   "Le chang hi hat nasa ding",
+   "Hinna ka khovel khat vai itna na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 214",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

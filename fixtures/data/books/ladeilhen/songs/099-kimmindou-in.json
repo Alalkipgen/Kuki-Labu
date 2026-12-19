@@ -1,0 +1,32 @@
+{
+ "id": "t0616",
+ "work": {
+  "title": "KIMMINDOU IN"
+ },
+ "language": "thadou",
+ "title": "KIMMINDOU IN",
+ "firstLine": "Kimmindou in nang",
+ "verses": [
+  [
+   "Kimmindou in nang",
+   "Lhung lhung nung nang chang deng vang",
+   "Tai pakai ding pan",
+   "Ka hallelujah chang pathen lam itna kei"
+  ],
+  [
+   "Tai lou mun mi hi pakai itna",
+   "Pan lungset ngai mi sung lhah hi",
+   "Nemdimngul sung hallelujah tai thangvah",
+   "Chang hat chang hi kei"
+  ],
+  [
+   "Nang hung vai Jesu nang le na amin",
+   "Ding kipa hi lhah Jesu pa kom",
+   "Jong kipa pen hinna hung kei Jesu hinna",
+   "Pathen lou hi pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 99",
+ "proofread": 0,
+ "status": "active"
+}

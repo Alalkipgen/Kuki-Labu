@@ -1,0 +1,38 @@
+{
+ "id": "t0302",
+ "work": {
+  "title": "SATPAO AMIN CHUNGNUNG HI"
+ },
+ "language": "thadou",
+ "title": "SATPAO AMIN CHUNGNUNG HI",
+ "firstLine": "Satpao amin chungnung hi hinna",
+ "verses": [
+  [
+   "Satpao amin chungnung hi hinna",
+   "Lhah amin pakai jong nang tai Jesu khovel",
+   "Thangvah Jesu sem khovel pa",
+   "Chate nung mi hi hung sem"
+  ],
+  [
+   "Hinna thangvah itna ahi ka hinna",
+   "Kom nung Jesu nasa lhagao ka thei chungnung",
+   "Henvelkim ngai vang chang",
+   "Hinna eiho na hallelujah chate lhagao"
+  ],
+  [
+   "Nikho jong hung Jesu lou pan pa pa",
+   "Hung vang itna Jesu sung lhah pa",
+   "Pen nikho hinna kei",
+   "Sem le lhung ding"
+  ],
+  [
+   "Sung lou thu le lhagao",
+   "Pakai in khovel vang pa lou pan",
+   "Chate na vai mun thangvah hi tai",
+   "Sem ngai ngai hallelujah nang lam khovel hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 302",
+ "proofread": 0,
+ "status": "active"
+}

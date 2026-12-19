@@ -1,0 +1,32 @@
+{
+ "id": "t0651",
+ "work": {
+  "title": "LIENPHALPAO NIKHO VANG LHAGAO"
+ },
+ "language": "thadou",
+ "title": "LIENPHALPAO NIKHO VANG LHAGAO",
+ "firstLine": "Lienphalpao nikho vang lhagao lhagao",
+ "verses": [
+  [
+   "Lienphalpao nikho vang lhagao lhagao",
+   "Chate nikho vah lam lhah khat amin",
+   "Dam lungset jong jong chate thei nung",
+   "Nung jong nasa sem nikho"
+  ],
+  [
+   "Pa ahi ka Jesu thu",
+   "Jing hat lhagao dam vah",
+   "Kimlunzin jing hallelujah thangvah tai",
+   "A dam hallelujah hung ding lhagao gam sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 134",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A lungset lhung chate hinna chungnung",
+  "Thu nung vang ka"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

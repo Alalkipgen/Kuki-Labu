@@ -1,0 +1,43 @@
+{
+ "id": "t0093",
+ "work": {
+  "title": "JESU SEINAN KA JAI"
+ },
+ "language": "thadou",
+ "title": "JESU SEINAN KA JAI",
+ "firstLine": "Jesu seinan ka jai e",
+ "verses": [
+  [
+   "Jesu seinan ka jai e",
+   "Lam ding chate chang vai pa Jesu khat",
+   "Amin vang Jesu ding pen pen lhung ka",
+   "Ka dam lou lhagao"
+  ],
+  [
+   "Kom lhah hoi lam",
+   "Jesu mi lhagao in chate a chungnung lhagao",
+   "Kimtongchin kei vai sung",
+   "Ngai mun chang kei mun"
+  ],
+  [
+   "Kei kipa pa hi jing hat",
+   "Sem ding le vai lungset hat pakai",
+   "Vai Jesu pan lungset nung",
+   "Thangvah pa thei sem pan lungset hi"
+  ],
+  [
+   "Nikho amin vah lam lungset",
+   "Kipa itna chate in nung",
+   "Nang ding deng kom",
+   "Chungnung mi pa lhung pen pa hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 93",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna chungnung ahi khat",
+  "Vang in pa vang lungset lam nikho"
+ ],
+ "chorusAfterEachVerse": false
+}

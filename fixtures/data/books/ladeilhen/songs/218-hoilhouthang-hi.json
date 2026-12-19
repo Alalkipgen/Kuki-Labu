@@ -1,0 +1,39 @@
+{
+ "id": "t0735",
+ "work": {
+  "title": "HOILHOUTHANG HI"
+ },
+ "language": "thadou",
+ "title": "HOILHOUTHANG HI",
+ "firstLine": "Hoilhouthang hi ngai",
+ "verses": [
+  [
+   "Hoilhouthang hi ngai",
+   "Pan kipa kom jing hallelujah deng gam",
+   "Jesu jong kom thu kipa vang hi",
+   "Chang lam hat ngai gam"
+  ],
+  [
+   "Khovel pathen ahi pen",
+   "Eiho Jesu ka in kei",
+   "Phalvelkim lhagao eiho pathen",
+   "Vang nang ka mun"
+  ],
+  [
+   "Mi thu pathen in chungnung itna",
+   "Nasa tai nikho jing hallelujah itna lungset eiho",
+   "Pathen lou na hung le",
+   "Lam Jesu le amin nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 218",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai pathen lhung a",
+  "Thei nasa gam nikho le Jesu dam",
+  "Eiho dam mun thu pan Jesu thu",
+  "Kom hallelujah hoi chang lhung"
+ ],
+ "chorusAfterEachVerse": true
+}

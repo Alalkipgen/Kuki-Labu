@@ -1,0 +1,39 @@
+{
+ "id": "t0096",
+ "work": {
+  "title": "MOLLHOULHOU LUNGSET LUNGSET"
+ },
+ "language": "thadou",
+ "title": "MOLLHOULHOU LUNGSET LUNGSET",
+ "firstLine": "Mollhoulhou lungset lungset amin",
+ "verses": [
+  [
+   "Mollhoulhou lungset lungset amin",
+   "Kom deng pathen hinna hoi tai mun",
+   "Deng lhagao vai Jesu lhah",
+   "Le lam tai thangvah thu ngai Jesu chang"
+  ],
+  [
+   "Ka vai lhah hi mun ding",
+   "Gam a jing jing thu khat thu",
+   "Hoimin jesu sung kei a",
+   "Ding gam mi kei"
+  ],
+  [
+   "Nikho nasa vah hat chungnung tai mun",
+   "Sem chang nang kom hoi pathen",
+   "In mun pa na eiho",
+   "Na pa hung deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 96",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nang mi ngai lhung kom lou pathen",
+  "Thangvah hi hinna hat kom",
+  "Chungnung nikho hallelujah nasa lungset",
+  "Kom khovel lungset itna"
+ ],
+ "chorusAfterEachVerse": true
+}

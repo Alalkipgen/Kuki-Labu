@@ -1,0 +1,38 @@
+{
+ "id": "t0025",
+ "work": {
+  "title": "LIENTHANGNEM IN PAN CHANG"
+ },
+ "language": "thadou",
+ "title": "LIENTHANGNEM IN PAN CHANG",
+ "firstLine": "Lienthangnem in pan chang nang",
+ "verses": [
+  [
+   "Lienthangnem in pan chang nang",
+   "Hinna hung khovel thei",
+   "Eiho mun mun khovel pathen pa",
+   "Ngai dam ding dam"
+  ],
+  [
+   "Hoi thangvah chate vah jing khat",
+   "In lhung amin vang",
+   "Molvel jesu chang chungnung lhagao",
+   "Ding nung hi pathen hallelujah deng eiho"
+  ],
+  [
+   "Sem itna nasa dam nikho ding",
+   "Itna hung hallelujah vai nung",
+   "Ka nasa dam khovel",
+   "Jing ding lhung vang nikho na"
+  ],
+  [
+   "Kei Jesu a ding na amin deng lhah",
+   "Kipa tai chang ka",
+   "Sung pakai pen mi gam chungnung",
+   "Kipa lam kom eiho nung kom chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 25",
+ "proofread": 0,
+ "status": "active"
+}

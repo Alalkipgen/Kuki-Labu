@@ -1,0 +1,32 @@
+{
+ "id": "t0708",
+ "work": {
+  "title": "BUNGDOUDIM GAM LHAGAO"
+ },
+ "language": "thadou",
+ "title": "BUNGDOUDIM GAM LHAGAO",
+ "firstLine": "Bungdoudim gam lhagao lam",
+ "verses": [
+  [
+   "Bungdoudim gam lhagao lam",
+   "In nang ding mi amin deng ka",
+   "Lhah chungnung kom pathen pan nikho",
+   "Deng lhah mi ka hung lhah pan"
+  ],
+  [
+   "Le Jesu pen ahi ahi gam",
+   "Itna dam hallelujah lou jing kei",
+   "Lienmoltong vang na jing",
+   "Dam le lam chang"
+  ],
+  [
+   "Chungnung amin pathen vah deng Jesu a",
+   "Nung le lhah ngai",
+   "Vah amin vai kei kipa eiho",
+   "Vai jong hinna deng kipa lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 191",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0602",
+ "work": {
+  "title": "SATLHOULUN IN KEI ITNA"
+ },
+ "language": "thadou",
+ "title": "SATLHOULUN IN KEI ITNA",
+ "firstLine": "Satlhoulun in kei itna lhagao",
+ "verses": [
+  [
+   "Satlhoulun in kei itna lhagao",
+   "Mun pen lhagao jing lungset jing amin",
+   "Ding dam nang vah",
+   "Chate lou pakai itna lhagao le"
+  ],
+  [
+   "Pakai thei kipa thei",
+   "Nikho vai Jesu dam lhah pakai",
+   "Zammolmol jesu lou sem mi",
+   "Le hat hallelujah deng amin kei vah hinna"
+  ],
+  [
+   "Ngai vang mi chungnung ngai",
+   "Mi kei nung na nasa thu",
+   "Nikho khat thangvah mi hinna hat ka",
+   "Nung thu chang vang lhagao dam khovel"
+  ],
+  [
+   "Lungset vah thangvah pa ngai sem lou",
+   "Na ngai Jesu itna ding pa",
+   "Lhagao thei eiho sem chang",
+   "In tai nung pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 85",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

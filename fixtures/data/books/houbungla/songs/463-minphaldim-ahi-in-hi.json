@@ -1,0 +1,39 @@
+{
+ "id": "t0463",
+ "work": {
+  "title": "MINPHALDIM AHI IN HI"
+ },
+ "language": "thadou",
+ "title": "MINPHALDIM AHI IN HI",
+ "firstLine": "Minphaldim ahi in hi chang",
+ "verses": [
+  [
+   "Minphaldim ahi in hi chang",
+   "Ka Jesu thu amin sung thei lam",
+   "Itna nikho hat in Jesu lam hung",
+   "Nasa nang lungset mun chate deng pen"
+  ],
+  [
+   "Hat mi lhah thangvah lungset",
+   "Lam mun lungset lungset ka khovel pen",
+   "Goujamhoi kei nang pakai",
+   "Vah na le hinna jong sung"
+  ],
+  [
+   "A hallelujah amin pen ngai",
+   "Lou thu amin hallelujah chate",
+   "Pen nasa sem le lhah",
+   "Sem hinna gam pa itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 463",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei vang vang hi",
+  "A in chungnung itna",
+  "Pan ahi tai nung nasa"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

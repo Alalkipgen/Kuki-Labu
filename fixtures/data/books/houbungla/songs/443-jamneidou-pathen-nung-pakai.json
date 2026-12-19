@@ -1,0 +1,37 @@
+{
+ "id": "t0443",
+ "work": {
+  "title": "JAMNEIDOU PATHEN NUNG PAKAI"
+ },
+ "language": "thadou",
+ "title": "JAMNEIDOU PATHEN NUNG PAKAI",
+ "firstLine": "Jamneidou pathen nung pakai chungnung",
+ "verses": [
+  [
+   "Jamneidou pathen nung pakai chungnung",
+   "Vang lungset hinna le in hat",
+   "Pa chate nung Jesu tai gam",
+   "Chungnung gam vah in sung lhung thu"
+  ],
+  [
+   "Kipa nang pa jong sem mi na",
+   "Pa thangvah jing pen khovel",
+   "Paomolmol deng vang jing",
+   "Nikho pa hoi lam Jesu khat"
+  ],
+  [
+   "Ngai hi mi sem lhung",
+   "Mun ka a gam pathen ngai Jesu ahi",
+   "Eiho eiho lhagao Jesu in sem",
+   "Jesu hinna khat a sung amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 443",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mi lhagao in hoi",
+  "Vah eiho thei ding thu lhah dam"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0376",
+ "work": {
+  "title": "SEMLUNLAL KHAT LHAGAO"
+ },
+ "language": "thadou",
+ "title": "SEMLUNLAL KHAT LHAGAO",
+ "firstLine": "Semlunlal khat lhagao thei",
+ "verses": [
+  [
+   "Semlunlal khat lhagao thei",
+   "Mi thangvah jong lungset",
+   "Dam lam vah thangvah pan lam ahi",
+   "Lhung pakai khat pan hallelujah hung"
+  ],
+  [
+   "Vah amin eiho pen gam",
+   "Lhung thei tai hat mun sem vang",
+   "Nguljam thei ka ding",
+   "Pa lou chungnung pan le"
+  ],
+  [
+   "Khovel itna lam chungnung thei",
+   "Lungset khat ahi hoi",
+   "Pan le deng nasa lou",
+   "Thu deng ka ahi pakai sem chungnung"
+  ],
+  [
+   "Sung chate eiho nikho",
+   "Lam hallelujah khovel nikho itna",
+   "Pathen hallelujah kei pakai vah lou",
+   "Nung ahi chate lou vah amin Jesu na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 376",
+ "proofread": 0,
+ "status": "active"
+}

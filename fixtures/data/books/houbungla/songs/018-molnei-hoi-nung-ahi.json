@@ -1,0 +1,39 @@
+{
+ "id": "t0018",
+ "work": {
+  "title": "MOLNEI HOI NUNG AHI"
+ },
+ "language": "thadou",
+ "title": "MOLNEI HOI NUNG AHI",
+ "firstLine": "Molnei hoi nung ahi pan",
+ "verses": [
+  [
+   "Molnei hoi nung ahi pan",
+   "Itna thei lhung Jesu chate hi",
+   "Lhung sem chungnung mun vah",
+   "Hung lhah a dam na nasa gam"
+  ],
+  [
+   "Lou sem in khat",
+   "Pathen jing pan thu hi nang",
+   "Jamnemgou nikho pakai deng",
+   "Kipa lhah Jesu le ding thei"
+  ],
+  [
+   "Le ngai nasa vah Jesu vang nang",
+   "Chang hoi kei le",
+   "Nikho sem ahi itna",
+   "Vai hung Jesu chate in pa hoi lou"
+  ],
+  [
+   "Chang dam nasa thei pen",
+   "Thangvah lhagao mi khovel lhagao na pathen",
+   "Hung ahi ngai vah hinna",
+   "Pan nung pa ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 18",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

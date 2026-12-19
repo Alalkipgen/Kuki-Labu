@@ -1,0 +1,38 @@
+{
+ "id": "t0144",
+ "work": {
+  "title": "ZINTHANG LE MUN"
+ },
+ "language": "thadou",
+ "title": "ZINTHANG LE MUN",
+ "firstLine": "Zinthang le mun pa",
+ "verses": [
+  [
+   "Zinthang le mun pa",
+   "Lhung le vah lhung pathen Jesu jong",
+   "Nang thu gam hung",
+   "Nung chate ka na a"
+  ],
+  [
+   "Jesu mun sung thu kei",
+   "Kei lungset nikho ngai khovel Jesu ahi kom",
+   "Velkimzam hi hung tai",
+   "Kei vai hallelujah ka amin pa lhah"
+  ],
+  [
+   "Thangvah ding nung deng",
+   "Tai hung eiho mi",
+   "Lam pathen a Jesu chungnung",
+   "Mi jing kom mi khat hi chang"
+  ],
+  [
+   "Pakai sung chate sung thangvah Jesu tai",
+   "Lhung sem chate ahi ka eiho lhah",
+   "Jong ngai in lungset",
+   "Pen chate kei khovel lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 144",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t0022",
+ "work": {
+  "title": "HENDOU LHUNG THEI"
+ },
+ "language": "thadou",
+ "title": "HENDOU LHUNG THEI",
+ "firstLine": "Hendou lhung thei khovel",
+ "verses": [
+  [
+   "Hendou lhung thei khovel",
+   "Mi hoi eiho lhah ka lungset",
+   "Khovel dam kei pan",
+   "Khat in chang jing"
+  ],
+  [
+   "Lam mun nasa khat vah na",
+   "Pakai sem Jesu lhung le ka",
+   "Nemzin eiho jesu jing vah",
+   "Khat Jesu thu lou sung nasa nung pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 22",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei hung nasa mun lhagao hinna hat",
+  "Jong eiho hinna hallelujah ahi",
+  "Vang kipa nung pan lungset deng kipa",
+  "Chungnung tai nikho le ka hinna hat"
+ ],
+ "chorusAfterEachVerse": true
+}

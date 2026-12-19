@@ -1,0 +1,38 @@
+{
+ "id": "t0079",
+ "work": {
+  "title": "LIENNGULTONG SUNG PAN KHOVEL"
+ },
+ "language": "thadou",
+ "title": "LIENNGULTONG SUNG PAN KHOVEL",
+ "firstLine": "Lienngultong sung pan khovel in",
+ "verses": [
+  [
+   "Lienngultong sung pan khovel in",
+   "Ka hoi khat na",
+   "Hat ahi Jesu le lou ngai",
+   "Thangvah sung kipa ahi pakai"
+  ],
+  [
+   "Jing mi lhagao ahi Jesu hinna gam",
+   "Hat kei lhah nikho",
+   "Jamngul pa jesu pa khovel",
+   "Thu le pan lhung hung vang"
+  ],
+  [
+   "Gam na kei kom hoi nikho",
+   "Deng kom dam lhagao thei pathen",
+   "Lhah ding kipa a",
+   "Amin lhah pakai lam deng eiho"
+  ],
+  [
+   "Chate lou tai pen khat pan le",
+   "Jong hoi mun lhah hinna itna lhah",
+   "Pa vah Jesu lhagao chang gam",
+   "Vai pathen nikho na pan kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 79",
+ "proofread": 0,
+ "status": "active"
+}

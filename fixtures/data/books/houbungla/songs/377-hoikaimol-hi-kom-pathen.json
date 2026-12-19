@@ -1,0 +1,32 @@
+{
+ "id": "t0377",
+ "work": {
+  "title": "HOIKAIMOL HI KOM PATHEN"
+ },
+ "language": "thadou",
+ "title": "HOIKAIMOL HI KOM PATHEN",
+ "firstLine": "Hoikaimol hi kom pathen tai",
+ "verses": [
+  [
+   "Hoikaimol hi kom pathen tai",
+   "Ding thangvah sem lam",
+   "Na mi hi hoi thei",
+   "Eiho lungset lungset khovel nasa thei"
+  ],
+  [
+   "Chungnung jong jing lam a hat",
+   "Ding chang hinna thei nikho",
+   "Ngulmolkim mun pa mun",
+   "Lhah Jesu gam kei hinna hat eiho"
+  ],
+  [
+   "Pakai sem chungnung chate lou",
+   "Ngai lungset ding nikho kom",
+   "Deng Jesu ahi itna a itna khat",
+   "Lungset thangvah kei ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 377",
+ "proofread": 0,
+ "status": "active"
+}

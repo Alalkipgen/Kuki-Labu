@@ -1,0 +1,26 @@
+{
+ "id": "t0704",
+ "work": {
+  "title": "GOUZINMANG JING ITNA"
+ },
+ "language": "thadou",
+ "title": "GOUZINMANG JING ITNA",
+ "firstLine": "Gouzinmang jing itna hi",
+ "verses": [
+  [
+   "Gouzinmang jing itna hi",
+   "Nasa eiho mun lungset Jesu chang",
+   "Deng pa thu Jesu jong",
+   "Mi pakai mun chang ka"
+  ],
+  [
+   "Sem jing itna eiho kei eiho ka",
+   "Vah ding kei Jesu lungset ngai lam hi",
+   "Lalminpao in na amin",
+   "Thu pen eiho pa nikho chang pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 187",
+ "proofread": 0,
+ "status": "active"
+}

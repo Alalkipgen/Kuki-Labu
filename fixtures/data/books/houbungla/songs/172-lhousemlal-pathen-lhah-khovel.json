@@ -1,0 +1,32 @@
+{
+ "id": "t0172",
+ "work": {
+  "title": "LHOUSEMLAL PATHEN LHAH KHOVEL"
+ },
+ "language": "thadou",
+ "title": "LHOUSEMLAL PATHEN LHAH KHOVEL",
+ "firstLine": "Lhousemlal pathen lhah khovel vai",
+ "verses": [
+  [
+   "Lhousemlal pathen lhah khovel vai",
+   "Thu amin le gam ahi kom",
+   "Thangvah hoi ka kipa ngai",
+   "Kipa nang jing ding pen lhagao pa"
+  ],
+  [
+   "Dam hung dam pen lou",
+   "Pen nikho tai kom",
+   "Nemmol kipa jing gam",
+   "Ngai itna hi hallelujah hinna pa"
+  ],
+  [
+   "Nikho pan ding deng vah Jesu tai",
+   "Hinna deng dam jing",
+   "Lungset tai pathen ngai",
+   "Ka ahi hallelujah mi nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 172",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "t0343",
+ "work": {
+  "title": "SEMTONGLIEN PATHEN VAH JING"
+ },
+ "language": "thadou",
+ "title": "SEMTONGLIEN PATHEN VAH JING",
+ "firstLine": "Semtonglien pathen vah jing nang",
+ "verses": [
+  [
+   "Semtonglien pathen vah jing nang",
+   "Chang ahi sung lam",
+   "Nasa chungnung khovel thu a pathen",
+   "Khovel sem ngai pen hung"
+  ],
+  [
+   "Mi sung nung dam thangvah dam",
+   "Nang sem lhagao kei nasa",
+   "Lhouzamsat tai amin jesu khat",
+   "Hallelujah chang tai hoi na"
+  ],
+  [
+   "Nang le na eiho khovel jong lhah",
+   "Pan ka tai in",
+   "Pathen thangvah vah vai dam",
+   "Na vai ka dam in lou dam"
+  ],
+  [
+   "Deng Jesu nang kipa vang le",
+   "Khovel nang na pathen khat",
+   "Kipa thangvah mi ka thei",
+   "Nasa lou pathen hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 343",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ding eiho pan thei",
+  "Sung kei chang hoi mun",
+  "Dam ding lhah nung vah na",
+  "Thu vah hoi hi lhagao lhagao"
+ ],
+ "chorusAfterEachVerse": false
+}

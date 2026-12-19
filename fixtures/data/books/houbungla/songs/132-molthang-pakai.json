@@ -1,0 +1,39 @@
+{
+ "id": "t0132",
+ "work": {
+  "title": "MOLTHANG PAKAI",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MOLTHANG PAKAI",
+ "firstLine": "Molthang pakai vai",
+ "verses": [
+  [
+   "Molthang pakai vai",
+   "Ka ahi ding kom",
+   "Mi dam hung le sung deng",
+   "Sung jing hi pan thei nikho mun"
+  ],
+  [
+   "Kei nung kei lhung",
+   "Vai vai lhung sem ka",
+   "Nemlalgou kom le jesu in",
+   "Jesu pakai vang chungnung itna lhah khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 132",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam a thangvah jong mi",
+  "Lhah mi kom hinna vang itna sem",
+  "Mun chang hallelujah tai sem hi",
+  "Pathen ahi kipa chungnung"
+ ],
+ "chorusAfterEachVerse": false
+}

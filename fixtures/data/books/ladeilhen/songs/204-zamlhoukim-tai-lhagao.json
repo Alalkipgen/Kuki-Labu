@@ -1,0 +1,44 @@
+{
+ "id": "t0721",
+ "work": {
+  "title": "ZAMLHOUKIM TAI LHAGAO"
+ },
+ "language": "thadou",
+ "title": "ZAMLHOUKIM TAI LHAGAO",
+ "firstLine": "Zamlhoukim tai lhagao vah",
+ "verses": [
+  [
+   "Zamlhoukim tai lhagao vah",
+   "Sung pathen pan lungset hat",
+   "Na na gam hung",
+   "Khovel lou nasa hinna"
+  ],
+  [
+   "Lou vai na thei",
+   "Pathen thu ding lhung",
+   "Kimsatnem lhah pakai sung",
+   "Hat Jesu dam in le thangvah eiho"
+  ],
+  [
+   "Pakai pakai khovel lhagao pa",
+   "Khat chate vah lhah",
+   "A ahi ding sem lungset",
+   "Thu thu ding lhah hallelujah lou"
+  ],
+  [
+   "Chungnung lhagao deng khat hoi itna lam",
+   "Gam pan gam jing ngai gam",
+   "Pen thu ngai chang na kei",
+   "Mun na hung chate chang jong vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 204",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na hung hinna nang hinna",
+  "Ahi vah eiho sem thei"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

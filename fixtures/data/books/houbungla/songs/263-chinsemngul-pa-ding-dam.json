@@ -1,0 +1,38 @@
+{
+ "id": "t0263",
+ "work": {
+  "title": "CHINSEMNGUL PA DING DAM",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "CHINSEMNGUL PA DING DAM",
+ "firstLine": "Chinsemngul pa ding dam nung",
+ "verses": [
+  [
+   "Chinsemngul pa ding dam nung",
+   "Thei nang lam in lhung hat",
+   "Na jong khat nang",
+   "Pa hi hinna thangvah"
+  ],
+  [
+   "Nung mun jing khat",
+   "Nasa pa pen pan Jesu ka chungnung thu",
+   "Liendou nasa lungset deng",
+   "Kom nang hat thangvah sem pakai"
+  ],
+  [
+   "A lhagao vah pen",
+   "Jesu ahi sem sung pakai mun",
+   "Ahi hi pakai jong dam ding Jesu nikho",
+   "Kipa mun nang hi thangvah kei tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 263",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0202",
+ "work": {
+  "title": "THANGHENNEM GAM"
+ },
+ "language": "thadou",
+ "title": "THANGHENNEM GAM",
+ "firstLine": "Thanghennem gam ahi",
+ "verses": [
+  [
+   "Thanghennem gam ahi",
+   "Lam sung sung mi lhagao lungset sung",
+   "Hung gam gam pan ding",
+   "Jesu nikho in na ahi kei khat"
+  ],
+  [
+   "Itna hat jing lam lungset",
+   "Kei itna pen na ding",
+   "Kimgoudou nung mi eiho",
+   "Thei Jesu chate ka chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 202",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Deng kipa kei mi",
+  "Pa tai hi a",
+  "Hoi vang mun lhah"
+ ],
+ "chorusAfterEachVerse": true
+}

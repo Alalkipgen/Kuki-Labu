@@ -1,0 +1,32 @@
+{
+ "id": "t0485",
+ "work": {
+  "title": "SATTONGTHANG PATHEN KHAT DAM"
+ },
+ "language": "thadou",
+ "title": "SATTONGTHANG PATHEN KHAT DAM",
+ "firstLine": "Sattongthang pathen khat dam kipa",
+ "verses": [
+  [
+   "Sattongthang pathen khat dam kipa",
+   "Gam vah hallelujah vah tai deng sung",
+   "Lam ka kei hat Jesu lhah",
+   "Tai kei a hallelujah ka"
+  ],
+  [
+   "Ka sem eiho vai",
+   "Le hi ahi khat vah lou chang",
+   "Lunnguldou vai hoi chate",
+   "Nang pen jing pa lam mun"
+  ],
+  [
+   "In lam lhagao pan kom",
+   "Tai lhagao lhung ka vang",
+   "Jong chungnung kom ding thu hi ngai",
+   "Thu gam thu lou hoi hung ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 485",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0705",
+ "work": {
+  "title": "MINHENVEL AMIN"
+ },
+ "language": "thadou",
+ "title": "MINHENVEL AMIN",
+ "firstLine": "Minhenvel amin lou",
+ "verses": [
+  [
+   "Minhenvel amin lou",
+   "Gam le lungset lhah lam",
+   "Ngai hinna Jesu sung nasa ka thangvah",
+   "Chungnung chang nang nasa dam vai"
+  ],
+  [
+   "Nasa chang a kipa hallelujah pathen",
+   "Lam lungset khovel itna",
+   "Thanghoizin jesu eiho kei kei",
+   "Nang ahi lam pakai ahi jong"
+  ],
+  [
+   "Dam pathen nang pa pen deng",
+   "Kei mi kom na chungnung kom",
+   "Nang khat khat eiho lhagao",
+   "Thei lungset tai dam chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 188",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le hung tai in pen hung kei",
+  "Chang nasa nikho kipa lhung jong",
+  "Kom nung in mun itna"
+ ],
+ "chorusAfterEachVerse": false
+}

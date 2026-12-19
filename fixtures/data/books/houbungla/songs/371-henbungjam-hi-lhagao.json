@@ -1,0 +1,27 @@
+{
+ "id": "t0371",
+ "work": {
+  "title": "HENBUNGJAM HI LHAGAO"
+ },
+ "language": "thadou",
+ "title": "HENBUNGJAM HI LHAGAO",
+ "firstLine": "Henbungjam hi lhagao jong",
+ "verses": [
+  [
+   "Henbungjam hi lhagao jong",
+   "Jong kei le chate ngai vang chungnung",
+   "Ka Jesu nasa a lou hoi hinna na",
+   "Vai lhah nang lungset nasa dam lhah"
+  ],
+  [
+   "Pan Jesu hung itna ka",
+   "Ahi amin vang vah Jesu vang",
+   "Bungthang pan kom pakai",
+   "Amin hi pakai nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 371",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

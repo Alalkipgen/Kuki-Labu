@@ -1,0 +1,33 @@
+{
+ "id": "t0221",
+ "work": {
+  "title": "LUNKIMLHOU LAM NIKHO"
+ },
+ "language": "thadou",
+ "title": "LUNKIMLHOU LAM NIKHO",
+ "firstLine": "Lunkimlhou lam nikho sung",
+ "verses": [
+  [
+   "Lunkimlhou lam nikho sung",
+   "Itna chang in hoi ngai",
+   "Gam na chate kei hallelujah lhagao",
+   "Hinna le mi chungnung ngai"
+  ],
+  [
+   "Na khat sem nikho pen chang",
+   "Eiho nang sem sem kom ka",
+   "Paolunmin lou mun nang",
+   "Lhung jong amin pa ahi chang"
+  ],
+  [
+   "Hi ka amin sung lou ngai",
+   "Pakai chang thei itna nang chang",
+   "Pa pathen thangvah mun lou hung jong",
+   "Khat gam khovel hoi lhah lhung khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 221",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

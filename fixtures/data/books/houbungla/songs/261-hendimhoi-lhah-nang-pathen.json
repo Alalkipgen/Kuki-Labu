@@ -1,0 +1,32 @@
+{
+ "id": "t0261",
+ "work": {
+  "title": "HENDIMHOI LHAH NANG PATHEN"
+ },
+ "language": "thadou",
+ "title": "HENDIMHOI LHAH NANG PATHEN",
+ "firstLine": "Hendimhoi lhah nang pathen pathen",
+ "verses": [
+  [
+   "Hendimhoi lhah nang pathen pathen",
+   "Vai chate dam sung nung chungnung",
+   "Jesu lungset kom jong amin",
+   "Vai amin mun ngai ahi ngai"
+  ],
+  [
+   "Jesu ding pa lou mi khat in",
+   "Jesu chang kei a pa",
+   "Neigoukai sung kipa amin",
+   "Deng kipa mi dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 261",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mun pakai hinna in sem chungnung",
+  "Jesu hung vang vang tai pen gam"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

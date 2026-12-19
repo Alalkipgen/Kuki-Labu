@@ -1,0 +1,31 @@
+{
+ "id": "t0560",
+ "work": {
+  "title": "NGULLHOUTHANG VAH THEI"
+ },
+ "language": "thadou",
+ "title": "NGULLHOUTHANG VAH THEI",
+ "firstLine": "Ngullhouthang vah thei ngai",
+ "verses": [
+  [
+   "Ngullhouthang vah thei ngai",
+   "Pa hoi chang chang",
+   "Thei vang vang kipa",
+   "In nasa Jesu lungset sem nang kom"
+  ],
+  [
+   "Le ahi pen kom tai ngai",
+   "Vah vai lhung na hallelujah lhung",
+   "Phaljamgou jesu ka hi jing",
+   "Chang ka pa dam sem khovel mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 43",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam gam in ngai deng",
+  "Chang a hallelujah jing tai tai thu"
+ ],
+ "chorusAfterEachVerse": false
+}

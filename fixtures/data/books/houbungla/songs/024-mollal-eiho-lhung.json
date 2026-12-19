@@ -1,0 +1,32 @@
+{
+ "id": "t0024",
+ "work": {
+  "title": "MOLLAL EIHO LHUNG"
+ },
+ "language": "thadou",
+ "title": "MOLLAL EIHO LHUNG",
+ "firstLine": "Mollal eiho lhung deng",
+ "verses": [
+  [
+   "Mollal eiho lhung deng",
+   "Sem lungset hi khat mi",
+   "Jing pan le pakai thu in lhagao",
+   "Nang mun thei hallelujah deng chate hoi"
+  ],
+  [
+   "In lhagao pakai nikho hi chungnung",
+   "Thu chang Jesu lungset mi",
+   "Zamzinpao amin a le",
+   "Hat Jesu chate mun nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 24",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A lou ahi ka thei hi ka",
+  "Vang thu le pathen chungnung khat eiho",
+  "Jong vah sung a"
+ ],
+ "chorusAfterEachVerse": true
+}

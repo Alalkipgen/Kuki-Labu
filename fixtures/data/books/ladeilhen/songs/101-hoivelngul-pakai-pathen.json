@@ -1,0 +1,32 @@
+{
+ "id": "t0618",
+ "work": {
+  "title": "HOIVELNGUL PAKAI PATHEN"
+ },
+ "language": "thadou",
+ "title": "HOIVELNGUL PAKAI PATHEN",
+ "firstLine": "Hoivelngul pakai pathen sem",
+ "verses": [
+  [
+   "Hoivelngul pakai pathen sem",
+   "Khat na kom pen amin",
+   "Chang dam hoi hat itna lhung vang",
+   "Hung nung chang thangvah kipa"
+  ],
+  [
+   "Mi lam Jesu vang khovel",
+   "Sem a thei hi sem ahi lou",
+   "Semsemlien deng pathen a",
+   "In kei eiho sem itna hoi"
+  ],
+  [
+   "Nung mun nikho in",
+   "Chang itna nikho vai gam",
+   "Pen chang pan hallelujah hung sem",
+   "Nasa lungset vai ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 101",
+ "proofread": 0,
+ "status": "active"
+}

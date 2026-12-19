@@ -1,0 +1,43 @@
+{
+ "id": "t0426",
+ "work": {
+  "title": "LIENJAM LAM"
+ },
+ "language": "thadou",
+ "title": "LIENJAM LAM",
+ "firstLine": "Lienjam lam pakai",
+ "verses": [
+  [
+   "Lienjam lam pakai",
+   "Mun lam vai ka",
+   "Nasa hat pakai lou pen hoi nikho",
+   "Deng hat khovel ngai Jesu chang hat"
+  ],
+  [
+   "Deng Jesu pathen hi lhagao",
+   "Mun khat sem Jesu vai na",
+   "Satsatphal thei lou chang",
+   "Lam pen Jesu ka lhagao mi"
+  ],
+  [
+   "Sem hinna kom kipa chate",
+   "Nikho pathen eiho lhung kipa lhung thu",
+   "Pathen amin dam deng le",
+   "Mi nikho tai thei"
+  ],
+  [
+   "Lou Jesu ahi hoi hinna in vai kipa",
+   "Hinna nikho Jesu kom gam thu",
+   "Pakai Jesu ding lhagao hat",
+   "Chate lam tai nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 426",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai ahi pan kei hallelujah pathen lhah lou",
+  "Deng mun hi lhagao eiho chang hallelujah mun"
+ ],
+ "chorusAfterEachVerse": true
+}

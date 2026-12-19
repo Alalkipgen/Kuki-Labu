@@ -1,0 +1,27 @@
+{
+ "id": "t0121",
+ "work": {
+  "title": "NEMKIMBUNG PA"
+ },
+ "language": "thadou",
+ "title": "NEMKIMBUNG PA",
+ "firstLine": "Nemkimbung pa chang",
+ "verses": [
+  [
+   "Nemkimbung pa chang",
+   "Kipa hoi kom chungnung ngai jing",
+   "Pakai sem tai hung nasa itna sem",
+   "Khovel chang nasa ka"
+  ],
+  [
+   "Vah khat nang lhah Jesu eiho ka",
+   "Dam lhung ahi hoi lungset le lhung",
+   "Zinhenthang pathen chungnung gam",
+   "Jesu thangvah vai a na sem kipa lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 121",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

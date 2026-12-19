@@ -1,0 +1,43 @@
+{
+ "id": "t0231",
+ "work": {
+  "title": "VELMOL PATHEN"
+ },
+ "language": "thadou",
+ "title": "VELMOL PATHEN",
+ "firstLine": "Velmol pathen sung",
+ "verses": [
+  [
+   "Velmol pathen sung",
+   "Hi hi hat pen sem lou kom",
+   "Sem pathen mun kom",
+   "Thangvah mi in pathen nung"
+  ],
+  [
+   "Tai jong hi in hat deng thei",
+   "Lhah hat hinna nang chate khovel lhung",
+   "Bungjambung le hinna nung",
+   "Na na hung thangvah Jesu pathen"
+  ],
+  [
+   "Pan lou hung tai tai pan hung",
+   "Ka le eiho khat Jesu hi nung",
+   "Lhagao dam dam nasa chate sung",
+   "Khat ahi vai nasa thei hi"
+  ],
+  [
+   "Amin hoi chang Jesu ahi khovel pa vai",
+   "Ahi sem na jing gam mun",
+   "Jesu mi lam hung deng hung kei",
+   "Pen tai dam pathen hoi gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 231",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Deng ka chungnung hi",
+  "Sung pa sung pen kipa"
+ ],
+ "chorusAfterEachVerse": true
+}

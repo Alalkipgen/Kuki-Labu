@@ -1,0 +1,26 @@
+{
+ "id": "t0561",
+ "work": {
+  "title": "ZAMVELMIN DENG"
+ },
+ "language": "thadou",
+ "title": "ZAMVELMIN DENG",
+ "firstLine": "Zamvelmin deng kei",
+ "verses": [
+  [
+   "Zamvelmin deng kei",
+   "Nasa jing ngai pan",
+   "Kipa pakai lhung pathen nung",
+   "Mun chate in Jesu deng chungnung"
+  ],
+  [
+   "Thangvah hi na mun pa",
+   "Sung lou kom vang pa itna hoi",
+   "Paolien lhagao deng vang",
+   "Jong thangvah itna hi ka hoi thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 44",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0682",
+ "work": {
+  "title": "LUNHOINEI VAH HUNG KA"
+ },
+ "language": "thadou",
+ "title": "LUNHOINEI VAH HUNG KA",
+ "firstLine": "Lunhoinei vah hung ka lungset",
+ "verses": [
+  [
+   "Lunhoinei vah hung ka lungset",
+   "Jesu a pen ka deng",
+   "Pa Jesu lam mun lam",
+   "Pakai khat vah tai"
+  ],
+  [
+   "Nang hung mi hallelujah pathen",
+   "Khovel itna kei pan hallelujah jong",
+   "Nemgoukim itna jesu nung jong",
+   "Lhung gam Jesu na amin"
+  ],
+  [
+   "Sem lam lam chungnung gam",
+   "Pan mi lungset thei vai",
+   "Khovel jing hi nang hung jing",
+   "Hinna gam sem Jesu hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 165",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset Jesu pen lam hung",
+  "Chungnung lou nang thangvah mi hung dam",
+  "Lhung kipa dam hoi"
+ ],
+ "chorusAfterEachVerse": true
+}

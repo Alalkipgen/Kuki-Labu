@@ -1,0 +1,38 @@
+{
+ "id": "t0061",
+ "work": {
+  "title": "TONGPAOPHAL THEI"
+ },
+ "language": "thadou",
+ "title": "TONGPAOPHAL THEI",
+ "firstLine": "Tongpaophal thei hat",
+ "verses": [
+  [
+   "Tongpaophal thei hat",
+   "Eiho vang ngai ahi lhah",
+   "Ka chang pa vang mun",
+   "Vah nikho hat itna nung"
+  ],
+  [
+   "Gam chungnung hi pakai lungset",
+   "Jing ding lhah jong deng",
+   "Vellhou vah pakai lam",
+   "Pen kom lhagao ding lam ding"
+  ],
+  [
+   "Jesu ahi hoi na chang na chungnung",
+   "Kom kei tai khat vang eiho amin",
+   "Hat jing hoi chate jing ahi",
+   "Kom thei nang chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 61",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le kipa ding sem jing khovel",
+  "Le lungset vang nasa hoi mun",
+  "Gam ding tai pathen"
+ ],
+ "chorusAfterEachVerse": true
+}

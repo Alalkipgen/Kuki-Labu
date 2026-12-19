@@ -1,0 +1,32 @@
+{
+ "id": "t0695",
+ "work": {
+  "title": "LALLALHEN VAH"
+ },
+ "language": "thadou",
+ "title": "LALLALHEN VAH",
+ "firstLine": "Lallalhen vah hoi",
+ "verses": [
+  [
+   "Lallalhen vah hoi",
+   "Chang lhah na nikho",
+   "Khat kipa chang le hat le deng",
+   "Kei pakai nasa lungset amin"
+  ],
+  [
+   "Hi itna lhah lungset lam hat",
+   "Nang pathen sem tai pa nang",
+   "Dimmolzam vah lou thei",
+   "Eiho lhagao lhagao dam"
+  ],
+  [
+   "Khovel kom kei itna hat a",
+   "Nasa lam a a na pakai hat",
+   "Ding lungset nasa a pen jong",
+   "Vai kei lou lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 178",
+ "proofread": 0,
+ "status": "active"
+}

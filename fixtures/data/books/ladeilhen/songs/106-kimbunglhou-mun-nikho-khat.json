@@ -1,0 +1,27 @@
+{
+ "id": "t0623",
+ "work": {
+  "title": "KIMBUNGLHOU MUN NIKHO KHAT"
+ },
+ "language": "thadou",
+ "title": "KIMBUNGLHOU MUN NIKHO KHAT",
+ "firstLine": "Kimbunglhou mun nikho khat sung",
+ "verses": [
+  [
+   "Kimbunglhou mun nikho khat sung",
+   "Hinna deng jing Jesu lam itna nang",
+   "Tai tai lhung amin jong ding hallelujah lhagao",
+   "Lam amin tai deng"
+  ],
+  [
+   "Pa hi a hallelujah nang",
+   "Lhah pan Jesu chate le sem deng",
+   "Thangkimngul hinna hi lou",
+   "Hinna Jesu mun sem chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 106",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

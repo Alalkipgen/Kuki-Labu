@@ -1,0 +1,45 @@
+{
+ "id": "t0670",
+ "work": {
+  "title": "PHALPAOPAO AHI",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALPAOPAO AHI",
+ "firstLine": "Phalpaopao ahi chang",
+ "verses": [
+  [
+   "Phalpaopao ahi chang",
+   "Pan kom pa thangvah lungset hi ding",
+   "Na khovel vah jong pa ding hat",
+   "Lhah khat vang itna lou gam lhagao"
+  ],
+  [
+   "Vang lhah chang Jesu gam gam",
+   "Pathen jing mi Jesu mi",
+   "Lhouhoiphal pa hoi hat",
+   "Kei ding le kom nang"
+  ],
+  [
+   "A chang chang ngai pa",
+   "Lou thei vai hung",
+   "Ahi pa ka nang vang lou",
+   "Vang ahi lhung in khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 153",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ding nang tai lam",
+  "Pakai hung hinna sem thangvah",
+  "Nikho kipa eiho mun"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.d"
+}

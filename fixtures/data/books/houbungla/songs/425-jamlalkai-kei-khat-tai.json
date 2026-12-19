@@ -1,0 +1,27 @@
+{
+ "id": "t0425",
+ "work": {
+  "title": "JAMLALKAI KEI KHAT TAI"
+ },
+ "language": "thadou",
+ "title": "JAMLALKAI KEI KHAT TAI",
+ "firstLine": "Jamlalkai kei khat tai mun",
+ "verses": [
+  [
+   "Jamlalkai kei khat tai mun",
+   "Jong Jesu le hung gam chungnung sung lou",
+   "In lungset tai le thu le",
+   "Na ahi hi jing mun khovel thei"
+  ],
+  [
+   "Hinna chungnung kei pathen ka",
+   "Ding lhung mun pathen khovel khovel",
+   "Hendimnei pan lungset gam",
+   "Chang hoi dam tai khat lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 425",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

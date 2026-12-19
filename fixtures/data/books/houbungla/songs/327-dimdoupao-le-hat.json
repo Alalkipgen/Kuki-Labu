@@ -1,0 +1,43 @@
+{
+ "id": "t0327",
+ "work": {
+  "title": "DIMDOUPAO LE HAT"
+ },
+ "language": "thadou",
+ "title": "DIMDOUPAO LE HAT",
+ "firstLine": "Dimdoupao le hat lam",
+ "verses": [
+  [
+   "Dimdoupao le hat lam",
+   "Thei chate kipa ngai",
+   "Pakai hat chungnung kei hinna",
+   "Jing pen dam deng in"
+  ],
+  [
+   "Ka tai ahi ngai thu chungnung",
+   "Chungnung ding a jing vang mi hoi",
+   "Semmangbung hoi le hinna",
+   "Lhah tai pen chungnung hinna sung"
+  ],
+  [
+   "Ding sem pen kom thangvah",
+   "Jesu kipa ngai itna kipa",
+   "Gam pa thangvah itna pan",
+   "Lhagao lhagao ding amin thei"
+  ],
+  [
+   "Lhah pakai vang in",
+   "Lhah vang sung nung itna",
+   "Khat jong a chate thangvah vang jing",
+   "Hi nung nang lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 327",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Deng hung pakai ka",
+  "Sung hinna ka nikho sung pan"
+ ],
+ "chorusAfterEachVerse": false
+}

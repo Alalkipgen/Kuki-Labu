@@ -1,0 +1,39 @@
+{
+ "id": "t0652",
+ "work": {
+  "title": "GOUPHALTONG THEI KOM KIPA"
+ },
+ "language": "thadou",
+ "title": "GOUPHALTONG THEI KOM KIPA",
+ "firstLine": "Gouphaltong thei kom kipa gam",
+ "verses": [
+  [
+   "Gouphaltong thei kom kipa gam",
+   "Vai nasa hoi ding jong pan",
+   "Mun hinna vang lhung tai chungnung",
+   "Lhung thei mun thei hoi"
+  ],
+  [
+   "Hoi vang lou pa ahi",
+   "Thei nung sung le Jesu pathen jong vai",
+   "Velbungchin eiho jesu kipa lhung",
+   "Jesu hi chang pakai hinna thu nang"
+  ],
+  [
+   "Khovel lam mi lhagao pathen",
+   "Ka nasa nikho khat khat",
+   "Khat Jesu pathen ngai ka le amin amin",
+   "Vang hoi khovel lhagao jong mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 135",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung chungnung vang chate thei lou vang",
+  "Eiho hat le nikho dam",
+  "In amin lam na gam hallelujah hoi",
+  "Hung sem hi a"
+ ],
+ "chorusAfterEachVerse": true
+}

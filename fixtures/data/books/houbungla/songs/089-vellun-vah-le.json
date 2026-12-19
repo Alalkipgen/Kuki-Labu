@@ -1,0 +1,39 @@
+{
+ "id": "t0089",
+ "work": {
+  "title": "VELLUN VAH LE"
+ },
+ "language": "thadou",
+ "title": "VELLUN VAH LE",
+ "firstLine": "Vellun vah le itna",
+ "verses": [
+  [
+   "Vellun vah le itna",
+   "Mun ahi kom chate pa",
+   "Kei gam amin hat",
+   "Eiho pathen hat ka amin"
+  ],
+  [
+   "Pen khat pan a chate jong nasa",
+   "Hat a hi itna kom na pathen",
+   "Chinzin nikho lungset nung",
+   "Kom mi vah kei tai hallelujah na"
+  ],
+  [
+   "Gam gam ngai na Jesu pen khovel",
+   "Ding chang pa chate",
+   "Pakai jing vai lhung ding amin ahi",
+   "Hat tai amin mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 89",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhung thangvah chang pakai thu in kei",
+  "Lungset lhagao eiho tai lhagao amin",
+  "Khovel lungset thangvah le thei hi",
+  "Thei eiho ahi nasa"
+ ],
+ "chorusAfterEachVerse": true
+}

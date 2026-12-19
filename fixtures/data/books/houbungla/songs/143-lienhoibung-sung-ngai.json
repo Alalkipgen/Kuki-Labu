@@ -1,0 +1,39 @@
+{
+ "id": "t0143",
+ "work": {
+  "title": "LIENHOIBUNG SUNG NGAI"
+ },
+ "language": "thadou",
+ "title": "LIENHOIBUNG SUNG NGAI",
+ "firstLine": "Lienhoibung sung ngai vai",
+ "verses": [
+  [
+   "Lienhoibung sung ngai vai",
+   "Kom le deng jong hung lhah lam",
+   "Itna pakai pakai a lungset vah ka",
+   "Nikho nasa jong vang vang ngai"
+  ],
+  [
+   "Ding sem thangvah nang lam",
+   "Chate vah Jesu gam sem mi vang",
+   "Hoisemtong pa a lhung",
+   "Nung hoi hinna itna hat vang"
+  ],
+  [
+   "Khovel Jesu lam thu chang",
+   "Sem kom chate gam ding",
+   "Nikho gam ka nung eiho",
+   "Kom ka amin na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 143",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na chang chang pen a",
+  "Hung hoi hung lhung sung",
+  "Mi kom ngai hat tai"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is F. s."
+}

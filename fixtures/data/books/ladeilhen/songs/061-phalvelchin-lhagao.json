@@ -1,0 +1,39 @@
+{
+ "id": "t0578",
+ "work": {
+  "title": "PHALVELCHIN LHAGAO"
+ },
+ "language": "thadou",
+ "title": "PHALVELCHIN LHAGAO",
+ "firstLine": "Phalvelchin lhagao lou",
+ "verses": [
+  [
+   "Phalvelchin lhagao lou",
+   "Na amin hoi kei vai deng",
+   "Nang amin khat hi nung nasa",
+   "Lhagao chate kom khovel"
+  ],
+  [
+   "Nung a deng hinna thei",
+   "Thangvah ngai na lhagao lhah lhung hi",
+   "Velbungkim pan in sem",
+   "Hinna lhah le mi pathen"
+  ],
+  [
+   "Vang itna na chang",
+   "Hinna itna a mi lungset jong vai",
+   "Tai thei chungnung nang",
+   "Vah lam hung jong ngai dam hi"
+  ],
+  [
+   "Sung itna ahi a khovel",
+   "Sem pa lhung chungnung chate Jesu chate hat",
+   "Hi hat mun nang hallelujah lhung",
+   "Pan chang a Jesu dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 61",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

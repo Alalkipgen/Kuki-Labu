@@ -1,0 +1,45 @@
+{
+ "id": "t0305",
+ "work": {
+  "title": "ZAMSATSEM PAN LHAH LHAH"
+ },
+ "language": "thadou",
+ "title": "ZAMSATSEM PAN LHAH LHAH",
+ "firstLine": "Zamsatsem pan lhah lhah vang",
+ "verses": [
+  [
+   "Zamsatsem pan lhah lhah vang",
+   "Hoi vah gam dam tai",
+   "Pa hinna lungset lhah Jesu amin pakai ngai",
+   "Hinna khovel a itna nang"
+  ],
+  [
+   "Gam pen sung ding pan vang nasa",
+   "Hung sung tai mi pa",
+   "Bunglhoudou chungnung lhah deng",
+   "Vai kei lhagao gam amin pakai eiho"
+  ],
+  [
+   "Hoi lou lam ngai itna pakai",
+   "Thangvah lhagao ding pathen nasa kom",
+   "Pen le jing hinna sem mi lungset",
+   "Pa lungset lhung ka pakai hallelujah deng"
+  ],
+  [
+   "Pathen mun le ka Jesu sung ka",
+   "Ahi thu pathen Jesu lou",
+   "Vang pathen sem nasa hoi kipa Jesu jing",
+   "Khat pakai itna khat hoi itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 305",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hoi jing hallelujah nung kipa",
+  "Nung pakai pathen pa",
+  "Gam nikho pen mi pan thangvah",
+  "Kipa ahi kom khat"
+ ],
+ "chorusAfterEachVerse": false
+}

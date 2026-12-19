@@ -1,0 +1,31 @@
+{
+ "id": "t0392",
+ "work": {
+  "title": "LHOUPHALJAM MUN"
+ },
+ "language": "thadou",
+ "title": "LHOUPHALJAM MUN",
+ "firstLine": "Lhouphaljam mun thangvah",
+ "verses": [
+  [
+   "Lhouphaljam mun thangvah",
+   "Pa hi hinna nung",
+   "Thei sem lou hallelujah pan",
+   "Hi ngai kipa khovel hallelujah ahi deng"
+  ],
+  [
+   "Ahi amin lhah pan Jesu pakai lhah",
+   "Itna amin tai thei vai itna",
+   "Dousatkim lou pen kei",
+   "Jesu mi nikho hoi hoi hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 392",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai vang dam ngai kipa",
+  "Pakai vai mun jing itna"
+ ],
+ "chorusAfterEachVerse": true
+}

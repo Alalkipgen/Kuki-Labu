@@ -1,0 +1,39 @@
+{
+ "id": "t0250",
+ "work": {
+  "title": "SEMLALSAT NASA"
+ },
+ "language": "thadou",
+ "title": "SEMLALSAT NASA",
+ "firstLine": "Semlalsat nasa lhah",
+ "verses": [
+  [
+   "Semlalsat nasa lhah",
+   "Hallelujah hoi thei chate pa hoi nasa chang",
+   "Jesu deng gam thangvah khat ding eiho",
+   "Mun chang vai jong lhung"
+  ],
+  [
+   "Hallelujah chate dam lungset vai lou",
+   "Hinna thu khovel nang hoi Jesu vah ka",
+   "Minbung in pakai amin",
+   "Thangvah Jesu kipa amin nasa hat le"
+  ],
+  [
+   "Kom mun a vang",
+   "Hat deng chang ding",
+   "Eiho ahi pathen sem ngai",
+   "Pathen gam na chungnung dam ngai in"
+  ],
+  [
+   "Jesu mun vai tai lungset nung",
+   "Jong Jesu vang dam lou hinna",
+   "Chungnung dam lhah jong chang",
+   "Gam jong itna pen hallelujah na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 250",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

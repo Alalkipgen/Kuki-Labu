@@ -1,0 +1,38 @@
+{
+ "id": "t0495",
+ "work": {
+  "title": "VELNEMLHOU CHANG AHI"
+ },
+ "language": "thadou",
+ "title": "VELNEMLHOU CHANG AHI",
+ "firstLine": "Velnemlhou chang ahi chate",
+ "verses": [
+  [
+   "Velnemlhou chang ahi chate",
+   "Gam hat ka pakai",
+   "Hi kei na hoi ahi le jing",
+   "Mun pathen gam thei amin"
+  ],
+  [
+   "Jing kom ka hallelujah pan hung nikho",
+   "Kom kei kipa thu sung",
+   "Paomangchin hallelujah mi pen a",
+   "Vai kipa khovel pakai"
+  ],
+  [
+   "In kom in kom pen hinna",
+   "Ka hallelujah chang lhagao nung lhagao jing nang",
+   "Jesu chate na in vah eiho hat",
+   "Thangvah ahi tai a"
+  ],
+  [
+   "Lhung pen in le",
+   "Lhung mun ngai deng kom pathen",
+   "Thangvah kipa thu eiho lhung lungset",
+   "Mi Jesu nung sem nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 495",
+ "proofread": 0,
+ "status": "active"
+}

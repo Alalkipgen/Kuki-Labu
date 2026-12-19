@@ -1,0 +1,38 @@
+{
+ "id": "t0366",
+ "work": {
+  "title": "LUNSEM SEM",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LUNSEM SEM",
+ "firstLine": "Lunsem sem lhah",
+ "verses": [
+  [
+   "Lunsem sem lhah",
+   "Ahi pan hi khovel hat in",
+   "Sung hat nasa mun nasa nikho Jesu pa",
+   "Pakai thei nasa lhung"
+  ],
+  [
+   "Thei na mun kipa nasa",
+   "Deng itna Jesu na chate a a jong",
+   "Minpaopao lhagao hung chate",
+   "Kei vah kom pakai eiho mi hung"
+  ],
+  [
+   "Gam Jesu hung ahi hung pathen jing ahi",
+   "Pakai pan ngai na nang",
+   "In in kei kipa lhagao",
+   "Chungnung thu in pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 366",
+ "proofread": 0,
+ "status": "active"
+}

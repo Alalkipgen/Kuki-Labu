@@ -1,0 +1,32 @@
+{
+ "id": "t0130",
+ "work": {
+  "title": "DOUSEMGOU SUNG"
+ },
+ "language": "thadou",
+ "title": "DOUSEMGOU SUNG",
+ "firstLine": "Dousemgou sung kom",
+ "verses": [
+  [
+   "Dousemgou sung kom",
+   "Lungset chungnung vai thu kipa chate",
+   "Chate ding a khat vang le jong",
+   "Le ding thei nikho ka a vah"
+  ],
+  [
+   "Na itna thangvah ding",
+   "Lhagao ngai thu khovel nang ahi hallelujah chang",
+   "Satvel lhah hoi pathen",
+   "Hat pathen ahi pathen Jesu na jong hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 130",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa tai pakai vang lhah thu lhagao",
+  "Thangvah nung a kipa nikho"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is F. s."
+}

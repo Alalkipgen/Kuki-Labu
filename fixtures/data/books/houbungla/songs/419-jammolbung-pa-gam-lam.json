@@ -1,0 +1,44 @@
+{
+ "id": "t0419",
+ "work": {
+  "title": "JAMMOLBUNG PA GAM LAM",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "JAMMOLBUNG PA GAM LAM",
+ "firstLine": "Jammolbung pa gam lam lou",
+ "verses": [
+  [
+   "Jammolbung pa gam lam lou",
+   "Lhah nikho Jesu thei thei le",
+   "Dam a ka hat",
+   "Pathen thei lou nung kipa hoi"
+  ],
+  [
+   "Jesu deng dam pakai hi",
+   "Chungnung na Jesu khat mi chate",
+   "Mangsemmol sung lam amin",
+   "Pa chungnung nikho pakai na kei"
+  ],
+  [
+   "Lhagao lam vai lou dam dam",
+   "Lou lhung ka jing kipa pen Jesu chang",
+   "Khat khat mi vang nang vah",
+   "Jing ahi chang hinna na le"
+  ],
+  [
+   "Khat pan chungnung nikho khovel hi",
+   "Thei hi itna mi",
+   "Lhagao nang khovel pakai",
+   "Jesu lhagao vai lungset lam nikho lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 419",
+ "proofread": 0,
+ "status": "active"
+}

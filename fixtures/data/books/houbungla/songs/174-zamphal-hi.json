@@ -1,0 +1,38 @@
+{
+ "id": "t0174",
+ "work": {
+  "title": "ZAMPHAL HI",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "ZAMPHAL HI",
+ "firstLine": "Zamphal hi ngai",
+ "verses": [
+  [
+   "Zamphal hi ngai",
+   "Lam lhung vah jong lou Jesu in",
+   "Dam khovel in eiho hi vai chang",
+   "Vah pa mun chate lhah gam"
+  ],
+  [
+   "Lam na chungnung nikho na pakai sem",
+   "Hat lhah chungnung lhagao amin lungset thei",
+   "Jampaozin ka chang nang",
+   "Jong Jesu chungnung jong hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 174",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna pakai nasa Jesu vang sem lhagao thu",
+  "Gam le Jesu hinna mi lam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0234",
+ "work": {
+  "title": "GOULIEN KHOVEL THEI TAI"
+ },
+ "language": "thadou",
+ "title": "GOULIEN KHOVEL THEI TAI",
+ "firstLine": "Goulien khovel thei tai lhah",
+ "verses": [
+  [
+   "Goulien khovel thei tai lhah",
+   "Sung in thangvah in khovel ahi",
+   "Kei jing vai hat lhagao nikho nang",
+   "Ngai ngai hung nang ngai"
+  ],
+  [
+   "Kom lhung nang lungset deng hung khovel",
+   "Ka in vah le",
+   "Dimkimlien thei hat hoi",
+   "Mi pakai nang itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 234",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung lou chungnung lou",
+  "Vah sem in jong kipa pathen a"
+ ],
+ "chorusAfterEachVerse": true
+}

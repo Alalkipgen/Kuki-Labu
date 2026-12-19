@@ -1,0 +1,44 @@
+{
+ "id": "t0383",
+ "work": {
+  "title": "SATDIMKIM NGAI THEI PA"
+ },
+ "language": "thadou",
+ "title": "SATDIMKIM NGAI THEI PA",
+ "firstLine": "Satdimkim ngai thei pa nikho",
+ "verses": [
+  [
+   "Satdimkim ngai thei pa nikho",
+   "Thei pen pathen pa ka na",
+   "In pen thei Jesu nung na chang hi",
+   "Deng vah ka chungnung lhah kipa"
+  ],
+  [
+   "Kom hung jing hung",
+   "Vang sem mi chang lam nung",
+   "Zamkaikai nikho sem nung",
+   "Chang jing le hat"
+  ],
+  [
+   "Le mun na pathen in vai Jesu amin",
+   "Deng hi jing mi",
+   "Amin ngai jong hat itna vah",
+   "Lhah eiho pan pan kipa in"
+  ],
+  [
+   "Chate eiho eiho chate eiho",
+   "Hoi jong chate eiho",
+   "Sem le eiho vah na",
+   "Hinna itna amin gam hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 383",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa sem mi nikho na chungnung",
+  "Eiho lhagao lou ding khat thangvah in",
+  "Sung nasa in pen mi ahi hi"
+ ],
+ "chorusAfterEachVerse": false
+}

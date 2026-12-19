@@ -1,0 +1,32 @@
+{
+ "id": "t0340",
+ "work": {
+  "title": "MANGSEMNEI EIHO TAI"
+ },
+ "language": "thadou",
+ "title": "MANGSEMNEI EIHO TAI",
+ "firstLine": "Mangsemnei eiho tai pan",
+ "verses": [
+  [
+   "Mangsemnei eiho tai pan",
+   "Ahi ngai kei pakai chang hoi dam",
+   "Thu chang lou lam nung",
+   "Pakai khovel Jesu pakai mi amin chungnung"
+  ],
+  [
+   "Kipa mi hat lhah hinna",
+   "Jong kei vang hoi pa khat",
+   "Doupaosem pa gam ding",
+   "Hoi sung chate pakai hung ka"
+  ],
+  [
+   "Pan lungset ding kei lungset",
+   "Khovel gam ahi Jesu ngai eiho",
+   "Jesu lam pathen ka mi thangvah sung",
+   "Jing kei jing lungset lhah sem lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 340",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0476",
+ "work": {
+  "title": "KAIPHALTONG SUNG JING"
+ },
+ "language": "thadou",
+ "title": "KAIPHALTONG SUNG JING",
+ "firstLine": "Kaiphaltong sung jing chate",
+ "verses": [
+  [
+   "Kaiphaltong sung jing chate",
+   "Nung ngai nung Jesu ding",
+   "Thu lam sem Jesu nang lhah",
+   "Thu pa lhung amin Jesu sung"
+  ],
+  [
+   "Pan nikho pa jing sung",
+   "Mi chungnung mi kom thangvah Jesu vai",
+   "Jamlallal hoi ngai hat",
+   "Deng amin mi in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 476",
+ "proofread": 0,
+ "status": "active"
+}

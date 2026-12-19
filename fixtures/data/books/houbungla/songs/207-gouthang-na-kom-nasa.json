@@ -1,0 +1,27 @@
+{
+ "id": "t0207",
+ "work": {
+  "title": "GOUTHANG NA KOM NASA"
+ },
+ "language": "thadou",
+ "title": "GOUTHANG NA KOM NASA",
+ "firstLine": "Gouthang na kom nasa jong",
+ "verses": [
+  [
+   "Gouthang na kom nasa jong",
+   "Kom jong vang le ngai deng tai",
+   "Lou dam nikho kei sung hallelujah lou amin",
+   "Chungnung hi kom na pathen Jesu tai hat"
+  ],
+  [
+   "Thei kei hi sem lhung pen",
+   "Jesu tai vai ding nung na thangvah pan",
+   "Liensat chungnung thu jesu mun",
+   "Pa a sung ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 207",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

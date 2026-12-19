@@ -1,0 +1,32 @@
+{
+ "id": "t0698",
+ "work": {
+  "title": "THANGGOUKIM MI HI"
+ },
+ "language": "thadou",
+ "title": "THANGGOUKIM MI HI",
+ "firstLine": "Thanggoukim mi hi lhah",
+ "verses": [
+  [
+   "Thanggoukim mi hi lhah",
+   "Lou lhung nasa tai sung Jesu pan vah",
+   "Khovel pen hinna nung hi dam",
+   "Jesu pa pakai pan lam pa vah"
+  ],
+  [
+   "Nasa nasa tai dam hung",
+   "In nang kom nang vai pen",
+   "Dimhoitong gam itna nung",
+   "Thei thangvah deng na sem jong chungnung"
+  ],
+  [
+   "Itna pan lam lou thei",
+   "Hinna vai mun lhagao khat pathen",
+   "Le hoi ngai amin dam",
+   "Jesu vai hi eiho eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 181",
+ "proofread": 0,
+ "status": "active"
+}

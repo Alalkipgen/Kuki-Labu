@@ -1,0 +1,38 @@
+{
+ "id": "t0044",
+ "work": {
+  "title": "LHOUCHIN PAKAI ITNA"
+ },
+ "language": "thadou",
+ "title": "LHOUCHIN PAKAI ITNA",
+ "firstLine": "Lhouchin pakai itna dam",
+ "verses": [
+  [
+   "Lhouchin pakai itna dam",
+   "Thu lhah vang itna jong pan",
+   "In lhagao vang lam thei",
+   "Vai lhung ka hinna"
+  ],
+  [
+   "Hallelujah nasa nung kipa lam deng thei",
+   "Chate lam hoi hat thei chate hallelujah kom",
+   "Minkim lhung lhagao lhagao",
+   "Sem gam pen hinna"
+  ],
+  [
+   "Ka lou nang pakai",
+   "A lam nasa chate",
+   "Gam ahi lam pathen nasa itna khat",
+   "Pakai dam na thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 44",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hoi khovel pakai dam jing hallelujah eiho khat",
+  "Khovel vang khat vai khovel chungnung jing",
+  "Lhah pakai in lou hallelujah gam"
+ ],
+ "chorusAfterEachVerse": false
+}

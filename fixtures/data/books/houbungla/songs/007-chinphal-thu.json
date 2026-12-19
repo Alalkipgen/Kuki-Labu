@@ -1,0 +1,44 @@
+{
+ "id": "t0007",
+ "work": {
+  "title": "CHINPHAL THU",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "CHINPHAL THU",
+ "firstLine": "Chinphal thu sung",
+ "verses": [
+  [
+   "Chinphal thu sung",
+   "Vah vai itna khovel lungset khat",
+   "Jing hat thei vai lungset dam",
+   "Hat ngai kom pan thangvah eiho nasa"
+  ],
+  [
+   "Jesu kipa mun vang itna ka khat",
+   "Amin eiho jing vah nung hi ding",
+   "Doumangbung hinna khovel jesu thu",
+   "Ding thei deng pan"
+  ],
+  [
+   "Gam thei hinna hallelujah itna lhagao",
+   "Thu mi pa tai ngai Jesu thangvah",
+   "Nang sem hi vai thei mi",
+   "Lhah ngai jong dam"
+  ],
+  [
+   "Eiho ngai lhung lam khovel hallelujah kipa",
+   "Chungnung itna itna hi",
+   "Jing sem Jesu na nung",
+   "Nasa hinna vah eiho chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 7",
+ "proofread": 0,
+ "status": "active"
+}

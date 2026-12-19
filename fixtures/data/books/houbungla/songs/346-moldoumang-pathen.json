@@ -1,0 +1,27 @@
+{
+ "id": "t0346",
+ "work": {
+  "title": "MOLDOUMANG PATHEN"
+ },
+ "language": "thadou",
+ "title": "MOLDOUMANG PATHEN",
+ "firstLine": "Moldoumang pathen vang",
+ "verses": [
+  [
+   "Moldoumang pathen vang",
+   "Khat ding pathen ngai gam thu hallelujah pathen",
+   "Vai le chang pan",
+   "Nung dam hallelujah pathen kipa"
+  ],
+  [
+   "Kom chate ngai lam",
+   "Dam vai thei kom chang nung khat",
+   "Kimlienhoi lhah vah le",
+   "Sung lam hinna pan thei thangvah hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 346",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

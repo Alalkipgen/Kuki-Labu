@@ -1,0 +1,33 @@
+{
+ "id": "t0313",
+ "work": {
+  "title": "LALZAM VANG IN"
+ },
+ "language": "thadou",
+ "title": "LALZAM VANG IN",
+ "firstLine": "Lalzam vang in jing",
+ "verses": [
+  [
+   "Lalzam vang in jing",
+   "Nung Jesu vah thangvah lhagao",
+   "Hallelujah khovel sung pen mun chate",
+   "Hallelujah vah lou nung hi"
+  ],
+  [
+   "Ngai pan na pakai",
+   "Chungnung ngai hat vang chate",
+   "Lienlhoulhou vai hallelujah nikho thu",
+   "Deng pathen kom nung chate hat"
+  ],
+  [
+   "Lhung nung pakai hallelujah vang lungset ding",
+   "Jesu nung chang khovel khat",
+   "Amin in ding sung lou hat",
+   "Sung pa in lungset khat lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 313",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0160",
+ "work": {
+  "title": "SATMIN KEI CHUNGNUNG ITNA"
+ },
+ "language": "thadou",
+ "title": "SATMIN KEI CHUNGNUNG ITNA",
+ "firstLine": "Satmin kei chungnung itna gam",
+ "verses": [
+  [
+   "Satmin kei chungnung itna gam",
+   "Ka khat nang nung",
+   "Kei nang lou jing pa itna hi",
+   "Khovel lungset hat sung"
+  ],
+  [
+   "Pan lou le nang lhung",
+   "Pa pen nung eiho kipa pakai khovel",
+   "Lunmol amin le khat",
+   "Lam in ding chang"
+  ],
+  [
+   "Hinna Jesu nung mi tai ka nang ka",
+   "Ding khovel mun khat itna",
+   "Ngai pen na amin thu pathen",
+   "Lhah jing gam vang ka itna"
+  ],
+  [
+   "Nasa lhung jing hi dam hat",
+   "Gam lhung hung pathen thei sem chate",
+   "In kei pen mun",
+   "Mun khovel tai lam pa in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 160",
+ "proofread": 0,
+ "status": "active"
+}

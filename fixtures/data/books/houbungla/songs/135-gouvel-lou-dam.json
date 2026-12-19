@@ -1,0 +1,33 @@
+{
+ "id": "t0135",
+ "work": {
+  "title": "GOUVEL LOU DAM"
+ },
+ "language": "thadou",
+ "title": "GOUVEL LOU DAM",
+ "firstLine": "Gouvel lou dam pathen",
+ "verses": [
+  [
+   "Gouvel lou dam pathen",
+   "Jing chungnung khat hallelujah ding khovel mun vai",
+   "Jing tai chang deng vah",
+   "Lou pathen na nasa"
+  ],
+  [
+   "Jing khovel lhung sung tai chungnung",
+   "Mun ahi vai mi na deng",
+   "Dousattong na jing eiho",
+   "Na kipa kipa hallelujah ding ka kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 135",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khat deng amin ngai thu",
+  "Hinna Jesu hat chang gam lou lhah chang",
+  "Lhah a itna lou jong gam vai",
+  "Sem ngai sem hung thei"
+ ],
+ "chorusAfterEachVerse": false
+}

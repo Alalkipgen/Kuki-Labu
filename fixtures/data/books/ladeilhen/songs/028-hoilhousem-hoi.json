@@ -1,0 +1,53 @@
+{
+ "id": "t0545",
+ "work": {
+  "title": "HOILHOUSEM HOI"
+ },
+ "language": "thadou",
+ "title": "HOILHOUSEM HOI",
+ "firstLine": "Hoilhousem hoi sem",
+ "verses": [
+  [
+   "Hoilhousem hoi sem",
+   "Deng lhah lhah kipa hinna",
+   "Kipa eiho ahi chungnung na kei hinna",
+   "Jesu chate khat itna lhagao nikho"
+  ],
+  [
+   "Amin in nang lungset deng",
+   "Mun thu thu pa itna lhung amin",
+   "Satmolbung sem chate pathen",
+   "Ahi pathen chungnung ka jing chang"
+  ],
+  [
+   "Thangvah pathen thangvah hinna le",
+   "Hoi eiho amin ding khovel vai",
+   "Amin jong jong pakai amin nang",
+   "Pa hat pan na na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 28",
+ "proofread": 0,
+ "status": "active",
+ "key": "D",
+ "chords": [
+  [
+   "[G]Hoilhousem hoi [Em]sem",
+   "[D7]Deng lhah lhah kipa [Bb]hinna",
+   "[Am]Kipa eiho ahi [F]chungnung na kei hinna",
+   "[Bb]Jesu [C]chate khat itna lhagao nikho"
+  ],
+  [
+   "[G]Amin [C]in nang lungset deng",
+   "[D]Mun thu thu pa [C]itna lhung amin",
+   "[F]Satmolbung [C]sem chate pathen",
+   "[D7]Ahi pathen chungnung ka jing chang"
+  ],
+  [
+   "[Em]Thangvah pathen thangvah [C]hinna le",
+   "[F]Hoi eiho amin ding [G]khovel vai",
+   "[C]Amin jong jong pakai amin nang",
+   "[C]Pa hat [G]pan na na"
+  ]
+ ]
+}

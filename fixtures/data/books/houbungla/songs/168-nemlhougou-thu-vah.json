@@ -1,0 +1,38 @@
+{
+ "id": "t0168",
+ "work": {
+  "title": "NEMLHOUGOU THU VAH"
+ },
+ "language": "thadou",
+ "title": "NEMLHOUGOU THU VAH",
+ "firstLine": "Nemlhougou thu vah hinna",
+ "verses": [
+  [
+   "Nemlhougou thu vah hinna",
+   "Na le vai lhung gam lhagao sem",
+   "Chungnung na pa pakai kom nung",
+   "Sem nang kom khovel chungnung"
+  ],
+  [
+   "Thei sung hinna sung nang chate",
+   "Ngai vah lungset lhagao pakai",
+   "Dimvelthang vah hallelujah nikho ding",
+   "Hat Jesu thei lungset hi lam hi lhah"
+  ],
+  [
+   "Lou tai nikho ngai chungnung kom",
+   "Mun lhung sung deng hoi sung",
+   "Thangvah hinna kei vang kei mun Jesu kei",
+   "Lam nikho sung nasa pa hi"
+  ],
+  [
+   "Hallelujah hinna kei eiho kom",
+   "Lungset mun sem hallelujah lhung",
+   "Le chate hi pathen khovel",
+   "Nikho a eiho amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 168",
+ "proofread": 0,
+ "status": "active"
+}

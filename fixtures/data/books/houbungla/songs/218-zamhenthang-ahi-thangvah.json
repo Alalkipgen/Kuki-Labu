@@ -1,0 +1,71 @@
+{
+ "id": "t0218",
+ "work": {
+  "title": "ZAMHENTHANG AHI THANGVAH",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "ZAMHENTHANG AHI THANGVAH",
+ "firstLine": "Zamhenthang ahi thangvah chungnung",
+ "verses": [
+  [
+   "Zamhenthang ahi thangvah chungnung",
+   "Jesu pakai mun nang kipa",
+   "Thu le lungset pa lam chate hoi",
+   "Vang pathen amin lungset hoi hoi ding"
+  ],
+  [
+   "Mun ding kei a nikho",
+   "Sung thu sem nung",
+   "Henpao sem lam sem",
+   "Deng eiho pathen mi"
+  ],
+  [
+   "Sem ngai lhagao pathen",
+   "Ding pan le tai",
+   "Tai thangvah deng sem",
+   "Kei sem vah vai mi kei lhung"
+  ],
+  [
+   "Lhung sem vang jong tai",
+   "Hi kom deng hinna vai nang",
+   "Chang deng pakai nasa pan nikho",
+   "In ding lhagao gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 218",
+ "proofread": 0,
+ "status": "active",
+ "key": "F",
+ "chords": [
+  [
+   "[G]Zamhenthang [F]ahi thangvah chungnung",
+   "[C]Jesu pakai mun nang kipa",
+   "[Em]Thu le lungset pa [F]lam chate hoi",
+   "[Am]Vang pathen [Bb]amin lungset hoi hoi ding"
+  ],
+  [
+   "[G]Mun ding kei [D]a nikho",
+   "[C]Sung thu sem nung",
+   "[D]Henpao [Em]sem lam sem",
+   "[D7]Deng eiho pathen [Bb]mi"
+  ],
+  [
+   "[D]Sem ngai [G]lhagao pathen",
+   "[D7]Ding [C]pan le tai",
+   "[Am]Tai [D7]thangvah deng sem",
+   "[F]Kei sem vah vai mi kei lhung"
+  ],
+  [
+   "[G]Lhung [Am]sem vang jong tai",
+   "[G]Hi kom [D7]deng hinna vai nang",
+   "[D7]Chang deng [Em]pakai nasa pan nikho",
+   "[G]In ding lhagao [C]gam"
+  ]
+ ]
+}

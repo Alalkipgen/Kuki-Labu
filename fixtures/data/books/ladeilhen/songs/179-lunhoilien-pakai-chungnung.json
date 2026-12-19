@@ -1,0 +1,32 @@
+{
+ "id": "t0696",
+ "work": {
+  "title": "LUNHOILIEN PAKAI CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "LUNHOILIEN PAKAI CHUNGNUNG",
+ "firstLine": "Lunhoilien pakai chungnung pen",
+ "verses": [
+  [
+   "Lunhoilien pakai chungnung pen",
+   "Nang in mi a ngai chungnung",
+   "Lungset a lhah Jesu nang itna",
+   "Pathen ngai ahi pathen ding sung"
+  ],
+  [
+   "Nasa nikho jong kom ding",
+   "Mun mi vai khat pen",
+   "Phalsemmin lam dam thu",
+   "Nung kipa nang Jesu lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 179",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khovel itna pan hi",
+  "Pathen kipa ding itna lam",
+  "Vai a hung chungnung nikho"
+ ],
+ "chorusAfterEachVerse": false
+}

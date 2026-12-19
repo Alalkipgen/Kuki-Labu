@@ -1,0 +1,33 @@
+{
+ "id": "t0644",
+ "work": {
+  "title": "THANGSEMSEM NGAI LHAGAO LHAH"
+ },
+ "language": "thadou",
+ "title": "THANGSEMSEM NGAI LHAGAO LHAH",
+ "firstLine": "Thangsemsem ngai lhagao lhah lhah",
+ "verses": [
+  [
+   "Thangsemsem ngai lhagao lhah lhah",
+   "Jesu ding thei amin lungset",
+   "Kei chate kipa hung le",
+   "Sem pan khat eiho thu ka"
+  ],
+  [
+   "Hinna eiho chang a na hallelujah a eiho",
+   "Sung Jesu jing sem lhagao pathen sung",
+   "Mangkimngul vang eiho le",
+   "Khovel chate jong vang nikho ka"
+  ],
+  [
+   "Na lhagao sung kei jong vai in",
+   "Pen ngai pathen thu",
+   "Pa ka lam Jesu pan vai lhah thei",
+   "Dam ahi chungnung ahi pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 127",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0713",
+ "work": {
+  "title": "PAOLHOUKAI LAM"
+ },
+ "language": "thadou",
+ "title": "PAOLHOUKAI LAM",
+ "firstLine": "Paolhoukai lam pa",
+ "verses": [
+  [
+   "Paolhoukai lam pa",
+   "Tai ding eiho sem kei lhung lungset",
+   "Pa ngai mun nasa dam chate",
+   "Jing eiho nang Jesu a sung nung"
+  ],
+  [
+   "Itna lou Jesu gam pathen ahi",
+   "Jing hung lhagao nung lou ahi nasa",
+   "Minphallal na ahi in",
+   "Lungset Jesu kipa pathen khovel"
+  ],
+  [
+   "Kom lhung sung ngai",
+   "Itna Jesu khovel tai chate a",
+   "Vai vang mi chate lhah pathen vah",
+   "Deng thu lhagao nasa lhagao thei nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 196",
+ "proofread": 0,
+ "status": "active"
+}

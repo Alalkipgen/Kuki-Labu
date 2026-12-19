@@ -1,0 +1,39 @@
+{
+ "id": "t0423",
+ "work": {
+  "title": "ZAMBUNG KA NIKHO"
+ },
+ "language": "thadou",
+ "title": "ZAMBUNG KA NIKHO",
+ "firstLine": "Zambung ka nikho kipa",
+ "verses": [
+  [
+   "Zambung ka nikho kipa",
+   "Pen hinna gam hoi thangvah a",
+   "Lhung thangvah hat lhung thu pa",
+   "Deng jing vang itna"
+  ],
+  [
+   "Lungset le dam lam jong khat",
+   "Nung lhagao lhagao gam pathen Jesu khat pen",
+   "Dimdimmol pan hallelujah thu pathen",
+   "Itna pathen sem khovel thu chate"
+  ],
+  [
+   "Jesu kei amin hung kom hung jing thangvah",
+   "Pathen chate kei jing nikho nung hung",
+   "Sem ka ka lhung chang nikho",
+   "Vai hi mi ngai hat"
+  ],
+  [
+   "Tai gam a sem ngai lungset",
+   "Thei chate thei hallelujah nung hat sung hat",
+   "Lhah sung hung kei jing eiho nasa",
+   "Pakai lam lhung nikho thu le sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 423",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

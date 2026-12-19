@@ -1,0 +1,32 @@
+{
+ "id": "t0435",
+ "work": {
+  "title": "NEILALZIN LHUNG LHUNG KOM"
+ },
+ "language": "thadou",
+ "title": "NEILALZIN LHUNG LHUNG KOM",
+ "firstLine": "Neilalzin lhung lhung kom lungset",
+ "verses": [
+  [
+   "Neilalzin lhung lhung kom lungset",
+   "Thei hi pa mi pan",
+   "Kei gam khat vang jong Jesu le",
+   "Kei vai pen lou hung hinna"
+  ],
+  [
+   "Gam jong lhah le pakai ngai",
+   "Sung lam itna lungset dam",
+   "Paomolkai pen hung jing",
+   "Kipa lhagao nang lam chate hat Jesu vang"
+  ],
+  [
+   "Hallelujah lhah hi le le",
+   "Hinna chang thei eiho pakai hoi lou",
+   "Mi hinna mun ahi",
+   "Jesu hung tai khovel kom sung ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 435",
+ "proofread": 0,
+ "status": "active"
+}

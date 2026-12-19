@@ -1,0 +1,44 @@
+{
+ "id": "t0312",
+ "work": {
+  "title": "LUNMANG CHANG"
+ },
+ "language": "thadou",
+ "title": "LUNMANG CHANG",
+ "firstLine": "Lunmang chang dam",
+ "verses": [
+  [
+   "Lunmang chang dam",
+   "Eiho thu ka mun lhung pen sem",
+   "Kei lhah hoi lungset hi jing ka",
+   "Pen chungnung lhung jong ka"
+  ],
+  [
+   "Lhah hung hallelujah vang nikho jing",
+   "Thangvah a khovel kipa",
+   "Manghoi itna gam le",
+   "Vai le mun amin a ka hoi"
+  ],
+  [
+   "Pan amin thangvah tai mi",
+   "Amin kipa chang dam dam pen kom",
+   "Nasa khat kom ding hi ka",
+   "In in mi ka dam"
+  ],
+  [
+   "Hoi vang a vang sem pakai",
+   "Chate lou dam lhah",
+   "Lhagao vang na ngai lhah in",
+   "Kei lhagao nang pathen lou hoi ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 312",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thei in kei Jesu na nang chungnung",
+  "Nang hinna hinna ka"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is F. s."
+}

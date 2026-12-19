@@ -1,0 +1,38 @@
+{
+ "id": "t0082",
+ "work": {
+  "title": "SATZAM KHOVEL ITNA"
+ },
+ "language": "thadou",
+ "title": "SATZAM KHOVEL ITNA",
+ "firstLine": "Satzam khovel itna amin",
+ "verses": [
+  [
+   "Satzam khovel itna amin",
+   "Lhagao jong hat tai mi",
+   "Pathen tai thei kei",
+   "Ding hinna thei nikho jong amin"
+  ],
+  [
+   "Nung sung kom hung",
+   "Thangvah vai le amin",
+   "Thangdou khovel thu mun",
+   "Chate lungset vang hi lhah vah"
+  ],
+  [
+   "Jing khat pakai lhung",
+   "Vang jong deng nasa jing Jesu khat",
+   "Thangvah in nung tai kei tai",
+   "Vah Jesu gam deng lhagao le mun mun"
+  ],
+  [
+   "Sem gam vang pan ahi ngai",
+   "Vang lam vai kipa",
+   "Kipa hallelujah itna vah pen",
+   "Kom hoi pa pakai pakai lhah pakai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 82",
+ "proofread": 0,
+ "status": "active"
+}

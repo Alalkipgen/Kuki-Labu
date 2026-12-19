@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
-"""Validate the hymn corpus under data/ (see docs/HARNESS.md).
+"""Validate the hymn corpus (see docs/HARNESS.md).
+
+The corpus is the data root's data/ (tool/data_root.py: --data-root,
+KUKI_DATA_ROOT, private-data/, else the public fixtures/).
 
 Checks: manifest shape, per-book entry integrity (unique numbers, every
 entry resolves to a song file, no orphan songs, no duplicate song IDs),
 song schema (required fields, non-empty verses, optional worship metadata),
-and — with --release — the release scope: unsettled books are excluded
-(not errors), and every song in a settled book must be at proofread 2.
+the characters the bundled fonts draw (every letter must be in the fonts'
+kept ranges or FONT_EXTRA, so hymns sent as a data update never need a
+font the installed app lacks), and — with --release — the release scope:
+unsettled books are excluded (not errors), and every song in a settled
+book must be at proofread 2.
 
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
+from data_root import data_root
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = ROOT / "data"  # replaced in main() by the resolved data root
 SETTLED = {"permission", "public-domain"}
 REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses", "source", "proofread"]
 
@@ -23,6 +32,37 @@ REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses"
 # domain/ChordPro.kt — the same chord and key shapes).
 CHORD = re.compile(r"^[A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?\d*(?:(?:sus|add|maj)\d+)*(?:/[A-G][#b]?)?$")
 CHORD_KEY = re.compile(r"^[A-G][#b]?m?$")
+
+# What the bundled fonts keep (tool/subset_fonts.py imports these): Basic
+# Latin, Latin-1, Latin Extended-A, the spacing accents and General
+# Punctuation, plus a few symbols. Hymn text outside them must be listed
+# in FONT_EXTRA - adding one means running subset_fonts.py with the
+# character present and shipping an app update before the data uses it.
+FONT_RANGES = [(0x0020, 0x007E), (0x00A0, 0x017F), (0x02C6, 0x02DD), (0x2000, 0x206F)]
+FONT_SYMBOLS = {0x20AC, 0x2122, 0x2212}  # euro, trade mark, minus
+FONT_EXTRA = {0x2097, 0x266D}  # subscript l and flat, for sol-fa
+
+
+def font_draws(cp: int) -> bool:
+    return cp in FONT_SYMBOLS or cp in FONT_EXTRA or any(lo <= cp <= hi for lo, hi in FONT_RANGES)
+
+
+def strings_in(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings_in(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings_in(item)
+
+
+def undrawn(doc) -> list[int]:
+    """Characters in any string of doc that the bundled fonts do not keep."""
+    found = {ord(ch) for text in strings_in(doc) for ch in text}
+    return sorted(cp for cp in found
+                  if not font_draws(cp) and unicodedata.category(chr(cp)) not in ("Cc", "Cs"))
 
 
 def strip_chords(line: str):
@@ -80,12 +120,15 @@ def load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001 - report and continue
-        errors.append(f"{path.relative_to(ROOT)}: invalid JSON: {e}")
+        errors.append(f"{path.relative_to(DATA.parent)}: invalid JSON: {e}")
         return None
 
 
 def main() -> int:
+    global DATA
     release = "--release" in sys.argv
+    root = data_root()
+    DATA = root / "data"
     manifest = load_json(DATA / "manifest.json")
     if manifest is None:
         print("\n".join(errors))
@@ -102,6 +145,10 @@ def main() -> int:
         book = load_json(book_dir / "book.json")
         if book is None:
             continue
+        bad = undrawn({k: v for k, v in book.items() if k != "entries"})
+        if bad:
+            errors.append(f"book {book_id}: characters the bundled fonts lack: "
+                          + " ".join(f"U+{cp:04X}" for cp in bad))
         if book.get("book") != book_id:
             errors.append(f"book {book_id}: book.json 'book' is {book.get('book')!r}, manifest says {book_id!r}")
         if book_meta.get("rightsStatus") is not None and book_meta.get("rightsStatus") != book.get("rightsStatus"):
@@ -139,7 +186,7 @@ def main() -> int:
             if song is None:
                 continue
             total_songs += 1
-            rel = f.relative_to(ROOT)
+            rel = f.relative_to(root)
             for field in REQUIRED_SONG_FIELDS:
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
@@ -172,6 +219,11 @@ def main() -> int:
                 if not isinstance(bpm, int) or isinstance(bpm, bool) or not (30 <= bpm <= 240):
                     errors.append(f"{rel}: optional 'defaultTempoBpm' must be an integer between 30 and 240")
             errors.extend(f"{rel}: {problem}" for problem in chord_problems(song))
+            bad = undrawn(song)
+            if bad:
+                errors.append(f"{rel}: characters the bundled fonts lack: "
+                              + " ".join(f"U+{cp:04X}" for cp in bad)
+                              + " (add to FONT_EXTRA in tool/validate_data.py and re-run tool/subset_fonts.py)")
             for url_field in ("audioUrl", "youtubeUrl"):
                 if url_field in song and song[url_field] is not None:
                     val = song[url_field]
@@ -197,7 +249,7 @@ def main() -> int:
         print(f"WARNING: {msg}")
     for msg in errors:
         print(f"ERROR: {msg}")
-    print(f"validate_data: {total_songs} songs, {total_entries} entries, "
+    print(f"validate_data: {DATA} - {total_songs} songs, {total_entries} entries, "
           f"{len(errors)} errors, {len(warnings)} warnings" + (" [release mode]" if release else ""))
     return 1 if errors else 0
 

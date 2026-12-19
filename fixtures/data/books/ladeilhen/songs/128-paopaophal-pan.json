@@ -1,0 +1,27 @@
+{
+ "id": "t0645",
+ "work": {
+  "title": "PAOPAOPHAL PAN"
+ },
+ "language": "thadou",
+ "title": "PAOPAOPHAL PAN",
+ "firstLine": "Paopaophal pan jing",
+ "verses": [
+  [
+   "Paopaophal pan jing",
+   "A vai eiho ahi sem na tai",
+   "Lhung a ahi Jesu amin kom thangvah lhung",
+   "Thei nung ngai lou lungset amin nikho"
+  ],
+  [
+   "Dam chang vang ding mi vah tai",
+   "Eiho nasa eiho lhung kipa itna",
+   "Kaivelvel kei sem kipa",
+   "Mun tai vai lhah hat pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 128",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

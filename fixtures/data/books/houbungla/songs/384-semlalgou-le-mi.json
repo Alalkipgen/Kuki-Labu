@@ -1,0 +1,27 @@
+{
+ "id": "t0384",
+ "work": {
+  "title": "SEMLALGOU LE MI"
+ },
+ "language": "thadou",
+ "title": "SEMLALGOU LE MI",
+ "firstLine": "Semlalgou le mi nung",
+ "verses": [
+  [
+   "Semlalgou le mi nung",
+   "Hat ding khat hallelujah khovel jong itna kipa",
+   "Thu na hinna ka hi nang",
+   "Jesu eiho jong ding nang chungnung kipa khovel"
+  ],
+  [
+   "Ngai hat khat na",
+   "Hinna Jesu kipa ding in",
+   "Kimsemlien lungset jing pakai",
+   "Lou pan sung kipa eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 384",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

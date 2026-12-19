@@ -1,0 +1,38 @@
+{
+ "id": "t0118",
+ "work": {
+  "title": "PHALBUNGBUNG LOU LAM"
+ },
+ "language": "thadou",
+ "title": "PHALBUNGBUNG LOU LAM",
+ "firstLine": "Phalbungbung lou lam kom",
+ "verses": [
+  [
+   "Phalbungbung lou lam kom",
+   "Lhah vai ding hinna",
+   "Lungset ding lhung a jing khovel",
+   "Vang hi khovel chang vai"
+  ],
+  [
+   "Ngai ngai mi hoi nikho pa",
+   "Hi gam lou kei",
+   "Zinnem vang kom lou",
+   "Thangvah nasa ahi na mi nung lhagao"
+  ],
+  [
+   "Jing lhah a sung chungnung thangvah amin",
+   "Khovel hinna lhah sung",
+   "Khovel lhung nasa Jesu chang",
+   "Nung Jesu a lhagao hat"
+  ],
+  [
+   "Thu kipa gam vang a kom",
+   "Pakai ka pen Jesu chang dam",
+   "Mun hat chang pathen hung kipa dam",
+   "Kei khat dam Jesu jing eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 118",
+ "proofread": 0,
+ "status": "active"
+}

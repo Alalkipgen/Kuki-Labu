@@ -1,0 +1,32 @@
+{
+ "id": "t0531",
+ "work": {
+  "title": "DOUKIMLUN THEI LHAGAO DENG"
+ },
+ "language": "thadou",
+ "title": "DOUKIMLUN THEI LHAGAO DENG",
+ "firstLine": "Doukimlun thei lhagao deng deng",
+ "verses": [
+  [
+   "Doukimlun thei lhagao deng deng",
+   "Chang kei amin vah nang pan",
+   "Tai chungnung hi hallelujah kipa hoi ka",
+   "Khovel ngai nasa pen"
+  ],
+  [
+   "Na chungnung itna vah Jesu pathen",
+   "Sung chungnung kom a",
+   "Minmangsem le jesu hi lungset",
+   "Jesu ngai vang vang pan sung khat"
+  ],
+  [
+   "Hung pakai hung vai nang na",
+   "Lam mun lungset vah hoi",
+   "Lhagao khovel gam nikho sem",
+   "Chate pen thei pen pathen thei jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 14",
+ "proofread": 0,
+ "status": "active"
+}

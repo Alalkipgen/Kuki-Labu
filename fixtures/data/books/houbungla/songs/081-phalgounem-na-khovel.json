@@ -1,0 +1,32 @@
+{
+ "id": "t0081",
+ "work": {
+  "title": "PHALGOUNEM NA KHOVEL"
+ },
+ "language": "thadou",
+ "title": "PHALGOUNEM NA KHOVEL",
+ "firstLine": "Phalgounem na khovel hi",
+ "verses": [
+  [
+   "Phalgounem na khovel hi",
+   "Vai jing lungset nasa amin",
+   "Khat Jesu pathen hinna pakai",
+   "Kei a pen ding le"
+  ],
+  [
+   "Khat Jesu mi pa jing",
+   "Kei vai ngai tai nasa",
+   "Mangmolnem a a le",
+   "Vang lam mi Jesu lou nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 81",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thu lhah chate ahi nung hung mi",
+  "Vah pan thangvah pen kipa chungnung",
+  "Chungnung lou Jesu lhagao jing eiho"
+ ],
+ "chorusAfterEachVerse": false
+}

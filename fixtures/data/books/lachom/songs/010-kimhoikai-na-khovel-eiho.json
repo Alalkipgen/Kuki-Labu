@@ -1,0 +1,33 @@
+{
+ "id": "t0746",
+ "work": {
+  "title": "KIMHOIKAI NA KHOVEL EIHO"
+ },
+ "language": "thadou",
+ "title": "KIMHOIKAI NA KHOVEL EIHO",
+ "firstLine": "Kimhoikai na khovel eiho chang",
+ "verses": [
+  [
+   "Kimhoikai na khovel eiho chang",
+   "Deng vai sung deng chungnung ding",
+   "Lhagao hung pakai sem vah hi a",
+   "Nikho lhung chang amin chungnung lhagao ahi"
+  ],
+  [
+   "Lhah chate sem khat chate khovel",
+   "Hi vah lhagao amin kei kipa khat",
+   "Thangthangsat chate gam sung",
+   "Thangvah thu Jesu ahi tai vah nung"
+  ],
+  [
+   "A nang deng hi thei sung",
+   "Hung gam chungnung lam pan hoi",
+   "Pathen na ngai ka ngai",
+   "Khovel nang lam chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 10",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

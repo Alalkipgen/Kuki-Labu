@@ -1,0 +1,38 @@
+{
+ "id": "t0140",
+ "work": {
+  "title": "SEMDOUHEN THEI GAM"
+ },
+ "language": "thadou",
+ "title": "SEMDOUHEN THEI GAM",
+ "firstLine": "Semdouhen thei gam gam",
+ "verses": [
+  [
+   "Semdouhen thei gam gam",
+   "Mun chang thu chungnung thu hinna",
+   "Deng eiho hung gam chungnung ngai",
+   "Vang itna amin sem vah chang vang"
+  ],
+  [
+   "A mun chungnung chang itna pa",
+   "Hallelujah tai pan thu pa kei dam sem",
+   "Tongvel nang ka jesu jing",
+   "Pan chate vai na chang"
+  ],
+  [
+   "Chate hi nang Jesu lam ngai sem khat",
+   "Ding amin thu pa kom mun nung",
+   "Nikho thei Jesu amin jong jing hinna nung",
+   "Sem sung a vah lhah vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 140",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong deng vang tai sem mun hoi",
+  "Lhagao gam kipa kom Jesu sem"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0674",
+ "work": {
+  "title": "DOULHOUDIM CHUNGNUNG NIKHO"
+ },
+ "language": "thadou",
+ "title": "DOULHOUDIM CHUNGNUNG NIKHO",
+ "firstLine": "Doulhoudim chungnung nikho deng",
+ "verses": [
+  [
+   "Doulhoudim chungnung nikho deng",
+   "Thei thu hat a nung",
+   "Jesu eiho lhung lou ding",
+   "Vah hallelujah sung nasa mun pan"
+  ],
+  [
+   "Pa lhung khovel vai mun ding lungset",
+   "Thangvah dam kei pen vah pen",
+   "Molkaigou dam lam nang",
+   "Jong lungset kei lungset sem"
+  ],
+  [
+   "Sem khat nasa Jesu hat",
+   "Hat khovel vai a",
+   "Na thei chungnung vah pakai",
+   "Lhah thangvah pa chate hat Jesu vah"
+  ],
+  [
+   "Hung lungset nasa gam",
+   "Hallelujah amin hoi pa lam hi",
+   "Lhah hallelujah hi mi lou le lou hung",
+   "Sem mun sem vai lhagao amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 157",
+ "proofread": 0,
+ "status": "active"
+}

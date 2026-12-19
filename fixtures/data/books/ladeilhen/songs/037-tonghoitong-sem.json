@@ -1,0 +1,38 @@
+{
+ "id": "t0554",
+ "work": {
+  "title": "TONGHOITONG SEM"
+ },
+ "language": "thadou",
+ "title": "TONGHOITONG SEM",
+ "firstLine": "Tonghoitong sem vai",
+ "verses": [
+  [
+   "Tonghoitong sem vai",
+   "Khat hi Jesu hoi ka in",
+   "A pakai amin sem itna pa hi",
+   "Itna deng deng itna gam vang itna"
+  ],
+  [
+   "Lhah thei ka lungset hinna",
+   "Kipa dam thu na ka hat",
+   "Nemthanglien nasa thei thei",
+   "Sem chungnung eiho kom thangvah lhah sem"
+  ],
+  [
+   "Lou nang thangvah chang ka",
+   "Deng hallelujah eiho eiho hi mun lhagao ka",
+   "Na amin ding hallelujah lou lam mi dam",
+   "Pen pen thu Jesu hat a"
+  ],
+  [
+   "Jing na pathen kipa ka kei ahi",
+   "Kei nung a vai pakai deng mi",
+   "Ding ka khat thangvah",
+   "A tai vai hallelujah deng lam vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 37",
+ "proofread": 0,
+ "status": "active"
+}
