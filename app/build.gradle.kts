@@ -218,8 +218,11 @@ dependencies {
 // build/generated/hymnpack-plain/ for the JVM tests and CI checks; it
 // never enters an APK.
 
-/** The pack key a variant seals with, and the data-update channel it reads. */
-data class PackKeyChoice(val keyId: String, val keyB64: String, val channel: String) {
+/**
+ * The pack key a variant seals with, the data-update channel it reads, and
+ * that channel's public signing key (empty: no updates).
+ */
+data class PackKeyChoice(val keyId: String, val keyB64: String, val channel: String, val signingKey: String = "") {
     val fingerprint: String
         get() = MessageDigest.getInstance("SHA-256")
             .digest("$keyId:$keyB64".toByteArray()).joinToString("") { "%02x".format(it) }
@@ -238,14 +241,15 @@ fun packKeyFor(buildType: String?): PackKeyChoice {
         val bytes = runCatching { Base64.getDecoder().decode(it.keyB64) }.getOrNull()
         if (bytes?.size != 32) throw GradleException("Pack key ${it.keyId} is not 32 bytes of base64.")
     }
+    fun publicKey(name: String) = rootProject.file("tool/keys/$name").readText().replace(Regex("""\s"""), "")
     val dev = PackKeyChoice("dev-1", rootProject.file("tool/keys/dev-pack.key").readText().trim(), "dev")
     if (buildType != "release") return checked(dev)
     if (testApk) {
         val key = env("TEST_PACK_KEY_B64")
             ?: throw GradleException("A test APK needs TEST_PACK_KEY_B64, the staging pack key (docs/DATA.md).")
-        return checked(PackKeyChoice("test-1", key, "staging"))
+        return checked(PackKeyChoice("test-1", key, "staging", publicKey("staging-signing.pub")))
     }
-    env("PROD_PACK_KEY_B64")?.let { return checked(PackKeyChoice("prod-1", it, "prod")) }
+    env("PROD_PACK_KEY_B64")?.let { return checked(PackKeyChoice("prod-1", it, "prod", publicKey("prod-signing.pub"))) }
     if (providers.gradleProperty("appVersionName").isPresent) {
         throw GradleException("A versioned release needs PROD_PACK_KEY_B64, the production pack key (docs/DATA.md).")
     }
@@ -341,7 +345,8 @@ abstract class PackHymnsTask : DefaultTask() {
 /**
  * Writes com.kukilabu.data.pack.PackKeys for one variant: its pack key id,
  * the key (split in two masked halves, so it is not one readable string
- * in the APK) and its data-update channel.
+ * in the APK), its data-update channel and that channel's public
+ * signing key.
  */
 abstract class GeneratePackKeysTask : DefaultTask() {
     @get:Input
@@ -352,6 +357,10 @@ abstract class GeneratePackKeysTask : DefaultTask() {
 
     @get:Input
     abstract val keyFingerprint: Property<String>
+
+    /** The channel's public manifest-signing key (base64 X.509); empty without a channel. */
+    @get:Input
+    abstract val signingKey: Property<String>
 
     @get:Internal
     abstract val keyB64: Property<String>
@@ -382,6 +391,9 @@ abstract class GeneratePackKeysTask : DefaultTask() {
             |
             |    /** "prod", "staging", or "dev" (no data updates). */
             |    public static final String CHANNEL = "${channel.get()}";
+            |
+            |    /** The channel's public key for update manifest signatures (base64 X.509); empty for "dev". */
+            |    public static final String SIGNING_PUBLIC_KEY = "${signingKey.get()}";
             |
             |    private static final byte[] A = { ${bytes(masked)} };
             |    private static final byte[] B = { ${bytes(mask)} };
@@ -426,6 +438,7 @@ androidComponents {
         val keysTask = tasks.register<GeneratePackKeysTask>("generate${name}PackKeys") {
             keyId.set(packKey.map { it.keyId })
             channel.set(packKey.map { it.channel })
+            signingKey.set(packKey.map { it.signingKey })
             keyFingerprint.set(packKey.map { it.fingerprint })
             keyB64.set(packKey.map { it.keyB64 })
             outputDir.set(layout.buildDirectory.dir("generated/packkeys/${variant.name}"))

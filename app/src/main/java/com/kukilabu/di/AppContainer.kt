@@ -13,6 +13,7 @@ import com.kukilabu.data.pack.BundledPack
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
+import com.kukilabu.data.pack.PackKeys
 import com.kukilabu.data.prefs.AppIconStore
 import com.kukilabu.data.prefs.SettingsStore
 import com.kukilabu.data.sync.DriveSync
@@ -23,6 +24,11 @@ import com.kukilabu.data.sync.SyncSignIn
 import com.kukilabu.data.sync.SyncTriggers
 import com.kukilabu.data.sync.WorkSyncScheduler
 import com.kukilabu.data.update.AppUpdater
+import com.kukilabu.data.update.DownloadedUpdate
+import com.kukilabu.data.update.GitHubHttps
+import com.kukilabu.data.update.HymnDataCheck
+import com.kukilabu.data.update.HymnDataStore
+import com.kukilabu.data.update.HymnDataUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,6 +43,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -90,6 +97,20 @@ class AppContainer(context: Context) {
     val appIcon = AppIconStore(appContext)
 
     val appUpdater = AppUpdater(appContext, json)
+
+    /** The downloaded hymn update, if any (see docs/DATA.md, "Hymn updates"). */
+    private val hymnData = HymnDataStore(File(appContext.noBackupFilesDir, "hymn-data"), json)
+
+    /** Settings › Hymn updates: checks and downloads on the reader's tap only. */
+    val hymnUpdater = HymnDataUpdater(
+        store = hymnData,
+        fetcher = GitHubHttps,
+        json = json,
+        channel = PackKeys.CHANNEL,
+        keyId = PackKeys.KEY_ID,
+        packKey = PackKeys::key,
+        signingPublicKey = PackKeys.SIGNING_PUBLIC_KEY,
+    )
 
     val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
 
@@ -163,20 +184,71 @@ class AppContainer(context: Context) {
     fun loadBundledPack(): HymnPack = BundledPack.read(appContext.assets, json)
 
     /**
-     * The startup import (see docs/DECISIONS.md): imports the bundled pack when its content or
+     * The startup import (see docs/DECISIONS.md): imports the hymn data when its content or
      * the index format changed, then records the key. Returns true when an
-     * import ran. When the pack's sidecar says nothing changed, the full
-     * pack is not even parsed (see docs/DECISIONS.md). Serialized, so two callers never
-     * import at once; failures propagate to the caller.
+     * import ran. The data is the downloaded hymn update when it is newer
+     * than the bundled pack, else the bundled pack; a stored update that is
+     * older, unreadable or broken is deleted and the bundled pack used.
+     * When the sidecar says nothing changed, the full pack is not even
+     * parsed (see docs/DECISIONS.md). Serialized, so two callers never import
+     * at once; failures of the bundled pack propagate to the caller.
      */
     suspend fun importBundledPackIfChanged(): Boolean = importLock.withLock {
         val current = settingsStore.settings.first()
         val meta = loadBundledPackMeta()
-        if (meta != null && repository.isImported(meta, current.importedPackKey)) return@withLock false
-        val pack = loadBundledPack()
-        val key = repository.importIfChanged(pack, current.importedPackKey) ?: return@withLock false
-        settingsStore.setImportedPack(key, pack.dataVersion)
-        true
+        hymnData.importNewest(
+            keyId = PackKeys.KEY_ID,
+            packKey = PackKeys::key,
+            bundledDataVersion = meta?.dataVersion,
+            useStored = useStored@{ stored, readPack ->
+                if (repository.isImported(stored.toPackMeta(), current.importedPackKey)) return@useStored false
+                val pack = readPack()
+                val key = repository.importIfChanged(pack, current.importedPackKey) ?: return@useStored false
+                settingsStore.setImportedPack(key, pack.dataVersion)
+                true
+            },
+            useBundled = useBundled@{
+                if (meta != null && repository.isImported(meta, current.importedPackKey)) return@useBundled false
+                val pack = loadBundledPack()
+                val key = repository.importIfChanged(pack, current.importedPackKey) ?: return@useBundled false
+                settingsStore.setImportedPack(key, pack.dataVersion)
+                true
+            },
+            onDropped = { Log.w(LOG_TAG, "The downloaded hymn update is unreadable; using the bundled pack", it) },
+        )
+    }
+
+    /** Settings › Hymn updates › Check: against the data this phone has imported. */
+    suspend fun checkHymnUpdate(appVersionCode: Long): HymnDataCheck {
+        val current = settingsStore.settings.first()
+        return hymnUpdater.check(
+            installedDataVersion = current.importedDataVersion,
+            installedContentHash = current.importedPackKey?.substringBefore(':'),
+            appVersionCode = appVersionCode,
+        )
+    }
+
+    /**
+     * Imports a downloaded, verified hymn update and keeps it for the next
+     * starts. The import is one transaction: when it fails (it throws) the
+     * hymns stay as they were, any earlier kept update stays, and the
+     * download is dropped. Once imported, failing to keep the copy does not
+     * undo the update; the next start then uses the bundled pack (or an
+     * earlier kept update) and the reader can download it again.
+     */
+    suspend fun installHymnUpdate(update: DownloadedUpdate) = importLock.withLock {
+        try {
+            val current = settingsStore.settings.first()
+            val key = repository.importIfChanged(update.pack, current.importedPackKey)
+            if (key != null) settingsStore.setImportedPack(key, update.pack.dataVersion)
+            try {
+                hymnData.save(update.part, update.meta)
+            } catch (e: IOException) {
+                Log.w(LOG_TAG, "Could not keep the hymn update for the next start", e)
+            }
+        } finally {
+            hymnUpdater.discard(update) // gone already when saved
+        }
     }
 
     /**

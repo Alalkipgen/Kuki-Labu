@@ -458,6 +458,7 @@ in docs/AUDIT.md (each step's plan pushed before the step starts).
 - [ ] Step 1: every UI file read, findings fixed and tested
 - [ ] Step 2: core, data, security, build and CI read, findings fixed and tested
 - [ ] Step 3: repo quality report and plan (docs/REPO-QUALITY-REPORT.md)
+- [x] Step 4: delta audit of #157–#209 before hymn updates ship, findings fixed and tested (docs/AUDIT.md)
 
 ### Phase 4 — Youth Features (Lyric Cards & Collections)
 
@@ -491,6 +492,18 @@ folder. One branch per step, in this order.
 - [x] Privacy policy page (site/privacy.html on GitHub Pages, About › Privacy policy), owner setup guide (docs/DRIVE-SYNC-SETUP.md), final plan (docs/handoff/drive-sync-final-plan.md)
 - [ ] Two-phone test on devices; release
 - [ ] Owner: Google Cloud project, Drive API, scope, Android clients for the release and Test APK keys, Pages on (done); branding links and brand verification (Search Console for alalkipgen.github.io), consent screen in production (docs/DRIVE-SYNC-SETUP.md)
+
+### Phase 5 — Hymn data: private texts, sealed packs, hymn updates
+
+From the owner's v1 final plan (2026-12-19). One branch per step, in
+this order.
+
+- [x] Release workflow on pinned actions in a `release` environment (D-169)
+- [x] Hymn texts in the private Kuki-Labu-Data; pull requests and CI on a synthetic fixture (D-170)
+- [x] Apps carry the pack sealed, one pack key per channel (D-171)
+- [x] Settings › Hymn updates: signed manifest and sealed pack from Kuki-Labu-hymns, publish and verify tools, release guard (D-172)
+- [ ] Owner: KEYSTORE_* secrets into the `release` environment; purge the hymn texts from the public repository's history; off-site backups of the pack and signing keys
+- [ ] First production hymn update (needs a book with settled rights)
 
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)
 

@@ -42,6 +42,12 @@ jobs:
       # signatures checked, and the app's test vector still opens.
       - name: Pack sealing (format, tamper, signatures)
         run: python3 tool/test_pack_seal.py
+      # Hymn updates (docs/DATA.md, "Hymn updates"): the publish tool writes
+      # a signed manifest and sealed pack, and refuses fixture data, an
+      # unchanged dataVersion, renumbered hymns and an untrusted signing
+      # key; the app release guard refuses data older than published.
+      - name: Hymn update publishing (manifest, refusals, release guard)
+        run: python3 tool/test_publish_pack.py
       # Optional ChordPro chords must strip back to their exact lyric lines.
       - name: Chord rule (ChordPro fixture)
         run: python3 tool/test_chord_rule.py

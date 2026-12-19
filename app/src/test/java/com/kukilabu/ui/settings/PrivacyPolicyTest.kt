@@ -2,6 +2,7 @@ package com.kukilabu.ui.settings
 
 import com.kukilabu.data.sync.DRIVE_APPDATA_SCOPE
 import com.kukilabu.domain.GitHubReleaseParser
+import com.kukilabu.domain.HymnDataPolicy
 import com.kukilabu.domain.SyncFile
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -59,5 +60,13 @@ class PrivacyPolicyTest {
         assertTrue(text.contains(SyncFile.NAME))
         assertTrue(text.contains(DRIVE_APPDATA_SCOPE.substringAfterLast('/')))
         assertTrue(text.contains("Limited Use"))
+    }
+
+    /** Hymn updates download from their own public repository; the policy names it. */
+    @Test
+    fun thePolicyPageNamesTheHymnUpdatesRepository() {
+        val page = File(repoRoot(), "site/privacy.html")
+        assumeTrue("site/ is not on this branch yet", page.isFile)
+        assertTrue(page.readText().contains("github.com/${HymnDataPolicy.REPO}"))
     }
 }

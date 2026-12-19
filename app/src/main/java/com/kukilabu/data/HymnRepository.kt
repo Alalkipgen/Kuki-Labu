@@ -70,18 +70,6 @@ class HymnRepository(
     @Volatile private var noSpaceIndexFor: Map<String, String>? = null
 
     /**
-     * Imports [pack] unless the database already holds exactly this content
-     * in the current index format (see docs/DECISIONS.md). The key compares
-     * the pack's content fingerprint, not just its hand-set dataVersion, so a
-     * pack with fewer books (for example, a settled-only release replacing a
-     * dev build) always replaces the old rows.
-     *
-     * Returns the key to persist once the import has committed, or null when
-     * no import was needed. The import itself is one immediate transaction
-     * (clear + insert), so a crash before the key is saved only causes one
-     * redundant re-import on the next launch, never mixed content.
-     */
-    /**
      * The launch fast path (see docs/DECISIONS.md): true when [meta] (the pack's sidecar)
      * says the database already holds this content in the current index
      * format. The repository then adopts the pack's normalization from the
@@ -96,11 +84,27 @@ class HymnRepository(
         return true
     }
 
+    /**
+     * Imports [pack] unless the database already holds exactly this content
+     * in the current index format (see docs/DECISIONS.md). The key compares
+     * the pack's content fingerprint, not just its hand-set dataVersion, so a
+     * pack with fewer books (for example, a settled-only release replacing a
+     * dev build) always replaces the old rows.
+     *
+     * Returns the key to persist once the import has committed, or null when
+     * no import was needed. The import itself is one immediate transaction
+     * (clear + insert), so a crash before the key is saved only causes one
+     * redundant re-import on the next launch, never mixed content.
+     */
     suspend fun importIfChanged(pack: HymnPack, importedKey: String?): String? {
-        normalization = pack.normalization
         val key = importKey(pack)
-        if (key == importedKey && (pack.songs.isEmpty() || hymnDb.hymns().hymnCount() > 0)) return null
+        if (key == importedKey && (pack.songs.isEmpty() || hymnDb.hymns().hymnCount() > 0)) {
+            normalization = pack.normalization
+            return null
+        }
         importer.import(pack)
+        // Only now are the rows this pack's: a failed import keeps the old rows and their normalization.
+        normalization = pack.normalization
         vocabulary = null
         vocabularyFor = null
         noSpaceIndex = null

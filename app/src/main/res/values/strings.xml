@@ -298,6 +298,45 @@
     <string name="update_err_corrupted">The file didn\'t match its SHA-256 checksum, so it was deleted.</string>
     <string name="update_err_interrupted">The connection dropped during the download. Check your internet and try again.</string>
     <string name="update_err_installer">Android\'s package installer didn\'t open.</string>
+    <string name="settings_hymn_updates">Hymn updates</string>
+    <string name="settings_hymn_updates_value">v%1$d</string>
+    <string name="hymns_title">Hymn updates</string>
+    <string name="hymns_installed">Installed: hymn data v%1$d</string>
+    <string name="hymns_checking">Checking for new hymns…</string>
+    <string name="hymns_unavailable">Not in this build</string>
+    <string name="hymns_unavailable_body">Development builds don\'t get hymn updates. Test and release builds do.</string>
+    <string name="hymns_up_to_date">You have the newest hymns</string>
+    <string name="hymns_up_to_date_body">Hymn data v%1$d · Checked just now</string>
+    <string name="hymns_source">Hymn updates come from GitHub Releases, signed by Kuki Labu</string>
+    <string name="hymns_error">Couldn\'t check for new hymns</string>
+    <string name="hymns_refused_signature">Couldn\'t verify this update</string>
+    <string name="hymns_refused_signature_body">It isn\'t signed by Kuki Labu, so nothing was installed. Your hymns are unchanged.</string>
+    <string name="hymns_refused_invalid">This update isn\'t for this app</string>
+    <string name="hymns_refused_invalid_body">Nothing was installed. Your hymns are unchanged.</string>
+    <string name="hymns_refused_corrupted">The download didn\'t check out</string>
+    <string name="hymns_refused_corrupted_body">It didn\'t match its signed details, so it was deleted. Your hymns are unchanged.</string>
+    <string name="hymns_needs_app">Update the app first</string>
+    <string name="hymns_needs_app_body">Hymn data v%1$d needs a newer Kuki Labu. Update the app, then check again.</string>
+    <string name="hymns_new">Hymn data v%1$d</string>
+    <string name="hymns_summary">%1$s in %2$s · %3$s</string>
+    <string name="hymns_check_note">Checked (signature and SHA-256) before it is added</string>
+    <string name="hymns_download">Download</string>
+    <string name="hymns_downloading">Downloading hymn data v%1$d</string>
+    <string name="hymns_installing">Adding the new hymns…</string>
+    <string name="hymns_installing_body">Favourites, history and setlists stay as they are</string>
+    <string name="hymns_install_failed">Couldn\'t add the new hymns</string>
+    <string name="hymns_install_failed_body">Your hymns are unchanged. Try again.</string>
+    <string name="hymns_done">Hymns updated</string>
+    <string name="hymns_done_body">Hymn data v%1$d is ready: %2$s.</string>
+    <string name="hymns_done_close">Done</string>
+    <plurals name="hymns_hymns">
+        <item quantity="one">%1$d hymn</item>
+        <item quantity="other">%1$d hymns</item>
+    </plurals>
+    <plurals name="hymns_books">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
 
     <!-- Setlists -->
     <string name="setlists_title">Setlists</string>
@@ -383,8 +422,6 @@
     <string name="reader_more_options">More options</string>
     <string name="reader_close">Close</string>
     <string name="reader_sheet_reading">Reading</string>
-    <string name="reader_header">Header</string>
-    <string name="reader_theme">Theme</string>
     <string name="reader_look">Look</string>
     <string name="reader_card_text">Text</string>
     <string name="reader_card_show">Show</string>
@@ -426,7 +463,6 @@
     <string name="chords_imported">Chords imported</string>
     <string name="chords_import_mismatch">Those chords don’t fit this hymn’s words</string>
     <string name="chords_import_failed">Couldn’t read that file</string>
-    <string name="reader_repeat_chorus">Repeat chorus</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>
     <string name="reader_chorus_fold">Fold chorus</string>
@@ -436,7 +472,6 @@
     <string name="reader_share_text">Share text</string>
     <string name="reader_share_image">Share image</string>
     <string name="lyric_card_section">Section</string>
-    <string name="lyric_card_colour">Colour</string>
     <string name="lyric_card_size">Size</string>
     <string name="lyric_card_post">Post</string>
     <string name="lyric_card_story">Story</string>

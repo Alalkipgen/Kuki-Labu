@@ -9,6 +9,7 @@ settled, so they are not published in the public app repository.
 | `Alalkipgen/Kuki-Labu` | public | the app, the tools, `fixtures/` (synthetic corpus) |
 | `Alalkipgen/Kuki-Labu-Data` | private | `data/` (this guide's layout) and `test-data/golden-search.tsv` |
 | `Alalkipgen/Kuki-Labu-Test-Builds` | private | the newest test APK (branch `latest`) |
+| `Alalkipgen/Kuki-Labu-hymns` | public | hymn updates: signed manifests and sealed packs as release assets (see "Hymn updates") |
 
 Every tool and the Gradle build read a **data root** — a directory with
 `data/` and `test-data/golden-search.tsv` — found by
@@ -69,6 +70,78 @@ To look inside a pack built locally:
 `tool/test_pack_seal.py` (CI) checks the format, tampering and
 signatures; `tool/check_release_pack.py --key-env VAR` opens the pack
 inside a built APK.
+
+## Hymn updates
+New and corrected hymns reach phones without a new app. Settings ›
+Hymn updates — only when the reader taps it, never on its own — fetches
+a signed manifest from the public `Alalkipgen/Kuki-Labu-hymns`
+releases and, if the reader chooses, downloads the sealed pack it
+names (`data/update/HymnDataUpdater`, rules in `domain/HymnDataManifest.kt`).
+
+| Channel | Apps | Release in Kuki-Labu-hymns | Keys (environment) |
+|---|---|---|---|
+| prod | releases (`prod-1`) | `data-v<N>`, the latest release | production pack and signing keys (`release`, owner approves each run) |
+| staging | test APKs (`test-1`) | the prerelease `staging`, replaced by each publish | test pack key, staging signing key (`staging`) |
+| — | debug and local builds (`dev-1`) | none: the sheet says this build gets no updates | — |
+
+Each release carries three files, written by `tool/publish_pack.py`:
+`manifest.json` (schema, channel, packFormat, keyId, dataVersion,
+contentHash, packMode, songCount, books with hymn counts, tag, file,
+size, sha256, minAppVersionCode, publishedAt), `manifest.json.sig`
+(ECDSA P-256 over the manifest's exact bytes, base64) and
+`hymns-v<N>-<hash8>.klp` (the sealed pack). There is never a plain pack.
+
+The app accepts an update only when:
+1. the manifest (≤ 64 KB) and signature (≤ 1 KB) come over HTTPS from
+   GitHub hosts and the signature verifies against the channel's public
+   key built into the app (`tool/keys/<channel>-signing.pub`);
+2. the manifest is for this channel and key id, its tag, file name and
+   size (≤ 8 MB) are well formed, its dataVersion is greater than the
+   imported data's, and its `minAppVersionCode` is not above this app's
+   (else the sheet asks for an app update first);
+3. the download has the manifest's size and SHA-256, opens with the
+   app's pack key, its header (key id, dataVersion, contentHash,
+   packMode), books, hymn counts and song count equal the manifest's,
+   and a production update holds settled books only.
+
+Only then is it imported, in one transaction, and kept in the app's
+no-backup files (`hymn-data/`). On each start the app uses the kept
+update while its dataVersion is greater than the bundled pack's; an app
+update bundling the same or newer data replaces it, and a kept update
+that no longer opens is deleted and the bundled pack used instead.
+There is no downgrade: to undo an update, publish the earlier content
+with a higher dataVersion.
+
+Hymn numbers never change: favourites, history and setlists key on
+(book, number). `publish_pack.py` refuses an update in which a
+(book, number) of the previous update is gone or names another song,
+unless a whole book is withdrawn (its rights) and the run says
+`allow_book_removal`.
+
+### Publishing an update
+1. Change the data in Kuki-Labu-Data and bump `dataVersion` in its
+   `data/manifest.json`; its CI validates the corpus.
+2. Kuki-Labu-hymns › Actions › **Publish hymn update** › Run workflow
+   with channel `staging`. Check it on a test APK (Settings › Hymn
+   updates).
+3. Run it again with channel `prod`. The `release` environment waits
+   for the owner's approval; then the workflow publishes `data-v<N>` as
+   the latest release. Inputs: `min_app_version_code` when the data
+   needs a newer app, `allow_book_removal` when a book is withdrawn.
+4. Both runs finish with `tool/verify_published.py`, which downloads the
+   release the way the app does and checks it again.
+5. The next app release bundles the same data: `release.yml` refuses to
+   bundle data older than the published update, or the same
+   dataVersion with other hymns (`verify_published.py --compare-bundled`).
+
+The publish workflow refuses the fixture, an empty or (prod) unsettled
+pack, a dataVersion that is not greater than the previous update's,
+changed hymn numbers, and a signing key apps do not trust.
+Kuki-Labu-hymns holds secrets per environment — `PACK_KEY_B64` and
+`SIGNING_KEY` (base64 PKCS#8) in `staging` and in `release` — and
+`DATA_DEPLOY_KEY`, a read-only deploy key of Kuki-Labu-Data.
+`tool/test_publish_pack.py` (CI) checks the refusals and the release
+guard with throwaway keys.
 
 ## Layout
 ```

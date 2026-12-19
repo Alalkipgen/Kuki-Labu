@@ -357,6 +357,41 @@ claim names its file or number so it can be checked):
 - [x] Step 3 plan pushed
 - [x] Report written and pushed (`docs/REPO-QUALITY-REPORT.md`, #150)
 
+## Step 4 — Delta audit (#157–#209)
+
+Before hymn updates ship (2026-12-19): everything merged since the
+Step 1–3 audit (#157–#205: launch screen, icons, reader dock, chords,
+backup, Drive sync, Aa sheet, Customize, app icon) and the hymn data
+work (#206 release environment, #207 private data, #208 sealed packs,
+#209 hymn updates). Method: static scans (network code outside the
+allowed files, `runBlocking` / `GlobalScope`, hardcoded UI text, `!!`
+and unguarded `first()`, logging of tokens or accounts, exported
+components, backup rules), lint (0 errors), full JVM suite, and a line
+read of the data-safety paths: backup parse and restore, the Drive
+client and one sync, the startup import, and all hymn update code.
+
+- [x] 4.1 Scans and lint — no network code outside `AppUpdater`,
+      `HymnDataUpdater` / `GitHubHttps` and `DriveAppFolder`; no
+      `runBlocking`, hardcoded UI text or token logging; the `!!` and
+      `first()` found are guarded; four unused strings (N3).
+- [x] 4.2 Backup and Drive sync read (#174, #175, #178, #180) — no change.
+- [x] 4.3 Hymn data and updates read (#206–#209) — N1, N2.
+- [x] 4.4 Verification — `./gradlew test assembleDebug packReleaseHymns
+      lintDebug` and `assembleRelease` local, tool tests, CI green (#209).
+
+### Step 4 findings
+
+| ID | Where | Sev | Finding | Fix |
+| --- | --- | --- | --- | --- |
+| N1 | `data/HymnRepository.kt` `importIfChanged` | P2 | Search switched to the new pack's normalization before the import ran; with Settings › Hymn updates an import can fail after the app is running (full disk), and search then normalized queries with the failed pack's map over the old rows | Normalization set only after the import commits; `PackImportSafetyTest.failedImport_keepsRowsAndTheirSearchNormalization` — #209 |
+| N2 | `di/AppContainer.kt` `installHymnUpdate` | P3 | Failing to keep the downloaded copy after a successful import reported "Couldn't add the new hymns — unchanged" although the hymns had changed, and the new import key was never saved | Import key saved right after the import; keeping the copy is best effort (logged; the next start then uses the bundled pack and the update can be downloaded again) — #209 |
+| N3 | `res/values/strings.xml` | P3 | Four strings left unused by #162, #190 and #192 (`reader_header`, `reader_theme`, `reader_repeat_chorus`, `lyric_card_colour`; lint `UnusedResources`) | Removed — #209 |
+| I1 | `data/HymnRepository.kt` | P3 | (Step 2, still open) two KDoc blocks stacked above `isImported` | `importIfChanged`'s KDoc moved to it — #209 |
+| N4 | Backup (`domain/Backup.kt`, `data/UserBackup.kt`) | — | Size and row caps before parsing; only whitelisted settings travel (never the import key); a restore only adds | No change |
+| N5 | Drive (`data/sync/DriveAppFolder.kt`, `DriveSync.kt`) | — | Fixed HTTPS base, no redirects, capped replies, token fetched per call and never logged; the file is listed again before upload, a deleted marker stops other phones, a newer format stops | No change |
+| N6 | Manifest and backup rules | — | Launcher aliases exported only for their LAUNCHER filters; FileProvider not exported; `hymns.db` and the kept hymn update (`noBackupFilesDir`) never backed up | No change |
+| N7 | Lint `PluralsCandidate` | — | The counts flagged are a font-family total, 10-second steps and a version number — never a singular | No change |
+
 ## Open questions for the owner (not acted on until answered)
 
 - ~~**App text size above Android's 200 %.**~~ Answered 2026-12-17: cap

@@ -74,7 +74,7 @@ internal sealed interface UpdateUiState {
 }
 
 /** How a state card is tinted: plain, all well (green badge) or needs attention (amber badge). */
-private enum class CardTone { PLAIN, OK, WARN }
+internal enum class CardTone { PLAIN, OK, WARN }
 
 /**
  * App updates (D-49): a bottom sheet with the installed version at the
@@ -422,7 +422,7 @@ private fun toneBackground(tone: CardTone): Brush? {
 
 /** One state card: a 52 dp badge (or [leading]), a bold title and a muted line. */
 @Composable
-private fun StateCard(
+internal fun StateCard(
     tone: CardTone,
     title: String,
     body: String,
@@ -498,12 +498,18 @@ private fun NewVersionCard(update: FoundUpdate) {
 /** "Downloading v0.2.0", the bar and "42% · 2.9 of 6.8 MB". */
 @Composable
 private fun DownloadCard(update: FoundUpdate, percent: Int) {
+    ProgressCard(stringResource(R.string.update_downloading, update.version.label), percent, update.apkSize)
+}
+
+/** A [title], the progress bar and "42% · 2.9 of 6.8 MB" of [totalBytes]. */
+@Composable
+internal fun ProgressCard(title: String, percent: Int, totalBytes: Long) {
     val primary = MaterialTheme.colorScheme.primary
-    val (p, done, total) = UpdateFormat.progress(percent, update.apkSize)
+    val (p, done, total) = UpdateFormat.progress(percent, totalBytes)
     SheetCard {
         Column(Modifier.padding(16.dp)) {
             Text(
-                text = stringResource(R.string.update_downloading, update.version.label),
+                text = title,
                 style = AppType.section,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -553,7 +559,7 @@ private fun NoteLine(text: String) {
 
 /** A quiet note under the card ("Updates come from GitHub Releases"). */
 @Composable
-private fun InfoRow(icon: ImageVector, text: String) {
+internal fun InfoRow(icon: ImageVector, text: String) {
     val style = LocalAppStyle.current
     val shape = RoundedCornerShape(18.dp)
     Row(
@@ -594,7 +600,7 @@ private fun UpdateLink(text: String, onClick: () -> Unit) {
 
 /** ↻ Try again, the full width (the × closes the sheet). */
 @Composable
-private fun TryAgainButton(onTryAgain: () -> Unit) {
+internal fun TryAgainButton(onTryAgain: () -> Unit) {
     SheetButton(
         text = stringResource(R.string.update_try_again),
         filled = true,

@@ -13,6 +13,11 @@ Rename this section to the next version before tagging; the release
 workflow refuses any other top section.
 
 ### Added
+- **Hymn updates:** Settings › App › Hymn updates checks for new and
+  corrected hymns and, if you choose, downloads them — no app update
+  needed. Each update is signed and checked before it is added;
+  favourites, history and setlists stay as they are. It never checks or
+  downloads by itself.
 - **Sync with Google Drive (optional):** Settings › Sync › Sign in with
   Google keeps your favourites, setlists, your own chords and per-hymn
   auto-scroll times the same on all your phones, in a hidden app folder
@@ -167,6 +172,8 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Hymn data:** the app carries the hymns sealed instead of as plain
+  JSON inside the APK.
 - **Customize:** swipe sideways between Surface, Sliders, Icons and
   Lyrics; the tab highlight follows your finger and each tab remembers
   where you scrolled. The preview shows a book bar, and Book bar design

@@ -67,13 +67,16 @@ feature names.
 - All UI strings live in res/values/strings.xml — no hardcoded UI
   text in composables.
 - No new third-party dependency without a DECISIONS.md entry.
-- Network code lives only in the user-started GitHub Releases update
-  check (`data/update/AppUpdater`) and the opt-in Drive sync's
-  app-folder client (`data/sync/DriveAppFolder`), which syncs in the
-  background only for a reader who signed in. No other network code,
-  nothing else in the background, and no content download (data-packs
-  is a later, separately reviewed feature) without a DECISIONS.md
-  entry.
+- Network code lives only in the user-started GitHub Releases checks —
+  the app update (`data/update/AppUpdater`) and hymn updates
+  (`data/update/HymnDataUpdater`, signed manifest and sealed pack from
+  Kuki-Labu-hymns; docs/DATA.md, "Hymn updates") — both through
+  `data/update/GitHubHttps` (HTTPS to GitHub hosts only), and the
+  opt-in Drive sync's app-folder client (`data/sync/DriveAppFolder`),
+  which syncs in the background only for a reader who signed in. No
+  other network code, nothing else in the background (hymn updates
+  never check or download on their own), and no other content download
+  without a DECISIONS.md entry.
 - Feature names in code, comments and docs — no work-label IDs
   (docs/GLOSSARY.md). Decision numbers appear only in DECISIONS.md
   and PLAN.md's decision table — never in code or build-file

@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""publish_pack.py test (see docs/DATA.md, "Hymn updates").
+
+On a copy of the fixture marked as real data, with throwaway keys, checks
+that publish_pack.py:
+
+1. writes exactly manifest.json, its signature and the sealed pack — no
+   plain pack — and the manifest describes the pack (books, counts, size,
+   SHA-256, tag, file name), the signature verifies, the pack opens;
+2. refuses the synthetic fixture, an unchanged dataVersion, a renumbered
+   hymn, a production update with no settled book, and a signing key that
+   is not the one apps trust (leaving nothing behind);
+3. accepts the next dataVersion against the previous update, and with
+   --allow-book-removal a book that is gone entirely;
+4. verify_published.py --compare-bundled (the app release guard) refuses
+   a bundled pack older than the published update, or the same
+   dataVersion with other content, and passes an equal or newer one.
+
+Runs offline with the standard library and a JDK; exit 0 = pass.
+"""
+import base64
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXTURE = ROOT / "fixtures"
+
+
+def java() -> str:
+    home = os.environ.get("JAVA_HOME")
+    return str(Path(home) / "bin" / "java") if home else "java"
+
+
+def main() -> int:
+    failures = []
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        env = {k: v for k, v in os.environ.items() if k != "KUKI_DATA_ROOT"}
+        env["T_PACK"] = base64.b64encode(os.urandom(32)).decode()
+        subprocess.run([java(), str(ROOT / "tool" / "PackSeal.java"), "keygen-signing", str(t / "s.pk8"), str(t / "s.pub")], check=True)
+        subprocess.run([java(), str(ROOT / "tool" / "PackSeal.java"), "keygen-signing", str(t / "o.pk8"), str(t / "o.pub")], check=True)
+        env["T_SIGN"] = (t / "s.pk8").read_text().strip()
+        env["T_OTHER_SIGN"] = (t / "o.pk8").read_text().strip()
+
+        real = t / "real"
+        shutil.copytree(FIXTURE / "data", real / "data")
+        shutil.copytree(FIXTURE / "test-data", real / "test-data")
+        manifest_path = real / "data" / "manifest.json"
+
+        def set_version(n: int) -> None:
+            m = json.loads(manifest_path.read_text(encoding="utf-8"))
+            m.pop("fixture", None)
+            m["dataVersion"] = n
+            manifest_path.write_text(json.dumps(m, indent=2), encoding="utf-8")
+
+        def publish(out: Path, *extra: str, root: Path = real, channel: str = "staging", sign: str = "T_SIGN"):
+            return subprocess.run([sys.executable, str(ROOT / "tool" / "publish_pack.py"), "--channel", channel,
+                                   "--out", str(out), "--pack-key-env", "T_PACK", "--signing-key-env", sign,
+                                   "--public-key", str(t / "s.pub"), "--data-root", str(root), *extra],
+                                  capture_output=True, text=True, env=env)
+
+        set_version(1)
+        out1 = t / "out1"
+        r = publish(out1)
+        if r.returncode != 0:
+            print(f"FAIL: first staging publish: {r.stdout}{r.stderr}", file=sys.stderr)
+            return 1
+        names = sorted(p.name for p in out1.iterdir())
+        m = json.loads((out1 / "manifest.json").read_text(encoding="utf-8"))
+        klp = out1 / m["file"]
+        if names != sorted(["manifest.json", "manifest.json.sig", m["file"]]):
+            failures.append(f"published files {names}")
+        if not m["file"].startswith(f"hymns-v1-{m['contentHash'][:8]}") or m["tag"] != "staging" or m["keyId"] != "test-1":
+            failures.append(f"manifest names {m['file']} / {m['tag']} / {m['keyId']}")
+        data = klp.read_bytes()
+        if m["size"] != len(data) or m["sha256"] != hashlib.sha256(data).hexdigest():
+            failures.append("manifest size/sha256 do not describe the pack")
+        r = subprocess.run([java(), str(ROOT / "tool" / "PackSeal.java"), "verify", "--public", str(t / "s.pub"),
+                            str(out1 / "manifest.json"), str(out1 / "manifest.json.sig")], capture_output=True, text=True)
+        if r.returncode != 0:
+            failures.append("the manifest signature does not verify")
+        prev_pack = t / "prev.json"
+        r = subprocess.run([java(), str(ROOT / "tool" / "PackSeal.java"), "open", "--key-env", "T_PACK", str(klp), str(prev_pack)],
+                           capture_output=True, text=True, env=env)
+        if r.returncode != 0:
+            failures.append("the sealed pack does not open")
+        else:
+            pack = json.loads(prev_pack.read_text(encoding="utf-8"))
+            books = [{"id": b["id"], "title": b["title"], "hymns": len(b["entries"])} for b in pack["books"]]
+            if books != m["books"] or len(pack["songs"]) != m["songCount"] or m["songCount"] != 755:
+                failures.append("manifest books/songCount do not describe the pack")
+        prev = ("--previous-manifest", str(out1 / "manifest.json"), "--previous-pack", str(prev_pack))
+
+        def refused(name: str, out: Path, r: subprocess.CompletedProcess, needle: str) -> None:
+            if r.returncode != 1 or needle not in r.stderr:
+                failures.append(f"{name}: exit {r.returncode}, {r.stderr.strip()[-200:]}")
+            if out.exists() and any(out.iterdir()) and name != "non-empty out":
+                failures.append(f"{name}: left files behind in {out.name}")
+
+        refused("fixture", t / "o-fixture", publish(t / "o-fixture", root=FIXTURE), "pack_data failed")
+        refused("same version", t / "o-same", publish(t / "o-same", *prev), "nothing new")
+        refused("prod with nothing settled", t / "o-prod", publish(t / "o-prod", channel="prod"), "no hymns")
+        refused("untrusted signing key", t / "o-key", publish(t / "o-key", sign="T_OTHER_SIGN"), "not the one apps trust")
+
+        set_version(2)
+        r = publish(t / "out2", *prev)
+        if r.returncode != 0:
+            failures.append(f"next dataVersion refused: {r.stderr.strip()}")
+        elif json.loads((t / "out2" / "manifest.json").read_text())["dataVersion"] != 2:
+            failures.append("second update is not data v2")
+
+        # Renumber: two hymns of one book swap songs.
+        book_file = real / "data" / "books" / "lachom" / "book.json"
+        book = json.loads(book_file.read_text(encoding="utf-8"))
+        saved = book_file.read_text(encoding="utf-8")
+        e = book["entries"]
+        e[0]["songId"], e[1]["songId"] = e[1]["songId"], e[0]["songId"]
+        book_file.write_text(json.dumps(book, indent=1), encoding="utf-8")
+        set_version(3)
+        refused("renumbered hymn", t / "o-renumber", publish(t / "o-renumber", *prev), "hymn numbers changed")
+        book_file.write_text(saved, encoding="utf-8")
+
+        # A whole book withdrawn: refused, unless --allow-book-removal.
+        dm = json.loads(manifest_path.read_text(encoding="utf-8"))
+        dm["books"] = [b for b in dm["books"] if b["id"] != "lachom"]
+        manifest_path.write_text(json.dumps(dm, indent=2), encoding="utf-8")
+        shutil.rmtree(real / "data" / "books" / "lachom")
+        refused("removed book", t / "o-removed", publish(t / "o-removed", *prev), "hymn numbers changed")
+        r = publish(t / "out4", *prev, "--allow-book-removal")
+        if r.returncode != 0:
+            failures.append(f"--allow-book-removal refused a withdrawn book: {r.stderr.strip()[-300:]}")
+    failures += compare_bundled_cases()
+    for f in failures:
+        print(f"FAIL: {f}", file=sys.stderr)
+    print(f"test_publish_pack: {'PASS' if not failures else f'{len(failures)} failure(s)'}")
+    return 1 if failures else 0
+
+
+def compare_bundled_cases() -> list[str]:
+    sys.path.insert(0, str(ROOT / "tool"))
+    import contextlib
+    import io
+    import verify_published
+    failures = []
+    published = {"dataVersion": 5, "contentHash": "ab" * 32}
+    cases = [
+        ("an older bundled pack", {"dataVersion": 4, "contentHash": "cd" * 32}, 1),
+        ("the same version with other hymns", {"dataVersion": 5, "contentHash": "cd" * 32}, 1),
+        ("the same data", {"dataVersion": 5, "contentHash": "ab" * 32}, 0),
+        ("a newer bundled pack", {"dataVersion": 6, "contentHash": "cd" * 32}, 0),
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        pack = Path(tmp) / "pack.json"
+        for what, bundled, want in cases:
+            pack.write_text(json.dumps(bundled), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                got = verify_published.compare_bundled(published, pack)
+            if got != want:
+                failures.append(f"release guard: {what} gave exit {got}, expected {want}")
+    return failures
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
