@@ -445,7 +445,10 @@ right-to-left language the slides mirror.
   Cancel / Restore, then a snackbar with what was added, or that the
   phone already had it all; a file that is not a backup, from a newer
   app, too large or unreadable says so in the snackbar and changes
-  nothing; D-140), App (Check for updates → App updates sheet ·
+  nothing; D-140), App (App icon → a sheet of two picture tiles,
+  Lyre (default) and Book & Music, the chosen one in the accent; the
+  row's tile is the chosen icon; D-168 · Check for updates → App
+  updates sheet ·
   About → About sheet: app version, data version, Free · Offline,
   a note on where the hymn texts come from (KBC's printed church
   hymnbooks, scanned, read by OCR and checked by hand; D-131), then

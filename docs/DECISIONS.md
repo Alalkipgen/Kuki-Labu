@@ -3098,4 +3098,4 @@ docs/PLAN.md §2.
   (the navy and its violet glows), a flat monochrome silhouette for
   themed icons, and square and round PNGs for Android 7.x.
   Tests: `AppIconTest`, `AppIconManifestTest`, `LaunchThemeBarsTest`,
-  `AppIconLauncherTest` (device).
+  `AppIconLauncherTest` and `AppIconSheetTest` (device).

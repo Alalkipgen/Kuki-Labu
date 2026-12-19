@@ -123,14 +123,15 @@ internal val RowTextInset = 68.dp
 private val CollapseAfter = 56.dp
 
 /** The sheet or dialog open on top of Settings (one at a time). */
-private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, SHOW_HIDE, UPDATES, ABOUT, LICENCES, RESET }
+private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, SHOW_HIDE, APP_ICON, UPDATES, ABOUT, LICENCES, RESET }
 
 /**
  * Settings: the Sync group's one row, Sync with Google (Drive sync, its
  * own sheet), a live Preview
  * of the reading text, then Appearance (Theme ·
  * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
- * Show & hide ›) and App (Check for updates › · About ›) groups, and
+ * Show & hide ›) and App (App icon › · Check for updates › ·
+ * About ›) groups, and
  * "Reset to default" as a red text button at the very bottom behind a
  * confirm sheet. Every › opens a bottom sheet (D-49).
  */
@@ -161,6 +162,7 @@ fun SettingsScreen(
         .coerceIn(TextSizeRange.first, TextSizeRange.last)
     val lineStep = settings.readerLineHeightStep.coerceIn(0, ReaderLineHeights.lastIndex)
     val delaySec = settings.autoScrollDelaySec
+    val appIcon by container.appIcon.chosen.collectAsStateWithLifecycle()
     var popup by remember { mutableStateOf<SettingsPopup?>(null) }
     // What Reset to default cleared, while its snackbar can still undo it (D-52).
     var resetUndo by remember { mutableStateOf<Pair<SettingsSnapshot, Long>?>(null) }
@@ -324,6 +326,18 @@ fun SettingsScreen(
                 GroupLabel(stringResource(R.string.settings_group_app))
                 StyledCard {
                     SettingsRow(
+                        title = stringResource(R.string.settings_app_icon),
+                        onClick = { popup = SettingsPopup.APP_ICON },
+                        leading = {
+                            AppIconImage(
+                                icon = appIcon,
+                                shape = LocalAppStyle.current.shapes.settingsTile(),
+                                modifier = Modifier.size(40.dp),
+                            )
+                        },
+                    )
+                    RowDivider()
+                    SettingsRow(
                         title = stringResource(R.string.settings_check_updates),
                         value = versionLabel,
                         onClick = { popup = SettingsPopup.UPDATES },
@@ -412,6 +426,11 @@ fun SettingsScreen(
             onFullChorus = { on -> container.write { store.setRepeatChorusFull(on) } },
             onShowHymnOfDay = { on -> container.write { store.updateVariantOverrides { it.copy(showHymnOfDay = on) } } },
             onShowContinueCard = { on -> container.write { store.updateVariantOverrides { it.copy(showContinueCard = on) } } },
+            onDismiss = dismiss,
+        )
+        SettingsPopup.APP_ICON -> AppIconSheet(
+            chosen = appIcon,
+            onSelect = { icon -> container.appIcon.choose(icon) },
             onDismiss = dismiss,
         )
         SettingsPopup.UPDATES -> AppUpdateSheet(
