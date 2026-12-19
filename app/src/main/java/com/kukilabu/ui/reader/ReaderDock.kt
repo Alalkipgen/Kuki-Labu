@@ -38,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -48,6 +47,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
@@ -141,6 +141,9 @@ internal fun neighbourEdge(style: AppStyleSpec, backdrops: List<Color>): Color? 
 /** Connected's side segments: the accent's tint, and a stronger one while pressed. */
 internal const val NAV_TINT = 0.13f
 internal const val NAV_TINT_PRESSED = 0.22f
+
+/** A side button with nothing that way (no hymn before, the shortest run) shows at this strength. */
+internal const val SIDE_DISABLED_ALPHA = 0.4f
 
 /** Squircle's fill: the accent taken most of the way to a deep navy. */
 private val SquircleNavy = Color(0xFF0F172A)
@@ -778,7 +781,10 @@ private fun SideButton(
                 role = Role.Button
                 if (enabled) onClick { onClick(); true } else disabled()
             }
-            .alpha(if (enabled) 1f else 0.4f),
+            // Always the same layer, only its alpha changing: `alpha()` adds a
+            // layer when dimmed and none at full strength, and dropping it as
+            // ⏭ turned on (once the next hymn was known) left its disc undrawn.
+            .graphicsLayer { alpha = if (enabled) 1f else SIDE_DISABLED_ALPHA },
         contentAlignment = Alignment.Center,
     ) {
         Icon(glyph, contentDescription = null, tint = look.ink, modifier = Modifier.size(look.iconDp.dp))
