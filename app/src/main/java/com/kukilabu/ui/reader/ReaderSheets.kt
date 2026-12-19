@@ -645,7 +645,6 @@ internal fun MoreSheet(
                     ActionRow(
                         icon = Symbols.Piano,
                         label = stringResource(R.string.reader_share_chords_short),
-                        supporting = stringResource(R.string.reader_chord_file),
                         description = stringResource(R.string.reader_share_chords),
                         onClick = { close(share) },
                     )
@@ -655,7 +654,6 @@ internal fun MoreSheet(
                     ActionRow(
                         icon = Symbols.Download,
                         label = stringResource(R.string.reader_import_chords_short),
-                        supporting = stringResource(R.string.reader_chord_file),
                         description = stringResource(R.string.reader_import_chords),
                         onClick = { close(import) },
                     )
@@ -789,9 +787,9 @@ private fun StepPill(
 }
 
 /**
- * One action in the ⋮ sheet and the verse sheet: an accent icon tile, the
- * label with an optional line under it (".cho file (ChordPro)") and ›;
- * at least 56 dp tall.
+ * One action in the ⋮ sheet and the verse sheet: an accent icon tile, a
+ * one-line label (centred on the tile, like every other row) and ›; at
+ * least 56 dp tall.
  */
 @Composable
 internal fun ActionRow(
@@ -799,7 +797,6 @@ internal fun ActionRow(
     label: String,
     description: String,
     onClick: () -> Unit,
-    supporting: String? = null,
 ) {
     val primary = MaterialTheme.colorScheme.primary
     Row(
@@ -826,20 +823,12 @@ internal fun ActionRow(
             Icon(icon, contentDescription = null, tint = primary, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(ActionRowGap))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = label,
-                style = AppType.rowTitleStrong,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            if (supporting != null) {
-                Text(
-                    text = supporting,
-                    style = AppType.supporting,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        Text(
+            text = label,
+            style = AppType.rowTitleStrong,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
         Icon(
             imageVector = LocalAppIcons.current.chevronRight,
             contentDescription = null,

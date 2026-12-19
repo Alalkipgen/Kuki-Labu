@@ -192,11 +192,12 @@ workflow refuses any other top section.
 
 ### Changed
 - **Lyrics page sheets (owner's Round 2 samples):** More options says
-  "Share text", as the verse sheet does, and Import chords / Share
-  chords show ".cho file (ChordPro)" on a second line. A long-pressed
-  verse's Lyric card · Share text · Copy are list rows like More
+  "Share text", as the verse sheet does, and "Import chords" / "Share
+  chords" drop "(.cho)" from their labels, so every row is one line.
+  A long-pressed verse's Lyric card · Share text · Copy are list rows like More
   options', so their labels never break at large text sizes. Add to
-  setlist shows ✓ Added on a setlist the hymn is already in.
+  setlist shows ✓ Added on a setlist the hymn is already in; a long
+  setlist name takes two lines there rather than being cut short.
 - **Dialogs and fields (owner's Round 2 samples):** dialogs are solid,
   so the page no longer shows through on glass themes. An empty text
   field's edge and a switch that is off are clearly drawn on every
@@ -206,7 +207,8 @@ workflow refuses any other top section.
   themes has a darker, easier-to-read label.
 - **Search and Saved (owner's Round 2 samples):** a search that finds
   nothing says so in a card — "No matches for “…”", the spelling hint,
-  and "Did you mean …?" as its button when there is a suggestion. An
+  and "Did you mean …?" as its button when there is a suggestion (at
+  large font sizes it wraps rather than cutting the word off). An
   open setlist shows each hymn's number with its book under the title
   ("No. 93 · Houbungla") instead of beside the play-order number. The
   setlist row and collection menus are solid with a soft shadow, so

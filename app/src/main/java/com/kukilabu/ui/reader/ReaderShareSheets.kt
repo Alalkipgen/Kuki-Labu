@@ -190,11 +190,12 @@ internal fun AddToSetlistSheet(
                             }
                             Spacer(Modifier.width(14.dp))
                             Column(Modifier.weight(1f)) {
+                                // Two lines, so ✓ Added never cuts the name short at large font sizes.
                                 Text(
                                     text = setlist.name,
                                     style = AppType.rowTitleStrong,
                                     color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(text = count, style = AppType.supporting, color = MaterialTheme.colorScheme.onSurfaceVariant)

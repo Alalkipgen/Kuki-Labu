@@ -429,7 +429,12 @@ fun StyledCard(
  */
 enum class PillKind { PRIMARY, SECONDARY, DANGER, DANGER_FILLED }
 
-/** A 46 dp pill button with an optional leading icon ("+ New setlist", "Import", "Share", "Delete"). */
+/**
+ * A 46 dp pill button with an optional leading icon ("+ New setlist", "Import", "Share", "Delete").
+ * Its label is one line; a button alone in a card whose label carries a word
+ * the user must read ("Did you mean “mijousen”?") passes [maxLines] 2 so a
+ * large font size wraps it instead of cutting the word.
+ */
 @Composable
 fun ActionPill(
     text: String,
@@ -438,6 +443,7 @@ fun ActionPill(
     icon: ImageVector? = null,
     kind: PillKind = PillKind.SECONDARY,
     enabled: Boolean = true,
+    maxLines: Int = 1,
 ) {
     val style = LocalAppStyle.current
     val shape = style.shapes.chip()
@@ -475,7 +481,7 @@ fun ActionPill(
                 },
             )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = 18.dp, vertical = if (maxLines > 1) 8.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
@@ -487,7 +493,8 @@ fun ActionPill(
             text = text,
             style = AppType.button,
             color = content,
-            maxLines = 1,
+            textAlign = TextAlign.Center,
+            maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
         )
     }
@@ -543,7 +550,8 @@ fun EmptyStateCard(
             }
             if (action != null && onAction != null) {
                 Spacer(Modifier.height(18.dp))
-                ActionPill(text = action, onClick = onAction, kind = PillKind.PRIMARY)
+                // Two lines at large font sizes: the suggested word is the point of the button.
+                ActionPill(text = action, onClick = onAction, kind = PillKind.PRIMARY, maxLines = 2)
             }
         }
     }
