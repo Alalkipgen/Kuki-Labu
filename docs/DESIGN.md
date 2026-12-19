@@ -61,7 +61,15 @@ right-to-left language the slides mirror.
   in two equal halves, the action filled in the accent, or red for
   Delete and Reset; when large text would cut either label they stack
   full width, the action on top. A dialog with one button (the import
-  result's OK) has it full width.
+  result's OK) has it full width. The card is opaque: a glass style's
+  frosted sheet as it looks over the dimmed page (Liquid Glass
+  #EBEFF6), any other its raised container colour (D-181). An empty
+  field's edge and an off switch's thumb and rim take the control
+  outline — Liquid Glass slate #64748B, else the palette outline where
+  it reads at 3:1, else the secondary text colour (AMOLED Mint sage
+  #7AA393); Liquid Glass's off track is white at 70 %. A filled button
+  that cannot be pressed yet is grey (text colour at 12 %, label at
+  38 %); on dark styles Delete's label is the palette's on-error tone.
 
 - **Library (Home):** book tabs on top, names only — the **book bar**,
   one size everywhere a book is chosen or filtered (D-72): 48 dp

@@ -35,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +48,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.kukilabu.ui.components.AppDialog
+import com.kukilabu.ui.components.AppSwitch
+import com.kukilabu.ui.components.appFieldColors
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.data.prefs.SettingsSnapshot
@@ -722,7 +723,7 @@ internal fun ToggleRow(
                 .weight(1f)
                 .padding(end = 10.dp),
         )
-        Switch(checked = checked, onCheckedChange = null)
+        AppSwitch(checked = checked)
     }
 }
 
@@ -892,6 +893,7 @@ internal fun CustomTextSizeDialog(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { parsed?.let(onApply) }),
             shape = styleCardShape(style, 14.dp),
+            colors = appFieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focus),

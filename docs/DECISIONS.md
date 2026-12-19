@@ -3383,3 +3383,33 @@ docs/PLAN.md §2.
   shows the card and its suggestion button takes the suggestion;
   `SetlistReorderTest` (device) the "No. 2 · Houbungla" line and the
   menu with Move up disabled on the first row.
+- **D-181 (2026-12-19)** Dialogs and the controls on them, from the
+  owner's approved Round 2 samples (Dialogs & fields). On glass styles
+  the dialog was the frosted sheet at 92–94 % opacity, so the page
+  showed faintly through the New setlist and Delete dialogs; it is now
+  that sheet laid over the page as the window dims it (60 %), the same
+  colour without the see-through (Liquid Glass #EBEFF6), and every
+  other style lays its raised container colour over the page. An empty
+  text field's edge and an off switch's thumb and rim used the palette
+  outline, which on many palettes is a faint card border: Liquid
+  Glass's is 80 % white and AMOLED Mint's a deep green, so New
+  setlist's field and the Settings switches nearly vanished. A style
+  may now name a control outline and an off-switch track (Liquid Glass:
+  slate #64748B, white at 70 %); any other style keeps its palette
+  outline where it reads at 3:1 on its dialog, else takes its existing
+  secondary text colour (AMOLED Mint's sage #7AA393). Wallpaper colours
+  drop the style's control outline and track for the wallpaper
+  palette's own. A filled button that cannot be pressed yet (Create
+  with no name) was the accent at 45 % — a washed-out blue that still
+  looked pressable; it is now a quiet grey pill with a grey label
+  (text colour at 12 % and 38 %, Material's disabled look), on dialogs
+  and on the Add to setlist and Add to collection sheets. On dark
+  styles a red Delete or Reset button's label is the palette's
+  on-error tone instead of white, which on the light red of a dark
+  palette read at under 2:1. Field corners (the style's 14 dp card
+  corner), dialog layout and button sizes are unchanged.
+  Test: `ControlColorsTest` checks every style's dialog is opaque and
+  Liquid Glass's is #EBEFF6, dialog text, a resting field edge, a red
+  button's label and a disabled label read on it, Liquid Glass's and
+  AMOLED Mint's off switch reads on its track, and wallpaper colours
+  drop the style's control outline.

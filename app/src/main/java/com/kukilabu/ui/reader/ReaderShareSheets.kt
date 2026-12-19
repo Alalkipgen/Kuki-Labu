@@ -63,6 +63,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
@@ -89,11 +90,15 @@ import androidx.compose.ui.unit.dp
 import com.kukilabu.app.R
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.ui.components.FitRow
+import com.kukilabu.ui.components.appFieldColors
 import com.kukilabu.ui.share.LyricCardAspect
 import com.kukilabu.ui.share.LyricCardLayout
 import com.kukilabu.ui.share.LyricCardRenderer
 import com.kukilabu.ui.share.LyricCardStyle
 import com.kukilabu.ui.theme.AppType
+import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.disabledContent
+import com.kukilabu.ui.theme.disabledFill
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.Symbols
 import kotlin.math.absoluteValue
@@ -203,6 +208,7 @@ internal fun AddToSetlistSheet(
                     label = { Text(stringResource(R.string.setlists_name_label)) },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
+                    colors = appFieldColors(),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (name.isNotBlank()) close { onCreate(name.trim()) } }),
                     modifier = Modifier.fillMaxWidth(),
@@ -317,6 +323,7 @@ internal fun AddToCollectionSheet(
                     isError = taken,
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
+                    colors = appFieldColors(),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (name.isNotBlank() && !taken) close { onCreate(name.trim()) } }),
                     modifier = Modifier.fillMaxWidth(),
@@ -784,15 +791,20 @@ private fun SheetButton(
     enabled: Boolean = true,
     icon: ImageVector? = null,
 ) {
+    val style = LocalAppStyle.current
     val primary = MaterialTheme.colorScheme.primary
+    // A filled button that cannot be pressed yet turns a quiet grey pill.
+    val asleep = filled && !enabled
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .alpha(if (enabled) 1f else 0.45f)
+            .alpha(if (enabled || filled) 1f else 0.45f)
             .clip(RoundedCornerShape(28.dp))
             .background(
-                if (filled) {
+                if (asleep) {
+                    SolidColor(style.disabledFill())
+                } else if (filled) {
                     Brush.verticalGradient(listOf(primary.copy(alpha = 0.88f), primary))
                 } else {
                     Brush.linearGradient(listOf(primary.copy(alpha = 0.12f), primary.copy(alpha = 0.12f)))
@@ -803,7 +815,11 @@ private fun SheetButton(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val foreground = if (filled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+        val foreground = when {
+            asleep -> style.disabledContent()
+            filled -> MaterialTheme.colorScheme.onPrimary
+            else -> MaterialTheme.colorScheme.onSurface
+        }
         if (icon != null) {
             Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))

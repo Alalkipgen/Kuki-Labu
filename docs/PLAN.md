@@ -456,7 +456,7 @@ From the owner's approved Round 2 samples (2026-12-19, Liquid Glass and
 AMOLED Cyber-Mint). One branch per item, stacked in this order.
 
 - [x] Search & Saved: no-match card with Did you mean as its button; setlist rows "No. 93 · Houbungla"; opaque menus, Delete collection in red (D-180)
-- [ ] Dialogs, fields, switches and buttons: opaque dialogs; field and off-switch outline tokens; quiet disabled buttons; readable Delete on dark themes
+- [x] Dialogs, fields, switches and buttons: opaque dialogs; field and off-switch outline tokens; quiet disabled buttons; readable Delete on dark themes (D-181)
 - [ ] Action sheets: Share text, Import chords with ".cho file (ChordPro)"; verse sheet rows; ✓ Added in Add to setlist
 - [ ] Reader dock: the idle ⏭ gets the soft disc ⏮ has
 

@@ -24,6 +24,9 @@ internal fun AppStyleSpec.withDynamicColors(colors: ColorScheme, dark: Boolean):
         canvasBg = colors.background,
         cardBg = colors.surfaceContainerLowest,
         cardBorder = colors.outlineVariant,
+        // The style's control outline and off track suit its own palette, not the wallpaper's.
+        controlOutline = null,
+        switchOffTrack = null,
     )
     if (dark == isDark) return dynamic
     val card = dynamic.cardBg

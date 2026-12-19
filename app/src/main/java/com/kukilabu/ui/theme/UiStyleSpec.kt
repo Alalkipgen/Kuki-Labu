@@ -115,6 +115,13 @@ data class AppStyleSpec(
     val accentDot: Color? = null,
     val glassTint: Color = Color.Transparent,
     val glassBlurRadius: Dp = 22.dp,
+    /**
+     * Resting edge of fields, switch thumbs and other controls when the palette
+     * outline is too faint to read on a dialog (null keeps the palette outline).
+     */
+    val controlOutline: Color? = null,
+    /** Track of a switch that is off, when the default track sinks into the dialog. */
+    val switchOffTrack: Color? = null,
     /** Fixed glass and decoration colours besides the palette. */
     val decor: DecorColors = DecorColors.standard(isDark),
     /** Scoped to hymn number badges, not value pills or book tags. */
@@ -191,6 +198,8 @@ fun styleSpecFor(style: UiStyle): AppStyleSpec = when (style) {
         chorusBarEnd = Color(0xFF38BDF8),
         glassTint = Color(0x78FFFFFF),
         glassBlurRadius = 24.dp,
+        controlOutline = Color(0xFF64748B),
+        switchOffTrack = Color(0xB3FFFFFF),
     )
 
     UiStyle.M3_EXPRESSIVE -> AppStyleSpec(

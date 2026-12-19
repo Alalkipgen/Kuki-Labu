@@ -189,6 +189,13 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Dialogs and fields (owner's Round 2 samples):** dialogs are solid,
+  so the page no longer shows through on glass themes. An empty text
+  field's edge and a switch that is off are clearly drawn on every
+  theme (Liquid Glass and AMOLED Mint had them nearly invisible). A
+  button that cannot be pressed yet, such as Create before a name is
+  typed, is a quiet grey instead of a faded blue, and Delete on dark
+  themes has a darker, easier-to-read label.
 - **Search and Saved (owner's Round 2 samples):** a search that finds
   nothing says so in a card — "No matches for “…”", the spelling hint,
   and "Did you mean …?" as its button when there is a suggestion. An
