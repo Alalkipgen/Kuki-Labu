@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launch screen before Android 12: the light sky, with the logo on its
-     indigo disc in the middle (two thirds of the icon, its safe zone), as
+<!-- Launch screen before Android 12: the light sky, with the Lyre logo on
+     its disc in the middle (two thirds of the icon, its safe zone), as
      Android 12+ draws it from the values-v31 theme attributes. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/ic_launcher_background" />
@@ -9,12 +9,12 @@
         android:height="120dp"
         android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="@color/launch_icon_disc" />
+            <solid android:color="@color/launch_icon_disc_lyre" />
         </shape>
     </item>
     <item
         android:width="180dp"
         android:height="180dp"
-        android:drawable="@drawable/ic_launcher_foreground"
+        android:drawable="@drawable/ic_launcher_lyre_foreground"
         android:gravity="center" />
 </layer-list>
