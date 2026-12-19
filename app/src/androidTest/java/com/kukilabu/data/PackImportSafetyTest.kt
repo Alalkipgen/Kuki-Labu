@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
+import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackBook
 import com.kukilabu.data.pack.PackEntry
 import com.kukilabu.data.pack.PackImporter
@@ -19,6 +20,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -62,6 +64,49 @@ class PackImportSafetyTest {
             assertNotNull("last-known-good hymn was lost", existing)
             assertEquals("Keep Me", existing?.text?.title)
             assertEquals(1, hymnDb.hymns().hymnCount())
+        } finally {
+            hymnDb.close()
+            userDb.close()
+        }
+    }
+
+    /**
+     * A hymn update whose import fails (here: its importer cannot write, as
+     * on a full disk) leaves the rows as they were, and search keeps the
+     * normalization those rows were indexed with — not the failed pack's.
+     */
+    @Test
+    fun failedImport_keepsRowsAndTheirSearchNormalization() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val json = Json { ignoreUnknownKeys = true }
+        fun memoryHymnDb() = Room.inMemoryDatabaseBuilder(context, HymnDb::class.java)
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val hymnDb = memoryHymnDb()
+        val closedDb = memoryHymnDb().also { it.close() }
+        val userDb = Room.inMemoryDatabaseBuilder(context, UserDb::class.java)
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        try {
+            val good = samplePack(dataVersion = 1).copy(contentHash = "a".repeat(64), normalization = mapOf("z" to "s"))
+            val key = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json).importIfChanged(good, null)
+
+            val repository = HymnRepository(hymnDb, userDb, PackImporter(closedDb, json), json)
+            assertTrue(repository.isImported(HymnPackMeta(1, "a".repeat(64), null, good.normalization, 1), key))
+            assertTrue("the normalization maps z to s", repository.search("zafe").isNotEmpty())
+
+            val update = good.copy(dataVersion = 2, contentHash = "b".repeat(64), normalization = emptyMap())
+            try {
+                repository.importIfChanged(update, key)
+                fail("an import into a closed database unexpectedly succeeded")
+            } catch (_: Exception) {
+                // Expected: the update is not imported.
+            }
+
+            assertEquals("Keep Me", repository.hymnByNumber("test-book", 1)?.text?.title)
+            assertTrue("search lost the rows' normalization", repository.search("zafe").isNotEmpty())
         } finally {
             hymnDb.close()
             userDb.close()

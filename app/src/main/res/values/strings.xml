@@ -422,8 +422,6 @@
     <string name="reader_more_options">More options</string>
     <string name="reader_close">Close</string>
     <string name="reader_sheet_reading">Reading</string>
-    <string name="reader_header">Header</string>
-    <string name="reader_theme">Theme</string>
     <string name="reader_look">Look</string>
     <string name="reader_card_text">Text</string>
     <string name="reader_card_show">Show</string>
@@ -465,7 +463,6 @@
     <string name="chords_imported">Chords imported</string>
     <string name="chords_import_mismatch">Those chords don’t fit this hymn’s words</string>
     <string name="chords_import_failed">Couldn’t read that file</string>
-    <string name="reader_repeat_chorus">Repeat chorus</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>
     <string name="reader_chorus_fold">Fold chorus</string>
@@ -475,7 +472,6 @@
     <string name="reader_share_text">Share text</string>
     <string name="reader_share_image">Share image</string>
     <string name="lyric_card_section">Section</string>
-    <string name="lyric_card_colour">Colour</string>
     <string name="lyric_card_size">Size</string>
     <string name="lyric_card_post">Post</string>
     <string name="lyric_card_story">Story</string>
