@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalHazeState
+import com.kukilabu.ui.theme.OpenWindowAtPhoneDensity
 import com.kukilabu.ui.theme.ProvideAppTextScale
 
 /**
@@ -25,7 +26,8 @@ import com.kukilabu.ui.theme.ProvideAppTextScale
  * the theme's cards, chips and pills look the same on a sheet as on a
  * screen. The sheet is a window of its own: nothing of the screen shows
  * through, so glass inside it takes its frosted fill instead of a blur,
- * and App text size applies again inside it.
+ * and App text size applies again inside it. The window is opened at the
+ * phone's density, so changing App text size keeps it (D-179).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,22 +38,25 @@ fun StyledBottomSheet(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val style = LocalAppStyle.current
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        sheetState = sheetState,
-        modifier = modifier,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = styleSheetColor(style),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        dragHandle = null,
-    ) {
-        Box {
-            AmbientStyleBackdrop(style, Modifier.matchParentSize())
-            Column {
-                BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
-                CompositionLocalProvider(LocalHazeState provides null) {
-                    ProvideAppTextScale {
-                        Column(content = content)
+    // The same window whatever App text size is chosen: no flash as it changes.
+    OpenWindowAtPhoneDensity {
+        ModalBottomSheet(
+            onDismissRequest = onDismissRequest,
+            sheetState = sheetState,
+            modifier = modifier,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = styleSheetColor(style),
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            dragHandle = null,
+        ) {
+            Box {
+                AmbientStyleBackdrop(style, Modifier.matchParentSize())
+                Column {
+                    BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
+                    CompositionLocalProvider(LocalHazeState provides null) {
+                        ProvideAppTextScale {
+                            Column(content = content)
+                        }
                     }
                 }
             }

@@ -1,14 +1,19 @@
 package com.kukilabu.ui
 
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -17,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
+import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.components.StyledDialogSurface
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.ProvideAppTextScale
@@ -33,7 +39,8 @@ import org.junit.runner.RunWith
  * would be with the phone's font size 1.3 times larger — also in a
  * dialog, a window of its own, and never twice where it is applied
  * twice — while the lyrics (sized with lyricsSp) keep their size; with
- * the phone's own font size it stops at twice the standard size.
+ * the phone's own font size it stops at twice the standard size. An
+ * open sheet keeps its window as the size changes.
  */
 @RunWith(AndroidJUnit4::class)
 class AppTextScaleTest {
@@ -109,6 +116,36 @@ class AppTextScaleTest {
         assertEquals(phone200, height(APP_200), 0.5f)
     }
 
+    /**
+     * An open sheet keeps its window while App text size changes, and its
+     * text follows the new size. A sheet opened at the app's text size got
+     * a new window for each size, and the whole screen flashed (D-179).
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun anOpenSheetKeepsItsWindowAsTheSizeChanges() {
+        val windows = mutableListOf<View>()
+        composeRule.setContent {
+            KukiLabuTheme(uiStyle = UiStyle.LIQUID_GLASS, choice = ThemeChoice.LIGHT, systemDark = false, appTextScale = scale) {
+                StyledBottomSheet(onDismissRequest = {}, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+                    val window = LocalView.current
+                    SideEffect { if (windows.none { it === window }) windows += window }
+                    Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(SHEET))
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        val before = height(SHEET)
+
+        scale = 1.3f
+        composeRule.waitForIdle()
+        assertTrue(height(SHEET) > before + 2f)
+        scale = 0.8f
+        composeRule.waitForIdle()
+        assertTrue(height(SHEET) < before - 1f)
+        assertEquals("the sheet's window", 1, windows.size)
+    }
+
     /** A text's height in dp. */
     private fun height(tag: String): Float {
         val px = composeRule.onNodeWithTag(tag).fetchSemanticsNode().size.height
@@ -121,6 +158,7 @@ class AppTextScaleTest {
         const val LYRICS = "lyrics"
         const val NESTED = "nested"
         const val DIALOG = "dialog"
+        const val SHEET = "sheet"
         const val PHONE_130 = "phone130"
         const val PHONE_200 = "phone200"
         const val APP_180 = "app180"

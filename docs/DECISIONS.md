@@ -3344,3 +3344,15 @@ docs/PLAN.md §2.
   phone. Both symbols come through `tool/material_symbols.py`.
   Test: `SymbolsTest` checks the icon is the two symbols, the book
   clipped and the badge inside the icon at the book's lower end.
+- **D-179 (2026-12-19)** Changing App text size no longer flashes the
+  screen. Material's sheet and Compose's dialog keep their window only
+  while the density they are opened with stays the same; opened inside
+  the app's text size (D-114), each new size closed the App text size
+  sheet's window and opened another, so the dimmed screen behind it
+  flashed and the sheet started over. Every sheet (`StyledBottomSheet`)
+  and dialog (`StyledDialogSurface`) is now opened at the phone's own
+  density (`OpenWindowAtPhoneDensity`); inside, the window starts from
+  the phone's density anyway and applies App text size again, so its
+  text still follows the size.
+  Test: `AppTextScaleTest` (device) checks that an open sheet keeps one
+  window through 100 % → 130 % → 80 % while its text grows and shrinks.
