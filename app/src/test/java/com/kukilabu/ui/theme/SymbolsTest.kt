@@ -83,6 +83,30 @@ class SymbolsTest {
         symbols.forEach { (key, icon) -> assertEquals(key, key in directional, icon.autoMirror) }
     }
 
+    @Test
+    fun hymnUpdatesIsAnOpenBookCutBackAroundADownloadBadge() {
+        val icon = HymnUpdatesIcon
+        assertEquals(24.dp, icon.defaultWidth)
+        assertEquals(24.dp, icon.defaultHeight)
+        assertEquals(960f, icon.viewportWidth)
+        assertEquals(960f, icon.viewportHeight)
+        val (book, badge) = icon.root.map { it as VectorGroup }
+        assertTrue("the book is cut back around the badge", book.clipPathData.isNotEmpty())
+        val page = book.single() as VectorGroup
+        assertEquals(960f, page.translationY)
+        assertEquals(Symbols.ImportContacts.path().pathData, (page.single() as VectorPath).pathData)
+        assertEquals(Symbols.ArrowCircleDownFilled.path().pathData, (badge.single() as VectorPath).pathData)
+        // The badge lands inside the icon, its centre on the book's lower end.
+        val points = endPoints((badge.single() as VectorPath).pathData)
+            .map { (x, y) -> x * badge.scaleX + badge.translationX to y * badge.scaleY + badge.translationY }
+        points.forEach { (x, y) ->
+            assertTrue("x=$x", x in -0.5f..960.5f)
+            assertTrue("y=$y", y in -0.5f..960.5f)
+        }
+        assertEquals(HYMN_UPDATES_BADGE_CENTRE, 480f * badge.scaleX + badge.translationX, 0.01f)
+        assertEquals(HYMN_UPDATES_BADGE_CENTRE, -480f * badge.scaleY + badge.translationY, 0.01f)
+    }
+
     private fun AppIconSet.all(): List<ImageVector> = AppIconSet::class.java.methods
         .filter { it.parameterCount == 0 && it.returnType == ImageVector::class.java && it.name.startsWith("get") }
         .map { it.invoke(this) as ImageVector }

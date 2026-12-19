@@ -449,7 +449,9 @@ right-to-left language the slides mirror.
   nothing; D-140), App (App icon → a sheet of two picture tiles,
   Lyre (default) and Book & Music, the chosen one in the accent; the
   row's tile is the chosen icon; D-168 · Check for updates → App
-  updates sheet ·
+  updates sheet · Hymn updates (an open book with a round download
+  badge, apart from Check for updates' phone, D-178) → Hymn updates
+  sheet ·
   About → About sheet: app version, data version, Free · Offline,
   a note on where the hymn texts come from (KBC's printed church
   hymnbooks, scanned, read by OCR and checked by hand; D-131), then
