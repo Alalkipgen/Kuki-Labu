@@ -182,8 +182,8 @@ right-to-left language the slides mirror.
   options sheet: the hymn's number and title (up to two lines), then list rows
   Add to setlist · Add to collection · Lyric card · Share text · Copy
   (40 dp icon tile, label, ›; hairlines from the label start), Share
-  chords and Import chords with ".cho file (ChordPro)" under the label
-  (D-182), and a tip about long-pressing a verse. Add to setlist marks
+  chords and Import chords (one-line labels like the rest; TalkBack
+  keeps "(.cho)") (D-182), and a tip about long-pressing a verse. Add to setlist marks
   a setlist the hymn is already in with ✓ Added in the accent instead
   of ⊕, and that row does nothing on a tap. Body at the user's text
   size; a line that wraps hangs 0.6 em in. Stanzas are 1.15 × the

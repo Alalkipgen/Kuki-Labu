@@ -34,12 +34,14 @@ import com.kukilabu.data.prefs.UserSettings
 import com.kukilabu.domain.BookBarHeight
 import com.kukilabu.domain.BookBarStyle
 import com.kukilabu.domain.HymnListLayout
+import com.kukilabu.domain.ReadingFormat
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.ui.components.HYMN_ROW_TEST_TAG
 import com.kukilabu.ui.library.NUMBER_FAB_TEST_TAG
 import com.kukilabu.ui.library.NUMPAD_BACKSPACE_TEST_TAG
 import com.kukilabu.ui.library.numpadKeyTestTag
 import com.kukilabu.ui.reader.READER_END_TEST_TAG
+import com.kukilabu.ui.theme.ReaderLineHeights
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
@@ -529,7 +531,8 @@ class ScreenshotTour {
         scrollAndTap("Text & spacing")
         await(hasText("Line spacing"))
         shot("19a_settings_text_spacing_sheet")
-        scrollTo("Relaxed")
+        // Line spacing is a row of "1.3×" steps (no words since the Aa sheet's cards): scroll to the widest.
+        scrollTo(ReadingFormat.lineSpacing(ReaderLineHeights.last()) + "×")
         shot("19b_settings_text_spacing_sheet_end")
         tap(hasContentDescription("Type a size", substring = true))
         await(hasText("Custom size"))

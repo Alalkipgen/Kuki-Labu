@@ -3420,8 +3420,10 @@ docs/PLAN.md §2.
   shares; both now say "Share text" (TalkBack still hears "Share
   hymn"). "Import chords (.cho)" and "Share chords (.cho)" put the
   file type in the label; the label is now "Import chords" / "Share
-  chords" with ".cho file (ChordPro)" under it, and TalkBack keeps the
-  full name. The verse sheet's Lyric card · Share text · Copy were
+  chords", and TalkBack keeps the full name. (The sample's
+  ".cho file (ChordPro)" line under the label was dropped on the
+  owner's QA: a two-line row's label sat off the centre line every
+  other row's label shares with its tile.) The verse sheet's Lyric card · Share text · Copy were
   three tiles whose labels broke onto two lines at large text; they
   are now More options' rows (40 dp tile, label, ›), and the rows'
   hairlines in both sheets start at the label, like Settings'. The

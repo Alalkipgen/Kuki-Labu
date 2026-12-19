@@ -459,6 +459,7 @@ AMOLED Cyber-Mint). One branch per item, stacked in this order.
 - [x] Dialogs, fields, switches and buttons: opaque dialogs; field and off-switch outline tokens; quiet disabled buttons; readable Delete on dark themes (D-181)
 - [x] Action sheets: Share text, Import chords with ".cho file (ChordPro)"; verse sheet rows; ✓ Added in Add to setlist (D-182)
 - [x] Reader dock: the idle ⏭ gets the soft disc ⏮ has (D-183)
+- [x] Large-text QA (screenshot tour at 200 %): Did you mean wraps instead of cutting the word; Add to setlist names take two lines beside ✓ Added; tour step 19 reaches the Custom size dialog again; Import / Share chords drop the ".cho file (ChordPro)" line (owner: one-line rows stay centred)
 
 ### Phase 3 — Production audit
 
