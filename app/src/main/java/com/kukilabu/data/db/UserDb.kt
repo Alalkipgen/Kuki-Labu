@@ -246,6 +246,9 @@ interface UserDao {
     @Query("SELECT collectionId FROM collection_entries WHERE bookId = :bookId AND number = :number")
     fun collectionIdsOf(bookId: String, number: Int): Flow<List<Long>>
 
+    @Query("SELECT setlistId FROM setlist_entries WHERE bookId = :bookId AND number = :number")
+    fun setlistIdsOf(bookId: String, number: Int): Flow<List<Long>>
+
     @Query("SELECT collectionId FROM collection_entries WHERE bookId = :bookId AND number = :number")
     suspend fun collectionIdsOfNow(bookId: String, number: Int): List<Long>
 

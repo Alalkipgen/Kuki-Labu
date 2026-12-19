@@ -189,6 +189,12 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Lyrics page sheets (owner's Round 2 samples):** More options says
+  "Share text", as the verse sheet does, and Import chords / Share
+  chords show ".cho file (ChordPro)" on a second line. A long-pressed
+  verse's Lyric card · Share text · Copy are list rows like More
+  options', so their labels never break at large text sizes. Add to
+  setlist shows ✓ Added on a setlist the hymn is already in.
 - **Dialogs and fields (owner's Round 2 samples):** dialogs are solid,
   so the page no longer shows through on glass themes. An empty text
   field's edge and a switch that is off are clearly drawn on every

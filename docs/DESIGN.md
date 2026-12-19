@@ -180,8 +180,12 @@ right-to-left language the slides mirror.
   keeps every customization, with no Undo to offer, D-177 — and page colour Auto · Sky ·
   Lavender · Cream · Mint · Night, kept when the theme changes). **⋮** opens the More
   options sheet: the hymn's number and title (up to two lines), then list rows
-  Add to setlist · Lyric card · Share · Copy (40 dp icon tile, label,
-  ›), and a tip about long-pressing a verse. Body at the user's text
+  Add to setlist · Add to collection · Lyric card · Share text · Copy
+  (40 dp icon tile, label, ›; hairlines from the label start), Share
+  chords and Import chords with ".cho file (ChordPro)" under the label
+  (D-182), and a tip about long-pressing a verse. Add to setlist marks
+  a setlist the hymn is already in with ✓ Added in the accent instead
+  of ⊕, and that row does nothing on a tap. Body at the user's text
   size; a line that wraps hangs 0.6 em in. Stanzas are 1.15 × the
   text size apart. In the default layout the verse and the chorus
   each have three styles (Aa › Look and Customize › Lyrics, sketch
@@ -330,7 +334,7 @@ right-to-left language the slides mirror.
   auto-scrolling by itself after the usual start delay; a tap on the
   card goes at once, a finger on the page stays. Long-press a
   verse or the chorus for a sheet with its lines and Lyric card ·
-  Share text · Copy (labels up to two lines). The lyric card sheet's preview is the image
+  Share text · Copy as More options' rows (D-182). The lyric card sheet's preview is the image
   that will be shared (same renderer, at most 298 dp tall with 40 dp
   beside it). The eight colours are cards side by side, the neighbours
   peeking in smaller and faded; the card a swipe settles on is the

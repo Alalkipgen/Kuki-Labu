@@ -32,6 +32,7 @@ import org.junit.runner.RunWith
  * Setlist integrity: multi-statement setlist writes are atomic. A fault is injected
  * part-way through each write with a TEMP trigger that aborts one specific
  * statement; the setlist must then be exactly as it was before the call.
+ * Also which setlists already hold a hymn (Add to setlist's ✓ Added).
  */
 @RunWith(AndroidJUnit4::class)
 class SetlistTransactionsInstrumentedTest {
@@ -175,5 +176,17 @@ class SetlistTransactionsInstrumentedTest {
         assertEquals(SetlistImportResult.TooLarge, repo.importSetlist(SetlistShare.encode("Big", keys)))
         assertEquals(SetlistImportResult.NotASetlist, repo.importSetlist("not a setlist"))
         assertTrue(repo.setlists().first().isEmpty())
+    }
+
+    @Test
+    fun setlistIdsOf_namesEverySetlistThatHoldsTheHymn() = withRepository { repo, _ ->
+        val sunday = repo.createSetlist("Sunday")
+        val youth = repo.createSetlist("Youth")
+        repo.addToSetlist(sunday, a)
+        repo.addToSetlist(youth, b)
+        assertEquals(setOf(sunday), repo.setlistIdsOf(a).first())
+        repo.addToSetlist(youth, a)
+        assertEquals(setOf(sunday, youth), repo.setlistIdsOf(a).first())
+        assertEquals(emptySet<Long>(), repo.setlistIdsOf(c).first())
     }
 }
