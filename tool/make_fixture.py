@@ -66,6 +66,11 @@ PINNED = {
     ("houbungla", 93): ("JESU SEINAN KA JAI", "Jesu seinan ka jai e", None, None),
     ("houbungla", 517): ("LAPI", "Lapi ka sa ding e", None, None),
 }
+# Stanza counts device tests scroll through (the reader keeps its place
+# across a focus-mode change in Houbungla 3, five verses in the real book).
+# The extra stanzas come from their own random stream, so the rest of the
+# fixture does not shift.
+LONG = {("houbungla", 3): 5}
 # "kalenna" in three spellings across three books (search ignoring spaces).
 KALENNA = {
     ("houbungla", 40): "Kalenna gamthip ka ngai e",
@@ -122,6 +127,9 @@ def song_for(rng, used, song_id, book_id, number, writers):
     stanzas = 6 if (book_id, number) == ("houbungla", 1) else rng.randint(2, 4)
     verses = [[line(rng) for _ in range(4)] for _ in range(stanzas)]
     verses[0][0] = first
+    if LONG.get((book_id, number), 0) > stanzas:
+        side = random.Random(f"{SEED}/{book_id}/{number}")
+        verses += [[line(side) for _ in range(4)] for _ in range(LONG[(book_id, number)] - stanzas)]
     marked = verses[1 % stanzas]
     marked[2] = f"{lyric_word.capitalize()} {line(rng, 3).lower()}"
     if (book_id, number) in KALENNA:
