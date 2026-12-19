@@ -55,7 +55,10 @@ Source of truth: the per-song JSON files. `tool/pack_data.py` merges
 them into one `hymns-pack.json` (books + entries + deduplicated
 texts + the normalization map) — a build artifact, generated per
 variant by the Gradle `pack<Variant>Hymns` tasks into
-`app/build/generated/hymnpack/<variant>/` and never committed (D-27).
+`app/build/generated/hymnpack-plain/<variant>/` and never committed (D-27).
+`tool/PackSeal.java` then seals it into `hymns-pack.klp` in
+`app/build/generated/hymnpack/<variant>/`, the asset the APK carries
+(docs/DATA.md, "Sealed packs").
 Release variants always pack settled books only; debug (`.dev`) packs
 everything. The Android app is the only front end: the companion PWA
 (Phase 7) was discontinued (D-37).
@@ -63,8 +66,9 @@ everything. The Android app is the only front end: the companion PWA
 ## 3. Runtime data flow
 
 ```
-assets/hymns-pack.json
-  → MainActivity: loadBundledPack() (failure → container.importError,
+assets/hymns-pack.klp
+  → MainActivity: loadBundledPack() (BundledPack → PackCipher: decrypt,
+    check the header, parse; failure → container.importError,
     app opens on existing data, About screen shows the failure)
   → AppContainer.importBundledPackIfChanged()
   → HymnRepository.importIfChanged(pack, storedImportKey)

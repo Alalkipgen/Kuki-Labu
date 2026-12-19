@@ -37,6 +37,11 @@ jobs:
       # rule on a mixed fixture: settled kept, unsettled excluded.
       - name: Release rule (mixed settled/unsettled fixture)
         run: python3 tool/test_release_rule.py
+      # Apps carry the pack sealed and data updates are signed
+      # (docs/DATA.md): seal/open round trip, every tampered byte refused,
+      # signatures checked, and the app's test vector still opens.
+      - name: Pack sealing (format, tamper, signatures)
+        run: python3 tool/test_pack_seal.py
       # Optional ChordPro chords must strip back to their exact lyric lines.
       - name: Chord rule (ChordPro fixture)
         run: python3 tool/test_chord_rule.py
@@ -72,7 +77,19 @@ jobs:
       # What a release build would bundle today: only settled books
       # (none yet, hence --allow-empty; the release workflow is strict).
       - name: Release variant pack is settled-only
-        run: python3 tool/check_release_pack.py app/build/generated/hymnpack/release/hymns-pack.json --allow-empty
+        run: python3 tool/check_release_pack.py app/build/generated/hymnpack-plain/release/hymns-pack.json --allow-empty
+      # The debug APK carries the pack sealed with the public dev key, never
+      # in plain JSON, and it opens to exactly the pack that was built.
+      - name: Debug APK carries the sealed pack
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          if unzip -l "$apk" | grep -q 'hymns-pack\.json'; then
+            echo "::error::$apk carries a plain hymns-pack.json"; exit 1
+          fi
+          unzip -p "$apk" assets/hymns-pack.klp > "$RUNNER_TEMP/debug.klp"
+          DEV_PACK_KEY="$(cat tool/keys/dev-pack.key)" java tool/PackSeal.java open --key-env DEV_PACK_KEY \
+            "$RUNNER_TEMP/debug.klp" "$RUNNER_TEMP/debug.json"
+          cmp "$RUNNER_TEMP/debug.json" app/build/generated/hymnpack-plain/debug/hymns-pack.json
       - name: Room schemas (commit new versions under app/schemas/)
         if: success()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

@@ -62,6 +62,7 @@ Data tools are Python 3 with no dependencies:
 python3 tool/validate_data.py           # corpus checks (CI gate)
 python3 tool/pack_data.py               # corpus → build/hymns-pack.json (dev pack)
 python3 tool/test_release_rule.py       # release rule on a mixed fixture
+python3 tool/test_pack_seal.py          # sealed pack format + signatures (needs a JDK)
 python3 tool/make_fixture.py            # rewrite the synthetic fixtures/
 python3 tool/ocr_import.py --book <id>  # OCR text → draft songs
 ```
