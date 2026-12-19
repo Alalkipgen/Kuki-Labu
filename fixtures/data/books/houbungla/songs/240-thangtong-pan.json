@@ -1,0 +1,32 @@
+{
+ "id": "t0240",
+ "work": {
+  "title": "THANGTONG PAN"
+ },
+ "language": "thadou",
+ "title": "THANGTONG PAN",
+ "firstLine": "Thangtong pan hinna",
+ "verses": [
+  [
+   "Thangtong pan hinna",
+   "Dam lungset sung vah",
+   "Lhagao vai ding na thangvah lhung",
+   "Lou ka na hallelujah lhung"
+  ],
+  [
+   "Khovel mun in vai",
+   "Kei Jesu amin in kei khovel lungset",
+   "Vellalsem hoi le hung",
+   "A pakai jing chang gam pan hi"
+  ],
+  [
+   "In kom chungnung vai eiho eiho",
+   "Lhagao pen jong ngai pan nang sung",
+   "Le lam thu chate sung",
+   "Tai itna sung vang hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 240",
+ "proofread": 0,
+ "status": "active"
+}

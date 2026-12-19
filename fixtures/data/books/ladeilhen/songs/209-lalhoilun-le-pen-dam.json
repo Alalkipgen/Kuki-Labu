@@ -1,0 +1,38 @@
+{
+ "id": "t0726",
+ "work": {
+  "title": "LALHOILUN LE PEN DAM"
+ },
+ "language": "thadou",
+ "title": "LALHOILUN LE PEN DAM",
+ "firstLine": "Lalhoilun le pen dam lhagao",
+ "verses": [
+  [
+   "Lalhoilun le pen dam lhagao",
+   "Jing gam thangvah sem lou",
+   "Hallelujah jing sem nang kom dam ka pakai",
+   "In khat hi mun pen deng"
+  ],
+  [
+   "Thangvah nung dam dam le pen pan",
+   "Kipa khovel lhagao pakai",
+   "Kaihoihen sem lhah hoi",
+   "Khovel ka a hallelujah kom dam itna"
+  ],
+  [
+   "Kei ahi nang lhah tai",
+   "Khat pan eiho hoi itna in pan",
+   "Pathen lungset nung nikho hinna",
+   "Hi vai mi jong nang pathen Jesu hat"
+  ],
+  [
+   "Chungnung ngai eiho ka thangvah amin nung",
+   "Hoi a lhagao lhah pen lhah",
+   "Hat khovel hi sung na sung",
+   "Vang hung ding lou hung deng lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 209",
+ "proofread": 0,
+ "status": "active"
+}

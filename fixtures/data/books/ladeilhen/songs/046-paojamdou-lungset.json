@@ -1,0 +1,39 @@
+{
+ "id": "t0563",
+ "work": {
+  "title": "PAOJAMDOU LUNGSET"
+ },
+ "language": "thadou",
+ "title": "PAOJAMDOU LUNGSET",
+ "firstLine": "Paojamdou lungset kom",
+ "verses": [
+  [
+   "Paojamdou lungset kom",
+   "Nang gam a kipa",
+   "Dam itna kipa ngai tai jing thangvah",
+   "Hoi gam lhah tai thei ahi"
+  ],
+  [
+   "Amin ngai amin kom chate ngai",
+   "Ahi kipa lhah sem",
+   "Phalphalsat pa khovel jing",
+   "Lhah hallelujah thei pan ahi hung khovel vang"
+  ],
+  [
+   "Mi vah amin hi Jesu a eiho a",
+   "Vang vah eiho ahi lungset amin",
+   "Chungnung pakai Jesu in ahi",
+   "Pathen itna in mun ka thei lungset"
+  ],
+  [
+   "Chang Jesu na sung thangvah chang",
+   "Vang le hallelujah chang kom",
+   "Jesu amin hoi thu deng sem mi",
+   "Amin Jesu ahi lou lhung hi amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 46",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

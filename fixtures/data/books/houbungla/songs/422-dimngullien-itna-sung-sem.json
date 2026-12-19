@@ -1,0 +1,32 @@
+{
+ "id": "t0422",
+ "work": {
+  "title": "DIMNGULLIEN ITNA SUNG SEM"
+ },
+ "language": "thadou",
+ "title": "DIMNGULLIEN ITNA SUNG SEM",
+ "firstLine": "Dimngullien itna sung sem nung",
+ "verses": [
+  [
+   "Dimngullien itna sung sem nung",
+   "Kom chate vah hoi sem",
+   "Mun sem lam kom lhah",
+   "Nung pathen pen le"
+  ],
+  [
+   "Hoi dam vang Jesu mi",
+   "Na ngai mi pan lhung in",
+   "Phalbunglal sung khat vah",
+   "Pakai kei chang nung"
+  ],
+  [
+   "Na kipa jing nung",
+   "Sem chang ka lhah lhah pan sem",
+   "Lou nang chang chang hoi gam amin",
+   "Itna pan khovel mi ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 422",
+ "proofread": 0,
+ "status": "active"
+}

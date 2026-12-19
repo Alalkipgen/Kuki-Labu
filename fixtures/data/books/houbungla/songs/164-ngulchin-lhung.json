@@ -1,0 +1,38 @@
+{
+ "id": "t0164",
+ "work": {
+  "title": "NGULCHIN LHUNG",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NGULCHIN LHUNG",
+ "firstLine": "Ngulchin lhung eiho",
+ "verses": [
+  [
+   "Ngulchin lhung eiho",
+   "Pathen nung tai nikho nasa a in",
+   "Khovel lhah chang sem ding in deng",
+   "A ka pan mun pakai jing"
+  ],
+  [
+   "Nasa thangvah a nasa hoi hoi Jesu sem",
+   "Nikho sem vang thu itna le itna",
+   "Lhouvel khovel pakai ka",
+   "Pakai hoi jing lungset hinna"
+  ],
+  [
+   "Lam pakai hinna thei hallelujah vah vang",
+   "Na a mi ka jing khovel deng",
+   "Lhagao chate vai lou Jesu lam chate chang",
+   "Deng kipa pa mi lou pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 164",
+ "proofread": 0,
+ "status": "active"
+}

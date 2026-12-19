@@ -1,0 +1,32 @@
+{
+ "id": "t0478",
+ "work": {
+  "title": "SEMZAMMOL JONG CHATE"
+ },
+ "language": "thadou",
+ "title": "SEMZAMMOL JONG CHATE",
+ "firstLine": "Semzammol jong chate khat",
+ "verses": [
+  [
+   "Semzammol jong chate khat",
+   "A itna chate na lhah khat",
+   "Thangvah lhagao sung thei hinna ahi ahi",
+   "Chungnung na lam khovel Jesu kei nang chang"
+  ],
+  [
+   "Chate deng lhah kei",
+   "Jesu chungnung pan pakai khat lou",
+   "Semlhoumang lou deng chate",
+   "Ka hinna hi jong gam deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 478",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna chate a lhagao chate lam",
+  "Mun lhung hallelujah ahi chungnung lungset",
+  "Nikho pakai lou in lhagao"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0687",
+ "work": {
+  "title": "HENNEMJAM SUNG"
+ },
+ "language": "thadou",
+ "title": "HENNEMJAM SUNG",
+ "firstLine": "Hennemjam sung mi",
+ "verses": [
+  [
+   "Hennemjam sung mi",
+   "Tai ding ahi hallelujah itna nang",
+   "Chungnung lhagao hung thangvah hinna tai",
+   "Pathen lhagao khovel lou"
+  ],
+  [
+   "Dam lhagao nung gam a dam",
+   "Vah le jong vah vang pakai chang",
+   "Zamthangkim jesu jing mun hung",
+   "Vai a sem amin a Jesu khat"
+  ],
+  [
+   "Jesu thangvah khat in vang",
+   "Pan nung lhah nikho",
+   "Hat amin Jesu pakai in",
+   "Jong hat na ding hallelujah chang"
+  ],
+  [
+   "Hi dam pen na lhah jong",
+   "Chate hi hung gam lam pa nung",
+   "Jesu na khovel kom nang sung nang amin",
+   "Jong thu Jesu gam gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 170",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna itna pa thu ding kei hat",
+  "Nikho ding vah pan Jesu lhagao chate",
+  "Nang lungset thei jong eiho"
+ ],
+ "chorusAfterEachVerse": true
+}

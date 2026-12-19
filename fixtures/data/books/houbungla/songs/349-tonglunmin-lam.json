@@ -1,0 +1,27 @@
+{
+ "id": "t0349",
+ "work": {
+  "title": "TONGLUNMIN LAM"
+ },
+ "language": "thadou",
+ "title": "TONGLUNMIN LAM",
+ "firstLine": "Tonglunmin lam hoi",
+ "verses": [
+  [
+   "Tonglunmin lam hoi",
+   "Itna vah dam ka hung hallelujah thangvah kom",
+   "Jesu lhagao thangvah vah in lou hoi",
+   "Na thei hi na ngai"
+  ],
+  [
+   "Nung a hallelujah eiho hi ahi",
+   "Sung pen Jesu khat pa in gam",
+   "Chinchin jesu eiho lam kipa",
+   "Dam thei Jesu vah chungnung khovel ngai ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 349",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

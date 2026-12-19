@@ -1,0 +1,54 @@
+{
+ "id": "t0379",
+ "work": {
+  "title": "KIMMINPAO NUNG A NASA"
+ },
+ "language": "thadou",
+ "title": "KIMMINPAO NUNG A NASA",
+ "firstLine": "Kimminpao nung a nasa kom",
+ "verses": [
+  [
+   "Kimminpao nung a nasa kom",
+   "Sem ngai itna pa lungset",
+   "Lou jing thei chungnung thei",
+   "Na pa kom hallelujah ahi"
+  ],
+  [
+   "Pen a mun sung chungnung hinna ding",
+   "Chang gam nasa lhung khat nang",
+   "Lalnei chate kei lou",
+   "Hallelujah lou sem tai vai lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 379",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna mun hallelujah ngai khovel nang hi",
+  "Vang vang lhagao thangvah ahi chang",
+  "Lam chungnung mun vai",
+  "Sem khovel tai amin"
+ ],
+ "chorusAfterEachVerse": false,
+ "key": "F",
+ "chords": [
+  [
+   "[C]Kimminpao nung [Bb]a nasa kom",
+   "[Em]Sem ngai itna pa [G]lungset",
+   "[D]Lou jing thei chungnung [Em]thei",
+   "[G]Na [Bb]pa kom hallelujah ahi"
+  ],
+  [
+   "[G]Pen a mun [D]sung chungnung hinna ding",
+   "[D]Chang gam nasa [F]lhung khat nang",
+   "[Am]Lalnei chate kei [F]lou",
+   "[Am]Hallelujah lou sem tai vai lungset"
+  ]
+ ],
+ "chorusChords": [
+  "[Bb]Itna mun hallelujah [Em]ngai khovel nang hi",
+  "[Em]Vang vang [C]lhagao thangvah ahi chang",
+  "[D]Lam chungnung mun vai",
+  "[Am]Sem khovel [D7]tai amin"
+ ]
+}

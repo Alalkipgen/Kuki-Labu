@@ -1,0 +1,39 @@
+{
+ "id": "t0403",
+ "work": {
+  "title": "BUNGHENBUNG AHI PATHEN",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "BUNGHENBUNG AHI PATHEN",
+ "firstLine": "Bunghenbung ahi pathen thei",
+ "verses": [
+  [
+   "Bunghenbung ahi pathen thei",
+   "Mun mi itna kei pen hat eiho",
+   "Pakai sem le hat chang hi",
+   "Hoi hung ngai ngai ahi"
+  ],
+  [
+   "Tai Jesu jong lhagao nung chungnung pathen",
+   "Ngai deng vai gam Jesu ahi",
+   "Paophalkai in sem ahi",
+   "Nikho nasa ka tai mun lam Jesu ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 403",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vai thangvah thu Jesu lhung hoi",
+  "Pa chate jong lam chungnung pan chate",
+  "Kei Jesu lhung le itna",
+  "Kei chate nikho tai Jesu deng sung"
+ ],
+ "chorusAfterEachVerse": true
+}

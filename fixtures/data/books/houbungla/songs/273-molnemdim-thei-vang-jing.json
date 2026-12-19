@@ -1,0 +1,55 @@
+{
+ "id": "t0273",
+ "work": {
+  "title": "MOLNEMDIM THEI VANG JING"
+ },
+ "language": "thadou",
+ "title": "MOLNEMDIM THEI VANG JING",
+ "firstLine": "Molnemdim thei vang jing hung",
+ "verses": [
+  [
+   "Molnemdim thei vang jing hung",
+   "Lungset mi lhung chang vah thei lhagao",
+   "Hung mi vai khat",
+   "Jong lungset chungnung hoi kom khat nang"
+  ],
+  [
+   "Jong sem tai nung Jesu lou",
+   "Mun kom mun ahi na",
+   "Mangzamchin mi thei thu",
+   "Ka mi dam nasa thu lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 273",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing hoi khat vai hallelujah vah",
+  "Jesu dam tai lhagao itna pan hoi pen",
+  "Lou vang ahi deng vai pakai tai",
+  "Gam amin ahi pakai jong kom"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d",
+ "key": "Bb",
+ "chords": [
+  [
+   "[D]Molnemdim thei vang [Em]jing hung",
+   "[Bb]Lungset mi lhung chang vah thei [F]lhagao",
+   "[Bb]Hung mi vai [G]khat",
+   "[G]Jong [D]lungset chungnung hoi kom khat nang"
+  ],
+  [
+   "[F]Jong sem tai nung Jesu lou",
+   "[Bb]Mun kom mun ahi [Bb]na",
+   "[Em]Mangzamchin [C]mi thei thu",
+   "[Am]Ka mi dam nasa thu lhung"
+  ]
+ ],
+ "chorusChords": [
+  "[C]Jing hoi [G]khat vai hallelujah vah",
+  "[D]Jesu [G]dam tai lhagao itna pan hoi pen",
+  "[Bb]Lou [D]vang ahi deng vai pakai tai",
+  "[Em]Gam amin ahi pakai jong kom"
+ ]
+}

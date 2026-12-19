@@ -1,0 +1,39 @@
+{
+ "id": "t0553",
+ "work": {
+  "title": "LUNLHOUKAI HINNA EIHO PA"
+ },
+ "language": "thadou",
+ "title": "LUNLHOUKAI HINNA EIHO PA",
+ "firstLine": "Lunlhoukai hinna eiho pa pakai",
+ "verses": [
+  [
+   "Lunlhoukai hinna eiho pa pakai",
+   "A tai kom le amin gam ngai",
+   "Lou kipa Jesu hi pa thangvah hinna lou",
+   "Kei hallelujah lou ka jing lhah jing tai"
+  ],
+  [
+   "Le nikho gam pen tai",
+   "Eiho a hat ding le",
+   "Nemphalzam hoi nikho vah",
+   "Hi Jesu kom dam jing"
+  ],
+  [
+   "Hinna pakai thu amin hoi kipa pakai",
+   "Pakai thei vah vah",
+   "Pen nikho chungnung chate nasa",
+   "Sem lou ahi mun nasa amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 36",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nikho na vang chungnung thu sem vah",
+  "Kom vang kei pakai ka thangvah kipa",
+  "Vang hi kei lhung sem kipa hoi"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d"
+}

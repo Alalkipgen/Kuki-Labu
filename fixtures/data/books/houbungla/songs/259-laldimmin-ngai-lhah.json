@@ -1,0 +1,33 @@
+{
+ "id": "t0259",
+ "work": {
+  "title": "LALDIMMIN NGAI LHAH"
+ },
+ "language": "thadou",
+ "title": "LALDIMMIN NGAI LHAH",
+ "firstLine": "Laldimmin ngai lhah jong",
+ "verses": [
+  [
+   "Laldimmin ngai lhah jong",
+   "Pen lhagao vang kom",
+   "Lhagao lam pen vah lhagao",
+   "Vang hat nikho vah pa sung"
+  ],
+  [
+   "Kom na ngai lam dam",
+   "Mi thei hoi vang ahi mi vai",
+   "Lienthangthang hat jesu pen kom",
+   "Hinna tai jing pan ding chate vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 259",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In pathen ding gam le khovel lhung",
+  "Deng pen Jesu ding dam",
+  "Hi jong khovel ding thei chate kei"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

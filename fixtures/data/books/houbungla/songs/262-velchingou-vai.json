@@ -1,0 +1,33 @@
+{
+ "id": "t0262",
+ "work": {
+  "title": "VELCHINGOU VAI"
+ },
+ "language": "thadou",
+ "title": "VELCHINGOU VAI",
+ "firstLine": "Velchingou vai sung",
+ "verses": [
+  [
+   "Velchingou vai sung",
+   "Deng eiho tai kom mun",
+   "Nasa amin hinna deng mun hoi",
+   "Amin pa thangvah ding"
+  ],
+  [
+   "Gam thei Jesu nikho thei pakai lhah jong",
+   "Mun eiho vai itna",
+   "Neijamlien lhung lungset hat",
+   "Ahi deng mi pakai itna gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 262",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang chate sem lhagao in nung chang",
+  "Ahi gam Jesu pathen vah khovel",
+  "Pan pathen mi ngai hung",
+  "Thangvah pathen deng hung nang kipa"
+ ],
+ "chorusAfterEachVerse": false
+}

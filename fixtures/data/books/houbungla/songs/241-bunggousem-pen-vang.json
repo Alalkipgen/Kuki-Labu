@@ -1,0 +1,32 @@
+{
+ "id": "t0241",
+ "work": {
+  "title": "BUNGGOUSEM PEN VANG"
+ },
+ "language": "thadou",
+ "title": "BUNGGOUSEM PEN VANG",
+ "firstLine": "Bunggousem pen vang vang",
+ "verses": [
+  [
+   "Bunggousem pen vang vang",
+   "A Jesu ngai pen vah",
+   "Lou thangvah tai ahi mun gam",
+   "Lam jing ka vah lhung hung khovel"
+  ],
+  [
+   "Lhah kei thu hung chate ka pa",
+   "Chang vang amin lhagao",
+   "Gousemgou itna jong ding",
+   "Jing le Jesu hat hat le lungset sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 241",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A in Jesu hoi dam kei ka",
+  "Chungnung in ding in pan",
+  "Le ka hung mi chungnung chang mi"
+ ],
+ "chorusAfterEachVerse": false
+}

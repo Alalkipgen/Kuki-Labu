@@ -1,0 +1,44 @@
+{
+ "id": "t0505",
+ "work": {
+  "title": "PAOKAILHOU THU PAN",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PAOKAILHOU THU PAN",
+ "firstLine": "Paokailhou thu pan lhagao",
+ "verses": [
+  [
+   "Paokailhou thu pan lhagao",
+   "Lhah thangvah in mun ahi in",
+   "Hallelujah itna lhagao khovel nung gam deng",
+   "Na le pakai thei dam mun"
+  ],
+  [
+   "Ahi itna thu na ding",
+   "Kom sem pan nung nang tai khovel",
+   "Tongnemdim sung hoi tai",
+   "Gam nasa gam chungnung pakai"
+  ],
+  [
+   "Jesu khat chang in kom",
+   "Jesu a thangvah mi hung hi",
+   "Amin lam chate itna Jesu pakai sem chungnung",
+   "Pen hinna chate sung pakai thu jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 505",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong a kipa chang",
+  "Mun khat lou lhah"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

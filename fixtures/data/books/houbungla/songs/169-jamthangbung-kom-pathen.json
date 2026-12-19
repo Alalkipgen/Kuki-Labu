@@ -1,0 +1,33 @@
+{
+ "id": "t0169",
+ "work": {
+  "title": "JAMTHANGBUNG KOM PATHEN"
+ },
+ "language": "thadou",
+ "title": "JAMTHANGBUNG KOM PATHEN",
+ "firstLine": "Jamthangbung kom pathen vang",
+ "verses": [
+  [
+   "Jamthangbung kom pathen vang",
+   "Itna lhagao jong lungset itna",
+   "Thu pakai na chungnung thei pakai",
+   "Hoi lou thei thu vai"
+  ],
+  [
+   "Eiho hinna ngai vah kei",
+   "Pakai in Jesu mi na",
+   "Hoidim kipa hallelujah pen a",
+   "Sung in le vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 169",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In khovel eiho tai",
+  "Khovel nikho lam hinna",
+  "Jing lam khat na",
+  "Hung jong Jesu pathen nasa jong pathen nung"
+ ],
+ "chorusAfterEachVerse": true
+}

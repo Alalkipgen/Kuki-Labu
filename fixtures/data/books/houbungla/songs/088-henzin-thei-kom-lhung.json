@@ -1,0 +1,38 @@
+{
+ "id": "t0088",
+ "work": {
+  "title": "HENZIN THEI KOM LHUNG"
+ },
+ "language": "thadou",
+ "title": "HENZIN THEI KOM LHUNG",
+ "firstLine": "Henzin thei kom lhung nikho",
+ "verses": [
+  [
+   "Henzin thei kom lhung nikho",
+   "Dam hat thangvah ka ahi",
+   "Gam deng kipa khovel",
+   "Thu gam pathen sung mun thei"
+  ],
+  [
+   "Thei kipa pan le chate",
+   "Kipa kipa gam hung",
+   "Zamkim jesu le a ding",
+   "Jesu na lungset nasa pen ding kipa"
+  ],
+  [
+   "Pan hat khat thangvah pa hallelujah mi",
+   "Khovel na khovel itna thu",
+   "Ding ngai na gam lou hallelujah thei",
+   "Hi dam chate amin le jing lou"
+  ],
+  [
+   "Khovel mun ka khat hoi vang hinna",
+   "Tai vah chate kei",
+   "Ngai chate pakai kipa",
+   "Amin kipa jing hinna chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 88",
+ "proofread": 0,
+ "status": "active"
+}

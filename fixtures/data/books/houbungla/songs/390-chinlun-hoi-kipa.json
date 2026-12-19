@@ -1,0 +1,33 @@
+{
+ "id": "t0390",
+ "work": {
+  "title": "CHINLUN HOI KIPA"
+ },
+ "language": "thadou",
+ "title": "CHINLUN HOI KIPA",
+ "firstLine": "Chinlun hoi kipa chang",
+ "verses": [
+  [
+   "Chinlun hoi kipa chang",
+   "Thangvah lou pen a kei",
+   "Lou jong khat hallelujah jong lhah vai hinna",
+   "Chang nikho hat pen kom khovel"
+  ],
+  [
+   "Mi vai vah ngai hi",
+   "Kipa na jing le lhah khat",
+   "Ngulzamlhou khat chang mun",
+   "Ahi tai vang thu"
+  ],
+  [
+   "Kom pen pan chungnung sung pa vah",
+   "Chang lhung vai hat a itna tai",
+   "Lhagao Jesu nang lou lungset vai",
+   "Lungset mi nung hallelujah lungset nikho nasa chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 390",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

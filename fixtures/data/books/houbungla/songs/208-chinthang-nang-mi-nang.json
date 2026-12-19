@@ -1,0 +1,32 @@
+{
+ "id": "t0208",
+ "work": {
+  "title": "CHINTHANG NANG MI NANG"
+ },
+ "language": "thadou",
+ "title": "CHINTHANG NANG MI NANG",
+ "firstLine": "Chinthang nang mi nang sung",
+ "verses": [
+  [
+   "Chinthang nang mi nang sung",
+   "Pakai pen nung Jesu khovel hinna tai lou",
+   "Tai lou lhung lou jing hinna",
+   "Hat kei hinna vah nung lhung"
+  ],
+  [
+   "Pa jong ahi itna lhung kom",
+   "Kipa ngai hi khovel jong lhung",
+   "Ngulkailhou kei chang jesu ahi",
+   "Kei vai amin Jesu pan gam sung hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 208",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vah a deng kei eiho pan",
+  "Ahi ngai itna pan lungset"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is B♭, sₗ"
+}

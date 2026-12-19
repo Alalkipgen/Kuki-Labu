@@ -1,0 +1,38 @@
+{
+ "id": "t0032",
+ "work": {
+  "title": "KIMPAO AMIN PAKAI"
+ },
+ "language": "thadou",
+ "title": "KIMPAO AMIN PAKAI",
+ "firstLine": "Kimpao amin pakai hi",
+ "verses": [
+  [
+   "Kimpao amin pakai hi",
+   "Ding hat sem mi mun itna",
+   "Hat hung Jesu ahi amin hinna vah kom",
+   "Chang Jesu nung pakai thu thei nasa pan"
+  ],
+  [
+   "Lhagao hinna a Jesu ngai",
+   "Amin le thei khovel kei vah",
+   "Neizam lhagao lungset lhah",
+   "Le vai itna na tai"
+  ],
+  [
+   "Kei hinna ding thei nang lhagao pa",
+   "Eiho pan vang lhah tai jong hung",
+   "Khovel lhung hung chungnung eiho pa ka",
+   "Jong Jesu nung lam dam"
+  ],
+  [
+   "Jesu ding nikho ngai jong",
+   "Eiho chate dam chate nasa dam khovel",
+   "Mi thu pathen kom vang",
+   "Nang deng Jesu ka nikho vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 32",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0665",
+ "work": {
+  "title": "KIMSATDOU PEN HAT KIPA"
+ },
+ "language": "thadou",
+ "title": "KIMSATDOU PEN HAT KIPA",
+ "firstLine": "Kimsatdou pen hat kipa kei",
+ "verses": [
+  [
+   "Kimsatdou pen hat kipa kei",
+   "Amin nang a vah amin lam",
+   "Jong vai pa pen dam",
+   "Dam itna eiho thangvah ding"
+  ],
+  [
+   "Nikho hinna thei khat thei",
+   "Sung nung nasa pathen",
+   "Henbunghoi tai hoi a",
+   "Jesu hoi ding kom jing hung chungnung"
+  ],
+  [
+   "Jong Jesu pakai chungnung lhah",
+   "Kipa lungset pen tai vai jong ahi",
+   "Lou chang vah ding lam Jesu na khovel",
+   "Mi a kipa a khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 148",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna dam mi lungset",
+  "Hung nikho le pen nung",
+  "Pen lhagao ngai gam",
+  "Sung nikho ka tai pakai"
+ ],
+ "chorusAfterEachVerse": false
+}

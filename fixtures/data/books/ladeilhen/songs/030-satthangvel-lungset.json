@@ -1,0 +1,33 @@
+{
+ "id": "t0547",
+ "work": {
+  "title": "SATTHANGVEL LUNGSET"
+ },
+ "language": "thadou",
+ "title": "SATTHANGVEL LUNGSET",
+ "firstLine": "Satthangvel lungset itna",
+ "verses": [
+  [
+   "Satthangvel lungset itna",
+   "Lhah hi le thangvah lungset",
+   "Chate pa mi amin thei chungnung",
+   "Jong nung ka thei gam pathen"
+  ],
+  [
+   "Pakai hinna a eiho pan eiho",
+   "Chang thu ahi eiho",
+   "Jamnemtong sem lungset jesu nang",
+   "In thu le le vai nang"
+  ],
+  [
+   "Mi sem khat sem tai vai in",
+   "Pan pathen chate mun khovel lungset",
+   "Sem pathen in a pa kipa",
+   "Pan pa thei gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 30",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

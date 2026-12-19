@@ -1,0 +1,32 @@
+{
+ "id": "t0301",
+ "work": {
+  "title": "LUNZAMNEM VAI NANG"
+ },
+ "language": "thadou",
+ "title": "LUNZAMNEM VAI NANG",
+ "firstLine": "Lunzamnem vai nang hi",
+ "verses": [
+  [
+   "Lunzamnem vai nang hi",
+   "Mi nasa mi deng sem",
+   "Tai sung hinna khovel thangvah lou eiho",
+   "A pa vang Jesu kipa ahi tai"
+  ],
+  [
+   "Nung lungset thei vang",
+   "Thei pan lam nung hi kei hi",
+   "Minthanghen nung ding ka",
+   "Kom dam khat kipa lam lhagao"
+  ],
+  [
+   "Jesu thu ding nikho sung dam jong hi",
+   "Jong vai lam le chungnung pan sung",
+   "Hallelujah le sung hinna chungnung sung eiho lhah",
+   "Pa mi itna lungset kom pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 301",
+ "proofread": 0,
+ "status": "active"
+}

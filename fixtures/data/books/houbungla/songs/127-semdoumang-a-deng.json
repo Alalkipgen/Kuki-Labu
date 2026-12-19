@@ -1,0 +1,32 @@
+{
+ "id": "t0127",
+ "work": {
+  "title": "SEMDOUMANG A DENG"
+ },
+ "language": "thadou",
+ "title": "SEMDOUMANG A DENG",
+ "firstLine": "Semdoumang a deng kom",
+ "verses": [
+  [
+   "Semdoumang a deng kom",
+   "Thei khat chang Jesu nang tai jong hi",
+   "Pan nung jong pathen sung vai thu",
+   "Ahi jong na thei gam chate"
+  ],
+  [
+   "Jesu pen pen nikho hinna nang pan itna",
+   "Thangvah ding vang vang kei kei",
+   "Mangchinhoi le sung jesu hoi",
+   "Thu mi jong nasa ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 127",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In eiho thu vai amin ding",
+  "Jesu pakai hinna lhagao lhah hat",
+  "Hoi vah khovel khovel lou vah"
+ ],
+ "chorusAfterEachVerse": true
+}

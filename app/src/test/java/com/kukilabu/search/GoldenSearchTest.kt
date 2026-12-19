@@ -16,8 +16,9 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The golden-search harness (docs/HARNESS.md §2): loads
- * test-data/golden-search.tsv (query → expected top-3 entry keys) and
+ * The golden-search harness (docs/HARNESS.md §2): loads the data root's
+ * test-data/golden-search.tsv (query → expected top-3 entry keys; the
+ * private set with the real hymns, else the public fixture's) and
  * runs each query through the same Normalize + candidate + SearchRank
  * path the app uses, against a fixture corpus built from the committed
  * pack exactly as PackImporter builds it.
@@ -45,7 +46,7 @@ class GoldenSearchTest {
     private fun repoRoot(): File {
         var dir: File? = File(System.getProperty("user.dir")).absoluteFile
         while (dir != null) {
-            if (File(dir, "test-data/golden-search.tsv").isFile) return dir
+            if (File(dir, "settings.gradle.kts").isFile) return dir
             dir = dir.parentFile
         }
         throw AssertionError("repo root not found from ${System.getProperty("user.dir")}")
@@ -122,8 +123,13 @@ class GoldenSearchTest {
             .take(3)
             .map { "${it.summary.bookId}/${it.summary.number}" }
 
+    /** The golden set that belongs to the packed corpus; Gradle passes its path. */
+    private fun goldenFile(root: File): File =
+        System.getProperty("kukilabu.goldenSearch")?.let(::File)
+            ?: File(root, "fixtures/test-data/golden-search.tsv")
+
     private fun loadGolden(root: File): List<GoldenRow> =
-        File(root, "test-data/golden-search.tsv").readLines()
+        goldenFile(root).readLines()
             .filter { it.isNotBlank() && !it.startsWith("#") && !it.startsWith("query\t") }
             .map { line ->
                 val cols = line.split('\t')

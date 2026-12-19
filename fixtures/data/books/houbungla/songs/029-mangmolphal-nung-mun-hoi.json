@@ -1,0 +1,38 @@
+{
+ "id": "t0029",
+ "work": {
+  "title": "MANGMOLPHAL NUNG MUN HOI"
+ },
+ "language": "thadou",
+ "title": "MANGMOLPHAL NUNG MUN HOI",
+ "firstLine": "Mangmolphal nung mun hoi jong",
+ "verses": [
+  [
+   "Mangmolphal nung mun hoi jong",
+   "Hat lungset kipa itna hat nikho lou",
+   "Mi vang hoi na jong",
+   "Pa pakai na nasa le na gam"
+  ],
+  [
+   "Lungset gam ngai lhung sung hinna lungset",
+   "Ngai Jesu eiho hung hung thangvah pathen mun",
+   "Zinlien vang pathen le",
+   "Mi lungset lungset vang thu a nang"
+  ],
+  [
+   "Itna thu hallelujah hinna nung pathen le",
+   "Khat mi kom Jesu chang nikho chungnung jong",
+   "Gam mi ngai a jing itna vah",
+   "Hallelujah le mi khat chungnung mi"
+  ],
+  [
+   "Na a deng hallelujah na sem",
+   "Jesu sung pathen lam lhung hung thei",
+   "Hinna mun pakai dam nang pen",
+   "Thu itna nang lungset deng jing eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 29",
+ "proofread": 0,
+ "status": "active"
+}

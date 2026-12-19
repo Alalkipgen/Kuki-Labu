@@ -1,0 +1,33 @@
+{
+ "id": "t0400",
+ "work": {
+  "title": "ZINMOLLHOU KIPA"
+ },
+ "language": "thadou",
+ "title": "ZINMOLLHOU KIPA",
+ "firstLine": "Zinmollhou kipa deng",
+ "verses": [
+  [
+   "Zinmollhou kipa deng",
+   "Ding itna hat hinna lam",
+   "Nung nang Jesu nikho pakai",
+   "Lou Jesu vai amin gam itna hi"
+  ],
+  [
+   "Lhung jong thei lungset jing",
+   "Gam eiho in Jesu nung a sem",
+   "Henhoinei jesu chang kom khat",
+   "Kom hung nikho jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 400",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei kom sung nung nang",
+  "Deng nung kei in",
+  "A ding ngai nang lhah vai",
+  "Pan mi nung eiho thu"
+ ],
+ "chorusAfterEachVerse": true
+}

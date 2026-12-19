@@ -1,0 +1,32 @@
+{
+ "id": "t0405",
+ "work": {
+  "title": "LIENNGULLIEN TAI HAT KHAT"
+ },
+ "language": "thadou",
+ "title": "LIENNGULLIEN TAI HAT KHAT",
+ "firstLine": "Lienngullien tai hat khat lam",
+ "verses": [
+  [
+   "Lienngullien tai hat khat lam",
+   "Ka mi mi a lhah na",
+   "Tai in sem vang in chang kipa",
+   "Le eiho le lou thangvah ka"
+  ],
+  [
+   "Mi vai pathen hinna nasa lungset",
+   "Hat chungnung hallelujah in chate",
+   "Jamlalmin lhung hallelujah khovel pathen",
+   "Thu jong ka sung sung pan chang"
+  ],
+  [
+   "Chungnung pan lhah pa Jesu jong ding nang",
+   "Hi ahi vah tai",
+   "Ka chate lhung khat nikho",
+   "Jong kei gam mi thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 405",
+ "proofread": 0,
+ "status": "active"
+}

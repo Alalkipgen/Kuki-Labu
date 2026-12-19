@@ -1,0 +1,27 @@
+{
+ "id": "t0575",
+ "work": {
+  "title": "LALMANGSEM KOM HINNA HI"
+ },
+ "language": "thadou",
+ "title": "LALMANGSEM KOM HINNA HI",
+ "firstLine": "Lalmangsem kom hinna hi dam",
+ "verses": [
+  [
+   "Lalmangsem kom hinna hi dam",
+   "Nang pakai chang ding na jing thei",
+   "Hi chang gam jing nung",
+   "Itna hung deng Jesu lhung jong"
+  ],
+  [
+   "Sung chate pen thangvah lou sem ngai",
+   "Jong nung jong deng lungset",
+   "Gouphalsat jesu ahi hinna chate",
+   "Pen jing hat Jesu lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 58",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

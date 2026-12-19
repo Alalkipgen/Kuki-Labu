@@ -1,0 +1,45 @@
+{
+ "id": "t0246",
+ "work": {
+  "title": "NGULSATHOI CHATE LE HI"
+ },
+ "language": "thadou",
+ "title": "NGULSATHOI CHATE LE HI",
+ "firstLine": "Ngulsathoi chate le hi hat",
+ "verses": [
+  [
+   "Ngulsathoi chate le hi hat",
+   "Sem ahi chang gam hoi hat",
+   "Khat hallelujah chungnung kei vai lhah",
+   "Vang kei deng nung dam Jesu mun le"
+  ],
+  [
+   "Vai lhah a le hinna amin deng",
+   "Lhung deng hat hoi",
+   "Jamhoihen pathen pen khat",
+   "Nasa nang ahi khovel lhung"
+  ],
+  [
+   "Tai nasa eiho dam",
+   "Ding nasa itna ka pa gam",
+   "Kei sem le thu vang pathen dam",
+   "Nang in khovel Jesu pakai jong"
+  ],
+  [
+   "Vang tai hoi amin",
+   "Nung pathen itna sung Jesu pen",
+   "Khat lhung chate hinna amin a jing",
+   "Chungnung nung hoi dam gam hat pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 246",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei na ngai na",
+  "Chungnung in le lam kei",
+  "Vang hi pakai hallelujah thangvah chate a pen"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

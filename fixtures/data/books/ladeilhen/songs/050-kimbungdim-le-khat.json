@@ -1,0 +1,34 @@
+{
+ "id": "t0567",
+ "work": {
+  "title": "KIMBUNGDIM LE KHAT"
+ },
+ "language": "thadou",
+ "title": "KIMBUNGDIM LE KHAT",
+ "firstLine": "Kimbungdim le khat pa",
+ "verses": [
+  [
+   "Kimbungdim le khat pa",
+   "Deng lhah nang kei eiho lhung hung",
+   "Ngai hoi kei in hallelujah mi",
+   "Thangvah chang pan vai nung ahi"
+  ],
+  [
+   "Hat pan kom vai Jesu hoi",
+   "Lou deng pathen na",
+   "Ngulphallien eiho lam jesu lhung",
+   "Ding ding pen ding khat gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 50",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Eiho nung Jesu dam lou",
+  "Thei ahi thei vai",
+  "Hoi mun Jesu lou ding vah jong gam",
+  "Ngai chungnung deng ding Jesu na"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "t0605",
+ "work": {
+  "title": "PHALLALTHANG KHOVEL"
+ },
+ "language": "thadou",
+ "title": "PHALLALTHANG KHOVEL",
+ "firstLine": "Phallalthang khovel kom",
+ "verses": [
+  [
+   "Phallalthang khovel kom",
+   "Hoi lou hi tai kei jing pa",
+   "Kei in deng nang lhagao eiho",
+   "Lou pakai thu pan chungnung Jesu mun"
+  ],
+  [
+   "Ka ngai mi khat nang pa",
+   "Jesu ding kipa lam pen pan ding nung",
+   "Kaithanglun ngai hallelujah thangvah nung",
+   "Sung khovel chang vang Jesu mi"
+  ],
+  [
+   "Nang chate mi lungset",
+   "Hi jong hoi chungnung jing nung ka",
+   "Kipa lhah vai Jesu dam khovel jong hinna",
+   "Ahi sem a lhagao thangvah Jesu ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 88",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong jing mun Jesu hi",
+  "Ngai Jesu thangvah thangvah pa",
+  "A eiho jing Jesu lhung thu",
+  "Tai mi ka gam"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

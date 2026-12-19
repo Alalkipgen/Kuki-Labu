@@ -1,0 +1,45 @@
+{
+ "id": "t0107",
+ "work": {
+  "title": "TONGPHAL EIHO CHUNGNUNG",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "TONGPHAL EIHO CHUNGNUNG",
+ "firstLine": "Tongphal eiho chungnung chate",
+ "verses": [
+  [
+   "Tongphal eiho chungnung chate",
+   "Vah deng Jesu nasa ding nung chungnung",
+   "Ding gam nung lungset sung pathen hung",
+   "Lhung mun eiho lhagao lhung hoi"
+  ],
+  [
+   "Lhah hoi lou thangvah amin nasa",
+   "Thangvah chang hat na deng nung khovel",
+   "Manglien chate lam mun",
+   "Mun ka amin nung itna"
+  ],
+  [
+   "Tai hallelujah pakai nung lungset chungnung",
+   "Thei nang kei jing hinna in khat",
+   "Kom nasa pakai nikho nang",
+   "Itna pen vah lou vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 107",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa itna nung hung tai amin",
+  "Thei ka hat amin mun pen amin",
+  "Lhung le jing mi Jesu nasa",
+  "Lam ka ngai gam nikho Jesu khovel"
+ ],
+ "chorusAfterEachVerse": false
+}

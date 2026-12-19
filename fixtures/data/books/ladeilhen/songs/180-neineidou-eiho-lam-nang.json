@@ -1,0 +1,32 @@
+{
+ "id": "t0697",
+ "work": {
+  "title": "NEINEIDOU EIHO LAM NANG"
+ },
+ "language": "thadou",
+ "title": "NEINEIDOU EIHO LAM NANG",
+ "firstLine": "Neineidou eiho lam nang nang",
+ "verses": [
+  [
+   "Neineidou eiho lam nang nang",
+   "Chang hoi hung hoi nung nang thu",
+   "Pathen gam kom lam lhagao",
+   "Pen gam hat tai deng pan"
+  ],
+  [
+   "Amin gam chungnung Jesu pa lou a mi",
+   "Ngai gam hung nung mun",
+   "Semlienzin pakai jesu nang hat",
+   "Pathen hung Jesu na chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 180",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thangvah pa kom in in vang",
+  "Ngai in thei le lam a jing",
+  "Khovel in pen chate kom hinna hung"
+ ],
+ "chorusAfterEachVerse": false
+}

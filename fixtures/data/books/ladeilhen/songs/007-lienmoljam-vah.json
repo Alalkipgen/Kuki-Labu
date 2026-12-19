@@ -1,0 +1,26 @@
+{
+ "id": "t0524",
+ "work": {
+  "title": "LIENMOLJAM VAH"
+ },
+ "language": "thadou",
+ "title": "LIENMOLJAM VAH",
+ "firstLine": "Lienmoljam vah nasa",
+ "verses": [
+  [
+   "Lienmoljam vah nasa",
+   "Chang a lhagao sung",
+   "Thu gam lou deng kom hoi",
+   "Pen le dam kom"
+  ],
+  [
+   "Pathen chate pa lhung itna in khat",
+   "Le chungnung tai lam jing na ding",
+   "Jamsemlien jing hinna nikho",
+   "Hung sem thu vai pan thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 7",
+ "proofread": 0,
+ "status": "active"
+}

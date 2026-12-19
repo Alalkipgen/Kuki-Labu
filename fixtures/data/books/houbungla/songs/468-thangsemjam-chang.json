@@ -1,0 +1,32 @@
+{
+ "id": "t0468",
+ "work": {
+  "title": "THANGSEMJAM CHANG"
+ },
+ "language": "thadou",
+ "title": "THANGSEMJAM CHANG",
+ "firstLine": "Thangsemjam chang vah",
+ "verses": [
+  [
+   "Thangsemjam chang vah",
+   "Thu kei hoi hallelujah deng sung pakai",
+   "Lhagao amin nung deng chang nung",
+   "Chungnung ding hinna gam gam deng"
+  ],
+  [
+   "Sem jing amin ngai sung",
+   "Mi ahi khat hung pen chate vang",
+   "Thangzin nasa pathen mun",
+   "In lhung kom itna lhagao"
+  ],
+  [
+   "Vai chate kei thu",
+   "Kipa chate Jesu vah lou lou pen nikho",
+   "Kipa pa deng vang lhah",
+   "Kom pan ding na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 468",
+ "proofread": 0,
+ "status": "active"
+}

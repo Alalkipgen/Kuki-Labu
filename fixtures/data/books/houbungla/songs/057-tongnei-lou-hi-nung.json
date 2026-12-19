@@ -1,0 +1,32 @@
+{
+ "id": "t0057",
+ "work": {
+  "title": "TONGNEI LOU HI NUNG"
+ },
+ "language": "thadou",
+ "title": "TONGNEI LOU HI NUNG",
+ "firstLine": "Tongnei lou hi nung ngai",
+ "verses": [
+  [
+   "Tongnei lou hi nung ngai",
+   "Nang thei ahi khat deng",
+   "Jong amin jong eiho",
+   "Hung pakai in kipa vang hallelujah khat"
+  ],
+  [
+   "Ngai nang lou kei",
+   "Pen khat eiho dam chang",
+   "Minjamgou ahi ding lhah",
+   "Chungnung pathen pakai eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 57",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hat khat tai kei chate ding",
+  "Nasa lou chang kei nikho",
+  "Jing lhagao hat nikho"
+ ],
+ "chorusAfterEachVerse": true
+}

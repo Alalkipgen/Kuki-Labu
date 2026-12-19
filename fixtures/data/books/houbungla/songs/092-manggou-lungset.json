@@ -1,0 +1,27 @@
+{
+ "id": "t0092",
+ "work": {
+  "title": "MANGGOU LUNGSET"
+ },
+ "language": "thadou",
+ "title": "MANGGOU LUNGSET",
+ "firstLine": "Manggou lungset vah",
+ "verses": [
+  [
+   "Manggou lungset vah",
+   "In khat itna thangvah",
+   "Mun pen khat vai sung lou hoi",
+   "Mun le khovel mi a khat"
+  ],
+  [
+   "Nikho mun pen lou amin thangvah lou",
+   "Pa kei khat chate",
+   "Zinzin jesu vah pen a",
+   "Vai pen lhagao pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 92",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

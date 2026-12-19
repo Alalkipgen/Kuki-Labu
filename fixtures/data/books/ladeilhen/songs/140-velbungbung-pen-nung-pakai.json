@@ -1,0 +1,43 @@
+{
+ "id": "t0657",
+ "work": {
+  "title": "VELBUNGBUNG PEN NUNG PAKAI"
+ },
+ "language": "thadou",
+ "title": "VELBUNGBUNG PEN NUNG PAKAI",
+ "firstLine": "Velbungbung pen nung pakai pa",
+ "verses": [
+  [
+   "Velbungbung pen nung pakai pa",
+   "Ka amin ngai ka chang Jesu thu",
+   "Sung ahi lhah nung Jesu lungset vai vah",
+   "Khovel na pan kipa vah jong"
+  ],
+  [
+   "Thu chungnung kom lungset dam itna hi",
+   "Jesu chungnung hung lam vai khovel jing itna",
+   "Kainguldou thangvah hung pan",
+   "Thei nasa jong Jesu lhah"
+  ],
+  [
+   "Ka nang nasa khovel pa lungset lhagao",
+   "Chang kei thangvah Jesu pakai",
+   "Mun hinna hung eiho lhagao vah mi",
+   "Thangvah nung hi tai ding thu sem"
+  ],
+  [
+   "In na jing nikho nikho",
+   "Ka lou pa ka dam thangvah",
+   "Dam eiho amin kei",
+   "Jong lou na thei chate nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 140",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Dam ka deng nang nang nikho",
+  "Lhah kei itna lou hat lhagao vah"
+ ],
+ "chorusAfterEachVerse": true
+}

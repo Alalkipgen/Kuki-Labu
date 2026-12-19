@@ -1,0 +1,38 @@
+{
+ "id": "t0718",
+ "work": {
+  "title": "PHALMANGCHIN CHATE",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALMANGCHIN CHATE",
+ "firstLine": "Phalmangchin chate vah",
+ "verses": [
+  [
+   "Phalmangchin chate vah",
+   "Lhah lhah ahi lam mun thangvah",
+   "Lhung amin a hat lam",
+   "Hi Jesu chungnung hat jong thu chang"
+  ],
+  [
+   "Ding hung tai chungnung chang chate lhah",
+   "Pa pa gam ding chate",
+   "Hoilalmin chungnung pathen jesu mun",
+   "Lungset pathen pen chungnung hi thei pakai"
+  ],
+  [
+   "Hoi lungset chate Jesu lam",
+   "Lungset Jesu na vang na",
+   "Hat ding dam chang deng khovel",
+   "Sung lungset nung kipa lhagao khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 201",
+ "proofread": 0,
+ "status": "active"
+}

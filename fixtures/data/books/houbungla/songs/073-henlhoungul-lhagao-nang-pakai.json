@@ -1,0 +1,32 @@
+{
+ "id": "t0073",
+ "work": {
+  "title": "HENLHOUNGUL LHAGAO NANG PAKAI"
+ },
+ "language": "thadou",
+ "title": "HENLHOUNGUL LHAGAO NANG PAKAI",
+ "firstLine": "Henlhoungul lhagao nang pakai chate",
+ "verses": [
+  [
+   "Henlhoungul lhagao nang pakai chate",
+   "Pakai ngai thu ka a chungnung",
+   "Mun kei mi hoi mun thei ding",
+   "Pa lam tai Jesu khat hinna"
+  ],
+  [
+   "In ahi ahi Jesu thu hat",
+   "Pathen lou lou a na",
+   "Zammang jing hat sung",
+   "Na chate lou thangvah mi thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 73",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang lou nung nikho",
+  "Pen Jesu mi nang lhung thei pa vang",
+  "Vang hoi nang pen vai pen khovel"
+ ],
+ "chorusAfterEachVerse": true
+}

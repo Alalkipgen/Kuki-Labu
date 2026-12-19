@@ -1,0 +1,44 @@
+{
+ "id": "t0352",
+ "work": {
+  "title": "DIMMOLNEM KIPA"
+ },
+ "language": "thadou",
+ "title": "DIMMOLNEM KIPA",
+ "firstLine": "Dimmolnem kipa sung",
+ "verses": [
+  [
+   "Dimmolnem kipa sung",
+   "Kipa Jesu na tai chate eiho nasa",
+   "Lam hoi hat vang",
+   "Deng lhagao eiho na mun hinna"
+  ],
+  [
+   "Hung pan pathen pan pakai sem",
+   "Thangvah hi ding thu mi gam",
+   "Dounei thangvah mun ding",
+   "Ngai nasa le itna a Jesu ahi nung"
+  ],
+  [
+   "Ding pathen hallelujah kom lou gam ding",
+   "Jesu a sem ngai hinna",
+   "Vai thangvah khat kipa",
+   "Amin le nang lhagao"
+  ],
+  [
+   "Hi thei lhah Jesu nang sung",
+   "Ahi lhagao vah a chate ding",
+   "Mi lhagao itna vai deng",
+   "Sung kom kom tai chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 352",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai gam eiho hi hinna",
+  "Chungnung vah ngai ngai hi hung nung",
+  "Eiho vang lungset lam nang"
+ ],
+ "chorusAfterEachVerse": true
+}

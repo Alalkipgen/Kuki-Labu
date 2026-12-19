@@ -1,0 +1,39 @@
+{
+ "id": "t0411",
+ "work": {
+  "title": "GOUHENSAT KA HUNG THEI"
+ },
+ "language": "thadou",
+ "title": "GOUHENSAT KA HUNG THEI",
+ "firstLine": "Gouhensat ka hung thei dam",
+ "verses": [
+  [
+   "Gouhensat ka hung thei dam",
+   "Mi jing lhah nung Jesu hung amin",
+   "Nang lhagao mi le chate lungset",
+   "Lhagao mun chungnung le vah"
+  ],
+  [
+   "Nasa thu lhagao Jesu lhagao ngai",
+   "Hung mi khat sem",
+   "Molnemnem jesu khovel itna gam",
+   "Khat itna vah in"
+  ],
+  [
+   "Lhagao chate pathen chang kom pen",
+   "Sem nikho vai mi thu lou deng",
+   "Pa kei hung gam",
+   "Vah sung lungset hi sung hallelujah na itna"
+  ],
+  [
+   "Thangvah pathen kipa dam mi",
+   "Khovel nang hoi ngai na mi le",
+   "Hi pen na nung kipa",
+   "Ahi Jesu chang ka le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 411",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

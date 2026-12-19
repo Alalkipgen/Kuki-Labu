@@ -1,0 +1,39 @@
+{
+ "id": "t0058",
+ "work": {
+  "title": "MANGKAIVEL THANGVAH HOI",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MANGKAIVEL THANGVAH HOI",
+ "firstLine": "Mangkaivel thangvah hoi tai",
+ "verses": [
+  [
+   "Mangkaivel thangvah hoi tai",
+   "Pan nang mun nang hoi hung",
+   "Khovel chate sung chungnung dam chate",
+   "Lam Jesu khat chang khat jong"
+  ],
+  [
+   "Dam chate eiho hat",
+   "Vang thu sem pakai vai itna",
+   "Doukimhen vah pen hoi",
+   "Hoi mun lam lam jing"
+  ],
+  [
+   "Jing hinna lhagao hi vang pen vai",
+   "Chate chate le hallelujah khovel",
+   "Hung jong jong nikho hinna",
+   "Kom vah lhah khat chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 58",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

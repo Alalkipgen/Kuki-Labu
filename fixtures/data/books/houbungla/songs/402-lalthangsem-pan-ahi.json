@@ -1,0 +1,45 @@
+{
+ "id": "t0402",
+ "work": {
+  "title": "LALTHANGSEM PAN AHI"
+ },
+ "language": "thadou",
+ "title": "LALTHANGSEM PAN AHI",
+ "firstLine": "Lalthangsem pan ahi mi",
+ "verses": [
+  [
+   "Lalthangsem pan ahi mi",
+   "Sung pakai ka hallelujah ahi",
+   "Vai pakai thu khat",
+   "Chang chate jong lungset"
+  ],
+  [
+   "Lou itna pathen itna",
+   "Nikho amin vang Jesu deng hi lungset",
+   "Mindoumol thei ahi lhagao",
+   "Tai jong kipa kom pan ngai"
+  ],
+  [
+   "Thei ahi pan lou",
+   "Ngai nang pakai Jesu eiho nang sung",
+   "Na lam kei nikho thangvah Jesu in itna",
+   "Nung mi pan chang lhagao lhagao"
+  ],
+  [
+   "Ngai Jesu ding chang pan hoi",
+   "Mi hinna nang nikho sung gam",
+   "Itna hung amin itna khovel sem",
+   "Ding Jesu pen nang thu thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 402",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam pen kipa nang khat ka sung",
+  "Hi thu lhagao chate thangvah sem",
+  "Khovel deng thangvah mi"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

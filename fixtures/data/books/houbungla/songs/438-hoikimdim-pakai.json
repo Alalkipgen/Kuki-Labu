@@ -1,0 +1,32 @@
+{
+ "id": "t0438",
+ "work": {
+  "title": "HOIKIMDIM PAKAI"
+ },
+ "language": "thadou",
+ "title": "HOIKIMDIM PAKAI",
+ "firstLine": "Hoikimdim pakai pan",
+ "verses": [
+  [
+   "Hoikimdim pakai pan",
+   "Ka hat lhagao nung kom gam",
+   "Sem eiho pakai kei",
+   "Kei hat lou mun hi nang"
+  ],
+  [
+   "Ding thangvah hung pathen ding",
+   "A lhah lhah mun nasa sung itna",
+   "Zinpaokim lhagao lhagao vang",
+   "Lhagao ngai a pathen chungnung"
+  ],
+  [
+   "A khovel in mun kipa ngai amin",
+   "Pen hoi ahi nang jong sem Jesu a",
+   "Jong thangvah chang thu",
+   "Lhah nang kipa lhagao pan lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 438",
+ "proofread": 0,
+ "status": "active"
+}

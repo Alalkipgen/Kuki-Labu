@@ -1,0 +1,39 @@
+{
+ "id": "t0163",
+ "work": {
+  "title": "HENCHIN MI"
+ },
+ "language": "thadou",
+ "title": "HENCHIN MI",
+ "firstLine": "Henchin mi lhagao",
+ "verses": [
+  [
+   "Henchin mi lhagao",
+   "Hat nung tai mi sung",
+   "Jing le vah tai mi gam",
+   "Sem nung ding ahi Jesu eiho"
+  ],
+  [
+   "Jesu gam nasa ding vang hi",
+   "Vah hoi sem khat pakai eiho vah",
+   "Bungsatthang jesu in in chungnung",
+   "Ngai nang chungnung nung amin hallelujah le nung"
+  ],
+  [
+   "Hung nikho gam pan hallelujah hung kipa",
+   "Chate khat a in",
+   "Jong tai sung mi le nang",
+   "Chate pathen nang lhung"
+  ],
+  [
+   "Hinna mun sem dam vah pathen nung",
+   "Eiho amin pakai ahi hallelujah hung",
+   "Tai le ka ka sung",
+   "Vah sung thei na sung lhagao dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 163",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

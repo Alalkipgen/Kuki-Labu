@@ -26,10 +26,17 @@ must never be described as covering a layer that has no tests in it.
 
 ## 2. The golden-search gate
 
-- File: `test-data/golden-search.tsv` — one row per query, then the
-  expected top-3 entry keys (bookId/number) in order; an empty
-  expectation means the query must return nothing. Converted from the
-  legacy top-1 text-ID format when the harness landed (2026-12-02).
+- File: the data root's `test-data/golden-search.tsv` (docs/DATA.md) —
+  one row per query, then the expected top-3 entry keys (bookId/number)
+  in order; an empty expectation means the query must return nothing.
+  Converted from the legacy top-1 text-ID format when the harness
+  landed (2026-12-02). There are two sets, each matching its corpus:
+  the real one lives with the private hymns in Kuki-Labu-Data (the
+  numbers below), and `fixtures/test-data/golden-search.tsv` is
+  written by `tool/make_fixture.py` for the synthetic fixture that
+  pull requests and `ci.yml` test against. Gradle passes the path of
+  the matching set (`kukilabu.goldenSearch`) and adds it to the
+  instrumented tests' assets.
 - Current size: **43 queries** against the real development corpus (the three
   books that landed with the corpus import) — the ≥ 40 target is met,
   including Aw/O spelling variants: the corpus itself attests both
@@ -73,8 +80,10 @@ must never be described as covering a layer that has no tests in it.
 
 ## 3. Data validation (`tool/validate_data.py`)
 
-Runs in CI on every push/PR (not only when `data/` changes — cheap
-and stronger). Checks: manifest shape; per-book duplicate numbers;
+Runs in CI on every push/PR (not only when the data changes — cheap
+and stronger): on `fixtures/` in this repository (which must also be
+exactly what `tool/make_fixture.py` writes), and on the real corpus in
+Kuki-Labu-Data's own workflow. Checks: manifest shape; per-book duplicate numbers;
 numbering-gap report (warning); entries ↔ files bijection; orphan
 songs; duplicate text IDs across the repo; required song fields;
 non-empty verses; writer/composer person-object shape (D-20);
@@ -120,9 +129,12 @@ only they reference.
 One run per pushed commit: a work branch is checked by its pull
 request only, main after every merge (D-119).
 
-**release.yml** (tag `vMAJOR.MINOR.PATCH` only; D-29): tag → version
-name and code (MAJOR*10000 + MINOR*100 + PATCH) → top CHANGELOG
-section must be that version → validate → release-pack guard →
+**release.yml** (tag `vMAJOR.MINOR.PATCH` only; D-29; runs in the
+`release` environment — owner approval, main and `v*` tags only,
+D-169): tag → version name and code (MAJOR*10000 + MINOR*100 + PATCH)
+→ top CHANGELOG section must be that version → check out the private
+hymn data (`DATA_DEPLOY_KEY`, D-170) → validate → release-pack guard
+(`--require-real`) →
 `./gradlew test` → decode keystore (whitespace-stripped; every signing
 secret must be set) → `./gradlew assembleRelease -PappVersionName=…`
 → shipped-pack check on the APK → package/version check (`aapt2 dump
@@ -134,15 +146,20 @@ Actions are pinned by commit SHA and the job has only
 publishes the draft after the device pass (§5).
 
 **test-apk.yml** (push to main + manual *Run workflow* on any branch;
-D-50, D-51): decode the TEST keystore (every `TEST_*` secret must be set; the
-production secrets are never read) → `./gradlew assembleRelease
--PtestApk=true -PtestBuildNumber=<run>` (release build type, test
-signing config, version `…-test.<run>`, the full pack with
-every book in `data/`, D-51) → the APK must carry every book in
-`data/manifest.json` with hymns → package/version check and
-signer check (must not be `RELEASE_CERT_SHA256`; must be the variable
-`TEST_CERT_SHA256` when set) → upload `kuki-labu-test-apk-<run>` (7
-days). Pinned by commit SHA, `contents: read`.
+D-50, D-51, D-170): check out the private hymn data into
+`private-data/` with the read-only `DATA_DEPLOY_KEY` → decode the TEST
+keystore (every `TEST_*` secret must be set; the production secrets are
+never read) → `./gradlew assembleRelease -PtestApk=true
+-PtestBuildNumber=<run>` (release build type, test signing config,
+version `…-test.<run>`, the full pack with every real book, D-51;
+Gradle refuses the fixture) → the APK must carry every book in
+`private-data/data/manifest.json` with hymns → package/version check
+and signer check (must not be `RELEASE_CERT_SHA256`; must be the
+variable `TEST_CERT_SHA256` when set) → push the APK, its SHA256SUMS
+and a README as one commit to branch `latest` of the private
+Kuki-Labu-Test-Builds repository with the write `BUILDS_DEPLOY_KEY`
+(no workflow artifact: public-repository artifacts are downloadable by
+anyone signed in). Pinned by commit SHA, `contents: read`.
 
 **screenshot-tour.yml** (manual *Run workflow* on any branch only;
 D-71): one API 36 emulator (`pixel_6` profile by default) runs

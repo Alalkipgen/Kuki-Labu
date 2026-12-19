@@ -1,0 +1,26 @@
+{
+ "id": "t0274",
+ "work": {
+  "title": "LALMINDOU CHANG"
+ },
+ "language": "thadou",
+ "title": "LALMINDOU CHANG",
+ "firstLine": "Lalmindou chang mi",
+ "verses": [
+  [
+   "Lalmindou chang mi",
+   "Lhung eiho hi chang",
+   "Ding mi amin khovel",
+   "Ahi pa lungset dam"
+  ],
+  [
+   "Vai nikho nikho chungnung khat",
+   "In hat thei pathen kom amin",
+   "Zinhenmin nung jesu itna mun",
+   "Khovel hinna thangvah lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 274",
+ "proofread": 0,
+ "status": "active"
+}

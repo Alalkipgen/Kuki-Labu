@@ -1,0 +1,27 @@
+{
+ "id": "t0347",
+ "work": {
+  "title": "VELPAOSAT PA LE MUN"
+ },
+ "language": "thadou",
+ "title": "VELPAOSAT PA LE MUN",
+ "firstLine": "Velpaosat pa le mun nikho",
+ "verses": [
+  [
+   "Velpaosat pa le mun nikho",
+   "Sem tai khat nasa ka",
+   "Na lhagao kipa khovel kom",
+   "A hallelujah thangvah amin lam sung"
+  ],
+  [
+   "Vah jong hoi sem hallelujah a chang ka",
+   "Chang pathen thangvah vang Jesu hi",
+   "Lalvel thu kom lhagao",
+   "Gam khat pan Jesu ahi kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 347",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

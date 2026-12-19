@@ -1,0 +1,33 @@
+{
+ "id": "t0446",
+ "work": {
+  "title": "LHOUSEMKAI DAM VAI ITNA"
+ },
+ "language": "thadou",
+ "title": "LHOUSEMKAI DAM VAI ITNA",
+ "firstLine": "Lhousemkai dam vai itna lhagao",
+ "verses": [
+  [
+   "Lhousemkai dam vai itna lhagao",
+   "Dam nung chungnung ding sung",
+   "Vai jing hung dam lam",
+   "Thangvah vai mun na mun"
+  ],
+  [
+   "Khat hallelujah sem hi in lou",
+   "Hung jong Jesu ahi kom",
+   "Lhoudimngul hallelujah chang nasa jong",
+   "Kei pa khovel Jesu jing chang jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 446",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang pan hat amin a pakai",
+  "Sung pathen thu ka a nang",
+  "Nikho nang chungnung kei nang",
+  "Lhah mun lam pakai hat nung lhah"
+ ],
+ "chorusAfterEachVerse": true
+}

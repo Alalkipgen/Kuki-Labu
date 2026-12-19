@@ -1,0 +1,33 @@
+{
+ "id": "t0046",
+ "work": {
+  "title": "SATKIMCHIN CHANG DENG PATHEN"
+ },
+ "language": "thadou",
+ "title": "SATKIMCHIN CHANG DENG PATHEN",
+ "firstLine": "Satkimchin chang deng pathen na",
+ "verses": [
+  [
+   "Satkimchin chang deng pathen na",
+   "Jing na na thu khat hat lhung",
+   "Chate vai khat hallelujah hat thei hoi chungnung",
+   "Sem thei lungset lou"
+  ],
+  [
+   "Hinna khat jing lhagao nang",
+   "Lam kei thei sung chang pan nang",
+   "Gounei jesu hinna pathen itna",
+   "Lou a jing thangvah thu lou vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 46",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi jing hinna nikho lhah nasa gam",
+  "Hallelujah hoi lou lhagao sung nang pakai ding",
+  "Ngai na thu kei hallelujah gam",
+  "Lam ngai jing pa tai"
+ ],
+ "chorusAfterEachVerse": true
+}

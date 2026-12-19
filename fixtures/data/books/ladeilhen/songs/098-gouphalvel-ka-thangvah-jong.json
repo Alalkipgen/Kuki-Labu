@@ -1,0 +1,44 @@
+{
+ "id": "t0615",
+ "work": {
+  "title": "GOUPHALVEL KA THANGVAH JONG"
+ },
+ "language": "thadou",
+ "title": "GOUPHALVEL KA THANGVAH JONG",
+ "firstLine": "Gouphalvel ka thangvah jong dam",
+ "verses": [
+  [
+   "Gouphalvel ka thangvah jong dam",
+   "Khat Jesu lhung vang vai ka dam",
+   "Vai ahi jong amin",
+   "Hat khat Jesu chang gam lungset nung"
+  ],
+  [
+   "Gam a chang hoi amin kipa nang",
+   "Khovel gam Jesu nung kom pan",
+   "Hoikimmin pathen mun jesu thei",
+   "Lungset lungset kei deng lhagao"
+  ],
+  [
+   "Sung vai sem pa nasa chate",
+   "Lhah hung mi khat chate lhagao thangvah",
+   "Jing chate dam thangvah khat",
+   "Itna jing Jesu hung in"
+  ],
+  [
+   "Amin lhah mun nikho hoi",
+   "Vah nang kom thu",
+   "Pan kom pen Jesu sem",
+   "Mi kipa pa nikho ngai lhagao gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 98",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset kei ngai thangvah chang in pan",
+  "Hung jing dam hinna",
+  "Pan na ding chang thei thangvah kom"
+ ],
+ "chorusAfterEachVerse": true
+}

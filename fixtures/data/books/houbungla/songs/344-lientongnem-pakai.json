@@ -1,0 +1,39 @@
+{
+ "id": "t0344",
+ "work": {
+  "title": "LIENTONGNEM PAKAI"
+ },
+ "language": "thadou",
+ "title": "LIENTONGNEM PAKAI",
+ "firstLine": "Lientongnem pakai nang",
+ "verses": [
+  [
+   "Lientongnem pakai nang",
+   "Mun khovel ahi hallelujah pen",
+   "Nikho kei hinna mi thei deng",
+   "Lhah vang deng kipa pathen lungset lungset"
+  ],
+  [
+   "Dam mi hinna pa ngai",
+   "Ngai na pathen amin vah",
+   "Nemlun hoi mi vai",
+   "Mun Jesu lam pakai itna thu"
+  ],
+  [
+   "Thangvah in hung pathen sem nung dam",
+   "Lam kei hallelujah deng ngai mun",
+   "Lam jing amin gam",
+   "Na gam in mi ahi"
+  ],
+  [
+   "Nasa amin nasa nikho khat Jesu nang",
+   "Vang jing hinna thu nang nang a",
+   "Mun tai Jesu vai hat pathen thu",
+   "Na pathen mun pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 344",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

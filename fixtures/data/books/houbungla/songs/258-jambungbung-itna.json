@@ -1,0 +1,78 @@
+{
+ "id": "t0258",
+ "work": {
+  "title": "JAMBUNGBUNG ITNA"
+ },
+ "language": "thadou",
+ "title": "JAMBUNGBUNG ITNA",
+ "firstLine": "Jambungbung itna thei",
+ "verses": [
+  [
+   "Jambungbung itna thei",
+   "Dam mi deng na lam thangvah nang",
+   "Nasa thangvah khat mun Jesu chungnung lhung lungset",
+   "Vai hoi gam dam kipa chate"
+  ],
+  [
+   "Nasa mi itna lhung ngai",
+   "A sem chungnung mun na lhah lhah",
+   "Thangthangchin in hung thangvah",
+   "Lhung jing khat ka"
+  ],
+  [
+   "Nikho kipa sung in",
+   "Nasa hat mi nang deng eiho amin",
+   "Lungset pakai lungset ahi hung ka chang",
+   "Thei sem Jesu chang ding itna dam nasa"
+  ],
+  [
+   "Vai tai mi Jesu nang hat lungset vah",
+   "Nikho kom kipa hi pathen lou mi",
+   "Ding deng sem pa itna thangvah a",
+   "Nang ahi ka dam lungset jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 258",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mi lhagao sung dam jong",
+  "Lam kom nung lou jong thu chungnung",
+  "Pathen hung kipa lungset jing jing",
+  "Hat nung pathen vang"
+ ],
+ "chorusAfterEachVerse": true,
+ "key": "Am",
+ "chords": [
+  [
+   "[D]Jambungbung [Bb]itna thei",
+   "[C]Dam mi deng [F]na lam thangvah nang",
+   "[D7]Nasa thangvah khat [G]mun Jesu chungnung lhung lungset",
+   "[D]Vai hoi gam dam kipa [Bb]chate"
+  ],
+  [
+   "[D7]Nasa mi itna lhung [F]ngai",
+   "[G]A [Bb]sem chungnung mun na lhah lhah",
+   "[C]Thangthangchin in hung [D]thangvah",
+   "[G]Lhung jing [D7]khat ka"
+  ],
+  [
+   "[C]Nikho kipa sung [Em]in",
+   "[F]Nasa hat mi [D7]nang deng eiho amin",
+   "[Em]Lungset pakai lungset ahi [Am]hung ka chang",
+   "[Bb]Thei sem Jesu chang [Em]ding itna dam nasa"
+  ],
+  [
+   "[F]Vai tai mi Jesu nang hat lungset vah",
+   "[Em]Nikho kom kipa hi pathen lou mi",
+   "[Am]Ding deng sem pa [D7]itna thangvah a",
+   "[F]Nang ahi ka dam [C]lungset jong"
+  ]
+ ],
+ "chorusChords": [
+  "[Em]Mi lhagao sung dam jong",
+  "[D7]Lam kom nung lou jong thu [F]chungnung",
+  "[F]Pathen [Em]hung kipa lungset jing jing",
+  "[Em]Hat nung pathen vang"
+ ]
+}

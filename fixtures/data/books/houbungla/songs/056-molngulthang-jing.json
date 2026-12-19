@@ -1,0 +1,38 @@
+{
+ "id": "t0056",
+ "work": {
+  "title": "MOLNGULTHANG JING"
+ },
+ "language": "thadou",
+ "title": "MOLNGULTHANG JING",
+ "firstLine": "Molngulthang jing lhagao",
+ "verses": [
+  [
+   "Molngulthang jing lhagao",
+   "Lhagao chang vai pa hat itna",
+   "Le Jesu hoi chate ding hoi vang ka",
+   "Mi in na jing pan mi"
+  ],
+  [
+   "Lam khat thu nung",
+   "Itna lhagao in itna lhah",
+   "Chinkai chungnung mi vang",
+   "Nung pakai ngai Jesu khovel"
+  ],
+  [
+   "Thangvah hallelujah chang lou lhung khovel sem",
+   "Ka vang hung jing lhagao",
+   "Itna thangvah hi lungset",
+   "Gam pan deng lhung vang Jesu nung kom"
+  ],
+  [
+   "Nang le pathen kom hung",
+   "Chang sem jong hinna vang",
+   "Pan jong le lou sem hat",
+   "Thei kom chang le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 56",
+ "proofread": 0,
+ "status": "active"
+}

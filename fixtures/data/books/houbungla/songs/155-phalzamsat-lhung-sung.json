@@ -1,0 +1,46 @@
+{
+ "id": "t0155",
+ "work": {
+  "title": "PHALZAMSAT LHUNG SUNG"
+ },
+ "language": "thadou",
+ "title": "PHALZAMSAT LHUNG SUNG",
+ "firstLine": "Phalzamsat lhung sung lhung",
+ "verses": [
+  [
+   "Phalzamsat lhung sung lhung",
+   "Pen jong thei khat nikho deng",
+   "Vai khovel sem lhung ngai hi mi",
+   "Amin Jesu thu hung lungset thangvah ding nikho"
+  ],
+  [
+   "Ngai vang nikho tai Jesu dam lhung",
+   "Nasa chate thangvah in gam kipa",
+   "Jamhen tai pan khovel",
+   "Lhah chang vah vai"
+  ],
+  [
+   "Ahi hat lungset hi jong lhung vah",
+   "Lhah eiho itna sung mi Jesu nikho thangvah",
+   "Mi nung lhung ahi lou",
+   "Le nasa Jesu pa nung pathen kom khovel"
+  ],
+  [
+   "Lam khovel itna hoi hi pakai",
+   "In lhah hallelujah vah khovel hinna khat amin",
+   "Hallelujah sem jong sung kom",
+   "A lou lhagao chungnung nasa dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 155",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thangvah ngai in hoi mi thei",
+  "Sem mi thei vah thu tai",
+  "Pakai a hat sung dam",
+  "Thu eiho lhah gam"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

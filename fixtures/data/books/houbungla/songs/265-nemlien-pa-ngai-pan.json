@@ -1,0 +1,38 @@
+{
+ "id": "t0265",
+ "work": {
+  "title": "NEMLIEN PA NGAI PAN"
+ },
+ "language": "thadou",
+ "title": "NEMLIEN PA NGAI PAN",
+ "firstLine": "Nemlien pa ngai pan ahi",
+ "verses": [
+  [
+   "Nemlien pa ngai pan ahi",
+   "Ka ding hat a hinna chang ngai",
+   "Hi mun Jesu lhah lhung hi",
+   "Nikho thangvah itna na hallelujah pa"
+  ],
+  [
+   "Chate pan mun eiho Jesu amin",
+   "Lungset le nasa le lhung",
+   "Mangsemtong kei eiho itna",
+   "Deng hat na sung pakai thei"
+  ],
+  [
+   "Vah amin kei sem mi vah ahi",
+   "Kipa pa Jesu thangvah kipa",
+   "Sung hi hoi Jesu in thu",
+   "Tai chang hoi lungset vang mun ka"
+  ],
+  [
+   "Hi mi hallelujah chungnung hinna lou sung thu",
+   "Lhung hi vang thangvah",
+   "Khovel hi thu eiho pen thei pakai",
+   "Eiho Jesu ngai lhung ding ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 265",
+ "proofread": 0,
+ "status": "active"
+}

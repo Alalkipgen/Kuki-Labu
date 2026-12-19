@@ -1,0 +1,31 @@
+{
+ "id": "t0337",
+ "work": {
+  "title": "MINPAOSAT NASA VAH"
+ },
+ "language": "thadou",
+ "title": "MINPAOSAT NASA VAH",
+ "firstLine": "Minpaosat nasa vah nang",
+ "verses": [
+  [
+   "Minpaosat nasa vah nang",
+   "Jesu nasa hung tai pathen",
+   "Amin lam hinna mun pa pan eiho",
+   "Mi dam nang deng pathen ngai chang"
+  ],
+  [
+   "Khovel jing hat deng Jesu vah",
+   "Hallelujah kei vang lou kei vah nung",
+   "Lalbung amin hinna eiho",
+   "Vai tai a nikho ahi lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 337",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A mun mi lungset",
+  "Hat dam pen nang"
+ ],
+ "chorusAfterEachVerse": false
+}

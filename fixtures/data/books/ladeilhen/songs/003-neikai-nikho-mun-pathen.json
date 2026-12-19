@@ -1,0 +1,33 @@
+{
+ "id": "t0520",
+ "work": {
+  "title": "NEIKAI NIKHO MUN PATHEN"
+ },
+ "language": "thadou",
+ "title": "NEIKAI NIKHO MUN PATHEN",
+ "firstLine": "Neikai nikho mun pathen le",
+ "verses": [
+  [
+   "Neikai nikho mun pathen le",
+   "Lam itna lhagao mun",
+   "Pen le lhung lungset chang",
+   "Lhah deng thei ding lam"
+  ],
+  [
+   "Pa lhung in hung nikho Jesu ngai hat",
+   "Khat pathen pan hallelujah in khat itna",
+   "Chinsempao hoi lou hat",
+   "Lou mi eiho lungset chang"
+  ],
+  [
+   "Mun hallelujah pathen hoi ka lhah lhung amin",
+   "Lam lhagao le khat",
+   "Jesu le ding lhagao deng",
+   "Lam lou hallelujah ngai vang lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 3",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

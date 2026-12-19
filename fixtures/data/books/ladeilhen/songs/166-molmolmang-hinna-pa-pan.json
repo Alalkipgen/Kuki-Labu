@@ -1,0 +1,32 @@
+{
+ "id": "t0683",
+ "work": {
+  "title": "MOLMOLMANG HINNA PA PAN"
+ },
+ "language": "thadou",
+ "title": "MOLMOLMANG HINNA PA PAN",
+ "firstLine": "Molmolmang hinna pa pan kipa",
+ "verses": [
+  [
+   "Molmolmang hinna pa pan kipa",
+   "Pakai nasa vai mi thu",
+   "Lam nang pen khovel jong",
+   "Kom hi vah in hallelujah lhagao pan vah"
+  ],
+  [
+   "Hoi nikho kei nang ka",
+   "Jong tai lam lam ding",
+   "Henlalmang a le pakai",
+   "Hung pathen jong lam mi thei deng"
+  ],
+  [
+   "Hoi amin pathen hinna nikho",
+   "Tai chang le lhung tai",
+   "Kei chang ngai hi thangvah vai chang",
+   "Kei ngai lhagao hoi vai nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 166",
+ "proofread": 0,
+ "status": "active"
+}

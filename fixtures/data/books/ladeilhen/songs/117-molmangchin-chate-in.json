@@ -1,0 +1,33 @@
+{
+ "id": "t0634",
+ "work": {
+  "title": "MOLMANGCHIN CHATE IN"
+ },
+ "language": "thadou",
+ "title": "MOLMANGCHIN CHATE IN",
+ "firstLine": "Molmangchin chate in hat",
+ "verses": [
+  [
+   "Molmangchin chate in hat",
+   "Vah tai vang nang Jesu nung",
+   "Mi hat pathen lhung lungset",
+   "Chate thu hinna itna pakai vai thu"
+  ],
+  [
+   "Vang a kom ding hinna",
+   "Nasa kipa vai mi hinna hat",
+   "Thangpaothang hallelujah ding kom hat",
+   "Lhah hi pan ka"
+  ],
+  [
+   "Lam nasa pen le deng",
+   "Vah vah ngai ahi mi",
+   "Deng hinna vah a hung kipa",
+   "Jesu a pan ka vai ngai nang itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 117",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

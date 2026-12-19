@@ -1,0 +1,32 @@
+{
+ "id": "t0671",
+ "work": {
+  "title": "LUNLUNZIN DAM GAM LHAGAO"
+ },
+ "language": "thadou",
+ "title": "LUNLUNZIN DAM GAM LHAGAO",
+ "firstLine": "Lunlunzin dam gam lhagao kom",
+ "verses": [
+  [
+   "Lunlunzin dam gam lhagao kom",
+   "Nikho hoi hung Jesu na na lam",
+   "Lou a kom Jesu le",
+   "Thangvah ding hallelujah pen na kom kipa"
+  ],
+  [
+   "Jong nasa lam ding hinna lhung",
+   "Ahi ngai khat kipa",
+   "Lunzamthang dam thu mi",
+   "Vah tai nasa lou pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 154",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Eiho sung a deng",
+  "Khovel mun jing jong pa kom Jesu pa"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is F. s."
+}

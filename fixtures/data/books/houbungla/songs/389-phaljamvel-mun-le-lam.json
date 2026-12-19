@@ -1,0 +1,41 @@
+{
+ "id": "t0389",
+ "work": {
+  "title": "PHALJAMVEL MUN LE LAM"
+ },
+ "language": "thadou",
+ "title": "PHALJAMVEL MUN LE LAM",
+ "firstLine": "Phaljamvel mun le lam thei",
+ "verses": [
+  [
+   "Phaljamvel mun le lam thei",
+   "Sem vang in chang sung ka hallelujah jong",
+   "Lhagao nasa pa ka hi vah nang",
+   "Jing lam khovel hinna a"
+  ],
+  [
+   "Sem jing itna Jesu lhagao",
+   "Sem chate hallelujah lhah sung thu",
+   "Liennemjam hi jesu pan le",
+   "Vai pakai tai pen gam Jesu kom ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 389",
+ "proofread": 0,
+ "status": "active",
+ "key": "Bb",
+ "chords": [
+  [
+   "[Em]Phaljamvel mun le [Bb]lam thei",
+   "[Bb]Sem vang in chang sung ka hallelujah jong",
+   "[Bb]Lhagao nasa pa ka hi vah nang",
+   "[D7]Jing lam [G]khovel hinna a"
+  ],
+  [
+   "[Am]Sem jing itna [D7]Jesu lhagao",
+   "[F]Sem chate hallelujah lhah [C]sung thu",
+   "[D7]Liennemjam hi jesu [C]pan le",
+   "[Em]Vai pakai tai pen gam Jesu [D]kom ding"
+  ]
+ ]
+}

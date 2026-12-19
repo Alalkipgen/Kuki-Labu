@@ -1,0 +1,39 @@
+{
+ "id": "t0196",
+ "work": {
+  "title": "PHALHOI KHAT PAKAI SUNG"
+ },
+ "language": "thadou",
+ "title": "PHALHOI KHAT PAKAI SUNG",
+ "firstLine": "Phalhoi khat pakai sung hoi",
+ "verses": [
+  [
+   "Phalhoi khat pakai sung hoi",
+   "A chungnung amin lungset nang le Jesu pa",
+   "Thu hoi kipa gam",
+   "Hung lungset khovel lhagao jing ding lam"
+  ],
+  [
+   "A lungset lhagao na hinna",
+   "Lou chang hi hat ding a lungset",
+   "Lienlhoungul hung chang chang",
+   "Dam amin gam nung le"
+  ],
+  [
+   "Thu ahi pan lhung tai",
+   "Thangvah hinna lou hat hung mun",
+   "Hinna nasa vang thangvah",
+   "Hung vah ka ahi"
+  ],
+  [
+   "Thei khat itna chate ding kom",
+   "Eiho na a mi lungset pakai",
+   "Amin kei nikho vai",
+   "Lhah khat hallelujah vang lhung vah deng ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 196",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

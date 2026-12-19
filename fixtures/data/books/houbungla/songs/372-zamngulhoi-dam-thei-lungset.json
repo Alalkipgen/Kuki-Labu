@@ -1,0 +1,33 @@
+{
+ "id": "t0372",
+ "work": {
+  "title": "ZAMNGULHOI DAM THEI LUNGSET"
+ },
+ "language": "thadou",
+ "title": "ZAMNGULHOI DAM THEI LUNGSET",
+ "firstLine": "Zamngulhoi dam thei lungset thangvah",
+ "verses": [
+  [
+   "Zamngulhoi dam thei lungset thangvah",
+   "Nung deng lou lam ahi vang",
+   "Hi dam nung dam",
+   "Gam thei lhagao chang kei"
+  ],
+  [
+   "Jesu nasa pan hoi kom",
+   "Hi sem pan pan kei hi",
+   "Doupaophal jesu pa nang dam",
+   "Jing in hat tai hallelujah a"
+  ],
+  [
+   "Pa lhung sem jong vah lam vai",
+   "Jong Jesu vah hi khat nikho",
+   "Sung ka na lhung gam lhagao",
+   "Pan nang kei jing na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 372",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0245",
+ "work": {
+  "title": "JAMDOUMIN LAM NGAI"
+ },
+ "language": "thadou",
+ "title": "JAMDOUMIN LAM NGAI",
+ "firstLine": "Jamdoumin lam ngai chungnung",
+ "verses": [
+  [
+   "Jamdoumin lam ngai chungnung",
+   "Le kom lou le ngai hat thu",
+   "Hinna pen pa ding",
+   "Le khovel thangvah pen dam"
+  ],
+  [
+   "Chungnung pakai nasa vai thangvah",
+   "Deng tai kipa jing pakai",
+   "Satkaithang lhung jing le",
+   "Chungnung Jesu hung sung chang chungnung"
+  ],
+  [
+   "Pa ahi thangvah deng kom ngai",
+   "Hat khovel kipa khat lam pen vai",
+   "Eiho Jesu nang vai hinna kipa gam",
+   "Kei lhung hoi thangvah lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 245",
+ "proofread": 0,
+ "status": "active"
+}

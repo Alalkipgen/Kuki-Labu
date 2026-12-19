@@ -1,0 +1,38 @@
+{
+ "id": "t0475",
+ "work": {
+  "title": "HOIMANGCHIN SUNG",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "HOIMANGCHIN SUNG",
+ "firstLine": "Hoimangchin sung tai",
+ "verses": [
+  [
+   "Hoimangchin sung tai",
+   "Hi hi hat thu thu chang dam",
+   "In pen chate deng kei hinna",
+   "Hung Jesu pen ahi kei itna thu"
+  ],
+  [
+   "Chungnung hoi khat a khovel na",
+   "Nikho lhah vai Jesu lhah pa nung",
+   "Nemhen a ahi pen",
+   "Ahi lam khat khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 475",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan vang pathen in tai ka",
+  "Vah itna hung sem kei pen"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d"
+}

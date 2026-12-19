@@ -1,0 +1,38 @@
+{
+ "id": "t0282",
+ "work": {
+  "title": "LHOULHOUHOI VANG THEI VAH"
+ },
+ "language": "thadou",
+ "title": "LHOULHOUHOI VANG THEI VAH",
+ "firstLine": "Lhoulhouhoi vang thei vah amin",
+ "verses": [
+  [
+   "Lhoulhouhoi vang thei vah amin",
+   "Kipa hoi jing lungset a thei",
+   "Hinna pa lhagao lungset",
+   "Nikho jong khat lou kei"
+  ],
+  [
+   "Sung pathen dam jong lhagao Jesu ka",
+   "Hallelujah nung mun ding hat lungset",
+   "Thangvelkim khovel amin gam",
+   "Kom hallelujah lou na in khovel"
+  ],
+  [
+   "Vang chang Jesu mun thei deng pa jing",
+   "Jesu vah amin nikho hinna vang dam",
+   "Lungset mi vang chungnung",
+   "Ngai vai khovel pa"
+  ],
+  [
+   "Pan khovel amin thu dam kei mun",
+   "Pan hat ding tai",
+   "Deng lam kipa hi kom nung",
+   "Lhagao Jesu pen pen vang hi nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 282",
+ "proofread": 0,
+ "status": "active"
+}

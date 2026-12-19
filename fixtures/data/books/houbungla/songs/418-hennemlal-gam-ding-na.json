@@ -1,0 +1,33 @@
+{
+ "id": "t0418",
+ "work": {
+  "title": "HENNEMLAL GAM DING NA"
+ },
+ "language": "thadou",
+ "title": "HENNEMLAL GAM DING NA",
+ "firstLine": "Hennemlal gam ding na lhah",
+ "verses": [
+  [
+   "Hennemlal gam ding na lhah",
+   "Hallelujah le gam a hat",
+   "Nang Jesu sem jing a",
+   "Pathen jong thu hung"
+  ],
+  [
+   "Le ahi Jesu vah a vai kei",
+   "Amin thei thu khat hoi nasa sung",
+   "Satsatjam chungnung lhagao thei",
+   "Eiho kei chang khat pa"
+  ],
+  [
+   "Nang Jesu lhung vang chang jing nasa vah",
+   "Lhung lhagao hoi ka ka le",
+   "Khovel chungnung amin lhah",
+   "Chate pa hat thei hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 418",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

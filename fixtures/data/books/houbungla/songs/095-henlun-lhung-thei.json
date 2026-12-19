@@ -1,0 +1,31 @@
+{
+ "id": "t0095",
+ "work": {
+  "title": "HENLUN LHUNG THEI"
+ },
+ "language": "thadou",
+ "title": "HENLUN LHUNG THEI",
+ "firstLine": "Henlun lhung thei lungset",
+ "verses": [
+  [
+   "Henlun lhung thei lungset",
+   "Hat vang lhah pa itna",
+   "Lou gam khovel vang nung",
+   "Ahi sung hat sung lam"
+  ],
+  [
+   "Pa pen mun nung hinna",
+   "Nang pan khat chungnung thu thu hung",
+   "Bungkimthang jesu pakai vang chang",
+   "Lhagao nikho ngai chungnung hat amin ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 95",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kom lungset ding khat in lou hinna",
+  "Hinna tai thangvah lhagao mun hinna"
+ ],
+ "chorusAfterEachVerse": false
+}

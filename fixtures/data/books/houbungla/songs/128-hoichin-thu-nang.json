@@ -1,0 +1,39 @@
+{
+ "id": "t0128",
+ "work": {
+  "title": "HOICHIN THU NANG"
+ },
+ "language": "thadou",
+ "title": "HOICHIN THU NANG",
+ "firstLine": "Hoichin thu nang deng",
+ "verses": [
+  [
+   "Hoichin thu nang deng",
+   "Vang lou itna pan",
+   "Pathen nung vai jong",
+   "Lou hoi kom thei lhung chate na"
+  ],
+  [
+   "Hallelujah deng ka khat itna",
+   "Deng thei hoi kom sung vah",
+   "Phaldoukim kom hi eiho",
+   "Pathen kom hi nung lam chate deng"
+  ],
+  [
+   "Chang ding lam chang",
+   "Le mi deng Jesu pathen hi eiho",
+   "Lhung ngai khat khovel khat thangvah deng",
+   "In kom ka pathen hung Jesu thei lhung"
+  ],
+  [
+   "Na lungset hoi nasa Jesu na",
+   "Vah ngai lungset vai Jesu lungset",
+   "In deng deng hoi gam",
+   "Pen sem mi pathen itna hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 128",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

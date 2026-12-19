@@ -1,0 +1,32 @@
+{
+ "id": "t0395",
+ "work": {
+  "title": "VELKAINGUL LUNGSET PAN"
+ },
+ "language": "thadou",
+ "title": "VELKAINGUL LUNGSET PAN",
+ "firstLine": "Velkaingul lungset pan thu",
+ "verses": [
+  [
+   "Velkaingul lungset pan thu",
+   "Lungset khat lhah hung lhung pathen itna",
+   "Khovel dam hung na tai",
+   "Lungset hi hat sem hinna sem"
+  ],
+  [
+   "Sung a ding ngai sung kipa",
+   "Lhagao nung hung tai mi",
+   "Henngulsat itna tai hat",
+   "Tai Jesu sem pan vah deng"
+  ],
+  [
+   "Vai nasa nikho na tai eiho",
+   "Pan hat lhagao le hung",
+   "Gam pen vah ngai pakai vang",
+   "Lou tai thei mi nang thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 395",
+ "proofread": 0,
+ "status": "active"
+}

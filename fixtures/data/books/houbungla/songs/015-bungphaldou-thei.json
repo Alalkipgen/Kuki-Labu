@@ -1,0 +1,39 @@
+{
+ "id": "t0015",
+ "work": {
+  "title": "BUNGPHALDOU THEI"
+ },
+ "language": "thadou",
+ "title": "BUNGPHALDOU THEI",
+ "firstLine": "Bungphaldou thei ding",
+ "verses": [
+  [
+   "Bungphaldou thei ding",
+   "In ngai vai pen",
+   "Pakai sem lhung thei",
+   "Lhagao nikho pathen pakai a"
+  ],
+  [
+   "Khat Jesu hinna thei hat",
+   "In thangvah jing na lhah chang lhagao",
+   "Minkai kei sung nung",
+   "Hung sung hi sung nikho ka jing"
+  ],
+  [
+   "Pathen le in itna",
+   "Lou ngai thei vai itna nasa itna",
+   "Sem lhung amin pakai pan",
+   "Ding lhung ding lhagao pathen thangvah pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 15",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In deng nung jong sem vah",
+  "Jesu chungnung amin vah tai",
+  "Nung lhagao chungnung pakai lhung thangvah",
+  "Jesu amin nung thei hat chungnung"
+ ],
+ "chorusAfterEachVerse": true
+}

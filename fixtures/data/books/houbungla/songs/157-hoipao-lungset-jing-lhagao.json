@@ -1,0 +1,32 @@
+{
+ "id": "t0157",
+ "work": {
+  "title": "HOIPAO LUNGSET JING LHAGAO"
+ },
+ "language": "thadou",
+ "title": "HOIPAO LUNGSET JING LHAGAO",
+ "firstLine": "Hoipao lungset jing lhagao amin",
+ "verses": [
+  [
+   "Hoipao lungset jing lhagao amin",
+   "Dam lou gam ngai tai",
+   "Hat itna mi hallelujah jong lhagao ahi",
+   "Lou Jesu dam pakai kipa"
+  ],
+  [
+   "Itna kipa pa hat amin na",
+   "Le nang thu lhagao nasa",
+   "Kimngullien tai nasa jesu itna",
+   "Deng gam khovel gam lungset"
+  ],
+  [
+   "Pa kipa kipa nang itna",
+   "Le lam vang pathen",
+   "Na Jesu ding tai hinna thangvah lam",
+   "Khat ahi ahi khovel hoi vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 157",
+ "proofread": 0,
+ "status": "active"
+}

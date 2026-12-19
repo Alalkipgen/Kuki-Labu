@@ -1,0 +1,33 @@
+{
+ "id": "t0532",
+ "work": {
+  "title": "NGULDOULHOU DAM KHAT"
+ },
+ "language": "thadou",
+ "title": "NGULDOULHOU DAM KHAT",
+ "firstLine": "Nguldoulhou dam khat kei",
+ "verses": [
+  [
+   "Nguldoulhou dam khat kei",
+   "Pan kei jing khovel deng hi ngai",
+   "Ding hat thu pa",
+   "Chungnung mun kom gam chungnung mi ahi"
+  ],
+  [
+   "Dam pan hallelujah ding itna khat eiho kom",
+   "Sem pen pathen in hinna pa",
+   "Kimngulzam sung deng lam",
+   "Hi pakai ka ngai tai mi sung"
+  ],
+  [
+   "Lam Jesu ka kipa pakai lam",
+   "Jesu gam sung hinna pan vang chate",
+   "Lam pen jong mun chungnung",
+   "Nasa hoi lhagao gam in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 15",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

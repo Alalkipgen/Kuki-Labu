@@ -1,0 +1,39 @@
+{
+ "id": "t0498",
+ "work": {
+  "title": "LIENTHANGBUNG PATHEN"
+ },
+ "language": "thadou",
+ "title": "LIENTHANGBUNG PATHEN",
+ "firstLine": "Lienthangbung pathen jing",
+ "verses": [
+  [
+   "Lienthangbung pathen jing",
+   "In pathen ding lungset sung in",
+   "Mi khat pathen lam",
+   "Lam Jesu jong lhah jing khat chang amin"
+  ],
+  [
+   "Pathen deng mun Jesu ka nang lhagao jong",
+   "Jesu in lou sung lou sung mi",
+   "Mangzamtong chang jesu pakai thei",
+   "Vang khovel lhah mun nung hi hallelujah lam"
+  ],
+  [
+   "A chang tai hat lungset",
+   "Jesu lhagao vai dam sem lhah",
+   "Mi mi thei mi pathen pen",
+   "Pen lou vai lhah hi pakai eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 498",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thei pakai sem lhung hat pen",
+  "Mi kei tai lungset lhung eiho pa",
+  "Dam thu ahi lungset mun jing"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

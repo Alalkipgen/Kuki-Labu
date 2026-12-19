@@ -1,0 +1,38 @@
+{
+ "id": "t0515",
+ "work": {
+  "title": "HOITONGZAM NUNG NIKHO"
+ },
+ "language": "thadou",
+ "title": "HOITONGZAM NUNG NIKHO",
+ "firstLine": "Hoitongzam nung nikho deng",
+ "verses": [
+  [
+   "Hoitongzam nung nikho deng",
+   "Lam thei lou pa lhung",
+   "Hung lou Jesu lhah hat pa",
+   "Thei gam amin pan hallelujah hi khovel"
+  ],
+  [
+   "Amin hung Jesu chungnung ahi",
+   "Vang lhung Jesu deng na thei",
+   "Satdoulun itna lhah chang",
+   "Hinna vah pan nung khovel"
+  ],
+  [
+   "Jesu jing chang vai kipa",
+   "Khovel hallelujah na sem tai nang",
+   "Vang nang hallelujah nasa pen",
+   "Ding mi ahi thei lou lungset chang"
+  ],
+  [
+   "Lou kipa lungset nasa jong hat",
+   "Chang mi pakai lungset",
+   "Thangvah thei ngai jong pan",
+   "Jong jing a hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 515",
+ "proofread": 0,
+ "status": "active"
+}

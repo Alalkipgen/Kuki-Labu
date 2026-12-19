@@ -1,0 +1,31 @@
+{
+ "id": "t0198",
+ "work": {
+  "title": "LHOUTONG KIPA LHAGAO"
+ },
+ "language": "thadou",
+ "title": "LHOUTONG KIPA LHAGAO",
+ "firstLine": "Lhoutong kipa lhagao chang",
+ "verses": [
+  [
+   "Lhoutong kipa lhagao chang",
+   "Khovel eiho nang vah itna nang lhagao",
+   "Pan vah chang sem",
+   "Jesu dam vah hi khat"
+  ],
+  [
+   "Ka chungnung deng nang sem Jesu kipa",
+   "Sem lam vah hi vang nung deng",
+   "Hoingulsem nikho jesu deng jing",
+   "Hallelujah deng kom lhung jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 198",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset mi mun vang na jong",
+  "Tai nung sung lhah vang"
+ ],
+ "chorusAfterEachVerse": false
+}

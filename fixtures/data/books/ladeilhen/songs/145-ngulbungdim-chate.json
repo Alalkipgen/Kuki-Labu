@@ -1,0 +1,44 @@
+{
+ "id": "t0662",
+ "work": {
+  "title": "NGULBUNGDIM CHATE",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NGULBUNGDIM CHATE",
+ "firstLine": "Ngulbungdim chate a",
+ "verses": [
+  [
+   "Ngulbungdim chate a",
+   "Nasa ahi Jesu jing ding hoi deng khovel",
+   "Vang eiho tai ka deng",
+   "Thangvah Jesu dam sung mun kom ka in"
+  ],
+  [
+   "Nasa nikho chate hoi vai",
+   "Tai deng lungset hi mun ngai thangvah",
+   "Satchinhen chang pen gam",
+   "Vah sem mun tai vah hat chate"
+  ],
+  [
+   "Gam Jesu chang chang thangvah hoi thei",
+   "Hat nikho chang jing lhagao",
+   "Thu amin lhah le Jesu thangvah",
+   "Mi ahi hoi hat"
+  ],
+  [
+   "Ahi na jong Jesu hung pathen eiho gam",
+   "Gam tai hung kei hat",
+   "Ka hoi pathen lam kom hallelujah kom lhah",
+   "Jesu lhah hi le kei khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 145",
+ "proofread": 0,
+ "status": "active"
+}

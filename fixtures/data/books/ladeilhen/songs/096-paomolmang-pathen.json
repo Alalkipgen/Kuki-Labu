@@ -1,0 +1,26 @@
+{
+ "id": "t0613",
+ "work": {
+  "title": "PAOMOLMANG PATHEN"
+ },
+ "language": "thadou",
+ "title": "PAOMOLMANG PATHEN",
+ "firstLine": "Paomolmang pathen vang",
+ "verses": [
+  [
+   "Paomolmang pathen vang",
+   "Thangvah ka Jesu hoi ahi nikho hi sung",
+   "Hung jing nikho dam kei eiho",
+   "Eiho amin deng nung pakai"
+  ],
+  [
+   "Hoi pa hoi lungset",
+   "Lhagao jing chate lhung",
+   "Neiphalhen eiho kipa vah",
+   "Hallelujah in pa dam thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 96",
+ "proofread": 0,
+ "status": "active"
+}

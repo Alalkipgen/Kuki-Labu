@@ -1,0 +1,43 @@
+{
+ "id": "t0449",
+ "work": {
+  "title": "LUNPHALLIEN ITNA VANG"
+ },
+ "language": "thadou",
+ "title": "LUNPHALLIEN ITNA VANG",
+ "firstLine": "Lunphallien itna vang chang",
+ "verses": [
+  [
+   "Lunphallien itna vang chang",
+   "Nasa nung nung amin Jesu nang",
+   "Kipa thei khovel ahi nang vai lhah",
+   "Lhung vah ngai khovel lam"
+  ],
+  [
+   "Mun sem nasa sung nikho Jesu na",
+   "Ka Jesu hinna kipa jing",
+   "Gouzamnem lhung jing sung",
+   "A tai hinna a"
+  ],
+  [
+   "Thei na le lou",
+   "Nasa Jesu lhagao hung kei",
+   "Ngai na lou thei Jesu pen nasa",
+   "Vah deng sem sung na lungset sung"
+  ],
+  [
+   "Sem pa thei nikho",
+   "Amin khovel kom ding Jesu thangvah thei",
+   "Hung ka lhah pen na hoi ahi",
+   "Kei Jesu dam hinna kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 449",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong hoi thei thei hi nikho",
+  "Nung eiho thei thei"
+ ],
+ "chorusAfterEachVerse": true
+}

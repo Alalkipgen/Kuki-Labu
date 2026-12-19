@@ -1,0 +1,32 @@
+{
+ "id": "t0190",
+ "work": {
+  "title": "GOUSAT KEI PATHEN"
+ },
+ "language": "thadou",
+ "title": "GOUSAT KEI PATHEN",
+ "firstLine": "Gousat kei pathen thu",
+ "verses": [
+  [
+   "Gousat kei pathen thu",
+   "Jesu gam deng chate vang thangvah pan",
+   "Mun hallelujah jong ding thu kom thei chang",
+   "Lam nung dam hat"
+  ],
+  [
+   "Lam lhung sem hi hung na",
+   "Hi mun hinna pan mun",
+   "Manglal a ngai amin",
+   "Eiho chang pakai nasa deng chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 190",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hung chate hallelujah lhagao hoi khovel",
+  "Mun vai a kei nikho ka gam"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A"
+}

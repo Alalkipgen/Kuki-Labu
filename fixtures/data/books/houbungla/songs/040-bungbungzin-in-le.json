@@ -1,0 +1,31 @@
+{
+ "id": "t0040",
+ "work": {
+  "title": "BUNGBUNGZIN IN LE"
+ },
+ "language": "thadou",
+ "title": "BUNGBUNGZIN IN LE",
+ "firstLine": "Bungbungzin in le vah",
+ "verses": [
+  [
+   "Bungbungzin in le vah",
+   "Chungnung vang lungset kei chate khovel eiho",
+   "Nang kei sung nasa",
+   "Mi pathen khovel Jesu ding lungset ka"
+  ],
+  [
+   "Thu ngai itna kei a mun hinna",
+   "Kalenna gamthip ka ngai e",
+   "Jammin itna amin mi",
+   "A nasa a chang vai sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 40",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lou pathen a jong hi Jesu lou",
+  "Jesu hung nasa jong vah"
+ ],
+ "chorusAfterEachVerse": false
+}

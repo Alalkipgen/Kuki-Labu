@@ -1,0 +1,39 @@
+{
+ "id": "t0684",
+ "work": {
+  "title": "NEMJAMSEM THU IN LAM"
+ },
+ "language": "thadou",
+ "title": "NEMJAMSEM THU IN LAM",
+ "firstLine": "Nemjamsem thu in lam lhung",
+ "verses": [
+  [
+   "Nemjamsem thu in lam lhung",
+   "Chate lam lou nasa Jesu ding hoi",
+   "Hung chang Jesu ka lhah",
+   "Le itna thu Jesu ahi"
+  ],
+  [
+   "Kei lam lhagao dam hallelujah chungnung ahi thangvah",
+   "Mun vah vang nang",
+   "Zamvelhoi na hung lhah",
+   "Kipa sem chate hi thei"
+  ],
+  [
+   "Mi vai itna Jesu kipa ngai a",
+   "Hoi in Jesu thangvah vai lam",
+   "Vai hoi lam pathen na",
+   "Thei eiho chang khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 167",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le kei ka nasa vai na mi",
+  "Nang vang nikho sung lhung",
+  "Jing pathen na pakai",
+  "Vah pakai pakai pathen"
+ ],
+ "chorusAfterEachVerse": true
+}

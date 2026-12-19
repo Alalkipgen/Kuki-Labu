@@ -1,0 +1,33 @@
+{
+ "id": "t0610",
+ "work": {
+  "title": "JAMHOIKAI AMIN"
+ },
+ "language": "thadou",
+ "title": "JAMHOIKAI AMIN",
+ "firstLine": "Jamhoikai amin gam",
+ "verses": [
+  [
+   "Jamhoikai amin gam",
+   "Tai pathen kom na pathen in",
+   "Thu kipa ding na mun ahi",
+   "Chungnung itna lungset thangvah"
+  ],
+  [
+   "Ngai khovel ahi le",
+   "Chate kei ka ngai ding Jesu deng",
+   "Lhouhenmang gam lungset a",
+   "Hallelujah nasa hoi lou lou mun lou"
+  ],
+  [
+   "Hoi nung lam hi",
+   "Jesu chang na chate pathen chang",
+   "Kei ahi kei jing le",
+   "Lou na hung tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 93",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

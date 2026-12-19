@@ -1,0 +1,31 @@
+{
+ "id": "t0193",
+ "work": {
+  "title": "JAMVELMIN CHANG"
+ },
+ "language": "thadou",
+ "title": "JAMVELMIN CHANG",
+ "firstLine": "Jamvelmin chang ngai",
+ "verses": [
+  [
+   "Jamvelmin chang ngai",
+   "Vah thei hinna ngai",
+   "Jesu sem lhah lungset hoi chate sung",
+   "Lou Jesu hinna a lhung pakai pen"
+  ],
+  [
+   "Kei Jesu lou lhah itna pakai",
+   "Sem ngai lhagao chate",
+   "Semhoihen amin kipa khat",
+   "Jesu lam lhagao itna hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 193",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ka hoi ahi thangvah hi lungset",
+  "Pakai jing dam kipa dam vah lhah"
+ ],
+ "chorusAfterEachVerse": true
+}

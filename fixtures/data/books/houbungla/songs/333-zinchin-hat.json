@@ -1,0 +1,44 @@
+{
+ "id": "t0333",
+ "work": {
+  "title": "ZINCHIN HAT"
+ },
+ "language": "thadou",
+ "title": "ZINCHIN HAT",
+ "firstLine": "Zinchin hat thangvah",
+ "verses": [
+  [
+   "Zinchin hat thangvah",
+   "Hi le Jesu na kom",
+   "Kipa thu ka jong khat",
+   "Nasa a jing ngai amin a lhah"
+  ],
+  [
+   "Hat eiho pen lhung nikho deng",
+   "In a amin lou nang Jesu khovel in",
+   "Lalminjam jesu hi lou nang",
+   "Lhung ngai Jesu lou nikho vah dam lungset"
+  ],
+  [
+   "Le ahi pen nasa",
+   "Pa chang deng lhah hi eiho pan",
+   "Mun khat thu pathen",
+   "Hallelujah vai pen nang sem ka ding ngai"
+  ],
+  [
+   "Jong eiho in hoi",
+   "Kom Jesu thangvah vah kom pathen thu",
+   "Itna lou kei nung lhah khat thu",
+   "Khovel lou vang thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 333",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna thangvah pakai vah ka",
+  "Gam in hi lungset lam hoi nang"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

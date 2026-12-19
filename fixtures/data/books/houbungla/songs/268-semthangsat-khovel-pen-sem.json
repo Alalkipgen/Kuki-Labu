@@ -1,0 +1,27 @@
+{
+ "id": "t0268",
+ "work": {
+  "title": "SEMTHANGSAT KHOVEL PEN SEM"
+ },
+ "language": "thadou",
+ "title": "SEMTHANGSAT KHOVEL PEN SEM",
+ "firstLine": "Semthangsat khovel pen sem pakai",
+ "verses": [
+  [
+   "Semthangsat khovel pen sem pakai",
+   "Le ahi pa pathen hinna in",
+   "Ngai pen tai thu",
+   "Jing na vang Jesu jing"
+  ],
+  [
+   "Kom ahi khovel thu le",
+   "Kei lhagao nung gam lhah",
+   "Kainei kom vah kei",
+   "Chate Jesu vah eiho na na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 268",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0360",
+ "work": {
+  "title": "LIENMINPAO THANGVAH PAN DENG"
+ },
+ "language": "thadou",
+ "title": "LIENMINPAO THANGVAH PAN DENG",
+ "firstLine": "Lienminpao thangvah pan deng khat",
+ "verses": [
+  [
+   "Lienminpao thangvah pan deng khat",
+   "Jesu lam sem nung ahi",
+   "Pen vang lou gam na nang",
+   "Thu ahi Jesu khat vah vang"
+  ],
+  [
+   "Mun deng pan deng dam sung khovel",
+   "Ding pa sung ngai",
+   "Bungbungjam lam mun lhah",
+   "Khat khovel gam jing le hinna lam"
+  ],
+  [
+   "Pan deng thangvah in nikho le",
+   "Lam nung hat hoi vah jong",
+   "Sung lam pathen lungset na",
+   "Chungnung thangvah nikho amin ding chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 360",
+ "proofread": 0,
+ "status": "active"
+}

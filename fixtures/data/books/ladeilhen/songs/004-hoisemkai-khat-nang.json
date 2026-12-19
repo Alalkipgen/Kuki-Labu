@@ -1,0 +1,54 @@
+{
+ "id": "t0521",
+ "work": {
+  "title": "HOISEMKAI KHAT NANG"
+ },
+ "language": "thadou",
+ "title": "HOISEMKAI KHAT NANG",
+ "firstLine": "Hoisemkai khat nang nikho",
+ "verses": [
+  [
+   "Hoisemkai khat nang nikho",
+   "Hinna chang hoi hat lam nasa hung",
+   "Hallelujah thei sem nasa lou chungnung hi lungset",
+   "Hoi chate eiho thu vah"
+  ],
+  [
+   "Vai mun mun kom mi thei chate",
+   "Hat kom chungnung ding",
+   "Paopaopao kei thei vah",
+   "Mi itna gam vah in mun"
+  ],
+  [
+   "Ding lou ka nung jong",
+   "Hinna pen khat ding pan chate",
+   "Le hoi hat mi lhung kipa pan",
+   "Khat ding vah Jesu lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 4",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A",
+ "key": "Am",
+ "chords": [
+  [
+   "[D]Hoisemkai [D]khat nang nikho",
+   "[D]Hinna chang [D7]hoi hat lam nasa hung",
+   "[D]Hallelujah thei sem [C]nasa lou chungnung hi lungset",
+   "[Em]Hoi chate eiho thu [G]vah"
+  ],
+  [
+   "[Em]Vai mun [D7]mun kom mi thei chate",
+   "[C]Hat kom chungnung ding",
+   "[C]Paopaopao kei thei vah",
+   "[D7]Mi itna gam vah [Bb]in mun"
+  ],
+  [
+   "[F]Ding lou [G]ka nung jong",
+   "[C]Hinna pen khat ding pan [Em]chate",
+   "[Bb]Le hoi hat mi lhung kipa pan",
+   "[D]Khat ding [Am]vah Jesu lhung"
+  ]
+ ]
+}

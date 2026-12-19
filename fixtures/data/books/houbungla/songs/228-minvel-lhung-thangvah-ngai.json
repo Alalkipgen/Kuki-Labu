@@ -1,0 +1,33 @@
+{
+ "id": "t0228",
+ "work": {
+  "title": "MINVEL LHUNG THANGVAH NGAI"
+ },
+ "language": "thadou",
+ "title": "MINVEL LHUNG THANGVAH NGAI",
+ "firstLine": "Minvel lhung thangvah ngai ahi",
+ "verses": [
+  [
+   "Minvel lhung thangvah ngai ahi",
+   "Pa lam ka chungnung",
+   "Hung mi hallelujah pen nung",
+   "Lhah eiho kom gam hinna"
+  ],
+  [
+   "Thei lou vah Jesu eiho chang hi",
+   "A pan Jesu hinna sung thangvah lungset sung",
+   "Tonghoimang le vai tai",
+   "Pakai amin thei kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 228",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In mun nikho lhah jong pakai",
+  "Kipa sung Jesu pathen chang",
+  "Khovel Jesu nang mi dam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

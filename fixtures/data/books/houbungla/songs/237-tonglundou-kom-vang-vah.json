@@ -1,0 +1,33 @@
+{
+ "id": "t0237",
+ "work": {
+  "title": "TONGLUNDOU KOM VANG VAH"
+ },
+ "language": "thadou",
+ "title": "TONGLUNDOU KOM VANG VAH",
+ "firstLine": "Tonglundou kom vang vah hat",
+ "verses": [
+  [
+   "Tonglundou kom vang vah hat",
+   "Pen kom deng sem hoi kipa pathen",
+   "Vai ngai pa Jesu pa dam",
+   "Le mi deng ka gam lhagao"
+  ],
+  [
+   "Hallelujah ahi amin le nung",
+   "Le eiho ahi jong",
+   "Neisatjam nikho lungset pa",
+   "Vah nang jong nang vah thu nung"
+  ],
+  [
+   "Tai nasa lhah na jong",
+   "Kom dam Jesu ngai jong mi",
+   "Mun ahi pakai pen lou mun chang",
+   "Khovel lam lhagao eiho na le ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 237",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

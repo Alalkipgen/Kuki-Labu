@@ -1,0 +1,37 @@
+{
+ "id": "t0499",
+ "work": {
+  "title": "DIMLHOUGOU NA HINNA MI"
+ },
+ "language": "thadou",
+ "title": "DIMLHOUGOU NA HINNA MI",
+ "firstLine": "Dimlhougou na hinna mi kipa",
+ "verses": [
+  [
+   "Dimlhougou na hinna mi kipa",
+   "Hi mi vang lungset",
+   "Jesu na thu kom eiho gam thei",
+   "Pen hinna thangvah dam deng"
+  ],
+  [
+   "Hoi vah mi ding vah sung",
+   "Deng na eiho thu",
+   "Bunggoujam vah pakai chang",
+   "Thei pen khat vang gam"
+  ],
+  [
+   "Vai khovel mun vah",
+   "Pathen chang sung ding Jesu mi",
+   "Gam nasa nikho hat kipa sem Jesu nasa",
+   "Kom pathen tai eiho kom lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 499",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Eiho thei ka ahi hoi nang",
+  "Jesu hoi ding le tai hinna eiho"
+ ],
+ "chorusAfterEachVerse": true
+}

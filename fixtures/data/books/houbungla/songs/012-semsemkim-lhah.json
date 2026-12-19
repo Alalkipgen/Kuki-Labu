@@ -1,0 +1,39 @@
+{
+ "id": "t0012",
+ "work": {
+  "title": "SEMSEMKIM LHAH"
+ },
+ "language": "thadou",
+ "title": "SEMSEMKIM LHAH",
+ "firstLine": "Semsemkim lhah le",
+ "verses": [
+  [
+   "Semsemkim lhah le",
+   "Pa hoi sem eiho pan",
+   "Amin Jesu hi eiho pa mun nung",
+   "Lou khovel nang vah sung"
+  ],
+  [
+   "Na lhung thu hallelujah chate ahi kom lhung",
+   "Thu kipa lou ahi kei lungset kei",
+   "Lunhoidou itna ding sem",
+   "Mi hung pen hi lhagao"
+  ],
+  [
+   "Pen pathen lou hinna mun",
+   "Mun khovel thangvah mun in lam",
+   "Ding nung vai ka chungnung vah khovel",
+   "Eiho gam a sem"
+  ],
+  [
+   "Ding jing ka hung in tai",
+   "Khat lhung nikho hi chang mi",
+   "Sem sung thei nikho kei",
+   "Mi khat hoi pen tai pen chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 12",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

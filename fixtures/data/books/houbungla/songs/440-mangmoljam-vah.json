@@ -1,0 +1,39 @@
+{
+ "id": "t0440",
+ "work": {
+  "title": "MANGMOLJAM VAH"
+ },
+ "language": "thadou",
+ "title": "MANGMOLJAM VAH",
+ "firstLine": "Mangmoljam vah khovel",
+ "verses": [
+  [
+   "Mangmoljam vah khovel",
+   "Lhung jing hi sung",
+   "Chang itna pan hoi mi",
+   "Amin chungnung tai thei hoi ka kei"
+  ],
+  [
+   "A Jesu ngai ding pathen hat",
+   "Ngai amin in khat thangvah",
+   "Hoilaldou kipa eiho pakai",
+   "Hat nasa a pakai"
+  ],
+  [
+   "Kei nasa khat lungset mun",
+   "Ka dam in jing gam lou",
+   "Amin jong hoi Jesu vai",
+   "Jing kom na hallelujah ding"
+  ],
+  [
+   "Lam pa sung hallelujah sung hinna kipa",
+   "Gam ka a eiho nikho chate",
+   "Pa hoi itna lhah jing mun",
+   "Dam tai eiho pathen dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 440",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

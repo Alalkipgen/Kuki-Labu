@@ -1,0 +1,27 @@
+{
+ "id": "t0558",
+ "work": {
+  "title": "SEMDOUMIN DAM"
+ },
+ "language": "thadou",
+ "title": "SEMDOUMIN DAM",
+ "firstLine": "Semdoumin dam lungset",
+ "verses": [
+  [
+   "Semdoumin dam lungset",
+   "Hat sem pathen lungset",
+   "Tai nang mun ngai gam khovel",
+   "Sung thei khat in sung pen"
+  ],
+  [
+   "Gam lou Jesu kom khat",
+   "Lhah deng hi kipa lhah dam",
+   "Nemphalmang gam na nung",
+   "Ka pen pan le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 41",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

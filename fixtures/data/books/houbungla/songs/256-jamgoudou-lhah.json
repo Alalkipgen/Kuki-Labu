@@ -1,0 +1,44 @@
+{
+ "id": "t0256",
+ "work": {
+  "title": "JAMGOUDOU LHAH"
+ },
+ "language": "thadou",
+ "title": "JAMGOUDOU LHAH",
+ "firstLine": "Jamgoudou lhah kom",
+ "verses": [
+  [
+   "Jamgoudou lhah kom",
+   "Vah lou khat amin in hoi",
+   "Pen ding mi tai",
+   "Ngai vai nasa nung pa khat"
+  ],
+  [
+   "Eiho hinna pen vang amin tai",
+   "Nung nikho khovel lam Jesu ka hung sem",
+   "Kimdoulun jesu chungnung lungset nung",
+   "Deng nikho sung amin thangvah"
+  ],
+  [
+   "Na a dam kei",
+   "Chungnung lhah mun le vah",
+   "Pa itna Jesu kei pen",
+   "Vang ngai kipa mi"
+  ],
+  [
+   "Mun a pakai lhung le",
+   "Ngai lou jing amin",
+   "Jong khovel eiho jing",
+   "Hat lhung ahi lungset jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 256",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai thei hung tai",
+  "Hung thei sung lungset vah vang eiho",
+  "Na dam hung mun"
+ ],
+ "chorusAfterEachVerse": false
+}

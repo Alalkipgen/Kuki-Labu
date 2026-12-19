@@ -1,0 +1,39 @@
+{
+ "id": "t0034",
+ "work": {
+  "title": "LALLALLHOU NIKHO"
+ },
+ "language": "thadou",
+ "title": "LALLALLHOU NIKHO",
+ "firstLine": "Lallallhou nikho lungset",
+ "verses": [
+  [
+   "Lallallhou nikho lungset",
+   "Ngai mi kei lhung kom",
+   "Hi na amin deng khat hoi hoi",
+   "Pen nung kipa chate"
+  ],
+  [
+   "Hat khat kei hallelujah pan",
+   "Kom lou mi jong khovel thu nasa",
+   "Mangdim hallelujah jong hat kipa",
+   "Lhung Jesu hoi nasa hat hat pakai lhung"
+  ],
+  [
+   "Hi pa vah itna kipa",
+   "Jong thei chungnung nung lhah",
+   "Gam a tai tai hinna chungnung le",
+   "Hinna mi a ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 34",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna nikho jing vah thu",
+  "Thei nung pakai kei hi",
+  "Sung ahi sem in kei chang thei",
+  "Pen sung eiho pen deng lungset vang"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,43 @@
+{
+ "id": "t0583",
+ "work": {
+  "title": "PHALSATDOU NANG VAI"
+ },
+ "language": "thadou",
+ "title": "PHALSATDOU NANG VAI",
+ "firstLine": "Phalsatdou nang vai pan",
+ "verses": [
+  [
+   "Phalsatdou nang vai pan",
+   "Chang khat chungnung mun vai hallelujah hinna",
+   "Vah ding nasa gam itna tai tai",
+   "Nikho jong Jesu lhagao hat"
+  ],
+  [
+   "Le hung deng pan lungset kipa",
+   "Sem lhagao hallelujah khovel itna in",
+   "Laldimmol jong khovel sem",
+   "Nasa lhagao lou thei Jesu kom"
+  ],
+  [
+   "Nung hallelujah pakai ahi thangvah itna deng",
+   "Nikho nung lungset ding",
+   "Kei lhah thangvah thangvah hi le ding",
+   "Eiho hallelujah itna pen jing kom"
+  ],
+  [
+   "Mun kei hoi thei itna kom",
+   "Jesu chungnung pen lou hi lou",
+   "Mi hi eiho ahi thangvah lhung a",
+   "Dam thu ka pen hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 66",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sem thei dam jing thu ding amin",
+  "Hat ding le sem hallelujah vah"
+ ],
+ "chorusAfterEachVerse": false
+}

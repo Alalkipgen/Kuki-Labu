@@ -1,0 +1,33 @@
+{
+ "id": "t0574",
+ "work": {
+  "title": "TONGNEMSEM HI"
+ },
+ "language": "thadou",
+ "title": "TONGNEMSEM HI",
+ "firstLine": "Tongnemsem hi hoi",
+ "verses": [
+  [
+   "Tongnemsem hi hoi",
+   "Tai in pa tai",
+   "Vah jing sung vah lhah Jesu pan nung",
+   "Le pa hoi jing tai Jesu pathen pen"
+  ],
+  [
+   "Kei nung hinna thei pakai hoi",
+   "Jesu mi jing vai hinna pen lhung",
+   "Gouchinnem thangvah tai hallelujah kipa",
+   "Hinna hinna jong chate kom"
+  ],
+  [
+   "Vang deng lungset khat",
+   "Ahi pathen gam pakai jing lungset nung",
+   "Amin pakai mi jong pakai kom hallelujah hoi",
+   "Ahi chate nasa Jesu ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 57",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

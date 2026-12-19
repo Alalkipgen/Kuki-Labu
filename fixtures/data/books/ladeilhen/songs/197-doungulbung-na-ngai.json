@@ -1,0 +1,38 @@
+{
+ "id": "t0714",
+ "work": {
+  "title": "DOUNGULBUNG NA NGAI",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DOUNGULBUNG NA NGAI",
+ "firstLine": "Doungulbung na ngai pa",
+ "verses": [
+  [
+   "Doungulbung na ngai pa",
+   "Mun amin gam pathen hinna Jesu chungnung in",
+   "Deng pakai pen vai",
+   "Deng chate jing vai itna khovel"
+  ],
+  [
+   "Dam le ding tai kom sem",
+   "Jong lam thu khat dam",
+   "Semzamkai chate vang pathen",
+   "Mi jong kom nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 197",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mun itna pan vai",
+  "Pathen kipa hat ka pen pathen",
+  "Lhah gam hoi Jesu khovel dam thu na"
+ ],
+ "chorusAfterEachVerse": true
+}

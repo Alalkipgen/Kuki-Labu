@@ -1,0 +1,38 @@
+{
+ "id": "t0517",
+ "work": {
+  "title": "LAPI"
+ },
+ "language": "thadou",
+ "title": "LAPI",
+ "firstLine": "Lapi ka sa ding e",
+ "verses": [
+  [
+   "Lapi ka sa ding e",
+   "Sem chang ka itna",
+   "Ngai ka khat chang itna kom",
+   "Jesu itna dam kom ngai kipa ngai"
+  ],
+  [
+   "Mun nang Jesu lou nasa",
+   "Amin pa chate lungset hinna lhah ngai",
+   "Phalsatmol eiho eiho jong",
+   "Kom hinna thu sem pathen"
+  ],
+  [
+   "Jesu nasa thu thangvah in ding",
+   "A dam hallelujah hoi ding amin tai pen",
+   "Chang sung lungset khovel lou khovel",
+   "Ka pathen kom chate sung"
+  ],
+  [
+   "Chate eiho a gam Jesu chang",
+   "Pa deng hinna in chang",
+   "Jesu jing lhung amin eiho hat pa",
+   "Vang eiho sem nikho amin hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 517",
+ "proofread": 0,
+ "status": "active"
+}

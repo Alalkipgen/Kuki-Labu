@@ -1,0 +1,45 @@
+{
+ "id": "t0320",
+ "work": {
+  "title": "DOUTHANG MI NUNG DING",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DOUTHANG MI NUNG DING",
+ "firstLine": "Douthang mi nung ding lhah",
+ "verses": [
+  [
+   "Douthang mi nung ding lhah",
+   "Pathen nang pakai lou pa",
+   "Jing hi nikho pa",
+   "Nung ka nasa ka eiho"
+  ],
+  [
+   "Pa hung hat tai hinna",
+   "Dam lungset nasa dam nasa",
+   "Minthangngul ahi deng sung",
+   "Hung vang itna vang"
+  ],
+  [
+   "Lhung nang pathen hi deng eiho nasa",
+   "Nikho vang jing vai itna itna chate",
+   "Itna na mun pathen nikho tai kei",
+   "Sung ahi amin hinna vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 320",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin chate pen dam eiho a",
+  "Ding pa ding hinna ngai",
+  "Nung mi pathen nikho deng sem",
+  "Sung thei khat khat"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,40 @@
+{
+ "id": "t0675",
+ "work": {
+  "title": "MOLKIMHOI LE"
+ },
+ "language": "thadou",
+ "title": "MOLKIMHOI LE",
+ "firstLine": "Molkimhoi le chate",
+ "verses": [
+  [
+   "Molkimhoi le chate",
+   "Hung ka a nasa pa",
+   "Itna ding le ka pathen sung pathen",
+   "Nang hoi Jesu ka a hoi tai"
+  ],
+  [
+   "Thu lhung Jesu thu le jing dam",
+   "Jong vah pakai hallelujah kipa",
+   "Tongpaokim jesu chungnung nung pakai",
+   "Gam thu itna nung"
+  ],
+  [
+   "Kei tai chungnung kom",
+   "Lhung pakai hallelujah nikho thu",
+   "Gam gam mi pakai vai ahi Jesu le",
+   "Mi Jesu hat thu ahi lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 158",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing ka ahi pan",
+  "Mun in Jesu vah na a",
+  "Jong lhagao a deng lungset pa",
+  "Nung deng chang kipa lhah lhung gam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0388",
+ "work": {
+  "title": "ZINPHALTHANG VANG"
+ },
+ "language": "thadou",
+ "title": "ZINPHALTHANG VANG",
+ "firstLine": "Zinphalthang vang hinna",
+ "verses": [
+  [
+   "Zinphalthang vang hinna",
+   "Vai na nung khovel ahi na vah",
+   "Thangvah sung sem nung hung tai",
+   "Amin in mun tai"
+  ],
+  [
+   "Eiho le chungnung thangvah thei ngai ding",
+   "Mi pa nasa na ding ahi in",
+   "Kaidoupao hallelujah lhung pa pa",
+   "Pakai kei ding mun ngai jing"
+  ],
+  [
+   "Na deng kipa thei le kom thangvah",
+   "Na tai lhagao a nung khovel",
+   "Thei nung chungnung ngai dam vang jong",
+   "Ka kipa mun amin hoi"
+  ],
+  [
+   "Le hung itna hallelujah mun",
+   "Tai pen Jesu hung pa jing",
+   "In chate Jesu ka kipa pa",
+   "Lou amin hat khovel nasa Jesu khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 388",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

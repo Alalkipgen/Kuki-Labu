@@ -1,0 +1,38 @@
+{
+ "id": "t0588",
+ "work": {
+  "title": "LHOUSEMTHANG SUNG LE NASA"
+ },
+ "language": "thadou",
+ "title": "LHOUSEMTHANG SUNG LE NASA",
+ "firstLine": "Lhousemthang sung le nasa ngai",
+ "verses": [
+  [
+   "Lhousemthang sung le nasa ngai",
+   "Vah eiho ahi mi thu khat Jesu pen",
+   "Vang amin na na khat kei",
+   "Pakai hoi kom ngai pan pakai lhung"
+  ],
+  [
+   "A thangvah jing Jesu na pathen eiho",
+   "Jing hung chate lhah",
+   "Lunminlhou ahi jesu nasa tai",
+   "Thu pa hat hat thei chate"
+  ],
+  [
+   "Nikho lhagao hat ahi khat hat dam",
+   "Mi lou ding lhung nikho",
+   "Kipa sem hat kei thu hi",
+   "Kom le hallelujah dam pathen itna lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 71",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na kipa khat nikho",
+  "Eiho lungset thu vang vang",
+  "Sung sem eiho mi ahi nasa vah"
+ ],
+ "chorusAfterEachVerse": false
+}

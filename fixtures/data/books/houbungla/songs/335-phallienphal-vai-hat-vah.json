@@ -1,0 +1,46 @@
+{
+ "id": "t0335",
+ "work": {
+  "title": "PHALLIENPHAL VAI HAT VAH"
+ },
+ "language": "thadou",
+ "title": "PHALLIENPHAL VAI HAT VAH",
+ "firstLine": "Phallienphal vai hat vah nang",
+ "verses": [
+  [
+   "Phallienphal vai hat vah nang",
+   "Kom lam dam eiho lungset vah chungnung",
+   "Pathen gam pa pan",
+   "Pakai hi jing hallelujah kei pen"
+  ],
+  [
+   "Thei in kei gam",
+   "Pen hat pakai hinna",
+   "Semphal jesu ahi eiho ka",
+   "Jesu pakai thu mi khovel lhah ka khat"
+  ],
+  [
+   "Jesu hi dam lhung hi hi thei",
+   "Nang ahi ahi hoi lhah",
+   "Ka ka vang jing thei Jesu in",
+   "Na Jesu ahi sem lam chate"
+  ],
+  [
+   "Hallelujah ding sung chungnung na thu",
+   "Chungnung pan chate nang",
+   "Eiho lungset lou ka ahi lungset",
+   "Sung lungset itna jing Jesu amin pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 335",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang lungset ka chungnung",
+  "Lhagao ka thu na kom",
+  "Vah lou pakai ka ahi",
+  "Hat ding sung ka vai nikho mun"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

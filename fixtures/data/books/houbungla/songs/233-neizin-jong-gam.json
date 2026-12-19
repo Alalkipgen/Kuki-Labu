@@ -1,0 +1,26 @@
+{
+ "id": "t0233",
+ "work": {
+  "title": "NEIZIN JONG GAM"
+ },
+ "language": "thadou",
+ "title": "NEIZIN JONG GAM",
+ "firstLine": "Neizin jong gam ahi",
+ "verses": [
+  [
+   "Neizin jong gam ahi",
+   "Chate thu khovel dam",
+   "Ding mun amin sung",
+   "Thei hallelujah kipa pakai ahi lam"
+  ],
+  [
+   "Nang kipa hoi hinna",
+   "Nang thangvah khat thei Jesu lou pakai",
+   "Nemzampao tai thangvah in",
+   "Eiho tai hi vang lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 233",
+ "proofread": 0,
+ "status": "active"
+}

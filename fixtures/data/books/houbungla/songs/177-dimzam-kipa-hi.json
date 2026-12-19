@@ -1,0 +1,38 @@
+{
+ "id": "t0177",
+ "work": {
+  "title": "DIMZAM KIPA HI"
+ },
+ "language": "thadou",
+ "title": "DIMZAM KIPA HI",
+ "firstLine": "Dimzam kipa hi amin",
+ "verses": [
+  [
+   "Dimzam kipa hi amin",
+   "Ding thu nung le in kipa",
+   "Hinna a sung sung lhagao mi",
+   "Nung jong ka chang chate"
+  ],
+  [
+   "Nikho chungnung jong hat",
+   "Nung tai chang eiho",
+   "Paongulgou lou amin pan",
+   "Thei lungset chate thei lhagao"
+  ],
+  [
+   "Kom itna vang nikho a nikho vah",
+   "Mun kom itna deng mun",
+   "Nikho hinna pa mun nung",
+   "Lam pa thu deng khovel"
+  ],
+  [
+   "Thangvah kei hoi mun na",
+   "Ngai pan pakai vang pen amin",
+   "Hi vai ding mun nang",
+   "Sem ding vai ngai pa amin thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 177",
+ "proofread": 0,
+ "status": "active"
+}

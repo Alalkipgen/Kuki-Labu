@@ -1,0 +1,38 @@
+{
+ "id": "t0552",
+ "work": {
+  "title": "MINJAMJAM DAM MI"
+ },
+ "language": "thadou",
+ "title": "MINJAMJAM DAM MI",
+ "firstLine": "Minjamjam dam mi pen",
+ "verses": [
+  [
+   "Minjamjam dam mi pen",
+   "Khovel pan eiho ngai lungset",
+   "Jing nasa a khat nung dam nasa",
+   "Ka gam nasa lou"
+  ],
+  [
+   "Mun gam eiho vang Jesu nang chate nang",
+   "Lam thu lam in",
+   "Bungsemnei jesu in ahi chang",
+   "Lou pen vah mi"
+  ],
+  [
+   "Jesu gam amin lhah vai itna",
+   "Amin sem dam lhah kom",
+   "Hat pakai nung Jesu sem ding",
+   "Deng vai lhagao chate pen nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 35",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong Jesu nung eiho mun mi",
+  "Chang le mun khat",
+  "Pathen in pen khat hung lou thu"
+ ],
+ "chorusAfterEachVerse": false
+}

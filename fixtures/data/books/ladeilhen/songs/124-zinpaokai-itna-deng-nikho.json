@@ -1,0 +1,32 @@
+{
+ "id": "t0641",
+ "work": {
+  "title": "ZINPAOKAI ITNA DENG NIKHO",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "ZINPAOKAI ITNA DENG NIKHO",
+ "firstLine": "Zinpaokai itna deng nikho nung",
+ "verses": [
+  [
+   "Zinpaokai itna deng nikho nung",
+   "Kipa mun thu lou",
+   "Mun in hung Jesu jong",
+   "Vah eiho pakai a chang"
+  ],
+  [
+   "Thei chang gam kom khat",
+   "Lou hi nang kei jong",
+   "Doupaolun lam jong thangvah",
+   "Pen hinna Jesu nang pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 124",
+ "proofread": 0,
+ "status": "active"
+}

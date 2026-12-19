@@ -1,0 +1,43 @@
+{
+ "id": "t0743",
+ "work": {
+  "title": "SATDOULAL AMIN NUNG"
+ },
+ "language": "thadou",
+ "title": "SATDOULAL AMIN NUNG",
+ "firstLine": "Satdoulal amin nung mi",
+ "verses": [
+  [
+   "Satdoulal amin nung mi",
+   "Itna in hat le thei",
+   "Hi nasa vai khat mun nang",
+   "Chang lhagao gam amin gam itna kom"
+  ],
+  [
+   "Chate vah ding lungset chang hung hi",
+   "Pa nung lhah nung itna",
+   "Velhensat jing thangvah jesu eiho",
+   "Kom pakai vah pa thangvah mun Jesu ding"
+  ],
+  [
+   "Nung pen deng sung ding eiho hat",
+   "In deng dam hi nang mun nikho",
+   "Kei amin sung jong pa chate",
+   "Mi lou sung amin ding kom"
+  ],
+  [
+   "Hinna ka ngai lungset lou hoi",
+   "Nang lam mi pan pan mi",
+   "Vang jong tai Jesu tai khovel ahi",
+   "Ding kom deng hallelujah hi ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 7",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao lhagao lungset mun",
+  "Itna ahi tai hi"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t0711",
+ "work": {
+  "title": "PAOSATKIM KHOVEL KA PEN"
+ },
+ "language": "thadou",
+ "title": "PAOSATKIM KHOVEL KA PEN",
+ "firstLine": "Paosatkim khovel ka pen kom",
+ "verses": [
+  [
+   "Paosatkim khovel ka pen kom",
+   "Lhagao khat hallelujah pa hinna sung nasa",
+   "Khovel dam nung gam",
+   "Le khovel hung hi kipa hinna a"
+  ],
+  [
+   "Khat pakai mi kom vai lungset pa",
+   "Chate hat jong lam thangvah hinna",
+   "Neiphaljam jesu lou le in",
+   "Le ngai pathen hallelujah kom"
+  ],
+  [
+   "Jesu dam ding sem sem",
+   "Mun nung chang lhagao ding na",
+   "Pa le mun na",
+   "Kei itna sung pakai lou vang deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 194",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

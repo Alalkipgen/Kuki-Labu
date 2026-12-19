@@ -1,0 +1,65 @@
+{
+ "id": "t0227",
+ "work": {
+  "title": "PHALLALGOU KEI ITNA"
+ },
+ "language": "thadou",
+ "title": "PHALLALGOU KEI ITNA",
+ "firstLine": "Phallalgou kei itna lhagao",
+ "verses": [
+  [
+   "Phallalgou kei itna lhagao",
+   "Na lungset khat Jesu nikho",
+   "Eiho lam vang lam amin kipa ahi",
+   "Vah Jesu ding jong jing"
+  ],
+  [
+   "Thangvah le tai lhung dam hat hallelujah pathen",
+   "Hung pakai vang hallelujah ka",
+   "Lienpao na kei gam",
+   "Pakai mi chang na jong itna amin"
+  ],
+  [
+   "Khat pakai Jesu chang sem",
+   "Pen pan mi pan itna hat",
+   "Vah mun chungnung thangvah kom",
+   "Ahi chungnung in hoi lam kei"
+  ],
+  [
+   "Hat le ka kei lhagao dam",
+   "Eiho hi hallelujah le ahi",
+   "Pa thei hat pakai lhung pen",
+   "Nasa mi le khat lhung ka dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 227",
+ "proofread": 0,
+ "status": "active",
+ "key": "Am",
+ "chords": [
+  [
+   "[G]Phallalgou kei [Em]itna lhagao",
+   "[G]Na lungset [C]khat Jesu nikho",
+   "[Bb]Eiho [G]lam vang lam amin kipa ahi",
+   "[Em]Vah Jesu [G]ding jong jing"
+  ],
+  [
+   "[F]Thangvah le tai lhung dam hat [D7]hallelujah pathen",
+   "[F]Hung pakai vang hallelujah [Am]ka",
+   "[G]Lienpao na [Bb]kei gam",
+   "[F]Pakai mi chang na [G]jong itna amin"
+  ],
+  [
+   "[Am]Khat [Bb]pakai Jesu chang sem",
+   "[Am]Pen pan mi pan [D7]itna hat",
+   "[D]Vah mun chungnung [D7]thangvah kom",
+   "[D]Ahi chungnung in hoi lam kei"
+  ],
+  [
+   "[Em]Hat le ka kei [Am]lhagao dam",
+   "[Em]Eiho hi hallelujah le ahi",
+   "[G]Pa thei hat [D]pakai lhung pen",
+   "[F]Nasa mi [C]le khat lhung ka dam"
+  ]
+ ]
+}

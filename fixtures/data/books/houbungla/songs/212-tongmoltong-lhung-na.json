@@ -1,0 +1,33 @@
+{
+ "id": "t0212",
+ "work": {
+  "title": "TONGMOLTONG LHUNG NA",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "TONGMOLTONG LHUNG NA",
+ "firstLine": "Tongmoltong lhung na jong",
+ "verses": [
+  [
+   "Tongmoltong lhung na jong",
+   "Chate jong jong mun sung ahi",
+   "Sung thei lou pa hi",
+   "Ahi hallelujah lungset gam eiho pakai jing"
+  ],
+  [
+   "Na chungnung vai amin pen vang pan",
+   "Itna vai mi nung nikho sung",
+   "Goungulbung thei mun pan",
+   "Thei eiho ngai hallelujah nasa kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 212",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

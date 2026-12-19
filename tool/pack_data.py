@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Pack data/ into a hymns-pack.json (docs/PLAN.md §4.2).
+"""Pack the hymn corpus into a hymns-pack.json (docs/PLAN.md §4.2).
+
+The corpus is the data root's data/ (tool/data_root.py: --data-root,
+KUKI_DATA_ROOT, private-data/, else the public fixtures/). With
+--require-real the synthetic fixture is refused: release builds, test
+APKs and published data updates must carry the real hymns.
 
 The app build calls this per variant (Gradle tasks pack<Variant>Hymns write
 under app/build/generated/hymnpack/); run by hand it writes build/hymns-pack.json
@@ -15,8 +20,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from data_root import data_root, is_fixture
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
 DEFAULT_OUT = ROOT / "build" / "hymns-pack.json"
 SETTLED = {"permission", "public-domain"}
 
@@ -41,18 +47,24 @@ def main() -> int:
             return 2
         if not meta_out.is_absolute():
             meta_out = ROOT / meta_out
-    check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py")] +
+    root = data_root()
+    data = root / "data"
+    if "--require-real" in sys.argv and is_fixture(root):
+        print(f"pack_data: {root} is the synthetic fixture; this pack needs the real hymn data "
+              "(clone Kuki-Labu-Data into private-data/ or set KUKI_DATA_ROOT)", file=sys.stderr)
+        return 1
+    check = subprocess.run([sys.executable, str(ROOT / "tool" / "validate_data.py"), "--data-root", str(root)] +
                            (["--release"] if release else []), capture_output=True, text=True)
     print(check.stdout, end="")
     if check.returncode != 0:
         print("pack_data: validation failed; not packing")
         return 1
 
-    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-    normalization = json.loads((DATA / "normalization.json").read_text(encoding="utf-8"))
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    normalization = json.loads((data / "normalization.json").read_text(encoding="utf-8"))
     books, songs, seen = [], [], set()
     for book_meta in manifest["books"]:
-        book_dir = DATA / "books" / book_meta["id"]
+        book_dir = data / "books" / book_meta["id"]
         book = json.loads((book_dir / "book.json").read_text(encoding="utf-8"))
         if release and book.get("rightsStatus") not in SETTLED:
             print(f"pack_data: excluding unsettled book {book['book']} (release mode)")

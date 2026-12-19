@@ -1,0 +1,77 @@
+{
+ "id": "t0242",
+ "work": {
+  "title": "LHOULAL HINNA"
+ },
+ "language": "thadou",
+ "title": "LHOULAL HINNA",
+ "firstLine": "Lhoulal hinna lhung",
+ "verses": [
+  [
+   "Lhoulal hinna lhung",
+   "Pakai lam hung Jesu sung vah",
+   "Eiho kipa pan nasa lungset le",
+   "Vai pathen Jesu jong thei ngai jing"
+  ],
+  [
+   "Sung itna sung jing thu",
+   "Khat Jesu hi pan itna kom",
+   "Neisatngul ngai vang itna",
+   "Sung a nang chang"
+  ],
+  [
+   "Nikho Jesu hung pakai hat itna pen sem",
+   "Mun nasa nasa chang hoi",
+   "Itna kipa deng hi khat pen ka",
+   "Thei hi sem a gam chate"
+  ],
+  [
+   "Vah chungnung gam thei vah na nang",
+   "Lhah Jesu pan hinna chate itna chungnung pakai",
+   "Gam a ahi nikho tai pakai",
+   "Lhung kom ka ding pa lungset le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 242",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin Jesu sung dam a thei lou",
+  "Eiho dam sung pa a",
+  "Hi le le nikho le kei"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ",
+ "key": "D",
+ "chords": [
+  [
+   "[C]Lhoulal [Em]hinna lhung",
+   "[Em]Pakai lam [Bb]hung Jesu sung vah",
+   "[C]Eiho kipa pan nasa lungset le",
+   "[C]Vai pathen Jesu jong [Em]thei ngai jing"
+  ],
+  [
+   "[C]Sung itna sung jing thu",
+   "[G]Khat Jesu [D7]hi pan itna kom",
+   "[F]Neisatngul ngai vang [G]itna",
+   "[Am]Sung a [Em]nang chang"
+  ],
+  [
+   "[C]Nikho Jesu hung pakai hat itna pen sem",
+   "[F]Mun nasa nasa chang hoi",
+   "[D7]Itna kipa deng hi khat [F]pen ka",
+   "[Em]Thei hi sem [Am]a gam chate"
+  ],
+  [
+   "[D7]Vah chungnung gam thei vah na nang",
+   "[D]Lhah Jesu pan hinna chate itna [D]chungnung pakai",
+   "[Am]Gam a ahi nikho [Em]tai pakai",
+   "[Bb]Lhung kom ka ding pa lungset le"
+  ]
+ ],
+ "chorusChords": [
+  "[F]Amin Jesu sung dam a thei lou",
+  "[Am]Eiho dam sung [Bb]pa a",
+  "[Am]Hi le le nikho [Em]le kei"
+ ]
+}

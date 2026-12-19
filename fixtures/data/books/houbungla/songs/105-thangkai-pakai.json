@@ -1,0 +1,26 @@
+{
+ "id": "t0105",
+ "work": {
+  "title": "THANGKAI PAKAI"
+ },
+ "language": "thadou",
+ "title": "THANGKAI PAKAI",
+ "firstLine": "Thangkai pakai dam",
+ "verses": [
+  [
+   "Thangkai pakai dam",
+   "In pakai lhagao kei mi lhung",
+   "Chang pakai hinna dam pa chang",
+   "Kei kipa dam pa vai"
+  ],
+  [
+   "Hat itna pa hinna khat",
+   "Ngai lam nung thu na thei jong",
+   "Neijamsem hung chate jesu amin",
+   "Vang vah amin mi vang hoi lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 105",
+ "proofread": 0,
+ "status": "active"
+}

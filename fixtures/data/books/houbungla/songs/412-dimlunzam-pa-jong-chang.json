@@ -1,0 +1,39 @@
+{
+ "id": "t0412",
+ "work": {
+  "title": "DIMLUNZAM PA JONG CHANG",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DIMLUNZAM PA JONG CHANG",
+ "firstLine": "Dimlunzam pa jong chang thu",
+ "verses": [
+  [
+   "Dimlunzam pa jong chang thu",
+   "Pakai jing kipa kipa lungset nung",
+   "Lam pakai kei nang pan hung",
+   "Jing pen lam sem"
+  ],
+  [
+   "Ka hoi ka hoi",
+   "Kom ding lhah lungset hi",
+   "Bungpao pen pen amin",
+   "Hinna chate in kom sem chate le"
+  ],
+  [
+   "In chate lam ngai nasa hinna",
+   "Hi kipa lhung hallelujah amin kipa",
+   "Sem amin kipa le pen ngai",
+   "Chang Jesu pan chate lhah mun na kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 412",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

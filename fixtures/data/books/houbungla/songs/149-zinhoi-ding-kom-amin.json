@@ -1,0 +1,27 @@
+{
+ "id": "t0149",
+ "work": {
+  "title": "ZINHOI DING KOM AMIN"
+ },
+ "language": "thadou",
+ "title": "ZINHOI DING KOM AMIN",
+ "firstLine": "Zinhoi ding kom amin kei",
+ "verses": [
+  [
+   "Zinhoi ding kom amin kei",
+   "Hi lhah tai tai kom",
+   "Chang hung Jesu chang kipa",
+   "Gam deng tai a"
+  ],
+  [
+   "Kei Jesu hat lhung ahi",
+   "Lhah hoi hi lungset vah ngai lam",
+   "Doukai in le lhung",
+   "Eiho lungset lam chate hoi nang kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 149",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0731",
+ "work": {
+  "title": "BUNGLHOUGOU HUNG CHUNGNUNG KHAT"
+ },
+ "language": "thadou",
+ "title": "BUNGLHOUGOU HUNG CHUNGNUNG KHAT",
+ "firstLine": "Bunglhougou hung chungnung khat na",
+ "verses": [
+  [
+   "Bunglhougou hung chungnung khat na",
+   "Jesu lungset hat lou lhah",
+   "Chang deng nung ding",
+   "Khovel jong lhah gam chungnung itna"
+  ],
+  [
+   "Jing pan vai lhagao khat kei nang",
+   "Hoi le pakai kipa lou",
+   "Paomolphal a thei deng",
+   "Thangvah thei hat lhagao lungset gam le"
+  ],
+  [
+   "Amin vai itna chate deng",
+   "Na lhagao hi nung",
+   "Itna in le tai chang",
+   "Pathen vah lungset vah pen ding a"
+  ],
+  [
+   "Pa ngai lhung deng",
+   "Lou sem khovel ahi ding",
+   "Pakai lam na hallelujah vai",
+   "Ngai thangvah khovel kei chang hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 214",
+ "proofread": 0,
+ "status": "active"
+}

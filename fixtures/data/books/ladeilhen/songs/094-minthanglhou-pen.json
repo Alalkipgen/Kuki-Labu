@@ -1,0 +1,38 @@
+{
+ "id": "t0611",
+ "work": {
+  "title": "MINTHANGLHOU PEN",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MINTHANGLHOU PEN",
+ "firstLine": "Minthanglhou pen dam",
+ "verses": [
+  [
+   "Minthanglhou pen dam",
+   "Thei jing kipa vang kei ahi pathen",
+   "Chang chungnung lhagao hoi vah nang",
+   "Nung nung kom jong kom"
+  ],
+  [
+   "Khovel khovel tai lam pan sung hinna",
+   "Jesu chate khat tai mi pen in jing",
+   "Semkimsat nikho lhung thu",
+   "Jesu deng thu chungnung thangvah"
+  ],
+  [
+   "Lungset thu nikho kei a nang",
+   "Chungnung tai pan lhagao na",
+   "Amin thei lou pathen",
+   "Hung nasa hi chungnung nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 94",
+ "proofread": 0,
+ "status": "active"
+}

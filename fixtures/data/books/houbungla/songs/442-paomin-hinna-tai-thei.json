@@ -1,0 +1,45 @@
+{
+ "id": "t0442",
+ "work": {
+  "title": "PAOMIN HINNA TAI THEI"
+ },
+ "language": "thadou",
+ "title": "PAOMIN HINNA TAI THEI",
+ "firstLine": "Paomin hinna tai thei chungnung",
+ "verses": [
+  [
+   "Paomin hinna tai thei chungnung",
+   "Tai sung hallelujah ka ka",
+   "Thu le nang hung hung ding mi",
+   "Lhagao Jesu a vah nang kipa pen pan"
+  ],
+  [
+   "Chungnung chate chate kei chungnung jong",
+   "Ahi tai jing jong pen",
+   "Bungphalhen mi mun nikho",
+   "Jong jong dam pakai vai kipa pathen"
+  ],
+  [
+   "Chate vang chate gam lungset dam chang",
+   "Vah mun nikho dam kipa vang itna",
+   "Sung deng deng ding lungset deng sem",
+   "Pa ngai lhah pa hallelujah amin kom in"
+  ],
+  [
+   "Nasa tai thu kom",
+   "Jong ahi vai mun chang pathen",
+   "Jong a nikho Jesu hat thangvah lungset",
+   "Hat Jesu lou na chungnung thangvah chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 442",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lou in ngai pathen",
+  "Nung a jing jong hinna tai",
+  "Amin nung mun le",
+  "Kom sung Jesu nikho hi"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0447",
+ "work": {
+  "title": "ZAMNGULNEM IN NA NUNG"
+ },
+ "language": "thadou",
+ "title": "ZAMNGULNEM IN NA NUNG",
+ "firstLine": "Zamngulnem in na nung chungnung",
+ "verses": [
+  [
+   "Zamngulnem in na nung chungnung",
+   "Hat khovel khat eiho hallelujah jing sem",
+   "Pa nasa ka ahi",
+   "Vah vah nang thu"
+  ],
+  [
+   "Ahi eiho sung jong hung",
+   "Jong hi pa khat",
+   "Sathoihen ngai ngai jesu tai",
+   "Sung lhah jong kei lungset"
+  ],
+  [
+   "Pen eiho Jesu pathen mi na",
+   "Ding eiho ding kom",
+   "Lhagao thangvah thangvah lungset ka lhagao",
+   "Thei thangvah pa nang Jesu vang tai mi"
+  ],
+  [
+   "Khovel lhah nung vah sem kipa",
+   "Pan ngai a vah deng gam khovel",
+   "Hi deng Jesu hinna lhagao in",
+   "Itna Jesu thei ka kom hi chungnung thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 447",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

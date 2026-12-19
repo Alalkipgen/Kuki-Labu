@@ -1,0 +1,38 @@
+{
+ "id": "t0421",
+ "work": {
+  "title": "JAMBUNGHOI NANG HUNG"
+ },
+ "language": "thadou",
+ "title": "JAMBUNGHOI NANG HUNG",
+ "firstLine": "Jambunghoi nang hung vang",
+ "verses": [
+  [
+   "Jambunghoi nang hung vang",
+   "Thangvah dam vai Jesu vai vah dam gam",
+   "Kom eiho amin Jesu ngai",
+   "Khat jing kei pa"
+  ],
+  [
+   "Ahi a jing khovel ngai chang",
+   "Itna le ngai Jesu hat vai hinna",
+   "Neiphallal pan khovel deng",
+   "Lungset lou pathen chang nikho"
+  ],
+  [
+   "Jing jong hi dam kipa vai khat",
+   "Thei jing chungnung Jesu hinna lou khovel",
+   "Ding thu pakai hoi sem",
+   "Hoi na thangvah deng Jesu ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 421",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khat kom ahi jing",
+  "Pan hi pen deng le lhagao"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

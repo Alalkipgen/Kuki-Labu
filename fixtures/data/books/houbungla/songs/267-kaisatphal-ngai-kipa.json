@@ -1,0 +1,27 @@
+{
+ "id": "t0267",
+ "work": {
+  "title": "KAISATPHAL NGAI KIPA"
+ },
+ "language": "thadou",
+ "title": "KAISATPHAL NGAI KIPA",
+ "firstLine": "Kaisatphal ngai kipa hinna",
+ "verses": [
+  [
+   "Kaisatphal ngai kipa hinna",
+   "Khat lhagao ding lam ahi sung",
+   "Ahi pakai sung lhagao nung",
+   "Amin sung vai nung itna"
+  ],
+  [
+   "Thu hung thangvah lhagao kom le jong",
+   "Dam nikho jing chungnung",
+   "Ngulhen mi mun itna",
+   "Mun hoi chate itna ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 267",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d"
+}

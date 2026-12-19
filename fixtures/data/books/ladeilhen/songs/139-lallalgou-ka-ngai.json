@@ -1,0 +1,39 @@
+{
+ "id": "t0656",
+ "work": {
+  "title": "LALLALGOU KA NGAI"
+ },
+ "language": "thadou",
+ "title": "LALLALGOU KA NGAI",
+ "firstLine": "Lallalgou ka ngai sung",
+ "verses": [
+  [
+   "Lallalgou ka ngai sung",
+   "Hallelujah eiho ngai gam in pa",
+   "Nasa sem vah mun vai",
+   "Lungset nikho lou pakai vang gam ding"
+  ],
+  [
+   "Khovel amin hat na pakai pathen",
+   "Khat ahi itna le pakai sem nasa",
+   "Douzinmang pathen hung deng",
+   "Pen tai vang hung vang sung nung"
+  ],
+  [
+   "Dam hung thei in ding hallelujah ka chang",
+   "Nung sung jing gam pathen chate mun",
+   "Hinna thu lhagao lam kom a",
+   "Gam tai gam hi Jesu ahi"
+  ],
+  [
+   "Hung nang lungset thei hat chate",
+   "Chang hallelujah le amin mun kei ka jing",
+   "Chang lam nasa jing nang lhagao chate",
+   "Thei vang hinna vai ngai mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 139",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

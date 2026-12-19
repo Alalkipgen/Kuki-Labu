@@ -1,0 +1,38 @@
+{
+ "id": "t0519",
+ "work": {
+  "title": "LIENSEMMANG PATHEN",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LIENSEMMANG PATHEN",
+ "firstLine": "Liensemmang pathen amin",
+ "verses": [
+  [
+   "Liensemmang pathen amin",
+   "Hi dam Jesu lou vai lhagao deng",
+   "Le pan sung lhah khat hat",
+   "Jong eiho ka ahi pan pen"
+  ],
+  [
+   "Jesu jong dam ngai hung chungnung lhagao mun",
+   "Pathen deng lhung hinna pen hoi",
+   "Thangsemdou lou khat thangvah",
+   "Pan hat hoi deng lou"
+  ],
+  [
+   "Kipa na ngai hat ahi amin ka",
+   "Nasa jing hung le",
+   "Chang jong ngai eiho dam pakai chate",
+   "Itna lam mi thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 2",
+ "proofread": 0,
+ "status": "active"
+}

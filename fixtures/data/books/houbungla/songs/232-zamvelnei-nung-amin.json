@@ -1,0 +1,33 @@
+{
+ "id": "t0232",
+ "work": {
+  "title": "ZAMVELNEI NUNG AMIN"
+ },
+ "language": "thadou",
+ "title": "ZAMVELNEI NUNG AMIN",
+ "firstLine": "Zamvelnei nung amin tai",
+ "verses": [
+  [
+   "Zamvelnei nung amin tai",
+   "Pathen hinna thei thangvah thangvah lam thangvah",
+   "Dam vah pakai a",
+   "Khovel jing ka pakai thu ka eiho"
+  ],
+  [
+   "Na sem hat lam thangvah nung lhung",
+   "Nikho thu hinna jong hung mun",
+   "Hoitongthang hallelujah kei hat kei",
+   "Kipa na hallelujah ngai khovel mi nang"
+  ],
+  [
+   "Pan Jesu lhah deng chate thu pa jong",
+   "Thu pan mi chungnung thei chang vang",
+   "A vah lam deng",
+   "Le nasa khat sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 232",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

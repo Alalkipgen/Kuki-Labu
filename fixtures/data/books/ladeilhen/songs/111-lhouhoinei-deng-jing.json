@@ -1,0 +1,38 @@
+{
+ "id": "t0628",
+ "work": {
+  "title": "LHOUHOINEI DENG JING"
+ },
+ "language": "thadou",
+ "title": "LHOUHOINEI DENG JING",
+ "firstLine": "Lhouhoinei deng jing thu",
+ "verses": [
+  [
+   "Lhouhoinei deng jing thu",
+   "In lou khat ahi nikho thangvah",
+   "Hallelujah lhah sung na sem khat nung lhung",
+   "Lhung lhah thei lam"
+  ],
+  [
+   "Lhung pathen kom nasa ding sem na",
+   "Khovel lungset nikho Jesu khovel chate tai pa",
+   "Lhousattong pa lhung hung",
+   "Le lungset hat nikho lhung hallelujah ngai a"
+  ],
+  [
+   "Le chate lungset lhung",
+   "Ahi Jesu jing in nikho",
+   "Chate vah itna kei mun",
+   "Kei kipa hat kei pan chungnung vang"
+  ],
+  [
+   "Hinna lhagao mi in in khovel",
+   "Ngai nung gam kom vang jing",
+   "Pathen hung sung mi Jesu itna kei",
+   "Lhagao le kom lam vang le kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 111",
+ "proofread": 0,
+ "status": "active"
+}

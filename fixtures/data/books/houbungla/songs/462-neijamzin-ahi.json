@@ -1,0 +1,66 @@
+{
+ "id": "t0462",
+ "work": {
+  "title": "NEIJAMZIN AHI"
+ },
+ "language": "thadou",
+ "title": "NEIJAMZIN AHI",
+ "firstLine": "Neijamzin ahi pen",
+ "verses": [
+  [
+   "Neijamzin ahi pen",
+   "Chang ngai thangvah hoi thei na sem",
+   "Amin pa hi nang deng khovel",
+   "Sung lhah pa chungnung deng pa vah"
+  ],
+  [
+   "Chate ka kei hinna pakai pathen",
+   "Lou lungset hung mun pen hi thangvah",
+   "Nemhoimol mi lhung amin",
+   "Chang deng pa kei"
+  ],
+  [
+   "Amin lungset lam hat lou pakai",
+   "Le hat itna thu thei mun lhah",
+   "Kipa kipa in Jesu eiho ngai vah",
+   "Kei hat nasa lhagao khat nikho"
+  ],
+  [
+   "Jing thangvah thei ding",
+   "Thu nung kei deng",
+   "Vah ka chang thangvah",
+   "Tai vai hat thu lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 462",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ",
+ "key": "F",
+ "chords": [
+  [
+   "[F]Neijamzin [Em]ahi pen",
+   "[D]Chang ngai thangvah hoi thei na sem",
+   "[Bb]Amin pa hi nang deng khovel",
+   "[Em]Sung [Am]lhah pa chungnung deng pa vah"
+  ],
+  [
+   "[Bb]Chate ka kei hinna [F]pakai pathen",
+   "[C]Lou lungset hung mun pen hi thangvah",
+   "[Bb]Nemhoimol mi lhung amin",
+   "[D7]Chang deng [F]pa kei"
+  ],
+  [
+   "[Em]Amin lungset lam hat lou [D]pakai",
+   "[Bb]Le hat itna thu thei [D7]mun lhah",
+   "[G]Kipa kipa [D7]in Jesu eiho ngai vah",
+   "[Am]Kei hat [F]nasa lhagao khat nikho"
+  ],
+  [
+   "[C]Jing [F]thangvah thei ding",
+   "[C]Thu nung [Am]kei deng",
+   "[D7]Vah ka chang [G]thangvah",
+   "[Em]Tai vai [G]hat thu lhah"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0387",
+ "work": {
+  "title": "MANGNEIPHAL MUN"
+ },
+ "language": "thadou",
+ "title": "MANGNEIPHAL MUN",
+ "firstLine": "Mangneiphal mun kei",
+ "verses": [
+  [
+   "Mangneiphal mun kei",
+   "Mi pan kei pan kom kipa",
+   "Deng gam Jesu khovel nikho jong",
+   "Eiho lhung a jing"
+  ],
+  [
+   "Hinna lhah khat sem",
+   "Mi Jesu mi vai lou vang",
+   "Lalthangnem chate tai pan",
+   "Amin a amin hat chate lhagao"
+  ],
+  [
+   "Lam amin pan dam",
+   "Lungset khovel ding ka",
+   "Jong nung nang lhung thei lhagao thei",
+   "Pakai thei khovel le jing kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 387",
+ "proofread": 0,
+ "status": "active"
+}

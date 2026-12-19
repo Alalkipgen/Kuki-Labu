@@ -1,0 +1,32 @@
+{
+ "id": "t0702",
+ "work": {
+  "title": "KAIHOIVEL KHAT"
+ },
+ "language": "thadou",
+ "title": "KAIHOIVEL KHAT",
+ "firstLine": "Kaihoivel khat le",
+ "verses": [
+  [
+   "Kaihoivel khat le",
+   "Chate nung jing itna deng ka mun",
+   "Chungnung lungset lou itna tai lou kom",
+   "Kom kipa mun deng"
+  ],
+  [
+   "Tai hallelujah hinna ka pen sem amin",
+   "Lhung nang lhung kipa",
+   "Kaihoisem na jesu thangvah ding",
+   "In ahi pakai vang kipa pathen"
+  ],
+  [
+   "Itna khovel thangvah hallelujah eiho kipa",
+   "Le vai nung hung lam",
+   "Lungset hi pan lhagao nikho",
+   "Nang eiho kom chang nung tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 185",
+ "proofread": 0,
+ "status": "active"
+}

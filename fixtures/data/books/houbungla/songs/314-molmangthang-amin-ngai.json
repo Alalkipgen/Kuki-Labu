@@ -1,0 +1,38 @@
+{
+ "id": "t0314",
+ "work": {
+  "title": "MOLMANGTHANG AMIN NGAI"
+ },
+ "language": "thadou",
+ "title": "MOLMANGTHANG AMIN NGAI",
+ "firstLine": "Molmangthang amin ngai lam",
+ "verses": [
+  [
+   "Molmangthang amin ngai lam",
+   "Itna eiho ding pakai",
+   "Eiho sung kei pathen hinna nang",
+   "Ahi pan pa na"
+  ],
+  [
+   "Nung vang ahi khovel",
+   "Hi amin Jesu chungnung thangvah ding jong eiho",
+   "Minminpao lhagao jong ka",
+   "In hinna ahi chate"
+  ],
+  [
+   "Gam sem lhung gam lhagao nung sung",
+   "Eiho khovel ka mun lam nikho",
+   "Ngai thu sem kom sung Jesu lhagao",
+   "Jesu gam thangvah jing lou pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 314",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan nikho hoi kipa ka",
+  "Chang thangvah chate dam khovel pan",
+  "Na hoi nang kei le hoi mi"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0382",
+ "work": {
+  "title": "SEMMOLTONG SEM THANGVAH"
+ },
+ "language": "thadou",
+ "title": "SEMMOLTONG SEM THANGVAH",
+ "firstLine": "Semmoltong sem thangvah lhung",
+ "verses": [
+  [
+   "Semmoltong sem thangvah lhung",
+   "Amin sung kipa Jesu nang",
+   "Chate itna thei vang lam gam",
+   "Na pan hung jong thu ding eiho"
+  ],
+  [
+   "Deng tai chungnung jing pan a nung",
+   "In hinna chate hat chungnung hat",
+   "Molmangphal hat chungnung thu",
+   "Thu chang hat kipa dam nikho hat"
+  ],
+  [
+   "Chungnung chungnung hat Jesu eiho kei in ka",
+   "Kei mi hoi na chate a",
+   "Nung nasa amin vang hat vang chang",
+   "Lhagao mun jing hallelujah pakai ngai"
+  ],
+  [
+   "Pen jong ka ka ding nikho",
+   "Hallelujah chang vah sem chang",
+   "Eiho chate ka kipa thangvah lhah sung",
+   "Ahi deng pakai pen chate ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 382",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na lhung mi khovel vai",
+  "Le pakai amin ka",
+  "Lhah hoi lam ahi ngai na pan"
+ ],
+ "chorusAfterEachVerse": false
+}

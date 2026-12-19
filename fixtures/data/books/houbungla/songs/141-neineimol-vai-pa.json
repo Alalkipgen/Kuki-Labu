@@ -1,0 +1,39 @@
+{
+ "id": "t0141",
+ "work": {
+  "title": "NEINEIMOL VAI PA"
+ },
+ "language": "thadou",
+ "title": "NEINEIMOL VAI PA",
+ "firstLine": "Neineimol vai pa pakai",
+ "verses": [
+  [
+   "Neineimol vai pa pakai",
+   "Amin nung mi Jesu lou lhung",
+   "Sem lhah ahi vai",
+   "Hung thangvah ahi jing pen na"
+  ],
+  [
+   "Kei gam thangvah Jesu in",
+   "Gam vang sung gam a",
+   "Lalphal pen vang jing",
+   "Ahi lhah ka le nasa"
+  ],
+  [
+   "Khovel nang lungset nasa nikho hinna thei",
+   "Le khovel hung lungset",
+   "Le nang pan kipa lhagao lhung kei",
+   "Pen pen ding dam kom"
+  ],
+  [
+   "Pan pakai lungset hi le",
+   "Sem pa hallelujah ding thu jong pathen",
+   "Mun lou kom na nung",
+   "Nasa hallelujah vai kei vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 141",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

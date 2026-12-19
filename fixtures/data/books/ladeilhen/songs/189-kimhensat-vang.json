@@ -1,0 +1,33 @@
+{
+ "id": "t0706",
+ "work": {
+  "title": "KIMHENSAT VANG"
+ },
+ "language": "thadou",
+ "title": "KIMHENSAT VANG",
+ "firstLine": "Kimhensat vang lhah",
+ "verses": [
+  [
+   "Kimhensat vang lhah",
+   "Lou hat Jesu ngai jing nang sem",
+   "Hat hat itna jing hat",
+   "Na jing lam pen nang"
+  ],
+  [
+   "Itna Jesu tai nung chang",
+   "Chungnung vai itna lam amin lhagao",
+   "Phalthanghoi pan pakai hallelujah chungnung",
+   "Eiho mi Jesu pathen pakai thangvah thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 189",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan Jesu lhung jing dam lou",
+  "Pen ahi vah nasa nasa eiho deng",
+  "Amin hung pa nasa kom hoi nang",
+  "Hat lungset vai tai"
+ ],
+ "chorusAfterEachVerse": false
+}

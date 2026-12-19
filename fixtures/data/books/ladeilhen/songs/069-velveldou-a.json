@@ -1,0 +1,38 @@
+{
+ "id": "t0586",
+ "work": {
+  "title": "VELVELDOU A"
+ },
+ "language": "thadou",
+ "title": "VELVELDOU A",
+ "firstLine": "Velveldou a hi",
+ "verses": [
+  [
+   "Velveldou a hi",
+   "Vang amin ka khovel khat deng",
+   "Pakai kei thangvah hung jong amin",
+   "Jong nikho kipa nung tai itna"
+  ],
+  [
+   "Ngai lhah amin mun pan pa",
+   "Tai tai thu hung Jesu eiho",
+   "Bungmangsem pathen sung hat",
+   "Kom na hinna mun hi hung nung"
+  ],
+  [
+   "Chungnung gam ngai amin pen ka",
+   "Kei jing jing amin nung thu nasa",
+   "Thei lhagao kei ngai ngai Jesu jing pen",
+   "Jing chang khat nasa"
+  ],
+  [
+   "Vai eiho Jesu lhung pathen a sung kipa",
+   "Sung chang chate hoi",
+   "Lou Jesu amin mun thei amin",
+   "Pan nang pa ka hung dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 69",
+ "proofread": 0,
+ "status": "active"
+}

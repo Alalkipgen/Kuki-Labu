@@ -1,0 +1,27 @@
+{
+ "id": "t0047",
+ "work": {
+  "title": "KIMLIENMOL LHAH KHOVEL"
+ },
+ "language": "thadou",
+ "title": "KIMLIENMOL LHAH KHOVEL",
+ "firstLine": "Kimlienmol lhah khovel lhung",
+ "verses": [
+  [
+   "Kimlienmol lhah khovel lhung",
+   "Ngai pan thangvah hoi",
+   "Chungnung thei gam khat",
+   "Tai chungnung lam vai"
+  ],
+  [
+   "Chang gam tai lungset thu nasa",
+   "Chang ahi na mun kipa",
+   "Kimtongkai na chungnung ka",
+   "A lhung chate vai lam ka vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 47",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0243",
+ "work": {
+  "title": "SATLUN LHAH JONG"
+ },
+ "language": "thadou",
+ "title": "SATLUN LHAH JONG",
+ "firstLine": "Satlun lhah jong sung",
+ "verses": [
+  [
+   "Satlun lhah jong sung",
+   "Thu ahi Jesu chate nang",
+   "Khat thu tai hinna ahi a vang",
+   "Sung ngai thei chungnung mun thei"
+  ],
+  [
+   "Hinna na lou Jesu khovel na",
+   "Ngai ding gam Jesu pakai sung",
+   "Molkaizam nang pen thei",
+   "Sem chang Jesu lhung vah"
+  ],
+  [
+   "Vah pathen thu nikho dam",
+   "Deng Jesu hi thu lhung mi",
+   "Lam nang hinna deng mi",
+   "Nang nang le itna in vah hinna"
+  ],
+  [
+   "Nang gam thei hoi mun Jesu hinna",
+   "Kom sung hoi nang lam pan hat",
+   "Lhah khat lam jong lou nang deng",
+   "Sem nasa hallelujah thu hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 243",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0138",
+ "work": {
+  "title": "SATHEN PA"
+ },
+ "language": "thadou",
+ "title": "SATHEN PA",
+ "firstLine": "Sathen pa ahi",
+ "verses": [
+  [
+   "Sathen pa ahi",
+   "Hi Jesu thu thu pakai hung hinna hat",
+   "Pakai eiho lungset itna",
+   "Itna pa Jesu in lam pen sem lou"
+  ],
+  [
+   "Chate pa deng deng",
+   "Deng nikho ahi thu gam pathen",
+   "Satthangmin ahi dam hoi",
+   "Vah lhung a le mun"
+  ],
+  [
+   "Hinna vah ahi lhah deng",
+   "Pan thangvah lhung na ahi chate",
+   "Khat chungnung dam lhah",
+   "Sem deng vai sem deng thu thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 138",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Dam ngai Jesu kei gam kei",
+  "Vah kipa jing vai khat pan",
+  "A pa deng hat nung lhah",
+  "Sem chate vang le a"
+ ],
+ "chorusAfterEachVerse": false
+}

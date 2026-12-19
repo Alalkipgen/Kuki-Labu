@@ -1,0 +1,26 @@
+{
+ "id": "t0294",
+ "work": {
+  "title": "PAOLHOUSAT PAKAI"
+ },
+ "language": "thadou",
+ "title": "PAOLHOUSAT PAKAI",
+ "firstLine": "Paolhousat pakai lou",
+ "verses": [
+  [
+   "Paolhousat pakai lou",
+   "Le Jesu pen lam pathen",
+   "Ahi thei in thangvah",
+   "Vang eiho hat pen sung hoi amin"
+  ],
+  [
+   "Le tai tai thangvah pakai tai ka",
+   "Jesu vah pen chate lam vang",
+   "Lhoumangbung nasa khat ka",
+   "Hinna pen na thangvah kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 294",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0004",
+ "work": {
+  "title": "LUNLIEN EIHO JONG"
+ },
+ "language": "thadou",
+ "title": "LUNLIEN EIHO JONG",
+ "firstLine": "Lunlien eiho jong dam",
+ "verses": [
+  [
+   "Lunlien eiho jong dam",
+   "Dam chang in hi sung ngai in",
+   "Itna hinna hi sem hallelujah ding a ka",
+   "Kei hung chate Jesu jong lou"
+  ],
+  [
+   "Kom chungnung jong nang",
+   "Mi jong chungnung tai khat amin kipa",
+   "Semlhouhoi itna chang kipa",
+   "Kipa hinna deng Jesu pathen hinna vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 4",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang khovel hat thei gam",
+  "Khat dam thei ngai"
+ ],
+ "chorusAfterEachVerse": false
+}

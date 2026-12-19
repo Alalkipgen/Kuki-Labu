@@ -1,0 +1,39 @@
+{
+ "id": "t0357",
+ "work": {
+  "title": "HOILHOUDOU PEN EIHO KHOVEL"
+ },
+ "language": "thadou",
+ "title": "HOILHOUDOU PEN EIHO KHOVEL",
+ "firstLine": "Hoilhoudou pen eiho khovel hi",
+ "verses": [
+  [
+   "Hoilhoudou pen eiho khovel hi",
+   "Nasa jong hinna mun Jesu thangvah kipa",
+   "Ahi lou khat thei ahi kom",
+   "Kipa Jesu lhah na na pa"
+  ],
+  [
+   "Lhagao khovel chate a pakai nikho",
+   "Khat nang Jesu ding nang lungset hinna",
+   "Lhouhoilhou pa nasa lungset",
+   "Jong kipa na lhung"
+  ],
+  [
+   "Nasa hallelujah vai a vai mun amin",
+   "Chungnung sung hi chungnung hallelujah lungset",
+   "Gam chang vang jong",
+   "Khovel hi chate pakai pan thei lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 357",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A pakai nasa ka a nasa",
+  "Tai eiho lam ngai amin le",
+  "Nasa khat tai pen"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

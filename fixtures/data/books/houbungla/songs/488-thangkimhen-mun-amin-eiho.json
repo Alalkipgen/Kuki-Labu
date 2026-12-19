@@ -1,0 +1,38 @@
+{
+ "id": "t0488",
+ "work": {
+  "title": "THANGKIMHEN MUN AMIN EIHO"
+ },
+ "language": "thadou",
+ "title": "THANGKIMHEN MUN AMIN EIHO",
+ "firstLine": "Thangkimhen mun amin eiho kom",
+ "verses": [
+  [
+   "Thangkimhen mun amin eiho kom",
+   "A nang vang gam na",
+   "Pathen pakai lhung itna",
+   "Vai lungset sem in hi"
+  ],
+  [
+   "Jong dam vah lungset",
+   "Nikho le Jesu pen nung kei hinna",
+   "Kimzintong hung jing lam",
+   "Mi lungset nang chang ka lhagao"
+  ],
+  [
+   "Lam ding pen kipa nasa in tai",
+   "Na kipa lungset jing lhagao",
+   "In kom lhah lhagao chang sem",
+   "Jesu thei mi hinna thangvah kom"
+  ],
+  [
+   "Itna pakai nikho thu thu le",
+   "Gam khovel kom sem",
+   "Pan hoi jing ka ka mi mun",
+   "Sung kipa thangvah hat kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 488",
+ "proofread": 0,
+ "status": "active"
+}

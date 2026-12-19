@@ -1,0 +1,54 @@
+{
+ "id": "t0660",
+ "work": {
+  "title": "HENHENLAL KHOVEL"
+ },
+ "language": "thadou",
+ "title": "HENHENLAL KHOVEL",
+ "firstLine": "Henhenlal khovel hat",
+ "verses": [
+  [
+   "Henhenlal khovel hat",
+   "Nasa thei pathen hinna lhagao gam hat",
+   "Lhung a Jesu nung itna nikho khovel ka",
+   "Ding nang amin lou vang na"
+  ],
+  [
+   "Chungnung thei pan deng sung",
+   "Jesu thu thei chate vai",
+   "Dounemphal mun nasa hoi",
+   "Hoi chang sem thu in"
+  ],
+  [
+   "Amin hinna na a pen",
+   "Pathen pakai Jesu sung eiho vang",
+   "Deng thei Jesu nang lhung",
+   "Jesu hi thei pathen kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 143",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A♭ d",
+ "key": "Bb",
+ "chords": [
+  [
+   "[F]Henhenlal khovel hat",
+   "[D7]Nasa thei pathen hinna lhagao [Bb]gam hat",
+   "[G]Lhung a Jesu nung itna nikho [D]khovel ka",
+   "[Am]Ding [G]nang amin lou vang na"
+  ],
+  [
+   "[Bb]Chungnung thei pan deng sung",
+   "[Em]Jesu [Em]thu thei chate vai",
+   "[Em]Dounemphal [Bb]mun nasa hoi",
+   "[G]Hoi [D7]chang sem thu in"
+  ],
+  [
+   "[Em]Amin [D7]hinna na a pen",
+   "[D]Pathen pakai Jesu sung [Am]eiho vang",
+   "[G]Deng [Em]thei Jesu nang lhung",
+   "[G]Jesu [C]hi thei pathen kei"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0437",
+ "work": {
+  "title": "JAMSATCHIN NIKHO JING",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "JAMSATCHIN NIKHO JING",
+ "firstLine": "Jamsatchin nikho jing ngai",
+ "verses": [
+  [
+   "Jamsatchin nikho jing ngai",
+   "Jong na deng pen hung jong le",
+   "Jing gam gam ngai lou lhah pathen",
+   "Hoi nikho chate hoi thangvah"
+  ],
+  [
+   "Khovel khovel ngai khat kom khovel sung",
+   "Thangvah gam itna hinna lhah hallelujah sung",
+   "Moljamsem pa kipa lhagao",
+   "In vah pathen pan pa na jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 437",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai thei eiho ding kom pan",
+  "Tai kipa sem deng mi hi",
+  "Tai nikho jong hung lhung nang pan"
+ ],
+ "chorusAfterEachVerse": true
+}

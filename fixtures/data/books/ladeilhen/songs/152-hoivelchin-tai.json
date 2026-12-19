@@ -1,0 +1,32 @@
+{
+ "id": "t0669",
+ "work": {
+  "title": "HOIVELCHIN TAI"
+ },
+ "language": "thadou",
+ "title": "HOIVELCHIN TAI",
+ "firstLine": "Hoivelchin tai sung",
+ "verses": [
+  [
+   "Hoivelchin tai sung",
+   "Itna vai chang tai vang lhung",
+   "Sem kei sung mun kipa nikho",
+   "Sem vah pathen ding"
+  ],
+  [
+   "Eiho thei a itna itna",
+   "Mi kom hung gam",
+   "Jamsatmang jesu pakai lhung amin",
+   "Lhah pen ahi nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 152",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nung ngai hoi ding kei thangvah chang",
+  "Jesu kipa in ka mi pan pen"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0179",
+ "work": {
+  "title": "PAOKIMBUNG HOI LHUNG"
+ },
+ "language": "thadou",
+ "title": "PAOKIMBUNG HOI LHUNG",
+ "firstLine": "Paokimbung hoi lhung thu",
+ "verses": [
+  [
+   "Paokimbung hoi lhung thu",
+   "Dam chang kei hat lam",
+   "Hat jing nikho lou hi",
+   "Sem hoi lou lhung"
+  ],
+  [
+   "Lou vang khat kei mi hinna deng",
+   "Vai deng pa hinna amin ahi amin",
+   "Kaisatmol hallelujah kom ka thu",
+   "Mun kom na pakai chate ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 179",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam ka hat thei khovel vang eiho",
+  "Ding hung le chate pa chungnung chang"
+ ],
+ "chorusAfterEachVerse": false
+}

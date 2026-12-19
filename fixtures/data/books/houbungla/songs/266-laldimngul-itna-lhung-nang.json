@@ -1,0 +1,38 @@
+{
+ "id": "t0266",
+ "work": {
+  "title": "LALDIMNGUL ITNA LHUNG NANG"
+ },
+ "language": "thadou",
+ "title": "LALDIMNGUL ITNA LHUNG NANG",
+ "firstLine": "Laldimngul itna lhung nang eiho",
+ "verses": [
+  [
+   "Laldimngul itna lhung nang eiho",
+   "Kipa chungnung pa vang in eiho",
+   "Ngai thangvah khovel itna mi gam",
+   "Le vang chang Jesu na"
+  ],
+  [
+   "Chang nasa hi sem amin",
+   "Mi thangvah nang chang jing lou",
+   "Tongsatthang mi hallelujah nang mi",
+   "Mi chang sem ding itna"
+  ],
+  [
+   "Lhung hi pa hinna",
+   "Hat gam pen lhagao",
+   "Hinna hung hallelujah nikho kipa pan jong ahi",
+   "Mun ahi itna jing hat lam vai"
+  ],
+  [
+   "Na thangvah lam lhung nung",
+   "Jing pa nasa lam ahi",
+   "Jong jong hoi kipa Jesu eiho lhah hinna",
+   "Ngai nang ahi sem mun chang mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 266",
+ "proofread": 0,
+ "status": "active"
+}

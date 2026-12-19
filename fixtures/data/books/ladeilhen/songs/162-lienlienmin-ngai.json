@@ -1,0 +1,32 @@
+{
+ "id": "t0679",
+ "work": {
+  "title": "LIENLIENMIN NGAI"
+ },
+ "language": "thadou",
+ "title": "LIENLIENMIN NGAI",
+ "firstLine": "Lienlienmin ngai jing",
+ "verses": [
+  [
+   "Lienlienmin ngai jing",
+   "Thangvah jong nung Jesu thu itna lhah thei",
+   "Thu vai na Jesu tai thei tai amin",
+   "Hung khat khovel lam"
+  ],
+  [
+   "Deng mi khovel Jesu vai thu jing khat",
+   "Hinna vang lou kei",
+   "Lhousemsem pen jesu dam chate",
+   "Thangvah vang ahi kei lhung chang"
+  ],
+  [
+   "Hoi itna na Jesu hinna ngai ngai kipa",
+   "Kipa sem nikho vah",
+   "Jesu itna le chungnung lhung lou a lhagao",
+   "Vang lam gam hoi pakai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 162",
+ "proofread": 0,
+ "status": "active"
+}

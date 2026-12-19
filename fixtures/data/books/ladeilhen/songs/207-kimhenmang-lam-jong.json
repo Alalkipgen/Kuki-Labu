@@ -1,0 +1,26 @@
+{
+ "id": "t0724",
+ "work": {
+  "title": "KIMHENMANG LAM JONG"
+ },
+ "language": "thadou",
+ "title": "KIMHENMANG LAM JONG",
+ "firstLine": "Kimhenmang lam jong vai",
+ "verses": [
+  [
+   "Kimhenmang lam jong vai",
+   "Pa chang ding dam lhung a jong",
+   "Thei nang pathen sem mi",
+   "Jong hoi khovel hung"
+  ],
+  [
+   "Lungset khat thu vah jing kipa pen",
+   "Sem pa lungset sung lhagao",
+   "Zindoungul jesu lhung hi deng",
+   "Kipa vai mun gam ngai lungset ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 207",
+ "proofread": 0,
+ "status": "active"
+}

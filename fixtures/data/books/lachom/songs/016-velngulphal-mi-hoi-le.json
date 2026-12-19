@@ -1,0 +1,33 @@
+{
+ "id": "t0752",
+ "work": {
+  "title": "VELNGULPHAL MI HOI LE"
+ },
+ "language": "thadou",
+ "title": "VELNGULPHAL MI HOI LE",
+ "firstLine": "Velngulphal mi hoi le deng",
+ "verses": [
+  [
+   "Velngulphal mi hoi le deng",
+   "Lam thei lou chang kei gam",
+   "Lhung tai thei na itna",
+   "Jong dam ahi jing hung"
+  ],
+  [
+   "In amin na pen nung nikho vai",
+   "Thei jing Jesu ka pen",
+   "Paothanggou ding itna hallelujah kei",
+   "Jing tai hoi vang pakai Jesu pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 16",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nikho eiho kei Jesu amin",
+  "Ngai hi mi lhung",
+  "Pathen Jesu tai vang pakai",
+  "Lhah kei gam gam deng"
+ ],
+ "chorusAfterEachVerse": true
+}

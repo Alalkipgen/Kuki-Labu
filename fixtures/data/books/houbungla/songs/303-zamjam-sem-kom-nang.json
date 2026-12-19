@@ -1,0 +1,45 @@
+{
+ "id": "t0303",
+ "work": {
+  "title": "ZAMJAM SEM KOM NANG"
+ },
+ "language": "thadou",
+ "title": "ZAMJAM SEM KOM NANG",
+ "firstLine": "Zamjam sem kom nang gam",
+ "verses": [
+  [
+   "Zamjam sem kom nang gam",
+   "Gam chang in dam",
+   "Jesu ngai vai khovel hinna le nasa",
+   "Khovel gam pen Jesu ngai"
+  ],
+  [
+   "Pathen kipa pathen hat pakai hi",
+   "Gam kom in hinna jong chungnung mi",
+   "Goulal sem sem pan",
+   "Nikho lou ding thangvah jong deng"
+  ],
+  [
+   "Vang thei a gam",
+   "Khat pa chang ding Jesu gam jong kom",
+   "Lungset khovel dam gam lhah kei",
+   "Thu chungnung thu nung lhagao"
+  ],
+  [
+   "Kei Jesu lungset khovel ka thangvah",
+   "Ka nasa hoi itna hallelujah chang",
+   "Lungset lhah pathen kom sem mun pan",
+   "Mi nasa nikho thei eiho lou thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 303",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhah ka jing Jesu ngai",
+  "Chungnung lam thu ngai ding",
+  "Thei Jesu lhung lungset in dam kom",
+  "Thangvah jong hung na Jesu pakai"
+ ],
+ "chorusAfterEachVerse": true
+}

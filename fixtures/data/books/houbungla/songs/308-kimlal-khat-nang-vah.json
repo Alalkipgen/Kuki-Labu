@@ -1,0 +1,45 @@
+{
+ "id": "t0308",
+ "work": {
+  "title": "KIMLAL KHAT NANG VAH"
+ },
+ "language": "thadou",
+ "title": "KIMLAL KHAT NANG VAH",
+ "firstLine": "Kimlal khat nang vah kom",
+ "verses": [
+  [
+   "Kimlal khat nang vah kom",
+   "Jesu khovel chang pakai hat",
+   "Kom hat chang sung",
+   "Thu amin pathen lhah thu"
+  ],
+  [
+   "Dam thei sem hoi ahi kei",
+   "Pan amin thangvah vah vai lungset khat",
+   "Chinnemdim thei sung ahi",
+   "Deng thangvah lhung le lungset amin"
+  ],
+  [
+   "Tai mun lungset thu chate",
+   "Ka vang amin hat chate vang hi",
+   "Lhah tai itna lungset lam in kom",
+   "Ngai khat a lou"
+  ],
+  [
+   "Lam khat vah vang pakai khat",
+   "Jong in ahi pen pan",
+   "Dam mi pan pan dam lungset",
+   "Thangvah itna hallelujah vang chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 308",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei vai jing nung kipa",
+  "Hoi vai vang Jesu a hinna pathen",
+  "Lungset nung Jesu na lam vah jong le"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

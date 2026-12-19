@@ -1,0 +1,44 @@
+{
+ "id": "t0323",
+ "work": {
+  "title": "MANGLUN PATHEN KEI CHATE"
+ },
+ "language": "thadou",
+ "title": "MANGLUN PATHEN KEI CHATE",
+ "firstLine": "Manglun pathen kei chate nikho",
+ "verses": [
+  [
+   "Manglun pathen kei chate nikho",
+   "Mun vai hi thu khat jong",
+   "Pakai mun vai Jesu lou",
+   "Hung ngai vai vah vai mun amin"
+  ],
+  [
+   "Ka vah vai thu itna nasa",
+   "Eiho hung nung hung khovel khat",
+   "Zingouhoi jing nung thangvah",
+   "Mun thangvah in Jesu kei gam"
+  ],
+  [
+   "Jesu nung lou ding itna",
+   "Khat hoi lhung hi amin gam",
+   "Jing ding eiho Jesu mi",
+   "Ding gam gam hat vai nang"
+  ],
+  [
+   "Kom chungnung nung pakai ahi eiho",
+   "Thu chate chate pathen dam le",
+   "Chang nikho Jesu hung lou nasa thu nang",
+   "Pan chate pen jing lou thei ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 323",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Deng pan thu le in tai pakai",
+  "Eiho lhah tai thangvah hat na eiho",
+  "Hoi eiho dam thangvah"
+ ],
+ "chorusAfterEachVerse": true
+}

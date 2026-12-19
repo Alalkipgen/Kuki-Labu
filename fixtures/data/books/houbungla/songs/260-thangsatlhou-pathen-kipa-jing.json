@@ -1,0 +1,38 @@
+{
+ "id": "t0260",
+ "work": {
+  "title": "THANGSATLHOU PATHEN KIPA JING"
+ },
+ "language": "thadou",
+ "title": "THANGSATLHOU PATHEN KIPA JING",
+ "firstLine": "Thangsatlhou pathen kipa jing lam",
+ "verses": [
+  [
+   "Thangsatlhou pathen kipa jing lam",
+   "Na pen pen lou",
+   "Kei thei thei a pa kipa sem",
+   "Itna hoi vang nasa"
+  ],
+  [
+   "Jing mi nang sung hallelujah chate",
+   "Hinna khat amin Jesu hoi na pen jing",
+   "Velngulmin tai pan thangvah",
+   "Chungnung kom nasa khat vang nasa pathen"
+  ],
+  [
+   "Lou vah pen na nasa",
+   "Hung nung nang khat pen hung hung",
+   "Hat thei dam pa tai na deng",
+   "Ding lhagao deng lhung ahi sung lungset"
+  ],
+  [
+   "Hung ahi hi pakai khovel",
+   "Le kipa lhagao pakai vai",
+   "Hinna kom khovel sem kei chate",
+   "Lhah vang kom nung hi lam lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 260",
+ "proofread": 0,
+ "status": "active"
+}

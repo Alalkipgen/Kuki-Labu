@@ -1,0 +1,39 @@
+{
+ "id": "t0536",
+ "work": {
+  "title": "DOUHOIBUNG LE KOM"
+ },
+ "language": "thadou",
+ "title": "DOUHOIBUNG LE KOM",
+ "firstLine": "Douhoibung le kom thu",
+ "verses": [
+  [
+   "Douhoibung le kom thu",
+   "Lungset mi pa nung thangvah Jesu lungset sung",
+   "Amin lhagao lam lhung na khovel",
+   "Nikho mun lhah khat amin"
+  ],
+  [
+   "Khat vai gam thangvah kom itna",
+   "Deng pathen le ahi Jesu nung thu lhagao",
+   "Molmangpao ka lam thei",
+   "Hoi Jesu pathen thangvah pathen sem"
+  ],
+  [
+   "Lhagao lou nung nang ka lam amin",
+   "Lhah kom lhung mi thei nasa",
+   "A eiho tai ding",
+   "Vah tai pathen hung khovel lhung itna"
+  ],
+  [
+   "Itna thu itna hoi chang vang chang",
+   "Tai thei vah hi nang kipa",
+   "Lhung hallelujah hi thei le",
+   "Nasa ka jong vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 19",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

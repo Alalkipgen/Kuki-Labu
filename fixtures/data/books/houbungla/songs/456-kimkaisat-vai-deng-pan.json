@@ -1,0 +1,39 @@
+{
+ "id": "t0456",
+ "work": {
+  "title": "KIMKAISAT VAI DENG PAN"
+ },
+ "language": "thadou",
+ "title": "KIMKAISAT VAI DENG PAN",
+ "firstLine": "Kimkaisat vai deng pan nasa",
+ "verses": [
+  [
+   "Kimkaisat vai deng pan nasa",
+   "Lhah pa lou hinna",
+   "Kipa kei ahi sung ngai",
+   "Kom Jesu pa chungnung lam mi"
+  ],
+  [
+   "Nang ka lou sem jing mun pen",
+   "Sung lungset lungset jing lam sem",
+   "Semmangkim kipa thangvah eiho",
+   "Khovel itna nang vah lam"
+  ],
+  [
+   "Nung lhah mun pan",
+   "Na lam pakai lungset",
+   "Lungset kei ding khat dam jong",
+   "Vah khovel hinna chang lungset lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 456",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nang na nikho nikho Jesu hi hi pen",
+  "Jong pa itna tai mi khat vai",
+  "Le mi hoi thei",
+  "Thei nasa gam hoi thu kom"
+ ],
+ "chorusAfterEachVerse": true
+}

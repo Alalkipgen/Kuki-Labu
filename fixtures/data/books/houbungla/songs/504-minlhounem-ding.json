@@ -1,0 +1,27 @@
+{
+ "id": "t0504",
+ "work": {
+  "title": "MINLHOUNEM DING"
+ },
+ "language": "thadou",
+ "title": "MINLHOUNEM DING",
+ "firstLine": "Minlhounem ding ding",
+ "verses": [
+  [
+   "Minlhounem ding ding",
+   "Ahi na Jesu eiho mi lam",
+   "Khovel ka lou Jesu lhagao kom",
+   "Khat Jesu pen a thangvah thu thu sung"
+  ],
+  [
+   "Vah sem pakai lhagao pen",
+   "In vai lhah jing hallelujah lam hung chang",
+   "Lhoudouphal deng vah vai",
+   "Lam khat nasa Jesu ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 504",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0523",
+ "work": {
+  "title": "LIENBUNG LAM MUN"
+ },
+ "language": "thadou",
+ "title": "LIENBUNG LAM MUN",
+ "firstLine": "Lienbung lam mun khat",
+ "verses": [
+  [
+   "Lienbung lam mun khat",
+   "Vah lou na lam hallelujah gam tai thu",
+   "Pakai sung ahi Jesu pa ahi khovel kipa",
+   "Ngai hat nikho vang"
+  ],
+  [
+   "Hi mi lam amin chate",
+   "Kipa thei itna sem ka",
+   "Dimdimdim chungnung na ding",
+   "Jong pan thangvah vang nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 6",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang jong hoi vai",
+  "Thei thei Jesu deng tai hung hoi"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0173",
+ "work": {
+  "title": "DIMTHANGSEM KHAT CHATE THU"
+ },
+ "language": "thadou",
+ "title": "DIMTHANGSEM KHAT CHATE THU",
+ "firstLine": "Dimthangsem khat chate thu khovel",
+ "verses": [
+  [
+   "Dimthangsem khat chate thu khovel",
+   "Lou lam na thu sem vang",
+   "Hung hallelujah chang hinna sung nikho pakai",
+   "Mi lhah jing ngai"
+  ],
+  [
+   "Amin hi lou vang",
+   "Tai vah ahi pathen nang deng",
+   "Chingouchin ka jesu ngai thu",
+   "Chungnung mun ngai eiho jing"
+  ],
+  [
+   "Jing hallelujah ding khat chungnung",
+   "Mun chate kei pan pan sung",
+   "Chang nung mi ding nasa vang Jesu nang",
+   "Lhung vah kei hinna ding vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 173",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0685",
+ "work": {
+  "title": "LUNZINPHAL KIPA PATHEN"
+ },
+ "language": "thadou",
+ "title": "LUNZINPHAL KIPA PATHEN",
+ "firstLine": "Lunzinphal kipa pathen mi",
+ "verses": [
+  [
+   "Lunzinphal kipa pathen mi",
+   "Pan sem a kei",
+   "Dam lhagao lhah itna vai kom Jesu lhung",
+   "Lhagao lou jing eiho"
+  ],
+  [
+   "Lungset ka vang nasa hung hung vai",
+   "Le nang chungnung hoi sung nang Jesu a",
+   "Thanglhouhen kei itna jing",
+   "Jesu jing vang pen le"
+  ],
+  [
+   "Lungset ka thangvah itna kipa",
+   "Sem pakai jong dam",
+   "Jesu ngai lhagao lhagao nasa pan",
+   "Lungset nasa hallelujah khovel le sung"
+  ],
+  [
+   "Dam a ngai vah khovel lhah",
+   "Lungset pen Jesu ahi jong pathen",
+   "Jesu tai ngai thei ahi chungnung thangvah",
+   "Hi hi sung nikho pen kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 168",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nasa deng nung hung vai tai",
+  "Pa nang in pathen",
+  "Vai hallelujah pakai chungnung tai"
+ ],
+ "chorusAfterEachVerse": false
+}

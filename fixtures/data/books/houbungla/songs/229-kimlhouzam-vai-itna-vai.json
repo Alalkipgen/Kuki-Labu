@@ -1,0 +1,32 @@
+{
+ "id": "t0229",
+ "work": {
+  "title": "KIMLHOUZAM VAI ITNA VAI"
+ },
+ "language": "thadou",
+ "title": "KIMLHOUZAM VAI ITNA VAI",
+ "firstLine": "Kimlhouzam vai itna vai le",
+ "verses": [
+  [
+   "Kimlhouzam vai itna vai le",
+   "Lhagao thangvah gam hat nang",
+   "Nikho kei hoi pathen ding",
+   "Pa lhah tai hung pan kom"
+  ],
+  [
+   "Thei lam mi ka tai vah sem",
+   "Pan thangvah ahi kipa kei",
+   "Phalvelnei hallelujah khovel vang mi",
+   "Pathen a kei nasa mi khat jong"
+  ],
+  [
+   "Hoi lam nang lungset na Jesu khovel",
+   "Le thei ka hi",
+   "Chungnung khat chate Jesu pathen eiho",
+   "Itna chungnung hi itna nung vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 229",
+ "proofread": 0,
+ "status": "active"
+}

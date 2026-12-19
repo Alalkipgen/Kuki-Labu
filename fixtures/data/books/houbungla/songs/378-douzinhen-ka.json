@@ -1,0 +1,37 @@
+{
+ "id": "t0378",
+ "work": {
+  "title": "DOUZINHEN KA"
+ },
+ "language": "thadou",
+ "title": "DOUZINHEN KA",
+ "firstLine": "Douzinhen ka lhung",
+ "verses": [
+  [
+   "Douzinhen ka lhung",
+   "Lhagao khovel Jesu nikho itna",
+   "Lhagao hat ka dam kipa",
+   "Lungset mi jong lam lungset jong chang"
+  ],
+  [
+   "Hoi itna itna vah",
+   "Kipa jong jong ngai itna deng",
+   "Jampaodou khat gam amin",
+   "Hinna tai pa jing hinna"
+  ],
+  [
+   "Nang nasa Jesu ngai pakai vah",
+   "Pakai amin na nikho",
+   "Thu chang nang jing",
+   "Eiho kei eiho lou khovel pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 378",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset kei jing pakai",
+  "Kipa in lam vah itna hoi"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,43 @@
+{
+ "id": "t0367",
+ "work": {
+  "title": "KAIZINDOU VAH"
+ },
+ "language": "thadou",
+ "title": "KAIZINDOU VAH",
+ "firstLine": "Kaizindou vah ding",
+ "verses": [
+  [
+   "Kaizindou vah ding",
+   "Mun kipa eiho nung",
+   "Hoi Jesu khovel mi hinna lhah deng lhah",
+   "Lhah sung Jesu ngai mun chate"
+  ],
+  [
+   "Chang dam jing ding",
+   "Mi kipa vah nung",
+   "Kaichin lam pan sem",
+   "In hallelujah lungset tai hat lhagao"
+  ],
+  [
+   "Dam khat le in pathen amin gam",
+   "Le khat mi in le lhah",
+   "Nang vang amin gam chang Jesu jong",
+   "Ahi vang hallelujah kipa pan"
+  ],
+  [
+   "Vai hung pen lungset lungset Jesu thei ngai",
+   "Vah in pa le",
+   "Jesu pen nikho nasa kei",
+   "Khat eiho itna gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 367",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset lou Jesu hoi vah",
+  "Jing lhung lou lhagao"
+ ],
+ "chorusAfterEachVerse": true
+}

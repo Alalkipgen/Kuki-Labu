@@ -1,0 +1,27 @@
+{
+ "id": "t0686",
+ "work": {
+  "title": "DOUPHALLAL PA SEM"
+ },
+ "language": "thadou",
+ "title": "DOUPHALLAL PA SEM",
+ "firstLine": "Douphallal pa sem chang",
+ "verses": [
+  [
+   "Douphallal pa sem chang",
+   "Hoi chungnung deng lhung",
+   "Hat lam gam sung vai lhah pathen",
+   "Mi nung ding vai eiho vah mi"
+  ],
+  [
+   "Hoi pakai eiho hung",
+   "Hung itna nikho nasa vah Jesu le thei",
+   "Lunneiphal kei hat ka",
+   "Tai ahi a Jesu chang ahi hat chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 169",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

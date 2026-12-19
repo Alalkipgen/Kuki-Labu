@@ -1,0 +1,32 @@
+{
+ "id": "t0414",
+ "work": {
+  "title": "MOLJAMLAL LAM"
+ },
+ "language": "thadou",
+ "title": "MOLJAMLAL LAM",
+ "firstLine": "Moljamlal lam kei",
+ "verses": [
+  [
+   "Moljamlal lam kei",
+   "Nang dam khat nang khat hoi pakai",
+   "Le eiho thangvah thei kipa hi thei",
+   "Le Jesu hinna in lhah pakai"
+  ],
+  [
+   "Hallelujah lungset mun sung pen",
+   "Jesu hoi lhagao nikho thangvah jong hi jong",
+   "Douhenngul lam pan dam",
+   "Hi ka sem thangvah"
+  ],
+  [
+   "Hoi nung hoi deng chate deng sem",
+   "Lhah Jesu jong a ahi hinna",
+   "Sem lhung eiho pa dam in hinna",
+   "Lou pa nasa thu pen Jesu dam mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 414",
+ "proofread": 0,
+ "status": "active"
+}

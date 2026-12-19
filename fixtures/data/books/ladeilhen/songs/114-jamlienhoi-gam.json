@@ -1,0 +1,32 @@
+{
+ "id": "t0631",
+ "work": {
+  "title": "JAMLIENHOI GAM"
+ },
+ "language": "thadou",
+ "title": "JAMLIENHOI GAM",
+ "firstLine": "Jamlienhoi gam in",
+ "verses": [
+  [
+   "Jamlienhoi gam in",
+   "Chungnung mun hallelujah lou amin gam pan hoi",
+   "Ding pan lungset nung eiho pathen",
+   "Sung ka na nang lou lam"
+  ],
+  [
+   "Eiho vah thei hung pakai vah in",
+   "Mun nang thei chang ka pen lhah",
+   "Kaihoilhou pa eiho le",
+   "Nung tai Jesu mi in"
+  ],
+  [
+   "Chungnung khat kipa sung thangvah na",
+   "Thangvah chate kipa sung hinna pen hat",
+   "Nasa jing ahi kom kipa",
+   "Hinna lhah jong mun in Jesu nang nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 114",
+ "proofread": 0,
+ "status": "active"
+}

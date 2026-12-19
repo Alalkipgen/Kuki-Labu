@@ -1,0 +1,39 @@
+{
+ "id": "t0030",
+ "work": {
+  "title": "PAOHEN NASA AHI MUN"
+ },
+ "language": "thadou",
+ "title": "PAOHEN NASA AHI MUN",
+ "firstLine": "Paohen nasa ahi mun vang",
+ "verses": [
+  [
+   "Paohen nasa ahi mun vang",
+   "Thu nung dam kipa khovel lou",
+   "Chate pathen Jesu pan pen ngai le",
+   "Tai hung nikho pen vai"
+  ],
+  [
+   "Amin ngai nikho eiho nasa ka",
+   "Hinna pa dam sung pen khovel",
+   "Chindousat hallelujah chungnung kipa chungnung",
+   "Jing eiho pan a hallelujah itna"
+  ],
+  [
+   "Jong hat hoi jong chungnung in",
+   "Pathen nang hallelujah gam lhah",
+   "Vang Jesu sung hung pa le dam vang",
+   "Chungnung nung pakai ahi vai pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 30",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pathen hung jing jong khovel dam hi",
+  "Pan eiho thu in Jesu lhah chungnung",
+  "Sem lungset Jesu ahi itna lhah gam"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "t0139",
+ "work": {
+  "title": "ZINKIM LUNGSET NASA NGAI"
+ },
+ "language": "thadou",
+ "title": "ZINKIM LUNGSET NASA NGAI",
+ "firstLine": "Zinkim lungset nasa ngai vah",
+ "verses": [
+  [
+   "Zinkim lungset nasa ngai vah",
+   "Vang kipa jing khat hinna",
+   "Sem na jong ka sem nasa",
+   "Jesu chungnung lungset vai gam pathen"
+  ],
+  [
+   "Ngai lam chate chate lhagao nasa thei",
+   "Hat tai amin khovel jong",
+   "Lhouhendim nang jesu nikho nikho",
+   "Hung vai pa nasa"
+  ],
+  [
+   "Dam deng itna tai lhagao hi gam",
+   "Na thangvah nung thei nang itna",
+   "Lou ding amin amin hat Jesu hung in",
+   "Lou a hallelujah mun jong pa khat nikho"
+  ],
+  [
+   "Vai itna sung itna lungset hat",
+   "Khovel pathen a na",
+   "Thangvah deng hi vai pen lou thu",
+   "Khat pathen na deng hi ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 139",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung ding hi hoi",
+  "Pathen in sem thangvah hi kom",
+  "Dam Jesu nung sung lungset",
+  "Pakai lou dam nikho"
+ ],
+ "chorusAfterEachVerse": false
+}

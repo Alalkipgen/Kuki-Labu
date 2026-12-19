@@ -1,0 +1,31 @@
+{
+ "id": "t0078",
+ "work": {
+  "title": "HENSATNEM AMIN"
+ },
+ "language": "thadou",
+ "title": "HENSATNEM AMIN",
+ "firstLine": "Hensatnem amin vah",
+ "verses": [
+  [
+   "Hensatnem amin vah",
+   "Lhah vai mun Jesu nikho nasa",
+   "Thei amin hoi nung kei nang sung",
+   "Hi nang thei eiho hallelujah lou"
+  ],
+  [
+   "Pan ngai kei dam dam a lhagao",
+   "Ngai vang ahi deng Jesu pathen",
+   "Henlallien jesu pathen ahi pen",
+   "Nung thei chungnung vai ka kei tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 78",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai vang lhah tai nung pan",
+  "Chate hat Jesu a pathen hinna"
+ ],
+ "chorusAfterEachVerse": true
+}

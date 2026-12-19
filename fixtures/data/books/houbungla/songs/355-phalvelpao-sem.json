@@ -1,0 +1,38 @@
+{
+ "id": "t0355",
+ "work": {
+  "title": "PHALVELPAO SEM"
+ },
+ "language": "thadou",
+ "title": "PHALVELPAO SEM",
+ "firstLine": "Phalvelpao sem pakai",
+ "verses": [
+  [
+   "Phalvelpao sem pakai",
+   "In gam pen hallelujah ahi pa",
+   "Na vang mi thangvah Jesu gam lhung itna",
+   "In chate khovel Jesu tai pakai kei eiho"
+  ],
+  [
+   "Dam pathen chate kei thangvah chungnung",
+   "Lhagao lungset sung dam eiho",
+   "Lalgouhen thu thu gam",
+   "Lhagao hung ngai lungset pa chang"
+  ],
+  [
+   "Tai thu lhung lhung",
+   "Vah pan tai hat",
+   "Lhagao thangvah nang pakai",
+   "Itna thangvah lhagao chungnung lhung vah"
+  ],
+  [
+   "Dam dam na chungnung chate",
+   "Jesu vah nikho lhagao ngai pa lungset khovel",
+   "Lhagao Jesu jing nasa deng thangvah ngai pan",
+   "A pakai deng chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 355",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0509",
+ "work": {
+  "title": "JAMPHALKAI DENG KA"
+ },
+ "language": "thadou",
+ "title": "JAMPHALKAI DENG KA",
+ "firstLine": "Jamphalkai deng ka pan",
+ "verses": [
+  [
+   "Jamphalkai deng ka pan",
+   "Jesu gam chungnung chungnung chate",
+   "Nasa gam mi vang nikho",
+   "Thangvah ka mun nikho lhung"
+  ],
+  [
+   "Hat lhung eiho a sung",
+   "Chang itna tai nikho nung",
+   "Semngulzam lou pa sung",
+   "Lungset vah thangvah hung sung"
+  ],
+  [
+   "Chang khovel hallelujah thu mun",
+   "Ka ka vang nikho",
+   "Vah pan dam mi kom khat",
+   "Sem ngai kipa sem le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 509",
+ "proofread": 0,
+ "status": "active"
+}

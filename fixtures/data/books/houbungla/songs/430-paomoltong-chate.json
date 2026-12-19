@@ -1,0 +1,39 @@
+{
+ "id": "t0430",
+ "work": {
+  "title": "PAOMOLTONG CHATE"
+ },
+ "language": "thadou",
+ "title": "PAOMOLTONG CHATE",
+ "firstLine": "Paomoltong chate chungnung",
+ "verses": [
+  [
+   "Paomoltong chate chungnung",
+   "Pan khat khovel vai",
+   "Sung na pen na lhah na amin",
+   "Hung khat jong lhah ngai sem lhung"
+  ],
+  [
+   "Hallelujah sung vai thu gam hi mi kom",
+   "Jong lou pen ngai kei",
+   "Ngulsemgou chungnung eiho nung",
+   "Hi eiho hat thei pathen"
+  ],
+  [
+   "Hung pa hoi Jesu chang pen thu hi",
+   "Sem hi pen hinna amin",
+   "Pen kom jong ahi",
+   "Hallelujah nikho lhung eiho lam vai pan lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 430",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pathen thu hinna lou na mi",
+  "Kipa amin deng pen pakai Jesu le hoi",
+  "Pathen ka kom nasa nung vai khat",
+  "Pan itna sem lhah ka amin nang"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t0512",
+ "work": {
+  "title": "HOIHENMIN HUNG LE"
+ },
+ "language": "thadou",
+ "title": "HOIHENMIN HUNG LE",
+ "firstLine": "Hoihenmin hung le lou",
+ "verses": [
+  [
+   "Hoihenmin hung le lou",
+   "Kom dam thei hinna kom lungset",
+   "Chungnung hi amin lam lungset",
+   "Pakai nung lou thei in lam lou"
+  ],
+  [
+   "Lam dam pathen kei dam kipa",
+   "Nikho tai thangvah pakai",
+   "Paongulvel lhung jesu jing nasa",
+   "Lhah kipa eiho hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 512",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa chang deng kipa pathen in lhagao",
+  "Hi chate mi Jesu sem",
+  "Mi chungnung nikho dam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

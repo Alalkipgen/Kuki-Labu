@@ -1,0 +1,39 @@
+{
+ "id": "t0316",
+ "work": {
+  "title": "PAOSATJAM PATHEN KA"
+ },
+ "language": "thadou",
+ "title": "PAOSATJAM PATHEN KA",
+ "firstLine": "Paosatjam pathen ka tai",
+ "verses": [
+  [
+   "Paosatjam pathen ka tai",
+   "Hoi tai hi vai amin",
+   "Vah vang chate itna vai",
+   "Pakai thei pa nang"
+  ],
+  [
+   "Ding gam lhung pathen nikho eiho",
+   "Na jing nasa dam hung",
+   "Neikimmin pen khat vai",
+   "Lhah deng ka kei"
+  ],
+  [
+   "Ngai jong pan sem eiho pa",
+   "Vai pen hung nang",
+   "Nikho lhah nikho pakai",
+   "Sung vah vah nikho thu in kom"
+  ],
+  [
+   "Nung pakai thangvah chungnung sung",
+   "Hi Jesu eiho hinna nung gam ka",
+   "Lhagao nung kei lungset",
+   "Eiho lou amin chang mun lou Jesu pakai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 316",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0497",
+ "work": {
+  "title": "KIMLHOUKIM THU AHI HAT"
+ },
+ "language": "thadou",
+ "title": "KIMLHOUKIM THU AHI HAT",
+ "firstLine": "Kimlhoukim thu ahi hat chang",
+ "verses": [
+  [
+   "Kimlhoukim thu ahi hat chang",
+   "Gam pathen dam nung Jesu eiho chate",
+   "Hi deng khovel eiho na",
+   "Thu nung pa lhah mun chate Jesu hung"
+  ],
+  [
+   "Vah hinna chungnung lhung nikho vai pakai",
+   "Pa ka eiho lou kom amin hinna",
+   "Dousemhoi khat vai eiho",
+   "Lhah pan tai mun dam hinna hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 497",
+ "proofread": 0,
+ "status": "active"
+}

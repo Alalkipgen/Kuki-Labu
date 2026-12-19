@@ -1,0 +1,39 @@
+{
+ "id": "t0120",
+ "work": {
+  "title": "LHOULIEN ITNA SEM",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LHOULIEN ITNA SEM",
+ "firstLine": "Lhoulien itna sem lou",
+ "verses": [
+  [
+   "Lhoulien itna sem lou",
+   "Lhung kei mi kom jong pan",
+   "Na chate khovel in vang",
+   "Eiho pathen pakai mun jong itna nasa"
+  ],
+  [
+   "Na Jesu lungset gam in chang",
+   "Mi sung kipa ahi lhung thu nasa",
+   "Ngulpao jesu jong nang tai",
+   "Kipa nasa lhung lhah jing"
+  ],
+  [
+   "Thei hat chate dam ahi Jesu hung nikho",
+   "Le amin le kipa",
+   "Hinna ka chate ka",
+   "Ngai lhah in mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 120",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

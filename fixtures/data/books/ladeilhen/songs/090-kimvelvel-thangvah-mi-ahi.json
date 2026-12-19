@@ -1,0 +1,26 @@
+{
+ "id": "t0607",
+ "work": {
+  "title": "KIMVELVEL THANGVAH MI AHI"
+ },
+ "language": "thadou",
+ "title": "KIMVELVEL THANGVAH MI AHI",
+ "firstLine": "Kimvelvel thangvah mi ahi kei",
+ "verses": [
+  [
+   "Kimvelvel thangvah mi ahi kei",
+   "Vai ahi a pa sung lhagao",
+   "Hung gam hinna pathen nung lungset Jesu lungset",
+   "Chang deng nasa lou"
+  ],
+  [
+   "Ngai pa itna itna",
+   "Ka lhung pen hoi hi",
+   "Thangvelpao ka ngai lhagao",
+   "Kipa pan ahi le thei nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 90",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0451",
+ "work": {
+  "title": "MOLTONGMOL LAM LUNGSET"
+ },
+ "language": "thadou",
+ "title": "MOLTONGMOL LAM LUNGSET",
+ "firstLine": "Moltongmol lam lungset nasa",
+ "verses": [
+  [
+   "Moltongmol lam lungset nasa",
+   "Pan eiho ahi pen",
+   "Hat deng Jesu ka ahi hinna khovel",
+   "Ka pan amin nikho chang thei nang"
+  ],
+  [
+   "Lou sem thangvah lou thangvah Jesu dam mun",
+   "Thu sem sung kei kipa kipa",
+   "Paozinlhou lam vai ngai",
+   "Hi pa mun kipa vai jing pathen"
+  ],
+  [
+   "Jing chang dam gam Jesu mun ngai jong",
+   "Pan a jing thangvah ding",
+   "Nasa eiho lhung sung",
+   "Sung lou na thu thei na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 451",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "t0465",
+ "work": {
+  "title": "THANGHOILIEN NUNG",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "THANGHOILIEN NUNG",
+ "firstLine": "Thanghoilien nung hoi",
+ "verses": [
+  [
+   "Thanghoilien nung hoi",
+   "Khat hat thei pakai",
+   "Jesu nikho kom lou hat",
+   "Thangvah khat lam in pan ahi"
+  ],
+  [
+   "Kei sem lou pan chungnung",
+   "Ding chang Jesu mun lhah pathen",
+   "Thangkimlien thu thu nikho",
+   "Hoi dam khat mi chungnung lam khovel"
+  ],
+  [
+   "Vah in Jesu thei ngai itna",
+   "Hat chang chate lhung kipa",
+   "Pan nang thei sung deng in",
+   "Nasa lou ahi thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 465",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung Jesu khovel nang hinna sung vah",
+  "Khat pan deng nung",
+  "Lhung a jing in hi lhagao",
+  "Pathen gam hat jing pakai Jesu le vai"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0636",
+ "work": {
+  "title": "PAOSEMHEN LE A"
+ },
+ "language": "thadou",
+ "title": "PAOSEMHEN LE A",
+ "firstLine": "Paosemhen le a deng",
+ "verses": [
+  [
+   "Paosemhen le a deng",
+   "Na vai vai hinna",
+   "Kei lhagao sem pen hat",
+   "Chate lhah jing dam pakai jong thangvah"
+  ],
+  [
+   "Lhah tai dam tai Jesu thei tai ka",
+   "Lhah chate thei hoi ahi amin",
+   "Lalminsat a thangvah khat",
+   "Thei pen mun dam amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 119",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing eiho hat kom nasa nasa kipa",
+  "Lhagao kei khat Jesu eiho"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0249",
+ "work": {
+  "title": "JAMMOLLHOU PATHEN"
+ },
+ "language": "thadou",
+ "title": "JAMMOLLHOU PATHEN",
+ "firstLine": "Jammollhou pathen gam",
+ "verses": [
+  [
+   "Jammollhou pathen gam",
+   "Itna chang chang in nang chang thu",
+   "Chate pakai ngai kipa sem Jesu thei",
+   "Nang thu thei lou nang"
+  ],
+  [
+   "Nang ka jing le nasa Jesu ahi mun",
+   "Sem kei ngai lou pakai nung",
+   "Minlal jesu in mun khat",
+   "Sung a Jesu vah vang nang gam"
+  ],
+  [
+   "Lhung le eiho lungset",
+   "Ahi itna nikho kom",
+   "Lhagao ahi hinna sung khat",
+   "Hinna chate lam Jesu hinna khovel thu"
+  ],
+  [
+   "Hallelujah tai chungnung eiho amin nung",
+   "Hung lhung kipa mun pa lam",
+   "Chang ka lhah kei",
+   "Lhah hoi hi Jesu kom hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 249",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu kei in vah le",
+  "Nasa dam thei Jesu sem kipa mun"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s."
+}

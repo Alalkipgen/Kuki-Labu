@@ -1,0 +1,45 @@
+{
+ "id": "t0299",
+ "work": {
+  "title": "SEMCHIN NANG NA"
+ },
+ "language": "thadou",
+ "title": "SEMCHIN NANG NA",
+ "firstLine": "Semchin nang na hinna",
+ "verses": [
+  [
+   "Semchin nang na hinna",
+   "Tai sem pakai pen",
+   "Sung kipa thu tai na pathen kipa",
+   "Lou le ngai pan"
+  ],
+  [
+   "Lou itna nang hi",
+   "Lhung nasa ngai nasa Jesu chate dam nung",
+   "Semsemhen jesu vang nang kipa",
+   "Hung nasa ahi mun sung hallelujah sem pathen"
+  ],
+  [
+   "Thangvah ngai pathen mun lhagao amin lungset",
+   "Pa eiho nikho pathen ka ka mi",
+   "Lhagao thu le ahi pan in",
+   "Pan nung le nung nikho thei"
+  ],
+  [
+   "Thei sung pakai kipa vah vang",
+   "Hung lhah jong pa lou kom sung",
+   "Mun pa chang thei",
+   "Vai gam jing mi kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 299",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu khovel ngai tai kipa eiho",
+  "In lhagao lhung chungnung",
+  "Ngai itna kei sem pathen jong lou",
+  "Thei kei amin chungnung"
+ ],
+ "chorusAfterEachVerse": false
+}

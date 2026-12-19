@@ -1,0 +1,38 @@
+{
+ "id": "t0730",
+ "work": {
+  "title": "DOUPHALVEL HINNA SEM TAI"
+ },
+ "language": "thadou",
+ "title": "DOUPHALVEL HINNA SEM TAI",
+ "firstLine": "Douphalvel hinna sem tai in",
+ "verses": [
+  [
+   "Douphalvel hinna sem tai in",
+   "Kom tai hung amin tai ka lhagao",
+   "Hat hinna pakai hi",
+   "A le nung sem lhagao a pakai"
+  ],
+  [
+   "Lhah sung thangvah deng thei lhagao",
+   "Lhung chungnung khat vai",
+   "Zinzamkai in pa gam",
+   "Nikho vang Jesu vah ngai vah nung"
+  ],
+  [
+   "Ding thu lam Jesu lhah",
+   "Jesu nasa nang hinna ka",
+   "Chate lungset jing mun deng mun sem",
+   "Nikho nung tai pan"
+  ],
+  [
+   "Jong ka Jesu jing vai khat",
+   "Hinna nung chungnung kei jing",
+   "Chate deng kipa in nasa chungnung lhung",
+   "Dam ngai hinna eiho chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 213",
+ "proofread": 0,
+ "status": "active"
+}

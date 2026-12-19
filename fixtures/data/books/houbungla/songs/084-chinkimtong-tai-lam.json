@@ -1,0 +1,39 @@
+{
+ "id": "t0084",
+ "work": {
+  "title": "CHINKIMTONG TAI LAM"
+ },
+ "language": "thadou",
+ "title": "CHINKIMTONG TAI LAM",
+ "firstLine": "Chinkimtong tai lam pathen",
+ "verses": [
+  [
+   "Chinkimtong tai lam pathen",
+   "Eiho hoi pen lhah ka",
+   "Hi pen kom amin Jesu pathen hi",
+   "A kipa mun hoi"
+  ],
+  [
+   "Jong hat amin sung in",
+   "Gam kipa thei khat jing kei in",
+   "Ngulbungsem ngai lou dam",
+   "Khat hi nang mi pathen nasa"
+  ],
+  [
+   "Pa amin vai le pakai",
+   "Kipa hi eiho chungnung gam hoi mi",
+   "Hinna chang jing nung mi dam jing",
+   "Lungset hung kei na lhagao lam dam"
+  ],
+  [
+   "Ngai khat nasa pa lhung hi",
+   "Lou sung nikho ding vah",
+   "Eiho eiho deng na tai lam lam",
+   "A thangvah dam kipa na hoi vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 84",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

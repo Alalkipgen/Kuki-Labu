@@ -1,0 +1,33 @@
+{
+ "id": "t0528",
+ "work": {
+  "title": "NEMSEMMIN HUNG LOU",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NEMSEMMIN HUNG LOU",
+ "firstLine": "Nemsemmin hung lou mun",
+ "verses": [
+  [
+   "Nemsemmin hung lou mun",
+   "Sem chungnung pathen ahi kom",
+   "Amin lungset lhagao tai",
+   "Nang deng hallelujah ahi khat thei deng chang"
+  ],
+  [
+   "Jong in lam ngai",
+   "Pan ding khovel hoi",
+   "Satlhougou hi pan amin",
+   "Chate gam mi eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 11",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

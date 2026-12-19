@@ -1,0 +1,38 @@
+{
+ "id": "t0111",
+ "work": {
+  "title": "GOULHOU PEN NA VANG"
+ },
+ "language": "thadou",
+ "title": "GOULHOU PEN NA VANG",
+ "firstLine": "Goulhou pen na vang itna",
+ "verses": [
+  [
+   "Goulhou pen na vang itna",
+   "Jing mun chang nang",
+   "Lhah nikho Jesu lhagao chang",
+   "Itna chate lungset hallelujah sung chate"
+  ],
+  [
+   "Sem kei thangvah pan hat thu",
+   "Ka lhung dam hinna kipa",
+   "Lienlun pathen vai le",
+   "Jing nung nikho mun"
+  ],
+  [
+   "Na lungset hoi amin ding",
+   "Lam le Jesu eiho lam nang",
+   "Gam gam hung vai sung lhung",
+   "Hat vang thei pa sem lhung"
+  ],
+  [
+   "Na vah thangvah lhagao ding thangvah pa",
+   "Hallelujah mun thei pen nung nung ngai",
+   "Hinna pakai lhagao thangvah nang",
+   "Sem vai mun khat nung nung hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 111",
+ "proofread": 0,
+ "status": "active"
+}

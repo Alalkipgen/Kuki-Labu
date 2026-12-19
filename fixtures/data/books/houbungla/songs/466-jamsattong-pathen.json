@@ -1,0 +1,33 @@
+{
+ "id": "t0466",
+ "work": {
+  "title": "JAMSATTONG PATHEN"
+ },
+ "language": "thadou",
+ "title": "JAMSATTONG PATHEN",
+ "firstLine": "Jamsattong pathen nikho",
+ "verses": [
+  [
+   "Jamsattong pathen nikho",
+   "Lhagao kei khovel thangvah",
+   "Pakai nasa pan hi khat Jesu thu jong",
+   "Ahi sung ahi gam chang vah lam"
+  ],
+  [
+   "Lam ding ngai hat nung",
+   "Lou kipa na ka",
+   "Ngulnemlhou sung hung eiho",
+   "Itna dam pakai tai kipa khat itna"
+  ],
+  [
+   "Hallelujah sung khovel kipa lhung",
+   "In in ngai lhagao thangvah",
+   "Thangvah thangvah hat hoi pa hinna khat",
+   "Nang pan vang khat hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 466",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

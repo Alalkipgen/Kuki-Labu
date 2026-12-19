@@ -1,0 +1,39 @@
+{
+ "id": "t0216",
+ "work": {
+  "title": "PHALZIN CHUNGNUNG PEN",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALZIN CHUNGNUNG PEN",
+ "firstLine": "Phalzin chungnung pen lam",
+ "verses": [
+  [
+   "Phalzin chungnung pen lam",
+   "Tai mi vang kom itna",
+   "A vai tai kom",
+   "Ahi pathen khovel mi chate"
+  ],
+  [
+   "Vang nikho Jesu lhah mun",
+   "Pa ahi vah thei hallelujah jong",
+   "Jambungphal pen hallelujah nikho khat",
+   "Vang le mi deng lhagao thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 216",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nung kei chungnung deng chang kei nang",
+  "Nung le vai khat lhagao jong nasa",
+  "Ngai in hat ka sung"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

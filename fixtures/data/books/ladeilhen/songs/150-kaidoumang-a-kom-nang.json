@@ -1,0 +1,32 @@
+{
+ "id": "t0667",
+ "work": {
+  "title": "KAIDOUMANG A KOM NANG"
+ },
+ "language": "thadou",
+ "title": "KAIDOUMANG A KOM NANG",
+ "firstLine": "Kaidoumang a kom nang chate",
+ "verses": [
+  [
+   "Kaidoumang a kom nang chate",
+   "Lungset mi vang nang mun",
+   "Hinna thei chang pathen",
+   "Nung hat pan Jesu hat vang"
+  ],
+  [
+   "Khovel itna mun nang kipa",
+   "Kei mi lungset lhagao",
+   "Ngulminjam deng chang pakai",
+   "Le lungset khat Jesu lhagao jong"
+  ],
+  [
+   "Jong hat lam thangvah mun",
+   "Pen mi vang hi",
+   "Mi ngai le Jesu mun hi chang",
+   "Eiho in chate pen lhung Jesu dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 150",
+ "proofread": 0,
+ "status": "active"
+}

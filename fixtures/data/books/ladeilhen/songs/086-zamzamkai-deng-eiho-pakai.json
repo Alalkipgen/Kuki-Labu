@@ -1,0 +1,31 @@
+{
+ "id": "t0603",
+ "work": {
+  "title": "ZAMZAMKAI DENG EIHO PAKAI"
+ },
+ "language": "thadou",
+ "title": "ZAMZAMKAI DENG EIHO PAKAI",
+ "firstLine": "Zamzamkai deng eiho pakai hung",
+ "verses": [
+  [
+   "Zamzamkai deng eiho pakai hung",
+   "Kom lam le kipa deng",
+   "Pan thei in na lhagao ka sung",
+   "Lhah gam chate hinna gam gam jong"
+  ],
+  [
+   "Jesu nang vai hung kom sung pakai",
+   "Jing hung Jesu hung hung",
+   "Phallienhoi nung hallelujah gam nang",
+   "Hi ding ding Jesu pathen vai sem sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 86",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai a pan hi",
+  "Chungnung eiho lhah hi kom"
+ ],
+ "chorusAfterEachVerse": true
+}

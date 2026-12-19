@@ -4,7 +4,9 @@
 Reads pasted OCR text (from a phone scan of a printed page), splits it at
 hymn-number lines, and reports what it found. DRY-RUN by default: nothing
 is written unless --apply is passed. Drafts are marked proofread=0 and
-must go through the two-pass proofread before any release.
+must go through the two-pass proofread before any release. Drafts go
+into the private data (the data root of tool/data_root.py); writing
+into the synthetic fixtures/ is refused.
 
 Usage:
   python3 tool/ocr_import.py --book houbungla < page.txt          # dry run
@@ -16,7 +18,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from data_root import data_root, is_fixture
+
 START = re.compile(r"^\s*(\d{1,4})[.)]?\s+(\S.*)$")
 
 
@@ -69,7 +72,12 @@ def main() -> int:
     if not args.apply:
         print("ocr_import: dry run — pass --apply to write draft song files")
         return 0
-    out_dir = ROOT / "data" / "books" / args.book / "songs"
+    root = data_root([])
+    if is_fixture(root):
+        print("ocr_import: no private data found (clone Kuki-Labu-Data into private-data/ "
+              "or set KUKI_DATA_ROOT); drafts never go into the synthetic fixtures/")
+        return 1
+    out_dir = root / "data" / "books" / args.book / "songs"
     targets = {}
     for h in hymns:
         slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
@@ -79,7 +87,7 @@ def main() -> int:
         print("ocr_import: refusing to overwrite existing draft files "
               "(pass --force to replace them):")
         for p in existing:
-            print(f"ocr_import:   {p.relative_to(ROOT)}")
+            print(f"ocr_import:   {p.relative_to(root)}")
         return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     for h in hymns:
@@ -99,7 +107,7 @@ def main() -> int:
         }
         path = targets[h["number"]]
         path.write_text(json.dumps(song, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"ocr_import: wrote {path.relative_to(ROOT)}")
+        print(f"ocr_import: wrote {path.relative_to(root)}")
     print("ocr_import: draft IDs (draft-...) are placeholders - the editor assigns the")
     print("ocr_import: permanent ID when adding the entry to book.json, before any merge.")
     print("ocr_import: remember to add entries to book.json and run validate_data.py")

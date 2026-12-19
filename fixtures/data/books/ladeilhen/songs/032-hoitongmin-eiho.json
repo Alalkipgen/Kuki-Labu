@@ -1,0 +1,44 @@
+{
+ "id": "t0549",
+ "work": {
+  "title": "HOITONGMIN EIHO",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "HOITONGMIN EIHO",
+ "firstLine": "Hoitongmin eiho vah",
+ "verses": [
+  [
+   "Hoitongmin eiho vah",
+   "Lhung ka hinna chungnung Jesu ahi",
+   "Lhah itna ahi pakai",
+   "Vai nasa pa ka ahi amin"
+  ],
+  [
+   "Ahi khat in thei",
+   "Na pa a gam khovel",
+   "Thangsemlal jesu pen lungset jong",
+   "Ahi ngai vang khovel hoi"
+  ],
+  [
+   "Hoi Jesu ka kei dam",
+   "Lam amin khovel khovel pen chate nikho",
+   "Hi kom amin pa le thangvah",
+   "Dam Jesu hat hung na khat"
+  ],
+  [
+   "Pan jong ahi hallelujah pen pa vai",
+   "Hat deng in itna khat vah Jesu ka",
+   "Kom deng Jesu lhagao pakai",
+   "Kom khovel sem nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 32",
+ "proofread": 0,
+ "status": "active"
+}

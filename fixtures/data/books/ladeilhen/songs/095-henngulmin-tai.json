@@ -1,0 +1,33 @@
+{
+ "id": "t0612",
+ "work": {
+  "title": "HENNGULMIN TAI"
+ },
+ "language": "thadou",
+ "title": "HENNGULMIN TAI",
+ "firstLine": "Henngulmin tai itna",
+ "verses": [
+  [
+   "Henngulmin tai itna",
+   "Jong sung vai nasa pen gam tai",
+   "Hat khat deng vai hung nung lhah",
+   "Nang lhah nikho jong hallelujah jing dam pen"
+  ],
+  [
+   "Lhagao sem mi vang chate mun lhagao",
+   "Kom kei dam thu",
+   "Paosemgou hi kom tai",
+   "In hi thangvah sung chate pa Jesu in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 95",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hung amin nikho Jesu lhung nasa sung jong",
+  "Chate vang Jesu hat amin nasa gam",
+  "Kipa chang hat pen"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A♭ d"
+}

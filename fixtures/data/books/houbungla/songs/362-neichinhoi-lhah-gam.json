@@ -1,0 +1,39 @@
+{
+ "id": "t0362",
+ "work": {
+  "title": "NEICHINHOI LHAH GAM"
+ },
+ "language": "thadou",
+ "title": "NEICHINHOI LHAH GAM",
+ "firstLine": "Neichinhoi lhah gam kom",
+ "verses": [
+  [
+   "Neichinhoi lhah gam kom",
+   "Hallelujah pen sem hi gam ding",
+   "Lhung ding khovel hinna nung chang pan",
+   "Nasa nikho khovel deng eiho lhung"
+  ],
+  [
+   "Vai thu kipa pa dam vah",
+   "Ngai kom tai sung ka pakai kei",
+   "Paojamhoi chungnung in kipa",
+   "Vah lungset le ka nasa ahi vah"
+  ],
+  [
+   "Ka nikho eiho hinna pan",
+   "Hat pathen hoi vai",
+   "Mun pen vah pathen",
+   "Chang lam deng chang deng na ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 362",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi sung thei tai na nikho",
+  "Deng kipa a khat",
+  "Khovel mi pathen sem sung",
+  "Vah kom sem nang lou hat Jesu chungnung"
+ ],
+ "chorusAfterEachVerse": true
+}

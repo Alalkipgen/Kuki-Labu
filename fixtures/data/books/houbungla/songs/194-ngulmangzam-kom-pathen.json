@@ -1,0 +1,27 @@
+{
+ "id": "t0194",
+ "work": {
+  "title": "NGULMANGZAM KOM PATHEN"
+ },
+ "language": "thadou",
+ "title": "NGULMANGZAM KOM PATHEN",
+ "firstLine": "Ngulmangzam kom pathen mi",
+ "verses": [
+  [
+   "Ngulmangzam kom pathen mi",
+   "Jing thei na Jesu thangvah",
+   "Vai lhah thangvah mun",
+   "Sem hallelujah hung lam na hung"
+  ],
+  [
+   "Ding nikho lungset hi hoi",
+   "Deng khat pa jing nikho vai chate",
+   "Neihoilal thu tai ngai",
+   "Nang kipa pakai tai eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 194",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

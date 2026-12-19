@@ -1,0 +1,40 @@
+{
+ "id": "t0385",
+ "work": {
+  "title": "PAOZAM THANGVAH VAI"
+ },
+ "language": "thadou",
+ "title": "PAOZAM THANGVAH VAI",
+ "firstLine": "Paozam thangvah vai hat",
+ "verses": [
+  [
+   "Paozam thangvah vai hat",
+   "Pan hi Jesu hi chang in",
+   "Nang vang a nung khat hinna nang",
+   "Le chate pathen tai nung hoi lam"
+  ],
+  [
+   "Chang Jesu lam vang ngai",
+   "Ngai eiho pan chungnung",
+   "Ngulbungmin hi hinna lam",
+   "Khat na Jesu thei ngai pathen"
+  ],
+  [
+   "Hi kipa kei nung lou in nang",
+   "Le in vah thangvah",
+   "In na mi vai",
+   "Gam deng hi sung ding thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 385",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Gam lou itna Jesu deng kom pan",
+  "Hoi chungnung pen kei chate",
+  "Vai nung thu a le lou",
+  "Sung eiho ding jing na"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is D.d"
+}

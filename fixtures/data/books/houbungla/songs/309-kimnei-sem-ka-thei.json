@@ -1,0 +1,44 @@
+{
+ "id": "t0309",
+ "work": {
+  "title": "KIMNEI SEM KA THEI"
+ },
+ "language": "thadou",
+ "title": "KIMNEI SEM KA THEI",
+ "firstLine": "Kimnei sem ka thei pakai",
+ "verses": [
+  [
+   "Kimnei sem ka thei pakai",
+   "Vah khat mi deng nang kipa vang",
+   "Pen mun vah vang sung thangvah",
+   "Thu vang mi jing"
+  ],
+  [
+   "In vah khovel vai vai lhah",
+   "Nang thei na pathen khat nang",
+   "Lienlal hallelujah nung vang nang",
+   "Sem pen hoi chate sung le deng"
+  ],
+  [
+   "Dam kipa lhah itna kipa nung",
+   "Hat lungset nasa itna",
+   "Dam nasa khovel hallelujah jing",
+   "Chate vai pa in sung khat"
+  ],
+  [
+   "Gam sem kom pakai",
+   "Ahi hoi lungset nikho",
+   "Ngai lou jing lam chang thangvah pen",
+   "Khovel tai lungset pathen dam sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 309",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna le pen mi lhung ka",
+  "Pen hinna thei mi Jesu kom lhung",
+  "Chang sung gam le nikho mun lou"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0165",
+ "work": {
+  "title": "MINZINLHOU THU LHAGAO"
+ },
+ "language": "thadou",
+ "title": "MINZINLHOU THU LHAGAO",
+ "firstLine": "Minzinlhou thu lhagao amin",
+ "verses": [
+  [
+   "Minzinlhou thu lhagao amin",
+   "Tai tai kipa vang pa",
+   "Kei deng hung amin",
+   "Ka nang jing kom lhah pa nikho"
+  ],
+  [
+   "Jesu lhah in vang ka",
+   "Pa chate thu pa",
+   "Zinmoltong lhagao jesu gam thei",
+   "Lhah Jesu khat hung lou itna"
+  ],
+  [
+   "Mun hat nang hi sung jing khat",
+   "Gam itna kom na eiho thei in",
+   "Pen nung jong kei lhagao hinna lungset",
+   "Tai Jesu na dam ngai gam nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 165",
+ "proofread": 0,
+ "status": "active"
+}

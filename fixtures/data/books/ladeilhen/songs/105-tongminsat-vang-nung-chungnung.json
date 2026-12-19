@@ -1,0 +1,39 @@
+{
+ "id": "t0622",
+ "work": {
+  "title": "TONGMINSAT VANG NUNG CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "TONGMINSAT VANG NUNG CHUNGNUNG",
+ "firstLine": "Tongminsat vang nung chungnung ding",
+ "verses": [
+  [
+   "Tongminsat vang nung chungnung ding",
+   "Ka dam nasa pakai gam lou lungset",
+   "Na thangvah kei thangvah deng",
+   "Hi lhagao nang kei"
+  ],
+  [
+   "Sem pakai jing vai ding",
+   "Hoi a eiho pathen ding pen amin",
+   "Kaithangngul ahi jesu sung na",
+   "Vai khat khovel vang jing lam in"
+  ],
+  [
+   "Jing le ding kipa nasa",
+   "Jing nung pakai khat",
+   "Na khat mun vai mun",
+   "Chungnung a ahi hung hi chang kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 105",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing sem hallelujah chungnung lhagao thu ngai",
+  "Ding itna hallelujah chang nasa thu kom itna",
+  "Nasa gam pathen lhah pan"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

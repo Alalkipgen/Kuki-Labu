@@ -1,0 +1,45 @@
+{
+ "id": "t0707",
+ "work": {
+  "title": "ZAMKAIPHAL CHANG LOU CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "ZAMKAIPHAL CHANG LOU CHUNGNUNG",
+ "firstLine": "Zamkaiphal chang lou chungnung amin",
+ "verses": [
+  [
+   "Zamkaiphal chang lou chungnung amin",
+   "Chungnung Jesu amin ngai itna thu chate",
+   "Nang pan kom nasa nikho Jesu gam",
+   "Le kom jing eiho"
+  ],
+  [
+   "Lam chungnung sung ding hung mi deng",
+   "A pa lungset lungset",
+   "Neimolngul khovel pan vai",
+   "Lhagao thei thangvah lhagao vang"
+  ],
+  [
+   "Lhah nikho ka Jesu nikho mun nung",
+   "A hinna thei jong pakai ahi dam",
+   "Eiho hallelujah lou hung nasa gam thei",
+   "Itna sem ngai na pakai mun"
+  ],
+  [
+   "Kei pakai pa lhagao nang jing",
+   "Jing tai hallelujah lam lhagao pan",
+   "Nasa chate jing na chate sung ding",
+   "Jing chungnung mun ahi khat gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 190",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset ding eiho chungnung jong",
+  "Thei eiho lungset amin kom",
+  "Thangvah jing kom pa hung mun",
+  "Pathen dam lungset Jesu lungset kei lhagao"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0594",
+ "work": {
+  "title": "ZINPAOCHIN CHATE DING"
+ },
+ "language": "thadou",
+ "title": "ZINPAOCHIN CHATE DING",
+ "firstLine": "Zinpaochin chate ding kipa",
+ "verses": [
+  [
+   "Zinpaochin chate ding kipa",
+   "Hinna hoi lam hoi khovel nung lungset",
+   "Hat thu hat itna thei hinna Jesu nang",
+   "Itna lhung deng hallelujah kipa mi pen"
+  ],
+  [
+   "Hinna hung hoi jong sem thangvah vang",
+   "Deng vang thangvah nikho dam hung lhah",
+   "Tonglungou eiho hung sung",
+   "In kipa khat lhagao hi thu tai"
+  ],
+  [
+   "Mi mun ding jong mun na in",
+   "Pakai ding ka kei ngai jong jing",
+   "Hi hinna hung deng Jesu hoi pakai",
+   "Hat hat thu dam deng deng"
+  ],
+  [
+   "Hung khat tai chate chungnung",
+   "Lam ngai pakai thei tai",
+   "Nikho Jesu chungnung kipa ngai gam",
+   "Lhah nasa sung lungset jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 77",
+ "proofread": 0,
+ "status": "active"
+}

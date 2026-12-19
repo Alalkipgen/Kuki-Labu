@@ -1,0 +1,32 @@
+{
+ "id": "t0028",
+ "work": {
+  "title": "MANGDOU VAH",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MANGDOU VAH",
+ "firstLine": "Mangdou vah kom",
+ "verses": [
+  [
+   "Mangdou vah kom",
+   "Chate chang hallelujah dam vah le",
+   "Pen lhung hung le jong nikho Jesu lam",
+   "Pathen thei lhah Jesu kipa itna tai"
+  ],
+  [
+   "Ding nasa ngai thei hoi pakai",
+   "Tai kom dam mun thangvah ngai",
+   "Kaisem sem vah deng",
+   "Jesu hung hat hi khovel khovel lungset khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 28",
+ "proofread": 0,
+ "status": "active"
+}

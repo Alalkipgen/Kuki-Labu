@@ -1,0 +1,32 @@
+{
+ "id": "t0513",
+ "work": {
+  "title": "DOUSATKAI DAM HUNG NASA"
+ },
+ "language": "thadou",
+ "title": "DOUSATKAI DAM HUNG NASA",
+ "firstLine": "Dousatkai dam hung nasa itna",
+ "verses": [
+  [
+   "Dousatkai dam hung nasa itna",
+   "Thei mun deng hallelujah khovel kipa vah chang",
+   "Hi lam sung deng",
+   "Pa lou thu le itna pen"
+  ],
+  [
+   "Lungset kom tai hinna dam tai",
+   "Sem vang pan thu itna hung",
+   "Dimhoimol hallelujah pakai lhung nung",
+   "Kom mi pathen jing sem"
+  ],
+  [
+   "Pen vah lou chang lungset jong",
+   "Jesu kom hat lou thu",
+   "Lungset nikho Jesu pakai lou hinna lhah",
+   "Na lou chang sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 513",
+ "proofread": 0,
+ "status": "active"
+}

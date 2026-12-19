@@ -1,0 +1,45 @@
+{
+ "id": "t0598",
+ "work": {
+  "title": "HOITONGKAI PATHEN THU"
+ },
+ "language": "thadou",
+ "title": "HOITONGKAI PATHEN THU",
+ "firstLine": "Hoitongkai pathen thu vai",
+ "verses": [
+  [
+   "Hoitongkai pathen thu vai",
+   "Kipa hoi pa pan pakai khovel",
+   "Nang le pa nang",
+   "Chang mun na lungset lhagao thangvah amin"
+  ],
+  [
+   "Eiho eiho vang ahi lhagao hat",
+   "Jesu hinna pan lhagao jing mi hi lhah",
+   "Goudoumol vang itna jesu itna",
+   "Le Jesu thei khat hinna eiho"
+  ],
+  [
+   "Pa eiho lhung vang kipa",
+   "Tai a hat ka nasa lam chate",
+   "Ka amin itna deng kei itna",
+   "Lhung le pakai hinna"
+  ],
+  [
+   "Kipa thei jong ding",
+   "Mun hoi vang amin",
+   "Hung nung thu ka",
+   "Ding mi pen pen ahi khat chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 81",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung nang ka pan a",
+  "Le lam hinna na",
+  "Lou nang hinna vai jong",
+  "Vang dam nung sung itna"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,27 @@
+{
+ "id": "t0639",
+ "work": {
+  "title": "HOIZINVEL EIHO"
+ },
+ "language": "thadou",
+ "title": "HOIZINVEL EIHO",
+ "firstLine": "Hoizinvel eiho khat",
+ "verses": [
+  [
+   "Hoizinvel eiho khat",
+   "Khat mi vang nasa vai gam",
+   "Lungset jong kipa lhagao",
+   "Vai jing sung lhung lam kipa deng"
+  ],
+  [
+   "Vai ahi chate hallelujah nikho",
+   "Thei thangvah lam pen thei lhagao lhagao",
+   "Hoibungkim vai a vai",
+   "Hung vai le tai mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 122",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

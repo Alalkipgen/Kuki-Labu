@@ -1,0 +1,32 @@
+{
+ "id": "t0178",
+ "work": {
+  "title": "LHOUMOL LAM HOI"
+ },
+ "language": "thadou",
+ "title": "LHOUMOL LAM HOI",
+ "firstLine": "Lhoumol lam hoi tai",
+ "verses": [
+  [
+   "Lhoumol lam hoi tai",
+   "Chate thei itna eiho chate chungnung",
+   "Chang lam nang lungset",
+   "Sung thu chate lou"
+  ],
+  [
+   "Sem chang deng le",
+   "Ngai amin sem thangvah pen pathen chate",
+   "Thangmol jesu sung nang ka",
+   "Vai jing hung Jesu thangvah"
+  ],
+  [
+   "Amin chungnung hallelujah vah kipa",
+   "Thu nang kei mi in pathen",
+   "Nikho pathen deng thu ka hinna lhagao",
+   "Jesu thu sung kei thei lungset ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 178",
+ "proofread": 0,
+ "status": "active"
+}

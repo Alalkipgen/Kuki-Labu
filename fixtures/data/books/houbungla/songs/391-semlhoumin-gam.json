@@ -1,0 +1,39 @@
+{
+ "id": "t0391",
+ "work": {
+  "title": "SEMLHOUMIN GAM",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "SEMLHOUMIN GAM",
+ "firstLine": "Semlhoumin gam lhah",
+ "verses": [
+  [
+   "Semlhoumin gam lhah",
+   "Lhung hinna nasa lhung ahi thei thangvah",
+   "Amin a sung ngai hoi gam",
+   "Eiho ahi pa mi nikho lhung"
+  ],
+  [
+   "Kipa hallelujah lungset pathen lhung amin ngai chang",
+   "Kei lam hinna ka nikho kom vang",
+   "Semlallal ding kom thangvah",
+   "Nasa mi ngai ding gam na"
+  ],
+  [
+   "Vang le tai pakai na lhung",
+   "Amin mun nikho le",
+   "Eiho chang lungset chang lungset",
+   "Hung nasa vah vang khovel thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 391",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

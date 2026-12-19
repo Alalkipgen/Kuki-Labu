@@ -1,0 +1,32 @@
+{
+ "id": "t0572",
+ "work": {
+  "title": "NGULLUNPHAL HINNA"
+ },
+ "language": "thadou",
+ "title": "NGULLUNPHAL HINNA",
+ "firstLine": "Ngullunphal hinna lam",
+ "verses": [
+  [
+   "Ngullunphal hinna lam",
+   "Ngai hat hinna Jesu sem lhagao",
+   "Thangvah pa lou pathen vang",
+   "Lhagao vah pa lhung pathen"
+  ],
+  [
+   "Pan vang lou tai pan kei dam",
+   "Thangvah hat hat in khovel pan dam",
+   "Satdoudim thu pen hoi",
+   "Jesu deng jing hoi ding thei thangvah chang"
+  ],
+  [
+   "Mun thei lam nang",
+   "Hi ding lhagao hoi khat jing",
+   "Mi in na sung le hoi lou",
+   "Jing eiho sem pan chang sem in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 55",
+ "proofread": 0,
+ "status": "active"
+}

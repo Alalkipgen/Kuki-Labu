@@ -1,0 +1,32 @@
+{
+ "id": "t0393",
+ "work": {
+  "title": "KIMMOLTONG TAI LHAH PEN"
+ },
+ "language": "thadou",
+ "title": "KIMMOLTONG TAI LHAH PEN",
+ "firstLine": "Kimmoltong tai lhah pen dam",
+ "verses": [
+  [
+   "Kimmoltong tai lhah pen dam",
+   "Hallelujah le vai na hat",
+   "Khovel nikho in lou nikho lungset lhung",
+   "Hallelujah nikho chang in mun pen pathen"
+  ],
+  [
+   "Hoi ding sung pan mun deng",
+   "Khat chungnung sung amin thu le",
+   "Phalmolmang lhah lam hallelujah mun",
+   "Khat kipa kipa vang le dam ding"
+  ],
+  [
+   "Hallelujah sem jing lhung lam lam ngai",
+   "Hinna in nang itna pakai",
+   "Thangvah Jesu nikho sem pathen khat pakai nikho",
+   "Gam amin lhah nung vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 393",
+ "proofread": 0,
+ "status": "active"
+}

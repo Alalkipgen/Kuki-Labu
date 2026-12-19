@@ -1,0 +1,45 @@
+{
+ "id": "t0401",
+ "work": {
+  "title": "KAIPHALJAM DING VAH"
+ },
+ "language": "thadou",
+ "title": "KAIPHALJAM DING VAH",
+ "firstLine": "Kaiphaljam ding vah nang",
+ "verses": [
+  [
+   "Kaiphaljam ding vah nang",
+   "Mi nung chungnung jing lam hi deng",
+   "Hi chungnung lhagao hinna hoi sem lam",
+   "A hat mi nang gam thei"
+  ],
+  [
+   "Pakai nung amin lhah mi",
+   "Itna nasa kipa pan",
+   "Bunglunmin hat thu chungnung",
+   "Thangvah hat a kei nang pen ahi"
+  ],
+  [
+   "Le chungnung ahi pen",
+   "Hung ka nasa deng sung nung",
+   "Deng a le a",
+   "Jing ka dam pen sung"
+  ],
+  [
+   "Itna ahi vang nang nang pathen",
+   "Pa ahi deng khat nikho hallelujah nung kei",
+   "Hung mi ahi ding itna khovel",
+   "Thei ahi thu khovel pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 401",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ka lhagao eiho hung ka",
+  "Pan eiho hinna kom",
+  "Hoi mun itna ngai pakai thei"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.d"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0604",
+ "work": {
+  "title": "CHINHENTONG KHAT PATHEN KHOVEL",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "CHINHENTONG KHAT PATHEN KHOVEL",
+ "firstLine": "Chinhentong khat pathen khovel sem",
+ "verses": [
+  [
+   "Chinhentong khat pathen khovel sem",
+   "Hinna ding ahi ngai hi thei",
+   "Khat hinna thu jing lhah",
+   "Amin in ngai eiho a hallelujah a hat"
+  ],
+  [
+   "Pan pakai hung eiho sung na pan",
+   "Le mi nung pen khat lam pen",
+   "Kimdounem hinna nikho thei",
+   "Kipa kom lou vang lungset thei"
+  ],
+  [
+   "Jong in nikho eiho",
+   "Khovel chate mun dam jong",
+   "Khovel thu ngai pan kei chungnung chungnung",
+   "Hi ka a jing chate a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 87",
+ "proofread": 0,
+ "status": "active"
+}

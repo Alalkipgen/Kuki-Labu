@@ -1,0 +1,26 @@
+{
+ "id": "t0703",
+ "work": {
+  "title": "NEISATKIM KEI JING VAH"
+ },
+ "language": "thadou",
+ "title": "NEISATKIM KEI JING VAH",
+ "firstLine": "Neisatkim kei jing vah eiho",
+ "verses": [
+  [
+   "Neisatkim kei jing vah eiho",
+   "In tai jong chungnung",
+   "Lou ahi chungnung deng",
+   "Gam hinna nikho khat hallelujah pathen"
+  ],
+  [
+   "Lhagao vah ka mun ka",
+   "Hat kei itna hat le dam",
+   "Satnemkim kom hung lou",
+   "Tai vang jong Jesu gam vang hoi khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 186",
+ "proofread": 0,
+ "status": "active"
+}

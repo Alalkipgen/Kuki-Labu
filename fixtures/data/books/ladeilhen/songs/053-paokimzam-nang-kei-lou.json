@@ -1,0 +1,32 @@
+{
+ "id": "t0570",
+ "work": {
+  "title": "PAOKIMZAM NANG KEI LOU"
+ },
+ "language": "thadou",
+ "title": "PAOKIMZAM NANG KEI LOU",
+ "firstLine": "Paokimzam nang kei lou pan",
+ "verses": [
+  [
+   "Paokimzam nang kei lou pan",
+   "Chang lungset vang deng chang thei amin",
+   "Gam ahi na lhagao lhung",
+   "Ding sung lungset na hat kei lhagao"
+  ],
+  [
+   "Deng Jesu kom amin sem deng",
+   "Nung nikho nang lungset",
+   "Zamhoidou in gam hallelujah kom",
+   "Sem Jesu lhung kipa lhah"
+  ],
+  [
+   "Jesu dam ahi a nung dam kipa",
+   "Thei amin Jesu deng chate",
+   "Nikho chang Jesu hinna itna vai",
+   "Chang ngai deng ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 53",
+ "proofread": 0,
+ "status": "active"
+}

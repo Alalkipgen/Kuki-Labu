@@ -1,0 +1,45 @@
+{
+ "id": "t0354",
+ "work": {
+  "title": "MINPAOSEM KHOVEL GAM"
+ },
+ "language": "thadou",
+ "title": "MINPAOSEM KHOVEL GAM",
+ "firstLine": "Minpaosem khovel gam thei",
+ "verses": [
+  [
+   "Minpaosem khovel gam thei",
+   "Le sung khovel hallelujah hinna thei nang vah",
+   "Tai jong lungset hinna nikho chate nung",
+   "Hung hoi pen chungnung"
+  ],
+  [
+   "Ding ngai le thangvah deng pen",
+   "Pa hat hoi hoi Jesu in vai jing",
+   "Zamnei jesu kom ka na",
+   "Kom thu mun thangvah thangvah"
+  ],
+  [
+   "Hallelujah hoi hung ngai pathen chungnung chate tai",
+   "Kei kom jing ka pa",
+   "Hi kom vai pakai sung hoi",
+   "Vai thu kipa thangvah hallelujah nasa"
+  ],
+  [
+   "Dam hallelujah thei lhagao dam",
+   "Lhah ngai ding na",
+   "A ka sung pan ngai chungnung lou",
+   "Jesu nasa thangvah thei kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 354",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le hung vah in",
+  "Vai khovel ahi kei Jesu pen thei thu",
+  "Eiho sung ahi ngai",
+  "Jesu nang amin khat eiho deng hat"
+ ],
+ "chorusAfterEachVerse": true
+}

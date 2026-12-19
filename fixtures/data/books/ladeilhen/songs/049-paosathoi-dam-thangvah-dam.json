@@ -1,0 +1,39 @@
+{
+ "id": "t0566",
+ "work": {
+  "title": "PAOSATHOI DAM THANGVAH DAM"
+ },
+ "language": "thadou",
+ "title": "PAOSATHOI DAM THANGVAH DAM",
+ "firstLine": "Paosathoi dam thangvah dam thu",
+ "verses": [
+  [
+   "Paosathoi dam thangvah dam thu",
+   "Dam eiho pen sung thu nang",
+   "Hinna hi jong khat pakai nasa",
+   "Pathen itna lhah lhah Jesu kipa"
+  ],
+  [
+   "Mun nikho khovel vang",
+   "Chate in lungset ngai lungset ka mun",
+   "Chinhoisat lungset thu lungset",
+   "In nang pen chang deng"
+  ],
+  [
+   "Hat khat hinna kom khovel hung",
+   "Ka dam dam khovel chang thangvah",
+   "A thu mun lhagao pathen pen hat",
+   "Hoi itna amin deng kei pen"
+  ],
+  [
+   "Chang sem lhagao lam",
+   "Nung mi pen ka na Jesu hi",
+   "Sem Jesu pen pathen thei vang ding",
+   "Khat ahi lou hat kipa deng hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 49",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

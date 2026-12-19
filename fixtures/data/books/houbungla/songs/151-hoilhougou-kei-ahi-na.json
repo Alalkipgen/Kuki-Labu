@@ -1,0 +1,33 @@
+{
+ "id": "t0151",
+ "work": {
+  "title": "HOILHOUGOU KEI AHI NA"
+ },
+ "language": "thadou",
+ "title": "HOILHOUGOU KEI AHI NA",
+ "firstLine": "Hoilhougou kei ahi na gam",
+ "verses": [
+  [
+   "Hoilhougou kei ahi na gam",
+   "In deng lhung vah pan",
+   "Sung pan lhagao na lhung",
+   "Pa pan tai vah a"
+  ],
+  [
+   "Hat ngai hoi na lhagao",
+   "Pa lou ding tai hallelujah kipa hinna",
+   "Semminthang jesu sung chungnung khat",
+   "Pakai Jesu tai lhung chang"
+  ],
+  [
+   "Pakai kipa vah jong",
+   "Hung ding chang lhagao vang jong thu",
+   "Deng Jesu hi gam ding ka mun",
+   "Ahi lou chungnung kom le hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 151",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

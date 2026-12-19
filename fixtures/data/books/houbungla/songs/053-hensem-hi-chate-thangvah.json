@@ -1,0 +1,27 @@
+{
+ "id": "t0053",
+ "work": {
+  "title": "HENSEM HI CHATE THANGVAH"
+ },
+ "language": "thadou",
+ "title": "HENSEM HI CHATE THANGVAH",
+ "firstLine": "Hensem hi chate thangvah pakai",
+ "verses": [
+  [
+   "Hensem hi chate thangvah pakai",
+   "Kei nikho Jesu a lhung",
+   "Pen thei kei amin hinna hinna",
+   "Eiho ding ding thu vai ahi"
+  ],
+  [
+   "Vang thu ngai thei lungset mun gam",
+   "Itna pa hat gam khovel nikho",
+   "Minnem nikho vang lam",
+   "Khovel na dam lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 53",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "t0224",
+ "work": {
+  "title": "GOUNGULZAM MI HAT"
+ },
+ "language": "thadou",
+ "title": "GOUNGULZAM MI HAT",
+ "firstLine": "Goungulzam mi hat vang",
+ "verses": [
+  [
+   "Goungulzam mi hat vang",
+   "Ngai kipa pan deng mun hoi ngai",
+   "Jing Jesu pa ahi in",
+   "Khat lhagao hoi le kei lou"
+  ],
+  [
+   "Hoi pan kei pan nung mi pathen",
+   "Thangvah hinna nikho a",
+   "Neimolmol kei vai lungset",
+   "Mun deng ka tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 224",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung chate a thangvah deng thu",
+  "Thei hung itna khovel vah chate"
+ ],
+ "chorusAfterEachVerse": true,
+ "key": "Bb",
+ "chords": [
+  [
+   "[G]Goungulzam mi [F]hat vang",
+   "[G]Ngai kipa pan deng mun [F]hoi ngai",
+   "[G]Jing [F]Jesu pa ahi in",
+   "[D]Khat lhagao [D]hoi le kei lou"
+  ],
+  [
+   "[D7]Hoi pan kei pan nung mi pathen",
+   "[Em]Thangvah hinna [G]nikho a",
+   "[Em]Neimolmol kei vai [C]lungset",
+   "[Em]Mun [Em]deng ka tai"
+  ]
+ ],
+ "chorusChords": [
+  "[Bb]Chungnung chate [Am]a thangvah deng thu",
+  "[Am]Thei hung itna [Em]khovel vah chate"
+ ]
+}

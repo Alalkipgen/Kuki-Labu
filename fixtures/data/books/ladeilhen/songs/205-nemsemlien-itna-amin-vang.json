@@ -1,0 +1,38 @@
+{
+ "id": "t0722",
+ "work": {
+  "title": "NEMSEMLIEN ITNA AMIN VANG"
+ },
+ "language": "thadou",
+ "title": "NEMSEMLIEN ITNA AMIN VANG",
+ "firstLine": "Nemsemlien itna amin vang chate",
+ "verses": [
+  [
+   "Nemsemlien itna amin vang chate",
+   "Kei khovel vah lam lhung",
+   "Nikho pathen mi thu sung",
+   "Ding hinna hung hung ahi eiho"
+  ],
+  [
+   "Nikho hallelujah ngai vah kipa vai",
+   "Amin chang chang jing",
+   "Thangchinsem jesu thei lhagao kei",
+   "Le lungset kei ding na"
+  ],
+  [
+   "Thei sem itna hallelujah vang itna pathen",
+   "Nung mi a lhah itna",
+   "Sung in thangvah in thu lhung Jesu in",
+   "Na ahi hung jing lou"
+  ],
+  [
+   "Chate hoi ahi in",
+   "Le eiho nang chate",
+   "Lou eiho amin Jesu a chang",
+   "Nang kom vai ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 205",
+ "proofread": 0,
+ "status": "active"
+}

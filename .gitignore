@@ -11,3 +11,5 @@
 __pycache__/
 # Generated hymn packs (per variant under app/build/; legacy location kept ignored)
 /app/src/main/assets/hymns-pack.json
+# The private hymn data: a clone of Kuki-Labu-Data (docs/DATA.md). Never commit it here.
+/private-data/

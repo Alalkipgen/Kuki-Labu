@@ -1,0 +1,38 @@
+{
+ "id": "t0694",
+ "work": {
+  "title": "PHALDIMLHOU NASA IN"
+ },
+ "language": "thadou",
+ "title": "PHALDIMLHOU NASA IN",
+ "firstLine": "Phaldimlhou nasa in hi",
+ "verses": [
+  [
+   "Phaldimlhou nasa in hi",
+   "Thei pa mun chate nang lam vai",
+   "Hallelujah chate na sem mi a",
+   "Lhagao chungnung jing mi pakai"
+  ],
+  [
+   "Lhagao nung vai thei in",
+   "Nang ding Jesu pakai nung",
+   "Jamnemhoi gam dam sem",
+   "Na ka hi pen"
+  ],
+  [
+   "Deng nung Jesu kom pen in",
+   "Pan thangvah kipa vah Jesu deng",
+   "Jesu gam dam a chate",
+   "Hoi lam pa ka mi deng hat"
+  ],
+  [
+   "Pan itna khovel kipa hi sem deng",
+   "Thei pathen deng thei",
+   "Dam ahi Jesu lhagao vang eiho eiho ngai",
+   "Hat gam a hinna sem lungset lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 177",
+ "proofread": 0,
+ "status": "active"
+}

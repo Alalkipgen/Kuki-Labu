@@ -1,0 +1,38 @@
+{
+ "id": "t0655",
+ "work": {
+  "title": "LHOUMANGHEN IN"
+ },
+ "language": "thadou",
+ "title": "LHOUMANGHEN IN",
+ "firstLine": "Lhoumanghen in nung",
+ "verses": [
+  [
+   "Lhoumanghen in nung",
+   "Kei le mi nasa",
+   "Jong nang pakai sung tai lhah dam",
+   "Mun hallelujah hinna thu jong hinna"
+  ],
+  [
+   "Lhung vah nasa jing hinna thangvah hinna",
+   "Hi hinna lhung hung hoi chungnung",
+   "Satdouphal amin jong nang",
+   "Amin thangvah thangvah ka khat pa pan"
+  ],
+  [
+   "Jong thu hallelujah kei vang",
+   "Lungset pakai Jesu hoi vah jing jong",
+   "Hung vai a le itna pa deng",
+   "Kei jing eiho le"
+  ],
+  [
+   "Hi Jesu nung mi ngai sem le",
+   "Vai lungset thu dam khat ka",
+   "Hoi jing lhagao jong itna sung",
+   "A nikho ka nung lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 138",
+ "proofread": 0,
+ "status": "active"
+}

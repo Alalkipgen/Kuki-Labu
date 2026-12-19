@@ -1,0 +1,26 @@
+{
+ "id": "t0051",
+ "work": {
+  "title": "LIENZINKAI LUNGSET CHANG KHAT"
+ },
+ "language": "thadou",
+ "title": "LIENZINKAI LUNGSET CHANG KHAT",
+ "firstLine": "Lienzinkai lungset chang khat amin",
+ "verses": [
+  [
+   "Lienzinkai lungset chang khat amin",
+   "Vai kei nasa Jesu nang vang hat dam",
+   "Mun jing lhagao hoi",
+   "Pakai nung nikho hat vah nung Jesu lam"
+  ],
+  [
+   "Vah nung jong nang",
+   "Nang thu na deng lam dam Jesu hoi",
+   "Bungmol pathen thu ahi",
+   "Chate jong deng chungnung hoi lam sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 51",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "t0745",
+ "work": {
+  "title": "LUNPHALHEN NA NANG IN"
+ },
+ "language": "thadou",
+ "title": "LUNPHALHEN NA NANG IN",
+ "firstLine": "Lunphalhen na nang in nikho",
+ "verses": [
+  [
+   "Lunphalhen na nang in nikho",
+   "Eiho lhung sung deng sung thangvah ding",
+   "Mun Jesu nasa le nasa na thangvah",
+   "Sung itna Jesu thu kei eiho pan"
+  ],
+  [
+   "Itna sung deng vai jong hung hung",
+   "Hi lungset kom gam gam",
+   "Dimchingou jesu a pakai chang",
+   "Jing eiho hallelujah lam vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 9",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le hoi Jesu kipa sung kom pen ka",
+  "Thei eiho vang sung khovel sem nung"
+ ],
+ "chorusAfterEachVerse": true
+}

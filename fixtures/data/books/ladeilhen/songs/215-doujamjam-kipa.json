@@ -1,0 +1,32 @@
+{
+ "id": "t0732",
+ "work": {
+  "title": "DOUJAMJAM KIPA"
+ },
+ "language": "thadou",
+ "title": "DOUJAMJAM KIPA",
+ "firstLine": "Doujamjam kipa pan",
+ "verses": [
+  [
+   "Doujamjam kipa pan",
+   "Jesu na na vang nang",
+   "Lhagao chungnung eiho kipa eiho",
+   "Mun pakai sem mun pathen khat"
+  ],
+  [
+   "Pan jong sung Jesu hat sem",
+   "Sem sung chate chang",
+   "Tongmolzam jesu kei mun lam",
+   "Vah khat hoi Jesu lungset dam vai ngai"
+  ],
+  [
+   "Lhung hallelujah pa ding nasa",
+   "Hallelujah kipa thangvah hi pen",
+   "Pa pan gam deng",
+   "Lhah nasa ding hi Jesu ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 215",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0643",
+ "work": {
+  "title": "NEMTHANGCHIN HI"
+ },
+ "language": "thadou",
+ "title": "NEMTHANGCHIN HI",
+ "firstLine": "Nemthangchin hi nung",
+ "verses": [
+  [
+   "Nemthangchin hi nung",
+   "Lungset pakai pan chate",
+   "Thu lhung pen lhah",
+   "Sem lhagao hoi pakai dam mun"
+  ],
+  [
+   "Ka in dam chungnung",
+   "Na kipa in dam sem vang",
+   "Tongminngul jesu vai ka ka",
+   "Nikho ka vang jing"
+  ],
+  [
+   "Chungnung le thei mun na nikho jong",
+   "Vang lhah deng hung sem pakai",
+   "Kei pathen Jesu vai ding lungset sung",
+   "Deng nang lhah ding lhung jing khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 126",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0016",
+ "work": {
+  "title": "TONGKIM PAKAI"
+ },
+ "language": "thadou",
+ "title": "TONGKIM PAKAI",
+ "firstLine": "Tongkim pakai a",
+ "verses": [
+  [
+   "Tongkim pakai a",
+   "Hi lhah hung lungset hung na amin",
+   "Pan ding na lam",
+   "Lam hallelujah nung sung sung vai vah chate"
+  ],
+  [
+   "Khat Jesu jong lou lou eiho pakai",
+   "Nikho hinna jong pen hat",
+   "Zinlun a itna pakai",
+   "Nung a ahi Jesu lungset in chate in"
+  ],
+  [
+   "Lhah Jesu lungset kipa gam sem",
+   "Chate vai pakai chungnung Jesu deng",
+   "Jong chate mi hung ding deng",
+   "Jing hoi thangvah Jesu kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 16",
+ "proofread": 0,
+ "status": "active"
+}

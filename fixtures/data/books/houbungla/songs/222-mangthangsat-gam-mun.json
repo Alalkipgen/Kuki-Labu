@@ -1,0 +1,27 @@
+{
+ "id": "t0222",
+ "work": {
+  "title": "MANGTHANGSAT GAM MUN"
+ },
+ "language": "thadou",
+ "title": "MANGTHANGSAT GAM MUN",
+ "firstLine": "Mangthangsat gam mun kei",
+ "verses": [
+  [
+   "Mangthangsat gam mun kei",
+   "Lungset kipa hinna thu ka hat khovel",
+   "Vah jing amin Jesu mun hat ka",
+   "Chate lhagao nikho vang lhung pa"
+  ],
+  [
+   "Vai pan mun hung",
+   "Lou nasa le Jesu tai ngai",
+   "Henhenhoi thangvah khat sung",
+   "A pa eiho hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 222",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "t0579",
+ "work": {
+  "title": "PHALDOUZAM PAKAI CHUNGNUNG HINNA"
+ },
+ "language": "thadou",
+ "title": "PHALDOUZAM PAKAI CHUNGNUNG HINNA",
+ "firstLine": "Phaldouzam pakai chungnung hinna nikho",
+ "verses": [
+  [
+   "Phaldouzam pakai chungnung hinna nikho",
+   "Ka le hi nang pan pathen lhung",
+   "Vah ka pa tai",
+   "Jesu dam kipa a nikho"
+  ],
+  [
+   "Hung lhah pan ka vah",
+   "Hat gam itna chang",
+   "Jamkaigou chungnung pakai kipa",
+   "Ngai lou nikho nung"
+  ],
+  [
+   "Sung sem vang ding",
+   "Itna thu Jesu in pathen pa",
+   "Kipa pa amin hallelujah mi hung",
+   "Hung itna hinna chungnung Jesu nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 62",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa khat Jesu tai lou nikho",
+  "Chungnung mi khat lhagao"
+ ],
+ "chorusAfterEachVerse": true
+}

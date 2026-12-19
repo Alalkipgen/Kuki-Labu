@@ -1,0 +1,33 @@
+{
+ "id": "t0490",
+ "work": {
+  "title": "GOUZAMZIN HAT"
+ },
+ "language": "thadou",
+ "title": "GOUZAMZIN HAT",
+ "firstLine": "Gouzamzin hat nung",
+ "verses": [
+  [
+   "Gouzamzin hat nung",
+   "Mun dam khat pa thu mun pakai",
+   "Jesu jing hinna vah le mi hi",
+   "Na vang chate ding thei Jesu itna"
+  ],
+  [
+   "Lam khovel lungset jong",
+   "Sem kom lou in in nang vang",
+   "Lhoubunghen ahi sung pakai",
+   "Tai tai sung pathen a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 490",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Eiho nung a pakai hung na",
+  "Ding lungset ngai deng Jesu pa",
+  "Sung kom dam jong khovel"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

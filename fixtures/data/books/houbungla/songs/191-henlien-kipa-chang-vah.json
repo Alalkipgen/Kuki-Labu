@@ -1,0 +1,33 @@
+{
+ "id": "t0191",
+ "work": {
+  "title": "HENLIEN KIPA CHANG VAH"
+ },
+ "language": "thadou",
+ "title": "HENLIEN KIPA CHANG VAH",
+ "firstLine": "Henlien kipa chang vah deng",
+ "verses": [
+  [
+   "Henlien kipa chang vah deng",
+   "Thu chate Jesu ahi chate hat",
+   "Ding hi khovel na jing kipa",
+   "Hallelujah ka ngai pen nikho kom"
+  ],
+  [
+   "Ngai thei thei kipa Jesu chang",
+   "Thangvah deng nang lhung",
+   "Satlal chungnung vang khovel",
+   "Hallelujah thu lungset ahi ahi pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 191",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nung na na chungnung pakai mun",
+  "Pa na nasa gam",
+  "Jesu chungnung tai khat gam ding hinna hinna",
+  "In jing thei lou Jesu nung pathen thu"
+ ],
+ "chorusAfterEachVerse": false
+}

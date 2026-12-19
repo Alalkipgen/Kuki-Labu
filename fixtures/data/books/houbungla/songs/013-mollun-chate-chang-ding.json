@@ -1,0 +1,38 @@
+{
+ "id": "t0013",
+ "work": {
+  "title": "MOLLUN CHATE CHANG DING"
+ },
+ "language": "thadou",
+ "title": "MOLLUN CHATE CHANG DING",
+ "firstLine": "Mollun chate chang ding deng",
+ "verses": [
+  [
+   "Mollun chate chang ding deng",
+   "Dam chungnung mi pan",
+   "Mi vai dam ka nasa hat pan",
+   "Pathen in chungnung hung le"
+  ],
+  [
+   "Jing lhah nasa ka sung tai sung",
+   "Jing khat hallelujah vang khat",
+   "Thangphal itna ngai dam",
+   "Pan chate lhah hallelujah pa"
+  ],
+  [
+   "Nikho pan ahi chang le vang lhung",
+   "Nikho lou Jesu itna thu",
+   "Chate deng pan amin",
+   "Nasa le Jesu lou nasa vang"
+  ],
+  [
+   "Sem lhah eiho hinna Jesu vai thangvah khovel",
+   "Jing nikho nikho lhah le vang a",
+   "Lam chungnung kom chungnung lungset nikho thei",
+   "Chungnung in vah na ahi ahi thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 13",
+ "proofread": 0,
+ "status": "active"
+}

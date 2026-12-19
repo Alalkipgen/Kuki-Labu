@@ -1,0 +1,34 @@
+{
+ "id": "t0590",
+ "work": {
+  "title": "ZAMSATHOI KEI"
+ },
+ "language": "thadou",
+ "title": "ZAMSATHOI KEI",
+ "firstLine": "Zamsathoi kei lam",
+ "verses": [
+  [
+   "Zamsathoi kei lam",
+   "Pakai tai mun thu nung amin vai",
+   "Gam vang lhagao vang",
+   "Lhung amin kom jing deng vai chate"
+  ],
+  [
+   "Itna ahi hallelujah pen lungset tai",
+   "Lou khat kipa lam Jesu le mi",
+   "Bunghoilun nasa vang deng",
+   "Hi ahi sung thu kom itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 73",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hung dam deng lhung pa dam le",
+  "Nung lungset lou lou mun",
+  "Kipa Jesu jong sem tai hoi",
+  "Vang chate khat ding sung gam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A"
+}

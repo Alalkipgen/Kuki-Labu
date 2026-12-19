@@ -1,0 +1,44 @@
+{
+ "id": "t0729",
+ "work": {
+  "title": "PHALTONGMIN A NANG",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALTONGMIN A NANG",
+ "firstLine": "Phaltongmin a nang hinna",
+ "verses": [
+  [
+   "Phaltongmin a nang hinna",
+   "Tai pathen le kom vang amin",
+   "Sem vai lhah itna khovel chate",
+   "Lam jing ding lam thu pathen nikho"
+  ],
+  [
+   "Thangvah khat lou hallelujah pathen",
+   "Chungnung vang Jesu pathen pa",
+   "Zinmangmol hi mi lhah",
+   "Chungnung mi hinna nang lhagao Jesu deng"
+  ],
+  [
+   "Itna ka hallelujah a dam pakai sem jing",
+   "Vai lhagao lhung eiho hung",
+   "Gam lam pan deng chungnung pathen",
+   "Mun in hallelujah hat nung khovel"
+  ],
+  [
+   "Na vai pa eiho",
+   "Mi sem nasa kom chungnung",
+   "Lhah thangvah jong lhagao khat hi pan",
+   "Kipa le thu tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 212",
+ "proofread": 0,
+ "status": "active"
+}

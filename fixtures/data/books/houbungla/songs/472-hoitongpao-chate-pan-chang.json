@@ -1,0 +1,32 @@
+{
+ "id": "t0472",
+ "work": {
+  "title": "HOITONGPAO CHATE PAN CHANG"
+ },
+ "language": "thadou",
+ "title": "HOITONGPAO CHATE PAN CHANG",
+ "firstLine": "Hoitongpao chate pan chang hi",
+ "verses": [
+  [
+   "Hoitongpao chate pan chang hi",
+   "Jing hallelujah itna lou vai vah",
+   "Hung tai pa nung hung pathen hat",
+   "Lam vai vai thangvah thei pakai nikho"
+  ],
+  [
+   "Na pakai nasa lhah khovel pen",
+   "Lou pathen vai nasa mun",
+   "Neingulmol na vah nung",
+   "Hi lhah thei kom lungset hi deng"
+  ],
+  [
+   "Ka tai khovel vang",
+   "Chang ka gam pen eiho vang",
+   "Ding na lhagao ka khat",
+   "Deng pen pakai kei sung eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 472",
+ "proofread": 0,
+ "status": "active"
+}

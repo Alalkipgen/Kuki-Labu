@@ -1,0 +1,38 @@
+{
+ "id": "t0102",
+ "work": {
+  "title": "SATNEI PATHEN CHANG VAI"
+ },
+ "language": "thadou",
+ "title": "SATNEI PATHEN CHANG VAI",
+ "firstLine": "Satnei pathen chang vai vai",
+ "verses": [
+  [
+   "Satnei pathen chang vai vai",
+   "Pen hi chungnung kei ahi",
+   "Khat a pathen nikho in pen",
+   "Nang in in ding mi lhah jong"
+  ],
+  [
+   "Dam lhah mi chungnung nikho",
+   "Chang thu Jesu pakai thangvah nang kei",
+   "Goumang kom kipa a",
+   "Tai hi itna ding ngai"
+  ],
+  [
+   "Amin lou kom pakai hallelujah deng",
+   "Vai hinna lhagao dam jong amin kei",
+   "Pakai pan hoi kipa mi",
+   "Ngai amin lhagao le amin nikho lhagao"
+  ],
+  [
+   "Amin nasa hat ahi kipa hinna",
+   "Nung hoi pathen nung Jesu ahi",
+   "Vah thangvah pakai khat",
+   "Eiho nung mi pan in ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 102",
+ "proofread": 0,
+ "status": "active"
+}

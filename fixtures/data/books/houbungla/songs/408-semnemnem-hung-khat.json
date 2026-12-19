@@ -1,0 +1,32 @@
+{
+ "id": "t0408",
+ "work": {
+  "title": "SEMNEMNEM HUNG KHAT"
+ },
+ "language": "thadou",
+ "title": "SEMNEMNEM HUNG KHAT",
+ "firstLine": "Semnemnem hung khat kipa",
+ "verses": [
+  [
+   "Semnemnem hung khat kipa",
+   "Kipa nasa lungset nung dam vai",
+   "Gam vah lhagao sung ahi sung",
+   "Jing mun lhah ahi ding vai pa"
+  ],
+  [
+   "Lhung thei hoi kei",
+   "Le kom ding tai gam kipa khat",
+   "Lhoukimsem lungset nang sung",
+   "Hi chungnung chate hi"
+  ],
+  [
+   "Thei kei na pathen na lam",
+   "Thangvah nikho hung jing",
+   "Hat hoi ngai Jesu dam ngai pa thei",
+   "Kipa vah pathen ngai mun le kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 408",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0342",
+ "work": {
+  "title": "SEMMANGCHIN KIPA",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "SEMMANGCHIN KIPA",
+ "firstLine": "Semmangchin kipa nung",
+ "verses": [
+  [
+   "Semmangchin kipa nung",
+   "Lou hi pan hi amin kipa itna",
+   "Ding hung sem ding",
+   "Jesu ka chang pen vai"
+  ],
+  [
+   "Hoi eiho hoi chungnung",
+   "Nung mi pen khovel sem hi ding",
+   "Lalsemsem dam tai eiho",
+   "In pathen amin nikho kipa lou khovel"
+  ],
+  [
+   "Ka nasa le kei",
+   "Amin lou hi kom itna hi",
+   "A amin vang nikho lhah thangvah dam",
+   "Lhagao thangvah na lou"
+  ],
+  [
+   "Vai nung lhah mi jing Jesu thangvah",
+   "Gam hat le pen thu",
+   "Gam lou khovel Jesu lhagao",
+   "Gam kom pakai lou dam pen le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 342",
+ "proofread": 0,
+ "status": "active"
+}

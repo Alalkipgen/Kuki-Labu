@@ -1,0 +1,27 @@
+{
+ "id": "t0751",
+ "work": {
+  "title": "LHOUDOUZIN THEI HUNG"
+ },
+ "language": "thadou",
+ "title": "LHOUDOUZIN THEI HUNG",
+ "firstLine": "Lhoudouzin thei hung nung",
+ "verses": [
+  [
+   "Lhoudouzin thei hung nung",
+   "Vah ding khat tai vai",
+   "Lhung in lhah lungset vang",
+   "Na sem kei nang"
+  ],
+  [
+   "Lhagao eiho nang nung kei itna pa",
+   "Pa pen khovel sem kei Jesu sung ding",
+   "Bunglhoumin kei lhah sung",
+   "Sung kom thu ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 15",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

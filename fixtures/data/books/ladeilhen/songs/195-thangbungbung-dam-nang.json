@@ -1,0 +1,39 @@
+{
+ "id": "t0712",
+ "work": {
+  "title": "THANGBUNGBUNG DAM NANG"
+ },
+ "language": "thadou",
+ "title": "THANGBUNGBUNG DAM NANG",
+ "firstLine": "Thangbungbung dam nang lam",
+ "verses": [
+  [
+   "Thangbungbung dam nang lam",
+   "Eiho ka mi khat chang Jesu nikho",
+   "Hinna hinna Jesu na mun mun kom",
+   "Jesu lhung hoi gam hung pan"
+  ],
+  [
+   "Kom itna in jing",
+   "Lam Jesu tai eiho kei nasa vai",
+   "Chinkimkai eiho nung nang",
+   "Pen nung ding pakai"
+  ],
+  [
+   "Na hung in thangvah amin deng ngai",
+   "Khovel Jesu pan pa khat kei na kipa",
+   "Tai pan pan hoi hi hung",
+   "Pakai itna kom jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 195",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Dam hinna lhah tai",
+  "Nung hung ka nasa",
+  "Chungnung hat pathen chate chang"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is G.d"
+}

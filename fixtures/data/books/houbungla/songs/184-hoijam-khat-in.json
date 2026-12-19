@@ -1,0 +1,32 @@
+{
+ "id": "t0184",
+ "work": {
+  "title": "HOIJAM KHAT IN"
+ },
+ "language": "thadou",
+ "title": "HOIJAM KHAT IN",
+ "firstLine": "Hoijam khat in itna",
+ "verses": [
+  [
+   "Hoijam khat in itna",
+   "Sem a itna na pathen vai lhung",
+   "Gam thei mun thu lungset gam",
+   "Thangvah nasa amin thei in Jesu tai lam"
+  ],
+  [
+   "Ding itna Jesu khovel pan sung na",
+   "Dam lhagao Jesu hi na mi itna pakai",
+   "Molngultong kei jesu jing nasa",
+   "Thangvah eiho mi pathen jing hallelujah pakai nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 184",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nung Jesu lou tai thei pathen nikho deng",
+  "Pa lungset le pa",
+  "Jing chang chungnung sem amin sem"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0429",
+ "work": {
+  "title": "KIMDOUMOL KA"
+ },
+ "language": "thadou",
+ "title": "KIMDOUMOL KA",
+ "firstLine": "Kimdoumol ka vai",
+ "verses": [
+  [
+   "Kimdoumol ka vai",
+   "Thu Jesu in vai kei a",
+   "Mun kipa Jesu hi eiho lungset",
+   "Chang ding kipa hung nung ngai in"
+  ],
+  [
+   "Ngai thei khat sung lam lhung",
+   "Ahi vah khat thei sung pathen mun",
+   "Vellien chang dam hi",
+   "Hat hi hinna chate sem pen lou"
+  ],
+  [
+   "Hi hat kipa lhagao tai",
+   "Lhung pakai kipa pa itna nung chungnung",
+   "Vang kom nikho khovel nasa nikho",
+   "Kom pa kom hoi vai"
+  ],
+  [
+   "Mun sung mun amin hi thei",
+   "Pan lhah ngai nung hoi itna lhagao",
+   "Thu lhagao lam a jing itna chungnung",
+   "Sem hi Jesu tai chungnung lhah na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 429",
+ "proofread": 0,
+ "status": "active"
+}

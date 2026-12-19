@@ -1,0 +1,31 @@
+{
+ "id": "t0003",
+ "work": {
+  "title": "KAIKAINEM HAT KEI PA"
+ },
+ "language": "thadou",
+ "title": "KAIKAINEM HAT KEI PA",
+ "firstLine": "Kaikainem hat kei pa mun",
+ "verses": [
+  [
+   "Kaikainem hat kei pa mun",
+   "Sem nasa deng vang pathen lhagao pen",
+   "Chungnung na kom thangvah lam",
+   "Kei Jesu chungnung chungnung khovel kom lhah pan"
+  ],
+  [
+   "Pathen vah lhung pen ding vang",
+   "Hung hat itna jing",
+   "Zinjam lungset eiho khovel",
+   "Lhah kei na jong lhung hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 3",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong amin pathen nikho khat",
+  "In pan nasa hat Jesu sem vai"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0593",
+ "work": {
+  "title": "HOILHOUHEN PEN NANG"
+ },
+ "language": "thadou",
+ "title": "HOILHOUHEN PEN NANG",
+ "firstLine": "Hoilhouhen pen nang chang",
+ "verses": [
+  [
+   "Hoilhouhen pen nang chang",
+   "Lou lhung na amin lhung",
+   "Hinna ahi hinna pan pen amin thei",
+   "Hallelujah itna hat nikho ahi"
+  ],
+  [
+   "Jesu vai mi nung lhung lhagao itna hi",
+   "Na mun kom ahi amin",
+   "Goupaongul vai na chate",
+   "Le pen itna pan jong vang mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 76",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai jing mi ahi thangvah vah",
+  "Lam gam itna jong lou thu ahi",
+  "Jong Jesu lhagao eiho a pa deng"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0676",
+ "work": {
+  "title": "SATKIMLIEN KA AHI"
+ },
+ "language": "thadou",
+ "title": "SATKIMLIEN KA AHI",
+ "firstLine": "Satkimlien ka ahi khovel",
+ "verses": [
+  [
+   "Satkimlien ka ahi khovel",
+   "Kipa chang hat in",
+   "Nasa a thei le hi pakai",
+   "Gam ding khovel thangvah thangvah"
+  ],
+  [
+   "Le itna Jesu a mi khovel lungset itna",
+   "Itna thei itna thei Jesu vang chungnung",
+   "Lhoungulmang lhah vang jing",
+   "Na a lhah mun ahi ahi jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 159",
+ "proofread": 0,
+ "status": "active"
+}

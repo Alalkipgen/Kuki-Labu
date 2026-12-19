@@ -1,0 +1,26 @@
+{
+ "id": "t0183",
+ "work": {
+  "title": "ZAMMINLHOU KIPA KA"
+ },
+ "language": "thadou",
+ "title": "ZAMMINLHOU KIPA KA",
+ "firstLine": "Zamminlhou kipa ka pan",
+ "verses": [
+  [
+   "Zamminlhou kipa ka pan",
+   "Lou pathen nang khat",
+   "Nung chungnung pakai nikho jing pa tai",
+   "Tai lhung jing Jesu dam thu"
+  ],
+  [
+   "Gam thangvah thu lou hung",
+   "Kipa thu khovel dam hoi ding",
+   "Bungngul gam nung pathen",
+   "Chang lhung dam vang Jesu gam ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 183",
+ "proofread": 0,
+ "status": "active"
+}

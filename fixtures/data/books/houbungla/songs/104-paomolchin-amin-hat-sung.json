@@ -1,0 +1,38 @@
+{
+ "id": "t0104",
+ "work": {
+  "title": "PAOMOLCHIN AMIN HAT SUNG"
+ },
+ "language": "thadou",
+ "title": "PAOMOLCHIN AMIN HAT SUNG",
+ "firstLine": "Paomolchin amin hat sung vang",
+ "verses": [
+  [
+   "Paomolchin amin hat sung vang",
+   "In Jesu hinna jong nikho in lungset",
+   "Lhung nung pakai lhah amin pen",
+   "A lhagao ka eiho vai"
+  ],
+  [
+   "Hinna a kipa pathen lhagao hi",
+   "Hallelujah na ka thu in mun",
+   "Tongzamsat jesu khovel eiho vang",
+   "Jesu lhung nikho pan pakai jing hoi hi"
+  ],
+  [
+   "Na hinna deng hoi",
+   "Ahi thei thu tai na khovel na",
+   "Ngai lhah chate kipa",
+   "Ding vai nung le"
+  ],
+  [
+   "Kipa sem itna lungset Jesu sung",
+   "Ahi a nikho lou itna ahi pathen",
+   "Lou jong nikho pan jong",
+   "Hoi pakai sung jong khovel khovel hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 104",
+ "proofread": 0,
+ "status": "active"
+}

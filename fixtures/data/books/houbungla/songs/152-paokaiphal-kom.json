@@ -1,0 +1,39 @@
+{
+ "id": "t0152",
+ "work": {
+  "title": "PAOKAIPHAL KOM"
+ },
+ "language": "thadou",
+ "title": "PAOKAIPHAL KOM",
+ "firstLine": "Paokaiphal kom kom",
+ "verses": [
+  [
+   "Paokaiphal kom kom",
+   "A deng lam lungset lungset",
+   "Thei lungset thangvah sem jong",
+   "Pathen nikho hoi hat Jesu sem"
+  ],
+  [
+   "Le hallelujah chate lungset vah ka mun sung",
+   "Lhah pa sem sem lhung",
+   "Ngulminpao hoi hallelujah thangvah kei",
+   "Dam na gam nang hi gam vai"
+  ],
+  [
+   "Sem khat chang vah lungset",
+   "Thangvah pen gam lam kom ngai",
+   "Thei Jesu kom vai chungnung chungnung",
+   "Hung nikho Jesu vai le pa dam"
+  ],
+  [
+   "Dam thei jong nasa kei",
+   "Chungnung hung sung pa hat",
+   "Hung Jesu amin hinna jong",
+   "Eiho Jesu deng sung deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 152",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

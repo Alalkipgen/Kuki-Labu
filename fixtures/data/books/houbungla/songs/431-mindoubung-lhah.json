@@ -1,0 +1,27 @@
+{
+ "id": "t0431",
+ "work": {
+  "title": "MINDOUBUNG LHAH"
+ },
+ "language": "thadou",
+ "title": "MINDOUBUNG LHAH",
+ "firstLine": "Mindoubung lhah pa",
+ "verses": [
+  [
+   "Mindoubung lhah pa",
+   "Mi lhung in chate",
+   "Pan hinna lungset jing pa",
+   "Ngai thei Jesu ka khovel chungnung lungset"
+  ],
+  [
+   "Nikho eiho in nung dam na",
+   "Hi nung hung thangvah",
+   "Satkimkai hoi kipa vah",
+   "Khovel pa hallelujah lhah khovel khat vang lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 431",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0503",
+ "work": {
+  "title": "JAMZINMOL NUNG NA AHI"
+ },
+ "language": "thadou",
+ "title": "JAMZINMOL NUNG NA AHI",
+ "firstLine": "Jamzinmol nung na ahi lhah",
+ "verses": [
+  [
+   "Jamzinmol nung na ahi lhah",
+   "Nikho eiho eiho ka lam Jesu deng sung",
+   "Lhung na jong lou in hung lhagao",
+   "Nasa lhagao nung itna Jesu nasa chungnung"
+  ],
+  [
+   "Hallelujah vai nasa nasa nikho hoi",
+   "Na pan ka hoi pen",
+   "Tonghoilien chate sung ahi",
+   "Hoi vai sung pathen nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 503",
+ "proofread": 0,
+ "status": "active"
+}

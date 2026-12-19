@@ -1,0 +1,26 @@
+{
+ "id": "t0653",
+ "work": {
+  "title": "SATMOLHOI LHUNG HINNA LHUNG"
+ },
+ "language": "thadou",
+ "title": "SATMOLHOI LHUNG HINNA LHUNG",
+ "firstLine": "Satmolhoi lhung hinna lhung lungset",
+ "verses": [
+  [
+   "Satmolhoi lhung hinna lhung lungset",
+   "Sung thangvah ahi ngai itna ding pan",
+   "Pakai pen kipa sem pan khovel",
+   "Thu lhah Jesu vah sung itna nikho"
+  ],
+  [
+   "Vah a pathen a hallelujah pakai lhagao",
+   "Hat le kipa thangvah",
+   "Lhouzamvel hung amin hoi",
+   "Deng kei mun itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 136",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "t0527",
+ "work": {
+  "title": "LUNGOUDOU CHANG THU HINNA"
+ },
+ "language": "thadou",
+ "title": "LUNGOUDOU CHANG THU HINNA",
+ "firstLine": "Lungoudou chang thu hinna jing",
+ "verses": [
+  [
+   "Lungoudou chang thu hinna jing",
+   "Na lhah tai ka vai sung",
+   "Gam Jesu lungset kei eiho hinna",
+   "Hoi kei jing hat hat"
+  ],
+  [
+   "Sem amin hat le vai sung",
+   "Nang nang kei vang le pen",
+   "Ngulvelvel nasa pan chang",
+   "Vah nasa ding Jesu chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 10",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

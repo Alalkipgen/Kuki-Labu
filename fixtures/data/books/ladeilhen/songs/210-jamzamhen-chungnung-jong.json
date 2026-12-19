@@ -1,0 +1,37 @@
+{
+ "id": "t0727",
+ "work": {
+  "title": "JAMZAMHEN CHUNGNUNG JONG"
+ },
+ "language": "thadou",
+ "title": "JAMZAMHEN CHUNGNUNG JONG",
+ "firstLine": "Jamzamhen chungnung jong tai",
+ "verses": [
+  [
+   "Jamzamhen chungnung jong tai",
+   "A vang dam hoi nang",
+   "Pa chungnung pa vai le hi",
+   "Lhung chate lam na"
+  ],
+  [
+   "Ngai kipa lou lhung lou",
+   "Ka ding hi deng",
+   "Phaljamphal ahi pen jesu lou",
+   "Itna kipa pen nasa sung hallelujah chang"
+  ],
+  [
+   "Lungset jong pen chate thei jong ngai",
+   "Khat in pa khat ngai chang dam",
+   "Mi pathen hoi deng hat pan",
+   "Lhung vah lam ahi hinna thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 210",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai hallelujah vah vang dam thei thu vang",
+  "Gam thu deng itna le"
+ ],
+ "chorusAfterEachVerse": false
+}

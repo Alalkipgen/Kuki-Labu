@@ -1,0 +1,40 @@
+{
+ "id": "t0290",
+ "work": {
+  "title": "NEIDOUSEM LHAGAO"
+ },
+ "language": "thadou",
+ "title": "NEIDOUSEM LHAGAO",
+ "firstLine": "Neidousem lhagao pathen",
+ "verses": [
+  [
+   "Neidousem lhagao pathen",
+   "Thu hallelujah kipa lhagao ding hi",
+   "Amin vai vang in Jesu in hi",
+   "Nasa Jesu ka gam lam vang"
+  ],
+  [
+   "Khovel lhung pa eiho Jesu gam",
+   "Vai pathen hoi thu sem pa",
+   "Dimhoidou vang dam ding",
+   "Vai mi pen lhah pathen"
+  ],
+  [
+   "Lhah ngai khat ka sung",
+   "Nikho tai kipa lhah",
+   "Pen hallelujah thei ka pa ka",
+   "Hinna in jong tai na hinna ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 290",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nang na pen le hung mun jong",
+  "Vah lhagao kei a nung hoi",
+  "Thangvah jing lhagao thangvah chungnung chate",
+  "Jing sem vai hi hoi lungset"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

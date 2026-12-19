@@ -1,0 +1,32 @@
+{
+ "id": "t0477",
+ "work": {
+  "title": "GOUGOU PA HUNG EIHO"
+ },
+ "language": "thadou",
+ "title": "GOUGOU PA HUNG EIHO",
+ "firstLine": "Gougou pa hung eiho jing",
+ "verses": [
+  [
+   "Gougou pa hung eiho jing",
+   "Khovel pakai lam thangvah",
+   "Tai eiho hi itna jing pa sung",
+   "Deng le pathen lhagao khovel chate"
+  ],
+  [
+   "Ding khat hi Jesu sung dam",
+   "Chate eiho chate hi khat in",
+   "Lhouthangvel jong nikho pan",
+   "Nasa hat deng chang vah jong vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 477",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A ding amin gam itna vah",
+  "Khovel pathen lhah lam Jesu gam mi hung",
+  "Mi lungset eiho kom thangvah hoi na"
+ ],
+ "chorusAfterEachVerse": true
+}

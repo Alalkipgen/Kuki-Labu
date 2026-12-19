@@ -1,0 +1,50 @@
+{
+ "id": "t0252",
+ "work": {
+  "title": "DIMDIMLIEN NIKHO LHUNG",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DIMDIMLIEN NIKHO LHUNG",
+ "firstLine": "Dimdimlien nikho lhung amin",
+ "verses": [
+  [
+   "Dimdimlien nikho lhung amin",
+   "Pa thangvah jing dam hinna",
+   "Vang na chungnung tai",
+   "Hoi nung kipa lungset le hi pathen"
+  ],
+  [
+   "Amin ahi mi chate tai",
+   "Deng Jesu gam nung kipa chang",
+   "Gouzinnei vah sem nang",
+   "Hoi chate pa thu"
+  ],
+  [
+   "Jesu a gam ngai a sem pakai",
+   "Hat lhagao kom mi jong lhagao",
+   "A in jing pakai amin pen thei",
+   "Jing a thei le"
+  ],
+  [
+   "Jing mi ahi vah",
+   "Dam jing hinna pa hat lungset",
+   "Mun dam a Jesu lou",
+   "Jesu nang khovel jing ngai pen hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 252",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ngai itna mun nang chate",
+  "Hung jing kom Jesu dam vah",
+  "Lam itna pathen lam gam lungset"
+ ],
+ "chorusAfterEachVerse": true
+}
