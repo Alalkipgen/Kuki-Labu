@@ -107,10 +107,10 @@ class FavouriteCollectionsTest {
         composeRule.onNode(hasText("Youth night", substring = true) and isToggleable()).assertIsOff().performClick()
         assertEquals(listOf(YOUTH.id to true), toggled)
 
-        composeRule.onNode(hasText("+ New collection")).performClick()
+        composeRule.onNode(hasContentDescription("+ New collection") and hasClickAction()).performClick()
         composeRule.onNode(hasText("Name")).performTextInput("christmas")
         composeRule.onNode(hasText("Another collection already has this name.")).assertIsDisplayed()
-        composeRule.onNode(hasText("Create") and hasClickAction()).assertIsNotEnabled()
+        composeRule.onNode(hasContentDescription("Create") and hasClickAction()).assertIsNotEnabled()
     }
 
     private companion object {
