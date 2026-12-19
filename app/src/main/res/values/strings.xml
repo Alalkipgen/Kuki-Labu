@@ -185,6 +185,11 @@
     <string name="settings_autoscroll_delay">Start delay</string>
     <string name="settings_delay_seconds">%1$ds</string>
     <string name="settings_delay_none">Off</string>
+    <!-- Settings › App icon: the row and its sheet; each icon's name is
+         what TalkBack says for its tile. -->
+    <string name="settings_app_icon">App icon</string>
+    <string name="app_icon_lyre">Lyre</string>
+    <string name="app_icon_book_music">Book &amp; Music</string>
     <string name="settings_check_updates">Check for updates</string>
     <string name="settings_reset">Reset to default</string>
     <string name="settings_reset_confirm_title">Reset settings?</string>

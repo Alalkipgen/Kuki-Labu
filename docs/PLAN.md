@@ -448,7 +448,7 @@ From the owner's approved sample (2026-12-19). One branch per item,
 stacked in this order.
 
 - [x] Lyre as the app icon, Book & Music as a second launcher entry; the launch screen follows the pick from Android 13 (D-168)
-- [ ] Settings › App › App icon row and sheet: Lyre (default) or Book & Music (D-168)
+- [x] Settings › App › App icon row and sheet: Lyre (default) or Book & Music (D-168)
 
 ### Phase 3 — Production audit
 
