@@ -506,6 +506,15 @@ this order.
 - [x] Rights: `owner-decision` status for the KBC books; release floor proofread pass 1 (D-175)
 - [ ] First production hymn update (needs a book with settled rights)
 
+### Phase 6 — Collections inside Favourites
+
+From the owner's v1 final plan (2026-12-19), options D1 = A and D2 as
+recommended.
+
+- [x] user.db 6 (`collections`, `collection_entries`), sync and backup files format 2 with collections, merge and the every-hymn-is-a-favourite rule (D-176)
+- [x] ⋮ › Add to collection sheet; collection chips in Saved › Favourites with Rename · Delete and Undo; Remove from <collection> (D-176)
+- [ ] Two-phone sync check of collections on devices
+
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)
 
 * **Branching:** One task = one small branch (`work/<short-name>`) = one PR (`~400` changed lines max where practical).

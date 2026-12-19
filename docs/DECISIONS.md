@@ -3302,9 +3302,16 @@ docs/PLAN.md §2.
   (3) **Format.** The sync file and the backup file go to format 2 for
   collections, but are written as format 1 while there are none, so a
   phone on an older app keeps syncing and restoring until the reader
-  makes a collection (it then stops and asks for an app update, D-146). Both
-  readers take formats 1 and 2; collections and their hymns count
+  makes a collection (it then stops and asks for an app update, D-146).
+  Both readers take formats 1 and 2; collections and their hymns count
   toward the row limit.
   (4) **Restore.** A backup's collection goes into the phone's one with
   the same name, or a new one; nothing is removed, and its hymns become
   favourites. Reset to defaults does not touch collections.
+  (5) **Screens.** ⋮ › Add to collection ticks the hymn's collections
+  (changes apply at once) and makes new ones. Saved › Favourites shows
+  All favourites · <collections> chips once a collection exists; the
+  book bar shows under All favourites only. A long press on a chip
+  offers Rename · Delete (Undo); a collection's rows add Remove from
+  <name> beside the heart. Un-favouriting says "Removed from favourites
+  and 2 collections", and Undo puts it back in them.
