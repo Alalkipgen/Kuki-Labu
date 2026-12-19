@@ -20,20 +20,13 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import java.util.Locale
-import javax.net.ssl.HttpsURLConnection
 import kotlin.coroutines.cancellation.CancellationException
-
-/** A non-200 answer from GitHub, with the message to show for it. */
-internal class HttpStatusException(val code: Int, message: String) : IOException(message)
 
 sealed interface UpdateCheckResult {
     data object UpToDate : UpdateCheckResult
@@ -52,7 +45,7 @@ sealed interface UpdateDownloadResult {
 
 /**
  * Self-contained GitHub Releases updater inspired by YFT:
- * - Zero extra networking dependencies (uses [HttpsURLConnection]).
+ * - Zero extra networking dependencies; HTTPS through [GitHubHttps].
  * - Enforces HTTPS + GitHub-only host allowlist across all redirects.
  * - Verifies downloaded APK byte size AND SHA-256 against `SHA256SUMS.txt` before installing.
  * - Opens Android's system package installer via [FileProvider] (never silent install).
@@ -70,7 +63,7 @@ class AppUpdater(
     suspend fun checkForUpdate(currentVersionName: String): UpdateCheckResult =
         withContext(Dispatchers.IO) {
             try {
-                val body = fetchText(
+                val body = GitHubHttps.fetchText(
                     url = GitHubReleaseParser.RELEASES_API_URL,
                     maxBytes = GitHubReleaseParser.MAX_API_BYTES,
                     accept = "application/vnd.github+json",
@@ -106,7 +99,7 @@ class AppUpdater(
 
         // 1. Fetch and parse SHA256SUMS.txt
         val expectedSha256 = try {
-            val sumsText = fetchText(sumsUrl, Sha256Sums.MAX_BYTES)
+            val sumsText = GitHubHttps.fetchText(sumsUrl, Sha256Sums.MAX_BYTES)
                 ?: return@withContext UpdateDownloadResult.MissingChecksum
             Sha256Sums.find(sumsText, update.apkName)
                 ?: return@withContext UpdateDownloadResult.MissingChecksum
@@ -131,11 +124,11 @@ class AppUpdater(
             val target = cachedApkFile
             if (target.exists()) target.delete()
 
-            val conn = openAllowedHttpsConnection(update.apkUrl)
+            val conn = GitHubHttps.openAllowedHttpsConnection(update.apkUrl)
             try {
                 val code = conn.responseCode
                 if (code != HttpURLConnection.HTTP_OK) {
-                    return@withContext UpdateDownloadResult.Failed("Download failed: " + httpFailureMessage(conn, code))
+                    return@withContext UpdateDownloadResult.Failed("Download failed: " + GitHubHttps.httpFailureMessage(conn, code))
                 }
                 val declared = conn.contentLengthLong
                 if (declared > 0L && declared != update.apkSize) {
@@ -237,88 +230,6 @@ class AppUpdater(
         cachedApkFile.delete()
     }
 
-    private fun fetchText(
-        url: String,
-        maxBytes: Long,
-        accept: String? = null,
-    ): String? {
-        val conn = openAllowedHttpsConnection(url, accept)
-        return try {
-            val code = conn.responseCode
-            if (code != HttpURLConnection.HTTP_OK) throw HttpStatusException(code, httpFailureMessage(conn, code))
-            readCappedUtf8(conn.inputStream, maxBytes)
-        } finally {
-            conn.disconnect()
-        }
-    }
-
-    private fun httpFailureMessage(conn: HttpURLConnection, code: Int): String =
-        GitHubReleaseParser.httpFailureMessage(
-            code = code,
-            retryAfterSeconds = conn.getHeaderField("Retry-After"),
-            rateLimitRemaining = conn.getHeaderField("X-RateLimit-Remaining"),
-            rateLimitResetEpochSeconds = conn.getHeaderField("X-RateLimit-Reset"),
-            nowEpochSeconds = System.currentTimeMillis() / 1000L,
-        )
-
-    private fun openAllowedHttpsConnection(
-        initialUrl: String,
-        accept: String? = null,
-    ): HttpsURLConnection {
-        var currentUrl = initialUrl
-        repeat(MAX_REDIRECTS + 1) {
-            val parsed = URL(currentUrl)
-            if (!parsed.protocol.equals("https", ignoreCase = true)) {
-                throw SecurityException("Only HTTPS update URLs are allowed.")
-            }
-            val host = parsed.host.lowercase(Locale.ROOT)
-            if (host !in ALLOWED_HOSTS) {
-                throw SecurityException("Untrusted update host: $host")
-            }
-            // No credentials in the URL and no non-default port, on the
-            // first request and on every redirect hop.
-            if (parsed.userInfo != null || (parsed.port != -1 && parsed.port != 443)) {
-                throw SecurityException("Untrusted update URL.")
-            }
-            val conn = (parsed.openConnection() as HttpsURLConnection).apply {
-                instanceFollowRedirects = false
-                connectTimeout = CONNECT_TIMEOUT_MS
-                readTimeout = READ_TIMEOUT_MS
-                useCaches = false
-                setRequestProperty("User-Agent", "Kuki-Labu-Android")
-                if (accept != null) setRequestProperty("Accept", accept)
-            }
-            val code = conn.responseCode
-            if (code in REDIRECT_CODES) {
-                val location = conn.getHeaderField("Location")
-                conn.disconnect()
-                if (location.isNullOrBlank()) {
-                    throw IOException("Empty redirect location.")
-                }
-                currentUrl = URL(parsed, location).toString()
-            } else {
-                return conn
-            }
-        }
-        throw IOException("Too many redirects.")
-    }
-
-    private fun readCappedUtf8(input: InputStream, maxBytes: Long): String? {
-        val out = ByteArrayOutputStream()
-        val buf = ByteArray(8 * 1024)
-        var total = 0L
-        input.use { stream ->
-            while (true) {
-                val read = stream.read(buf)
-                if (read == -1) break
-                total += read
-                if (total > maxBytes) return null
-                out.write(buf, 0, read)
-            }
-        }
-        return out.toString(Charsets.UTF_8.name())
-    }
-
     private fun ByteArray.toUpperHex(): String =
         joinToString(separator = "") { b -> "%02X".format(Locale.ROOT, b) }
 
@@ -328,17 +239,6 @@ class AppUpdater(
         private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
         private const val MAX_APK_BYTES = 100L * 1024L * 1024L
         private const val BUFFER_BYTES = 64 * 1024
-        private const val CONNECT_TIMEOUT_MS = 15_000
-        private const val READ_TIMEOUT_MS = 30_000
-        private const val MAX_REDIRECTS = 5
-        private val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
-        private val ALLOWED_HOSTS = setOf(
-            "api.github.com",
-            "github.com",
-            "objects.githubusercontent.com",
-            "release-assets.githubusercontent.com",
-            "github-releases.githubusercontent.com",
-        )
     }
 }
 

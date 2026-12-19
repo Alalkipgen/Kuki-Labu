@@ -40,6 +40,7 @@ POLICY_MUST_SAY = [
     "Limited Use",
     "https://developers.google.com/terms/api-services-user-data-policy",
     "no advertising and no analytics",
+    "Hymn updates",
 ]
 
 

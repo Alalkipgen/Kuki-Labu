@@ -233,32 +233,37 @@ will hold the whole pipeline to ≥ 90% top-3.
 
 ## 6. Startup and failure behaviour
 
-`MainActivity.onCreate` reads settings, then imports the bundled pack
-if its content key (contentHash + INDEX_FORMAT, D-28) differs from
-the stored one — synchronously, before the first
-frame. The pack is small (a few MB at full corpus) and the import is
-one transaction; the §6.5 budget is < 3 s on the device profile. The
-blocking call is a deliberate skeleton simplification, contained by
-two rules: a parse/import failure is caught and surfaced on the About
-screen (never a crash, never a bricked install), and if the import
-path ever grows (data-packs, Phase 6), it moves behind a splash state
-as part of that feature's work.
+The startup import runs once per process in the application scope
+(`AppContainer.startStartupImport`) while the activity shows a loading screen
+(`StartupState.Importing`). It imports the hymn data when its content
+key (contentHash + INDEX_FORMAT, D-28) differs from the stored one; when
+the sidecar says nothing changed, the full pack is not even parsed. The
+hymn data is the downloaded hymn update (Settings › Hymn updates,
+docs/DATA.md) when its dataVersion is greater than the bundled pack's,
+else the bundled pack. The import is one transaction; the §6.5 budget
+is < 3 s on the device profile. Failures never crash or brick the app:
+a downloaded update that does not open or import is deleted and the
+bundled pack imported instead, and a bundled-pack failure is surfaced
+on the About screen.
 
 ## 7. What is deliberately not here
 
-- No network for content, and no background network except the
-  opt-in Drive sync (`data/sync/DriveAppFolder`; D-141, D-144 — the
-  reader's Drive app folder on googleapis.com only, and only after the
-  reader signs in). `REQUEST_INSTALL_PACKAGES`, and `INTERNET` apart
-  from Drive sync, serve one feature: the user-started GitHub Releases
-  update check in Settings
-  (`data/update/AppUpdater`; D-29, D-34 — HTTPS host allowlist, strict
-  asset URLs, SHA-256 from `SHA256SUMS.txt`, package / versionCode /
-  signer check, then the system installer; never a silent install).
-  Hymn data comes only from the bundled pack. A Google Play build
-  would need a flavor without the updater and without the install
-  permission (owner decision D2). `data-packs` remains a later,
-  separately reviewed feature.
+- No background network except the opt-in Drive sync
+  (`data/sync/DriveAppFolder`; D-141, D-144 — the reader's Drive app
+  folder on googleapis.com only, and only after the reader signs in).
+  Apart from Drive sync, `INTERNET` serves two user-started GitHub
+  Releases checks in Settings, both through one HTTPS host allowlist
+  (`data/update/GitHubHttps`):
+  - the app update (`data/update/AppUpdater`; D-29, D-34 — strict
+    asset URLs, SHA-256 from `SHA256SUMS.txt`, package / versionCode /
+    signer check, then the system installer; never a silent install),
+    the only user of `REQUEST_INSTALL_PACKAGES`;
+  - hymn updates (`data/update/HymnDataUpdater`; D-172 — a manifest
+    signed with ECDSA P-256 from the public Kuki-Labu-hymns releases,
+    and a sealed pack checked for size, SHA-256 and header before it
+    is imported; never checked or downloaded on its own).
+  A Google Play build would need a flavor without the app updater and
+  without the install permission (owner decision D2).
 - No DI framework, no image loader, no analytics: the dependency list
   is in plan §6.6, and additions need a DECISIONS entry.
 - No multi-module split. (The discontinued PWA was plain JS over the

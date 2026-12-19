@@ -85,6 +85,11 @@ jobs:
         run: |
           python3 tool/pack_data.py --release --require-real --output "$RUNNER_TEMP/release-pack.json"
           python3 tool/check_release_pack.py "$RUNNER_TEMP/release-pack.json"
+      - name: Published hymn data is not newer (hymn updates)
+        # Phones may already hold a published hymn update (docs/DATA.md,
+        # "Hymn updates"). Refuse to bundle older data than that, or the
+        # same dataVersion with other hymns. Nothing published yet passes.
+        run: python3 tool/verify_published.py --channel prod --compare-bundled "$RUNNER_TEMP/release-pack.json"
       - name: Unit tests
         run: ./gradlew test
       - name: Decode keystore

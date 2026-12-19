@@ -5,12 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.io.ByteArrayOutputStream
-import java.security.SecureRandom
-import java.util.zip.GZIPOutputStream
-import javax.crypto.Cipher
-import javax.crypto.spec.GCMParameterSpec
-import javax.crypto.spec.SecretKeySpec
 
 /**
  * The app's reader of sealed packs. pack-vector.klp was written by
@@ -97,21 +91,11 @@ class PackCipherTest {
         assertThrows(PackFormatException::class.java) { PackCipher.open(seal(huge), vectorKey, "vector-1") }
     }
 
-    /** The same layout as tool/PackSeal.java seal, for cases the tool refuses to write. */
     private fun seal(
         plain: ByteArray,
         dataVersion: Int = 3,
-        header: String = """{"format":2,"keyId":"vector-1","dataVersion":$dataVersion,"contentHash":"$VECTOR_HASH","packMode":"release"}""",
-    ): ByteArray {
-        val gz = ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { it.write(plain) } }.toByteArray()
-        val h = header.toByteArray(Charsets.UTF_8)
-        val prefix = "KLP2".toByteArray(Charsets.US_ASCII) + byteArrayOf((h.size shr 8).toByte(), h.size.toByte()) + h
-        val nonce = ByteArray(12).also { SecureRandom().nextBytes(it) }
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(vectorKey, "AES"), GCMParameterSpec(128, nonce))
-        cipher.updateAAD(prefix)
-        return prefix + nonce + cipher.doFinal(gz)
-    }
+        header: String = TestSeal.header("vector-1", dataVersion, VECTOR_HASH, "release"),
+    ): ByteArray = TestSeal.seal(plain, header, vectorKey)
 
     private companion object {
         const val VECTOR_HASH = "5e1f0c2a9b8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f"

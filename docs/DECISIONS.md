@@ -3185,3 +3185,49 @@ docs/PLAN.md §2.
   signatures), checks the debug APK has no plain pack and opens to the
   built pack, and `check_release_pack.py` opens the sealed pack inside
   test and release APKs with their key and key id.
+- **D-172 (2026-12-19)** Hymn updates: signed manifests and sealed packs
+  from a public releases repository. Corrections and new hymns should
+  reach phones without a new app (plan §6, the opt-in static updater),
+  without a server, and without putting hymn texts in plain sight.
+  (1) **Where.** The public repository `Alalkipgen/Kuki-Labu-hymns`
+  holds only release assets: `manifest.json`, `manifest.json.sig` and
+  `hymns-v<N>-<hash8>.klp`. Production updates are releases `data-v<N>`
+  (the latest one is current); staging updates for test APKs are one
+  prerelease `staging`, replaced by each publish. Debug builds get none.
+  A separate repository keeps update releases apart from app releases,
+  and the app's checks fetch fixed `releases/…/download` URLs — no
+  GitHub API, so no rate limit.
+  (2) **Trust.** The manifest is signed with ECDSA P-256 (one key pair
+  per channel; public halves in `tool/keys/`, built into `PackKeys`,
+  private halves only in the hymns repository's environment secrets).
+  The app checks the signature first, then the manifest's channel, key
+  id, tag, file name and limits (manifest 64 KB, signature 1 KB, pack
+  8 MB), a strictly greater dataVersion and `minAppVersionCode`, then
+  the download's size and SHA-256, then that the pack opens with its
+  pack key and its header, books, hymn counts and song count equal the
+  manifest — and, for production, settled books only. Anything else is
+  deleted and the hymns stay as they were. All requests go through
+  `data/update/GitHubHttps`, the app updater's HTTPS host allowlist.
+  (3) **Install.** User-started only (Settings › Hymn updates): check,
+  then Download on the reader's choice; nothing in the background. The
+  verified pack is imported in one transaction under the startup
+  import's lock, then kept in `noBackupFilesDir/hymn-data/` (a backup
+  restore never brings back a stale pack). At start the kept update wins
+  only while its dataVersion is greater than the bundled pack's; an app
+  update with the same or newer data replaces it, and a kept update that
+  fails to open or import is deleted and the bundled pack used. No
+  downgrade: an undo is a new update with a higher dataVersion.
+  (4) **Publishing.** `tool/publish_pack.py`, run by the hymns
+  repository's workflow (prod runs wait for the owner in the `release`
+  environment), refuses the fixture, an empty or (prod) unsettled pack,
+  a dataVersion not greater than the previous update's, a changed hymn
+  number unless a whole book is withdrawn with `allow_book_removal`,
+  and a signing key apps do not trust; it writes the three files only.
+  `tool/verify_published.py` then checks the release as an app would.
+  `release.yml` refuses an app release whose bundled data is older than
+  the published update, or the same dataVersion with other hymns.
+  (5) **Guards.** `HymnDataPolicyTest`, `ManifestSignatureTest`
+  (committed vector, also verified by `test_pack_seal.py`) and
+  `HymnDataUpdaterTest` (fake GitHub) on the JVM; `test_publish_pack.py`
+  in CI. The privacy policy names the repository and what the requests
+  carry.
