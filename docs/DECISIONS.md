@@ -3231,3 +3231,36 @@ docs/PLAN.md §2.
   `HymnDataUpdaterTest` (fake GitHub) on the JVM; `test_publish_pack.py`
   in CI. The privacy policy names the repository and what the requests
   carry.
+- **D-173 (2026-12-19)** The hymn texts leave this repository's history
+  too. D-170 moved them to the private `Kuki-Labu-Data`, but every
+  earlier commit still carried them.
+  (1) **Purge.** With the owner's approval, `git filter-repo
+  --invert-paths` removed `data/`, `test-data/golden-search.tsv`,
+  `app/src/main/assets/hymns-pack.json` and `web-pwa/hymns-pack.json`
+  from every branch (a scan of the whole history found no other copy),
+  keeping every commit (`--prune-empty never`), and all branches were
+  force-pushed; `main`'s tree did not change. Commit ids before the
+  purge no longer exist here.
+  (2) **What GitHub still holds.** Pull-request refs (`refs/pull/*`)
+  and cached commit views keep the old commits until GitHub Support
+  removes them; old Actions artifacts (test APKs carry a pack) last
+  until they expire or are deleted.
+  (3) **Rule.** Hymn texts, packs built from the real data and golden
+  files made from it are never committed here again (AGENTS.md data
+  rules); fixtures stay synthetic apart from the few first lines the
+  tests name.
+- **D-174 (2026-12-19)** New pack and signing keys. The private halves
+  of the D-171/D-172 keys were lost with a reset workspace (they lived
+  only there and in write-only secrets), so all four were replaced
+  before any production use, keeping their key ids.
+  (1) `tool/keys/staging-signing.pub` and `prod-signing.pub` are new;
+  the new `test-1` and `prod-1` pack keys and both signing keys are in
+  the app's and the hymns repository's secrets and in the owner's
+  offline key backup. The `staging` update was published again with
+  them.
+  (2) Test APKs built before this cannot install staging updates any
+  more (their manifest key no longer matches, so the update is refused
+  and the hymns stay as they are); install a new test APK. No
+  production app or update used the old keys.
+  (3) Keys are now backed up off the workspace when they are made: a
+  key that exists in one place only is treated as already lost.
