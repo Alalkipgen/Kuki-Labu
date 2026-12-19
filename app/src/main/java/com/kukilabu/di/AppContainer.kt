@@ -12,6 +12,7 @@ import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
+import com.kukilabu.data.prefs.AppIconStore
 import com.kukilabu.data.prefs.SettingsStore
 import com.kukilabu.data.sync.DriveSync
 import com.kukilabu.data.sync.GoogleDriveAccess
@@ -83,6 +84,9 @@ class AppContainer(context: Context) {
         get() = (startup.value as? StartupState.Ready)?.importError
 
     val settingsStore = SettingsStore(appContext)
+
+    /** Settings › App icon: the launcher icon picked on this phone. */
+    val appIcon = AppIconStore(appContext)
 
     val appUpdater = AppUpdater(appContext, json)
 

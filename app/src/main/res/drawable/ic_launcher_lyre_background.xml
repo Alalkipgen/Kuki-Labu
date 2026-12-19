@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon background of the Lyre icon: midnight navy with the
+     logo's violet glow behind the lyre and a deeper one under the book,
+     as in docs/brand/kuki-labu-lyre.svg, scaled with the foreground into
+     the middle two thirds. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#FF02031A"
+        android:pathData="M0,0h1024v1024h-1024z" />
+    <path android:pathData="M0,0h1024v1024h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="512"
+                android:centerY="516"
+                android:gradientRadius="240">
+                <item android:offset="0" android:color="#FF30176C" />
+                <item android:offset="0.35" android:color="#FF26105E" />
+                <item android:offset="0.62" android:color="#FF140644" />
+                <item android:offset="0.85" android:color="#9907032A" />
+                <item android:offset="1" android:color="#0002031A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group
+        android:pivotX="512"
+        android:pivotY="669.33"
+        android:scaleX="1.6">
+        <path android:pathData="M0,0h1024v1024h-1024z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="512"
+                    android:centerY="669.33"
+                    android:gradientRadius="153.33">
+                    <item android:offset="0" android:color="#BF2A0388" />
+                    <item android:offset="0.5" android:color="#731B0262" />
+                    <item android:offset="1" android:color="#000A0230" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

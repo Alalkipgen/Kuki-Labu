@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The light launch screen and its bars: a pale sky. The logo sits
-         on its own indigo disc in the middle (launch_icon_disc). -->
+         on its own disc in the middle (launch_icon_disc_lyre). -->
     <color name="ic_launcher_background">#F2F0FF</color>
     <!-- The dark launch screen: a deep night blue, the logo on the same
          indigo disc. -->
     <color name="launch_night">#14172A</color>
-    <!-- The round disc behind the logo on both launch screens: the
-         icon's indigo as one flat colour, so its white note shows on the
-         light sky and the night blue alike. -->
+    <!-- The round disc behind the logo on both launch screens: the Lyre
+         icon's midnight violet as one flat colour (the default icon). -->
+    <color name="launch_icon_disc_lyre">#0B052E</color>
+    <!-- The same for the Book & Music icon (Settings › App icon, from
+         Android 13): its indigo, so its white note shows on the light
+         sky and the night blue alike. -->
     <color name="launch_icon_disc">#2A2A8A</color>
 </resources>
