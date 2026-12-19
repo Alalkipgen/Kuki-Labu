@@ -502,7 +502,8 @@ this order.
 - [x] Hymn texts in the private Kuki-Labu-Data; pull requests and CI on a synthetic fixture (D-170)
 - [x] Apps carry the pack sealed, one pack key per channel (D-171)
 - [x] Settings › Hymn updates: signed manifest and sealed pack from Kuki-Labu-hymns, publish and verify tools, release guard (D-172)
-- [ ] Owner: KEYSTORE_* secrets into the `release` environment; purge the hymn texts from the public repository's history; off-site backups of the pack and signing keys
+- [x] Owner: KEYSTORE_* secrets into the `release` environment; purge the hymn texts from the public repository's history (D-173); new keys with off-site backups (D-174)
+- [x] Rights: `owner-decision` status for the KBC books; release floor proofread pass 1 (D-175)
 - [ ] First production hymn update (needs a book with settled rights)
 
 ## 9. Engineering Workflow & PR Rules (For Human & AI Contributors)

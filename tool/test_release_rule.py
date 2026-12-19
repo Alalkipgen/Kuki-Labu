@@ -3,7 +3,8 @@
 
 Builds a throwaway repo layout with two books from the data root (the
 private data when present, else the public fixture; tool/data_root.py): the
-smallest one is marked settled (public-domain, every song proofread=2)
+smallest one is marked settled (owner-decision, every song at the release
+proofread floor, tool/release_rule.py)
 and another stays unsettled. Then checks that:
 
 1. pack_data.py --release keeps only the settled book and its songs;
@@ -30,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tool"))
 from data_root import data_root  # noqa: E402
+from release_rule import RELEASE_PROOFREAD, SETTLED  # noqa: E402
 
 # The copied tools must read the throwaway layout, never the caller's data root.
 CLEAN_ENV = {k: v for k, v in os.environ.items() if k != "KUKI_DATA_ROOT"}
@@ -75,7 +77,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "tool").mkdir()
-        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py", "PackSeal.java"):
+        for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py", "release_rule.py",
+                     "PackSeal.java"):
             shutil.copy(ROOT / "tool" / name, root / "tool" / name)
         # The copied layout is its own data root: private-data/ in the throwaway repo.
         data = root / "private-data" / "data"
@@ -90,18 +93,18 @@ def main() -> int:
         m["books"] = [b for b in m["books"] if b["id"] in (settled_id, unsettled_id)]
         for b in m["books"]:
             if "rightsStatus" in b:
-                b["rightsStatus"] = "public-domain" if b["id"] == settled_id else "unsettled"
+                b["rightsStatus"] = "owner-decision" if b["id"] == settled_id else "unsettled"
         (data / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
         settled_dir = data / "books" / settled_id
         book = json.loads((settled_dir / "book.json").read_text(encoding="utf-8"))
-        book["rightsStatus"] = "public-domain"
+        book["rightsStatus"] = "owner-decision"
         (settled_dir / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
         for song_file in (settled_dir / "songs").glob("*.json"):
             song = json.loads(song_file.read_text(encoding="utf-8"))
-            song["proofread"] = 2
+            song["proofread"] = RELEASE_PROOFREAD
             song_file.write_text(json.dumps(song, ensure_ascii=False, indent=1), encoding="utf-8")
         unsettled_book = json.loads((data / "books" / unsettled_id / "book.json").read_text(encoding="utf-8"))
-        if unsettled_book.get("rightsStatus") in ("permission", "public-domain"):
+        if unsettled_book.get("rightsStatus") in SETTLED:
             unsettled_book["rightsStatus"] = "unsettled"
             (data / "books" / unsettled_id / "book.json").write_text(
                 json.dumps(unsettled_book, ensure_ascii=False, indent=1), encoding="utf-8")

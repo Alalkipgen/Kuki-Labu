@@ -36,7 +36,7 @@ builds one (Actions → *Test APK* → *Run workflow* builds any branch) and
 pushes it to the private
 [Kuki-Labu-Test-Builds](https://github.com/Alalkipgen/Kuki-Labu-Test-Builds)
 repository, branch `latest`. They are signed with a separate test key
-and carry every book of the real hymn data (rights still unsettled — for
+and carry every book of the real hymn data, drafts included (for
 checking only, not for sharing). A test install and a release install
 cannot update each other — uninstall first when switching (see
 [docs/DECISIONS.md](docs/DECISIONS.md) D-50, D-51).

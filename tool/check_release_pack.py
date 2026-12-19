@@ -5,7 +5,7 @@ Release variants pack with --release, which excludes books whose rights are
 not settled (the release rule, docs/DECISIONS.md). This guard is
 defence in depth on what actually ships:
 
-- every book in the pack must be settled ("permission" or "public-domain");
+- every book in the pack must be settled (tool/release_rule.py SETTLED);
 - the pack must contain at least one song, unless --allow-empty is given
   (CI uses that to check the release variant before any book is settled);
 - when the sidecar hymns-pack.meta.json is present, it must describe
@@ -31,9 +31,10 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from release_rule import SETTLED
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = ROOT / "app" / "build" / "generated" / "hymnpack-plain" / "release" / "hymns-pack.json"
-SETTLED = {"permission", "public-domain"}
 ARCHIVE_ENTRIES = ("assets/hymns-pack.klp", "base/assets/hymns-pack.klp")
 PLAIN_NAME = "hymns-pack.json"
 META_NAME = "hymns-pack.meta.json"

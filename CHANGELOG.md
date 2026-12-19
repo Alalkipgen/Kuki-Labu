@@ -54,6 +54,9 @@ workflow refuses any other top section.
   Text & spacing size.
 
 ### Fixed
+- **About › Hymn books:** a public-domain book now shows its rights
+  label instead of none, and a book the owner publishes with credit to
+  its publisher says so.
 - **Chords over the lyrics:** each chord now sits right over its word,
   with the space after the line instead of between a chord and its
   words, wrapped lines get the same gap, and the verse number stays
@@ -174,6 +177,9 @@ workflow refuses any other top section.
 ### Changed
 - **Hymn data:** the app carries the hymns sealed instead of as plain
   JSON inside the APK.
+- **Hymn data rules:** a book the owner digitised and publishes with
+  credit to its publisher can be released (`owner-decision`), and
+  release builds need every hymn proofread once instead of twice.
 - **Customize:** swipe sideways between Surface, Sliders, Icons and
   Lyrics; the tab highlight follows your finger and each tab remembers
   where you scrolled. The preview shows a book bar, and Book bar design

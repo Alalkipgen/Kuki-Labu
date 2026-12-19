@@ -11,7 +11,7 @@ the characters the bundled fonts draw (every letter must be in the fonts'
 kept ranges or FONT_EXTRA, so hymns sent as a data update never need a
 font the installed app lacks), and — with --release — the release scope:
 unsettled books are excluded (not errors), and every song in a settled
-book must be at proofread 2.
+book must be at least at proofread RELEASE_PROOFREAD (tool/release_rule.py).
 
 Exit code 0 = clean, 1 = errors. Warnings do not fail the build.
 """
@@ -22,10 +22,10 @@ import unicodedata
 from pathlib import Path
 
 from data_root import data_root
+from release_rule import RELEASE_PROOFREAD, SETTLED
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"  # replaced in main() by the resolved data root
-SETTLED = {"permission", "public-domain"}
 REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses", "source", "proofread"]
 
 # Guitar chords, the ChordPro way: "[G]Tonsot a [C]Pathen" (see
@@ -206,8 +206,9 @@ def main() -> int:
                 errors.append(f"{rel}: verses must be a non-empty list of stanzas of non-empty lines")
             if song.get("proofread") not in (0, 1, 2):
                 errors.append(f"{rel}: proofread must be 0, 1 or 2")
-            if release and song.get("proofread") != 2:
-                errors.append(f"{rel}: proofread={song.get('proofread')} but releases require 2")
+            if release and isinstance(song.get("proofread"), int) and song["proofread"] < RELEASE_PROOFREAD:
+                errors.append(f"{rel}: proofread={song.get('proofread')} but releases require "
+                              f"{RELEASE_PROOFREAD} or more")
             if not str(song.get("firstLine", "")).strip():
                 errors.append(f"{rel}: firstLine is empty")
             # Optional worship metadata fields (Phase 4 future-proof schema)

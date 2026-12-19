@@ -218,8 +218,9 @@ internal fun AboutSheet(
 private fun rightsLabel(status: String): String = stringResource(
     R.string.credits_rights,
     when (status) {
-        "public_domain" -> stringResource(R.string.rights_public_domain)
+        "public-domain" -> stringResource(R.string.rights_public_domain)
         "permission" -> stringResource(R.string.rights_permission)
+        "owner-decision" -> stringResource(R.string.rights_owner_decision)
         else -> stringResource(R.string.rights_unsettled)
     },
 )

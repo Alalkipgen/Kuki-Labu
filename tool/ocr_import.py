@@ -4,7 +4,7 @@
 Reads pasted OCR text (from a phone scan of a printed page), splits it at
 hymn-number lines, and reports what it found. DRY-RUN by default: nothing
 is written unless --apply is passed. Drafts are marked proofread=0 and
-must go through the two-pass proofread before any release. Drafts go
+need at least proofread pass 1 before any release (pass 2 is the goal). Drafts go
 into the private data (the data root of tool/data_root.py); writing
 into the synthetic fixtures/ is refused.
 

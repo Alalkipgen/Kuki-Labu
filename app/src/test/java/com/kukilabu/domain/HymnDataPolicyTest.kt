@@ -94,6 +94,8 @@ class HymnDataPolicyTest {
         assertTrue(HymnDataPolicy.packProblem(prod, books, listOf("permission"), 11) != null)
         // The release rule, again on the phone: a production pack with an unsettled book is refused.
         assertTrue(HymnDataPolicy.packProblem(prod, books, listOf("unsettled"), 10) != null)
+        // A book published by the owner's decision, with credit, is settled too.
+        assertNull(HymnDataPolicy.packProblem(prod, books, listOf("owner-decision"), 10))
         assertNull(HymnDataPolicy.packProblem(staging, books, listOf("unsettled"), 10))
     }
 }
