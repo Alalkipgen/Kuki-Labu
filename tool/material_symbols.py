@@ -18,6 +18,7 @@ import urllib.request
 # (symbol name, filled, mirrored in right-to-left layouts)
 ICONS = [
     ("add", 0, 0), ("add_circle", 0, 0), ("album", 0, 0), ("album", 1, 0), ("arrow_back", 0, 1),
+    ("arrow_circle_down", 1, 0),
     ("arrow_drop_down", 0, 0), ("arrow_forward", 0, 1), ("auto_stories", 0, 1),
     ("auto_stories", 1, 1), ("backspace", 0, 1), ("book_2", 0, 0), ("book_2", 1, 0),
     ("bookmark", 0, 0), ("bookmark", 1, 0), ("bookmark_added", 0, 0), ("bookmark_added", 1, 0),
@@ -30,7 +31,7 @@ ICONS = [
     ("favorite", 1, 0), ("find_in_page", 0, 0), ("find_in_page", 1, 0),
     ("format_line_spacing", 0, 0), ("format_size", 0, 0), ("forward_10", 0, 0), ("fullscreen", 0, 0),
     ("fullscreen_exit", 0, 0), ("grid_view", 0, 0), ("grid_view", 1, 0), ("history", 0, 0), ("hourglass_top", 0, 0),
-    ("image", 0, 0), ("info", 0, 0), ("keyboard_arrow_down", 0, 0), ("keyboard_arrow_right", 0, 1),
+    ("image", 0, 0), ("import_contacts", 0, 0), ("info", 0, 0), ("keyboard_arrow_down", 0, 0), ("keyboard_arrow_right", 0, 1),
     ("keyboard_arrow_up", 0, 0), ("kid_star", 0, 0), ("kid_star", 1, 0), ("library_books", 0, 0),
     ("library_books", 1, 0), ("library_music", 0, 0), ("library_music", 1, 0),
     ("manage_search", 0, 0), ("manage_search", 1, 0), ("menu_book", 0, 1), ("menu_book", 1, 1),

@@ -3332,3 +3332,15 @@ docs/PLAN.md §2.
   Settings is unchanged (D-99, D-109). Supersedes D-109 for the Aa sheet.
   Test: `PresetPickInstrumentedTest` (device) checks that a reader theme
   keeps every customization and turns Dynamic colour off.
+- **D-178 (2026-12-19)** Settings › App › Hymn updates has its own icon:
+  an open book (Material Symbols `import_contacts`) with a round
+  download badge (`arrow_circle_down`, filled) at its lower end, the
+  book cut back around the badge as Material draws a badge. Its music
+  library icon was also the Vinyl Pop pack's Saved tab and said nothing
+  about updates; the new one reads as hymns coming in and stays apart
+  from Check for updates (a phone with an arrow), Sync (two arrows) and
+  Save a backup (a plain arrow). Option B, a closed book with the same
+  badge, was turned down: upright, it looks like Check for updates'
+  phone. Both symbols come through `tool/material_symbols.py`.
+  Test: `SymbolsTest` checks the icon is the two symbols, the book
+  clipped and the badge inside the icon at the book's lower end.

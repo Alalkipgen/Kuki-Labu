@@ -187,6 +187,9 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Settings › Hymn updates** has its own icon, an open book with a
+  download badge, so it no longer looks like a music library or like
+  Check for updates.
 - **Hymn data:** the app carries the hymns sealed instead of as plain
   JSON inside the APK.
 - **Hymn data rules:** a book the owner digitised and publishes with

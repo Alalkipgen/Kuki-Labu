@@ -99,6 +99,7 @@ import com.kukilabu.ui.components.rememberAppHaptics
 import com.kukilabu.ui.theme.AmbientStyleBackdrop
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.SurfaceKind
+import com.kukilabu.ui.theme.HymnUpdatesIcon
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.ReaderLineHeights
@@ -348,7 +349,7 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_hymn_updates),
                         value = stringResource(R.string.settings_hymn_updates_value, settings.importedDataVersion),
                         onClick = { popup = SettingsPopup.HYMN_UPDATES },
-                        leading = { IconTile(Symbols.LibraryMusic) },
+                        leading = { IconTile(HymnUpdatesIcon) },
                     )
                     RowDivider()
                     SettingsRow(
