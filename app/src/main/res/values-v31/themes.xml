@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.KukiLabu" parent="@android:style/Theme.Material.NoActionBar" />
 
-    <!-- Android 12+ system splash: the light sky, the logo on its indigo disc (see docs/DECISIONS.md). -->
+    <!-- Android 12+ system splash: the light sky, the Lyre logo on its disc (see docs/DECISIONS.md). -->
     <style name="Theme.KukiLabu.Starting">
         <item name="android:windowBackground">@color/ic_launcher_background</item>
         <item name="android:statusBarColor">@color/ic_launcher_background</item>
@@ -10,8 +10,8 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_lyre_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc_lyre</item>
     </style>
 
     <!-- The launch screens Android 13+ is asked for by the chosen style
@@ -24,8 +24,8 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_lyre_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc_lyre</item>
     </style>
 
     <style name="Theme.KukiLabu.SplashNight">
@@ -35,6 +35,25 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowSplashScreenBackground">@color/launch_night</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_lyre_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc_lyre</item>
+    </style>
+
+    <!-- The same launch screens with the Book & Music logo, asked for from
+         Android 13 when it is the app icon (Settings › App icon; see
+         LaunchLook). Each changes only the logo and its disc; Starting's
+         own follows the phone's dark mode like the launch theme does. -->
+    <style name="Theme.KukiLabu.Starting.BookMusic">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
+    </style>
+
+    <style name="Theme.KukiLabu.SplashDay.BookMusic">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
+    </style>
+
+    <style name="Theme.KukiLabu.SplashNight.BookMusic">
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@color/launch_icon_disc</item>
     </style>

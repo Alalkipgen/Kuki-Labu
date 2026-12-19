@@ -442,6 +442,14 @@ stacked in this order.
 - [x] Label verse = italic "Verse 1"; Band chorus (the old tinted band with 🔁) replaces Indent as the default; CHORUS 13.5 sp, icons 18 dp; no Default pill in either picker (D-166)
 - [x] Settings › Show & hide sheet (Lyrics page · Home switches, Full chorus added; all on by default but Hymn of the Day); App text size as five "Aa" tiles; Customize cards without captions or preset notes, the preset's own option shown chosen (D-167)
 
+### Phase 3 — Owner request: app icon
+
+From the owner's approved sample (2026-12-19). One branch per item,
+stacked in this order.
+
+- [x] Lyre as the app icon, Book & Music as a second launcher entry; the launch screen follows the pick from Android 13 (D-168)
+- [ ] Settings › App › App icon row and sheet: Lyre (default) or Book & Music (D-168)
+
 ### Phase 3 — Production audit
 
 Senior-engineer audit before v1.0; the plan, findings and progress live

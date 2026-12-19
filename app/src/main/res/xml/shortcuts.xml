@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launcher shortcuts (docs/PLAN.md, favourites phase): long-press
      the launcher icon for Search and Favourites. The intents carry
-     kukilabu:// deep links that MainActivity routes to the tab. -->
+     kukilabu:// deep links that MainActivity routes to the tab. These
+     carry the Lyre icon; shortcuts_book_music.xml is the same with the
+     Book & Music one. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:shortcutId="search"
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_lyre"
         android:shortcutShortLabel="@string/shortcut_search"
         android:shortcutLongLabel="@string/shortcut_search_long">
         <intent
@@ -18,7 +20,7 @@
     <shortcut
         android:shortcutId="favourites"
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_lyre"
         android:shortcutShortLabel="@string/shortcut_favourites"
         android:shortcutLongLabel="@string/shortcut_favourites_long">
         <intent

@@ -109,7 +109,13 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // A rotation is not leaving the app.
-        if (!isChangingConfigurations) (application as KukiLabuApp).container.syncOnAppStop()
+        if (!isChangingConfigurations) {
+            val container = (application as KukiLabuApp).container
+            container.syncOnAppStop()
+            // The launcher takes the icon picked in Settings › App icon
+            // now, with the app off screen (see AppIconStore).
+            container.appIcon.applyToLauncher()
+        }
     }
 
     @Composable
@@ -117,10 +123,12 @@ class MainActivity : ComponentActivity() {
         val systemDark = isSystemInDarkTheme()
         val darkTheme = isDarkStyle(settings.uiStyle, settings.theme, systemDark)
         val startup by container.startup.collectAsStateWithLifecycle()
+        val appIcon by container.appIcon.chosen.collectAsStateWithLifecycle()
 
-        // From Android 13 the next launch screen follows the style too.
-        LaunchedEffect(darkTheme, settings.theme) {
-            LaunchLook.ask(this@MainActivity, nextLaunchLook(settings.theme, darkTheme))
+        // From Android 13 the next launch screen follows the style and
+        // the app icon too.
+        LaunchedEffect(darkTheme, settings.theme, appIcon) {
+            LaunchLook.ask(this@MainActivity, nextLaunchLook(settings.theme, darkTheme), appIcon)
         }
 
         LaunchedEffect(darkTheme) {
