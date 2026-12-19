@@ -61,6 +61,7 @@ class ChordFilesTest {
                     title = "Eisem'a eihuhhing",
                     bookTitle = "Houbungla",
                     onAddToSetlist = {},
+                    onAddToCollection = {},
                     onLyricCard = {},
                     onShare = {},
                     onCopy = {},

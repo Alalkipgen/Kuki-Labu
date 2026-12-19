@@ -529,10 +529,11 @@ private fun backupNoteText(note: BackupNote): String = when (note) {
     }
 }
 
-/** "3 favourites, 1 setlist, 2 chord sheets": the lists that are not empty. */
+/** "3 favourites, 1 collection, 1 setlist, 2 chord sheets": the lists that are not empty. */
 @Composable
 private fun backupRowCounts(r: Backup.Restored): String = buildList {
     if (r.favourites > 0) add(pluralStringResource(R.plurals.backup_favourites, r.favourites, r.favourites))
+    if (r.collections > 0) add(pluralStringResource(R.plurals.backup_collections, r.collections, r.collections))
     if (r.setlists > 0) add(pluralStringResource(R.plurals.backup_setlists, r.setlists, r.setlists))
     if (r.chords > 0) add(pluralStringResource(R.plurals.backup_chords, r.chords, r.chords))
     if (r.history > 0) add(pluralStringResource(R.plurals.backup_history, r.history, r.history))

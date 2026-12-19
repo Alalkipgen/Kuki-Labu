@@ -119,6 +119,10 @@
         <item quantity="one">%d recently viewed hymn</item>
         <item quantity="other">%d recently viewed hymns</item>
     </plurals>
+    <plurals name="backup_collections">
+        <item quantity="one">%d collection</item>
+        <item quantity="other">%d collections</item>
+    </plurals>
     <plurals name="backup_setlists">
         <item quantity="one">%d setlist</item>
         <item quantity="other">%d setlists</item>
@@ -371,6 +375,24 @@
     <string name="setlist_entry_removed">Removed from setlist</string>
     <string name="setlist_import_ok">OK</string>
     <string name="reader_add_to_setlist">Add to setlist</string>
+    <!-- Collections: groups inside Favourites; every hymn in one is a favourite -->
+    <string name="reader_add_to_collection">Add to collection</string>
+    <string name="collections_hint">Group your favourites: Christmas, Youth night, Communion. A hymn you add here is a favourite too.</string>
+    <string name="collections_new">New collection</string>
+    <string name="collections_filter">Collections</string>
+    <string name="collections_all">All favourites</string>
+    <string name="collection_options">Rename or delete</string>
+    <string name="collection_rename">Rename collection</string>
+    <string name="collection_delete">Delete collection</string>
+    <string name="collection_deleted">Deleted “%1$s”. Its hymns stay in Favourites.</string>
+    <string name="collection_name_taken">Another collection already has this name.</string>
+    <string name="collection_empty">No hymns in %1$s yet. Add one from a hymn’s ⋮ menu › Add to collection.</string>
+    <string name="collection_remove_entry">Remove from %1$s</string>
+    <string name="collection_removed_entry">Removed from %1$s</string>
+    <plurals name="favourites_removed_with_collections">
+        <item quantity="one">Removed from favourites and %d collection</item>
+        <item quantity="other">Removed from favourites and %d collections</item>
+    </plurals>
     <string name="reader_share">Share hymn</string>
     <string name="reader_copy">Copy to clipboard</string>
 

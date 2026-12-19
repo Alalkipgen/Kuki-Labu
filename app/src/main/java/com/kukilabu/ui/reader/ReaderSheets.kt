@@ -549,7 +549,7 @@ private fun FilterChipToggle(label: String, checked: Boolean, onChange: (Boolean
 
 /**
  * The ⋮ sheet: the hymn (number tile, title on up to two lines, book),
- * then Add to setlist · Lyric card · Share · Copy as list rows, a
+ * then Add to setlist · Add to collection · Lyric card · Share · Copy as list rows, a
  * long-press tip and Cancel. Each action closes the sheet first.
  */
 @Composable
@@ -558,6 +558,7 @@ internal fun MoreSheet(
     title: String,
     bookTitle: String?,
     onAddToSetlist: () -> Unit,
+    onAddToCollection: () -> Unit,
     onLyricCard: () -> Unit,
     onShare: () -> Unit,
     onCopy: () -> Unit,
@@ -621,6 +622,13 @@ internal fun MoreSheet(
                     label = stringResource(R.string.reader_add_to_setlist),
                     description = stringResource(R.string.reader_add_to_setlist),
                     onClick = { close(onAddToSetlist) },
+                )
+                RowDivider()
+                ActionRow(
+                    icon = Symbols.CollectionsBookmark,
+                    label = stringResource(R.string.reader_add_to_collection),
+                    description = stringResource(R.string.reader_add_to_collection),
+                    onClick = { close(onAddToCollection) },
                 )
                 RowDivider()
                 ActionRow(

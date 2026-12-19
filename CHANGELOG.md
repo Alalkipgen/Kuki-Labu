@@ -13,6 +13,14 @@ Rename this section to the next version before tagging; the release
 workflow refuses any other top section.
 
 ### Added
+- **Collections in Favourites:** group your favourite hymns, such as
+  Christmas or Youth night. A hymn's ⋮ › Add to collection ticks the
+  collections it is in or makes a new one; a hymn in a collection is a
+  favourite too. Saved › Favourites shows a chip for each collection
+  (long-press to rename or delete, with Undo), and a collection's rows
+  can be taken out of it while staying favourites. Un-favouriting a hymn
+  takes it out of its collections, and Undo puts it back in them.
+  Collections are in backups and sync with Google Drive.
 - **Hymn updates:** Settings › App › Hymn updates checks for new and
   corrected hymns and, if you choose, downloads them — no app update
   needed. Each update is signed and checked before it is added;

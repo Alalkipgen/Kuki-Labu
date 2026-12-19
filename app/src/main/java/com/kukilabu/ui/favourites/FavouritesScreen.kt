@@ -79,6 +79,12 @@ import com.kukilabu.domain.HistoryDays
 import com.kukilabu.domain.TitleCase
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.domain.model.EntryKey
+import androidx.compose.foundation.layout.ColumnScope
+import kotlinx.coroutines.flow.Flow
+import androidx.compose.ui.res.pluralStringResource
+import com.kukilabu.domain.model.DeletedCollection
+import com.kukilabu.domain.model.RemovedFavourite
+import com.kukilabu.domain.model.FavouriteCollection
 import com.kukilabu.domain.model.EntryRow
 import com.kukilabu.domain.model.HistoryItem
 import com.kukilabu.domain.model.HymnSummary
@@ -104,6 +110,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
@@ -145,13 +152,50 @@ class FavouritesViewModel(private val container: AppContainer) : ViewModel() {
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    fun removeFavourite(key: EntryKey) {
-        container.write { container.repository.setFavourite(key, false) }
+    /** The collections, oldest first; null until the first load. */
+    val collections: StateFlow<List<FavouriteCollection>?> = container.repository.collections()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** A collection's hymns, ordered like Favourites. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun collectionRows(collectionId: Long): Flow<List<EntryRow>> = combine(
+        container.repository.collectionEntries(collectionId),
+        container.repository.books(),
+    ) { keys, books ->
+        val order = books.withIndex().associate { (i, book) -> book.id to i }
+        keys.sortedWith(compareBy<EntryKey>({ order[it.bookId] ?: Int.MAX_VALUE }, { it.number }))
+    }
+        .distinctUntilChanged()
+        .mapLatest { container.repository.entryRows(it) }
+
+    /** Un-favourites [key], which also takes it out of every collection; [then] gets what Undo puts back. */
+    fun removeFavourite(key: EntryKey, then: (RemovedFavourite) -> Unit) {
+        container.write { container.repository.removeFavourite(key)?.let(then) }
     }
 
     /** Undo of a removed favourite: favourites are listed by book and number, so it returns to its old place. */
-    fun restoreFavourite(key: EntryKey) {
-        container.write { container.repository.setFavourite(key, true) }
+    fun restoreFavourite(removed: RemovedFavourite) {
+        container.write { container.repository.restoreFavourite(removed) }
+    }
+
+    fun removeFromCollection(collectionId: Long, key: EntryKey) {
+        container.write { container.repository.removeFromCollection(collectionId, key) }
+    }
+
+    fun restoreToCollection(collectionId: Long, key: EntryKey) {
+        container.write { container.repository.addToCollection(collectionId, key) }
+    }
+
+    fun renameCollection(collectionId: Long, name: String) {
+        container.write { container.repository.renameCollection(collectionId, name) }
+    }
+
+    fun deleteCollection(collectionId: Long, then: (DeletedCollection) -> Unit) {
+        container.write { container.repository.deleteCollection(collectionId)?.let(then) }
+    }
+
+    fun restoreCollection(deleted: DeletedCollection) {
+        container.write { container.repository.restoreCollection(deleted) }
     }
 
     /** Clears History and returns what it held, for Undo. */
@@ -194,7 +238,16 @@ const val SAVED_PAGER_TEST_TAG = "saved_pager"
 private sealed interface SavedUndo {
     val id: Long
 
-    data class Favourite(val key: EntryKey, override val id: Long = System.nanoTime()) : SavedUndo
+    data class Favourite(val removed: RemovedFavourite, override val id: Long = System.nanoTime()) : SavedUndo
+
+    data class FromCollection(
+        val collectionId: Long,
+        val name: String,
+        val key: EntryKey,
+        override val id: Long = System.nanoTime(),
+    ) : SavedUndo
+
+    data class Collection(val deleted: DeletedCollection, override val id: Long = System.nanoTime()) : SavedUndo
 
     data class History(val items: List<HistoryItem>, override val id: Long = System.nanoTime()) : SavedUndo
 }
@@ -219,6 +272,17 @@ fun FavouritesScreen(
     val tipDismissed by vm.tipDismissed.collectAsStateWithLifecycle()
     var segment by rememberSaveable { mutableStateOf(SavedSegment.FAVOURITES) }
     var favouritesBook by rememberSaveable { mutableStateOf<String?>(null) }
+    val collections by vm.collections.collectAsStateWithLifecycle()
+    var collectionId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var renaming by remember { mutableStateOf<FavouriteCollection?>(null) }
+    // A collection deleted here or on another phone: back to All.
+    val openCollection = collections?.firstOrNull { it.id == collectionId }
+    LaunchedEffect(collections, collectionId) {
+        if (collections != null && collectionId != null && openCollection == null) collectionId = null
+    }
+    val collectionRows by remember(collectionId) {
+        collectionId?.let(vm::collectionRows) ?: flowOf(null)
+    }.collectAsStateWithLifecycle(null)
     var historyBook by rememberSaveable { mutableStateOf<String?>(null) }
     var openSetlistId by rememberSaveable { mutableStateOf<Long?>(null) }
     var undo by remember { mutableStateOf<SavedUndo?>(null) }
@@ -262,13 +326,26 @@ fun FavouritesScreen(
                         onOpen = { onOpenHymn(it.bookId, it.number) },
                         onRemove = { key ->
                             haptics.toggle(false)
-                            vm.removeFavourite(key)
-                            undo = SavedUndo.Favourite(key)
+                            vm.removeFavourite(key) { undo = SavedUndo.Favourite(it) }
                         },
                         onBrowseLibrary = onBrowseLibrary,
                         showTip = tipDismissed == false,
                         onDismissTip = vm::dismissTip,
                         modifier = content,
+                        collections = collections.orEmpty(),
+                        openCollection = openCollection,
+                        collectionRows = collectionRows,
+                        onSelectCollection = { collectionId = it },
+                        onRenameCollection = { renaming = it },
+                        onDeleteCollection = { collection ->
+                            vm.deleteCollection(collection.id) { undo = SavedUndo.Collection(it) }
+                        },
+                        onRemoveFromCollection = { key ->
+                            openCollection?.let { c ->
+                                vm.removeFromCollection(c.id, key)
+                                undo = SavedUndo.FromCollection(c.id, c.name, key)
+                            }
+                        },
                     )
 
                     SavedSegment.SETLISTS -> {
@@ -307,16 +384,21 @@ fun FavouritesScreen(
 
         undo?.let { pending ->
             UndoSnackbar(
-                message = stringResource(
-                    when (pending) {
-                        is SavedUndo.Favourite -> R.string.favourites_removed
-                        is SavedUndo.History -> R.string.history_cleared
-                    },
-                ),
+                message = when (pending) {
+                    is SavedUndo.Favourite -> pending.removed.collectionIds.size.let { left ->
+                        if (left == 0) stringResource(R.string.favourites_removed)
+                        else pluralStringResource(R.plurals.favourites_removed_with_collections, left, left)
+                    }
+                    is SavedUndo.FromCollection -> stringResource(R.string.collection_removed_entry, pending.name)
+                    is SavedUndo.Collection -> stringResource(R.string.collection_deleted, pending.deleted.name)
+                    is SavedUndo.History -> stringResource(R.string.history_cleared)
+                },
                 actionLabel = stringResource(R.string.undo),
                 onAction = {
                     when (pending) {
-                        is SavedUndo.Favourite -> vm.restoreFavourite(pending.key)
+                        is SavedUndo.Favourite -> vm.restoreFavourite(pending.removed)
+                        is SavedUndo.FromCollection -> vm.restoreToCollection(pending.collectionId, pending.key)
+                        is SavedUndo.Collection -> vm.restoreCollection(pending.deleted)
                         is SavedUndo.History -> vm.restoreHistory(pending.items)
                     }
                     undo = null
@@ -328,6 +410,18 @@ fun FavouritesScreen(
                     .padding(bottom = LocalDockInset.current),
             )
         }
+    }
+
+    renaming?.let { collection ->
+        RenameCollectionDialog(
+            collection = collection,
+            others = collections.orEmpty(),
+            onRename = { name ->
+                vm.renameCollection(collection.id, name)
+                renaming = null
+            },
+            onDismiss = { renaming = null },
+        )
     }
 }
 
@@ -447,6 +541,13 @@ internal fun FavouritesList(
     showTip: Boolean,
     onDismissTip: () -> Unit,
     modifier: Modifier,
+    collections: List<FavouriteCollection> = emptyList(),
+    openCollection: FavouriteCollection? = null,
+    collectionRows: List<EntryRow>? = null,
+    onSelectCollection: (Long?) -> Unit = {},
+    onRenameCollection: (FavouriteCollection) -> Unit = {},
+    onDeleteCollection: (FavouriteCollection) -> Unit = {},
+    onRemoveFromCollection: (EntryKey) -> Unit = {},
 ) {
     if (rows == null) {
         Box(modifier)
@@ -458,6 +559,26 @@ internal fun FavouritesList(
     }
     val numberWidth = max(40.dp, rememberHymnNumberWidth(visible.maxOfOrNull { it.key.number } ?: 0))
     Column(modifier) {
+        if (collections.isNotEmpty()) {
+            CollectionChips(
+                collections = collections,
+                selected = openCollection?.id,
+                onSelect = onSelectCollection,
+                onRename = onRenameCollection,
+                onDelete = onDeleteCollection,
+            )
+        }
+        if (openCollection != null) {
+            CollectionList(
+                collection = openCollection,
+                rows = collectionRows,
+                bookTitles = bookTitles,
+                onOpen = onOpen,
+                onRemove = onRemove,
+                onRemoveFromCollection = onRemoveFromCollection,
+            )
+            return@Column
+        }
         if (rows.isNotEmpty() && books.size > 1) {
             BookBar(books, selectedBook, onSelectBook)
         }
@@ -506,6 +627,51 @@ internal fun FavouritesList(
     }
 }
 
+/**
+ * One collection's hymns, ordered like Favourites (no book bar: the
+ * chips already chose). Each row has Remove from <collection> beside its
+ * heart; the heart still un-favourites, which leaves every collection.
+ */
+@Composable
+private fun ColumnScope.CollectionList(
+    collection: FavouriteCollection,
+    rows: List<EntryRow>?,
+    bookTitles: Map<String, String>,
+    onOpen: (HymnSummary) -> Unit,
+    onRemove: (EntryKey) -> Unit,
+    onRemoveFromCollection: (EntryKey) -> Unit,
+) {
+    if (rows == null) return
+    val numberWidth = max(40.dp, rememberHymnNumberWidth(rows.maxOfOrNull { it.key.number } ?: 0))
+    // One list per collection, so each starts at its first row.
+    key(collection.id) {
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .fadeBottom(LocalDockInset.current + 46.dp),
+            contentPadding = listPadding(),
+        ) {
+            if (rows.isEmpty()) {
+                item(key = "empty") { SavedMessage(stringResource(R.string.collection_empty, collection.name)) }
+            } else {
+                itemsIndexed(rows, key = { _, row -> "col/${row.key.bookId}/${row.key.number}" }) { i, row ->
+                    FavouriteRow(
+                        row = row,
+                        bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
+                        position = PanelPosition.of(i, rows.size),
+                        numberWidth = numberWidth,
+                        onOpen = onOpen,
+                        onRemove = onRemove,
+                        removeFrom = collection.name,
+                        onRemoveFromCollection = onRemoveFromCollection,
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun FavouriteRow(
     row: EntryRow,
@@ -514,10 +680,22 @@ private fun FavouriteRow(
     numberWidth: Dp,
     onOpen: (HymnSummary) -> Unit,
     onRemove: (EntryKey) -> Unit,
+    /** The open collection's name: the row then also offers Remove from it. */
+    removeFrom: String? = null,
+    onRemoveFromCollection: (EntryKey) -> Unit = {},
 ) {
     val hymn = row.summary
     PanelListRow(position = position, onClick = hymn?.let { { onOpen(it) } }) {
         EntryText(row.key.number, hymn?.title, subtitle = bookTitle, numberWidth = numberWidth)
+        if (removeFrom != null) {
+            IconButton(onClick = { onRemoveFromCollection(row.key) }) {
+                Icon(
+                    imageVector = Symbols.Remove,
+                    contentDescription = stringResource(R.string.collection_remove_entry, removeFrom),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         IconButton(onClick = { onRemove(row.key) }) {
             if (hymn != null) {
                 Icon(
