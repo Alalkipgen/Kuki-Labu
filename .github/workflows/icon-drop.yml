@@ -1,0 +1,28 @@
+name: Icon drop (one-off)
+# Turns the Lyre icon PNGs, pushed as base64 text, back into the binary
+# files, checks each against its SHA-256, and removes itself with the
+# drop in the same commit. It runs once, on this work branch only.
+on:
+  push:
+    branches: [work/app-icon]
+    paths: [".github/icon-drop/**"]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Decode, verify, commit
+        run: |
+          set -euo pipefail
+          while read -r sum b64 dest; do
+            mkdir -p "$(dirname "$dest")"
+            base64 -d ".github/icon-drop/$b64" > "$dest"
+            echo "$sum  $dest" | sha256sum -c -
+            git add "$dest"
+          done < .github/icon-drop/manifest.txt
+          git rm -rq .github/icon-drop .github/workflows/icon-drop.yml
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "phase3(icon): Lyre icon PNGs, decoded from the text drop (checksums verified)"
+          git push
