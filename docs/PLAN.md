@@ -450,6 +450,16 @@ stacked in this order.
 - [x] Lyre as the app icon, Book & Music as a second launcher entry; the launch screen follows the pick from Android 13 (D-168)
 - [x] Settings › App › App icon row and sheet: Lyre (default) or Book & Music (D-168)
 
+### Phase 3 — Owner request: UI/UX audit Round 2
+
+From the owner's approved Round 2 samples (2026-12-19, Liquid Glass and
+AMOLED Cyber-Mint). One branch per item, stacked in this order.
+
+- [x] Search & Saved: no-match card with Did you mean as its button; setlist rows "No. 93 · Houbungla"; opaque menus, Delete collection in red (D-180)
+- [ ] Dialogs, fields, switches and buttons: opaque dialogs; field and off-switch outline tokens; quiet disabled buttons; readable Delete on dark themes
+- [ ] Action sheets: Share text, Import chords with ".cho file (ChordPro)"; verse sheet rows; ✓ Added in Add to setlist
+- [ ] Reader dock: the idle ⏭ gets the soft disc ⏮ has
+
 ### Phase 3 — Production audit
 
 Senior-engineer audit before v1.0; the plan, findings and progress live

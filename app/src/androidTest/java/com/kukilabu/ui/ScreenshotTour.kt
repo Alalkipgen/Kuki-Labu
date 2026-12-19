@@ -422,7 +422,7 @@ class ScreenshotTour {
         search("93")
         await(hasText("Hymn number", substring = true, ignoreCase = true))
         shot("12d_search_number")
-        search("halelujah")
+        search("mijousan")
         await(hasText("Did you mean", substring = true))
         shot("12e_search_did_you_mean")
         search("ab")

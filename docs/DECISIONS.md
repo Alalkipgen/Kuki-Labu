@@ -3356,3 +3356,30 @@ docs/PLAN.md §2.
   text still follows the size.
   Test: `AppTextScaleTest` (device) checks that an open sheet keeps one
   window through 100 % → 130 % → 80 % while its text grows and shrinks.
+- **D-180 (2026-12-19)** Search's no-match message and Saved's pop-up
+  menus, from the owner's approved Round 2 samples (Search & Saved).
+  A search that found nothing showed one grey line ("No matches. Check
+  the spelling, or try a shorter phrase.") with "Did you mean …?" as a
+  small text link above it — easy to miss, and not reading as an
+  answer. It is now the empty-state card Saved uses (D-43): a
+  search-off icon in a soft circle, “No matches for “…”” as the title,
+  the spelling hint under it, and the suggestion, only when there is
+  one (D-42), as the card's one filled button. A number with no hymn
+  ("No hymn 93.") gets the same card without the hint. An open
+  setlist's rows showed the play-order badge and the hymn number side
+  by side ("2  93"); the number now sits with the book under the title
+  ("No. 93 · Houbungla"), so the badge is the only number at the
+  start. The setlist row's Move up · Move down · Remove menu and a
+  collection's Rename · Delete collection menu were Material's default
+  menu, translucent on glass themes, so the drag handles showed
+  through. Both are now one menu (`AppDropdownMenu`): opaque (a glass
+  style's sheet colour, else its container colour on the page), in the
+  style's corners, with a soft shadow and a hairline rim, the
+  destructive last row set apart by a divider and Delete collection in
+  red like the setlist's Delete pill. The menus' items, Move up's
+  disabled look and Undo (D-176) are unchanged.
+  Test: `AppMenuTest` checks every style's menu is opaque and its
+  labels read on it; `SearchFieldTest` (device) that a misspelt search
+  shows the card and its suggestion button takes the suggestion;
+  `SetlistReorderTest` (device) the "No. 2 · Houbungla" line and the
+  menu with Move up disabled on the first row.

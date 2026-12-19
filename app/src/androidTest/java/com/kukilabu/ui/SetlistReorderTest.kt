@@ -2,6 +2,7 @@ package com.kukilabu.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -27,6 +28,7 @@ import org.junit.runner.RunWith
  * An open setlist (D-61): dragging a row's handle moves the row and saves
  * the new play order when let go; a tap on the handle still opens the
  * Move up / Move down / Remove menu, and Undo puts a removed hymn back.
+ * A row reads "No. 2 · Houbungla" under its title.
  */
 @RunWith(AndroidJUnit4::class)
 class SetlistReorderTest {
@@ -61,6 +63,20 @@ class SetlistReorderTest {
         try {
             composeRule.onAllNodesWithContentDescription(HANDLE, substring = true).onFirst().performClick()
             composeRule.waitUntilExactlyOneExists(hasText(MOVE_DOWN), TIMEOUT_MS)
+        } finally {
+            runBlocking { container.repository.deleteSetlist(setlistId) }
+        }
+    }
+
+    @Test
+    fun eachRowNamesItsNumberAndBookUnderTheTitle() {
+        val setlistId = showSetlist()
+        try {
+            // The play-order badge stands alone; the hymn number is in the second line.
+            composeRule.waitUntilExactlyOneExists(hasText("No. 2 · Houbungla"), TIMEOUT_MS)
+            composeRule.onAllNodesWithContentDescription(HANDLE, substring = true).onFirst().performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(REMOVE), TIMEOUT_MS)
+            composeRule.onNode(hasText(MOVE_UP)).assertIsNotEnabled()
         } finally {
             runBlocking { container.repository.deleteSetlist(setlistId) }
         }
@@ -112,6 +128,7 @@ class SetlistReorderTest {
         const val TIMEOUT_MS = 15_000L
         const val STEPS = 12
         const val HANDLE = "Move or remove "
+        const val MOVE_UP = "Move up"
         const val MOVE_DOWN = "Move down"
         const val REMOVE = "Remove"
         const val UNDO = "Undo"

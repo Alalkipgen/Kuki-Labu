@@ -486,13 +486,14 @@ fun ActionPill(
 
 /**
  * An empty list, said kindly: an icon in a soft circle, a title, one line
- * on what to do, and an optional button ("No favourites yet" · Browse Library).
+ * on what to do, and an optional button ("No favourites yet" · Browse Library,
+ * "No matches for …" · Did you mean …?).
  */
 @Composable
 fun EmptyStateCard(
     icon: ImageVector,
     title: String,
-    body: String,
+    body: String?,
     modifier: Modifier = Modifier,
     action: String? = null,
     onAction: (() -> Unit)? = null,
@@ -522,13 +523,15 @@ fun EmptyStateCard(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() },
             )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = body,
-                style = AppType.body,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+            if (body != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = body,
+                    style = AppType.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
             if (action != null && onAction != null) {
                 Spacer(Modifier.height(18.dp))
                 ActionPill(text = action, onClick = onAction, kind = PillKind.PRIMARY)

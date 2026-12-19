@@ -360,9 +360,11 @@ right-to-left language the slides mirror.
   **In titles**, **In lyrics**, **Writer or composer** and
   **Ignoring spaces** — 25 rows per group, then "Show all N". Title
   matches are accent bold; lyric rows show `Book · "line"` with the
-  matched words on a soft yellow marker. A zero-result search offers
-  a did-you-mean suggestion when a close vocabulary word exists
-  (D-42).
+  matched words on a soft yellow marker. A zero-result search shows
+  the empty-state card (a search-off icon, “No matches for “…””, the
+  spelling hint) with a did-you-mean suggestion as its one filled
+  button when a close vocabulary word exists (D-42, D-180); a number
+  with no hymn ("No hymn 93.") gets the same card.
 - **Saved:** big "Saved" title; underline tabs Favourites |
   Setlists | History (50 dp tabs, labels 16 sp Medium whether chosen
   or not, the chosen one in the accent over a 3 dp bar under its
@@ -382,12 +384,16 @@ right-to-left language the slides mirror.
   "Houbungla · 10:31 PM" (or the date) under its title, so the title
   keeps the row's width; Clear history → Undo. Setlists: New setlist and Import,
   then cards (count, first two hymns, round Play); a setlist opens
-  in place with "← All setlists", Play, numbered hymns (drag the
+  in place with "← All setlists", Play, numbered hymns (the play-order
+  badge, the title and "No. 93 · Houbungla" under it, D-180; drag the
   handle to reorder: the row lifts with an accent outline, follows the
   finger, neighbours slide past it, the list scrolls at its edges, and
   the new order is saved once when let go, D-61; a tap on the handle
   still opens Move up / Move down / Remove for TalkBack and Switch
-  Access) and Share · Rename · Delete. Empty
+  Access) and Share · Rename · Delete. Pop-up menus (that one, and a
+  collection chip's long-press Rename · Delete collection) are opaque
+  cards in the style's corners with a soft shadow; the destructive
+  last row sits under a hairline, Delete collection in red (D-180). Empty
   states are an icon card with a title and one line on what to do
   (Favourites: Browse Library). Segment tracks never cut a label:
   equal widths when they fit, natural widths when not, and they

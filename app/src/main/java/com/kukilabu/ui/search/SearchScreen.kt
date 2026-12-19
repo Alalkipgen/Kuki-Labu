@@ -75,6 +75,7 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.SearchHit
 import com.kukilabu.ui.components.CategoryPager
+import com.kukilabu.ui.components.EmptyStateCard
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.LocalDockInset
@@ -505,36 +506,23 @@ private fun SearchPage(
                 }
             }
 
-            settled -> {
-                val s = outcome.suggestion
-                if (s != null) {
-                    item(key = "did_you_mean") {
-                        Box(
-                            Modifier
-                                .padding(top = 12.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable(role = Role.Button) { onQueryChange(s) }
-                                .padding(horizontal = 10.dp, vertical = 12.dp),
-                        ) {
-                            Text(
-                                stringResource(R.string.search_did_you_mean, s),
-                                style = AppType.button,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                    }
-                }
-                item(key = "no_matches") {
-                    val book = filter?.let { bookTitles[it] }
-                    SearchMessage(
-                        when {
-                            jump != null && jump.bookCode == null && book != null ->
-                                stringResource(R.string.search_no_number_in_book, jump.number, book)
-                            jump != null && jump.bookCode == null -> stringResource(R.string.search_no_number, jump.number)
-                            else -> stringResource(R.string.search_no_matches)
-                        },
-                    )
-                }
+            settled -> item(key = "no_matches") {
+                // The same card as an empty Saved tab: what was not found,
+                // what to try, and the suggestion as the card's one button.
+                val book = filter?.let { bookTitles[it] }
+                val suggestion = outcome.suggestion
+                val number = jump?.takeIf { it.bookCode == null }?.number
+                EmptyStateCard(
+                    icon = Symbols.SearchOff,
+                    title = when {
+                        number != null && book != null -> stringResource(R.string.search_no_number_in_book, number, book)
+                        number != null -> stringResource(R.string.search_no_number, number)
+                        else -> stringResource(R.string.search_no_matches_title, query.trim())
+                    },
+                    body = if (number == null) stringResource(R.string.search_no_matches_hint) else null,
+                    action = suggestion?.let { stringResource(R.string.search_did_you_mean, it) },
+                    onAction = suggestion?.let { { onQueryChange(it) } },
+                )
             }
         }
     }
