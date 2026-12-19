@@ -10,9 +10,10 @@ Compiles tool/PackSeal.java once, then checks with throwaway keys that:
 3. seal refuses a bad key id, contentHash, packMode, dataVersion or key;
 4. sign → verify passes, and verify fails for a changed file, another
    public key, or a garbage signature;
-5. the committed JVM test vector (app/src/test/resources/pack-vector.*)
-   still opens with its published test key, so the app's reader and this
-   tool agree on the format.
+5. the committed JVM test vectors still work: pack-vector.klp opens with
+   its published test key to pack-vector.json, and manifest-vector.json
+   verifies against manifest-vector.pub, so the app's reader and verifier
+   agree with this tool.
 
 Runs offline with the standard library and a JDK; exit 0 = pass.
 """
@@ -127,6 +128,9 @@ def main() -> int:
         expect(True, "open of the committed test vector", r)
         if r.returncode == 0 and out.read_bytes() != vector_json.read_bytes():
             failures.append("the committed test vector does not open to pack-vector.json")
+        expect(True, "verify of the committed manifest vector",
+               ps("verify", "--public", str(VECTOR / "manifest-vector.pub"),
+                  str(VECTOR / "manifest-vector.json"), str(VECTOR / "manifest-vector.json.sig")))
     for f in failures:
         print(f"FAIL: {f}", file=sys.stderr)
     print(f"test_pack_seal: {'PASS' if not failures else f'{len(failures)} failure(s)'}")

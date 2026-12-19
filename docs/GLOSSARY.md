@@ -20,11 +20,12 @@ in docs/DECISIONS.md and the PLAN.md decision table.
 | update-check | Optional GitHub version check (v1.1) |
 | drive-sync | Opt-in Sign in with Google: favourites, setlists, own chords and per-hymn auto-scroll times shared through the reader's Google Drive app folder; no server |
 | presentation-mode | Fullscreen projection view (v1.2) |
-| data-packs | Downloadable hymn data updates (v1.2) |
+| data-packs | Hymn updates: Settings › Hymn updates downloads a newer sealed pack from the public Kuki-Labu-hymns releases, checked against a signed manifest (`data/update/HymnDataUpdater`, docs/DATA.md) |
 | tunes | Solfa display + contributed tune audio (v1.2) |
 | web-pwa | Former static web version sharing the same data (Phase 7); discontinued and removed (D-37) |
 | pack-data | Build step packing the data root's data/ into hymns-pack.json |
 | sealed-pack | The pack as an app carries it: hymns-pack.klp, AES-GCM sealed with the variant's pack key (tool/PackSeal.java, docs/DATA.md) |
+| publish-pack | Builds one hymn update's release assets — manifest.json, its signature, the sealed pack (tool/publish_pack.py, run by Kuki-Labu-hymns' publish workflow) |
 | ocr-import | OCR text → draft song files tool (dry-run by default) |
 | validate-data | Corpus validation gate (CI) |
 | golden-search | Fixed query→expected-results test set for search |

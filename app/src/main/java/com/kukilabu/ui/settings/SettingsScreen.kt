@@ -123,7 +123,7 @@ internal val RowTextInset = 68.dp
 private val CollapseAfter = 56.dp
 
 /** The sheet or dialog open on top of Settings (one at a time). */
-private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, SHOW_HIDE, APP_ICON, UPDATES, ABOUT, LICENCES, RESET }
+private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROLL, SHOW_HIDE, APP_ICON, UPDATES, HYMN_UPDATES, ABOUT, LICENCES, RESET }
 
 /**
  * Settings: the Sync group's one row, Sync with Google (Drive sync, its
@@ -131,7 +131,7 @@ private enum class SettingsPopup { FONT, TEXT_SPACING, APP_TEXT_SIZE, AUTO_SCROL
  * of the reading text, then Appearance (Theme ·
  * Font), Reading (Text & spacing › · App text size › · Auto-scroll › ·
  * Show & hide ›) and App (App icon › · Check for updates › ·
- * About ›) groups, and
+ * Hymn updates › · About ›) groups, and
  * "Reset to default" as a red text button at the very bottom behind a
  * confirm sheet. Every › opens a bottom sheet (D-49).
  */
@@ -345,6 +345,13 @@ fun SettingsScreen(
                     )
                     RowDivider()
                     SettingsRow(
+                        title = stringResource(R.string.settings_hymn_updates),
+                        value = stringResource(R.string.settings_hymn_updates_value, settings.importedDataVersion),
+                        onClick = { popup = SettingsPopup.HYMN_UPDATES },
+                        leading = { IconTile(Symbols.LibraryMusic) },
+                    )
+                    RowDivider()
+                    SettingsRow(
                         title = stringResource(R.string.settings_about),
                         onClick = { popup = SettingsPopup.ABOUT },
                         leading = { IconTile(Symbols.Info) },
@@ -436,6 +443,11 @@ fun SettingsScreen(
         SettingsPopup.UPDATES -> AppUpdateSheet(
             updater = container.appUpdater,
             currentVersionName = versionName,
+            onDismiss = dismiss,
+        )
+        SettingsPopup.HYMN_UPDATES -> HymnDataSheet(
+            container = container,
+            dataVersion = settings.importedDataVersion,
             onDismiss = dismiss,
         )
         SettingsPopup.ABOUT -> {
