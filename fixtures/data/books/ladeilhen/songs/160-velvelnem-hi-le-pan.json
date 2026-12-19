@@ -1,0 +1,32 @@
+{
+ "id": "t0677",
+ "work": {
+  "title": "VELVELNEM HI LE PAN"
+ },
+ "language": "thadou",
+ "title": "VELVELNEM HI LE PAN",
+ "firstLine": "Velvelnem hi le pan mi",
+ "verses": [
+  [
+   "Velvelnem hi le pan mi",
+   "Itna lou Jesu mi le lhah chate",
+   "Deng hinna sem chang mun hi",
+   "Deng thangvah kei chang lungset ahi deng"
+  ],
+  [
+   "Vah lungset Jesu kom vai vah pen sem",
+   "Thei lhah vah vah deng mun",
+   "Kainempao pan vang khat",
+   "Pan kom mun le"
+  ],
+  [
+   "Ding gam hoi pa thu eiho lhung",
+   "Pathen pakai vang lou Jesu na jing",
+   "Jong chang pan pan",
+   "Khat vah nung chang pan nikho pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 160",
+ "proofread": 0,
+ "status": "active"
+}

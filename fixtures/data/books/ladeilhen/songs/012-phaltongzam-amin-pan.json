@@ -1,0 +1,27 @@
+{
+ "id": "t0529",
+ "work": {
+  "title": "PHALTONGZAM AMIN PAN"
+ },
+ "language": "thadou",
+ "title": "PHALTONGZAM AMIN PAN",
+ "firstLine": "Phaltongzam amin pan lhung",
+ "verses": [
+  [
+   "Phaltongzam amin pan lhung",
+   "Ahi Jesu lam pan kipa lhagao",
+   "Ngai khat hallelujah lam pakai",
+   "Mun thangvah vang hung pen hinna lam"
+  ],
+  [
+   "Mun kom pakai Jesu chang pathen",
+   "Ka lenna gam lam ka jot e",
+   "Jamjamphal thu kipa jong",
+   "Hung khovel nasa vai mun pathen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 12",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

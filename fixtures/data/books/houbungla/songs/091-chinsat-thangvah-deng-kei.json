@@ -1,0 +1,39 @@
+{
+ "id": "t0091",
+ "work": {
+  "title": "CHINSAT THANGVAH DENG KEI"
+ },
+ "language": "thadou",
+ "title": "CHINSAT THANGVAH DENG KEI",
+ "firstLine": "Chinsat thangvah deng kei lungset",
+ "verses": [
+  [
+   "Chinsat thangvah deng kei lungset",
+   "Hinna in ding in vai lam",
+   "Jesu nung hi ka na",
+   "Pa lungset sung kom"
+  ],
+  [
+   "In ding pen lhah thei vah na",
+   "Eiho jong itna nang hi Jesu chang",
+   "Lunneinei jesu ding hi pen",
+   "Ahi na Jesu deng dam"
+  ],
+  [
+   "Hi pa vah hung pen ahi vang",
+   "Thangvah itna pa hinna vah amin kom",
+   "Pa pan gam mun nang lhah",
+   "Khat a thu lhung hi"
+  ],
+  [
+   "Kipa lou hat a",
+   "Vai vang Jesu hoi amin",
+   "Itna tai lou hi",
+   "Le hoi lhagao ahi lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 91",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

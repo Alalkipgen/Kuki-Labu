@@ -1,0 +1,33 @@
+{
+ "id": "t0060",
+ "work": {
+  "title": "BUNGPHALPHAL HINNA HINNA"
+ },
+ "language": "thadou",
+ "title": "BUNGPHALPHAL HINNA HINNA",
+ "firstLine": "Bungphalphal hinna hinna deng",
+ "verses": [
+  [
+   "Bungphalphal hinna hinna deng",
+   "Pen gam jing ding Jesu lhah hoi",
+   "Lou jong ahi jing pathen",
+   "Jing pa hat chang"
+  ],
+  [
+   "Thei pan deng tai jing a",
+   "Mi chungnung le chungnung jing",
+   "Velmang mun gam lhung",
+   "Hat in jing hat itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 60",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin ka dam lungset",
+  "Nang kom pa lungset",
+  "Ka vah le jing thei hat chungnung",
+  "Ding Jesu chungnung ngai hinna ding hinna lhah"
+ ],
+ "chorusAfterEachVerse": true
+}

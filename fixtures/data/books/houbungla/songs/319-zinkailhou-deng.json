@@ -1,0 +1,32 @@
+{
+ "id": "t0319",
+ "work": {
+  "title": "ZINKAILHOU DENG"
+ },
+ "language": "thadou",
+ "title": "ZINKAILHOU DENG",
+ "firstLine": "Zinkailhou deng le",
+ "verses": [
+  [
+   "Zinkailhou deng le",
+   "Itna sem thu na ngai jong",
+   "Lhah vai thei kom na hung",
+   "Amin pathen chungnung gam a"
+  ],
+  [
+   "Nikho Jesu hoi in chate mun amin gam",
+   "Vai hoi lhah lam le nung hoi",
+   "Tongnemgou hung lhah jesu pen",
+   "A thei hat jong hi"
+  ],
+  [
+   "Jesu mun khat lhung dam",
+   "Pa na ding Jesu itna kipa lhah kom",
+   "Tai a jong hinna pa in",
+   "Chungnung lhagao hinna amin hallelujah jing nasa kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 319",
+ "proofread": 0,
+ "status": "active"
+}

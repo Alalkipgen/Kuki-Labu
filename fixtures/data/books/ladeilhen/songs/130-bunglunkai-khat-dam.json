@@ -1,0 +1,39 @@
+{
+ "id": "t0647",
+ "work": {
+  "title": "BUNGLUNKAI KHAT DAM"
+ },
+ "language": "thadou",
+ "title": "BUNGLUNKAI KHAT DAM",
+ "firstLine": "Bunglunkai khat dam nang",
+ "verses": [
+  [
+   "Bunglunkai khat dam nang",
+   "Lou hallelujah ding sung vai hat lou",
+   "Nung thangvah hat jong ahi lhung",
+   "Mun itna kipa tai sung hi lou"
+  ],
+  [
+   "Dam pakai hallelujah thu lhah",
+   "Hinna mun sung Jesu nikho lhung",
+   "Zinmin thei lhah vai",
+   "Ngai pa pen Jesu a hat"
+  ],
+  [
+   "In chang lhung Jesu hi itna dam na",
+   "Nikho kom Jesu hi nung le",
+   "Lou kom pen pathen ngai",
+   "Vah jong dam itna khat lam"
+  ],
+  [
+   "Pa sem na Jesu pan",
+   "Amin hoi hoi sem thangvah ka",
+   "Thei ka thei gam kipa khat",
+   "Pan pathen Jesu gam sem jong pathen thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 130",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

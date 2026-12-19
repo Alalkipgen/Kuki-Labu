@@ -9,9 +9,13 @@ keeps, in every font under app/src/main/res/font/:
   * Basic Latin, Latin-1 Supplement, Latin Extended-A and the spacing
     accents (U+02C6-U+02DD);
   * General Punctuation (quotes, dashes, ellipsis, bullets, ‹ ›), € ™ −;
-  * every other character used in data/ (all books), the UI strings,
-    the Kotlin sources and the in-app texts in res/raw, if the font has
-    it (♭ and ₗ for sol-fa, for example).
+  * FONT_EXTRA from tool/validate_data.py (♭ and ₗ for sol-fa): the
+    letters outside those ranges that hymn data may use. The validator
+    refuses any other, so a data update never needs a glyph the fonts
+    lack;
+  * every other character used in the hymn data (all books; the data
+    root of tool/data_root.py), the UI strings, the Kotlin sources and
+    the in-app texts in res/raw, if the font has it.
 
 Every OpenType layout feature stays (the app uses `tnum` for hymn
 numbers), and so do legacy kerning, hinting, the .notdef outline and
@@ -44,6 +48,9 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
+from data_root import data_root
+from validate_data import FONT_EXTRA
+
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "app" / "src" / "main" / "res"
 FONT_DIR = RES / "font"
@@ -75,13 +82,13 @@ def codepoints(paths) -> set[int]:
 
 def text_codepoints() -> set[int]:
     """Characters in the hymn data and the UI strings: every font must draw them."""
-    paths = sorted((ROOT / "data").rglob("*.json")) + sorted(RES.glob("values*/strings.xml"))
+    paths = sorted((data_root() / "data").rglob("*.json")) + sorted(RES.glob("values*/strings.xml"))
     return codepoints(paths)
 
 
 def keep_set(text: set[int]) -> set[int]:
     other = sorted((ROOT / "app" / "src" / "main" / "java").rglob("*.kt")) + sorted((RES / "raw").glob("*.txt"))
-    keep = set(BASE_EXTRA) | text | codepoints(other)
+    keep = set(BASE_EXTRA) | set(FONT_EXTRA) | text | codepoints(other)
     for lo, hi in BASE_RANGES:
         keep |= set(range(lo, hi + 1))
     return keep

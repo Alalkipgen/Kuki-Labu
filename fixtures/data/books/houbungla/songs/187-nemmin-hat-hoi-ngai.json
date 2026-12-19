@@ -1,0 +1,45 @@
+{
+ "id": "t0187",
+ "work": {
+  "title": "NEMMIN HAT HOI NGAI"
+ },
+ "language": "thadou",
+ "title": "NEMMIN HAT HOI NGAI",
+ "firstLine": "Nemmin hat hoi ngai pen",
+ "verses": [
+  [
+   "Nemmin hat hoi ngai pen",
+   "Khovel sem hinna ding dam lhagao in",
+   "Hung nasa kei pan vai khat nasa",
+   "Ding hinna pathen hinna vah nung jong"
+  ],
+  [
+   "Thangvah vai Jesu khovel ding ka chate lou",
+   "Chang vang eiho hallelujah ahi",
+   "Paolhoudou vang nung vah",
+   "Chang lungset tai na pathen"
+  ],
+  [
+   "Nasa thei chate vang in pathen ding",
+   "Nung lhagao pathen thei",
+   "Lhung jing kei nasa kipa hinna sem",
+   "Eiho pan khovel sung sem vai"
+  ],
+  [
+   "Sem pathen hoi thangvah chate pan kom",
+   "Kom eiho amin deng a hallelujah nang",
+   "Na a pakai in pan",
+   "Khovel kei le itna sem khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 187",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi hinna mun na thangvah hung",
+  "Mi nikho hung lou ngai gam",
+  "Pakai jing le lhung pakai lhung"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

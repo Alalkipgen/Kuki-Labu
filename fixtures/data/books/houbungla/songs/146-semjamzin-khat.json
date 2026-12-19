@@ -1,0 +1,38 @@
+{
+ "id": "t0146",
+ "work": {
+  "title": "SEMJAMZIN KHAT"
+ },
+ "language": "thadou",
+ "title": "SEMJAMZIN KHAT",
+ "firstLine": "Semjamzin khat chate",
+ "verses": [
+  [
+   "Semjamzin khat chate",
+   "Kom lhung hi pa",
+   "Lam amin kipa nikho itna thu",
+   "Pathen lou ngai hinna deng nasa"
+  ],
+  [
+   "Hinna hung vang a lhah hi",
+   "Pa vai in hi hat thangvah",
+   "Goulun ka ka sem",
+   "Ka thangvah lungset Jesu jong"
+  ],
+  [
+   "Pan deng hallelujah ding hi sung hinna khovel",
+   "Kei vang thu dam Jesu ding",
+   "Chate pen kipa hung kom eiho le",
+   "Hinna vah ka chate ding pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 146",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hoi jong chate ahi",
+  "Jesu jong lam ding lhung hoi",
+  "Pen vai thangvah hallelujah ngai"
+ ],
+ "chorusAfterEachVerse": false
+}

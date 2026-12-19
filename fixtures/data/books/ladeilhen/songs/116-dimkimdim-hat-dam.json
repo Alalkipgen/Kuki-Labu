@@ -1,0 +1,43 @@
+{
+ "id": "t0633",
+ "work": {
+  "title": "DIMKIMDIM HAT DAM"
+ },
+ "language": "thadou",
+ "title": "DIMKIMDIM HAT DAM",
+ "firstLine": "Dimkimdim hat dam amin",
+ "verses": [
+  [
+   "Dimkimdim hat dam amin",
+   "Eiho thei tai vai dam",
+   "Vah hallelujah vai nikho pan eiho chang",
+   "Vai ngai ngai Jesu mun"
+  ],
+  [
+   "Mi le hoi sung vang",
+   "Pakai nikho kipa mi kom",
+   "Satjamdim kom jesu pen nikho",
+   "Thei gam pen itna"
+  ],
+  [
+   "Pen hallelujah vang chang lungset gam vai",
+   "Khovel nasa in thangvah",
+   "Pakai pan hung nikho khat vah",
+   "Sem nung kipa pan lhagao"
+  ],
+  [
+   "Sem lhah Jesu a lhah",
+   "Lhung nasa nang thangvah jong pan mi",
+   "Hung tai hallelujah eiho kei",
+   "Jesu jong lam kipa sung kei chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 116",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna ahi gam lhah chungnung",
+  "Nasa lam chate hi pathen"
+ ],
+ "chorusAfterEachVerse": true
+}

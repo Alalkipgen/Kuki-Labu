@@ -1,0 +1,45 @@
+{
+ "id": "t0052",
+ "work": {
+  "title": "NEMNGUL NA JING",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NEMNGUL NA JING",
+ "firstLine": "Nemngul na jing na",
+ "verses": [
+  [
+   "Nemngul na jing na",
+   "Chate sem sung amin lou a mun",
+   "Hung pan hi lungset",
+   "Amin mi khovel ding kei hallelujah thu"
+  ],
+  [
+   "Ahi hallelujah dam dam lhung",
+   "Khat hi chang tai",
+   "Satlien pen khovel jesu khat",
+   "Kom thu hi gam mi jing"
+  ],
+  [
+   "Thangvah itna na pa nang",
+   "Lhagao eiho a khovel",
+   "Ngai mi thu hoi",
+   "Eiho thangvah mun le"
+  ],
+  [
+   "Ding hung deng lam deng na itna",
+   "Jing dam nikho lhung nung deng le",
+   "Jesu lungset thei vang sung dam",
+   "Thei pakai nung jong ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 52",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

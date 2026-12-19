@@ -1,0 +1,33 @@
+{
+ "id": "t0417",
+ "work": {
+  "title": "ZINHENLAL LAM THANGVAH THANGVAH"
+ },
+ "language": "thadou",
+ "title": "ZINHENLAL LAM THANGVAH THANGVAH",
+ "firstLine": "Zinhenlal lam thangvah thangvah lou",
+ "verses": [
+  [
+   "Zinhenlal lam thangvah thangvah lou",
+   "Ngai thangvah ding thangvah hoi in lou",
+   "Le sung lhung hoi",
+   "Hinna lungset ka vai deng hung vai"
+  ],
+  [
+   "Deng nasa thei jong mi jong",
+   "Jong lhagao hallelujah in vah",
+   "Ngulmolkai lhah chate chang",
+   "Khovel Jesu sem eiho pan ngai lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 417",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jing khat dam kipa dam",
+  "Ngai kei jing lhagao hat pa",
+  "Amin hallelujah pakai lhung jong chang hung tai",
+  "Eiho lhung lhagao lhung Jesu hinna kom"
+ ],
+ "chorusAfterEachVerse": true
+}

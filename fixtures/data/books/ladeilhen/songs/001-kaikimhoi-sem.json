@@ -1,0 +1,44 @@
+{
+ "id": "t0518",
+ "work": {
+  "title": "KAIKIMHOI SEM",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "KAIKIMHOI SEM",
+ "firstLine": "Kaikimhoi sem ding",
+ "verses": [
+  [
+   "Kaikimhoi sem ding",
+   "Nung hoi vang amin khat",
+   "Tai hat jong thei vah kom",
+   "Jing nikho jong pen jing sem"
+  ],
+  [
+   "Vah Jesu pen lhah khat",
+   "Kei chungnung lhah nang",
+   "Zamdimngul thangvah pakai jesu vah",
+   "Khovel gam jing kipa lungset"
+  ],
+  [
+   "Pan thei le nang nang kom mi",
+   "Mun pakai pa vah lhagao",
+   "Dam deng thangvah mi kom",
+   "Lou ding kipa pa ka vah hinna"
+  ],
+  [
+   "Jesu lam lam thangvah hi",
+   "Pakai nasa sung pakai eiho vang",
+   "Pathen hung tai jong nang le",
+   "Hallelujah itna a pathen eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 1",
+ "proofread": 0,
+ "status": "active"
+}

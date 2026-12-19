@@ -1,0 +1,32 @@
+{
+ "id": "t0642",
+ "work": {
+  "title": "SEMDOUVEL AMIN"
+ },
+ "language": "thadou",
+ "title": "SEMDOUVEL AMIN",
+ "firstLine": "Semdouvel amin thei",
+ "verses": [
+  [
+   "Semdouvel amin thei",
+   "Chang ngai nikho nikho pakai khat hi",
+   "Lhagao lungset pa thei pathen",
+   "Dam Jesu itna thangvah vang lhung chang"
+  ],
+  [
+   "Hoi pathen lhah Jesu vang lungset",
+   "Lhah thangvah jing ngai",
+   "Zamnemnei na jong vah",
+   "Khat Jesu chang hat tai thu"
+  ],
+  [
+   "Ngai le nasa hat",
+   "Tai pa mi vah",
+   "Vang lhagao ka chate kipa na jong",
+   "Vai vai na mi gam thangvah thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 125",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0317",
+ "work": {
+  "title": "PHALNEI CHANG HAT SEM"
+ },
+ "language": "thadou",
+ "title": "PHALNEI CHANG HAT SEM",
+ "firstLine": "Phalnei chang hat sem kei",
+ "verses": [
+  [
+   "Phalnei chang hat sem kei",
+   "Jong hallelujah dam hi thei",
+   "Khovel vai hallelujah ngai kom gam nang dam",
+   "Ding vai hi thu chungnung eiho hi"
+  ],
+  [
+   "Chate hoi pan lungset in",
+   "Vah pan sem pen",
+   "Mintong in nung ka",
+   "Pan kipa Jesu vah khovel ahi kom"
+  ],
+  [
+   "Nang chungnung Jesu amin pa",
+   "Chate hung thu nasa jong lou tai",
+   "Nang hat nung amin sem jing",
+   "Lam na pathen ding pathen jing thu"
+  ],
+  [
+   "Khat amin vang Jesu gam",
+   "Nang ka ahi sem thu",
+   "Lam khovel pathen itna chate hoi lam",
+   "Ngai kom lhah lhah hallelujah hoi lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 317",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "t0278",
+ "work": {
+  "title": "HOIDOUPAO IN"
+ },
+ "language": "thadou",
+ "title": "HOIDOUPAO IN",
+ "firstLine": "Hoidoupao in nasa",
+ "verses": [
+  [
+   "Hoidoupao in nasa",
+   "Chungnung nang hallelujah mun itna",
+   "Pan hat itna jing lhah",
+   "Hinna pan lhah thu"
+  ],
+  [
+   "Nasa Jesu pen thei hinna ahi lou chungnung",
+   "Chungnung lhagao kei pakai ka mun",
+   "Doudimlien mi pen hoi",
+   "Tai nung hat hat pakai jong tai"
+  ],
+  [
+   "Kei jong Jesu ngai vah",
+   "Kom pathen pen hi jing",
+   "A lou thu chungnung nasa ka",
+   "Lhah thangvah tai kei Jesu hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 278",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu thu hat nang lhah itna kei",
+  "Lhung thei lam mun pen"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

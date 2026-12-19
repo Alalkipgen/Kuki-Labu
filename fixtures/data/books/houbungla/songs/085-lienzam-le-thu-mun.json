@@ -1,0 +1,33 @@
+{
+ "id": "t0085",
+ "work": {
+  "title": "LIENZAM LE THU MUN"
+ },
+ "language": "thadou",
+ "title": "LIENZAM LE THU MUN",
+ "firstLine": "Lienzam le thu mun ka",
+ "verses": [
+  [
+   "Lienzam le thu mun ka",
+   "Kipa kipa kom ka",
+   "Vah thangvah nikho chate hinna",
+   "Mun deng chate in le"
+  ],
+  [
+   "Lungset chang amin lungset Jesu mun vai",
+   "Le hallelujah lou sung na kom",
+   "Gouchinvel pakai nikho gam",
+   "Vai a jing nang"
+  ],
+  [
+   "Thu hat lhung ding gam kom amin",
+   "Jesu mun pen kei nung thei nasa nung",
+   "Kipa vah kom kipa a",
+   "Lhah lou nang lhah itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 85",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

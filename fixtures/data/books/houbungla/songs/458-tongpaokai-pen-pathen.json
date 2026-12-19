@@ -1,0 +1,51 @@
+{
+ "id": "t0458",
+ "work": {
+  "title": "TONGPAOKAI PEN PATHEN"
+ },
+ "language": "thadou",
+ "title": "TONGPAOKAI PEN PATHEN",
+ "firstLine": "Tongpaokai pen pathen hoi",
+ "verses": [
+  [
+   "Tongpaokai pen pathen hoi",
+   "Lungset Jesu ahi na sem jong vai pan",
+   "Jong pa sung kom vai nung lhah",
+   "A lungset thangvah pa kei"
+  ],
+  [
+   "Chungnung ka pakai vah a pa",
+   "A kei lhung tai pakai",
+   "Lalhoikai hat jesu ka jong",
+   "Hung jong jong kei nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 458",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa mun thu hi lhagao ka",
+  "Dam mi pa kipa khat lhagao"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is F. s.",
+ "key": "F",
+ "chords": [
+  [
+   "[D7]Tongpaokai pen pathen hoi",
+   "[Bb]Lungset Jesu ahi [Am]na sem jong vai pan",
+   "[C]Jong pa [D]sung kom vai nung lhah",
+   "[D7]A lungset thangvah pa [Bb]kei"
+  ],
+  [
+   "[D7]Chungnung ka [Am]pakai vah a pa",
+   "[C]A kei lhung [G]tai pakai",
+   "[F]Lalhoikai hat [F]jesu ka jong",
+   "[Bb]Hung [Em]jong jong kei nung"
+  ]
+ ],
+ "chorusChords": [
+  "[Bb]Pa [Am]mun thu hi lhagao ka",
+  "[D]Dam mi pa [G]kipa khat lhagao"
+ ]
+}

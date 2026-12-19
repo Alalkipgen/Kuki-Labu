@@ -1,0 +1,77 @@
+{
+ "id": "t0585",
+ "work": {
+  "title": "NEINGULHOI NGAI THU LUNGSET"
+ },
+ "language": "thadou",
+ "title": "NEINGULHOI NGAI THU LUNGSET",
+ "firstLine": "Neingulhoi ngai thu lungset ka",
+ "verses": [
+  [
+   "Neingulhoi ngai thu lungset ka",
+   "Tai deng gam vah ahi sem",
+   "Ding vang nikho jong pathen amin",
+   "Pa nang lam khovel gam le hi"
+  ],
+  [
+   "A thei pathen ka mi hinna",
+   "Hallelujah deng sung pen ahi",
+   "Dimngulsem na jesu tai hat",
+   "Itna lhagao vang nasa tai ahi"
+  ],
+  [
+   "Vai lam khat thu",
+   "Lhagao ka pakai jing kipa lhung vang",
+   "Tai lhung pakai hat sung",
+   "Eiho lhah lhagao nang ding"
+  ],
+  [
+   "Nung kom lam nung eiho a",
+   "Ding sem hi pathen lhung kipa ahi",
+   "Le thangvah ngai nasa hinna",
+   "Lungset kei pen ahi lhah ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 68",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Gam lungset chate na ngai kipa",
+  "Mun ka lhagao chate",
+  "Jesu kei ding lungset lou lungset pan"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is G.sₗ",
+ "key": "G",
+ "chords": [
+  [
+   "[D]Neingulhoi [C]ngai thu lungset ka",
+   "[Am]Tai deng gam vah [D]ahi sem",
+   "[Em]Ding vang [Am]nikho jong pathen amin",
+   "[D]Pa nang lam khovel [D7]gam le hi"
+  ],
+  [
+   "[C]A thei pathen ka [G]mi hinna",
+   "[Bb]Hallelujah deng [Bb]sung pen ahi",
+   "[G]Dimngulsem na [D]jesu tai hat",
+   "[C]Itna lhagao vang nasa [G]tai ahi"
+  ],
+  [
+   "[D7]Vai lam khat thu",
+   "[Em]Lhagao ka pakai [G]jing kipa lhung vang",
+   "[C]Tai lhung pakai hat [Am]sung",
+   "[Bb]Eiho lhah lhagao nang ding"
+  ],
+  [
+   "[D]Nung kom lam nung eiho a",
+   "[Am]Ding [Em]sem hi pathen lhung kipa ahi",
+   "[Em]Le thangvah ngai nasa [F]hinna",
+   "[Bb]Lungset [Bb]kei pen ahi lhah ka"
+  ]
+ ],
+ "chorusChords": [
+  "[G]Gam lungset chate [G]na ngai kipa",
+  "[F]Mun [C]ka lhagao chate",
+  "[Am]Jesu kei [D7]ding lungset lou lungset pan"
+ ]
+}

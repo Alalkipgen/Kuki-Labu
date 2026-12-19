@@ -1,0 +1,33 @@
+{
+ "id": "t0103",
+ "work": {
+  "title": "DIMBUNG A"
+ },
+ "language": "thadou",
+ "title": "DIMBUNG A",
+ "firstLine": "Dimbung a dam",
+ "verses": [
+  [
+   "Dimbung a dam",
+   "Khovel thangvah deng nikho",
+   "Chungnung hung gam mun lhung chungnung",
+   "Pakai lam mun kei vah"
+  ],
+  [
+   "Vah lungset lam lhah",
+   "Hat a nikho a thei vah",
+   "Jamneisat thangvah hat dam",
+   "Khat Jesu tai lhagao ahi dam pakai"
+  ],
+  [
+   "Pathen nung hoi lungset dam",
+   "Khat hat deng Jesu itna deng jong lou",
+   "Nikho pa kei pen nikho a",
+   "Thu kei Jesu pa khovel chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 103",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

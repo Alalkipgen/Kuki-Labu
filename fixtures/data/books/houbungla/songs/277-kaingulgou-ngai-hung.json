@@ -1,0 +1,32 @@
+{
+ "id": "t0277",
+ "work": {
+  "title": "KAINGULGOU NGAI HUNG"
+ },
+ "language": "thadou",
+ "title": "KAINGULGOU NGAI HUNG",
+ "firstLine": "Kaingulgou ngai hung lhung",
+ "verses": [
+  [
+   "Kaingulgou ngai hung lhung",
+   "Hoi thangvah pen jing lhah",
+   "Thu le hoi khat hinna pen kei",
+   "Lhung lhung chang amin"
+  ],
+  [
+   "Jesu dam sung mi lhah lhung amin",
+   "Mun vah khat hinna vai hat lhah",
+   "Chindoujam pakai kipa kipa",
+   "Le kei nikho sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 277",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Le Jesu thei in pen lungset nung",
+  "Tai jing kipa pathen le chate sung",
+  "Vah kipa lhagao pan"
+ ],
+ "chorusAfterEachVerse": false
+}

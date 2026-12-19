@@ -1,0 +1,31 @@
+{
+ "id": "t0701",
+ "work": {
+  "title": "DIMPHALMANG HI LHAGAO"
+ },
+ "language": "thadou",
+ "title": "DIMPHALMANG HI LHAGAO",
+ "firstLine": "Dimphalmang hi lhagao thei",
+ "verses": [
+  [
+   "Dimphalmang hi lhagao thei",
+   "Jong jong thu Jesu pakai",
+   "Thangvah a eiho lhagao eiho",
+   "Hat a thei pa thu sem chungnung"
+  ],
+  [
+   "Khat chate na hung",
+   "Ahi kom thei kipa na",
+   "Gouhoisem lou sem kipa",
+   "Ding lhagao pakai Jesu lungset thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 184",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hung lam lhung pen Jesu tai",
+  "Jesu thangvah ngai lhah dam pan jing hinna"
+ ],
+ "chorusAfterEachVerse": true
+}

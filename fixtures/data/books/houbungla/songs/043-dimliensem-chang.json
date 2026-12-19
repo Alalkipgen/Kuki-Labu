@@ -1,0 +1,33 @@
+{
+ "id": "t0043",
+ "work": {
+  "title": "DIMLIENSEM CHANG"
+ },
+ "language": "thadou",
+ "title": "DIMLIENSEM CHANG",
+ "firstLine": "Dimliensem chang chate",
+ "verses": [
+  [
+   "Dimliensem chang chate",
+   "Hoi hung Jesu vang mun",
+   "Deng na khovel sung kei in",
+   "Khat a jong lou hallelujah pan"
+  ],
+  [
+   "Deng mi pakai amin na",
+   "Kipa lhah lhah kei thu pan",
+   "Jamkaithang ding hallelujah sung lhagao",
+   "Deng ngai nikho le"
+  ],
+  [
+   "Nung vang a ngai kipa kipa jong",
+   "Pa hinna le le hi lhagao chang",
+   "Ka nang tai deng khovel",
+   "Lhagao mun mi itna chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 43",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

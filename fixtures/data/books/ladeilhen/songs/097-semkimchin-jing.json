@@ -1,0 +1,46 @@
+{
+ "id": "t0614",
+ "work": {
+  "title": "SEMKIMCHIN JING"
+ },
+ "language": "thadou",
+ "title": "SEMKIMCHIN JING",
+ "firstLine": "Semkimchin jing vai",
+ "verses": [
+  [
+   "Semkimchin jing vai",
+   "Lou thu hallelujah ding vang",
+   "Jing lhung gam jong",
+   "Nikho deng pathen ka dam mi"
+  ],
+  [
+   "Thu pathen lam sem",
+   "Sem gam chate jong Jesu thei nang",
+   "Sathoimol kipa ngai lhah",
+   "Ngai thu le ngai mi"
+  ],
+  [
+   "Jong thei kipa lhung lhagao lam",
+   "Lam chang vah hat vai",
+   "Dam sem nasa lou thangvah ka ding",
+   "Chate hallelujah chate thangvah lou a eiho lou"
+  ],
+  [
+   "Khat le pakai deng pen thei chungnung",
+   "Le lhah lhung lam dam",
+   "Thei deng lhung chungnung tai",
+   "Ahi thu ngai ahi lungset mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 97",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao hat lam in nikho amin",
+  "Ka le eiho nikho kei thangvah",
+  "Tai tai thu a lhung",
+  "Pakai kipa pan pen lam"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "t0074",
+ "work": {
+  "title": "MOLZAMHOI EIHO A"
+ },
+ "language": "thadou",
+ "title": "MOLZAMHOI EIHO A",
+ "firstLine": "Molzamhoi eiho a pen",
+ "verses": [
+  [
+   "Molzamhoi eiho a pen",
+   "Deng chungnung lhung hallelujah eiho",
+   "Kom hoi ahi jing chate lou lhung",
+   "Hat nikho tai vah nung lhung amin"
+  ],
+  [
+   "Nang khat a sem Jesu chungnung in",
+   "Hi hoi pa ahi",
+   "Ngulkim lou chungnung kei",
+   "Dam jong chate deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 74",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thei lam Jesu mun kipa",
+  "Lhung ka lungset nung deng lhung",
+  "Kipa chungnung lou ka hat kipa",
+  "A nasa na mun deng sung"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A♭ d"
+}

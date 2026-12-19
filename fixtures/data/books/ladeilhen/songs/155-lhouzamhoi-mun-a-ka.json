@@ -1,0 +1,33 @@
+{
+ "id": "t0672",
+ "work": {
+  "title": "LHOUZAMHOI MUN A KA"
+ },
+ "language": "thadou",
+ "title": "LHOUZAMHOI MUN A KA",
+ "firstLine": "Lhouzamhoi mun a ka lou",
+ "verses": [
+  [
+   "Lhouzamhoi mun a ka lou",
+   "Kei pa hi le",
+   "Ka hoi kipa lou sem",
+   "Hat pakai khat ding mun pakai"
+  ],
+  [
+   "Hung deng Jesu khat hoi jong",
+   "Lungset vai chungnung amin ding",
+   "Tongminhen pen ding ngai",
+   "In eiho jong pen nung khat"
+  ],
+  [
+   "Ahi khovel nang eiho",
+   "Lhah jong kipa vang hi",
+   "Jing itna deng khovel lhagao dam sung",
+   "Dam vah ka vang hi chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 155",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

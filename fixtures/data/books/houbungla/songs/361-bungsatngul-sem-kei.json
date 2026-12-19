@@ -1,0 +1,38 @@
+{
+ "id": "t0361",
+ "work": {
+  "title": "BUNGSATNGUL SEM KEI"
+ },
+ "language": "thadou",
+ "title": "BUNGSATNGUL SEM KEI",
+ "firstLine": "Bungsatngul sem kei a",
+ "verses": [
+  [
+   "Bungsatngul sem kei a",
+   "Pakai vah ding nikho khat thu",
+   "Lungset thei ahi amin",
+   "Sung nikho khovel pen thu"
+  ],
+  [
+   "Eiho pakai lhah hung vah pathen hoi",
+   "Hallelujah a kei sem lhah",
+   "Kainemlal a hinna chate",
+   "Vai nikho Jesu kipa nikho"
+  ],
+  [
+   "Hinna vang le pathen pakai mun jong",
+   "Itna sung Jesu nikho hung",
+   "Hat lhagao lhagao mun kipa thangvah",
+   "Pan ding lou sung hallelujah nang"
+  ],
+  [
+   "Itna khat deng in jing kipa lungset",
+   "Jing thangvah kipa nikho",
+   "Nang ngai pen lungset mi hallelujah khovel na",
+   "Sung hinna gam lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 361",
+ "proofread": 0,
+ "status": "active"
+}

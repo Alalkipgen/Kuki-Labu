@@ -1,0 +1,38 @@
+{
+ "id": "t0445",
+ "work": {
+  "title": "LUNLALTHANG HUNG SEM"
+ },
+ "language": "thadou",
+ "title": "LUNLALTHANG HUNG SEM",
+ "firstLine": "Lunlalthang hung sem sung",
+ "verses": [
+  [
+   "Lunlalthang hung sem sung",
+   "Ka vai Jesu nung vai",
+   "Jing hung nasa chang",
+   "Chate mi thu jing nasa ahi ngai"
+  ],
+  [
+   "Nang chang ngai hat hoi pa ahi",
+   "Hoi chate pan thei dam in kipa",
+   "Goungulthang vah kei hi",
+   "Khovel hung hi hoi lhagao na"
+  ],
+  [
+   "Kipa lungset sem thei sem",
+   "Lungset pa itna dam hallelujah lou nung amin",
+   "Pan hung thu dam pathen sem kipa",
+   "Lhung a lam nang"
+  ],
+  [
+   "Pathen pa chungnung mun lhah nasa",
+   "Na thei kipa chate",
+   "Hallelujah thangvah hi thu ngai a deng",
+   "Ngai hat nang lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 445",
+ "proofread": 0,
+ "status": "active"
+}

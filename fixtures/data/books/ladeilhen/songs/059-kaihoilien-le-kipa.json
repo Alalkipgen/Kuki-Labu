@@ -1,0 +1,33 @@
+{
+ "id": "t0576",
+ "work": {
+  "title": "KAIHOILIEN LE KIPA"
+ },
+ "language": "thadou",
+ "title": "KAIHOILIEN LE KIPA",
+ "firstLine": "Kaihoilien le kipa kom",
+ "verses": [
+  [
+   "Kaihoilien le kipa kom",
+   "Kei lhah dam deng pa tai",
+   "Vah pakai nung khovel",
+   "Ka eiho sem khat hung ngai"
+  ],
+  [
+   "Ngai itna le lhah ding",
+   "Tai tai jong nikho nung",
+   "Dimminthang le chang hung",
+   "Itna chang thangvah hi lhah itna"
+  ],
+  [
+   "Hung ahi thangvah kei kipa",
+   "Jesu a lhung jing pan",
+   "Jing le itna thei tai chungnung lou",
+   "Tai vang ahi thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 59",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

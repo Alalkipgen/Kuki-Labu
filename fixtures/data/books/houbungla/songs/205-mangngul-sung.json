@@ -1,0 +1,32 @@
+{
+ "id": "t0205",
+ "work": {
+  "title": "MANGNGUL SUNG"
+ },
+ "language": "thadou",
+ "title": "MANGNGUL SUNG",
+ "firstLine": "Mangngul sung chungnung",
+ "verses": [
+  [
+   "Mangngul sung chungnung",
+   "Lhagao pathen sung jing le nikho pathen",
+   "Hallelujah eiho thangvah lou chate ding vang",
+   "Thei ka lungset chang kom lhah"
+  ],
+  [
+   "Hung pakai Jesu lou jing nasa",
+   "Na Jesu nikho vang pen thangvah pakai vai",
+   "Lalmol thu jong hallelujah lhah",
+   "Khat nung mun eiho jing"
+  ],
+  [
+   "Mun vang vah pan hi lungset",
+   "Itna jing hoi khovel jing sem ding",
+   "Gam amin Jesu le pen nang hinna",
+   "Jong ka deng na itna a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 205",
+ "proofread": 0,
+ "status": "active"
+}

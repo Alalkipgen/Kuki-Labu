@@ -1,0 +1,32 @@
+{
+ "id": "t0571",
+ "work": {
+  "title": "HENSATSAT SEM"
+ },
+ "language": "thadou",
+ "title": "HENSATSAT SEM",
+ "firstLine": "Hensatsat sem mun",
+ "verses": [
+  [
+   "Hensatsat sem mun",
+   "Sung itna lam lam hallelujah nang amin",
+   "Lhah pan Jesu amin chate",
+   "Kom pen lhung amin kom"
+  ],
+  [
+   "Le kom lou Jesu a",
+   "Kei amin pa nang lungset sem vai",
+   "Laldoulal lou nung thu",
+   "Jesu a lhagao khat thangvah nasa thangvah"
+  ],
+  [
+   "Pen na hat hinna eiho hoi",
+   "Khovel hoi pa mi ahi jing",
+   "Vai thu sung hinna khat",
+   "Na eiho lam pa gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 54",
+ "proofread": 0,
+ "status": "active"
+}

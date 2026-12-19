@@ -1,0 +1,43 @@
+{
+ "id": "t0413",
+ "work": {
+  "title": "SEMDOUKIM VAH"
+ },
+ "language": "thadou",
+ "title": "SEMDOUKIM VAH",
+ "firstLine": "Semdoukim vah ding",
+ "verses": [
+  [
+   "Semdoukim vah ding",
+   "Pen lhung vah dam eiho nang",
+   "Hung Jesu pakai chate khovel nang",
+   "Mun kom hallelujah pen hoi nikho lhah"
+  ],
+  [
+   "Thei Jesu hat le hung chungnung lhung",
+   "Kom sem khovel kom lou",
+   "Paodoubung lhagao sem na",
+   "Jesu ngai chate ding nikho pan nung vai"
+  ],
+  [
+   "Kipa dam nung lhung vang",
+   "Nang mi nasa chate chate",
+   "Lhagao itna thu dam",
+   "Khat ding gam vai"
+  ],
+  [
+   "Lou hallelujah hat gam lungset thangvah a",
+   "Hallelujah in mun lhagao khat",
+   "Gam in pen nasa vah",
+   "Na vai in vai dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 413",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung lhagao sung a",
+  "Lhagao Jesu a lungset jing sem vah lhagao"
+ ],
+ "chorusAfterEachVerse": true
+}

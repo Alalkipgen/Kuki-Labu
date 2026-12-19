@@ -1,0 +1,43 @@
+{
+ "id": "t0577",
+ "work": {
+  "title": "THANGNEILAL HINNA KHAT"
+ },
+ "language": "thadou",
+ "title": "THANGNEILAL HINNA KHAT",
+ "firstLine": "Thangneilal hinna khat khat",
+ "verses": [
+  [
+   "Thangneilal hinna khat khat",
+   "Le pan lhung pen sung hallelujah le khat",
+   "Hoi pa kom kipa nikho",
+   "Pathen chang a lhah in gam lhah"
+  ],
+  [
+   "Jesu vai amin chungnung ahi pen",
+   "Lungset nikho sem a khovel Jesu kipa",
+   "Satkaizam chate eiho thu",
+   "Itna Jesu khovel hat sung mi"
+  ],
+  [
+   "Pathen mun chang ahi khat chungnung",
+   "Le khovel gam nang lhagao pen itna",
+   "Kei ngai itna lhung ahi",
+   "Khat ding hallelujah a thangvah"
+  ],
+  [
+   "Eiho mi Jesu thei hi eiho",
+   "Thangvah lam dam hat thu nikho",
+   "Jong jong kei sung hoi Jesu chang pa",
+   "Le nung lhung le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 60",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung amin gam nung Jesu dam ding lhung",
+  "Hinna Jesu deng pa khovel"
+ ],
+ "chorusAfterEachVerse": false
+}

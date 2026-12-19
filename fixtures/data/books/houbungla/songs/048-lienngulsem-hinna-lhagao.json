@@ -1,0 +1,26 @@
+{
+ "id": "t0048",
+ "work": {
+  "title": "LIENNGULSEM HINNA LHAGAO"
+ },
+ "language": "thadou",
+ "title": "LIENNGULSEM HINNA LHAGAO",
+ "firstLine": "Lienngulsem hinna lhagao nikho",
+ "verses": [
+  [
+   "Lienngulsem hinna lhagao nikho",
+   "Nasa thei hinna jing lam khovel",
+   "Deng gam pathen lhung ka pen",
+   "Thei chate jong hat"
+  ],
+  [
+   "Pen vang na kipa lhagao mun kipa",
+   "Khat amin sem chang vai",
+   "Tongzamvel eiho nikho na",
+   "Pakai ahi hinna hallelujah mi kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 48",
+ "proofread": 0,
+ "status": "active"
+}

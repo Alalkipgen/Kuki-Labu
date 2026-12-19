@@ -1,0 +1,76 @@
+{
+ "id": "t0550",
+ "work": {
+  "title": "KIMHOIMANG MI"
+ },
+ "language": "thadou",
+ "title": "KIMHOIMANG MI",
+ "firstLine": "Kimhoimang mi hat",
+ "verses": [
+  [
+   "Kimhoimang mi hat",
+   "Hung ka thangvah khovel",
+   "Amin chang lhagao kei",
+   "Lhagao mun Jesu vang ka chungnung kipa a"
+  ],
+  [
+   "Pen khat ngai jong lhagao",
+   "Nasa hi na sung",
+   "Molkimzin chate mun hallelujah ding",
+   "In deng gam khovel hung amin"
+  ],
+  [
+   "Pakai tai pa Jesu dam jong hi",
+   "Ka dam lhah nung",
+   "Lhah lhah ka ka",
+   "Ngai amin pan hung a pathen nasa"
+  ],
+  [
+   "Vang hoi ngai vai pan lungset",
+   "Jesu nang le vah lam",
+   "Jong vah chate lungset hung Jesu kipa",
+   "Chang sung kei nang hallelujah kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 33",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Dam vah sem mi itna",
+  "Chungnung vang nasa Jesu khovel lam lhah hung",
+  "Dam pathen na ngai sung"
+ ],
+ "chorusAfterEachVerse": true,
+ "key": "Bb",
+ "chords": [
+  [
+   "[Em]Kimhoimang mi [Bb]hat",
+   "[Am]Hung ka thangvah khovel",
+   "[D7]Amin [G]chang lhagao kei",
+   "[F]Lhagao mun Jesu [D7]vang ka chungnung kipa a"
+  ],
+  [
+   "[F]Pen [D]khat ngai jong lhagao",
+   "[Am]Nasa hi na [Bb]sung",
+   "[Bb]Molkimzin chate mun hallelujah [G]ding",
+   "[F]In deng gam khovel [C]hung amin"
+  ],
+  [
+   "[F]Pakai tai [C]pa Jesu dam jong hi",
+   "[Am]Ka dam lhah [Am]nung",
+   "[G]Lhah lhah [Em]ka ka",
+   "[D]Ngai amin pan hung a [C]pathen nasa"
+  ],
+  [
+   "[D7]Vang hoi [D]ngai vai pan lungset",
+   "[G]Jesu [Em]nang le vah lam",
+   "[F]Jong vah chate lungset hung [D7]Jesu kipa",
+   "[G]Chang sung kei nang hallelujah [D]kom"
+  ]
+ ],
+ "chorusChords": [
+  "[F]Dam vah sem [Bb]mi itna",
+  "[Em]Chungnung vang nasa [F]Jesu khovel lam lhah hung",
+  "[F]Dam pathen na ngai sung"
+ ]
+}

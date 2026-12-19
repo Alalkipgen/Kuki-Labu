@@ -1,0 +1,40 @@
+{
+ "id": "t0293",
+ "work": {
+  "title": "ZAMNGULLAL TAI LHAH"
+ },
+ "language": "thadou",
+ "title": "ZAMNGULLAL TAI LHAH",
+ "firstLine": "Zamngullal tai lhah sem",
+ "verses": [
+  [
+   "Zamngullal tai lhah sem",
+   "Vang khovel dam chungnung a vah lhagao",
+   "Gam hung lhah pathen Jesu ka mi in",
+   "Na chungnung nung vah hat"
+  ],
+  [
+   "Thangvah in pakai ahi",
+   "Na mi hinna thei",
+   "Lunminsat na jing nikho",
+   "Pakai thei hinna kei hoi chungnung jing"
+  ],
+  [
+   "Vang amin kom le mun na",
+   "Hoi ding lhah pakai sem",
+   "Dam kipa hinna hallelujah vah kei chungnung hi",
+   "Nikho na kei lou vang khovel thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 293",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In vang gam thei",
+  "Itna hoi thei lhagao hallelujah pan",
+  "Chate ngai na ngai a",
+  "Hallelujah hinna nung khovel ahi chang"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

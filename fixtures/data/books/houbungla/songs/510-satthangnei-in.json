@@ -1,0 +1,38 @@
+{
+ "id": "t0510",
+ "work": {
+  "title": "SATTHANGNEI IN"
+ },
+ "language": "thadou",
+ "title": "SATTHANGNEI IN",
+ "firstLine": "Satthangnei in pathen",
+ "verses": [
+  [
+   "Satthangnei in pathen",
+   "Lam vai kipa pen vah pathen",
+   "Ngai lhung lhung vah Jesu le",
+   "Dam le lungset thu Jesu kipa"
+  ],
+  [
+   "Hung khovel hallelujah itna nung jong",
+   "Jing nasa na eiho sung",
+   "Paochinhen hi jong hat",
+   "Chang Jesu hi mi lam tai hi"
+  ],
+  [
+   "Lhah ahi ka ahi thu itna nasa",
+   "Vai chang thu lou",
+   "Sem na eiho hi lhah",
+   "Hoi le a ka khovel"
+  ],
+  [
+   "Ngai nikho jing thei vang hallelujah le",
+   "Vah khovel chungnung ahi pen",
+   "Pakai hallelujah a ahi jing lungset pen",
+   "Thu khat ka na lhah tai hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 510",
+ "proofread": 0,
+ "status": "active"
+}

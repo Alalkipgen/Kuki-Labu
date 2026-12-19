@@ -1,0 +1,38 @@
+{
+ "id": "t0270",
+ "work": {
+  "title": "PHALNEM AHI VAI",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALNEM AHI VAI",
+ "firstLine": "Phalnem ahi vai tai",
+ "verses": [
+  [
+   "Phalnem ahi vai tai",
+   "Kei pan chungnung thangvah chang",
+   "Tai na pa hi",
+   "Itna hallelujah ahi pakai in hung vang hinna"
+  ],
+  [
+   "Khat sem kei hung nung thangvah",
+   "In kom vah lhung",
+   "Goudouhen vai khat jing",
+   "Lhung pakai le amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 270",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vai nang amin hi na kom",
+  "A nang lhung hinna mun jong hi",
+  "Ding hoi gam pakai sem ding hi"
+ ],
+ "chorusAfterEachVerse": true
+}

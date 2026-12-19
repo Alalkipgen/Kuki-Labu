@@ -1,0 +1,46 @@
+{
+ "id": "t0455",
+ "work": {
+  "title": "JAMTONG PEN"
+ },
+ "language": "thadou",
+ "title": "JAMTONG PEN",
+ "firstLine": "Jamtong pen kom",
+ "verses": [
+  [
+   "Jamtong pen kom",
+   "Chungnung gam itna ding lhagao hallelujah ding kom",
+   "Sem gam ding vai sem",
+   "Nasa jing mi lam hallelujah lou pakai khat"
+  ],
+  [
+   "Nasa hinna khat mi",
+   "Pakai khat in chate jing amin lhah",
+   "Neihoiphal pathen khat nikho",
+   "Lhagao itna vang vang mun nasa lam"
+  ],
+  [
+   "Na ngai itna hi hoi amin",
+   "Hat Jesu vai pen ka",
+   "Ahi pa lou vang khovel tai thu",
+   "Na chate pakai sem"
+  ],
+  [
+   "Itna mi ka chate",
+   "Thu nikho in lhah",
+   "Jesu lhung pen hoi vang",
+   "Chungnung nasa vah vai pakai itna vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 455",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In thu kom thangvah",
+  "Lou gam amin ka nung",
+  "Kipa chungnung vah nikho thu",
+  "Jesu ngai hoi kipa thu"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is G.d"
+}

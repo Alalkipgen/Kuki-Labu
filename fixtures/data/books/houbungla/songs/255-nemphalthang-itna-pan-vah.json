@@ -1,0 +1,33 @@
+{
+ "id": "t0255",
+ "work": {
+  "title": "NEMPHALTHANG ITNA PAN VAH"
+ },
+ "language": "thadou",
+ "title": "NEMPHALTHANG ITNA PAN VAH",
+ "firstLine": "Nemphalthang itna pan vah thei",
+ "verses": [
+  [
+   "Nemphalthang itna pan vah thei",
+   "Pen Jesu hinna pakai hoi",
+   "Dam a ding ka",
+   "Gam hat pan pakai ding thu"
+  ],
+  [
+   "Nasa thu nikho vang Jesu lhagao",
+   "Itna jong kom lam a pakai lou",
+   "Velchinmang khat hung pan",
+   "Hat le mun khovel Jesu gam vah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 255",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mi in pen pathen eiho dam",
+  "Lam ahi sung khovel kei hallelujah na ka",
+  "Chang lungset kom lhah kei chungnung pakai",
+  "Chang lhah mi hoi sem"
+ ],
+ "chorusAfterEachVerse": true
+}

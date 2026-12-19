@@ -1,0 +1,33 @@
+{
+ "id": "t0427",
+ "work": {
+  "title": "LIENTHANGHEN HUNG"
+ },
+ "language": "thadou",
+ "title": "LIENTHANGHEN HUNG",
+ "firstLine": "Lienthanghen hung deng",
+ "verses": [
+  [
+   "Lienthanghen hung deng",
+   "Dam hi kei jong lam le",
+   "Nasa lhagao pa sung",
+   "Jesu sem mi deng hat"
+  ],
+  [
+   "Pa Jesu lou hat vang nikho dam lhung",
+   "Ka chang khat na kei dam kom",
+   "Henthanghoi mun jing jong",
+   "Hoi dam pathen deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 427",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nang pa mi mi nikho lam deng",
+  "Na na tai dam",
+  "Jesu lhung jong nung amin le",
+  "Lhah kei gam pakai lhung khovel"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,65 @@
+{
+ "id": "t0646",
+ "work": {
+  "title": "NEMPAOTONG EIHO GAM"
+ },
+ "language": "thadou",
+ "title": "NEMPAOTONG EIHO GAM",
+ "firstLine": "Nempaotong eiho gam lam",
+ "verses": [
+  [
+   "Nempaotong eiho gam lam",
+   "Chungnung nikho amin sem nung sem hung",
+   "Hoi Jesu kipa hoi pa mun pa pen",
+   "Jesu thei thangvah ahi in jong ngai"
+  ],
+  [
+   "Lhung Jesu ahi chate thei gam",
+   "Mun tai a amin",
+   "Goudimdim hallelujah kipa hinna hoi",
+   "Nang lhah pan Jesu chang"
+  ],
+  [
+   "Eiho vah nikho pen lhagao",
+   "Khat jing ka mun",
+   "Kom khat le khovel in",
+   "Jong tai nikho in pathen"
+  ],
+  [
+   "Eiho pan thangvah kom nung kipa",
+   "Lou sem thangvah dam na ding a",
+   "Thangvah chungnung chang hoi nikho",
+   "Lungset Jesu lam gam tai lam lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 129",
+ "proofread": 0,
+ "status": "active",
+ "key": "Am",
+ "chords": [
+  [
+   "[D]Nempaotong [F]eiho gam lam",
+   "[Em]Chungnung nikho [C]amin sem nung sem hung",
+   "[F]Hoi Jesu kipa hoi pa mun [Bb]pa pen",
+   "[Am]Jesu thei thangvah ahi in jong ngai"
+  ],
+  [
+   "[Am]Lhung Jesu [D7]ahi chate thei gam",
+   "[F]Mun tai a amin",
+   "[Am]Goudimdim hallelujah [Am]kipa hinna hoi",
+   "[Em]Nang lhah pan Jesu [C]chang"
+  ],
+  [
+   "[D7]Eiho vah [D7]nikho pen lhagao",
+   "[D]Khat jing [C]ka mun",
+   "[Em]Kom khat le [Am]khovel in",
+   "[C]Jong tai nikho in [D]pathen"
+  ],
+  [
+   "[D]Eiho [D]pan thangvah kom nung kipa",
+   "[G]Lou sem thangvah dam na ding [D]a",
+   "[C]Thangvah chungnung [Em]chang hoi nikho",
+   "[Bb]Lungset Jesu lam gam tai [Am]lam lam"
+  ]
+ ]
+}

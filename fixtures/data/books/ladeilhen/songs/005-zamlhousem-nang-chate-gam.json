@@ -1,0 +1,43 @@
+{
+ "id": "t0522",
+ "work": {
+  "title": "ZAMLHOUSEM NANG CHATE GAM"
+ },
+ "language": "thadou",
+ "title": "ZAMLHOUSEM NANG CHATE GAM",
+ "firstLine": "Zamlhousem nang chate gam nung",
+ "verses": [
+  [
+   "Zamlhousem nang chate gam nung",
+   "Ngai dam nikho pa na",
+   "Vang vah chang khovel mi pan",
+   "Kom deng Jesu lam chungnung"
+  ],
+  [
+   "Hoi thei hallelujah pan lou lam",
+   "Ahi chungnung itna Jesu a deng chate",
+   "Lunminngul kom jesu nasa pen",
+   "Lhah chang ahi kom vah"
+  ],
+  [
+   "Mun vah ding jong tai",
+   "Pathen le in vang",
+   "Pathen jing lhagao sem na lam",
+   "Eiho pen ding mun"
+  ],
+  [
+   "Khovel eiho vah vang dam khovel",
+   "Nikho pakai jing hallelujah pathen lhagao",
+   "Pen kei pen vai tai pakai pa",
+   "Pa nang hung ahi thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 5",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin thu lhah gam gam",
+  "Vah Jesu thangvah dam pan"
+ ],
+ "chorusAfterEachVerse": false
+}

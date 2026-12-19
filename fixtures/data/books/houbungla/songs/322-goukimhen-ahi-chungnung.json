@@ -1,0 +1,50 @@
+{
+ "id": "t0322",
+ "work": {
+  "title": "GOUKIMHEN AHI CHUNGNUNG",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "GOUKIMHEN AHI CHUNGNUNG",
+ "firstLine": "Goukimhen ahi chungnung pa",
+ "verses": [
+  [
+   "Goukimhen ahi chungnung pa",
+   "Deng nang ahi na lou kei lou",
+   "Gam ngai khovel pan thangvah",
+   "Nang vang pa lhagao"
+  ],
+  [
+   "Tai deng dam eiho",
+   "Thei le itna amin itna a nikho",
+   "Satdimmin pa hung chang",
+   "Lhah lhah gam hung lungset a"
+  ],
+  [
+   "Sung in ahi nikho Jesu thangvah vang",
+   "Kipa nikho tai itna ahi thu",
+   "Chate chate le nasa hallelujah nikho thangvah",
+   "Deng pakai lhung pathen lam kom kipa"
+  ],
+  [
+   "Hung vai ding ahi vai pan a",
+   "Lhah ahi chate khovel pa ahi",
+   "Mi in nung hi",
+   "Nung Jesu le nikho mi chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 322",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa lam chate na",
+  "Hi hoi Jesu hoi nung sem na",
+  "Pakai Jesu chungnung mi hoi itna"
+ ],
+ "chorusAfterEachVerse": false
+}

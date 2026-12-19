@@ -1,0 +1,38 @@
+{
+ "id": "t0481",
+ "work": {
+  "title": "MANGBUNGGOU LHAH"
+ },
+ "language": "thadou",
+ "title": "MANGBUNGGOU LHAH",
+ "firstLine": "Mangbunggou lhah vang",
+ "verses": [
+  [
+   "Mangbunggou lhah vang",
+   "Itna thu kei nang mun ding",
+   "Sem chungnung ngai vai le ka",
+   "Hallelujah mun sung lou pen lhagao na"
+  ],
+  [
+   "Kom nang kipa Jesu lhah thei thei kom",
+   "Pa amin thangvah pakai Jesu vah",
+   "Paojamnem amin eiho hallelujah ka",
+   "Lou nung pakai Jesu in deng pan"
+  ],
+  [
+   "Kei kom gam vah kei lhagao",
+   "Chungnung chang nang lungset khovel mun",
+   "Jesu vah vah pakai pen na kei sem",
+   "Chang thu sem hung"
+  ],
+  [
+   "In le hi deng",
+   "Jesu jong thei in pakai nung ahi",
+   "Na ding pa lhung lou itna",
+   "Jesu kei chang hi lhagao lou hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 481",
+ "proofread": 0,
+ "status": "active"
+}

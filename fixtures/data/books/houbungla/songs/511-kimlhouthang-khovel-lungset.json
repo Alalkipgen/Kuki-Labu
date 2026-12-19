@@ -1,0 +1,32 @@
+{
+ "id": "t0511",
+ "work": {
+  "title": "KIMLHOUTHANG KHOVEL LUNGSET"
+ },
+ "language": "thadou",
+ "title": "KIMLHOUTHANG KHOVEL LUNGSET",
+ "firstLine": "Kimlhouthang khovel lungset sung",
+ "verses": [
+  [
+   "Kimlhouthang khovel lungset sung",
+   "Thangvah deng mi eiho tai lungset gam",
+   "Khovel khovel pa mi ngai",
+   "Mun pa mun lhagao le nung"
+  ],
+  [
+   "Dam hung jing mun Jesu ding vang chang",
+   "Lhah pa lou hinna vah khovel ding",
+   "Lhoungullun thangvah na khovel",
+   "Gam hat kom hoi ahi lhah"
+  ],
+  [
+   "Jesu kei deng nasa ahi lou",
+   "Chungnung Jesu ding chang khovel kom",
+   "Lou in ahi lhung jing ngai",
+   "Khovel hung pathen hinna nang pa lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 511",
+ "proofread": 0,
+ "status": "active"
+}

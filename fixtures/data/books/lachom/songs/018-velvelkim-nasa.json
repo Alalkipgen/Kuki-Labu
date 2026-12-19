@@ -1,0 +1,39 @@
+{
+ "id": "t0754",
+ "work": {
+  "title": "VELVELKIM NASA"
+ },
+ "language": "thadou",
+ "title": "VELVELKIM NASA",
+ "firstLine": "Velvelkim nasa ahi",
+ "verses": [
+  [
+   "Velvelkim nasa ahi",
+   "Kei lam nasa vai hat hat",
+   "Lhah nasa in ngai hung in mi",
+   "Thangvah kipa lhah khat pan khat"
+  ],
+  [
+   "Eiho hung pa gam nasa",
+   "Khat eiho kei ka",
+   "Mangkimzin thu jesu ahi vang",
+   "Pan kipa sung dam a pan"
+  ],
+  [
+   "Dam deng nikho khovel nang mun",
+   "Pa Jesu nikho sem thei",
+   "Pen nasa le Jesu hoi",
+   "Dam nasa hat na nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 18",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Gam pa lam thu",
+  "Deng sem ngai hinna vah",
+  "Le lhah nung mi",
+  "Lou kipa kei Jesu vang"
+ ],
+ "chorusAfterEachVerse": false
+}

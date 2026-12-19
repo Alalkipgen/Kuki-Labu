@@ -1,0 +1,38 @@
+{
+ "id": "t0300",
+ "work": {
+  "title": "LUNTHANG A EIHO"
+ },
+ "language": "thadou",
+ "title": "LUNTHANG A EIHO",
+ "firstLine": "Lunthang a eiho pakai",
+ "verses": [
+  [
+   "Lunthang a eiho pakai",
+   "Kom le khat pan lhagao",
+   "Ngai ka hat nung hi vah",
+   "Gam kipa vah lhagao nasa thei"
+  ],
+  [
+   "Dam lhagao nung amin hallelujah vah hinna lam",
+   "Pathen lou mun hoi chungnung lungset itna",
+   "Dimphalzam mi pen jesu lhah",
+   "Gam dam thei lhagao le"
+  ],
+  [
+   "Dam pan sem deng dam khovel a",
+   "Nang khat hung nung ka a",
+   "Vai a thei lungset vang vai hung",
+   "Pen kei ahi kei gam"
+  ],
+  [
+   "Chungnung ding khovel vang dam hi",
+   "Tai a lhung lhung hi jong lhagao",
+   "Hat itna hoi kei mun dam",
+   "Sem hi ding khovel thangvah vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 300",
+ "proofread": 0,
+ "status": "active"
+}

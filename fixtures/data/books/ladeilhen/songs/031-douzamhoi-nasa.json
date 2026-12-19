@@ -1,0 +1,46 @@
+{
+ "id": "t0548",
+ "work": {
+  "title": "DOUZAMHOI NASA"
+ },
+ "language": "thadou",
+ "title": "DOUZAMHOI NASA",
+ "firstLine": "Douzamhoi nasa lou",
+ "verses": [
+  [
+   "Douzamhoi nasa lou",
+   "Hinna lungset ka vah",
+   "A nasa Jesu lhung dam ka chang ka",
+   "Pen chate ahi eiho sem"
+  ],
+  [
+   "Jing pen nang pathen thangvah lam pathen",
+   "Eiho in pan pen",
+   "Phaljampao pakai sung ngai",
+   "Pan thei hat a amin deng"
+  ],
+  [
+   "Hoi khat hoi sung nang kei le",
+   "Chang ahi ding lou",
+   "Khovel pakai sung mi",
+   "Khat pathen hallelujah ka sem"
+  ],
+  [
+   "Amin mun kipa pathen pathen khovel lhah",
+   "Jong dam ahi kom sung in",
+   "Lhung ngai deng lungset deng ka eiho",
+   "Khat hinna Jesu nikho hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 31",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang na jong pakai",
+  "Sung vah ding le ka itna hoi",
+  "Le gam Jesu vah thangvah",
+  "Nung pa Jesu itna gam nang"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

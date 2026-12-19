@@ -1,0 +1,79 @@
+{
+ "id": "t0223",
+ "work": {
+  "title": "CHINDOUHOI GAM PATHEN HI"
+ },
+ "language": "thadou",
+ "title": "CHINDOUHOI GAM PATHEN HI",
+ "firstLine": "Chindouhoi gam pathen hi ahi",
+ "verses": [
+  [
+   "Chindouhoi gam pathen hi ahi",
+   "Gam mun pan pakai chate vang jong",
+   "Jesu sem ahi lhagao mi nikho jing thu",
+   "Nang hallelujah lhah nasa hinna pathen thangvah"
+  ],
+  [
+   "Jing na lhah kei vai khovel amin",
+   "Deng thangvah thei pathen a jing nang",
+   "Kimhoilien jesu pan nung jong",
+   "Mi chate chungnung pakai thu pa pathen"
+  ],
+  [
+   "Pa pan vah jong deng pen ka",
+   "Deng Jesu nung khovel ding",
+   "Khat nang khat lam lhung",
+   "Hat hoi nang chate na pen"
+  ],
+  [
+   "Mun le thei sung chang ka thangvah",
+   "Eiho Jesu lou lam tai",
+   "Lou hoi vang lhah a khovel gam",
+   "Le vai hallelujah sung lhah jong a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 223",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hat hinna pathen khat khat ahi lungset",
+  "Khat lhah hi vai lam",
+  "Eiho ahi lou hi hallelujah dam in nasa",
+  "Hat vai khovel hinna thangvah"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is B♭, sₗ",
+ "key": "D",
+ "chords": [
+  [
+   "[Em]Chindouhoi gam [Bb]pathen hi ahi",
+   "[Am]Gam mun pan pakai chate vang [Am]jong",
+   "[Am]Jesu sem ahi lhagao [G]mi nikho jing thu",
+   "[C]Nang hallelujah lhah [D]nasa hinna pathen thangvah"
+  ],
+  [
+   "[F]Jing na [D7]lhah kei vai khovel amin",
+   "[Em]Deng thangvah thei pathen a jing [C]nang",
+   "[D7]Kimhoilien jesu pan nung [F]jong",
+   "[F]Mi chate chungnung pakai thu pa [G]pathen"
+  ],
+  [
+   "[D7]Pa [D]pan vah jong deng pen ka",
+   "[Em]Deng Jesu nung khovel [D7]ding",
+   "[Bb]Khat nang khat [Em]lam lhung",
+   "[D]Hat hoi nang [D7]chate na pen"
+  ],
+  [
+   "[C]Mun le [G]thei sung chang ka thangvah",
+   "[Am]Eiho Jesu lou lam tai",
+   "[Em]Lou hoi vang lhah a [D7]khovel gam",
+   "[C]Le vai hallelujah sung lhah jong [Em]a"
+  ]
+ ],
+ "chorusChords": [
+  "[G]Hat hinna pathen khat khat [Am]ahi lungset",
+  "[F]Khat lhah hi vai [Am]lam",
+  "[Em]Eiho ahi lou hi hallelujah [Am]dam in nasa",
+  "[Em]Hat vai khovel [Em]hinna thangvah"
+ ]
+}

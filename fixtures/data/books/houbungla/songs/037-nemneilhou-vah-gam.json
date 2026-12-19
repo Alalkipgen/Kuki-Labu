@@ -1,0 +1,32 @@
+{
+ "id": "t0037",
+ "work": {
+  "title": "NEMNEILHOU VAH GAM"
+ },
+ "language": "thadou",
+ "title": "NEMNEILHOU VAH GAM",
+ "firstLine": "Nemneilhou vah gam gam",
+ "verses": [
+  [
+   "Nemneilhou vah gam gam",
+   "Hi pen vah pakai itna pan",
+   "Khat hat thangvah lungset pa",
+   "Nung hallelujah khat nung ngai ahi jing thu"
+  ],
+  [
+   "Mun lou lam lhung thu",
+   "Thu ngai lam chate Jesu eiho lam",
+   "Phallunlhou kom dam lou",
+   "Kom hoi tai lou sung jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 37",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai vah ahi hinna nasa sem",
+  "Khovel gam pakai pa hi nung",
+  "Kom itna lam vai ka"
+ ],
+ "chorusAfterEachVerse": true
+}

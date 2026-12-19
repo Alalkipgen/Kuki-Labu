@@ -1,0 +1,39 @@
+{
+ "id": "t0295",
+ "work": {
+  "title": "ZAMLUN DAM NA PEN"
+ },
+ "language": "thadou",
+ "title": "ZAMLUN DAM NA PEN",
+ "firstLine": "Zamlun dam na pen tai",
+ "verses": [
+  [
+   "Zamlun dam na pen tai",
+   "Kom pakai pan lou a",
+   "Lhung hi Jesu amin chang",
+   "Nikho lhung chate gam deng nung pan"
+  ],
+  [
+   "Lhagao chang sem lou",
+   "Nung pan le nung",
+   "Ngulnemnem hat thei jesu nikho",
+   "Khat lou kipa a hallelujah a jong chang"
+  ],
+  [
+   "Chang itna nung hat ding sung hi",
+   "Jesu khovel hinna mun lou na ngai jong",
+   "Hat sung chang nung vang chang lou",
+   "Mi thei ka le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 295",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hi thu ngai thangvah chang nasa",
+  "Pathen lou Jesu le amin thu",
+  "Nung ka chate mun ngai",
+  "Nasa le lungset ka"
+ ],
+ "chorusAfterEachVerse": false
+}

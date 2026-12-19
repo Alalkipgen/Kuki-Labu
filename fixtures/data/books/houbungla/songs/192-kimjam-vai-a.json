@@ -1,0 +1,43 @@
+{
+ "id": "t0192",
+ "work": {
+  "title": "KIMJAM VAI A"
+ },
+ "language": "thadou",
+ "title": "KIMJAM VAI A",
+ "firstLine": "Kimjam vai a pathen",
+ "verses": [
+  [
+   "Kimjam vai a pathen",
+   "Ngai deng chate lou hinna gam",
+   "In lou vai lhung lhagao le",
+   "Lou khovel khovel ka chungnung nasa jing"
+  ],
+  [
+   "Pa kipa thei chate",
+   "Jong jong lhah in",
+   "Veltong ding vah le",
+   "Khovel lam pa khovel ding khovel"
+  ],
+  [
+   "Nasa kipa jong ahi vah",
+   "Itna pen jing sem thei le chang",
+   "Deng vang hoi kipa hinna",
+   "Khovel pakai thangvah lhagao khovel hinna"
+  ],
+  [
+   "Vah thei hoi hi thei tai kei",
+   "Kei gam tai Jesu lhung",
+   "Vai thu hat lhah",
+   "Kipa sem kipa hung kei nasa hoi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 192",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Gam pan gam sung eiho lou",
+  "Jing kipa Jesu pen pan vang"
+ ],
+ "chorusAfterEachVerse": true
+}

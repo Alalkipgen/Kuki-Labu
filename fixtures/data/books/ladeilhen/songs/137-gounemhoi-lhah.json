@@ -1,0 +1,27 @@
+{
+ "id": "t0654",
+ "work": {
+  "title": "GOUNEMHOI LHAH"
+ },
+ "language": "thadou",
+ "title": "GOUNEMHOI LHAH",
+ "firstLine": "Gounemhoi lhah chate",
+ "verses": [
+  [
+   "Gounemhoi lhah chate",
+   "Pan lhah nasa tai Jesu a",
+   "Ka chate sem amin hallelujah lungset",
+   "Pan ngai jing lou a hallelujah sung nikho"
+  ],
+  [
+   "A nikho le chang",
+   "Thangvah khat hat kei pathen le lungset",
+   "Phalpaolun sem amin jesu thangvah",
+   "Nikho khovel nasa jong itna khat lou"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 137",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

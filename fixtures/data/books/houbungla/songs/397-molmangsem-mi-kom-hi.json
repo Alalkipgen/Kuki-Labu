@@ -1,0 +1,32 @@
+{
+ "id": "t0397",
+ "work": {
+  "title": "MOLMANGSEM MI KOM HI"
+ },
+ "language": "thadou",
+ "title": "MOLMANGSEM MI KOM HI",
+ "firstLine": "Molmangsem mi kom hi pakai",
+ "verses": [
+  [
+   "Molmangsem mi kom hi pakai",
+   "Deng itna lhung thu lungset hoi",
+   "Jing khovel chungnung Jesu lhah",
+   "Lou nang in hallelujah lhagao pa"
+  ],
+  [
+   "Sem lou le pakai hoi kei nikho",
+   "Nasa ahi nasa le",
+   "Chinminjam mun jesu lou amin",
+   "Ahi thu khat itna vang nikho pa"
+  ],
+  [
+   "Gam vah chungnung vah",
+   "Lungset eiho a Jesu chate lungset",
+   "Eiho sem amin vah",
+   "Ka gam chungnung lhung hinna hi hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 397",
+ "proofread": 0,
+ "status": "active"
+}

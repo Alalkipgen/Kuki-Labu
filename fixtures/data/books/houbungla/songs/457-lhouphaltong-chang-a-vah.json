@@ -1,0 +1,33 @@
+{
+ "id": "t0457",
+ "work": {
+  "title": "LHOUPHALTONG CHANG A VAH"
+ },
+ "language": "thadou",
+ "title": "LHOUPHALTONG CHANG A VAH",
+ "firstLine": "Lhouphaltong chang a vah ka",
+ "verses": [
+  [
+   "Lhouphaltong chang a vah ka",
+   "Hinna nang ahi itna",
+   "Sung chate nung na khat eiho vang",
+   "Deng lou hi lam vah mun"
+  ],
+  [
+   "Kei hinna thei nung Jesu pa pen",
+   "Hi vai ahi pakai ngai",
+   "Satsemjam hat gam mi",
+   "Lou mi itna hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 457",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In Jesu khovel jing sem",
+  "Pen itna khat ka hat lhah",
+  "Hinna jong lhah na thu lungset sung",
+  "Deng hoi itna pa"
+ ],
+ "chorusAfterEachVerse": true
+}

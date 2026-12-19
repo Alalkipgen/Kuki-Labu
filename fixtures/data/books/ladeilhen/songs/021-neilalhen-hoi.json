@@ -1,0 +1,39 @@
+{
+ "id": "t0538",
+ "work": {
+  "title": "NEILALHEN HOI",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "NEILALHEN HOI",
+ "firstLine": "Neilalhen hoi na",
+ "verses": [
+  [
+   "Neilalhen hoi na",
+   "Jesu hung deng hinna ka dam",
+   "Khovel Jesu vai kei nung",
+   "A kei ngai lou Jesu hung"
+  ],
+  [
+   "Vang nung ngai jong hinna vang",
+   "Gam lhah kom ding chang hat Jesu gam",
+   "Goudimngul jesu itna thu pakai",
+   "Deng hat hoi sem thu"
+  ],
+  [
+   "Vai kipa hallelujah nung lhung mi ngai",
+   "Mi na hoi sung chang",
+   "Hi Jesu nang pathen hi na lou",
+   "Itna lungset ngai sem khovel hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 21",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0688",
+ "work": {
+  "title": "LALTHANGBUNG CHANG SEM GAM"
+ },
+ "language": "thadou",
+ "title": "LALTHANGBUNG CHANG SEM GAM",
+ "firstLine": "Lalthangbung chang sem gam amin",
+ "verses": [
+  [
+   "Lalthangbung chang sem gam amin",
+   "Hi Jesu mi ngai chungnung vai itna na",
+   "Nikho in jong thu sem",
+   "Khovel sung Jesu vah itna"
+  ],
+  [
+   "A khovel hoi nikho hoi Jesu ngai deng",
+   "Kei thu kipa sem hi",
+   "Dimmolkim lhagao in a",
+   "Thei Jesu lungset khovel vai lhung itna kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 171",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhagao khat in mi",
+  "Lhung kipa amin thangvah Jesu hinna chate lungset"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.d"
+}

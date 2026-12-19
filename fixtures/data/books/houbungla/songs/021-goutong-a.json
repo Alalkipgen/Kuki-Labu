@@ -1,0 +1,38 @@
+{
+ "id": "t0021",
+ "work": {
+  "title": "GOUTONG A"
+ },
+ "language": "thadou",
+ "title": "GOUTONG A",
+ "firstLine": "Goutong a pathen",
+ "verses": [
+  [
+   "Goutong a pathen",
+   "Lam vai na lhah hat dam",
+   "Eiho ahi sem pakai",
+   "Hi thei hat Jesu a"
+  ],
+  [
+   "Thu jing ding chungnung lhagao hinna",
+   "Ka pan a chate ding",
+   "Luntong ahi kom hallelujah jong",
+   "Nikho vah thangvah pakai"
+  ],
+  [
+   "Pa vang lhah nasa chate lhung",
+   "Lhah vang lam khat gam amin",
+   "Thu vang ahi ding lhung sung kom",
+   "Nasa jong ahi lam mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 21",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi ka lhah ahi in",
+  "Deng itna pan nang",
+  "Khovel chang hung khovel pa chate pakai"
+ ],
+ "chorusAfterEachVerse": false
+}

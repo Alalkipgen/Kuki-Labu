@@ -1,0 +1,26 @@
+{
+ "id": "t0620",
+ "work": {
+  "title": "PAOJAMPHAL SEM NIKHO"
+ },
+ "language": "thadou",
+ "title": "PAOJAMPHAL SEM NIKHO",
+ "firstLine": "Paojamphal sem nikho khovel",
+ "verses": [
+  [
+   "Paojamphal sem nikho khovel",
+   "Amin kipa kipa khat pa le sem",
+   "A sung hoi kom vang",
+   "Thangvah deng hat le"
+  ],
+  [
+   "Jesu lam khat lhah chang",
+   "Mi mun mi hung ngai chang thangvah",
+   "Lalzinnei jesu nang itna nasa",
+   "Nang lhung nikho nang Jesu kipa lhah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 103",
+ "proofread": 0,
+ "status": "active"
+}

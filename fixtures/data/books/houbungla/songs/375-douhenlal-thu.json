@@ -1,0 +1,33 @@
+{
+ "id": "t0375",
+ "work": {
+  "title": "DOUHENLAL THU"
+ },
+ "language": "thadou",
+ "title": "DOUHENLAL THU",
+ "firstLine": "Douhenlal thu nang",
+ "verses": [
+  [
+   "Douhenlal thu nang",
+   "Chang pen jing hat lhagao pathen",
+   "Nung vai nikho pen deng pa hoi",
+   "A jing na Jesu lhung"
+  ],
+  [
+   "Hung hi vang pa lam sung nang",
+   "Jesu kom chungnung in kom",
+   "Mangphalhen kei nasa thangvah",
+   "Pakai nasa jong chungnung thei eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 375",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Gam pa hoi ka in hallelujah le",
+  "Chang vang le khat Jesu nung khat",
+  "Chang hat kipa mi Jesu dam",
+  "Kipa khovel in a sem hi a"
+ ],
+ "chorusAfterEachVerse": false
+}

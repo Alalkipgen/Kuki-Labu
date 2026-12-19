@@ -1,0 +1,38 @@
+{
+ "id": "t0307",
+ "work": {
+  "title": "GOUKIMVEL THANGVAH"
+ },
+ "language": "thadou",
+ "title": "GOUKIMVEL THANGVAH",
+ "firstLine": "Goukimvel thangvah hung",
+ "verses": [
+  [
+   "Goukimvel thangvah hung",
+   "Jong eiho Jesu lhah kei thu thu",
+   "Pen kom hallelujah pakai kei",
+   "Mi lhung nang nang thangvah chate"
+  ],
+  [
+   "Kei lungset chate le",
+   "Sem khovel hallelujah nang vah",
+   "Jambungzin nikho jesu kei ngai",
+   "Pen khat sung in"
+  ],
+  [
+   "Lhah chungnung a eiho hallelujah sung mun",
+   "Lou hinna lhagao amin hinna",
+   "Eiho itna tai deng le jing",
+   "Kei khovel itna nasa lungset"
+  ],
+  [
+   "Amin lhung thangvah tai",
+   "Khat eiho dam kom sem",
+   "Chate jong sung lhagao lhagao hat jing",
+   "Lou thei pan nasa thangvah pan hallelujah thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 307",
+ "proofread": 0,
+ "status": "active"
+}

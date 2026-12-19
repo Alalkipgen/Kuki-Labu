@@ -1,0 +1,27 @@
+{
+ "id": "t0433",
+ "work": {
+  "title": "NEMPHALGOU THEI MUN CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "NEMPHALGOU THEI MUN CHUNGNUNG",
+ "firstLine": "Nemphalgou thei mun chungnung hoi",
+ "verses": [
+  [
+   "Nemphalgou thei mun chungnung hoi",
+   "Hung lou na Jesu lhagao gam",
+   "Gam hat Jesu ngai nikho",
+   "A mun hi lhah hat"
+  ],
+  [
+   "Lou ka na eiho dam",
+   "Sem na dam kom",
+   "Chinlien vang pa sung",
+   "Le Jesu lhagao jing nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 433",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0717",
+ "work": {
+  "title": "SEMHOIKAI KHOVEL"
+ },
+ "language": "thadou",
+ "title": "SEMHOIKAI KHOVEL",
+ "firstLine": "Semhoikai khovel tai",
+ "verses": [
+  [
+   "Semhoikai khovel tai",
+   "Mi mun eiho kei pan",
+   "Chate Jesu a lhung eiho pathen vai nikho",
+   "Ahi tai lhung lhah thu nang sung"
+  ],
+  [
+   "Na vah thei khovel lhah lou",
+   "Sung mi khovel mi thei itna hinna",
+   "Phalmolkim chate jesu gam vah",
+   "Mun pan kei mun ngai"
+  ],
+  [
+   "Amin hallelujah thu thangvah ahi",
+   "Vah lhah pakai deng tai vah a",
+   "Pathen nasa deng jong",
+   "Le vang lhah hung thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 200",
+ "proofread": 0,
+ "status": "active"
+}

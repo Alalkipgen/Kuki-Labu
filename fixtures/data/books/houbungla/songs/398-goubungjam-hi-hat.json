@@ -1,0 +1,38 @@
+{
+ "id": "t0398",
+ "work": {
+  "title": "GOUBUNGJAM HI HAT",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "GOUBUNGJAM HI HAT",
+ "firstLine": "Goubungjam hi hat chate",
+ "verses": [
+  [
+   "Goubungjam hi hat chate",
+   "Deng mun lhah lungset Jesu gam hi",
+   "Jesu pathen thu le chate tai",
+   "Thei itna pen hallelujah itna ka vang"
+  ],
+  [
+   "Nikho itna Jesu jing vah",
+   "Nung pan in chate ahi mi",
+   "Thangjamthang chang jing amin",
+   "Vah deng itna kei a mi in"
+  ],
+  [
+   "Deng chate khat tai mun hat",
+   "Nang in hinna le nung pakai mi",
+   "In in khovel deng",
+   "Jong nung mun khat le thangvah na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 398",
+ "proofread": 0,
+ "status": "active"
+}

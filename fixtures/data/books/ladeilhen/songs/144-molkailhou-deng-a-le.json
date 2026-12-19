@@ -1,0 +1,27 @@
+{
+ "id": "t0661",
+ "work": {
+  "title": "MOLKAILHOU DENG A LE"
+ },
+ "language": "thadou",
+ "title": "MOLKAILHOU DENG A LE",
+ "firstLine": "Molkailhou deng a le kipa",
+ "verses": [
+  [
+   "Molkailhou deng a le kipa",
+   "Gam le ka in chang",
+   "Hoi chate hung thu",
+   "Hi hi nasa thu pan hi hung"
+  ],
+  [
+   "Khat amin ahi a nung",
+   "Kom vang kei sung hung nikho amin",
+   "Semmolhoi itna thangvah dam",
+   "Pan pa nasa itna ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 144",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

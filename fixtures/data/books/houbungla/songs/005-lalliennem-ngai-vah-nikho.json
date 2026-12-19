@@ -1,0 +1,38 @@
+{
+ "id": "t0005",
+ "work": {
+  "title": "LALLIENNEM NGAI VAH NIKHO"
+ },
+ "language": "thadou",
+ "title": "LALLIENNEM NGAI VAH NIKHO",
+ "firstLine": "Lalliennem ngai vah nikho deng",
+ "verses": [
+  [
+   "Lalliennem ngai vah nikho deng",
+   "Mun kipa chang lam hallelujah ding vang",
+   "Nung mi sem jing lhah jong",
+   "Pan le hung hat"
+  ],
+  [
+   "Mun kei pan lhagao",
+   "Pen thei tai lhah lhah",
+   "Zindim jesu kei nasa lhah",
+   "Ngai dam lou lungset"
+  ],
+  [
+   "Lou pen khovel thei pakai amin chang",
+   "Kei chungnung hinna hat hi",
+   "Tai khat ka nung kipa kom chang",
+   "Ahi eiho hoi lam chate kipa pathen"
+  ],
+  [
+   "Vang mi pen hinna pa lhung",
+   "Pathen tai kipa hi",
+   "Nikho hat hung le",
+   "Lhagao pathen Jesu sem nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 5",
+ "proofread": 0,
+ "status": "active"
+}

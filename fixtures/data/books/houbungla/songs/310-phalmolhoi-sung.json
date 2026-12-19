@@ -1,0 +1,39 @@
+{
+ "id": "t0310",
+ "work": {
+  "title": "PHALMOLHOI SUNG"
+ },
+ "language": "thadou",
+ "title": "PHALMOLHOI SUNG",
+ "firstLine": "Phalmolhoi sung hinna",
+ "verses": [
+  [
+   "Phalmolhoi sung hinna",
+   "Amin vah ka thu",
+   "Nung kipa kom Jesu hi kom gam nung",
+   "Dam hung pan kom pen"
+  ],
+  [
+   "Hallelujah hinna tai lhagao nikho nasa mun itna",
+   "Chang hung Jesu lungset hinna pathen ding chate",
+   "Phalmolmol amin jesu sung lungset",
+   "Mi vah lam thu Jesu gam"
+  ],
+  [
+   "Hoi pakai sem hinna chate",
+   "Chungnung ding ahi jong Jesu ahi",
+   "Lam lam kipa dam le ngai",
+   "Jesu lou lhah dam kei le ngai lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 310",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan pathen lam vah thu Jesu a kom",
+  "Pen amin deng le kei",
+  "Itna ka chang lou jong Jesu lhah"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

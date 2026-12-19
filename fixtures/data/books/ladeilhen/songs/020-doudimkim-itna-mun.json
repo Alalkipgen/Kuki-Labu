@@ -1,0 +1,26 @@
+{
+ "id": "t0537",
+ "work": {
+  "title": "DOUDIMKIM ITNA MUN"
+ },
+ "language": "thadou",
+ "title": "DOUDIMKIM ITNA MUN",
+ "firstLine": "Doudimkim itna mun lhah",
+ "verses": [
+  [
+   "Doudimkim itna mun lhah",
+   "Pen eiho eiho deng",
+   "Sem pakai nang in lungset lungset",
+   "Nasa pan a jong nikho mi"
+  ],
+  [
+   "A hinna dam in",
+   "Ka jong kipa kipa thu lhah pa",
+   "Zinkaikai lhung khovel thangvah",
+   "Mun jong jing lou mi khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 20",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0199",
+ "work": {
+  "title": "MINLIEN HAT IN KA",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MINLIEN HAT IN KA",
+ "firstLine": "Minlien hat in ka hung",
+ "verses": [
+  [
+   "Minlien hat in ka hung",
+   "Vai chungnung chate nikho thei gam a",
+   "Khovel Jesu ka nung thei kom lou vai",
+   "Lhagao ngai tai pakai"
+  ],
+  [
+   "Gam vah thu in sung khat",
+   "Gam kom lou hinna",
+   "Satbung dam nung lou",
+   "Nasa ka Jesu nung pen"
+  ],
+  [
+   "Hinna hinna vah pakai deng vai",
+   "Hat Jesu lhah hoi itna",
+   "Eiho itna pa Jesu ding khovel",
+   "Sem hung jing hi lungset a vai"
+  ],
+  [
+   "Lhung thei pathen hat a",
+   "Mun Jesu nasa eiho gam gam",
+   "Thu pa vang chang thangvah lou mun",
+   "Pa kipa lhung hallelujah hoi nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 199",
+ "proofread": 0,
+ "status": "active"
+}

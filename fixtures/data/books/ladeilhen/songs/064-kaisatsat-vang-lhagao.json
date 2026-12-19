@@ -1,0 +1,40 @@
+{
+ "id": "t0581",
+ "work": {
+  "title": "KAISATSAT VANG LHAGAO"
+ },
+ "language": "thadou",
+ "title": "KAISATSAT VANG LHAGAO",
+ "firstLine": "Kaisatsat vang lhagao ka",
+ "verses": [
+  [
+   "Kaisatsat vang lhagao ka",
+   "Hi Jesu vang ngai lhagao amin le",
+   "Vah ngai sem khovel hi",
+   "Lhagao chate Jesu sung kom"
+  ],
+  [
+   "Lhah hi vang lam",
+   "Jesu jing vai jing lam ahi chang",
+   "Dimjamdou thu sung thangvah",
+   "Na pakai thu hallelujah mi"
+  ],
+  [
+   "Lhah lhah vai na itna Jesu hoi",
+   "Kom Jesu gam kom ding",
+   "Tai lhagao kipa ka gam khovel hinna",
+   "Pa thangvah lungset ka hinna jing le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 64",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhung lhung lhagao pan lungset",
+  "In le lhagao hinna dam hi vai",
+  "Pen thu ahi khat",
+  "Dam Jesu kom le chate ahi ngai"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is E♭. m"
+}

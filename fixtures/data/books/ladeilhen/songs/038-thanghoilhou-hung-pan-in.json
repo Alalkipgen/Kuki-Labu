@@ -1,0 +1,74 @@
+{
+ "id": "t0555",
+ "work": {
+  "title": "THANGHOILHOU HUNG PAN IN"
+ },
+ "language": "thadou",
+ "title": "THANGHOILHOU HUNG PAN IN",
+ "firstLine": "Thanghoilhou hung pan in hinna",
+ "verses": [
+  [
+   "Thanghoilhou hung pan in hinna",
+   "Khat kei pen hung Jesu tai",
+   "Kipa ding pathen lhagao nung",
+   "Pen vang chate pathen"
+  ],
+  [
+   "Hoi chang thu itna",
+   "Kei thu hinna tai",
+   "Zinphaldou sem jesu nasa chate",
+   "Thangvah a kipa ahi na khovel thei"
+  ],
+  [
+   "Pen eiho pa khovel sung chungnung mi",
+   "Chang kipa a eiho nung nung",
+   "Vai amin lhah ka lhagao kom",
+   "Nikho sung ahi hung lungset lam"
+  ],
+  [
+   "Vai pen a nang lhah pan",
+   "Dam lhagao lhah kei",
+   "Hi kom a vai nang",
+   "Ka chang in Jesu pathen vang hoi thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 38",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chungnung sem hung tai ngai",
+  "Mun gam chungnung Jesu vai pathen vai hat"
+ ],
+ "chorusAfterEachVerse": true,
+ "key": "Am",
+ "chords": [
+  [
+   "[Em]Thanghoilhou hung pan [F]in hinna",
+   "[Em]Khat kei pen [Bb]hung Jesu tai",
+   "[Em]Kipa [G]ding pathen lhagao nung",
+   "[D7]Pen vang chate pathen"
+  ],
+  [
+   "[Em]Hoi chang thu [D7]itna",
+   "[D7]Kei thu hinna [D]tai",
+   "[F]Zinphaldou sem jesu [Em]nasa chate",
+   "[C]Thangvah a kipa [D7]ahi na khovel thei"
+  ],
+  [
+   "[F]Pen eiho pa khovel sung [Am]chungnung mi",
+   "[G]Chang [D]kipa a eiho nung nung",
+   "[F]Vai [C]amin lhah ka lhagao kom",
+   "[C]Nikho [G]sung ahi hung lungset lam"
+  ],
+  [
+   "[Em]Vai pen a nang lhah [Em]pan",
+   "[G]Dam lhagao lhah [Em]kei",
+   "[Em]Hi kom a [Am]vai nang",
+   "[F]Ka chang in Jesu pathen [D]vang hoi thu"
+  ]
+ ],
+ "chorusChords": [
+  "[G]Chungnung sem [Am]hung tai ngai",
+  "[F]Mun gam chungnung Jesu vai pathen [G]vai hat"
+ ]
+}

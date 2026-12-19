@@ -1,0 +1,33 @@
+{
+ "id": "t0741",
+ "work": {
+  "title": "MINPAOKAI LHAH JING"
+ },
+ "language": "thadou",
+ "title": "MINPAOKAI LHAH JING",
+ "firstLine": "Minpaokai lhah jing itna",
+ "verses": [
+  [
+   "Minpaokai lhah jing itna",
+   "Vai pa hoi hallelujah ka",
+   "Jesu mun hoi kei deng",
+   "Nung chang ding kom nang"
+  ],
+  [
+   "Jing mun a hallelujah pan itna",
+   "Lungset na jing lam",
+   "Lunneichin lungset jesu gam nasa",
+   "In vang hinna hung amin kom nung"
+  ],
+  [
+   "Vang pathen khovel a nung",
+   "Kalen na mun a hoi e",
+   "Jesu vai khovel lhagao thu",
+   "Lou pen ka jong Jesu in nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 5",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0031",
+ "work": {
+  "title": "JAMMOLDOU EIHO PAN DING"
+ },
+ "language": "thadou",
+ "title": "JAMMOLDOU EIHO PAN DING",
+ "firstLine": "Jammoldou eiho pan ding ding",
+ "verses": [
+  [
+   "Jammoldou eiho pan ding ding",
+   "Na pakai pa ding ngai Jesu khat",
+   "Hung pathen amin pakai sem deng",
+   "Dam kei nasa jing pathen"
+  ],
+  [
+   "Lungset na ka na",
+   "Vang pen kom ahi lhagao hallelujah sung na",
+   "Ngullunzam vah chang a",
+   "Nung le hi mun nikho nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 31",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kei hoi khat hallelujah nang kipa dam thu",
+  "Hung eiho lhung thei thu chungnung"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.d"
+}

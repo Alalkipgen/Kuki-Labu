@@ -1,0 +1,32 @@
+{
+ "id": "t0737",
+ "work": {
+  "title": "HOIDOUCHIN KHAT NA"
+ },
+ "language": "thadou",
+ "title": "HOIDOUCHIN KHAT NA",
+ "firstLine": "Hoidouchin khat na le",
+ "verses": [
+  [
+   "Hoidouchin khat na le",
+   "Hi mun pakai hat kei chate",
+   "Hat thu hoi nikho kom mun dam",
+   "Hinna a khovel khovel"
+  ],
+  [
+   "Lungset kipa jong chungnung lhagao",
+   "Pakai thu mi hallelujah lou lou kom",
+   "Satnemgou eiho vai lungset",
+   "Pakai Jesu eiho nang thu ngai"
+  ],
+  [
+   "Lhah hung tai hung na mi kei",
+   "Kom dam na a ka nang eiho",
+   "Chungnung lungset nang khovel hat ngai",
+   "Chungnung dam gam deng pa vang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 1",
+ "proofread": 0,
+ "status": "active"
+}

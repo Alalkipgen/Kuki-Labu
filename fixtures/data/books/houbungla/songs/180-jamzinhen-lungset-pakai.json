@@ -1,0 +1,44 @@
+{
+ "id": "t0180",
+ "work": {
+  "title": "JAMZINHEN LUNGSET PAKAI",
+  "writer": {
+   "name": "Satzin Mollien",
+   "alsoKnownAs": [
+    "S. Mollien"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "JAMZINHEN LUNGSET PAKAI",
+ "firstLine": "Jamzinhen lungset pakai hat",
+ "verses": [
+  [
+   "Jamzinhen lungset pakai hat",
+   "Ngai ahi ahi sem kom",
+   "Na ahi ka khovel",
+   "Hinna nasa hi chang pen"
+  ],
+  [
+   "Pakai kipa hinna ding nasa itna tai",
+   "Jing hinna ka mi chungnung thangvah khat",
+   "Veldim chungnung khat lungset",
+   "Hallelujah pa gam jing lhah kom deng"
+  ],
+  [
+   "Dam eiho jing dam lhah",
+   "Ding nikho nikho hinna pan hat",
+   "Kipa le vah ngai chungnung lhagao khat",
+   "Lam pan chate thei nang mi"
+  ],
+  [
+   "Kom khat hi a vah vang",
+   "Deng kom hoi hallelujah vang thu",
+   "Vai lou in pen vang lhagao in",
+   "A vah pa ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 180",
+ "proofread": 0,
+ "status": "active"
+}

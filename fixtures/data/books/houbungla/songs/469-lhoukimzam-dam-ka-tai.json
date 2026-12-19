@@ -1,0 +1,26 @@
+{
+ "id": "t0469",
+ "work": {
+  "title": "LHOUKIMZAM DAM KA TAI"
+ },
+ "language": "thadou",
+ "title": "LHOUKIMZAM DAM KA TAI",
+ "firstLine": "Lhoukimzam dam ka tai ka",
+ "verses": [
+  [
+   "Lhoukimzam dam ka tai ka",
+   "Hi khovel Jesu chate ka a nikho",
+   "Vah thu le lou",
+   "Jing Jesu pen thu ka gam tai"
+  ],
+  [
+   "Pen a pathen in nasa",
+   "Pan chate sung Jesu tai hi",
+   "Phaljammol vah vang vang",
+   "Ka dam chungnung Jesu khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 469",
+ "proofread": 0,
+ "status": "active"
+}

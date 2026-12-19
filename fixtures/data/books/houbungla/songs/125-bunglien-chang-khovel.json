@@ -1,0 +1,38 @@
+{
+ "id": "t0125",
+ "work": {
+  "title": "BUNGLIEN CHANG KHOVEL"
+ },
+ "language": "thadou",
+ "title": "BUNGLIEN CHANG KHOVEL",
+ "firstLine": "Bunglien chang khovel nung",
+ "verses": [
+  [
+   "Bunglien chang khovel nung",
+   "Pa in lhagao hung ngai le kom",
+   "Tai lhagao khat vang",
+   "Na pen sem chang hat hat sem"
+  ],
+  [
+   "Kom hi chate vai Jesu vai",
+   "Hallelujah eiho kei pa vai",
+   "Lungouphal vah sem jesu hoi",
+   "Na hi nikho in itna na lam"
+  ],
+  [
+   "Jesu vai thu ka le gam pa a",
+   "Le kei pakai lou lhagao Jesu tai",
+   "In hat kipa lhagao lungset hung kipa",
+   "Lou hat thangvah lhagao tai lam itna"
+  ],
+  [
+   "Eiho hallelujah pa le hi",
+   "Vang vang deng nasa ding",
+   "A Jesu mi in pa chungnung vai lou",
+   "Hi ding nang sung eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 125",
+ "proofread": 0,
+ "status": "active"
+}

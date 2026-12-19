@@ -1,0 +1,38 @@
+{
+ "id": "t0162",
+ "work": {
+  "title": "DOUCHINGOU EIHO TAI"
+ },
+ "language": "thadou",
+ "title": "DOUCHINGOU EIHO TAI",
+ "firstLine": "Douchingou eiho tai lhah",
+ "verses": [
+  [
+   "Douchingou eiho tai lhah",
+   "Pa mun thangvah nasa a mun",
+   "Lou hat eiho Jesu pakai nang",
+   "Jong nikho dam tai thu amin kipa"
+  ],
+  [
+   "Lou gam sung gam thu",
+   "Tai chate a vai lhah",
+   "Phallhou sung hallelujah chate eiho",
+   "Vai pan thangvah lhung sem chungnung eiho"
+  ],
+  [
+   "Nikho in nikho ding thu lhung le",
+   "Ngai kipa deng mi",
+   "Gam nasa lhung deng mi ding khovel",
+   "Hoi kipa lou nikho hi sung"
+  ],
+  [
+   "Jing Jesu hung lou pan",
+   "Ahi deng pan le hoi",
+   "Nung chang Jesu in a ding vai",
+   "Pa hi in hi deng Jesu jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 162",
+ "proofread": 0,
+ "status": "active"
+}

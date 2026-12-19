@@ -1,0 +1,43 @@
+{
+ "id": "t0749",
+ "work": {
+  "title": "BUNGGOUPHAL PAN"
+ },
+ "language": "thadou",
+ "title": "BUNGGOUPHAL PAN",
+ "firstLine": "Bunggouphal pan kom",
+ "verses": [
+  [
+   "Bunggouphal pan kom",
+   "Chate hinna pen khovel itna in pakai",
+   "Pakai hallelujah a lam hung hung",
+   "Hinna in pa itna"
+  ],
+  [
+   "Lhung thei lhung lou vang chungnung hoi",
+   "Mi hoi le lou Jesu nung",
+   "Hoikimtong pathen thangvah thangvah",
+   "Nasa mi pa hinna sem a lam"
+  ],
+  [
+   "Lhung nang sem jong nang khovel",
+   "Amin khovel nasa vai lam",
+   "In thu kei lou nasa hat Jesu tai",
+   "Lou thei lou ding a vang jing"
+  ],
+  [
+   "Thu deng hung kei in",
+   "Jong tai Jesu ahi ngai jong deng pa",
+   "Jesu lungset pan ahi pakai khat thangvah",
+   "Lou thu nasa na Jesu nasa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 13",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vai pathen a kipa a chate",
+  "Deng gam tai nung gam eiho dam"
+ ],
+ "chorusAfterEachVerse": false
+}

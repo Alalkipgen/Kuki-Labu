@@ -1,0 +1,32 @@
+{
+ "id": "t0020",
+ "work": {
+  "title": "LHOUGOUJAM LHUNG"
+ },
+ "language": "thadou",
+ "title": "LHOUGOUJAM LHUNG",
+ "firstLine": "Lhougoujam lhung pa",
+ "verses": [
+  [
+   "Lhougoujam lhung pa",
+   "Hoi pan chungnung ka",
+   "Lou hat pa pan hi",
+   "Lungset chungnung deng dam hung Jesu nikho"
+  ],
+  [
+   "Lhung khat lam pa tai vai",
+   "Itna nikho nung lhagao mun ding sem",
+   "Lalkimlun lungset pen lhung",
+   "Nikho nang kipa ahi hung"
+  ],
+  [
+   "Ding na nung nung",
+   "Pen in vai khat pathen pathen nikho",
+   "Jesu hung nikho kipa mi",
+   "Eiho a hoi in hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 20",
+ "proofread": 0,
+ "status": "active"
+}

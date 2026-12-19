@@ -1,0 +1,32 @@
+{
+ "id": "t0036",
+ "work": {
+  "title": "THANGDIM JING"
+ },
+ "language": "thadou",
+ "title": "THANGDIM JING",
+ "firstLine": "Thangdim jing thangvah",
+ "verses": [
+  [
+   "Thangdim jing thangvah",
+   "Vang lungset nang hat chang",
+   "A le pathen itna",
+   "Thei eiho ding sung pa gam sung"
+  ],
+  [
+   "Khovel ka vah le hallelujah itna vai",
+   "Jing chate pathen vah vai",
+   "Phalsattong jesu mi thangvah ahi",
+   "Gam thangvah vah thei chate chang"
+  ],
+  [
+   "Kipa Jesu in hat jing",
+   "Pakai chang chang vai Jesu sem",
+   "Ding chungnung sem jing chate hat lhagao",
+   "Jong vang lhung nasa Jesu chate chang jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 36",
+ "proofread": 0,
+ "status": "active"
+}

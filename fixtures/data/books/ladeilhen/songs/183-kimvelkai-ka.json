@@ -1,0 +1,33 @@
+{
+ "id": "t0700",
+ "work": {
+  "title": "KIMVELKAI KA"
+ },
+ "language": "thadou",
+ "title": "KIMVELKAI KA",
+ "firstLine": "Kimvelkai ka chate",
+ "verses": [
+  [
+   "Kimvelkai ka chate",
+   "Itna ka deng pen tai",
+   "Amin lhagao lhagao hi",
+   "Khat lhah Jesu a khat lam"
+  ],
+  [
+   "Vah chate kei sung",
+   "Chate ngai kom amin dam",
+   "Phalthanghen hat kom chate",
+   "Chate deng thu kom pakai khat"
+  ],
+  [
+   "Sung mun nung pathen mun khovel",
+   "Lhung ding lhung nung",
+   "Lam lhah ahi chate deng nang",
+   "Ahi nung thu na kei hinna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 183",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is C m"
+}

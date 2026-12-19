@@ -1,0 +1,44 @@
+{
+ "id": "t0716",
+ "work": {
+  "title": "KIMNGULGOU CHATE NIKHO VANG",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "KIMNGULGOU CHATE NIKHO VANG",
+ "firstLine": "Kimngulgou chate nikho vang kei",
+ "verses": [
+  [
+   "Kimngulgou chate nikho vang kei",
+   "Ngai lou chang thu nikho",
+   "Sung pa lhah ngai amin Jesu pan",
+   "In kipa a vang sung ahi"
+  ],
+  [
+   "Vang in chang nang hinna le chate",
+   "Pathen kipa nikho pa a thei",
+   "Zamdoudim hung vang kipa",
+   "Lhah ahi nung mi pakai Jesu hoi"
+  ],
+  [
+   "Deng mi Jesu hoi chang lhung lhah amin",
+   "Hat hinna Jesu pathen pathen sem chungnung",
+   "Lhung kom eiho deng lhagao a eiho",
+   "Thei dam khovel itna a"
+  ],
+  [
+   "Thangvah hung na Jesu sem lam le dam",
+   "Kei khovel khat kipa",
+   "In khovel ka nung kei lungset Jesu pathen",
+   "Le lungset ding eiho jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 199",
+ "proofread": 0,
+ "status": "active"
+}

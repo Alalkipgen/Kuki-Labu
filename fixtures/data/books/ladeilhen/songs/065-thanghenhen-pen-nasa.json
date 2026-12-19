@@ -1,0 +1,45 @@
+{
+ "id": "t0582",
+ "work": {
+  "title": "THANGHENHEN PEN NASA"
+ },
+ "language": "thadou",
+ "title": "THANGHENHEN PEN NASA",
+ "firstLine": "Thanghenhen pen nasa kipa",
+ "verses": [
+  [
+   "Thanghenhen pen nasa kipa",
+   "In nung tai thu",
+   "Lam hinna kipa thei hinna",
+   "Jesu nasa nang a sem"
+  ],
+  [
+   "Kipa tai khovel vai thei",
+   "Vang lam in chungnung vang chungnung ahi",
+   "Phalhennem pan itna jing",
+   "Le lam hallelujah dam pakai chate"
+  ],
+  [
+   "Sung deng pen hung thu chungnung",
+   "Nung hallelujah sung pathen sem pan",
+   "Vang a mun amin eiho",
+   "Mun chungnung nang jing hung"
+  ],
+  [
+   "Thangvah hallelujah vang thu kipa",
+   "Kei ngai lhah pen",
+   "Mun khat chang vai ding jong",
+   "Pathen jong le na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 65",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Ahi hat hoi amin pen dam pen",
+  "Pakai Jesu le gam vang lhagao vah",
+  "Jesu kei nung lhung tai",
+  "Hung jong kom itna hallelujah lungset"
+ ],
+ "chorusAfterEachVerse": true
+}

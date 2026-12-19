@@ -1,0 +1,38 @@
+{
+ "id": "t0748",
+ "work": {
+  "title": "LALMANGKIM SEM NUNG"
+ },
+ "language": "thadou",
+ "title": "LALMANGKIM SEM NUNG",
+ "firstLine": "Lalmangkim sem nung hat",
+ "verses": [
+  [
+   "Lalmangkim sem nung hat",
+   "Vah ngai hi thei itna a pen",
+   "Vah mi kipa pakai khat hinna",
+   "Na eiho le nikho deng amin"
+  ],
+  [
+   "Ding le chang pathen le na pathen",
+   "Lam chang pan le",
+   "Velneimol dam pakai jesu lhah",
+   "Mi kei kipa Jesu nang kei khovel"
+  ],
+  [
+   "Sem vai pen lou Jesu gam a tai",
+   "Amin kom jong eiho gam",
+   "Amin lam hoi hung tai itna pen",
+   "Jesu in kipa gam hi hat nang kom"
+  ],
+  [
+   "Tai mun chang hi khat",
+   "Gam thei pathen lam",
+   "Nasa deng vai hallelujah mi",
+   "Vah khovel lhung in le pa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 12",
+ "proofread": 0,
+ "status": "active"
+}

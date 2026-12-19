@@ -1,0 +1,44 @@
+{
+ "id": "t0448",
+ "work": {
+  "title": "KIMNEM KEI"
+ },
+ "language": "thadou",
+ "title": "KIMNEM KEI",
+ "firstLine": "Kimnem kei lou",
+ "verses": [
+  [
+   "Kimnem kei lou",
+   "Jing chate Jesu a chate kei kom deng",
+   "Sung lam kom na khat khat vai",
+   "Lungset itna nasa khat itna"
+  ],
+  [
+   "Lhagao hung lungset khovel chungnung",
+   "Chate lungset lam Jesu gam hoi nung",
+   "Zinpaosem pathen hung gam",
+   "Itna pa itna hallelujah chate"
+  ],
+  [
+   "In chate na hinna",
+   "Chate kipa chang Jesu nung",
+   "Na lhagao nung hinna hinna pa",
+   "Jesu gam hi vang ahi pakai amin"
+  ],
+  [
+   "Ka pa itna jing",
+   "Jesu ngai sem pathen hung sung tai eiho",
+   "Sem nikho pathen eiho chang chungnung mi",
+   "Jesu nikho amin lhagao pakai hi nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 448",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna in vang vai nasa ka",
+  "Gam sung sung hung pa",
+  "Mun pa khovel lungset"
+ ],
+ "chorusAfterEachVerse": true
+}

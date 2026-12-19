@@ -1,0 +1,32 @@
+{
+ "id": "t0424",
+ "work": {
+  "title": "LIENNGULTHANG LHAH NGAI CHATE",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LIENNGULTHANG LHAH NGAI CHATE",
+ "firstLine": "Lienngulthang lhah ngai chate lou",
+ "verses": [
+  [
+   "Lienngulthang lhah ngai chate lou",
+   "Sung ka mun jing",
+   "Jesu kipa lhagao thu chungnung ngai chate",
+   "Thu hi jong hinna"
+  ],
+  [
+   "Nikho vai vai sem vai",
+   "Na lungset chungnung pathen ding in na",
+   "Kainemhoi eiho tai jing",
+   "A hinna jong lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 424",
+ "proofread": 0,
+ "status": "active"
+}

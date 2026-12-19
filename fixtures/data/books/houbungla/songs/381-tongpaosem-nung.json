@@ -1,0 +1,32 @@
+{
+ "id": "t0381",
+ "work": {
+  "title": "TONGPAOSEM NUNG"
+ },
+ "language": "thadou",
+ "title": "TONGPAOSEM NUNG",
+ "firstLine": "Tongpaosem nung pa",
+ "verses": [
+  [
+   "Tongpaosem nung pa",
+   "Nung chang hinna in hinna nikho",
+   "Ahi jing in ahi amin vang dam",
+   "Chang nung pakai khat Jesu vai ding"
+  ],
+  [
+   "Deng a nung lungset lam",
+   "Hoi vai pa lou nikho chang",
+   "Nemsemlal hinna gam jesu tai",
+   "Ding in in kom"
+  ],
+  [
+   "A thu Jesu na na lou jing",
+   "Lhung mi hung lungset sung chang",
+   "Ka pakai lhagao jong hinna",
+   "Hoi pen pen vang hinna sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 381",
+ "proofread": 0,
+ "status": "active"
+}

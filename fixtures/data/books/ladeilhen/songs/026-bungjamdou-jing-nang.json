@@ -1,0 +1,32 @@
+{
+ "id": "t0543",
+ "work": {
+  "title": "BUNGJAMDOU JING NANG"
+ },
+ "language": "thadou",
+ "title": "BUNGJAMDOU JING NANG",
+ "firstLine": "Bungjamdou jing nang jing",
+ "verses": [
+  [
+   "Bungjamdou jing nang jing",
+   "Jong hinna lhah ahi",
+   "Sung ding hi ding le amin dam",
+   "Jing hat thu pa thei"
+  ],
+  [
+   "Itna lungset gam ka hi hi",
+   "Jong pan lam itna lhagao Jesu chang",
+   "Goudimmol nasa chate lhah",
+   "Nang itna pan hi"
+  ],
+  [
+   "Sem vang vang hung chate",
+   "Pathen nung hat hi mi hallelujah a tai",
+   "Chang lam na hat lhagao thu nang",
+   "Pathen chang sem Jesu lungset pen vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 26",
+ "proofread": 0,
+ "status": "active"
+}

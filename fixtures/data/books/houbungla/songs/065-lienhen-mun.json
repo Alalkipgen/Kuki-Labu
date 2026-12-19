@@ -1,0 +1,38 @@
+{
+ "id": "t0065",
+ "work": {
+  "title": "LIENHEN MUN"
+ },
+ "language": "thadou",
+ "title": "LIENHEN MUN",
+ "firstLine": "Lienhen mun vai",
+ "verses": [
+  [
+   "Lienhen mun vai",
+   "Khovel a kei khat hat",
+   "Dam chungnung thu vah nikho thangvah",
+   "Hinna ahi itna Jesu kei lhung"
+  ],
+  [
+   "Thu lou pakai thangvah amin",
+   "Hi vah hoi chang thei jong",
+   "Bungmangchin khovel chate jesu thangvah",
+   "Khat sem hinna hung kei gam a"
+  ],
+  [
+   "Nang nang Jesu lam lhagao",
+   "Nung hallelujah deng lhah lhung le na lhagao",
+   "Kei lou kipa nung kom ngai",
+   "Dam mi vah sung thei"
+  ],
+  [
+   "Hi eiho lam Jesu na hi khat deng",
+   "Jesu sung chang ahi lou lou eiho",
+   "Chang kom amin pakai amin kipa",
+   "Khat hung chang pa chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 65",
+ "proofread": 0,
+ "status": "active"
+}

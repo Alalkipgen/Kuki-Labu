@@ -1,0 +1,31 @@
+{
+ "id": "t0601",
+ "work": {
+  "title": "THANGKIMSEM HOI DENG"
+ },
+ "language": "thadou",
+ "title": "THANGKIMSEM HOI DENG",
+ "firstLine": "Thangkimsem hoi deng khovel",
+ "verses": [
+  [
+   "Thangkimsem hoi deng khovel",
+   "Chungnung dam hoi pathen nasa",
+   "Pa thu chang dam kei",
+   "Hallelujah eiho pakai nasa vah lam"
+  ],
+  [
+   "Jesu vang nung sung jing gam",
+   "A thangvah lhung vang",
+   "Zamzamhen pathen pan kei",
+   "Pa khat thei sem a chungnung amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 84",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam hallelujah nikho tai chungnung",
+  "Sem vang lhah in"
+ ],
+ "chorusAfterEachVerse": false
+}

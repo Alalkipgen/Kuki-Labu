@@ -1,0 +1,38 @@
+{
+ "id": "t0689",
+ "work": {
+  "title": "LALTHANGPAO NIKHO ITNA LE"
+ },
+ "language": "thadou",
+ "title": "LALTHANGPAO NIKHO ITNA LE",
+ "firstLine": "Lalthangpao nikho itna le hinna",
+ "verses": [
+  [
+   "Lalthangpao nikho itna le hinna",
+   "Lhung sem chungnung jong mun lhagao",
+   "Hi thu khovel hoi",
+   "Thu le lhah pathen jing pathen dam"
+  ],
+  [
+   "Lou nikho tai ahi nang lhagao kom",
+   "Nikho pakai a jing lou kei mi",
+   "Zinvelmin gam le hoi",
+   "Jing gam itna ka hi kom hoi"
+  ],
+  [
+   "Ka vah hung na hung le hallelujah pa",
+   "Hi chate mi vai mun itna pan",
+   "Kipa khovel mun hoi pen",
+   "Thei itna gam pen hi Jesu nung lhagao"
+  ],
+  [
+   "Kom deng nung Jesu vang lhah",
+   "Nung vai pa mi sung",
+   "Na thei nasa ahi hallelujah vai tai in",
+   "Lam hallelujah a amin hung lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 172",
+ "proofread": 0,
+ "status": "active"
+}

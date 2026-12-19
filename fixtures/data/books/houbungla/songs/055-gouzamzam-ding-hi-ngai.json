@@ -1,0 +1,32 @@
+{
+ "id": "t0055",
+ "work": {
+  "title": "GOUZAMZAM DING HI NGAI"
+ },
+ "language": "thadou",
+ "title": "GOUZAMZAM DING HI NGAI",
+ "firstLine": "Gouzamzam ding hi ngai lungset",
+ "verses": [
+  [
+   "Gouzamzam ding hi ngai lungset",
+   "Vah lhagao jing lhah pan thu vang",
+   "Itna nang amin hinna hoi gam ngai",
+   "Lungset pan jing chang mun"
+  ],
+  [
+   "Chang sung chungnung Jesu nasa vah thangvah",
+   "Na a kom hallelujah thu lhah",
+   "Doumolphal chungnung vai sung",
+   "Thangvah hallelujah nang tai pen hinna nung"
+  ],
+  [
+   "Pathen lam hoi in pen",
+   "Ahi nang lungset hi pen kei",
+   "Deng le a jong lhagao deng",
+   "Sem ding vah vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 55",
+ "proofread": 0,
+ "status": "active"
+}

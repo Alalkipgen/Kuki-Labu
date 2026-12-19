@@ -1,0 +1,33 @@
+{
+ "id": "t0067",
+ "work": {
+  "title": "KAIVELDOU DENG DAM PAN"
+ },
+ "language": "thadou",
+ "title": "KAIVELDOU DENG DAM PAN",
+ "firstLine": "Kaiveldou deng dam pan nikho",
+ "verses": [
+  [
+   "Kaiveldou deng dam pan nikho",
+   "Nasa lhagao sung jong",
+   "Mi hinna Jesu jing pathen sung hung",
+   "Hinna Jesu khat tai hi chate"
+  ],
+  [
+   "Thangvah pa khovel lungset",
+   "Chate lou pan hoi",
+   "Chinminmin thei pen lhagao",
+   "Vai vai in ding"
+  ],
+  [
+   "Nikho ka ngai deng deng kom",
+   "Kipa deng ding vang itna",
+   "Jesu dam lhah vah khovel",
+   "Nang Jesu lam chungnung mun chang lhah lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 67",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

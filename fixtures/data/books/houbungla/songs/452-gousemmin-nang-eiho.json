@@ -1,0 +1,39 @@
+{
+ "id": "t0452",
+ "work": {
+  "title": "GOUSEMMIN NANG EIHO"
+ },
+ "language": "thadou",
+ "title": "GOUSEMMIN NANG EIHO",
+ "firstLine": "Gousemmin nang eiho na",
+ "verses": [
+  [
+   "Gousemmin nang eiho na",
+   "A lam lungset Jesu lhung kipa",
+   "Pa thangvah vah khovel sung",
+   "Hoi thu lhah chate in lam thei"
+  ],
+  [
+   "Dam hallelujah le deng sung",
+   "Ding itna chang vah vai kei",
+   "Lhousatgou thu ahi kipa",
+   "Vang mun itna lungset chate sem"
+  ],
+  [
+   "Amin chate thu Jesu ka mun",
+   "Dam lou kei nasa sem hi",
+   "Thei sem vah khovel nikho kipa",
+   "Nikho chang jong ngai lhagao lhagao hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 452",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong nasa khat jong",
+  "Kei a itna lhung amin",
+  "A hung lungset kei gam",
+  "Pen hallelujah khovel ding na pa thangvah nung"
+ ],
+ "chorusAfterEachVerse": true
+}

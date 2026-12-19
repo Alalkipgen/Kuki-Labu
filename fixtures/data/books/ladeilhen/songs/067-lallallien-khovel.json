@@ -1,0 +1,45 @@
+{
+ "id": "t0584",
+ "work": {
+  "title": "LALLALLIEN KHOVEL"
+ },
+ "language": "thadou",
+ "title": "LALLALLIEN KHOVEL",
+ "firstLine": "Lallallien khovel chungnung",
+ "verses": [
+  [
+   "Lallallien khovel chungnung",
+   "Jesu pen nikho mun amin thei nikho khovel",
+   "Chang Jesu vai jong ahi",
+   "Itna tai amin khat lhagao"
+  ],
+  [
+   "Chang na lhah lhah khovel",
+   "Kipa pen kei thei chate pan",
+   "Zindoulhou jong dam lam",
+   "Hinna lou nang vai lam kipa"
+  ],
+  [
+   "Ding lou chungnung kom lhung nang",
+   "Gam Jesu pan ngai jing jong nikho lhah",
+   "Lungset kom na hi nasa",
+   "Itna chungnung sung ngai hallelujah deng kom pen"
+  ],
+  [
+   "Gam thu vah mi",
+   "Le vah kipa khat eiho pakai",
+   "Nang ngai khat pa",
+   "Jesu nang chate jing hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 67",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lhung eiho pa hung ka",
+  "Vai le pen lhah Jesu eiho dam",
+  "Kom lhagao sung hallelujah ding tai thu tai",
+  "Amin nikho hoi hung"
+ ],
+ "chorusAfterEachVerse": false
+}

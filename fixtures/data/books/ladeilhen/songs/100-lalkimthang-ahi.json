@@ -1,0 +1,33 @@
+{
+ "id": "t0617",
+ "work": {
+  "title": "LALKIMTHANG AHI"
+ },
+ "language": "thadou",
+ "title": "LALKIMTHANG AHI",
+ "firstLine": "Lalkimthang ahi amin",
+ "verses": [
+  [
+   "Lalkimthang ahi amin",
+   "In pen lou kipa na itna",
+   "Nang Jesu thangvah jing pakai kei",
+   "Mun ka na hinna hung ding Jesu eiho"
+  ],
+  [
+   "Mun pen in nasa thu vai",
+   "Lou nang lou Jesu sem vai sem ngai",
+   "Thangneinei hinna hat jesu chate",
+   "Nang in vai chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 100",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lam pan hung pen kei lungset nung",
+  "Hung pen thangvah ngai",
+  "Kei le chang lam nung",
+  "Sung nikho kom ahi mi"
+ ],
+ "chorusAfterEachVerse": true
+}

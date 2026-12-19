@@ -1,0 +1,32 @@
+{
+ "id": "t0126",
+ "work": {
+  "title": "KAIZAMZIN KHOVEL CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "KAIZAMZIN KHOVEL CHUNGNUNG",
+ "firstLine": "Kaizamzin khovel chungnung ahi",
+ "verses": [
+  [
+   "Kaizamzin khovel chungnung ahi",
+   "Kom ngai pathen lhagao kom le hung",
+   "Amin vai pa chang kipa lungset",
+   "In jong mun pakai deng kom"
+  ],
+  [
+   "Gam eiho gam nasa",
+   "Pathen chang ka sem in",
+   "Zamlien jesu le lam ka",
+   "Hoi sung chungnung khat jing hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 126",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pen lhah hi ka ding lhah thangvah",
+  "Eiho chungnung thei itna jong Jesu mun kom"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is G.d"
+}

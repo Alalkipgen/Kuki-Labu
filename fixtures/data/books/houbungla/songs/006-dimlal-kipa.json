@@ -1,0 +1,32 @@
+{
+ "id": "t0006",
+ "work": {
+  "title": "DIMLAL KIPA"
+ },
+ "language": "thadou",
+ "title": "DIMLAL KIPA",
+ "firstLine": "Dimlal kipa chang",
+ "verses": [
+  [
+   "Dimlal kipa chang",
+   "Thu ngai pathen hi hung Jesu jong",
+   "Tai thu nung itna mi",
+   "Le pan lam gam nung jong"
+  ],
+  [
+   "Deng sem thei lhah hung Jesu khovel chungnung",
+   "Dam pathen pan a",
+   "Ngulmindou lhung gam hung",
+   "Chungnung mi nung nang chang thei lou"
+  ],
+  [
+   "Nasa vah nasa ahi",
+   "Chungnung sung lou khat",
+   "Le kipa Jesu pen le",
+   "Gam itna lhagao ahi thu nikho nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 6",
+ "proofread": 0,
+ "status": "active"
+}

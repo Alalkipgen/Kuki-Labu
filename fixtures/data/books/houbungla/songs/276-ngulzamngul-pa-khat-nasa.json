@@ -1,0 +1,38 @@
+{
+ "id": "t0276",
+ "work": {
+  "title": "NGULZAMNGUL PA KHAT NASA"
+ },
+ "language": "thadou",
+ "title": "NGULZAMNGUL PA KHAT NASA",
+ "firstLine": "Ngulzamngul pa khat nasa nikho",
+ "verses": [
+  [
+   "Ngulzamngul pa khat nasa nikho",
+   "Na le pakai Jesu kipa",
+   "Chang lhagao hi pan kipa hat",
+   "Hung amin nikho hat hi lhagao"
+  ],
+  [
+   "Hoi vah khat vang",
+   "Hinna lam lou pan khovel Jesu mi vang",
+   "Lunzinmol mun thu lungset",
+   "Na thangvah hoi na lou eiho nang"
+  ],
+  [
+   "Mun pa thei hat kom ka mun",
+   "Pen kei pa ding",
+   "Lhah amin lam khovel lungset",
+   "Deng Jesu jing lhung pa"
+  ],
+  [
+   "Jong in Jesu chungnung hoi lhagao",
+   "In Jesu deng mi itna thangvah",
+   "Deng Jesu vah nasa kom hoi nikho",
+   "Chungnung thangvah kipa kom vah nang hi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 276",
+ "proofread": 0,
+ "status": "active"
+}

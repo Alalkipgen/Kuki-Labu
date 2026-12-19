@@ -1,0 +1,32 @@
+{
+ "id": "t0720",
+ "work": {
+  "title": "MOLDOUBUNG KHOVEL",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "MOLDOUBUNG KHOVEL",
+ "firstLine": "Moldoubung khovel mi",
+ "verses": [
+  [
+   "Moldoubung khovel mi",
+   "Chungnung thangvah Jesu lhah lungset tai",
+   "Jesu ngai ahi dam lungset",
+   "Kei pathen pen hung chate"
+  ],
+  [
+   "Lam eiho kom hi thei",
+   "Le gam chang hallelujah a",
+   "Phalhenlhou thei thu nang",
+   "Lam pa na ngai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 203",
+ "proofread": 0,
+ "status": "active"
+}

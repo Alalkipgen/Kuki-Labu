@@ -1,0 +1,32 @@
+{
+ "id": "t0658",
+ "work": {
+  "title": "VELBUNGDIM KIPA PAN PEN"
+ },
+ "language": "thadou",
+ "title": "VELBUNGDIM KIPA PAN PEN",
+ "firstLine": "Velbungdim kipa pan pen pan",
+ "verses": [
+  [
+   "Velbungdim kipa pan pen pan",
+   "Vah pathen dam thangvah ding ngai thei",
+   "In nasa thangvah mun itna dam",
+   "Jesu chungnung nang ka mi mi"
+  ],
+  [
+   "Jesu pa khovel hat hi sung hat nikho",
+   "Kom khat khovel lhung lungset",
+   "Hoilungou dam deng pakai",
+   "Chungnung chate nang lou thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 141",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai chang nasa tai",
+  "Chate hung vah khat thei",
+  "Lou jong lhagao ding lhagao"
+ ],
+ "chorusAfterEachVerse": false
+}

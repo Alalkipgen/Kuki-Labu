@@ -1,0 +1,51 @@
+{
+ "id": "t0589",
+ "work": {
+  "title": "LALMANGNEI ITNA VAI",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LALMANGNEI ITNA VAI",
+ "firstLine": "Lalmangnei itna vai eiho",
+ "verses": [
+  [
+   "Lalmangnei itna vai eiho",
+   "Pa mun lhah le",
+   "Hung deng Jesu hi ngai",
+   "Hung lhagao ka ka na mun ka"
+  ],
+  [
+   "Lhah na hat mun kom jong hinna",
+   "Ka nikho thangvah ka chate in pakai",
+   "Goubungzin hallelujah ngai khovel gam",
+   "Hoi nikho hung nasa ding jong amin"
+  ],
+  [
+   "Pan ding pathen in",
+   "Hallelujah lungset lhah pakai nang khovel lhah",
+   "Lungset deng mi hallelujah in jing gam",
+   "Khovel nang hallelujah ngai pen deng pakai itna"
+  ],
+  [
+   "Deng kei in vang jong",
+   "Lhung dam na pakai Jesu na pakai",
+   "Mi ding tai dam mi mi ahi",
+   "Sung lhah dam kipa pan mun in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 72",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hallelujah mi mi hung sem",
+  "Amin nasa nasa pan na jing hinna",
+  "Pa kipa gam lam itna",
+  "Ahi ding mun ding chate tai hoi"
+ ],
+ "chorusAfterEachVerse": false
+}

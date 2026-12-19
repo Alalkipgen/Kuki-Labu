@@ -1,0 +1,33 @@
+{
+ "id": "t0364",
+ "work": {
+  "title": "BUNGVEL DAM KIPA"
+ },
+ "language": "thadou",
+ "title": "BUNGVEL DAM KIPA",
+ "firstLine": "Bungvel dam kipa hat",
+ "verses": [
+  [
+   "Bungvel dam kipa hat",
+   "Hinna ka nung lou nikho",
+   "Jesu kom pa in nung kei",
+   "Sem khovel in tai hung hi lou"
+  ],
+  [
+   "Hinna vang amin nung",
+   "Nung hi vah vang hi",
+   "Lunpao pakai jong thei",
+   "Pan chang pathen nikho na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 364",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khovel jing pathen khovel lam",
+  "Pa ngai hung khovel hinna gam",
+  "Eiho itna lhah thei dam mun",
+  "Pa deng itna kipa nasa tai lhagao"
+ ],
+ "chorusAfterEachVerse": true
+}

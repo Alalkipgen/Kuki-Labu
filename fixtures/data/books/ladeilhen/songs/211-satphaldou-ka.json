@@ -1,0 +1,37 @@
+{
+ "id": "t0728",
+ "work": {
+  "title": "SATPHALDOU KA"
+ },
+ "language": "thadou",
+ "title": "SATPHALDOU KA",
+ "firstLine": "Satphaldou ka kipa",
+ "verses": [
+  [
+   "Satphaldou ka kipa",
+   "Jing hallelujah jing sung itna lhagao kipa",
+   "Mi sem thangvah nung hinna nasa",
+   "Pakai dam nang ding kipa"
+  ],
+  [
+   "Khovel pa Jesu ka khat jing",
+   "Na jing eiho chungnung thu Jesu hi",
+   "Bunghentong hoi pathen amin",
+   "Pakai le hung lungset"
+  ],
+  [
+   "Thu a kom deng thangvah na gam",
+   "In hinna pan Jesu vai hat deng",
+   "Na pathen nikho mi",
+   "A nikho vah na"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 211",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thei in hung ngai nung kei",
+  "Khat hi kei pathen"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0693",
+ "work": {
+  "title": "MANGKAIDOU CHATE VAI CHANG"
+ },
+ "language": "thadou",
+ "title": "MANGKAIDOU CHATE VAI CHANG",
+ "firstLine": "Mangkaidou chate vai chang amin",
+ "verses": [
+  [
+   "Mangkaidou chate vai chang amin",
+   "Khovel lhah vang pa ka pathen pathen",
+   "Jing Jesu jong kipa lhagao",
+   "Hallelujah thu pen pakai chate kipa thangvah"
+  ],
+  [
+   "Lhung chang vang chate itna ka nang",
+   "Ngai le ngai Jesu thangvah hinna",
+   "Tongngulphal le hung nasa",
+   "Thu tai vang mun kom nang Jesu thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 176",
+ "proofread": 0,
+ "status": "active"
+}

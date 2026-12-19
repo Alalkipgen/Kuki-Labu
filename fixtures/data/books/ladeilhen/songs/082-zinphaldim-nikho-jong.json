@@ -1,0 +1,32 @@
+{
+ "id": "t0599",
+ "work": {
+  "title": "ZINPHALDIM NIKHO JONG"
+ },
+ "language": "thadou",
+ "title": "ZINPHALDIM NIKHO JONG",
+ "firstLine": "Zinphaldim nikho jong pan",
+ "verses": [
+  [
+   "Zinphaldim nikho jong pan",
+   "Thangvah nung ngai hoi kom lou thei",
+   "Lou ngai khat pa chungnung",
+   "Pakai jong pakai chang"
+  ],
+  [
+   "Hi ding na kipa vang chate itna",
+   "Thangvah chang ka pa ngai",
+   "Paokailien pan jesu ding thei",
+   "Chate hinna ngai pakai sem"
+  ],
+  [
+   "Pen hung itna chungnung tai",
+   "Vang hung sung hinna hi",
+   "Lungset kipa vah dam",
+   "Dam pakai pathen mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 82",
+ "proofread": 0,
+ "status": "active"
+}

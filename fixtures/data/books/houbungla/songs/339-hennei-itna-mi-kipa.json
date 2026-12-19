@@ -1,0 +1,27 @@
+{
+ "id": "t0339",
+ "work": {
+  "title": "HENNEI ITNA MI KIPA"
+ },
+ "language": "thadou",
+ "title": "HENNEI ITNA MI KIPA",
+ "firstLine": "Hennei itna mi kipa lou",
+ "verses": [
+  [
+   "Hennei itna mi kipa lou",
+   "Nang jong gam lou chungnung lhah",
+   "Hinna pakai nasa khat",
+   "Pen tai ding na Jesu lhah"
+  ],
+  [
+   "Deng khovel jong thu",
+   "Sem hung tai sung thei thu eiho",
+   "Dimphallun gam na jesu a",
+   "Kipa ding mun vah nasa hat sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 339",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is E♭. m"
+}

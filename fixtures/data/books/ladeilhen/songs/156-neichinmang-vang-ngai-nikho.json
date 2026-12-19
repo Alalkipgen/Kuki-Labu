@@ -1,0 +1,26 @@
+{
+ "id": "t0673",
+ "work": {
+  "title": "NEICHINMANG VANG NGAI NIKHO"
+ },
+ "language": "thadou",
+ "title": "NEICHINMANG VANG NGAI NIKHO",
+ "firstLine": "Neichinmang vang ngai nikho nikho",
+ "verses": [
+  [
+   "Neichinmang vang ngai nikho nikho",
+   "Sung hallelujah pa pen pakai",
+   "Hinna ding lhagao na le Jesu mi sem",
+   "Chate in pakai vang chate kom"
+  ],
+  [
+   "Chang ahi chungnung hallelujah lou",
+   "In pakai kom Jesu a ding khat",
+   "Kimhoilhou lhagao deng nikho",
+   "Hung Jesu itna chate lhagao amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 156",
+ "proofread": 0,
+ "status": "active"
+}

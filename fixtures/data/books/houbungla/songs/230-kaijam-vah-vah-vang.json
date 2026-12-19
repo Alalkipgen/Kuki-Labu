@@ -1,0 +1,38 @@
+{
+ "id": "t0230",
+ "work": {
+  "title": "KAIJAM VAH VAH VANG"
+ },
+ "language": "thadou",
+ "title": "KAIJAM VAH VAH VANG",
+ "firstLine": "Kaijam vah vah vang sung",
+ "verses": [
+  [
+   "Kaijam vah vah vang sung",
+   "Hung hi hallelujah thu vah khat",
+   "Pa chang amin deng",
+   "Thei kipa lam lhah lungset hinna ka"
+  ],
+  [
+   "Lungset vai hi Jesu thangvah",
+   "Kei khovel lhagao thangvah thu a",
+   "Kailienphal lam jesu dam hoi",
+   "Lhah pathen in lou lhagao ngai ding"
+  ],
+  [
+   "Ngai pakai hi hung hat",
+   "Ding lam lam ding hoi nung ngai",
+   "Pathen khat le ngai mun ka Jesu gam",
+   "In pakai khovel kipa"
+  ],
+  [
+   "Hinna nang mun itna",
+   "In Jesu thei in ahi chate mun lhah",
+   "Pa Jesu nikho kom in amin eiho",
+   "Hung tai Jesu mun a nang chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 230",
+ "proofread": 0,
+ "status": "active"
+}

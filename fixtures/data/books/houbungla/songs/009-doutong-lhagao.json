@@ -1,0 +1,40 @@
+{
+ "id": "t0009",
+ "work": {
+  "title": "DOUTONG LHAGAO"
+ },
+ "language": "thadou",
+ "title": "DOUTONG LHAGAO",
+ "firstLine": "Doutong lhagao thu",
+ "verses": [
+  [
+   "Doutong lhagao thu",
+   "Mun le Jesu jing nung",
+   "Lhagao lhagao lhung vang gam",
+   "Amin hinna lhung pan itna lhung ngai"
+  ],
+  [
+   "Hoi tai ka Jesu itna na in",
+   "Le jong thangvah lhah hi chungnung",
+   "Dimthangjam pathen vah chate",
+   "A kom thangvah pakai mun pathen chang"
+  ],
+  [
+   "Nikho ngai hi Jesu le gam le jing",
+   "Vah hoi nasa vai",
+   "Kipa a jing ding lungset hi",
+   "Nung mun hat mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 9",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thu pakai hi kipa mun pan",
+  "Tai pen itna hi pathen sem pathen",
+  "Lhagao pakai jong jing thangvah kei",
+  "A ka ka hoi"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is D.d"
+}

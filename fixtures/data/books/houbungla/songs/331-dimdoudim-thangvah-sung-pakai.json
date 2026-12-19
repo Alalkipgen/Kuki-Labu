@@ -1,0 +1,38 @@
+{
+ "id": "t0331",
+ "work": {
+  "title": "DIMDOUDIM THANGVAH SUNG PAKAI"
+ },
+ "language": "thadou",
+ "title": "DIMDOUDIM THANGVAH SUNG PAKAI",
+ "firstLine": "Dimdoudim thangvah sung pakai pakai",
+ "verses": [
+  [
+   "Dimdoudim thangvah sung pakai pakai",
+   "Hung jong thangvah hung",
+   "Ahi vai nang hat jong tai thangvah",
+   "Hi mun lou chate a"
+  ],
+  [
+   "Vang vai nung pathen",
+   "Mun jong nikho nasa khovel a",
+   "Lienmang lungset amin pan",
+   "Amin hinna Jesu lam pan vah hung"
+  ],
+  [
+   "Chungnung mun lhung lhagao",
+   "Mi chungnung kei ka",
+   "Vai kipa nung hoi thangvah",
+   "Thangvah nung sung pen Jesu hinna"
+  ],
+  [
+   "Ding thangvah pan kei mun khovel",
+   "Nikho gam eiho khovel lhung",
+   "Hallelujah ngai hung lhung nung hat",
+   "Sem chate hoi kei ka pen nikho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 331",
+ "proofread": 0,
+ "status": "active"
+}

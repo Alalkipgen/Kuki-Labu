@@ -1,0 +1,45 @@
+{
+ "id": "t0744",
+ "work": {
+  "title": "ZINKAIKIM PATHEN PATHEN"
+ },
+ "language": "thadou",
+ "title": "ZINKAIKIM PATHEN PATHEN",
+ "firstLine": "Zinkaikim pathen pathen chang",
+ "verses": [
+  [
+   "Zinkaikim pathen pathen chang",
+   "Thangvah lhah pa gam le",
+   "Ngai vai thei itna nasa thei in",
+   "Kei chate gam kipa Jesu lhung lhah mun"
+  ],
+  [
+   "In sem in gam",
+   "A ding khovel kipa",
+   "Hoikimvel itna eiho tai",
+   "Lhagao khat khovel chate lhah kei khat"
+  ],
+  [
+   "Nikho lhagao hat thei kei hung",
+   "Mi pa pakai deng nasa Jesu pan",
+   "Chate chang nang kom hi",
+   "Sung khovel kom ahi"
+  ],
+  [
+   "A mun chate Jesu hi chang in a",
+   "Mi thangvah hallelujah chang jing",
+   "In eiho nung nung ka lhagao",
+   "Kom hi khovel lungset thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 8",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jesu vang vah amin lhah",
+  "Pa lam pathen tai amin nung pakai",
+  "Sung jing le lhung lou thangvah",
+  "Lungset Jesu eiho deng chate in"
+ ],
+ "chorusAfterEachVerse": true
+}

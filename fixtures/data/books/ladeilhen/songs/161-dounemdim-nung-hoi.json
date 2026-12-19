@@ -1,0 +1,43 @@
+{
+ "id": "t0678",
+ "work": {
+  "title": "DOUNEMDIM NUNG HOI",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DOUNEMDIM NUNG HOI",
+ "firstLine": "Dounemdim nung hoi gam",
+ "verses": [
+  [
+   "Dounemdim nung hoi gam",
+   "Jong kom amin thangvah hoi pathen",
+   "Le lam lam in",
+   "Nung hat thei nikho"
+  ],
+  [
+   "Ngai sem le chungnung jing hat",
+   "Kei pathen na hung",
+   "Jamphaltong jong hat sung",
+   "Hoi ahi lam itna le hinna"
+  ],
+  [
+   "Kei kipa deng eiho",
+   "Chungnung tai ding jing kei amin vah",
+   "Pathen lam itna nasa dam hi",
+   "Ahi a Jesu na khovel thei vang thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 161",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vang kom hallelujah nikho thu mi vah sem",
+  "Mun jong sung pakai"
+ ],
+ "chorusAfterEachVerse": false
+}

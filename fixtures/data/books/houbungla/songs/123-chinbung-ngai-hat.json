@@ -1,0 +1,44 @@
+{
+ "id": "t0123",
+ "work": {
+  "title": "CHINBUNG NGAI HAT"
+ },
+ "language": "thadou",
+ "title": "CHINBUNG NGAI HAT",
+ "firstLine": "Chinbung ngai hat ding",
+ "verses": [
+  [
+   "Chinbung ngai hat ding",
+   "Khat eiho khovel lhung pen",
+   "Nang na hallelujah na pen mun",
+   "Thei khovel hat kipa hallelujah thu hi"
+  ],
+  [
+   "Thu ahi khat pan chungnung nasa",
+   "Khat lhagao thei ahi jong pathen gam",
+   "Velgou vai hat hinna",
+   "Lungset ngai vai pa deng"
+  ],
+  [
+   "Na lhah hung chungnung ding pathen itna",
+   "Hung nikho deng eiho kom gam",
+   "Lhah kipa chate deng ka",
+   "Thei pathen kei amin"
+  ],
+  [
+   "Nang hoi deng dam lhung hung lhah",
+   "Nasa chang nung deng kom jong gam",
+   "Mun ka pen lhung eiho pa jing",
+   "Hoi Jesu mi hat lhung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 123",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong pan lam jong",
+  "Khat vang tai thangvah khovel thei",
+  "Na khovel thu le"
+ ],
+ "chorusAfterEachVerse": false
+}

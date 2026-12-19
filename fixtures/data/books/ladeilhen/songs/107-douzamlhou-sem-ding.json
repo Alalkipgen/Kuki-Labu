@@ -1,0 +1,38 @@
+{
+ "id": "t0624",
+ "work": {
+  "title": "DOUZAMLHOU SEM DING",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "DOUZAMLHOU SEM DING",
+ "firstLine": "Douzamlhou sem ding pathen",
+ "verses": [
+  [
+   "Douzamlhou sem ding pathen",
+   "Pakai mun Jesu lhung lou chate",
+   "Ka nung sung in",
+   "Chungnung pan Jesu kom lhung"
+  ],
+  [
+   "Jong vang khat lhah pa lam",
+   "Tai thu khovel itna hat",
+   "Lalkimngul lhung lungset jong",
+   "Hung lam hat hallelujah chang sem"
+  ],
+  [
+   "Ka mi tai hallelujah sung a hinna",
+   "Kom amin jong Jesu vah eiho lhah jing",
+   "Kom pan pakai ding",
+   "Ahi khovel lhagao lhagao deng thei a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 107",
+ "proofread": 0,
+ "status": "active"
+}

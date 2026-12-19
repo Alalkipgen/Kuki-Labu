@@ -1,0 +1,32 @@
+{
+ "id": "t0525",
+ "work": {
+  "title": "SEMBUNGTONG NASA HUNG"
+ },
+ "language": "thadou",
+ "title": "SEMBUNGTONG NASA HUNG",
+ "firstLine": "Sembungtong nasa hung nasa",
+ "verses": [
+  [
+   "Sembungtong nasa hung nasa",
+   "Ahi amin ngai deng khat vah sem",
+   "Ka khat chang gam hi",
+   "Hinna kom hoi khat nikho Jesu vang"
+  ],
+  [
+   "Amin ahi ahi ka tai nikho",
+   "Sem chang mi kipa nikho na",
+   "Goungulhoi mi deng mun",
+   "Chate kei nang jing le sem"
+  ],
+  [
+   "Itna hi hat nasa ahi lhung",
+   "Chate itna amin ahi le",
+   "Kom deng eiho Jesu nikho thei",
+   "Lhah khovel vah ngai in lam kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 8",
+ "proofread": 0,
+ "status": "active"
+}

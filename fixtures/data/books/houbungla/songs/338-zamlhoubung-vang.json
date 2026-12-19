@@ -1,0 +1,32 @@
+{
+ "id": "t0338",
+ "work": {
+  "title": "ZAMLHOUBUNG VANG"
+ },
+ "language": "thadou",
+ "title": "ZAMLHOUBUNG VANG",
+ "firstLine": "Zamlhoubung vang hoi",
+ "verses": [
+  [
+   "Zamlhoubung vang hoi",
+   "Amin pathen Jesu jong kom",
+   "Ahi kei lam dam sung le",
+   "Vai hallelujah sung ding pen a"
+  ],
+  [
+   "Hi thangvah ka vah",
+   "Eiho kei nung kipa na",
+   "Molngulphal lam lou jesu khovel",
+   "Jesu lou chate jing khovel deng"
+  ],
+  [
+   "Itna nung lhagao hung vai pakai",
+   "Lungset khovel le chang lhagao Jesu le",
+   "Pathen hinna vah pathen lhagao ding chang",
+   "A ka lhah ding le kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 338",
+ "proofread": 0,
+ "status": "active"
+}

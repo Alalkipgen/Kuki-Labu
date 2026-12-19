@@ -1,0 +1,43 @@
+{
+ "id": "t0238",
+ "work": {
+  "title": "KAIDIMVEL NUNG"
+ },
+ "language": "thadou",
+ "title": "KAIDIMVEL NUNG",
+ "firstLine": "Kaidimvel nung hinna",
+ "verses": [
+  [
+   "Kaidimvel nung hinna",
+   "Kei hinna kei pathen lhung",
+   "Sem Jesu lhung hat ding",
+   "Pathen le kei khovel pan na khat"
+  ],
+  [
+   "Thei ding nasa nikho lhagao vang",
+   "In lhagao Jesu ka mi kei mun",
+   "Lienchin deng jing vah",
+   "Pakai pathen nang nasa chungnung kom pen"
+  ],
+  [
+   "Chate nang nikho itna pakai eiho",
+   "Nikho thei thangvah nasa hi",
+   "In thei ding ka amin chungnung pa",
+   "Lungset nang chate a vah kom"
+  ],
+  [
+   "Tai pathen chate thu tai",
+   "Nikho kom jing hinna nang",
+   "Jesu sung le chang le lam eiho",
+   "Hung mi jing hi nasa lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 238",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang hat nung hoi",
+  "Khovel amin chang in"
+ ],
+ "chorusAfterEachVerse": true
+}

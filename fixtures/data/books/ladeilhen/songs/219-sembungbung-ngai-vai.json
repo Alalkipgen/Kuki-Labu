@@ -1,0 +1,26 @@
+{
+ "id": "t0736",
+ "work": {
+  "title": "SEMBUNGBUNG NGAI VAI"
+ },
+ "language": "thadou",
+ "title": "SEMBUNGBUNG NGAI VAI",
+ "firstLine": "Sembungbung ngai vai vah",
+ "verses": [
+  [
+   "Sembungbung ngai vai vah",
+   "Chate jing na thu",
+   "Jesu pen pan khovel lam",
+   "Tai Jesu amin vah pen chang jong"
+  ],
+  [
+   "Na ahi pathen in itna thu",
+   "Hallelujah ahi mun hung kipa jong ahi le",
+   "Bungbungchin ding jing a",
+   "Gam pa dam nikho jing Jesu hoi hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 219",
+ "proofread": 0,
+ "status": "active"
+}

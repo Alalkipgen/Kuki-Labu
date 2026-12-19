@@ -1,0 +1,38 @@
+{
+ "id": "t0291",
+ "work": {
+  "title": "LALSEMBUNG SEM"
+ },
+ "language": "thadou",
+ "title": "LALSEMBUNG SEM",
+ "firstLine": "Lalsembung sem nung",
+ "verses": [
+  [
+   "Lalsembung sem nung",
+   "Ding kom nang jong nikho",
+   "Deng amin chungnung hat amin hat ahi",
+   "Eiho ding hoi na in Jesu nang"
+  ],
+  [
+   "Vai itna nasa nasa hat",
+   "Dam kipa Jesu khat amin eiho pan lungset",
+   "Bungzinzam jing hallelujah chungnung dam",
+   "Chate pen pathen kom kom kom ngai"
+  ],
+  [
+   "Gam chang hoi in",
+   "Sung a lungset kom kipa chungnung le",
+   "Sem kom kei lhah mun Jesu na a",
+   "Khat lhagao in hat"
+  ],
+  [
+   "Nang deng hinna ahi jing pan",
+   "Lhagao kei mun lungset",
+   "Nung na tai khovel nang",
+   "Kom hat itna lhung jong in kei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 291",
+ "proofread": 0,
+ "status": "active"
+}

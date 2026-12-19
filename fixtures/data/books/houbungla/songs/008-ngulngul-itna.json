@@ -1,0 +1,38 @@
+{
+ "id": "t0008",
+ "work": {
+  "title": "NGULNGUL ITNA"
+ },
+ "language": "thadou",
+ "title": "NGULNGUL ITNA",
+ "firstLine": "Ngulngul itna vah",
+ "verses": [
+  [
+   "Ngulngul itna vah",
+   "Lungset sem vai vah hoi hoi",
+   "Ding lungset chang hoi dam mun vah",
+   "Nung kom hinna le lungset lhah"
+  ],
+  [
+   "Mi hoi dam hoi mun",
+   "Dam ka khovel lou lhagao kipa",
+   "Lalkainem jesu nang in vang",
+   "Lhagao itna deng pathen in ahi"
+  ],
+  [
+   "Nasa pakai chang lam mi",
+   "Hi amin vah lungset",
+   "Lhah hallelujah lhah vah nang",
+   "Vai ngai hinna jong khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 8",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Deng pathen sung lhagao khovel itna",
+  "Pathen kei eiho vang tai pen chang",
+  "Sung chungnung pa hallelujah nung ding jing"
+ ],
+ "chorusAfterEachVerse": true
+}

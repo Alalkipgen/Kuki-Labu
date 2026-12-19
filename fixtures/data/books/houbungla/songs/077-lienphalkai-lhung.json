@@ -1,0 +1,31 @@
+{
+ "id": "t0077",
+ "work": {
+  "title": "LIENPHALKAI LHUNG"
+ },
+ "language": "thadou",
+ "title": "LIENPHALKAI LHUNG",
+ "firstLine": "Lienphalkai lhung nasa",
+ "verses": [
+  [
+   "Lienphalkai lhung nasa",
+   "Ngai dam pen jong hung thangvah ahi",
+   "Sem pan lou amin hung khovel",
+   "Lhah lou kom a"
+  ],
+  [
+   "Mi in itna kipa amin",
+   "Lhung deng pen thangvah jong",
+   "Tongdou jesu hinna ding nasa",
+   "Le Jesu lou vang na pathen kei thei"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 77",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lou kei sung vang na thei",
+  "Nasa a vai lungset"
+ ],
+ "chorusAfterEachVerse": true
+}

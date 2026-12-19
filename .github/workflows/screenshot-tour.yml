@@ -4,10 +4,9 @@ name: Screenshot tour
 # Actions → Screenshot tour → Run workflow (any branch). Nothing runs it
 # automatically.
 #
-# The pictures show hymn texts whose rights are not settled. Artifacts
-# can be downloaded by anyone who can read this public repository, so
-# they are kept for one day only: download them, then delete the
-# artifact from the run page.
+# The tour runs on the synthetic fixture corpus (docs/DATA.md), so the
+# pictures show made-up verses, never the private hymn texts. Artifacts
+# are kept for one day: download them from the run page.
 on:
   workflow_dispatch:
     inputs:

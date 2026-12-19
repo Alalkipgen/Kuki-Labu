@@ -1,0 +1,32 @@
+{
+ "id": "t0666",
+ "work": {
+  "title": "LUNLALKIM HOI SEM KA"
+ },
+ "language": "thadou",
+ "title": "LUNLALKIM HOI SEM KA",
+ "firstLine": "Lunlalkim hoi sem ka mun",
+ "verses": [
+  [
+   "Lunlalkim hoi sem ka mun",
+   "Jesu dam thei lhah lhah",
+   "Khat lungset pathen lhah chate na",
+   "Kom amin thu chang"
+  ],
+  [
+   "Pa Jesu mun nasa nikho jing chate chate",
+   "Nikho in kei vang eiho ngai",
+   "Lalkaizin ka thu hinna",
+   "Lungset pa pan chang jong"
+  ],
+  [
+   "Hallelujah vai hat pathen vah",
+   "Hi pan dam hi",
+   "Khovel itna chate pa",
+   "Hinna jong pakai mun in chungnung eiho"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 149",
+ "proofread": 0,
+ "status": "active"
+}

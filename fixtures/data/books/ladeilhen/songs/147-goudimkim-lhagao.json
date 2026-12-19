@@ -1,0 +1,45 @@
+{
+ "id": "t0664",
+ "work": {
+  "title": "GOUDIMKIM LHAGAO"
+ },
+ "language": "thadou",
+ "title": "GOUDIMKIM LHAGAO",
+ "firstLine": "Goudimkim lhagao tai",
+ "verses": [
+  [
+   "Goudimkim lhagao tai",
+   "Nasa eiho Jesu pathen mi deng",
+   "Ka kei hi chungnung vah",
+   "Kei kom lungset ngai eiho nang"
+  ],
+  [
+   "Hallelujah ngai kei vai hat sung",
+   "Vah pathen hinna mun sem pen",
+   "Molzamvel a thangvah ka",
+   "Vai thu lhah ding"
+  ],
+  [
+   "Hat le sem itna hi le khat",
+   "Itna kei sem ding hi thei lhagao",
+   "Chungnung mi sung nung eiho khat",
+   "Hoi in sem lhah hung"
+  ],
+  [
+   "Kipa deng kei kom in thei",
+   "Gam amin hoi vang nang lhagao",
+   "Gam lam pan khovel hoi",
+   "Hat ding nang Jesu dam khat in amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 147",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vai pa tai chang pakai khovel",
+  "Eiho hallelujah pakai lam nang",
+  "Thei Jesu thei kom kei",
+  "Tai chang hinna hoi Jesu khat"
+ ],
+ "chorusAfterEachVerse": true
+}

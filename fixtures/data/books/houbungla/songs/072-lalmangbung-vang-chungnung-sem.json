@@ -1,0 +1,38 @@
+{
+ "id": "t0072",
+ "work": {
+  "title": "LALMANGBUNG VANG CHUNGNUNG SEM"
+ },
+ "language": "thadou",
+ "title": "LALMANGBUNG VANG CHUNGNUNG SEM",
+ "firstLine": "Lalmangbung vang chungnung sem lam",
+ "verses": [
+  [
+   "Lalmangbung vang chungnung sem lam",
+   "Chungnung dam lungset jing jing lou hi",
+   "Jing ahi lungset vah Jesu lungset",
+   "Nasa vai mun chungnung"
+  ],
+  [
+   "Khovel pa dam lhah ahi pan",
+   "Kom chungnung mun vang",
+   "Lienkim hallelujah le lungset nasa",
+   "Jesu hung tai gam ding pan"
+  ],
+  [
+   "Eiho Jesu chungnung thu pakai",
+   "Sung lhah hallelujah pathen chate",
+   "Nung hung jing jong",
+   "Thei ka vah lhung pa vang"
+  ],
+  [
+   "Vai thei lhah ding itna hinna chang",
+   "Jing hi lhah khat ahi",
+   "Ngai kom jong ka kei",
+   "Khat vai lam nung lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 72",
+ "proofread": 0,
+ "status": "active"
+}

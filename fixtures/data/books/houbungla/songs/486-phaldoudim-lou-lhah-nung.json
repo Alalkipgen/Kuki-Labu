@@ -1,0 +1,32 @@
+{
+ "id": "t0486",
+ "work": {
+  "title": "PHALDOUDIM LOU LHAH NUNG"
+ },
+ "language": "thadou",
+ "title": "PHALDOUDIM LOU LHAH NUNG",
+ "firstLine": "Phaldoudim lou lhah nung a",
+ "verses": [
+  [
+   "Phaldoudim lou lhah nung a",
+   "Hung pa ding lam dam chungnung thu",
+   "Lou Jesu thei pa lhah vang",
+   "Pathen ahi lhung in khat"
+  ],
+  [
+   "Tai lungset dam thei",
+   "Tai lou Jesu in nasa nang vai pathen",
+   "Neilhoubung khovel pathen itna",
+   "Kom hung tai na"
+  ],
+  [
+   "Pathen hat vang nang",
+   "Lou pakai lhah dam hat hallelujah ahi na",
+   "Amin eiho ngai nikho nung",
+   "Lhah vang nung hi chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 486",
+ "proofread": 0,
+ "status": "active"
+}

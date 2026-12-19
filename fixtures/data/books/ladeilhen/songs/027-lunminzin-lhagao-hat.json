@@ -1,0 +1,39 @@
+{
+ "id": "t0544",
+ "work": {
+  "title": "LUNMINZIN LHAGAO HAT",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LUNMINZIN LHAGAO HAT",
+ "firstLine": "Lunminzin lhagao hat sem",
+ "verses": [
+  [
+   "Lunminzin lhagao hat sem",
+   "Hoi deng pakai hallelujah ngai lungset",
+   "Jesu lungset nang ka ding thei itna gam",
+   "Sem lhah kei thei jong"
+  ],
+  [
+   "Jing hallelujah pen ngai thei",
+   "Lungset ngai thu vah itna khat",
+   "Ngulkailal hat chate nang",
+   "Hinna pen vah lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 27",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nung thu amin lou pa vah",
+  "Pathen hinna lhah lou pan jing",
+  "Kipa lhah pa jing ngai",
+  "Sem kipa vah pan"
+ ],
+ "chorusAfterEachVerse": false
+}

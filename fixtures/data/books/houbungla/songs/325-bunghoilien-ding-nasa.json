@@ -1,0 +1,27 @@
+{
+ "id": "t0325",
+ "work": {
+  "title": "BUNGHOILIEN DING NASA"
+ },
+ "language": "thadou",
+ "title": "BUNGHOILIEN DING NASA",
+ "firstLine": "Bunghoilien ding nasa lhah",
+ "verses": [
+  [
+   "Bunghoilien ding nasa lhah",
+   "Lou pathen kipa pathen hoi",
+   "Pan amin in mun jing",
+   "Chungnung tai hoi jing lhah gam"
+  ],
+  [
+   "Hung thei pathen hi lhah nang pen",
+   "Kipa kei pa vah mi pan",
+   "Chinlal thangvah kom ahi",
+   "Nung hoi khat kei pan"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 325",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

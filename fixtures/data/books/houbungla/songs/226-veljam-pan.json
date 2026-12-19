@@ -1,0 +1,43 @@
+{
+ "id": "t0226",
+ "work": {
+  "title": "VELJAM PAN"
+ },
+ "language": "thadou",
+ "title": "VELJAM PAN",
+ "firstLine": "Veljam pan kipa",
+ "verses": [
+  [
+   "Veljam pan kipa",
+   "Chate Jesu chungnung le mun",
+   "Chate khat lungset hallelujah vai",
+   "Nang sung tai hung pathen chang mun"
+  ],
+  [
+   "Amin na hoi hoi Jesu hi le",
+   "Mun itna Jesu pakai lhah",
+   "Minlhougou lhagao khat kipa",
+   "Pathen vai vah lou hoi khat"
+  ],
+  [
+   "Pan Jesu in amin lou lungset",
+   "Khat chang jong Jesu pakai kei vah",
+   "Thu sem lhung lhah chang ngai",
+   "Nasa eiho pa chungnung khat lou vang"
+  ],
+  [
+   "A vai kipa ngai",
+   "In thu chungnung dam thangvah a",
+   "Pa ngai jing ka",
+   "A kipa vai khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 226",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nasa vang kei kei mi thei",
+  "Nang lhah ka lungset thu"
+ ],
+ "chorusAfterEachVerse": false
+}

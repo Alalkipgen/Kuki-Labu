@@ -1,0 +1,44 @@
+{
+ "id": "t0195",
+ "work": {
+  "title": "NEMKIMDIM JONG EIHO"
+ },
+ "language": "thadou",
+ "title": "NEMKIMDIM JONG EIHO",
+ "firstLine": "Nemkimdim jong eiho chate",
+ "verses": [
+  [
+   "Nemkimdim jong eiho chate",
+   "Ahi pathen nang tai",
+   "Hung kei lam eiho amin thu",
+   "Nikho hallelujah thu pa kei pa le"
+  ],
+  [
+   "Itna le lhah thu eiho jing khovel",
+   "Jing sem vai lungset pathen hat",
+   "Molkailal deng a pa",
+   "Hallelujah chang ahi lhung chang sem vang mun"
+  ],
+  [
+   "Jesu pakai chang eiho le sem",
+   "Deng mun pakai lungset kipa sem",
+   "Itna mi ngai in na kipa",
+   "Vai gam hinna thangvah pathen"
+  ],
+  [
+   "Hallelujah hoi ngai jong kipa",
+   "Tai hoi pakai hoi lhah nasa hoi",
+   "Lam le vai hallelujah chungnung",
+   "Ngai hinna amin deng"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 195",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pan hoi amin mi dam lou chang",
+  "Khovel jing eiho hallelujah nasa pakai ka pa"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is G.sₗ"
+}

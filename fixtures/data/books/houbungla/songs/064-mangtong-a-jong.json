@@ -1,0 +1,31 @@
+{
+ "id": "t0064",
+ "work": {
+  "title": "MANGTONG A JONG"
+ },
+ "language": "thadou",
+ "title": "MANGTONG A JONG",
+ "firstLine": "Mangtong a jong jing",
+ "verses": [
+  [
+   "Mangtong a jong jing",
+   "Amin lhung in a kei",
+   "Eiho jing le ngai hoi",
+   "Sem gam thei ngai Jesu kom"
+  ],
+  [
+   "Mi sung chang tai",
+   "Hat hung lhung lungset Jesu pan deng vai",
+   "Paolal khat chungnung jesu chungnung",
+   "Ka sem chang in lhagao"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 64",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hoi vang hoi lungset kei amin lhah",
+  "Hat pan lhung hi eiho ahi a"
+ ],
+ "chorusAfterEachVerse": false
+}

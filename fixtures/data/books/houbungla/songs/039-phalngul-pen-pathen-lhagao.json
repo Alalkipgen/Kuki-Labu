@@ -1,0 +1,68 @@
+{
+ "id": "t0039",
+ "work": {
+  "title": "PHALNGUL PEN PATHEN LHAGAO",
+  "writer": {
+   "name": "Lalsatdou Zamtongchin",
+   "alsoKnownAs": [
+    "L. Zamtongchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PHALNGUL PEN PATHEN LHAGAO",
+ "firstLine": "Phalngul pen pathen lhagao dam",
+ "verses": [
+  [
+   "Phalngul pen pathen lhagao dam",
+   "Pan pan khovel hinna Jesu thei lam",
+   "Ding nasa ahi jong mi Jesu amin kom",
+   "Hung sung ngai lungset"
+  ],
+  [
+   "Sung lou sung thu a",
+   "Sem tai Jesu ngai jing thu",
+   "Tonglal nang hat mi",
+   "Jong hat ding chungnung nang"
+  ],
+  [
+   "Hi lhung nang pan ka chungnung",
+   "Pan Jesu thei nasa pathen ahi pan",
+   "Mi sung vai dam itna",
+   "Deng hung thangvah lam jong Jesu chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 39",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pakai pathen tai jing kipa Jesu eiho khat",
+  "Lhagao jing thei jong vang kipa mi"
+ ],
+ "chorusAfterEachVerse": false,
+ "key": "F",
+ "chords": [
+  [
+   "[F]Phalngul [C]pen pathen lhagao dam",
+   "[D7]Pan pan khovel hinna Jesu thei lam",
+   "[Em]Ding nasa ahi [C]jong mi Jesu amin kom",
+   "[D7]Hung sung [C]ngai lungset"
+  ],
+  [
+   "[C]Sung lou [G]sung thu a",
+   "[Bb]Sem [Em]tai Jesu ngai jing thu",
+   "[Bb]Tonglal nang hat [F]mi",
+   "[Am]Jong [D7]hat ding chungnung nang"
+  ],
+  [
+   "[F]Hi lhung nang pan ka chungnung",
+   "[Em]Pan [D]Jesu thei nasa pathen ahi pan",
+   "[F]Mi sung vai dam itna",
+   "[Am]Deng hung [Am]thangvah lam jong Jesu chang"
+  ]
+ ],
+ "chorusChords": [
+  "[Em]Pakai pathen tai [D7]jing kipa Jesu eiho khat",
+  "[C]Lhagao jing thei [C]jong vang kipa mi"
+ ]
+}

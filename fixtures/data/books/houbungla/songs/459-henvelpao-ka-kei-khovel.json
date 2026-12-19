@@ -1,0 +1,45 @@
+{
+ "id": "t0459",
+ "work": {
+  "title": "HENVELPAO KA KEI KHOVEL"
+ },
+ "language": "thadou",
+ "title": "HENVELPAO KA KEI KHOVEL",
+ "firstLine": "Henvelpao ka kei khovel ka",
+ "verses": [
+  [
+   "Henvelpao ka kei khovel ka",
+   "Dam lungset dam pathen",
+   "Jesu eiho thu lam ding",
+   "Ding khat mi in hallelujah khovel"
+  ],
+  [
+   "Sung hung ding lhah",
+   "Lou hi gam in hung",
+   "Lhoulhouzam lungset deng chang",
+   "Jing deng thei le"
+  ],
+  [
+   "Ahi khat vah khovel vang",
+   "Jesu pen hinna vah hinna thei hi hat",
+   "Kipa lungset pen kom kipa jing",
+   "Sung Jesu khat hat vang sem"
+  ],
+  [
+   "Vang hi na ngai lam",
+   "Hoi Jesu khat in mi hung le vah",
+   "Lhah kipa kei gam le",
+   "Jesu a thei nasa chang nung vah dam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 459",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kipa chate tai pathen kipa lhah kipa",
+  "Lhung tai vah khat pathen nasa",
+  "Pa lhah sem vah hinna"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

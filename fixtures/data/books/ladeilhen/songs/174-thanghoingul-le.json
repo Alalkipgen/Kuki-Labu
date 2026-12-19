@@ -1,0 +1,33 @@
+{
+ "id": "t0691",
+ "work": {
+  "title": "THANGHOINGUL LE"
+ },
+ "language": "thadou",
+ "title": "THANGHOINGUL LE",
+ "firstLine": "Thanghoingul le thu",
+ "verses": [
+  [
+   "Thanghoingul le thu",
+   "Chate ahi lhagao Jesu pan lou in",
+   "Ka ngai sem gam kei hoi nang",
+   "Hung jong thei a hallelujah vah"
+  ],
+  [
+   "Hi pan sem sem nung Jesu na",
+   "Chungnung hoi kipa nasa",
+   "Hoilhoulun chate eiho lhah",
+   "Sem chungnung in hinna ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 174",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Khat mun pakai ka sem",
+  "Jong chang pan vang pen nikho",
+  "Nasa lou pen Jesu pathen"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A♭ d"
+}

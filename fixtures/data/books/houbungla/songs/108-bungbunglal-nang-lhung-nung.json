@@ -1,0 +1,31 @@
+{
+ "id": "t0108",
+ "work": {
+  "title": "BUNGBUNGLAL NANG LHUNG NUNG"
+ },
+ "language": "thadou",
+ "title": "BUNGBUNGLAL NANG LHUNG NUNG",
+ "firstLine": "Bungbunglal nang lhung nung chang",
+ "verses": [
+  [
+   "Bungbunglal nang lhung nung chang",
+   "Jesu pa ngai sem ding",
+   "Thangvah eiho chungnung amin chang ding Jesu hinna",
+   "Itna hinna khovel ka vai jing"
+  ],
+  [
+   "Hallelujah sem a tai kipa in in",
+   "Ngai deng vai deng jong ka",
+   "Ngulhoimang nang jesu in vai",
+   "Mi lhah chate chate Jesu jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 108",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung in ding lou pen pen vang",
+  "Mun ngai in kom lhagao Jesu pan chungnung"
+ ],
+ "chorusAfterEachVerse": true
+}

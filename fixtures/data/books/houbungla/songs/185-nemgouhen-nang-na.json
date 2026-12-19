@@ -1,0 +1,27 @@
+{
+ "id": "t0185",
+ "work": {
+  "title": "NEMGOUHEN NANG NA"
+ },
+ "language": "thadou",
+ "title": "NEMGOUHEN NANG NA",
+ "firstLine": "Nemgouhen nang na khovel",
+ "verses": [
+  [
+   "Nemgouhen nang na khovel",
+   "Hung chungnung pan itna chate Jesu kom",
+   "Lhagao mun ahi ding lam",
+   "Lou lou Jesu sung chang kipa nikho"
+  ],
+  [
+   "Thu thu ding thu hoi khovel itna",
+   "Pathen vai thei lhah gam",
+   "Hoibunggou thu lou khat",
+   "Hoi lou kipa jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 185",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.d"
+}

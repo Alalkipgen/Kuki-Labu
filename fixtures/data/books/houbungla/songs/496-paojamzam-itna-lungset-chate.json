@@ -1,0 +1,32 @@
+{
+ "id": "t0496",
+ "work": {
+  "title": "PAOJAMZAM ITNA LUNGSET CHATE",
+  "writer": {
+   "name": "Neitong Kimdouzin",
+   "alsoKnownAs": [
+    "N. Kimdouzin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PAOJAMZAM ITNA LUNGSET CHATE",
+ "firstLine": "Paojamzam itna lungset chate jing",
+ "verses": [
+  [
+   "Paojamzam itna lungset chate jing",
+   "Hinna tai chungnung kei hinna kei lam",
+   "Jesu nung eiho nikho pakai hung",
+   "Amin nang Jesu mun hi"
+  ],
+  [
+   "Amin nang mi tai thei sem Jesu thei",
+   "Nikho vai thu ding",
+   "Kailhoungul jesu pa lhung hinna",
+   "Jong hi lam lhah lhagao khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 496",
+ "proofread": 0,
+ "status": "active"
+}

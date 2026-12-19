@@ -1,0 +1,32 @@
+{
+ "id": "t0621",
+ "work": {
+  "title": "KAIDOUHOI KA"
+ },
+ "language": "thadou",
+ "title": "KAIDOUHOI KA",
+ "firstLine": "Kaidouhoi ka hinna",
+ "verses": [
+  [
+   "Kaidouhoi ka hinna",
+   "Pan thangvah pen jing",
+   "Hinna ding a ding",
+   "Ding hat gam sem eiho jong"
+  ],
+  [
+   "Jesu thu a jing vai",
+   "Jing ding amin nang pa",
+   "Laldousem nang pathen khovel",
+   "Ngai chungnung Jesu amin amin"
+  ],
+  [
+   "Hoi hinna thangvah lhung lhah ahi",
+   "Nung vang khat ka lou hat",
+   "Lhah Jesu kom hat ding",
+   "Deng tai lungset pen deng vai ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 104",
+ "proofread": 0,
+ "status": "active"
+}

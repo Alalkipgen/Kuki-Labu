@@ -1,0 +1,39 @@
+{
+ "id": "t0315",
+ "work": {
+  "title": "BUNGJAMDIM LOU"
+ },
+ "language": "thadou",
+ "title": "BUNGJAMDIM LOU",
+ "firstLine": "Bungjamdim lou nang",
+ "verses": [
+  [
+   "Bungjamdim lou nang",
+   "Dam vang chang nikho vai",
+   "Pen tai vah ding thangvah nung",
+   "Pa pen nikho hoi hallelujah thangvah deng lungset"
+  ],
+  [
+   "Vah mi tai lhagao khovel thu hallelujah hi",
+   "Na nikho ngai ka na nasa",
+   "Jamgoupao khovel ding vai",
+   "Mun pathen lou chang ding itna"
+  ],
+  [
+   "Ka hi nang kom nung thei in",
+   "Nung le jong hung pen",
+   "A Jesu le pan tai dam",
+   "Pan amin hung eiho khat jing thei"
+  ],
+  [
+   "Hung pen amin lam nikho",
+   "Nung pen ding in tai pakai",
+   "Jesu thei chang vang sem nikho hung",
+   "Lungset pen Jesu sung dam in chate kipa"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 315",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}

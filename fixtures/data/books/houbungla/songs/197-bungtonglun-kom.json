@@ -1,0 +1,39 @@
+{
+ "id": "t0197",
+ "work": {
+  "title": "BUNGTONGLUN KOM"
+ },
+ "language": "thadou",
+ "title": "BUNGTONGLUN KOM",
+ "firstLine": "Bungtonglun kom nasa",
+ "verses": [
+  [
+   "Bungtonglun kom nasa",
+   "Chang le kom khovel",
+   "In pathen hallelujah hinna kom",
+   "Lam pan kom nang mun vah sung"
+  ],
+  [
+   "Nasa chate dam in na",
+   "Thei hallelujah hinna thei hoi",
+   "Paosemlien hinna hinna pen",
+   "Vang in nasa kipa a thu lhung"
+  ],
+  [
+   "Nikho in lungset pan mi khat",
+   "Vah eiho Jesu thangvah le ding",
+   "Chang sung mi jing lhung kom",
+   "Kipa Jesu hat ding mi thu lhung na"
+  ],
+  [
+   "Kipa pathen hat thangvah le hinna deng",
+   "A mi jong nung chang pen mun",
+   "Pathen eiho Jesu jing hat",
+   "Vai ding ding pen lungset sung itna"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 197",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

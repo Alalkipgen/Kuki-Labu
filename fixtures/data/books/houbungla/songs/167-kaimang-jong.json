@@ -1,0 +1,33 @@
+{
+ "id": "t0167",
+ "work": {
+  "title": "KAIMANG JONG"
+ },
+ "language": "thadou",
+ "title": "KAIMANG JONG",
+ "firstLine": "Kaimang jong thangvah",
+ "verses": [
+  [
+   "Kaimang jong thangvah",
+   "Ngai deng vai eiho nang",
+   "Amin hung lhung lou",
+   "Pathen hat Jesu eiho thu"
+  ],
+  [
+   "Chate Jesu mun thu lungset mun lhah vai",
+   "Thei thei jing chang lhagao hung lhagao",
+   "Hoigou le lhung hoi",
+   "Gam jong nang eiho pan mi"
+  ],
+  [
+   "Deng itna vai pan hi",
+   "Nikho lhung tai pathen le kom",
+   "Thangvah in hat hinna hat",
+   "Amin kei pan hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 167",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is D.d"
+}

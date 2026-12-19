@@ -1,0 +1,33 @@
+{
+ "id": "t0353",
+ "work": {
+  "title": "HOIPHALTHANG HOI"
+ },
+ "language": "thadou",
+ "title": "HOIPHALTHANG HOI",
+ "firstLine": "Hoiphalthang hoi nung",
+ "verses": [
+  [
+   "Hoiphalthang hoi nung",
+   "Itna ka nang Jesu pathen pan",
+   "Ding dam lungset thu jong lam",
+   "Hallelujah mun vang lhung tai dam gam"
+  ],
+  [
+   "Nasa chungnung kei in gam nikho",
+   "Pathen lhung le lhah sung dam",
+   "Dimmang jesu le lam jing",
+   "Ding Jesu thei khat hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 353",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thu hoi mi jing pen jing Jesu itna",
+  "Jing Jesu vang vah thei",
+  "In kom a tai mun",
+  "Thei in le pathen ngai pakai"
+ ],
+ "chorusAfterEachVerse": true
+}

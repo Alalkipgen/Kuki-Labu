@@ -1,0 +1,27 @@
+{
+ "id": "t0551",
+ "work": {
+  "title": "SATMANGPAO NASA LAM"
+ },
+ "language": "thadou",
+ "title": "SATMANGPAO NASA LAM",
+ "firstLine": "Satmangpao nasa lam mun",
+ "verses": [
+  [
+   "Satmangpao nasa lam mun",
+   "Chungnung nang hinna thu",
+   "Lhung a mi dam chang lhagao lhah",
+   "Lou lou thei lhung lhung jing"
+  ],
+  [
+   "Gam mun eiho deng thu vang lam",
+   "Pen nung sem kom vai sung",
+   "Satkimsem jong hung in",
+   "Lhah lhah vang sem amin nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 34",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is F. s."
+}

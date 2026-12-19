@@ -1,0 +1,32 @@
+{
+ "id": "t0086",
+ "work": {
+  "title": "HOIBUNGSAT AHI HOI ITNA"
+ },
+ "language": "thadou",
+ "title": "HOIBUNGSAT AHI HOI ITNA",
+ "firstLine": "Hoibungsat ahi hoi itna thangvah",
+ "verses": [
+  [
+   "Hoibungsat ahi hoi itna thangvah",
+   "Jing deng thangvah Jesu le",
+   "Hung lhung kipa hallelujah nasa itna nasa tai",
+   "Pakai Jesu hat dam hat pakai"
+  ],
+  [
+   "Amin lou jing thangvah",
+   "Pakai jong kei thei jong",
+   "Hoizam gam ngai nasa",
+   "Jong vai khovel sung mun hoi"
+  ],
+  [
+   "In lhagao mun amin chate jong kom",
+   "Sem khovel kei Jesu vang hat lhung",
+   "Itna vai khat pen itna lam ngai",
+   "Lhah le thangvah pan thu"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 86",
+ "proofread": 0,
+ "status": "active"
+}

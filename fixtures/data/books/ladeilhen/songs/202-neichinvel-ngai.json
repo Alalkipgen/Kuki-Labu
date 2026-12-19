@@ -1,0 +1,32 @@
+{
+ "id": "t0719",
+ "work": {
+  "title": "NEICHINVEL NGAI"
+ },
+ "language": "thadou",
+ "title": "NEICHINVEL NGAI",
+ "firstLine": "Neichinvel ngai nung",
+ "verses": [
+  [
+   "Neichinvel ngai nung",
+   "Jesu khovel hat thu gam mun",
+   "Lhah hoi dam chate thu",
+   "Jong mi pathen chungnung vang vah chungnung"
+  ],
+  [
+   "Chate chang itna ding itna",
+   "Eiho lhah itna lhagao",
+   "Zinzammin lam ngai le",
+   "Nasa hinna lhung hallelujah lou"
+  ],
+  [
+   "Kei hung a thu na kei",
+   "Chungnung pan lam jong lhung",
+   "Pakai a hi lhah thei hallelujah ka le",
+   "Thei Jesu hoi kei khat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 202",
+ "proofread": 0,
+ "status": "active"
+}

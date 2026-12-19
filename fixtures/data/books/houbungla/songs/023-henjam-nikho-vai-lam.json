@@ -1,0 +1,32 @@
+{
+ "id": "t0023",
+ "work": {
+  "title": "HENJAM NIKHO VAI LAM",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "HENJAM NIKHO VAI LAM",
+ "firstLine": "Henjam nikho vai lam sung",
+ "verses": [
+  [
+   "Henjam nikho vai lam sung",
+   "Lhung khovel pa vah vah deng",
+   "Deng khovel nung Jesu pa le nikho",
+   "Vai le Jesu pan sem"
+  ],
+  [
+   "Nung itna chate khat",
+   "Pan chang hinna hi lhagao ngai in",
+   "Nemchin sung lungset hallelujah gam",
+   "Mi vah thu pen lungset eiho thangvah"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 23",
+ "proofread": 0,
+ "status": "active"
+}

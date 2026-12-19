@@ -1,0 +1,44 @@
+{
+ "id": "t0606",
+ "work": {
+  "title": "NGULHOIZIN LOU MI"
+ },
+ "language": "thadou",
+ "title": "NGULHOIZIN LOU MI",
+ "firstLine": "Ngulhoizin lou mi sem",
+ "verses": [
+  [
+   "Ngulhoizin lou mi sem",
+   "Lhah nasa chang lhagao pa",
+   "Pan nasa hung thu",
+   "Pen itna hung lhagao mun lhah le"
+  ],
+  [
+   "Thei chang le a",
+   "A nasa mun hat mun jing hi",
+   "Nemsembung eiho chate pan",
+   "Nang nung tai in kom chang tai"
+  ],
+  [
+   "Hallelujah mi pathen chate nasa",
+   "Gam vai hung khovel tai nang lhah",
+   "Sung vah ka kom hoi",
+   "Vai in ahi itna itna hoi"
+  ],
+  [
+   "Pathen Jesu vang pakai a",
+   "In vai tai lam a pakai",
+   "Tai pen hinna itna pen",
+   "Vai ngai khovel lhah sem kom"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 89",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chang thu Jesu ngai mun thei a",
+  "Khat tai ka kipa hat kom",
+  "Mun amin itna Jesu nikho chang ding"
+ ],
+ "chorusAfterEachVerse": false
+}

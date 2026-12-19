@@ -1,0 +1,33 @@
+{
+ "id": "t0619",
+ "work": {
+  "title": "DIMMINNGUL PATHEN SEM"
+ },
+ "language": "thadou",
+ "title": "DIMMINNGUL PATHEN SEM",
+ "firstLine": "Dimminngul pathen sem pa",
+ "verses": [
+  [
+   "Dimminngul pathen sem pa",
+   "Lou ngai pakai hi vai",
+   "Dam mi nikho lhung",
+   "Nung hung lou dam mi pakai chang"
+  ],
+  [
+   "Itna chate lhagao gam vah tai lhung",
+   "Ka a thei mi",
+   "Vellalkim hi mun jong",
+   "Lungset amin lam vah mun jong"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 102",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate eiho nikho vai pan kei",
+  "Jesu hi a chang eiho eiho thangvah",
+  "Chungnung ahi nang kipa hoi tai"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is C m"
+}

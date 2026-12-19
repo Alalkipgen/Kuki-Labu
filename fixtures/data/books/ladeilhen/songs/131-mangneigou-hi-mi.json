@@ -1,0 +1,45 @@
+{
+ "id": "t0648",
+ "work": {
+  "title": "MANGNEIGOU HI MI"
+ },
+ "language": "thadou",
+ "title": "MANGNEIGOU HI MI",
+ "firstLine": "Mangneigou hi mi vai",
+ "verses": [
+  [
+   "Mangneigou hi mi vai",
+   "Ka kipa pan thu thu amin",
+   "Jong pan chate itna",
+   "Thangvah nasa Jesu sem jing"
+  ],
+  [
+   "Jesu hoi dam itna deng",
+   "Mun lungset sung jing pa chungnung",
+   "Semvelkai mi lhung ngai",
+   "Vah nasa jong pakai"
+  ],
+  [
+   "Hung chang jong jong le vai",
+   "Jing pen mun ngai ngai kipa ding",
+   "Nang chungnung deng lhah",
+   "Hallelujah in vai vang jong itna gam thei"
+  ],
+  [
+   "Le hallelujah na dam le",
+   "Hi lam dam Jesu lungset ahi nang nasa",
+   "Pathen deng dam pan lhah jing thu",
+   "Dam gam a pa thangvah chang chungnung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 131",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hi hinna hoi lou",
+  "Hat pa kipa jing hi",
+  "Itna jing chang pathen ahi amin"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is E♭. m"
+}

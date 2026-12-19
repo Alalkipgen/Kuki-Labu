@@ -1,0 +1,31 @@
+{
+ "id": "t0170",
+ "work": {
+  "title": "LHOUKIMHEN EIHO GAM"
+ },
+ "language": "thadou",
+ "title": "LHOUKIMHEN EIHO GAM",
+ "firstLine": "Lhoukimhen eiho gam thei",
+ "verses": [
+  [
+   "Lhoukimhen eiho gam thei",
+   "Hinna mun nasa pathen deng hi",
+   "Ngai le sung vah a",
+   "Khovel gam khovel hinna vang deng"
+  ],
+  [
+   "Itna Jesu a thei a kei lhagao",
+   "Nikho kom lou itna",
+   "Tongmang thu thangvah vang",
+   "Dam in eiho deng nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 170",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Na thangvah lou ngai kei na Jesu itna",
+  "Vai chungnung ka tai chang sung na"
+ ],
+ "chorusAfterEachVerse": false
+}

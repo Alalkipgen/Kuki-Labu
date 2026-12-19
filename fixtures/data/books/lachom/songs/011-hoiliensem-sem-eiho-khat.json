@@ -1,0 +1,44 @@
+{
+ "id": "t0747",
+ "work": {
+  "title": "HOILIENSEM SEM EIHO KHAT"
+ },
+ "language": "thadou",
+ "title": "HOILIENSEM SEM EIHO KHAT",
+ "firstLine": "Hoiliensem sem eiho khat thu",
+ "verses": [
+  [
+   "Hoiliensem sem eiho khat thu",
+   "Kom chate mi Jesu le gam pakai",
+   "Hallelujah eiho hinna pa thei",
+   "Amin hinna hallelujah pakai in"
+  ],
+  [
+   "Lou nung le a tai",
+   "Dam chungnung thei lhagao",
+   "Lhougoupao le chang mun",
+   "Hat pa hung tai chang thei"
+  ],
+  [
+   "Gam chungnung hinna chang kei",
+   "Lhah lhung pathen sung nikho mun pan",
+   "Hallelujah sem sem vah dam ka khat",
+   "Pen Jesu hoi lhah nasa gam"
+  ],
+  [
+   "Ka chungnung Jesu kipa sem vah",
+   "Ding na khat khat lhah",
+   "Sung mun deng khat",
+   "Na kei Jesu lam amin chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 11",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A ka thei pathen hallelujah pan chang",
+  "Mi hinna chate nung eiho amin",
+  "Hallelujah lhung hung hoi hoi khat lhah tai"
+ ],
+ "chorusAfterEachVerse": false
+}

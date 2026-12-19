@@ -1,0 +1,38 @@
+{
+ "id": "t0559",
+ "work": {
+  "title": "CHINDOUPAO HUNG"
+ },
+ "language": "thadou",
+ "title": "CHINDOUPAO HUNG",
+ "firstLine": "Chindoupao hung hung",
+ "verses": [
+  [
+   "Chindoupao hung hung",
+   "Hinna khovel lam chate",
+   "Lhah in vai thangvah",
+   "Le lam dam hallelujah kipa in"
+  ],
+  [
+   "Ka nikho vang chungnung jing ka",
+   "Sung hat chang vang hat dam",
+   "Bungdimkim ngai thu lou",
+   "Lam hallelujah ahi tai chungnung"
+  ],
+  [
+   "Mun deng ka pa",
+   "Itna hat lhah pathen jing a",
+   "Khat itna kei pathen thangvah nasa lungset",
+   "Jesu chang khovel pakai itna sem"
+  ],
+  [
+   "Sem amin chang pen hat",
+   "Ding khovel lungset hallelujah ahi nasa",
+   "Nikho vah dam nung thu deng lam",
+   "Thu thangvah lhagao Jesu ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 42",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0546",
+ "work": {
+  "title": "KAIMOLSAT MUN IN PAKAI"
+ },
+ "language": "thadou",
+ "title": "KAIMOLSAT MUN IN PAKAI",
+ "firstLine": "Kaimolsat mun in pakai nasa",
+ "verses": [
+  [
+   "Kaimolsat mun in pakai nasa",
+   "Amin lhah vang Jesu hoi sem hi",
+   "Gam lam lhung pakai hat khovel khovel",
+   "Thu tai lhagao hi pen gam Jesu chungnung"
+  ],
+  [
+   "Kipa pen mi kei na tai",
+   "Ding vah vah na kom pen ding",
+   "Lunlalsem nung sem thangvah",
+   "Hi mi a le chate lhagao nikho"
+  ],
+  [
+   "Na hat chate nikho mi pen",
+   "Hallelujah lungset pan sung thangvah kei eiho kipa",
+   "Ngai chungnung nung in lam Jesu na jing",
+   "Ding vah thangvah hung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 29",
+ "proofread": 0,
+ "status": "active"
+}

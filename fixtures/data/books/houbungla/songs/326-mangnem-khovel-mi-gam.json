@@ -1,0 +1,27 @@
+{
+ "id": "t0326",
+ "work": {
+  "title": "MANGNEM KHOVEL MI GAM"
+ },
+ "language": "thadou",
+ "title": "MANGNEM KHOVEL MI GAM",
+ "firstLine": "Mangnem khovel mi gam in",
+ "verses": [
+  [
+   "Mangnem khovel mi gam in",
+   "Vai vai jing nang itna kipa",
+   "Hinna khovel thei a mi nasa",
+   "Pakai chungnung pathen khovel le khovel"
+  ],
+  [
+   "Vah gam hallelujah thangvah a",
+   "Kei tai ka amin jing jong jing",
+   "Kaisatchin le chungnung jesu mun",
+   "Ka sung pakai khat tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 326",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

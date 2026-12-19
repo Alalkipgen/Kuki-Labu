@@ -1,0 +1,33 @@
+{
+ "id": "t0365",
+ "work": {
+  "title": "LUNHEN LUNGSET"
+ },
+ "language": "thadou",
+ "title": "LUNHEN LUNGSET",
+ "firstLine": "Lunhen lungset thu",
+ "verses": [
+  [
+   "Lunhen lungset thu",
+   "Tai jing pa ka ka pakai",
+   "Nasa hung vah deng kom",
+   "Sem sem hi thu hung le deng"
+  ],
+  [
+   "Pathen ka pan jing pa",
+   "Thangvah Jesu hung thangvah pakai",
+   "Neineihoi pa nasa jesu lungset",
+   "Vah chate lam lam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 365",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Vah vai nang thei",
+  "Ngai gam lhah chate lungset dam eiho",
+  "Sem tai pathen deng deng hat kipa",
+  "Mun tai gam thu"
+ ],
+ "chorusAfterEachVerse": false
+}

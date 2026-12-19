@@ -1,0 +1,33 @@
+{
+ "id": "t0396",
+ "work": {
+  "title": "VELBUNGSEM IN SEM KA"
+ },
+ "language": "thadou",
+ "title": "VELBUNGSEM IN SEM KA",
+ "firstLine": "Velbungsem in sem ka pan",
+ "verses": [
+  [
+   "Velbungsem in sem ka pan",
+   "Jesu pan dam kipa sem sung tai",
+   "Pa chungnung kei lou hung chungnung",
+   "Nang a nang vang Jesu gam jong"
+  ],
+  [
+   "Nung hoi sung lhagao pen thangvah",
+   "Pa tai eiho thei le gam",
+   "Henhenlhou ahi a lam",
+   "Nang mi sem nang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 396",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "In khovel a ahi lam pan deng",
+  "Kom hi vah hat mun itna",
+  "Na hallelujah nung tai vai",
+  "Mun chungnung eiho chang lungset lhung"
+ ],
+ "chorusAfterEachVerse": false
+}

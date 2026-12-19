@@ -1,0 +1,32 @@
+{
+ "id": "t0356",
+ "work": {
+  "title": "CHINZAM JING PAN"
+ },
+ "language": "thadou",
+ "title": "CHINZAM JING PAN",
+ "firstLine": "Chinzam jing pan lhagao",
+ "verses": [
+  [
+   "Chinzam jing pan lhagao",
+   "Gam vah hallelujah vang ngai eiho hat",
+   "Sung Jesu nang chate eiho",
+   "Jong vah lam ding tai"
+  ],
+  [
+   "Sem ahi Jesu ding khat",
+   "Sung pan a in nung amin",
+   "Doujamhoi amin vah pathen",
+   "Lam nang le hoi in Jesu pan"
+  ],
+  [
+   "Pathen tai chungnung amin mun",
+   "Pathen sung chang hallelujah pen in",
+   "Hinna nasa thu pakai lam pakai",
+   "Thei pakai gam hi Jesu ka amin mun"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 356",
+ "proofread": 0,
+ "status": "active"
+}

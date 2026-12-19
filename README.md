@@ -31,10 +31,12 @@ Website and [privacy policy](https://alalkipgen.github.io/Kuki-Labu/privacy.html
 <https://alalkipgen.github.io/Kuki-Labu/> (from `site/`, published by
 the *Website* workflow).
 
-**Test APKs** (for checking changes on a phone): Actions → *Test APK* →
-the latest run → Artifacts (kept 7 days). Each push to `main` builds one,
-and *Run workflow* builds any branch. They are signed with a separate
-test key and carry every book in `data/` (rights still unsettled — for
+**Test APKs** (for checking changes on a phone): each push to `main`
+builds one (Actions → *Test APK* → *Run workflow* builds any branch) and
+pushes it to the private
+[Kuki-Labu-Test-Builds](https://github.com/Alalkipgen/Kuki-Labu-Test-Builds)
+repository, branch `latest`. They are signed with a separate test key
+and carry every book of the real hymn data (rights still unsettled — for
 checking only, not for sharing). A test install and a release install
 cannot update each other — uninstall first when switching (see
 [docs/DECISIONS.md](docs/DECISIONS.md) D-50, D-51).
@@ -46,20 +48,28 @@ JDK 17 and the Android SDK; the Gradle wrapper does the rest.
 ./gradlew lint test assembleDebug
 ```
 
+Without the private hymn data, everything builds and tests against
+`fixtures/` — a synthetic corpus with the real books' shape. With access
+to the data, clone it once into `private-data/` (gitignored):
+
+```
+git clone https://github.com/Alalkipgen/Kuki-Labu-Data.git private-data
+```
+
 Data tools are Python 3 with no dependencies:
 
 ```
 python3 tool/validate_data.py           # corpus checks (CI gate)
-python3 tool/pack_data.py               # data/ → build/hymns-pack.json (dev pack)
+python3 tool/pack_data.py               # corpus → build/hymns-pack.json (dev pack)
 python3 tool/test_release_rule.py       # release rule on a mixed fixture
+python3 tool/make_fixture.py            # rewrite the synthetic fixtures/
 python3 tool/ocr_import.py --book <id>  # OCR text → draft songs
 ```
 
 ## Hymn data
-Hymn texts live in [`data/`](data/) as one JSON file per hymn, so
-anyone can fix a typo with a pull request — see
-[docs/DATA.md](docs/DATA.md) for the format and the contribution
-rules. Data enters only from the owner's own transcription, project
+Hymn texts live in the private Kuki-Labu-Data repository as one JSON
+file per hymn — see [docs/DATA.md](docs/DATA.md) for the format, where
+the data lives and the contribution rules. Data enters only from the owner's own transcription, project
 contributions with a rights grant, or verified public-domain
 sources — never extracted from another app.
 

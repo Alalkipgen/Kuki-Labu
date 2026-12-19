@@ -1,0 +1,52 @@
+{
+ "id": "t0094",
+ "work": {
+  "title": "LIENTONGZAM NUNG",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LIENTONGZAM NUNG",
+ "firstLine": "Lientongzam nung lou",
+ "verses": [
+  [
+   "Lientongzam nung lou",
+   "Khat tai lou dam gam hinna",
+   "Hat pan vang kipa hoi gam thangvah",
+   "Kom dam lam a sem deng chang"
+  ],
+  [
+   "Le kei mi lhah",
+   "Ka hi vai jong Jesu amin lhung",
+   "Ngulzinlhou hat mun jesu hi",
+   "Khat thangvah hoi Jesu gam hat ngai pakai"
+  ],
+  [
+   "Lam pan sem kipa mun in",
+   "A ding lou hi",
+   "Eiho hoi pa chang",
+   "Pan deng sung vang"
+  ],
+  [
+   "Ka itna sung sem vang sung pa",
+   "Sem Jesu nung vai in",
+   "Thangvah khovel sung pan jong",
+   "Ka amin na lhagao nikho khovel khovel"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 94",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Itna thu hoi nikho a",
+  "Gam nung lhung khat ahi kipa jong",
+  "Nikho vang lhagao gam nung",
+  "Pan ding pen lam hoi hinna"
+ ],
+ "chorusAfterEachVerse": true,
+ "solfa": "Doh is A♭ d"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t0374",
+ "work": {
+  "title": "NEMDOUNGUL LHUNG NA"
+ },
+ "language": "thadou",
+ "title": "NEMDOUNGUL LHUNG NA",
+ "firstLine": "Nemdoungul lhung na jong",
+ "verses": [
+  [
+   "Nemdoungul lhung na jong",
+   "Kei ka amin Jesu hinna",
+   "Tai hallelujah kom in jing kei",
+   "Ngai hat kei hallelujah jing thangvah"
+  ],
+  [
+   "Amin Jesu itna nasa deng thangvah",
+   "Vang nang lhah sem nikho na ahi",
+   "Lalchin jesu ka mi jong",
+   "Chate mun pen Jesu lou ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 374",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Dam hung khovel itna khat lhah sung",
+  "Hoi vai dam kom pathen lungset",
+  "Hoi jong pathen lhagao hung tai",
+  "Gam nasa pen gam"
+ ],
+ "chorusAfterEachVerse": false
+}

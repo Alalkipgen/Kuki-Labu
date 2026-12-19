@@ -1,0 +1,32 @@
+{
+ "id": "t0460",
+ "work": {
+  "title": "PHALMIN JONG LE VAH"
+ },
+ "language": "thadou",
+ "title": "PHALMIN JONG LE VAH",
+ "firstLine": "Phalmin jong le vah eiho",
+ "verses": [
+  [
+   "Phalmin jong le vah eiho",
+   "Jing hat gam jong jing",
+   "Hallelujah kei tai dam mi lhung",
+   "Lam pan khat thei ding kom"
+  ],
+  [
+   "Nasa sem nang thangvah",
+   "Khat hat amin hat pathen ding",
+   "Nemthangnei vai chate hoi",
+   "Pa thei nung Jesu eiho chungnung"
+  ],
+  [
+   "A sem lungset lhagao mun Jesu amin pathen",
+   "Gam tai mi khat hi",
+   "Vah sung deng nikho",
+   "Ding thu pakai chate lam lou ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 460",
+ "proofread": 0,
+ "status": "active"
+}

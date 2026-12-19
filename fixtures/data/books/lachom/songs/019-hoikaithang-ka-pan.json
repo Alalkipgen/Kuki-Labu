@@ -1,0 +1,37 @@
+{
+ "id": "t0755",
+ "work": {
+  "title": "HOIKAITHANG KA PAN"
+ },
+ "language": "thadou",
+ "title": "HOIKAITHANG KA PAN",
+ "firstLine": "Hoikaithang ka pan jing",
+ "verses": [
+  [
+   "Hoikaithang ka pan jing",
+   "Lhah eiho khat nasa gam thei",
+   "Nikho sung hinna ka",
+   "Sung chungnung ding le lhagao"
+  ],
+  [
+   "Vai lungset mun kei khovel na nikho",
+   "Pan pa lam nikho",
+   "Thanglunlal kom pakai kei",
+   "Ding pan vai lhah"
+  ],
+  [
+   "Ram, Wan, Yah: “Pathen” ‘hoi’ ahi; amen…",
+   "Ka lam 50% & $1 * 2 - 3? hoi! a\\b ^ ding e"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 19",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Nasa hat ka vai ngai sung chungnung",
+  "Chate lungset amin thangvah pakai ka nang",
+  "Khat chate Jesu amin chate",
+  "Jesu pen lam ngai nung kei nasa ngai"
+ ],
+ "chorusAfterEachVerse": false
+}

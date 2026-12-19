@@ -1,5 +1,36 @@
 # Data guide — hymn JSON
 
+## Where the data lives
+The hymn texts are private (docs/DECISIONS.md): their rights are not
+settled, so they are not published in the public app repository.
+
+| Repository | Visibility | Holds |
+|---|---|---|
+| `Alalkipgen/Kuki-Labu` | public | the app, the tools, `fixtures/` (synthetic corpus) |
+| `Alalkipgen/Kuki-Labu-Data` | private | `data/` (this guide's layout) and `test-data/golden-search.tsv` |
+| `Alalkipgen/Kuki-Labu-Test-Builds` | private | the newest test APK (branch `latest`) |
+
+Every tool and the Gradle build read a **data root** — a directory with
+`data/` and `test-data/golden-search.tsv` — found by
+`tool/data_root.py` (Gradle mirrors it):
+
+1. `--data-root PATH` or the `KUKI_DATA_ROOT` environment variable;
+2. `private-data/` in the app repository: a clone of Kuki-Labu-Data
+   (gitignored — `git clone https://github.com/Alalkipgen/Kuki-Labu-Data.git private-data`);
+3. `fixtures/`: the synthetic corpus written by `tool/make_fixture.py` —
+   the real books' ids, titles, hymn counts and song ids with made-up
+   verses, and a golden-search set that matches it. Its manifest says
+   `"fixture": true`.
+
+Pull requests, forks and `ci.yml` build and test on the fixture, so no
+secret is needed and no hymn text reaches a public log or artifact.
+The workflows that need the real hymns check out Kuki-Labu-Data with
+a read-only deploy key (secret `DATA_DEPLOY_KEY`): `test-apk.yml` and
+`release.yml`. Gradle refuses the fixture for a test APK or a
+versioned release, and `tool/pack_data.py --require-real` does the
+same for packs that leave CI. Kuki-Labu-Data's own workflow validates
+the real corpus on every push.
+
 ## Layout
 ```
 data/
@@ -53,8 +84,12 @@ hymn keeps its ID with `"status": "withdrawn"`.
    carries 8–10 hymns and includes a photo of the printed page(s) as
    evidence.
 2. Edit/add the song files (one hymn = one small diff) and the
-   book.json entries.
-3. Run `python3 tool/validate_data.py` — it must pass.
+   book.json entries, in a pull request to Kuki-Labu-Data (private:
+   the owner adds contributors as collaborators).
+3. Run `python3 tool/validate_data.py` (from the app repository, with
+   the data in `private-data/` or `KUKI_DATA_ROOT` set) — it must pass.
+   It also refuses characters the bundled fonts do not keep (Latin,
+   common punctuation, and `FONT_EXTRA`: ♭ ₗ for sol-fa).
 4. The PR states which printed edition and pages you checked against,
    and includes this line: **"I have the right to contribute these
    texts and I grant Kuki-Labu free distribution of them."** A PR

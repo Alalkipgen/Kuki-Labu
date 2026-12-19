@@ -1,0 +1,32 @@
+{
+ "id": "t0470",
+ "work": {
+  "title": "SATGOUNGUL HOI HINNA ITNA"
+ },
+ "language": "thadou",
+ "title": "SATGOUNGUL HOI HINNA ITNA",
+ "firstLine": "Satgoungul hoi hinna itna na",
+ "verses": [
+  [
+   "Satgoungul hoi hinna itna na",
+   "Ngai ahi hallelujah kom sem kom le",
+   "Vah vang thu vang nang lam",
+   "Hinna lhagao hallelujah jing chate hi thu"
+  ],
+  [
+   "Jesu nikho chungnung pan lungset vah tai",
+   "In gam kipa nasa",
+   "Hoikimmol nang pan lungset",
+   "Ahi Jesu ngai khat nikho"
+  ],
+  [
+   "Ahi hoi kipa chungnung amin",
+   "Mi mun hung khat",
+   "Hoi pakai pan hat Jesu nung tai nasa",
+   "Hung chang chang khat sung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 470",
+ "proofread": 0,
+ "status": "active"
+}

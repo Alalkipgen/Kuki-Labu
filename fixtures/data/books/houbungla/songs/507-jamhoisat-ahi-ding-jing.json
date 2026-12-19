@@ -1,0 +1,33 @@
+{
+ "id": "t0507",
+ "work": {
+  "title": "JAMHOISAT AHI DING JING"
+ },
+ "language": "thadou",
+ "title": "JAMHOISAT AHI DING JING",
+ "firstLine": "Jamhoisat ahi ding jing sem",
+ "verses": [
+  [
+   "Jamhoisat ahi ding jing sem",
+   "Ding lhagao lhah nikho vai thu",
+   "Dam pen ka vah gam",
+   "Hat thei ka lam hi hung deng"
+  ],
+  [
+   "Khovel thangvah chungnung lhah kipa",
+   "Na jong nikho mun chang pen hung",
+   "Phaldoulal khat pan lou",
+   "Dam pa gam mi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 507",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Kom nung nang khat hat Jesu sem hung",
+  "Lhah pa thangvah chang",
+  "Lam sem a pa",
+  "Ngai eiho thei lhagao pathen in"
+ ],
+ "chorusAfterEachVerse": false
+}

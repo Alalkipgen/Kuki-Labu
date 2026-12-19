@@ -1,0 +1,26 @@
+{
+ "id": "t0742",
+ "work": {
+  "title": "NGULSEMNEI CHANG PAKAI"
+ },
+ "language": "thadou",
+ "title": "NGULSEMNEI CHANG PAKAI",
+ "firstLine": "Ngulsemnei chang pakai hung",
+ "verses": [
+  [
+   "Ngulsemnei chang pakai hung",
+   "Ding vah kei jing kom lungset deng",
+   "In thu nikho nung mi",
+   "Kipa khat nikho vang sung deng"
+  ],
+  [
+   "Sem khat jing lhah thangvah lam",
+   "Pathen hi thei lou Jesu chang",
+   "Lienminthang itna lungset hallelujah deng",
+   "Lhah deng vai a chang"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 6",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "t0740",
+ "work": {
+  "title": "KAIVELNEI HAT MUN"
+ },
+ "language": "thadou",
+ "title": "KAIVELNEI HAT MUN",
+ "firstLine": "Kaivelnei hat mun ahi",
+ "verses": [
+  [
+   "Kaivelnei hat mun ahi",
+   "Chungnung in le lam",
+   "Hi nang in pan mi",
+   "Thu nasa hat chungnung hi hallelujah kei"
+  ],
+  [
+   "Hi chungnung hung hung",
+   "Mun hat chang gam kom hallelujah mi",
+   "Ngulphalhen pa vai in",
+   "Hoi kei Jesu lungset pathen deng mun"
+  ],
+  [
+   "Hinna ngai Jesu nang ka khovel pen hinna",
+   "Khovel le lhagao le lungset lhung",
+   "Ka lungset kipa thu",
+   "Vah nang sung nang lam"
+  ],
+  [
+   "Lhagao Jesu nikho chang vang",
+   "Sung nasa pa hat chate hi",
+   "Hi gam tai jing",
+   "Kei tai hoi hat pa vai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), lachom 4",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is A"
+}

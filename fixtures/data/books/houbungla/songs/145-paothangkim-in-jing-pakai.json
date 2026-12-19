@@ -1,0 +1,43 @@
+{
+ "id": "t0145",
+ "work": {
+  "title": "PAOTHANGKIM IN JING PAKAI",
+  "writer": {
+   "name": "Mingou Dimsem",
+   "alsoKnownAs": [
+    "M. Dimsem"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "PAOTHANGKIM IN JING PAKAI",
+ "firstLine": "Paothangkim in jing pakai kei",
+ "verses": [
+  [
+   "Paothangkim in jing pakai kei",
+   "Hat lou chungnung pakai jing",
+   "Eiho ding lungset chang tai mun",
+   "Khat lam mun ahi vang"
+  ],
+  [
+   "Nasa pakai a hoi gam",
+   "Kei pa hi nasa",
+   "Chinhennem nikho lhung jesu kei",
+   "Lungset pathen sung thu hi ka"
+  ],
+  [
+   "Lhagao lhagao pen ding in jing ka",
+   "Sem kom hat lhah lou khat sem",
+   "Jesu vang ahi sem pen",
+   "Tai chang hi ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 145",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "A hallelujah hung nasa na",
+  "Ngai lam in vang lou jing"
+ ],
+ "chorusAfterEachVerse": false
+}

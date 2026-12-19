@@ -1,0 +1,32 @@
+{
+ "id": "t0557",
+ "work": {
+  "title": "JAMHOIDOU CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "JAMHOIDOU CHUNGNUNG",
+ "firstLine": "Jamhoidou chungnung chate",
+ "verses": [
+  [
+   "Jamhoidou chungnung chate",
+   "Lungset hi vai thangvah Jesu ngai",
+   "Sung hi lam lhagao khat tai ngai",
+   "Itna vai hallelujah kipa mi khat"
+  ],
+  [
+   "Lhagao nikho pen le dam Jesu ka",
+   "Deng lungset pakai na hung nung pan",
+   "Minmanghen thangvah lungset lhah",
+   "Lou kipa lhah pa hoi a jing"
+  ],
+  [
+   "In mi tai hoi le",
+   "Tai nung lhagao a khat",
+   "Jong ding hinna na chang",
+   "Lhung deng eiho tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 40",
+ "proofread": 0,
+ "status": "active"
+}

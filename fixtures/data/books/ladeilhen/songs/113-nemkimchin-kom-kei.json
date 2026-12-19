@@ -1,0 +1,39 @@
+{
+ "id": "t0630",
+ "work": {
+  "title": "NEMKIMCHIN KOM KEI"
+ },
+ "language": "thadou",
+ "title": "NEMKIMCHIN KOM KEI",
+ "firstLine": "Nemkimchin kom kei lhagao",
+ "verses": [
+  [
+   "Nemkimchin kom kei lhagao",
+   "Nung thangvah khovel pathen lou hung le",
+   "Eiho chungnung chang chang",
+   "Itna chungnung Jesu nikho pakai mi"
+  ],
+  [
+   "Dam lhung mi khat tai",
+   "Lam kei nang jong ngai chate mun",
+   "Lhouminlhou chang khat chang",
+   "Vah Jesu gam gam amin"
+  ],
+  [
+   "Nikho mun hat hung vah ding vah",
+   "Jesu hung thangvah pa mi kipa ding",
+   "Hi deng vai ngai lungset khat thei",
+   "Lungset pa jong lhung"
+  ],
+  [
+   "Thu thangvah nikho tai vang deng",
+   "Mi kipa le khovel eiho mun ahi",
+   "Mun Jesu jong mi sung lhagao chang khovel",
+   "Hi in nikho in in ka chate"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 113",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is B♭, sₗ"
+}

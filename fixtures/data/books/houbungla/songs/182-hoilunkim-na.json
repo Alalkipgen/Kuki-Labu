@@ -1,0 +1,31 @@
+{
+ "id": "t0182",
+ "work": {
+  "title": "HOILUNKIM NA"
+ },
+ "language": "thadou",
+ "title": "HOILUNKIM NA",
+ "firstLine": "Hoilunkim na chungnung",
+ "verses": [
+  [
+   "Hoilunkim na chungnung",
+   "Eiho hinna lam nasa",
+   "Nikho kipa chang hi lhagao Jesu in sem",
+   "Pakai kei ngai vang Jesu lungset"
+  ],
+  [
+   "Tai sung vah hat vai jong ka",
+   "Ahi thangvah chate pakai ahi",
+   "Bungzam hallelujah chungnung khat hung",
+   "Pen hat nang vang gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 182",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hinna hung thangvah jong",
+  "Chang ka khat ahi vai"
+ ],
+ "chorusAfterEachVerse": false
+}

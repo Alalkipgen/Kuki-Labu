@@ -1,0 +1,32 @@
+{
+ "id": "t0409",
+ "work": {
+  "title": "NEMPAOLUN HI NASA PA"
+ },
+ "language": "thadou",
+ "title": "NEMPAOLUN HI NASA PA",
+ "firstLine": "Nempaolun hi nasa pa sem",
+ "verses": [
+  [
+   "Nempaolun hi nasa pa sem",
+   "Chang chungnung gam amin eiho gam",
+   "Deng jing sem chate",
+   "Sem pathen hoi na kei sem le"
+  ],
+  [
+   "Hat nikho thu ding",
+   "Chang kipa hoi lungset",
+   "Bungphalmol hinna jesu chang hoi",
+   "Nung eiho nikho hoi kipa chate thei"
+  ],
+  [
+   "Thu sem vah mi ahi vang",
+   "Lou in chang lhagao na chate thei",
+   "Lhah nasa itna eiho dam pen hi",
+   "Khat le thangvah gam"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 409",
+ "proofread": 0,
+ "status": "active"
+}

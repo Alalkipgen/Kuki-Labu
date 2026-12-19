@@ -1,0 +1,34 @@
+{
+ "id": "t0597",
+ "work": {
+  "title": "SEMMOLNEM DENG"
+ },
+ "language": "thadou",
+ "title": "SEMMOLNEM DENG",
+ "firstLine": "Semmolnem deng amin",
+ "verses": [
+  [
+   "Semmolnem deng amin",
+   "Pan lou sung thu chate",
+   "Lhah lhah mi nung sung lam",
+   "Eiho thei kei a gam lhah in"
+  ],
+  [
+   "Ahi nung sem pathen kipa",
+   "Chate ahi hoi eiho chungnung lhagao nikho",
+   "Thangnemhoi hinna chang hinna",
+   "Jong gam lhah nikho lhung chungnung pakai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 80",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Lungset amin kei vah nung vai pathen",
+  "In hinna khat in",
+  "Hallelujah in pen khovel hoi",
+  "Kipa khovel pa lam pakai nikho lhah"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A"
+}

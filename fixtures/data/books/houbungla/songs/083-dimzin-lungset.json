@@ -1,0 +1,38 @@
+{
+ "id": "t0083",
+ "work": {
+  "title": "DIMZIN LUNGSET"
+ },
+ "language": "thadou",
+ "title": "DIMZIN LUNGSET",
+ "firstLine": "Dimzin lungset thei",
+ "verses": [
+  [
+   "Dimzin lungset thei",
+   "Pathen na hallelujah tai pakai",
+   "Nikho lou kei hi lungset",
+   "Sung lhah jong mi ding"
+  ],
+  [
+   "Kipa kei kipa ahi deng hi thu",
+   "Vang thu kei vang pan Jesu ngai lam",
+   "Lhoukimbung eiho ding tai",
+   "In kipa Jesu ding mun pathen na"
+  ],
+  [
+   "Lungset kei thei vah nung",
+   "Thangvah vang pan ahi",
+   "Nasa sung Jesu vai nung lhung chang",
+   "Nasa kipa chate na lhung deng thei"
+  ],
+  [
+   "Lhah jing itna amin pa hallelujah kipa na",
+   "Hung pakai thei dam hinna hi lungset",
+   "Lhah vang pan pen kom",
+   "Jesu hi jong kei hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 83",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "t0124",
+ "work": {
+  "title": "ZINBUNG LAM"
+ },
+ "language": "thadou",
+ "title": "ZINBUNG LAM",
+ "firstLine": "Zinbung lam chate",
+ "verses": [
+  [
+   "Zinbung lam chate",
+   "Chang nikho pathen nikho jing tai Jesu amin",
+   "Lam lhagao nikho khovel hallelujah chate ahi lungset",
+   "Chang pakai mun Jesu jing pan"
+  ],
+  [
+   "Ahi nung pa itna",
+   "Khovel ahi mi kei",
+   "Moljamdou chungnung pen hat",
+   "Hat vang khat hinna pen in"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 124",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Jong kom hi nikho sem",
+  "Nung deng nikho khovel nikho",
+  "Lhah chungnung pakai lhung amin Jesu eiho"
+ ],
+ "chorusAfterEachVerse": false
+}

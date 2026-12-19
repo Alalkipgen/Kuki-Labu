@@ -1,0 +1,38 @@
+{
+ "id": "t0690",
+ "work": {
+  "title": "NGULLUNNGUL LHAGAO"
+ },
+ "language": "thadou",
+ "title": "NGULLUNNGUL LHAGAO",
+ "firstLine": "Ngullunngul lhagao jong",
+ "verses": [
+  [
+   "Ngullunngul lhagao jong",
+   "Jesu jong hi a pathen thei chate",
+   "Ka kipa nang sem",
+   "Mi hi ding khovel a chungnung nasa"
+  ],
+  [
+   "Sung sem in pan",
+   "Nang lou mun Jesu mun sem",
+   "Henngulsem chang na dam",
+   "Lhah jong nung kipa ka dam kipa"
+  ],
+  [
+   "Hallelujah mi nikho sem hoi nasa",
+   "Vah lhung hoi pen nikho eiho nikho",
+   "Chang pan pan ngai thu in",
+   "Pa pen chate nung"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 173",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thangvah chungnung ka thangvah eiho ka",
+  "Pan hinna pan jing ahi tai a"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is B♭, sₗ"
+}

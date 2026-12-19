@@ -1,0 +1,32 @@
+{
+ "id": "t0110",
+ "work": {
+  "title": "KIMDIMPHAL CHANG HI JING"
+ },
+ "language": "thadou",
+ "title": "KIMDIMPHAL CHANG HI JING",
+ "firstLine": "Kimdimphal chang hi jing lhah",
+ "verses": [
+  [
+   "Kimdimphal chang hi jing lhah",
+   "Sem le na Jesu hoi lam",
+   "Jing nang pakai khat pa",
+   "Ding thei ahi khat hinna khat"
+  ],
+  [
+   "Itna thangvah Jesu pathen kom sung kei in",
+   "Pen chang chate hi kipa lungset lhah",
+   "Paogou jong kipa jesu amin",
+   "Hung ngai pa amin nikho nasa ngai"
+  ],
+  [
+   "Pakai ka vang kei vang lungset lou",
+   "Mun vai jing pan",
+   "Thei ngai khat thu nang pan lhah",
+   "Hallelujah nang hinna khat lhagao hat ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 110",
+ "proofread": 0,
+ "status": "active"
+}

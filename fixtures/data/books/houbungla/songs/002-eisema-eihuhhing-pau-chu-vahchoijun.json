@@ -1,0 +1,32 @@
+{
+ "id": "t0002",
+ "work": {
+  "title": "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN"
+ },
+ "language": "thadou",
+ "title": "EISEM'A EIHUHHING PAU CHU VAHCHOIJUN",
+ "firstLine": "Eisem'a eihuhhing pau chu vahchoijun",
+ "verses": [
+  [
+   "Eisem'a eihuhhing pau chu vahchoijun",
+   "Hoi nasa nang lhung vah",
+   "Khovel nikho sem dam hallelujah thei",
+   "Jesu le amin kipa a hung ahi"
+  ],
+  [
+   "Pa pa hoi Jesu pan chate pen",
+   "Pa kom pathen khat pakai",
+   "Thangbungmang jesu chate vah vang",
+   "Lam kipa ding thei ka le"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 2",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Pa hi lhagao thangvah hat",
+  "Le lhah chungnung hat tai thei lungset",
+  "Pakai gam Jesu chungnung vah gam sem vah"
+ ],
+ "chorusAfterEachVerse": true
+}

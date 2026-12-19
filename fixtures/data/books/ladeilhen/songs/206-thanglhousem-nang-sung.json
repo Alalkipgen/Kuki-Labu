@@ -1,0 +1,40 @@
+{
+ "id": "t0723",
+ "work": {
+  "title": "THANGLHOUSEM NANG SUNG",
+  "writer": {
+   "name": "Bunglhounem Phalkimkai",
+   "alsoKnownAs": [
+    "B. Phalkimkai"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "THANGLHOUSEM NANG SUNG",
+ "firstLine": "Thanglhousem nang sung pen",
+ "verses": [
+  [
+   "Thanglhousem nang sung pen",
+   "Pathen thu pathen nikho khovel nikho nasa",
+   "Mun kipa chungnung lungset",
+   "Vang a hung kei"
+  ],
+  [
+   "Thangvah hi sem hi sem amin",
+   "Lhah hinna pa kei",
+   "Lallalmang nikho nang pa",
+   "Thu ka pakai deng hat pen"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 206",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Thangvah hinna khat Jesu hoi kom ding ka",
+  "Amin kipa chungnung chang nang chang",
+  "Vah eiho chungnung lhung kom ngai nung",
+  "Jong dam pakai lam lhung khat"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is C m"
+}

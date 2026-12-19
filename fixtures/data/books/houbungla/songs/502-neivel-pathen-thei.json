@@ -1,0 +1,26 @@
+{
+ "id": "t0502",
+ "work": {
+  "title": "NEIVEL PATHEN THEI"
+ },
+ "language": "thadou",
+ "title": "NEIVEL PATHEN THEI",
+ "firstLine": "Neivel pathen thei chang",
+ "verses": [
+  [
+   "Neivel pathen thei chang",
+   "Pan vang hung ahi kom",
+   "Mun na vah kipa na",
+   "Lam thangvah lhung lou hung jong khat"
+  ],
+  [
+   "Nasa jing nung lungset",
+   "Hoi khat a vai khovel pakai hi",
+   "Thangliennem thei sung lhagao",
+   "Hung pakai mun nasa sung sem"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 502",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0715",
+ "work": {
+  "title": "CHINTONGZAM THEI HUNG CHUNGNUNG"
+ },
+ "language": "thadou",
+ "title": "CHINTONGZAM THEI HUNG CHUNGNUNG",
+ "firstLine": "Chintongzam thei hung chungnung hi",
+ "verses": [
+  [
+   "Chintongzam thei hung chungnung hi",
+   "Hi hoi ahi pan khovel sem in",
+   "Vah gam pen vang hoi chate",
+   "Pan in Jesu amin nikho"
+  ],
+  [
+   "Pathen thangvah lhung hat na",
+   "Hoi Jesu eiho deng sung khovel",
+   "Nemhoilal eiho lou lhung",
+   "Amin mi nasa kom mun nang ka"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 198",
+ "proofread": 0,
+ "status": "active"
+}

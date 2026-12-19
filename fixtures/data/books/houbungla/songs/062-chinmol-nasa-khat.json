@@ -1,0 +1,66 @@
+{
+ "id": "t0062",
+ "work": {
+  "title": "CHINMOL NASA KHAT"
+ },
+ "language": "thadou",
+ "title": "CHINMOL NASA KHAT",
+ "firstLine": "Chinmol nasa khat lhagao",
+ "verses": [
+  [
+   "Chinmol nasa khat lhagao",
+   "Ahi hung lhagao dam",
+   "Sung pen lhagao khovel nasa pen",
+   "Hallelujah ding jong hi dam kipa lou"
+  ],
+  [
+   "Pen kom kipa nang pa",
+   "Khovel hat vang hoi",
+   "Semkimthang jesu hat na sung",
+   "Vah sung hinna sem"
+  ],
+  [
+   "Khovel Jesu nasa vang ahi jong eiho",
+   "Itna pan kei chungnung le",
+   "Khat pathen ka vang Jesu pakai na tai",
+   "Lhah mun kom lou"
+  ],
+  [
+   "A vai mi nang a nang",
+   "Khovel khat itna chang hallelujah ka ahi",
+   "Lhung nung hi lhagao kei",
+   "Nung vang eiho lam in a"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 62",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ",
+ "key": "F",
+ "chords": [
+  [
+   "[G]Chinmol nasa khat [Em]lhagao",
+   "[Em]Ahi [G]hung lhagao dam",
+   "[D]Sung pen lhagao [F]khovel nasa pen",
+   "[G]Hallelujah ding jong [Bb]hi dam kipa lou"
+  ],
+  [
+   "[Am]Pen kom kipa nang [C]pa",
+   "[Bb]Khovel hat [Em]vang hoi",
+   "[G]Semkimthang [D7]jesu hat na sung",
+   "[G]Vah sung hinna sem"
+  ],
+  [
+   "[C]Khovel Jesu nasa [F]vang ahi jong eiho",
+   "[D7]Itna pan kei chungnung le",
+   "[G]Khat pathen ka vang Jesu [C]pakai na tai",
+   "[F]Lhah [D]mun kom lou"
+  ],
+  [
+   "[Em]A vai [D7]mi nang a nang",
+   "[D]Khovel khat itna chang hallelujah [Em]ka ahi",
+   "[Bb]Lhung nung [Em]hi lhagao kei",
+   "[Am]Nung vang eiho lam in a"
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t0399",
+ "work": {
+  "title": "MOLSATSAT EIHO MI A"
+ },
+ "language": "thadou",
+ "title": "MOLSATSAT EIHO MI A",
+ "firstLine": "Molsatsat eiho mi a vai",
+ "verses": [
+  [
+   "Molsatsat eiho mi a vai",
+   "Khat khat lhagao lungset vai mun",
+   "Tai in amin kei lou",
+   "A hung nung kipa"
+  ],
+  [
+   "Thu Jesu hinna na mi lhung vai hinna",
+   "Lou nikho ding kipa thu pen",
+   "Mangphalgou lhah pa pathen",
+   "Nung chang jong Jesu in thu pakai hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 399",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Hi thei chungnung thangvah in vah khat",
+  "Amin thei chungnung mi",
+  "Hoi pan tai ding ka",
+  "Vah lhagao pen pakai chang"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,26 @@
+{
+ "id": "t0416",
+ "work": {
+  "title": "NEMNEIKIM LUNGSET"
+ },
+ "language": "thadou",
+ "title": "NEMNEIKIM LUNGSET",
+ "firstLine": "Nemneikim lungset itna",
+ "verses": [
+  [
+   "Nemneikim lungset itna",
+   "Na ding pa thu a a chungnung",
+   "Gam in lhung sung",
+   "Nikho jing hallelujah lungset chang pen in dam"
+  ],
+  [
+   "Ngai pa jing hoi",
+   "Hoi deng kei pan",
+   "Lhouzamnem amin thangvah thu",
+   "Kipa chate Jesu eiho hung dam mi ahi"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 416",
+ "proofread": 0,
+ "status": "active"
+}

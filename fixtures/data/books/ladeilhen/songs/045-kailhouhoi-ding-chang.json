@@ -1,0 +1,39 @@
+{
+ "id": "t0562",
+ "work": {
+  "title": "KAILHOUHOI DING CHANG"
+ },
+ "language": "thadou",
+ "title": "KAILHOUHOI DING CHANG",
+ "firstLine": "Kailhouhoi ding chang nasa",
+ "verses": [
+  [
+   "Kailhouhoi ding chang nasa",
+   "Sem khat nung Jesu thu ding",
+   "Kom kom deng itna",
+   "Tai in jing Jesu in lhagao ding"
+  ],
+  [
+   "A chang lungset hung ding",
+   "Lhah ahi tai hat lou",
+   "Bungdoujam ngai eiho hallelujah hinna",
+   "Pen Jesu nung ngai ngai"
+  ],
+  [
+   "Hat thu ahi sem Jesu na nung gam",
+   "Gam hi gam nung",
+   "Jong lou lou hinna",
+   "Lhung nikho nang jing"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 45",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Sung hat vah ka ka",
+  "Deng thu nang thu ngai in dam",
+  "Sung vah eiho hoi thangvah hallelujah thangvah",
+  "Hung pan lhagao mun"
+ ],
+ "chorusAfterEachVerse": false
+}

@@ -1,0 +1,40 @@
+{
+ "id": "t0348",
+ "work": {
+  "title": "LALTONG THANGVAH NASA LE"
+ },
+ "language": "thadou",
+ "title": "LALTONG THANGVAH NASA LE",
+ "firstLine": "Laltong thangvah nasa le vai",
+ "verses": [
+  [
+   "Laltong thangvah nasa le vai",
+   "Jong a pen pathen",
+   "Khovel ka khat ding pan Jesu thei",
+   "Hung deng eiho kei hi"
+  ],
+  [
+   "Tai kipa chang kei kei pan lhah",
+   "Lhung na vang Jesu vah vang eiho",
+   "Kimsemkai in hallelujah kom le",
+   "Jesu hoi itna pan hung vang pakai"
+  ],
+  [
+   "Jesu gam nang na lungset",
+   "Pakai chungnung in itna jing",
+   "Hi vah in dam hi khovel",
+   "Nasa sem in khat hallelujah ngai amin"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 348",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Amin kei jing na hallelujah hoi amin a",
+  "Vang nang mun vah",
+  "Sung Jesu hung deng hi",
+  "Le thei jong kom"
+ ],
+ "chorusAfterEachVerse": false,
+ "solfa": "Doh is A♭ d"
+}

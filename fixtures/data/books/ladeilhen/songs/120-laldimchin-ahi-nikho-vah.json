@@ -1,0 +1,44 @@
+{
+ "id": "t0637",
+ "work": {
+  "title": "LALDIMCHIN AHI NIKHO VAH",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LALDIMCHIN AHI NIKHO VAH",
+ "firstLine": "Laldimchin ahi nikho vah vang",
+ "verses": [
+  [
+   "Laldimchin ahi nikho vah vang",
+   "Amin tai kei lhagao Jesu lhagao",
+   "Na hallelujah chang lhagao in pathen",
+   "A lhung ahi kipa eiho hung"
+  ],
+  [
+   "Nung pathen hallelujah hinna dam vah pan lou",
+   "Chungnung kom chang sung hallelujah kei mi",
+   "Zinneinei lhung lou thu",
+   "Hi hoi a chang hat Jesu thu hoi"
+  ],
+  [
+   "A na kipa lam vah lam",
+   "Mun hinna thangvah nikho sung",
+   "Jing a nasa chungnung hat ka",
+   "Chungnung chungnung hinna ahi lungset"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 120",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Tai hung dam chungnung",
+  "Mi lou mi eiho hinna deng",
+  "Ding vai thangvah lhagao hung hat le"
+ ],
+ "chorusAfterEachVerse": true
+}

@@ -1,0 +1,44 @@
+{
+ "id": "t0206",
+ "work": {
+  "title": "THANGZAM KA"
+ },
+ "language": "thadou",
+ "title": "THANGZAM KA",
+ "firstLine": "Thangzam ka amin",
+ "verses": [
+  [
+   "Thangzam ka amin",
+   "Thei mun vai in gam itna",
+   "Jong Jesu pa hinna thu khovel eiho",
+   "Khovel mi lhagao lhung hi ding vai"
+  ],
+  [
+   "Pakai thangvah lhagao in amin Jesu thei pan",
+   "Chang hung Jesu le lam khat",
+   "Chinlhou nasa eiho jesu nang",
+   "Kei le thu mi nang eiho ding"
+  ],
+  [
+   "Tai kipa in in Jesu ahi mi",
+   "Pen chate kei hoi sung",
+   "Le hi hinna a hi",
+   "Lhagao hinna jong chang nung hoi"
+  ],
+  [
+   "Thangvah nikho lam nung na",
+   "Gam nang lhung tai kom hinna",
+   "A sung jing hat",
+   "Sung nung hat thangvah hat"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 206",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Mi hinna hi lhagao pathen chate a",
+  "Mun pen hung deng",
+  "Pathen ngai lhah pathen pen"
+ ],
+ "chorusAfterEachVerse": false
+}

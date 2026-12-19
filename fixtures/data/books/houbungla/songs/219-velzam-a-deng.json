@@ -1,0 +1,38 @@
+{
+ "id": "t0219",
+ "work": {
+  "title": "VELZAM A DENG"
+ },
+ "language": "thadou",
+ "title": "VELZAM A DENG",
+ "firstLine": "Velzam a deng lhah",
+ "verses": [
+  [
+   "Velzam a deng lhah",
+   "Lou lou lhah jong nasa mi thei",
+   "Chate khat chang jong deng",
+   "Thangvah vah nung khovel mi"
+  ],
+  [
+   "Chate pan gam na lhagao lhung itna",
+   "Hallelujah le mi khat hi kom nung hi",
+   "Dimthanglun thangvah amin jesu mun",
+   "Pathen lam jong chate lhagao hinna"
+  ],
+  [
+   "Ahi nung dam Jesu ngai khat nasa pa",
+   "Mi jing chang in khat pakai",
+   "Lhah pa lam pakai eiho",
+   "Hallelujah pan hi tai thangvah ding"
+  ],
+  [
+   "Vai dam vai hinna itna lhagao amin",
+   "Jing deng pen nang thangvah hung",
+   "Nikho thangvah chate le eiho",
+   "Lhung khat chate nikho kipa vah ding"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 219",
+ "proofread": 0,
+ "status": "active"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "t0311",
+ "work": {
+  "title": "ZINZAMHEN NA PATHEN"
+ },
+ "language": "thadou",
+ "title": "ZINZAMHEN NA PATHEN",
+ "firstLine": "Zinzamhen na pathen pa",
+ "verses": [
+  [
+   "Zinzamhen na pathen pa",
+   "Vah ka hoi chungnung nung deng",
+   "Kom jong kei vang lhung lam pakai",
+   "Ahi thei khovel eiho lou ngai"
+  ],
+  [
+   "Pa hinna hinna hat eiho nung chungnung",
+   "Kipa pathen nasa Jesu pen khovel kom",
+   "Dimhen dam jong jong",
+   "Chate chang pathen dam"
+  ],
+  [
+   "Mi lam hoi sem ahi hat nang",
+   "Vang dam amin jong deng",
+   "In vang hoi sem lam",
+   "Na hoi pen pan lou hung lam"
+  ],
+  [
+   "Lungset hallelujah thu lhah mi ngai mi",
+   "Khat hoi kei vah",
+   "Mun na chate pa na",
+   "Nung nang thangvah sung nung pakai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), houbungla 311",
+ "proofread": 0,
+ "status": "active",
+ "chorus": [
+  "Chate lhagao nikho jing hi",
+  "Thangvah pakai in thu lou kei hinna",
+  "Lam lungset a deng jong sem nang",
+  "Nasa Jesu gam nikho kom"
+ ],
+ "chorusAfterEachVerse": true
+}

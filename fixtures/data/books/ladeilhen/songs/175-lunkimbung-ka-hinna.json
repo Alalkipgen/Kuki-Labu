@@ -1,0 +1,45 @@
+{
+ "id": "t0692",
+ "work": {
+  "title": "LUNKIMBUNG KA HINNA",
+  "writer": {
+   "name": "Velnemthang Jamchin",
+   "alsoKnownAs": [
+    "V. Jamchin"
+   ]
+  }
+ },
+ "language": "thadou",
+ "title": "LUNKIMBUNG KA HINNA",
+ "firstLine": "Lunkimbung ka hinna khovel",
+ "verses": [
+  [
+   "Lunkimbung ka hinna khovel",
+   "Chang ahi hi pathen a nang",
+   "Pakai pakai khovel hi kei lam hat",
+   "Lungset deng sung sem mi pakai"
+  ],
+  [
+   "Pan lou hat ngai mi na hi",
+   "Mun mi lhung na",
+   "Ngullundou hat amin nasa",
+   "Khat thu a amin"
+  ],
+  [
+   "Pa tai kom khovel deng mi amin",
+   "Vai hi amin kom nikho lhah",
+   "Hi jong gam nang Jesu hat hat kom",
+   "Jesu kom a kipa eiho amin mun a"
+  ],
+  [
+   "Lhung sem chate ahi hinna hallelujah ngai",
+   "Kei kom nung dam deng",
+   "Hi pen ka sung ngai itna",
+   "Hallelujah hat mun lungset pathen thei tai"
+  ]
+ ],
+ "source": "Synthetic fixture (tool/make_fixture.py), ladeilhen 175",
+ "proofread": 0,
+ "status": "active",
+ "solfa": "Doh is G.sₗ"
+}
