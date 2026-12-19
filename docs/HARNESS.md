@@ -12,6 +12,7 @@ armed today, and the lessons that built it. Plan context: docs/PLAN.md
 | Unit (JVM) | Normalize, NumberJump, SearchRank tiers, Snippet, DidYouMean, SetlistOrder, SetlistRun, ShareText, golden search, DailyHymn coverage + fixed picks (D-33), updater release parsing — strict asset URLs and rate-limit messages (D-34), contrast floors for every theme preset and lyrics-page background (`ContrastTest`, D-57); the book bar's full, mixed and short names at large text and the short names themselves (`BarLabelsTest`, D-74); which move each change of screen makes — a slide to open and for Back, from a tab to the Library too, a fade for a tab tap and for one hymn to the next (`NavMotionTest`, D-87) | `app/src/test` | **Armed** — run-state coverage includes empty, one-item, first, middle, last, and missing-current cases; setlist writes are also covered against a real database by `SetlistTransactionsInstrumentedTest` (fault injection, D-31) |
 | Data validation | Corpus schema + integrity (see §3) | `tool/validate_data.py` | **Armed** — CI runs it on every push/PR, both modes exercised locally |
 | Release rule | Release packs keep settled books only; the pack inside a built APK is checked | `tool/test_release_rule.py` (mixed fixture) + `tool/check_release_pack.py` on the release variant pack (CI) and on the built APK (release.yml) | **Armed** (2026-12-12, D-27). The committed-pack freshness check is retired: the pack is no longer committed. Since D-32 the check also fails a `hymns-pack.meta.json` sidecar that does not describe its pack (fixture covers matching, APK and stale cases). |
+| Pack sealing | Apps carry the pack sealed (AES-256-GCM, per-channel key id); any changed byte, the wrong key or key id is refused; manifest signatures verify (D-171) | `tool/test_pack_seal.py` (CI) + `PackCipherTest` (JVM, committed PackSeal vector) + debug-APK check (CI) + `check_release_pack.py --key-env` (test-apk.yml, release.yml) | **Armed** (2026-12-19) |
 | Chord rule | Optional ChordPro chords must strip back to their exact lyric lines (same stanzas, lines and words), keys look like G, Bb or F#m; the reader draws chords over the right syllables and TalkBack reads only the lyrics (D-64) | `tool/test_chord_rule.py` (fixture, CI) + `validate_data.py` + `ChordProTest` (JVM) + `ReaderChordsTest` (instrumented) | **Armed** (2026-12-14) — no book has chords yet; the corpus stays valid |
 | Website | `site/` — the home page and privacy policy Google's sign-in consent screen links to — loads nothing from another site, every local link and image exists, the home page links the policy, and the policy still names the `drive.appdata` scope, the sync file, history and settings never synced, Sign out, Delete cloud backup and the Limited Use statement | `tool/test_site.py` (with fixtures that must fail; CI and `pages.yml` before each deploy) | **Armed** (2026-12-17) |
 | Bundled fonts | Every font is subset to Latin (no letters of other scripts), has a notice in `res/raw/ofl_1_1.txt`, and has every Latin letter and punctuation mark the hymns and UI strings use; families with a Reserved Font Name stay as published (D-55) | `tool/subset_fonts.py --check` (CI) | **Armed** (2026-12-14) — the subset run itself also fails if a font loses a used character, a name record, or `tnum` / `kern` / `liga` |
@@ -105,12 +106,15 @@ only they reference.
    chord rule fixture (`tool/test_chord_rule.py`, D-64), then the
    instrumented test runner's rules with a fake Gradle and adb
    (`tool/test_connected_tests.py`, D-119), then the website rule
-   (`tool/test_site.py`)
+   (`tool/test_site.py`); the pack sealing rule
+   (`tool/test_pack_seal.py`, D-171) runs right after the release rule
 3. Bundled fonts: `tool/subset_fonts.py --check` (fontTools pinned,
    in a venv; D-55)
 4. `./gradlew lint test assembleDebug packReleaseHymns` (the wrapper,
    validated by setup-gradle), then
-   `check_release_pack.py --allow-empty` on the release variant pack
+   `check_release_pack.py --allow-empty` on the release variant pack,
+   and the debug APK must carry `hymns-pack.klp` (no plain pack) that
+   opens to the built pack (D-171)
 5. Upload `app/schemas/` as the `room-schemas` artifact (7 days). No
    APK is uploaded here (D-27); phone test builds come from
    test-apk.yml (D-50)

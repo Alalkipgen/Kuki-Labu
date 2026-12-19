@@ -31,6 +31,45 @@ versioned release, and `tool/pack_data.py --require-real` does the
 same for packs that leave CI. Kuki-Labu-Data's own workflow validates
 the real corpus on every push.
 
+## Sealed packs
+An app never carries the pack as plain JSON. The Gradle
+`pack<Variant>Hymns` task runs `tool/pack_data.py`, then
+`tool/PackSeal.java` seals the result into `hymns-pack.klp` (format 2),
+next to the plain sidecar `hymns-pack.meta.json`. The plain pack stays in
+`app/build/generated/hymnpack-plain/<variant>/` for the JVM tests and the
+CI checks; it never enters an APK.
+
+A sealed pack is the magic `KLP2`, a big-endian uint16 header length,
+the header (`{"format":2,"keyId":…,"dataVersion":…,"contentHash":…,"packMode":…}`),
+a 12-byte nonce, then AES-256-GCM of the gzipped pack JSON with
+everything before the nonce as additional data: neither the header nor
+the content can change without the key. The app reads it in
+`data/pack/PackCipher.kt` and refuses a pack sealed for another key id.
+
+| Key id | Built into | Pack key | Data-update channel |
+|---|---|---|---|
+| `dev-1` | debug builds, local release builds | `tool/keys/dev-pack.key` (public) | none |
+| `test-1` | test APKs (`test-apk.yml`) | secret `TEST_PACK_KEY_B64` | staging |
+| `prod-1` | releases (`release.yml`) | secret `PROD_PACK_KEY_B64` (release environment) | production |
+
+A versioned release (`-PappVersionName`) refuses to build without the
+production key, and a test APK without the test key.
+
+Be honest about what this protects: the pack key ships inside the app
+(split and masked in the generated `PackKeys` class), so sealing keeps
+the hymn texts out of plain sight in the APK and in downloaded data
+updates — unzipping the APK no longer shows them — but it is not a
+secret against someone who takes the app apart. Whether a downloaded
+update is genuine is decided by its signed manifest (ECDSA P-256), whose
+private signing keys live only in GitHub secrets; the public halves are
+`tool/keys/staging-signing.pub` and `tool/keys/prod-signing.pub`.
+
+To look inside a pack built locally:
+`KEY="$(cat tool/keys/dev-pack.key)" java tool/PackSeal.java open --key-env KEY app/build/generated/hymnpack/debug/hymns-pack.klp /tmp/pack.json`.
+`tool/test_pack_seal.py` (CI) checks the format, tampering and
+signatures; `tool/check_release_pack.py --key-env VAR` opens the pack
+inside a built APK.
+
 ## Layout
 ```
 data/

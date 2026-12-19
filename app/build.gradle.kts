@@ -1,4 +1,6 @@
 import java.io.FileInputStream
+import java.security.MessageDigest
+import java.util.Base64
 import java.util.Properties
 import javax.inject.Inject
 import org.gradle.process.ExecOperations
@@ -209,6 +211,47 @@ dependencies {
 // release build is settled-only too. Debug variants pack every book for
 // development, and so does a test APK (-PtestApk=true, D-51). The pack is
 // generated under build/, never into src/.
+//
+// The APK carries the pack sealed (docs/DATA.md): tool/PackSeal.java
+// encrypts it with the variant's pack key into hymns-pack.klp, beside the
+// plain hymns-pack.meta.json sidecar. The plain pack stays in
+// build/generated/hymnpack-plain/ for the JVM tests and CI checks; it
+// never enters an APK.
+
+/** The pack key a variant seals with, and the data-update channel it reads. */
+data class PackKeyChoice(val keyId: String, val keyB64: String, val channel: String) {
+    val fingerprint: String
+        get() = MessageDigest.getInstance("SHA-256")
+            .digest("$keyId:$keyB64".toByteArray()).joinToString("") { "%02x".format(it) }
+}
+
+// Debug builds use the public dev key in tool/keys/ and no update channel.
+// A test APK seals with the staging key (TEST_PACK_KEY_B64) and reads the
+// staging channel; a release with the production key (PROD_PACK_KEY_B64,
+// a secret of the release environment) and the production channel. A
+// local release build without that key falls back to the dev key and no
+// channel, but a versioned release never does.
+fun packKeyFor(buildType: String?): PackKeyChoice {
+    fun env(name: String) = providers.environmentVariable(name).orNull
+        ?.replace(Regex("""\s"""), "")?.takeIf { it.isNotEmpty() }
+    fun checked(choice: PackKeyChoice): PackKeyChoice = choice.also {
+        val bytes = runCatching { Base64.getDecoder().decode(it.keyB64) }.getOrNull()
+        if (bytes?.size != 32) throw GradleException("Pack key ${it.keyId} is not 32 bytes of base64.")
+    }
+    val dev = PackKeyChoice("dev-1", rootProject.file("tool/keys/dev-pack.key").readText().trim(), "dev")
+    if (buildType != "release") return checked(dev)
+    if (testApk) {
+        val key = env("TEST_PACK_KEY_B64")
+            ?: throw GradleException("A test APK needs TEST_PACK_KEY_B64, the staging pack key (docs/DATA.md).")
+        return checked(PackKeyChoice("test-1", key, "staging"))
+    }
+    env("PROD_PACK_KEY_B64")?.let { return checked(PackKeyChoice("prod-1", it, "prod")) }
+    if (providers.gradleProperty("appVersionName").isPresent) {
+        throw GradleException("A versioned release needs PROD_PACK_KEY_B64, the production pack key (docs/DATA.md).")
+    }
+    return checked(dev)
+}
+
 abstract class PackHymnsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -221,8 +264,23 @@ abstract class PackHymnsTask : DefaultTask() {
     @get:Input
     abstract val releaseMode: Property<Boolean>
 
+    @get:Input
+    abstract val keyId: Property<String>
+
+    /** SHA-256 of the key id and key: a changed key re-seals, and the key itself is no task input. */
+    @get:Input
+    abstract val keyFingerprint: Property<String>
+
+    @get:Internal
+    abstract val keyB64: Property<String>
+
+    /** hymns-pack.klp and hymns-pack.meta.json: the variant's generated assets. */
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
+
+    /** The plain hymns-pack.json and its sidecar, for JVM tests and CI checks only. */
+    @get:OutputDirectory
+    abstract val plainDir: DirectoryProperty
 
     /** The old committed pack location; a stale copy there would shadow the generated pack. */
     @get:Internal
@@ -239,8 +297,11 @@ abstract class PackHymnsTask : DefaultTask() {
             legacy.delete()
         }
         val outDir = outputDir.get().asFile
-        outDir.listFiles()?.forEach { it.deleteRecursively() }
+        val plain = plainDir.get().asFile
+        listOf(outDir, plain).forEach { dir -> dir.listFiles()?.forEach { it.deleteRecursively() } }
         val script = scripts.files.first { it.name == "pack_data.py" }
+        val plainPack = File(plain, "hymns-pack.json")
+        val plainMeta = File(plain, "hymns-pack.meta.json")
         execOps.exec {
             commandLine(
                 buildList {
@@ -250,33 +311,126 @@ abstract class PackHymnsTask : DefaultTask() {
                     add(dataDir.get().asFile.parentFile.absolutePath)
                     if (releaseMode.get()) add("--release")
                     add("--output")
-                    add(File(outDir, "hymns-pack.json").absolutePath)
+                    add(plainPack.absolutePath)
                     // The launch-time "already imported?" check reads this (see docs/DECISIONS.md).
                     add("--meta")
-                    add(File(outDir, "hymns-pack.meta.json").absolutePath)
+                    add(plainMeta.absolutePath)
                 },
             )
         }
+        @Suppress("UNCHECKED_CAST")
+        val meta = groovy.json.JsonSlurper().parse(plainMeta) as Map<String, Any?>
+        val java = File(System.getProperty("java.home"), "bin/java").absolutePath
+        execOps.exec {
+            environment("KUKI_PACK_KEY", keyB64.get())
+            commandLine(
+                java, scripts.files.first { it.name == "PackSeal.java" }.absolutePath, "seal",
+                "--key-env", "KUKI_PACK_KEY",
+                "--key-id", keyId.get(),
+                "--data-version", meta.getValue("dataVersion").toString(),
+                "--content-hash", meta.getValue("contentHash").toString(),
+                "--pack-mode", meta.getValue("packMode").toString(),
+                plainPack.absolutePath,
+                File(outDir, "hymns-pack.klp").absolutePath,
+            )
+        }
+        plainMeta.copyTo(File(outDir, "hymns-pack.meta.json"))
+    }
+}
+
+/**
+ * Writes com.kukilabu.data.pack.PackKeys for one variant: its pack key id,
+ * the key (split in two masked halves, so it is not one readable string
+ * in the APK) and its data-update channel.
+ */
+abstract class GeneratePackKeysTask : DefaultTask() {
+    @get:Input
+    abstract val keyId: Property<String>
+
+    @get:Input
+    abstract val channel: Property<String>
+
+    @get:Input
+    abstract val keyFingerprint: Property<String>
+
+    @get:Internal
+    abstract val keyB64: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val key = Base64.getDecoder().decode(keyB64.get())
+        val mask = MessageDigest.getInstance("SHA-256")
+            .digest("kuki-labu-pack-mask:${keyFingerprint.get()}".toByteArray())
+        fun bytes(values: ByteArray) = values.joinToString(", ") { it.toInt().toString() }
+        val masked = ByteArray(key.size) { (key[it].toInt() xor mask[it].toInt()).toByte() }
+        val dir = File(outputDir.get().asFile, "com/kukilabu/data/pack")
+        outputDir.get().asFile.deleteRecursively()
+        dir.mkdirs()
+        File(dir, "PackKeys.java").writeText(
+            """
+            |package com.kukilabu.data.pack;
+            |
+            |/** Generated by app/build.gradle.kts: this build's hymn pack key and data-update channel. */
+            |public final class PackKeys {
+            |    private PackKeys() {}
+            |
+            |    /** The id sealed packs name in their header; a pack for another key is refused. */
+            |    public static final String KEY_ID = "${keyId.get()}";
+            |
+            |    /** "prod", "staging", or "dev" (no data updates). */
+            |    public static final String CHANNEL = "${channel.get()}";
+            |
+            |    private static final byte[] A = { ${bytes(masked)} };
+            |    private static final byte[] B = { ${bytes(mask)} };
+            |
+            |    /** The 32-byte AES key; a fresh copy on every call. */
+            |    public static byte[] key() {
+            |        byte[] key = new byte[A.length];
+            |        for (int i = 0; i < key.length; i++) key[i] = (byte) (A[i] ^ B[i]);
+            |        return key;
+            |    }
+            |}
+            |""".trimMargin(),
+        )
     }
 }
 
 androidComponents {
     onVariants { variant ->
         val name = variant.name.replaceFirstChar { it.uppercase() }
+        // Resolved only when a task that needs it runs, so a missing key fails
+        // the build that would ship it, not every Gradle invocation.
+        val packKey = providers.provider { packKeyFor(variant.buildType) }
         val packTask = tasks.register<PackHymnsTask>("pack${name}Hymns") {
             group = "build"
-            description = "Validate data/ and pack the ${variant.name} hymn pack."
+            description = "Validate the hymn data and pack and seal the ${variant.name} hymn pack."
             dataDir.set(File(hymnDataRoot, "data"))
             scripts.from(
                 rootProject.file("tool/pack_data.py"),
                 rootProject.file("tool/validate_data.py"),
                 rootProject.file("tool/data_root.py"),
+                rootProject.file("tool/PackSeal.java"),
             )
             releaseMode.set(variant.buildType == "release" && !testApk)
+            keyId.set(packKey.map { it.keyId })
+            keyFingerprint.set(packKey.map { it.fingerprint })
+            keyB64.set(packKey.map { it.keyB64 })
             outputDir.set(layout.buildDirectory.dir("generated/hymnpack/${variant.name}"))
+            plainDir.set(layout.buildDirectory.dir("generated/hymnpack-plain/${variant.name}"))
             legacyAsset.set(layout.projectDirectory.file("src/main/assets/hymns-pack.json"))
         }
         variant.sources.assets?.addGeneratedSourceDirectory(packTask, PackHymnsTask::outputDir)
+        val keysTask = tasks.register<GeneratePackKeysTask>("generate${name}PackKeys") {
+            keyId.set(packKey.map { it.keyId })
+            channel.set(packKey.map { it.channel })
+            keyFingerprint.set(packKey.map { it.fingerprint })
+            keyB64.set(packKey.map { it.keyB64 })
+            outputDir.set(layout.buildDirectory.dir("generated/packkeys/${variant.name}"))
+        }
+        variant.sources.java?.addGeneratedSourceDirectory(keysTask, GeneratePackKeysTask::outputDir)
     }
 }
 
@@ -284,7 +438,7 @@ androidComponents {
 // run for, and the golden set of the same data root.
 tasks.withType<Test>().configureEach {
     dependsOn("packDebugHymns")
-    val devPack = layout.buildDirectory.file("generated/hymnpack/debug/hymns-pack.json")
+    val devPack = layout.buildDirectory.file("generated/hymnpack-plain/debug/hymns-pack.json")
     inputs.file(devPack).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("kukilabu.devPack", devPack.get().asFile.absolutePath)
     val golden = File(hymnDataRoot, "test-data/golden-search.tsv")

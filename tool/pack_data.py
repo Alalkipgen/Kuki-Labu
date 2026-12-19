@@ -7,7 +7,8 @@ KUKI_DATA_ROOT, private-data/, else the public fixtures/). With
 APKs and published data updates must carry the real hymns.
 
 The app build calls this per variant (Gradle tasks pack<Variant>Hymns write
-under app/build/generated/hymnpack/); run by hand it writes build/hymns-pack.json
+under app/build/generated/hymnpack-plain/, then seal the pack for the APK
+with tool/PackSeal.java); run by hand it writes build/hymns-pack.json
 unless --output is given. Nothing is written into src/ (see docs/DECISIONS.md).
 
 Runs validate_data.py first and refuses to pack a broken corpus.
