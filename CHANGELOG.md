@@ -189,6 +189,13 @@ workflow refuses any other top section.
   falls back to its default.
 
 ### Changed
+- **Search and Saved (owner's Round 2 samples):** a search that finds
+  nothing says so in a card — "No matches for “…”", the spelling hint,
+  and "Did you mean …?" as its button when there is a suggestion. An
+  open setlist shows each hymn's number with its book under the title
+  ("No. 93 · Houbungla") instead of beside the play-order number. The
+  setlist row and collection menus are solid with a soft shadow, so
+  nothing behind shows through; Delete collection is red and set apart.
 - **Settings › Hymn updates** has its own icon, an open book with a
   download badge, so it no longer looks like a music library or like
   Check for updates.

@@ -31,8 +31,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -61,7 +59,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -76,17 +73,18 @@ import com.kukilabu.domain.model.HymnSummary
 import com.kukilabu.domain.model.Setlist
 import com.kukilabu.domain.model.SetlistImportResult
 import com.kukilabu.ui.components.ActionPill
+import com.kukilabu.ui.components.AppDropdownMenu
+import com.kukilabu.ui.components.AppMenuDivider
+import com.kukilabu.ui.components.AppMenuItem
 import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.DialogTextField
 import com.kukilabu.ui.components.EmptyStateCard
 import com.kukilabu.ui.components.LocalDockInset
 import com.kukilabu.ui.components.PanelListRow
-import com.kukilabu.ui.components.PanelRowNumber
 import com.kukilabu.ui.components.PillKind
 import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.fadeBottom
 import com.kukilabu.ui.components.rememberAppHaptics
-import com.kukilabu.ui.components.rememberHymnNumberWidth
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -94,7 +92,6 @@ import com.kukilabu.ui.theme.PanelPosition
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
-import com.kukilabu.ui.theme.ProvideAppTextScale
 import com.kukilabu.ui.theme.Symbols
 
 /** The list's padding: the bottom clears the floating dock the list runs under (D-52). */
@@ -438,7 +435,6 @@ fun SetlistDetailContent(
 
     val loaded = rows
     val firstPlayable = loaded?.firstOrNull { it.summary != null }?.summary
-    val numberWidth = max(40.dp, rememberHymnNumberWidth(loaded?.maxOfOrNull { it.key.number } ?: 0))
     val accent = MaterialTheme.colorScheme.primary
     // Opaque under the lifted row, so glass panels don't show rows through.
     val liftedFill = LocalAppStyle.current.canvasBg
@@ -547,7 +543,6 @@ fun SetlistDetailContent(
                     row = row,
                     bookTitle = bookTitles[row.key.bookId] ?: row.key.bookId,
                     position = PanelPosition.of(index, entries.size),
-                    numberWidth = numberWidth,
                     isLast = index == entries.lastIndex,
                     onPlay = row.summary?.let { hymn -> { onPlayEntry(hymn.bookId, hymn.number) } },
                     onMove = { delta -> container.write { repository.moveInSetlist(setlistId, row.key, delta) } },
@@ -659,7 +654,7 @@ private data class RemovedEntry(val key: EntryKey, val index: Int, val id: Long 
 /** The LazyColumn key of a setlist row. */
 private fun entryItemKey(key: EntryKey): String = "${key.bookId}/${key.number}"
 
-/** One hymn of an open setlist: play-order badge, number, title and book, and the move/remove handle. */
+/** One hymn of an open setlist: play-order badge, title, "No. 93 · Houbungla", and the move/remove handle. */
 @Composable
 private fun SetlistEntryRow(
     modifier: Modifier,
@@ -668,7 +663,6 @@ private fun SetlistEntryRow(
     row: EntryRow,
     bookTitle: String,
     position: PanelPosition,
-    numberWidth: Dp,
     isLast: Boolean,
     onPlay: (() -> Unit)?,
     onMove: (Int) -> Unit,
@@ -689,9 +683,7 @@ private fun SetlistEntryRow(
         ) {
             Text(text = (index + 1).toString(), style = AppType.smallLabel, color = accent)
         }
-        Spacer(Modifier.width(10.dp))
-        PanelRowNumber(row.key.number, numberWidth)
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = name,
@@ -700,8 +692,9 @@ private fun SetlistEntryRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            // The hymn number sits with its book, not beside the play-order badge.
             Text(
-                text = bookTitle,
+                text = stringResource(R.string.setlist_entry_subtitle, row.key.number, bookTitle),
                 style = AppType.supporting,
                 color = muted,
                 maxLines = 1,
@@ -717,36 +710,34 @@ private fun SetlistEntryRow(
                     tint = muted,
                 )
             }
-            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                // A menu is a window of its own: App text size applies again inside it.
-                ProvideAppTextScale {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.setlist_move_up)) },
-                        leadingIcon = { Icon(Symbols.KeyboardArrowUp, contentDescription = null) },
-                        enabled = index > 0,
-                        onClick = {
-                            menuOpen = false
-                            onMove(-1)
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.setlist_move_down)) },
-                        leadingIcon = { Icon(Symbols.KeyboardArrowDown, contentDescription = null) },
-                        enabled = !isLast,
-                        onClick = {
-                            menuOpen = false
-                            onMove(1)
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.setlist_remove_entry)) },
-                        leadingIcon = { Icon(Symbols.Close, contentDescription = null) },
-                        onClick = {
-                            menuOpen = false
-                            onRemove()
-                        },
-                    )
-                }
+            AppDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                AppMenuItem(
+                    text = stringResource(R.string.setlist_move_up),
+                    icon = Symbols.KeyboardArrowUp,
+                    enabled = index > 0,
+                    onClick = {
+                        menuOpen = false
+                        onMove(-1)
+                    },
+                )
+                AppMenuItem(
+                    text = stringResource(R.string.setlist_move_down),
+                    icon = Symbols.KeyboardArrowDown,
+                    enabled = !isLast,
+                    onClick = {
+                        menuOpen = false
+                        onMove(1)
+                    },
+                )
+                AppMenuDivider()
+                AppMenuItem(
+                    text = stringResource(R.string.setlist_remove_entry),
+                    icon = Symbols.Close,
+                    onClick = {
+                        menuOpen = false
+                        onRemove()
+                    },
+                )
             }
         }
     }

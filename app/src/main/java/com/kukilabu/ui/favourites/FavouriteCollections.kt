@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.kukilabu.app.R
 import com.kukilabu.domain.model.FavouriteCollection
 import com.kukilabu.ui.components.AppDialog
+import com.kukilabu.ui.components.AppDropdownMenu
+import com.kukilabu.ui.components.AppMenuDivider
+import com.kukilabu.ui.components.AppMenuItem
 import com.kukilabu.ui.components.DialogTextField
 import com.kukilabu.ui.components.SheetControlHeight
 import com.kukilabu.ui.components.rememberAppHaptics
@@ -38,7 +38,6 @@ import com.kukilabu.ui.components.sheetChosenText
 import com.kukilabu.ui.components.sheetControlLabel
 import com.kukilabu.ui.components.sheetControlSurface
 import com.kukilabu.ui.theme.LocalAppStyle
-import com.kukilabu.ui.theme.ProvideAppTextScale
 import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.shapes
 
@@ -82,26 +81,25 @@ internal fun CollectionChips(
                     onClick = { onSelect(collection.id) },
                     onLongClick = { menuOpen = true },
                 )
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    // A menu is a window of its own: App text size applies again inside it.
-                    ProvideAppTextScale {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.setlist_rename)) },
-                            leadingIcon = { Icon(Symbols.Edit, contentDescription = null) },
-                            onClick = {
-                                menuOpen = false
-                                onRename(collection)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.collection_delete)) },
-                            leadingIcon = { Icon(Symbols.Delete, contentDescription = null) },
-                            onClick = {
-                                menuOpen = false
-                                onDelete(collection)
-                            },
-                        )
-                    }
+                AppDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    AppMenuItem(
+                        text = stringResource(R.string.setlist_rename),
+                        icon = Symbols.Edit,
+                        onClick = {
+                            menuOpen = false
+                            onRename(collection)
+                        },
+                    )
+                    AppMenuDivider()
+                    AppMenuItem(
+                        text = stringResource(R.string.collection_delete),
+                        icon = Symbols.Delete,
+                        danger = true,
+                        onClick = {
+                            menuOpen = false
+                            onDelete(collection)
+                        },
+                    )
                 }
             }
         }
