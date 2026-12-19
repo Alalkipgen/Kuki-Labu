@@ -22,10 +22,10 @@ import sys
 from pathlib import Path
 
 from data_root import data_root, is_fixture
+from release_rule import SETTLED
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "build" / "hymns-pack.json"
-SETTLED = {"permission", "public-domain"}
 
 
 def main() -> int:

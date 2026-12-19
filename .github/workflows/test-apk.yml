@@ -7,9 +7,9 @@ name: Test APK
 #   production key and its secrets are never read here.
 # - Hymns: every book of the real hymn data, checked out from the private
 #   Kuki-Labu-Data repository with a read-only deploy key
-#   (DATA_DEPLOY_KEY). Their rights are still unsettled, so test APKs are
-#   for checking only, not for handing out. Release builds stay
-#   settled-only.
+#   (DATA_DEPLOY_KEY), including unsettled books and unproofread drafts,
+#   so test APKs are for checking only, not for handing out. Release
+#   builds stay settled-only.
 # - The APK is NOT a workflow artifact (anyone signed in to GitHub can
 #   download those from a public repository). It is pushed to the private
 #   Kuki-Labu-Test-Builds repository, branch "latest", with a write
@@ -177,7 +177,7 @@ jobs:
 
           - Signed with the **test key**: a newer test APK installs over this one.
           - A production install and a test install cannot update each other — **uninstall first** when switching.
-          - Hymns: every book of the real data. Their rights are still unsettled — for checking only, please do not share the APK.
+          - Hymns: every book of the real data, drafts included — for checking only, please do not share the APK.
           EOF
           cd "$out"
           git init -q -b latest
@@ -196,5 +196,5 @@ jobs:
 
           - Signed with the **test key**: a newer test APK installs over this one.
           - A production (release) install cannot be updated by a test APK, and a test install cannot be updated by a production release — **uninstall first** when switching.
-          - Hymns: every book of the real data. Their rights are still unsettled — for checking only, please do not share the APK.
+          - Hymns: every book of the real data, drafts included — for checking only, please do not share the APK.
           EOF

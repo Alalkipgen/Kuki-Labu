@@ -210,10 +210,12 @@ hymn keeps its ID with `"status": "withdrawn"`.
 ## Proofreading
 Pass 1: entry (typing or OCR draft corrected against the page).
 Pass 2: a separate check against the printed book, ideally a second
-person; set "proofread": 2. Release builds need every song of every
-settled book at pass 2: `tool/validate_data.py --release` fails the
-build otherwise (a settled book is never silently dropped; unsettled
-books are left out of releases by the rights rule below). Expect OCR to help, not to finish the job: apostrophes
+person; set "proofread": 2. Pass 2 is the goal for every song. Release
+builds need every song of every settled book at pass 1 or higher
+(`RELEASE_PROOFREAD` in tool/release_rule.py): `tool/validate_data.py
+--release` fails the build otherwise (a settled book is never silently
+dropped; unsettled books are left out of releases by the rights rule
+below). Corrections found later reach phones as hymn updates. Expect OCR to help, not to finish the job: apostrophes
 are load-bearing in Thadou and are the most common OCR error, and
 solfa lines do not OCR reliably — type them or leave solfa out.
 
@@ -221,6 +223,11 @@ solfa lines do not OCR reliably — type them or leave solfa out.
 Only add a book you have the right to share. Set its `rightsStatus`
 in **book.json** honestly:
 - `permission` — a written grant exists (recorded in docs/DECISIONS.md).
+- `owner-decision` — the owner digitised the book himself from printed
+  copies, publishes it with credit to its publisher, and has decided no
+  separate permission is needed (recorded in docs/DECISIONS.md). This is
+  the owner's decision, not a written grant, so the app never says
+  "Used with permission" for it.
 - `public-domain` — the book's RIGHTS.md shows, per text, the author/
   translator, death-date evidence, and why the printed edition adds
   no new rights. One unverifiable text keeps the whole claim honest:

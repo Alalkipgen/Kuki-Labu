@@ -9,8 +9,9 @@ feature names.
    from printed books he owns, (b) contributions submitted for this
    project, (c) public-domain sources. Never extracted or copied from
    another app, in any form, under any filename.
-2. A book whose rightsStatus is not "permission" or "public-domain" is
-   never bundled in a release build. The release rule is exclusion:
+2. A book whose rightsStatus is not "permission", "public-domain" or
+   "owner-decision" (tool/release_rule.py) is never bundled in a
+   release build. The release rule is exclusion:
    unsettled books may live in the repo; every release variant packs
    with `--release` automatically and leaves them out (see docs/DECISIONS.md).
    Do not bypass it, and do not make unsettled books a

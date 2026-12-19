@@ -77,7 +77,7 @@ object HymnDataPolicy {
     private val HEX64 = Regex("[0-9a-f]{64}")
     private val KEY_ID = Regex("[a-z0-9][a-z0-9-]{0,31}")
     private val BOOK_ID = Regex("[a-z0-9][a-z0-9-]{0,63}")
-    private val SETTLED = setOf("permission", "public-domain")
+    private val SETTLED = setOf("permission", "public-domain", "owner-decision")
 
     /** The manifest URL of [channel], or null when the channel gets no updates (debug builds). */
     fun manifestUrl(channel: String): String? = releaseBase(channel)?.let { "$it/$MANIFEST_FILE" }

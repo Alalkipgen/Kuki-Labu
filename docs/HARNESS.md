@@ -91,7 +91,7 @@ songs; duplicate text IDs across the repo; required song fields;
 non-empty verses; writer/composer person-object shape (D-20);
 `proofread` range. In `--release` mode: unsettled books are
 **excluded, not errors** (D-21), and every song in a settled book must
-be at proofread 2. Exit 0 = clean; warnings never fail.
+be at proofread 1 or higher (tool/release_rule.py). Exit 0 = clean; warnings never fail.
 
 `tool/pack_data.py` always validates first and refuses to pack a
 broken corpus. Release packs (`--release`, used automatically by

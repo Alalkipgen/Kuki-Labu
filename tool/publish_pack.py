@@ -42,13 +42,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+from release_rule import SETTLED
+
 ROOT = Path(__file__).resolve().parent.parent
 TOOL = ROOT / "tool"
 CHANNELS = {
     "staging": {"key_id": "test-1", "public": "staging-signing.pub", "release": False},
     "prod": {"key_id": "prod-1", "public": "prod-signing.pub", "release": True},
 }
-SETTLED = {"permission", "public-domain"}
 MAX_PACK_BYTES = 8 * 1024 * 1024
 
 

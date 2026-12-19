@@ -211,6 +211,7 @@
     <string name="credits_rights">Rights: %1$s</string>
     <string name="rights_public_domain">Public domain</string>
     <string name="rights_permission">Used with permission</string>
+    <string name="rights_owner_decision">Published with credit to its publisher</string>
     <!-- Settings sheets (D-49) -->
     <string name="settings_preview_solfa_sample" translatable="false">Doh is B♭, sₗ</string>
     <string name="settings_text_spacing">Text &amp; spacing</string>

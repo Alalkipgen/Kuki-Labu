@@ -3264,3 +3264,20 @@ docs/PLAN.md §2.
   production app or update used the old keys.
   (3) Keys are now backed up off the workspace when they are made: a
   key that exists in one place only is treated as already lost.
+- **D-175 (2026-12-19)** Owner-decision rights status; releases need
+  proofread pass 1. The owner digitised the three KBC hymnbooks
+  (Houbungla, Ladeilhen, Lachom) himself from printed copies, credits
+  KBC in the app (About › Credits) and has decided that no separate
+  permission is needed to publish them.
+  (1) That is recorded as it is: a new rightsStatus `owner-decision`
+  next to `permission` (a written grant) and `public-domain`. All three
+  count as settled for the release rule (tool/release_rule.py is the
+  one list the data tools share; HymnDataManifest has the app's copy).
+  The app labels such a book "Published with credit to its publisher",
+  never "Used with permission", because no written grant exists.
+  (2) The release floor is proofread pass 1 instead of 2: the texts were
+  corrected by hand against the printed books (About says "checked by
+  hand"), which is pass 1. Pass 2 stays the goal; corrections reach
+  phones as hymn updates without an app release.
+  (3) If KBC or a rights holder objects, the book goes back to
+  `unsettled` and the next hymn update and release leave it out.
