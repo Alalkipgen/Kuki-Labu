@@ -107,9 +107,9 @@
     <string name="backup_restored_settings">Settings restored; this phone already had everything else</string>
     <string name="backup_restored_nothing">This phone already has everything in this backup</string>
     <string name="backup_holds_settings">your settings</string>
-    <string name="backup_not_a_backup">This file isn\'t a Kuki-Labu backup</string>
-    <string name="backup_too_new">This backup is from a newer Kuki-Labu. Update the app to restore it</string>
-    <string name="backup_too_large">This file is too large to be a Kuki-Labu backup</string>
+    <string name="backup_not_a_backup">This file isn\'t a Kuki Labu backup</string>
+    <string name="backup_too_new">This backup is from a newer Kuki Labu. Update the app to restore it</string>
+    <string name="backup_too_large">This file is too large to be a Kuki Labu backup</string>
     <string name="backup_unreadable">Couldn\'t read this file</string>
     <string name="backup_restore_failed">Couldn\'t restore the backup</string>
     <plurals name="backup_favourites">

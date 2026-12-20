@@ -50,6 +50,6 @@ class BackupFilesTest {
     @Test
     fun theOfferedNameCarriesTheDate() {
         val day = Calendar.getInstance().apply { set(2026, Calendar.DECEMBER, 17) }.time
-        assertEquals("Kuki-Labu backup 2026-12-17.json", BackupFiles.fileName(day))
+        assertEquals("Kuki Labu backup 2026-12-17.json", BackupFiles.fileName(day))
     }
 }

@@ -92,7 +92,7 @@ object Backup {
     /** What reading a file gave. */
     sealed interface Decoded {
         data class Ok(val contents: Contents) : Decoded
-        /** Not a Kuki-Labu backup at all. */
+        /** Not a Kuki Labu backup at all. */
         data object NotABackup : Decoded
         /** Written by a newer app in a format this one does not know. */
         data object TooNew : Decoded
@@ -205,6 +205,6 @@ object Backup {
     fun mergedSearches(phone: List<String>, backup: List<String>, max: Int): List<String> =
         (phone + backup).filter { it.isNotBlank() }.distinct().take(max)
 
-    /** "Kuki-Labu backup 2026-12-17.json", for [isoDate] such as "2026-12-17". */
-    fun fileName(isoDate: String): String = "Kuki-Labu backup $isoDate.json"
+    /** "Kuki Labu backup 2026-12-17.json", for [isoDate] such as "2026-12-17". */
+    fun fileName(isoDate: String): String = "Kuki Labu backup $isoDate.json"
 }

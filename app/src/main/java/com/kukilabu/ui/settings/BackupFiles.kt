@@ -23,7 +23,7 @@ internal object BackupFiles {
         data object Unreadable : Read
     }
 
-    /** "Kuki-Labu backup 2026-12-17.json" for today, the name offered when saving. */
+    /** "Kuki Labu backup 2026-12-17.json" for today, the name offered when saving. */
     fun fileName(now: Date = Date()): String =
         Backup.fileName(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now))
 

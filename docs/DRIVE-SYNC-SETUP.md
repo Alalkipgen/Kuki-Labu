@@ -21,7 +21,7 @@ in the Google account that owns the project.
 ## Steps
 
 1. **Project.** <https://console.cloud.google.com> → New project,
-   e.g. "Kuki-Labu".
+   e.g. "Kuki Labu".
 2. **Drive API.** APIs & Services → Library → "Google Drive API" →
    Enable.
 3. **Website.** The home page and privacy policy are `site/index.html`
@@ -32,7 +32,9 @@ in the Google account that owns the project.
    merge the pull request that adds `site/` (or Actions → Website → Run
    workflow). Check that both addresses in step 4 open.
 4. **Branding** (Google Auth Platform → Branding):
-   - App name "Kuki-Labu", user support email, developer contact email;
+   - App name "Kuki Labu" — the name on the phone and the website
+     (Google checks they match); user support email, developer
+     contact email;
    - Application home page `https://alalkipgen.github.io/Kuki-Labu/`;
    - Application privacy policy link
      `https://alalkipgen.github.io/Kuki-Labu/privacy.html`;
