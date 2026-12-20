@@ -2,7 +2,9 @@ package com.kukilabu.ui
 
 import android.view.View
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -10,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -24,11 +27,17 @@ import com.kukilabu.data.prefs.ThemeChoice
 import com.kukilabu.data.prefs.UiStyle
 import com.kukilabu.ui.components.StyledBottomSheet
 import com.kukilabu.ui.components.StyledDialogSurface
+import com.kukilabu.ui.theme.APP_TEXT_SCALE_FADE_MS
+import com.kukilabu.ui.theme.AppTextScaleFade
+import com.kukilabu.ui.theme.DialogAtAppTextSize
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.appTextScaleFade
 import com.kukilabu.ui.theme.lyricsLineHeight
 import com.kukilabu.ui.theme.lyricsSp
+import com.kukilabu.ui.theme.rememberAppTextScaleFade
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -40,7 +49,8 @@ import org.junit.runner.RunWith
  * dialog, a window of its own, and never twice where it is applied
  * twice — while the lyrics (sized with lyricsSp) keep their size; with
  * the phone's own font size it stops at twice the standard size. An
- * open sheet keeps its window as the size changes.
+ * open sheet keeps its window as the size changes, and a new size fades
+ * in over a picture of the old one.
  */
 @RunWith(AndroidJUnit4::class)
 class AppTextScaleTest {
@@ -144,6 +154,83 @@ class AppTextScaleTest {
         composeRule.waitForIdle()
         assertTrue(height(SHEET) < before - 1f)
         assertEquals("the sheet's window", 1, windows.size)
+    }
+
+    /**
+     * A new App text size fades in: the screen and the open sheet each
+     * take a picture of themselves first, the new size is laid out under
+     * the pictures, and they fade out while the sheet keeps its window.
+     * Moved in one frame, the whole screen seemed to flash.
+     */
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Test
+    fun aNewSizeFadesInOverAPictureOfTheOld() {
+        var percent by mutableIntStateOf(100)
+        var fade: AppTextScaleFade? = null
+        val windows = mutableListOf<View>()
+        composeRule.setContent {
+            val textScale = rememberAppTextScaleFade(percent)
+            fade = textScale
+            KukiLabuTheme(
+                uiStyle = UiStyle.LIQUID_GLASS,
+                choice = ThemeChoice.LIGHT,
+                systemDark = false,
+                appTextScale = textScale.percent / 100f,
+                appTextScaleFade = textScale,
+            ) {
+                Box(Modifier.fillMaxSize().appTextScaleFade()) {
+                    Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(APP))
+                    StyledBottomSheet(onDismissRequest = {}, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+                        val window = LocalView.current
+                        SideEffect { if (windows.none { it === window }) windows += window }
+                        Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(SHEET))
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        val textScale = checkNotNull(fade)
+        val appBefore = height(APP)
+        val sheetBefore = height(SHEET)
+
+        composeRule.mainClock.autoAdvance = false
+        percent = 130
+        // The pictures first (on Android 7–8.1 a frame or two later), then the new size.
+        val deadline = System.currentTimeMillis() + 5_000
+        while (textScale.percent != 130) {
+            assertTrue("the new size was never applied", System.currentTimeMillis() < deadline)
+            composeRule.mainClock.advanceTimeByFrame()
+            Thread.sleep(10)
+        }
+        assertEquals("windows pictured", 2, textScale.lastPictures)
+        assertTrue("the old pictures cover the windows", textScale.fading)
+        composeRule.mainClock.advanceTimeByFrame()
+        assertTrue(height(APP) > appBefore + 2f)
+
+        composeRule.mainClock.advanceTimeBy(APP_TEXT_SCALE_FADE_MS + 100L)
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        assertFalse("the old pictures are gone", textScale.fading)
+        assertTrue(height(SHEET) > sheetBefore + 2f)
+        assertEquals("the sheet's window", 1, windows.size)
+    }
+
+    /** A full-screen dialog (the chord editor's) follows App text size like every sheet and dialog. */
+    @Test
+    fun aFullScreenDialogFollowsAppTextSize() {
+        composeRule.setContent {
+            KukiLabuTheme(appTextScale = scale) {
+                DialogAtAppTextSize(onDismissRequest = {}) {
+                    Text(SAMPLE, fontSize = 20.sp, lineHeight = 24.sp, maxLines = 1, modifier = Modifier.testTag(DIALOG))
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        val before = height(DIALOG)
+
+        scale = 1.3f
+        composeRule.waitForIdle()
+        assertTrue(height(DIALOG) > before + 2f)
     }
 
     /** A text's height in dp. */

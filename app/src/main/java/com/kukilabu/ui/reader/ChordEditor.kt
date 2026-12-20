@@ -58,7 +58,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPalette
@@ -69,6 +68,7 @@ import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.theme.AppType
+import com.kukilabu.ui.theme.DialogAtAppTextSize
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.shapes
@@ -124,7 +124,8 @@ internal fun ChordEditor(
         }
         onChange(key, chords)
     }
-    Dialog(
+    // A window of its own: App text size applies again inside it.
+    DialogAtAppTextSize(
         onDismissRequest = onDone,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {

@@ -228,6 +228,8 @@ fun KukiLabuTheme(
     fontPreset: FontPreset = FontPreset.INTER,
     variantOverrides: UiVariantOverrides = UiVariantOverrides(),
     appTextScale: Float = 1f,
+    /** The app's cross-fade to a new App text size (see [AppTextScaleFade]); none in tests and previews. */
+    appTextScaleFade: AppTextScaleFade? = null,
     content: @Composable () -> Unit,
 ) {
     val withDynamic = baseStyleFor(uiStyle, choice, systemDark)
@@ -241,6 +243,7 @@ fun KukiLabuTheme(
         LocalAppIcons provides iconSet,
         LocalUiVariants provides variantOverrides,
         LocalAppTextScale provides appTextScale,
+        LocalAppTextScaleFade provides appTextScaleFade,
     ) {
         ProvideAppTextScale {
             MaterialTheme(colorScheme = resolvedSpec.colors, typography = typography, content = content)

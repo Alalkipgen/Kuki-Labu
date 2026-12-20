@@ -19,6 +19,7 @@ import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.LocalHazeState
 import com.kukilabu.ui.theme.OpenWindowAtPhoneDensity
 import com.kukilabu.ui.theme.ProvideAppTextScale
+import com.kukilabu.ui.theme.appTextScaleFade
 
 /**
  * Every bottom sheet of the app: the style's own page — its canvas and
@@ -27,7 +28,9 @@ import com.kukilabu.ui.theme.ProvideAppTextScale
  * screen. The sheet is a window of its own: nothing of the screen shows
  * through, so glass inside it takes its frosted fill instead of a blur,
  * and App text size applies again inside it. The window is opened at the
- * phone's density, so changing App text size keeps it (D-179).
+ * phone's density, so changing App text size keeps it, and a new size
+ * fades in with the sheet's height gliding to its new one (see
+ * [appTextScaleFade]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,7 +52,7 @@ fun StyledBottomSheet(
             contentColor = MaterialTheme.colorScheme.onSurface,
             dragHandle = null,
         ) {
-            Box {
+            Box(Modifier.appTextScaleFade(glide = true)) {
                 AmbientStyleBackdrop(style, Modifier.matchParentSize())
                 Column {
                     BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
