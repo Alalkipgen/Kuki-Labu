@@ -6,11 +6,10 @@ the hymn corpus has its own `dataVersion` in `data/manifest.json`.
 The release workflow takes its notes from the top section of this
 file, so keep the newest release first.
 
-## [Unreleased]
+## [0.0.1] - 2026-12-20
 
-Custom-theme fixes (D-88 – D-111) and layout options (D-112 –).
-Rename this section to the next version before tagging; the release
-workflow refuses any other top section.
+A draft build for checking on phones before 1.0.0; it is not
+published. Everything below ships in 1.0.0.
 
 ### Added
 - **Collections in Favourites:** group your favourite hymns, such as
