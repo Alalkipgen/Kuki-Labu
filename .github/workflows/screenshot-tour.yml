@@ -1,6 +1,6 @@
 name: Screenshot tour
 # Pictures of every screen, sheet and dialog of the real app at several
-# system font scales, for design reviews (docs/HARNESS.md). Run it from
+# system font scales, for design reviews (docs/ARCHITECTURE.md §8). Run it from
 # Actions → Screenshot tour → Run workflow (any branch). Nothing runs it
 # automatically.
 #

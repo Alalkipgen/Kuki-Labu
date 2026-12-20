@@ -186,7 +186,7 @@ class HymnRepository(
         var rows = ftsMatch("\"" + q.replace("\"", " ") + "\"", bookId)
         var hits = rankRows(rows, q)
         if (hits.isEmpty()) {
-            // Phrase loosening (docs/PLAN.md §3): when the exact
+            // Phrase loosening (docs/ARCHITECTURE.md §5): when the exact
             // phrase occurs nowhere, fall back to hymns containing
             // every query word somewhere in the text. It runs only when
             // the phrase result is empty, so phrase hits are never
@@ -667,7 +667,7 @@ class HymnRepository(
         true
     }
 
-    // ---- setlists (entry-keyed, position-ordered; docs/PLAN.md §5.2) ----
+    // ---- setlists (entry-keyed, position-ordered) ----
 
     fun setlists(): Flow<List<Setlist>> =
         userDb.user().setlistsWithCounts().map { rows -> rows.map { Setlist(it.id, it.name, it.entryCount) } }

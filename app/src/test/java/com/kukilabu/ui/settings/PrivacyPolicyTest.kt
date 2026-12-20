@@ -22,7 +22,7 @@ class PrivacyPolicyTest {
     private fun repoRoot(): File {
         var dir: File? = File(System.getProperty("user.dir")).absoluteFile
         while (dir != null) {
-            if (File(dir, "AGENTS.md").isFile && File(dir, "docs/DRIVE-SYNC-SETUP.md").isFile) return dir
+            if (File(dir, "AGENTS.md").isFile && File(dir, "docs/RELEASE.md").isFile) return dir
             dir = dir.parentFile
         }
         throw AssertionError("repo root not found from ${System.getProperty("user.dir")}")
@@ -41,7 +41,7 @@ class PrivacyPolicyTest {
 
     @Test
     fun theSetupGuideGivesGoogleTheSameAddressesScopeAndPackage() {
-        val guide = File(repoRoot(), "docs/DRIVE-SYNC-SETUP.md").readText()
+        val guide = File(repoRoot(), "docs/RELEASE.md").readText()
         assertTrue(guide.contains("`$pagesHome`"))
         assertTrue(guide.contains("`$PRIVACY_POLICY_URL`"))
         assertTrue(guide.contains("`${pagesHome.removePrefix("https://").substringBefore('/')}`"))

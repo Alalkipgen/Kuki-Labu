@@ -24,7 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Arming test (docs/PLAN.md, reader): the reader at its most
+ * Arming test (reader): the reader at its most
  * extreme settings — the largest text step under a 200% system
  * font scale (an effective ~68 sp) — must still compose and show
  * the hymn's title and first line. This is the device class the

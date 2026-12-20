@@ -56,7 +56,7 @@ import org.junit.runners.MethodSorters
 import org.junit.runners.model.Statement
 
 /**
- * The screenshot tour (docs/HARNESS.md): not a test of behaviour but a
+ * The screenshot tour (docs/ARCHITECTURE.md §8): not a test of behaviour but a
  * walk through every screen, sheet and dialog of the real app, saving a
  * full-screen PNG of each, so the owner can review the look of all of
  * them at once — the design-consistency review, before and after a

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack the hymn corpus into a hymns-pack.json (docs/PLAN.md §4.2).
+"""Pack the hymn corpus into a hymns-pack.json (docs/DATA.md).
 
 The corpus is the data root's data/ (tool/data_root.py: --data-root,
 KUKI_DATA_ROOT, private-data/, else the public fixtures/). With

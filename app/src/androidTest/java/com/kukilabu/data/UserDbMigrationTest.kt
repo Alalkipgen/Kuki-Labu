@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Room migration gate (docs/HARNESS.md §1): user.db 2 → 3 must keep
+ * The Room migration gate (docs/ARCHITECTURE.md §8): user.db 2 → 3 must keep
  * the user's favourites and history and add the setlist tables empty;
  * 3 → 4 keeps them all and adds the reader's own chords, empty; 4 → 5
  * keeps them all and gives every setlist its own shared ID (Drive sync);

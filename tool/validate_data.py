@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the hymn corpus (see docs/HARNESS.md).
+"""Validate the hymn corpus (see docs/ARCHITECTURE.md §8).
 
 The corpus is the data root's data/ (tool/data_root.py: --data-root,
 KUKI_DATA_ROOT, private-data/, else the public fixtures/).

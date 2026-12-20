@@ -1,7 +1,7 @@
 package com.kukilabu.domain
 
 /**
- * Setlist ordering rules (docs/PLAN.md §5.2). Entries carry an
+ * Setlist ordering rules. Entries carry an
  * explicit position; play order is position order. Pure functions so
  * the rules are unit-tested on the JVM — the Room DAO itself only
  * stores and reads rows.

@@ -12,14 +12,12 @@ import kotlinx.serialization.json.Json
 
 /**
  * Imports a hymn pack into the content database. The replace happens in
- * one transaction: a failed import leaves the previous data untouched
- * (see docs/PLAN.md, data import; the staging-file swap is import-spike
- * hardening that the plan tracks separately).
+ * one transaction: a failed import leaves the previous data untouched.
  *
  * The transaction uses the driver-era API: the legacy
  * androidx.room.withTransaction calls beginTransaction(), which throws
  * on a database built with a SQLiteDriver (Room 2.8.5 — caught by the
- * on-device FTS test before any device pass). See docs/HARNESS.md.
+ * on-device FTS test before any device pass). See docs/ARCHITECTURE.md §8.
  */
 class PackImporter(private val db: HymnDb, private val json: Json) {
 
@@ -68,7 +66,7 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
          * The text indexed for search, before normalization: title, first
          * line, every lyric line, then writer/composer names and aliases.
          * Shared with the golden-search harness so its fixture corpus is
-         * built exactly as the importer builds it (docs/HARNESS.md).
+         * built exactly as the importer builds it (docs/ARCHITECTURE.md §8).
          */
         fun searchBodyText(song: PackSong): String = buildString {
             append(song.title).append('\n')

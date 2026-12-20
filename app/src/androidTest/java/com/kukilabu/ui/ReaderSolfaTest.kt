@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `tunes` display half (docs/PLAN.md, Phase 6): hymn 1 of
+ * The `tunes` display half: hymn 1 of
  * Houbungla carries a sol-fa line in the data, and the reader shows
  * it as a chip beside the book (the settings toggle defaults to on). No
  * sleeps — every step waits on semantics, like the smoke test.

@@ -159,7 +159,7 @@ data/
 ```
 
 ## Song file fields
-See docs/PLAN.md §4.3 for the full model. Required: id (stable, never
+See docs/ARCHITECTURE.md §2 for the full model. Required: id (stable, never
 reused), work.title, language, title, firstLine, verses (array of
 stanzas, each an array of lines), source, proofread (0, 1 or 2).
 Optional: chorus (array of lines), chorusAfterEachVerse, solfa,

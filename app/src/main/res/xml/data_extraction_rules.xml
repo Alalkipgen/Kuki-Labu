@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Backup rules (see docs/PLAN.md, backup): the only irreplaceable data
+  Backup rules: the only irreplaceable data
   in the app is what the user made — favourites, history and setlists
   (user.db) and the settings DataStore. The hymn corpus (hymns.db) is
   re-imported from the bundled pack on first launch, so it stays out:

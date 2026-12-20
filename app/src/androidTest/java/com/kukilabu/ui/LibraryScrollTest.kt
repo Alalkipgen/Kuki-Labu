@@ -22,7 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Arming test (docs/PLAN.md, library): the Library must scroll a
+ * Arming test (library): the Library must scroll a
  * full-size book — Houbungla's 517 entries — to the very end
  * without jank traps or a crash, on the low-end device class the
  * performance budget names. Reaching the last row is the proof;

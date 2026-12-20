@@ -1,7 +1,7 @@
 package com.kukilabu.domain
 
 /**
- * Recent search queries, most recent first (docs/PLAN.md, search).
+ * Recent search queries, most recent first (search).
  * Pure rules so the list behaviour is unit-tested on the JVM; the
  * settings store only persists what these functions return. A query
  * is recorded when the user opens a result for it — a search that

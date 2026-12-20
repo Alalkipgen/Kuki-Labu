@@ -4,7 +4,7 @@ package com.kukilabu.domain
 data class JumpTarget(val bookCode: String?, val number: Int)
 
 /**
- * Parses number-jump input (docs/PLAN.md §5.1, after the Zaideih pattern):
+ * Parses number-jump input (after the Zaideih pattern):
  * "145", "HB 145", "Houbungla 145". Returns null for anything else.
  */
 object NumberJump {

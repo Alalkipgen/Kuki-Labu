@@ -60,9 +60,13 @@ jobs:
       # policy still says what Drive sync uses and keeps.
       - name: Website rule (self-contained pages, privacy policy)
         run: python3 tool/test_site.py
+      # The documents agree with the repository: links and document
+      # names resolve, every cited D-n has its entry, English only.
+      - name: Docs rule (links, decisions, English)
+        run: python3 tool/test_docs.py
       # Every bundled font is subset to the Latin the app draws, has a
       # licence notice, and still has every letter the hymns and UI
-      # strings use (see docs/HARNESS.md).
+      # strings use (see docs/ARCHITECTURE.md §8).
       - name: Bundled fonts (subset, licence notices, coverage)
         run: |
           python3 -m venv "$RUNNER_TEMP/fonttools"
@@ -156,7 +160,7 @@ jobs:
           emulator-options: ${{ env.EMULATOR_OPTIONS }}
           # Repeats the run once only when the emulator crashed or went
           # offline mid-run, or the run hung past its time limit; never
-          # for a failing test (docs/HARNESS.md).
+          # for a failing test (docs/ARCHITECTURE.md §8).
           script: tool/connected_tests.sh
       # A red ui-tests job must say which test failed and why: the
       # Gradle log alone only reports "there were failing tests".
