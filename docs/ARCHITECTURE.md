@@ -5,13 +5,11 @@ was made: docs/DECISIONS.md.
 
 ## 1. Shape
 
-One Gradle module (`app`), one activity, layered packages. The app is
-small; Auto-Flow's multi-module split would be over-engineering
-(D-8). Layering is enforced by convention plus two mechanical checks:
-`domain/` contains no `import android.*` (grep-verifiable), and no
-file under `ui/` references a Room database or DAO (grep-verifiable)
-— `HymnRepository` is the only door to storage. CI runs both checks
-(`ci.yml`, step "Layer rules").
+One Gradle module (`app`), one activity, layered packages — the app
+is too small for a multi-module split (D-8). CI's "Layer rules" step
+enforces two rules: `domain/` has no `import android.*`, and nothing
+under `ui/` touches a Room database or DAO — `HymnRepository` is the
+only door to storage.
 
 ```
 app/src/main/java/com/kukilabu/     source root (applicationId:
@@ -29,11 +27,9 @@ app/src/main/java/com/kukilabu/     source root (applicationId:
   di/AppContainer.kt                 manual DI, constructor injection
 ```
 
-`AppContainer` constructs the databases, the importer and the
-repository. The databases are exposed for construction only; screens
-receive the container but call the repository and the settings store —
-the rule is one import away from being broken, so it is stated here
-and in AGENTS.md, and CI's "Layer rules" step fails a PR that breaks it.
+`AppContainer` builds the databases, the importer and the repository;
+screens get the container but call only the repository and the
+settings store.
 
 ## 2. Data model: Work / Text / Entry
 
@@ -46,10 +42,9 @@ and in AGENTS.md, and CI's "Layer rules" step fails a PR that breaks it.
 - An **Entry** places a text in a book at a printed number
   (`book.json` entries). One text can have entries in several books.
 - An **EntryKey** — (bookId, number) — is the identity used by
-  navigation, favourites, history and (from v1.1) setlists (D-19).
-  The bare text ID names the words, not the place a user opened;
-  keying user data on it opened the wrong book when a text appeared
-  twice.
+  navigation, favourites, history, setlists and sync (D-19). The text
+  ID names the words, not the place: keyed on it, a text in two books
+  opened the wrong one.
 
 Source of truth: the per-song JSON files. `tool/pack_data.py` merges
 them into one `hymns-pack.json` (books + entries + deduplicated
@@ -125,17 +120,10 @@ user database is the opposite: content updates never touch it (D-12).
   document (`domain/ChordSheet`: key, then each verse and the chorus
   between start/end markers). Read back only when every line strips
   to the hymn's words, so chords never sit over the wrong syllables
-- Migration 1→2 drops and recreates both tables: v1 keyed rows by
-  text ID, and the app had never been released, so no user data
-  existed to preserve. That excuse expires at v1.0 — from then on,
-  migrations preserve data and are tested (§8).
-  Migration 2→3 only adds the setlist tables, 3→4 only
-  `user_chords`, 4→5 only `setlists.syncId`, the ID a setlist
-  shares across the reader's phones (Drive sync), and 5→6 only the
-  collection tables.
-
-Both databases set `exportSchema = true`; CI uploads the generated
-schemas as an artifact (committing them is a standing task).
+- Migrations keep user data and are tested (§8): 2→3 adds setlists,
+  3→4 `user_chords`, 4→5 `setlists.syncId` (the ID a setlist shares
+  across phones), 5→6 collections. (1→2, before any release, rebuilt
+  the tables.) Schemas are exported to `app/schemas/`.
 
 **Backup file** (`domain/Backup`, `data/UserBackup`): everything the
 reader made, as one versioned JSON text (`app: "kuki-labu"`,
@@ -154,68 +142,24 @@ themes and recent searches the phone has none of. Only the looks and
 reading settings, one value each, follow the backup — and only when it
 holds settings at all. No account and no network; where the file goes
 is the reader's choice.
-Settings › Backup (`ui/settings/BackupFiles`) writes and reads the
-file through the system's document picker (`CreateDocument` /
-`OpenDocument`), so the app needs no storage permission; reading stops
-past `Backup`'s size limit before parsing.
+Settings › Backup (`ui/settings/BackupFiles`) uses the system's
+document picker, so the app needs no storage permission.
 
-**Drive sync** (`domain/SyncFile`, `domain/SyncMerge`; D-141, D-142):
-the reader's phones share one file, `kuki-labu-sync.json`, in their
-Google Drive app folder (`format` 1, or 2 when it holds collections) —
-favourites, their collections and setlists (each with an ID every
-phone shares), `user_chords` and per-hymn auto-scroll times; never
-history or the looks and reading settings. A sync merges three copies:
-the phone's rows, the Drive file and the base, the copy this phone and
-Drive last agreed on. Whatever differs from the base is a change, so
-removals travel without deleted-row markers; `SyncMerge` returns the
-file to write and only the rows that change on the phone. The file is
-bounded and cleaned like a backup file, and the phone's rows go
-through the same cleaning, so a row the file cannot carry is never
-removed from the phone.
-`data/SyncRows` is the phone's side: it reads the rows
-(`HymnRepository.syncRows`, `SettingsStore.syncAutoScroll`) and writes
-a merge's changes back in one user-db transaction and one settings
-edit, each refusing when the rows changed since the read, so a change
-the reader makes mid-sync is never overwritten.
-`data/sync/DriveAppFolder` is the Drive side (D-144): Drive's REST API
-over plain `HttpURLConnection`, app folder only — list, read, create,
-overwrite and delete the sync file, and the account's name, email and
-`permissionId`. It asks for a fresh access token on every call, reads
-at most a sync file's size, maps Drive's refusals to typed failures
-(sign in again, storage full, slow down, gone) and passes on the
-server's clock from the `Date` header.
-Signing in (D-145): `data/sync/GoogleDriveAccess` wraps Play services'
-`AuthorizationClient` behind `DriveAccess` — the reader picks an
-account and allows the app folder in one step, and later tokens come
-silently for that account (`DriveToken`, which also drops a token
-Drive refused). `SyncSignIn` asks Drive whose account it is and
-records it in `SyncAccountStore`, a DataStore of its own that Android
-backup leaves out, with how the next sync starts: usual (with the
-agreed copy), merge, or replace — the last two after a switch of
-account, when the phone still holds the other account's rows and the
-reader is asked.
-`data/sync/DriveSync` runs one sync (D-146): list the sync files
-(Drive's clock from the reply stamps the changes), download unless the
-file is the version the base came from, merge with the base kept per
-account by `SyncBaseStore` (`files/sync/`, outside Android backup),
-write the phone's changes, list again and upload only if Drive did not
-change meanwhile, then save the base. A race or a mid-sync edit starts
-it over; two files made at once are merged into the oldest. A deleted
-cloud copy (a marker file) signs the other phones out, unless the
-reader just signed in again; a newer app's file stops it untouched.
-Syncs run in WorkManager (D-147): `SyncTriggers` asks
-`WorkSyncScheduler` for one at sign-in and Sync now, when the reader
-leaves the app with changes (`DriveSync.phoneChanged`), when the app
-opens and the last sync is over 15 minutes old, and daily;
-`DriveSyncWorker` runs `DriveSync` once there is internet and retries
-with back-off. The sync status's "Syncing" / "Waiting" comes from
-the work's state (`WorkSyncScheduler.activity`).
-The UI is Settings' Sync with Google row and its sheet
-(`ui/settings/AccountCard`: `SyncRow`, D-148, D-157), at the top of
-Settings: `AccountStatus.of` turns the account state and the work's
-state into the row's badge and what the sheet shows; `SyncRow` runs
-`SyncSignIn` (Google's screen through an activity-result launcher), the
-Merge or Replace question, Sync now, Sign out and Delete cloud backup.
+**Drive sync** (D-141 – D-148). The reader's phones share one file,
+`kuki-labu-sync.json`, in their Google Drive app folder: favourites with
+their collections, setlists (each with a shared ID), `user_chords` and
+per-hymn auto-scroll times — never history or the looks and reading
+settings.
+
+| Part | Job |
+|---|---|
+| `domain/SyncMerge`, `SyncFile` | Three-way merge of the phone's rows, the Drive file and the base (the copy both last agreed on): whatever differs from the base is a change, so removals travel without markers. Bounded and cleaned like a backup file. |
+| `data/SyncRows` | Reads the phone's rows and writes a merge's changes in one transaction, refusing if the reader changed something meanwhile. |
+| `data/sync/DriveAppFolder` | Drive's REST API over `HttpURLConnection`, app folder only; a fresh token per call; Drive's refusals as typed failures. |
+| `data/sync/GoogleDriveAccess`, `SyncSignIn` | Play services' `AuthorizationClient`: pick an account and allow the app folder in one step; a refusal says why (D-188). `SyncAccountStore` (outside Android backup) records the account and whether the next sync merges or replaces after an account switch. |
+| `data/sync/DriveSync` | One sync: download unless unchanged, merge with the base (`SyncBaseStore`), write the phone's changes, upload only if Drive did not change meanwhile, save the base. A race starts it over; a deleted cloud copy signs the other phones out. |
+| `SyncTriggers`, `DriveSyncWorker` | WorkManager runs a sync at sign-in, Sync now, on leaving the app with changes, on opening after 15 minutes, and daily, with back-off. |
+| `ui/settings/AccountCard` | The Sync with Google row and sheet: status, sign in, Merge or Replace, Sync now, Sign out, Delete cloud backup. |
 
 ## 5. Search pipeline
 
