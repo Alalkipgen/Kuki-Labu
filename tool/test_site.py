@@ -10,6 +10,8 @@ checks that:
   that tracks its readers would contradict itself), and every local
   link, image and stylesheet exists in site/;
 - every page has a language, a title and a phone viewport;
+- the pages call the app Kuki Labu, its name on the phone (app_name);
+  "Kuki-Labu" is only the repository, so it may appear in addresses;
 - the home page links to the privacy policy;
 - the privacy policy still says what Drive sync uses and keeps: the
   drive.appdata scope, the sync file, history and settings never
@@ -20,11 +22,15 @@ script, a policy without the Limited Use statement) that must fail.
 
 Runs offline with the standard library only; exit 0 = pass.
 """
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
+
+# The repository's name used as the app's name: not inside an address.
+REPO_AS_NAME = re.compile(r"(?<![/\w.-])Kuki-Labu(?![\w/-])")
 
 # Attributes that make the browser load something by itself.
 LOADING = {("script", "src"), ("link", "href"), ("img", "src"), ("img", "srcset"),
@@ -98,6 +104,8 @@ def page_problems(name: str, html: str, site: Path) -> list[str]:
         problems.append(f"{name}: no <title>")
     if not page.viewport:
         problems.append(f"{name}: no phone viewport meta")
+    if REPO_AS_NAME.search(" ".join(page.text)):
+        problems.append(f"{name}: calls the app Kuki-Labu; its name is Kuki Labu")
     for url in page.loads:
         if is_remote(url) or "url(" in url:
             problems.append(f"{name}: loads {url!r} from elsewhere")
@@ -158,6 +166,8 @@ def main() -> int:
         failures.append("fixture: a remote script was not caught")
     if not policy_problems(good.replace("Limited Use", "limited")):
         failures.append("fixture: a policy without Limited Use was not caught")
+    if not any("Kuki-Labu" in p for p in page_problems("fixture", good.replace("<h1>", "<h1>Kuki-Labu "), SITE)):
+        failures.append("fixture: the app called Kuki-Labu was not caught")
     if not css_problems("fixture.css", "body { background: url(https://example.com/x.png) }"):
         failures.append("fixture: a remote CSS image was not caught")
 
@@ -165,7 +175,7 @@ def main() -> int:
         print(f"FAIL {f}")
     if failures:
         return 1
-    print("site OK: self-contained pages, home links the policy, policy says what Drive sync keeps")
+    print("site OK: self-contained pages, the app named Kuki Labu, home links the policy, policy says what Drive sync keeps")
     return 0
 
 

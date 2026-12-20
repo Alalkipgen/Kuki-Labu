@@ -6,6 +6,11 @@ the hymn corpus has its own `dataVersion` in `data/manifest.json`.
 The release workflow takes its notes from the top section of this
 file, so keep the newest release first.
 
+## [Unreleased]
+
+### Changed
+- The app is called Kuki Labu everywhere: on the website, in backup messages and in the backup file name.
+
 ## [1.0.1] - 2026-12-20
 
 ### Fixed

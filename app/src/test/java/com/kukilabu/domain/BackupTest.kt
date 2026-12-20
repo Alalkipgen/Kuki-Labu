@@ -128,6 +128,6 @@ class BackupTest {
 
     @Test
     fun theFileIsNamedByDate() {
-        assertEquals("Kuki-Labu backup 2026-12-17.json", Backup.fileName("2026-12-17"))
+        assertEquals("Kuki Labu backup 2026-12-17.json", Backup.fileName("2026-12-17"))
     }
 }

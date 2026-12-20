@@ -3585,3 +3585,15 @@ docs/PLAN.md §2.
   Test: `tool/test_site.py` (CI and `pages.yml`) — pages
   self-contained, every local link and image exists, the policy still
   says what Drive sync keeps.
+- **D-191 (2026-12-20)** The app's name is written **Kuki Labu**, as on
+  the phone (`app_name`); "Kuki-Labu" is only the repository's name, so
+  it stays in addresses (github.com/…/Kuki-Labu, the Pages path). The
+  website, the backup messages and the backup file name ("Kuki Labu
+  backup 2026-12-17.json") still said Kuki-Labu (owner: the download
+  page must say Kuki Labu). Google's branding check compares the app
+  name on the consent screen with the home page, so the setup guide
+  now gives "Kuki Labu" — the owner changes it in Google Auth Platform
+  → Branding if it still says Kuki-Labu.
+  Test: `tool/test_site.py` — a page that calls the app Kuki-Labu
+  outside an address fails (with a fixture); `BackupTest` (JVM) and
+  `BackupFilesTest` (device) — the new file name.
