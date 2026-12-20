@@ -408,8 +408,8 @@ class SettingsStore(private val context: Context) {
     /**
      * A backup's settings. A backup that holds none this app knows, by
      * name and type (one from a newer app, or edited by hand), changes
-     * nothing. One that does: looks and reading become the backup's (one it does not
-     * hold goes back to its default), while the hymns' own auto-scroll
+     * nothing. One that does: looks and reading become the backup's (one
+     * it does not hold goes back to its default), while the hymns' own auto-scroll
      * times, saved themes and recent searches are merged, the phone's kept
      * and the backup's added (see domain/Backup). A value of the wrong
      * type for its key is skipped. Returns how many settings it held that

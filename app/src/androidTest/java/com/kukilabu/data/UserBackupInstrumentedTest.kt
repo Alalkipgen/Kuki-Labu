@@ -149,6 +149,10 @@ class UserBackupInstrumentedTest {
             val now = settingsStore.settings.first()
             assertEquals(ThemeChoice.LIGHT, now.theme)
             assertEquals(120, now.perSongAutoScrollSec["houbungla:2"])
+
+            // So does one whose per-hymn times are not text.
+            assertEquals(1, settingsStore.restoreBackupValues(mapOf("theme" to "DARK", "per_song_auto_scroll" to 5)))
+            assertEquals(120, settingsStore.settings.first().perSongAutoScrollSec["houbungla:2"])
         } finally {
             settingsStore.restoreSettings(before)
         }
