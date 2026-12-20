@@ -83,7 +83,14 @@ class HymnDataUpdater(
         if (!enabled || manifestUrl == null || signatureUrl == null) return@withContext HymnDataCheck.Unavailable
         try {
             val bytes = fetcher.fetchBytes(manifestUrl, HymnDataPolicy.MAX_MANIFEST_BYTES)
-            val signature = fetcher.fetchBytes(signatureUrl, HymnDataPolicy.MAX_SIGNATURE_BYTES)
+            // A manifest without its signature is refused, not taken for
+            // "no update": the reader is told the update isn't signed.
+            val signature = try {
+                fetcher.fetchBytes(signatureUrl, HymnDataPolicy.MAX_SIGNATURE_BYTES)
+            } catch (e: HttpStatusException) {
+                if (e.code != HttpURLConnection.HTTP_NOT_FOUND) throw e
+                return@withContext HymnDataCheck.Refused(HymnDataProblem.NOT_SIGNED, "manifest has no signature")
+            }
             if (!ManifestSignature.verify(bytes, signature.toString(Charsets.US_ASCII), signingPublicKey)) {
                 return@withContext HymnDataCheck.Refused(HymnDataProblem.NOT_SIGNED, "manifest signature does not verify")
             }
@@ -100,7 +107,7 @@ class HymnDataUpdater(
                 is ManifestVerdict.Available -> HymnDataCheck.Available(verdict.manifest, verdict.packUrl)
             }
         } catch (e: HttpStatusException) {
-            // No release on the channel yet: nothing newer than what the phone has.
+            // No manifest on the channel yet: nothing newer than what the phone has.
             if (e.code == HttpURLConnection.HTTP_NOT_FOUND) HymnDataCheck.UpToDate else HymnDataCheck.Error(e.message)
         } catch (_: IOException) {
             HymnDataCheck.Offline

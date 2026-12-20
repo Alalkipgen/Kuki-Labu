@@ -167,6 +167,20 @@ class HymnDataUpdaterTest {
     }
 
     @Test
+    fun missingSignatureIsRefused() {
+        val p = pack()
+        val bytes = sealed(p)
+        val fake = FakeGitHub().also { publish(it, manifestFor(bytes, p), bytes) }
+        fake.files.remove(HymnDataPolicy.signatureUrl("staging")!!)
+        val refused = check(updater(fake)) as HymnDataCheck.Refused
+        assertEquals(HymnDataProblem.NOT_SIGNED, refused.problem)
+        assertTrue(fake.requested.none { it.endsWith(".klp") })
+        // Any other failure fetching the signature stays an error.
+        fake.files[HymnDataPolicy.signatureUrl("staging")!!] = HttpStatusException(503, "GitHub is down")
+        assertEquals(HymnDataCheck.Error("GitHub is down"), check(updater(fake)))
+    }
+
+    @Test
     fun signedManifestForAnotherChannelOrKeyIsRefused() {
         val p = pack()
         val bytes = sealed(p)

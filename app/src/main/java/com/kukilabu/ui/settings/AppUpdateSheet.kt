@@ -58,6 +58,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.Symbols
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -116,9 +117,10 @@ fun AppUpdateSheet(
         activeJob?.cancel()
         uiState = UpdateUiState.Downloading(update, 0)
         activeJob = scope.launch {
-            val result = updater.downloadAndVerify(update) { percent ->
+            val progress = progressWhileActive(scope, coroutineContext.job) { percent ->
                 uiState = UpdateUiState.Downloading(update, percent)
             }
+            val result = updater.downloadAndVerify(update, progress)
             when (result) {
                 is UpdateDownloadResult.Ready -> {
                     uiState = UpdateUiState.ReadyToInstall(update, result.apkFile)

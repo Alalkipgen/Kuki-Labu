@@ -392,6 +392,43 @@ client and one sync, the startup import, and all hymn update code.
 | N6 | Manifest and backup rules | — | Launcher aliases exported only for their LAUNCHER filters; FileProvider not exported; `hymns.db` and the kept hymn update (`noBackupFilesDir`) never backed up | No change |
 | N7 | Lint `PluralsCandidate` | — | The counts flagged are a font-family total, 10-second steps and a version number — never a singular | No change |
 
+## Step 5 — Review of the external audit, before v1.0
+
+Before tagging v1.0 (2026-12-20): an outside audit (22 findings) was
+checked line by line against `4975eb6` (#222), and a second read of
+the update, restore, share and navigation code added five more
+(S12–S16). Confirmed findings are fixed below, one PR per area;
+everything else is recorded with the reason it stays.
+
+- [ ] 5.1 Update downloads: one tap cancels, a missing signature is refused (S1, S2)
+- [ ] 5.2 Chord share and settings restore (S5, S6, S12)
+- [ ] 5.3 Search caches publish as one value (S3, S4)
+- [ ] 5.4 One read transaction for sync and backup rows (S7)
+- [ ] 5.5 Polish: account card, storage message, debug shortcuts, version comment (S8–S11)
+- [ ] 5.6 Verification — local `./gradlew lint test assembleDebug`, CI green on every PR
+
+### Step 5 findings
+
+| ID | Where | Sev | Finding | Fix |
+| --- | --- | --- | --- | --- |
+| S1 | `update/GitHubHttps`, `update/AppUpdater`; `settings/HymnDataSheet`, `AppUpdateSheet` | P1 | Cancellation was checked only before each blocking read, and progress was set from the download's thread: a report after Cancel put the sheet back to Downloading | Check after each read; progress applied on the sheet's scope only while the download runs — 5.1 |
+| S2 | `update/HymnDataUpdater` `check` | P2 | A missing `manifest.json.sig` (404) read as Up to date and hid a publishing mistake (never installed: fail-closed) | Missing signature → `Refused(NOT_SIGNED)`; missing manifest stays Up to date — 5.1 |
+| S3 | `domain/Normalize` | P2 | Sorted-variant cache published as two `@Volatile` fields: an import and a search could pair one map with the other's entries | One immutable holder — 5.3 |
+| S4 | `data/HymnRepository` vocabulary, no-space index | P3 | Vocabulary tagged with the map read after building it; both cache pairs published as two fields | Holders; `didYouMean` snapshots the map once — 5.3 |
+| S5 | `reader/ChordFiles` `share` | P2 | A write error (full disk) crashed the app | Share reports failure; snackbar — 5.2 |
+| S6 | `prefs/SettingsStore` `restoreBackupValues` | P3 | A backup with no known setting still reset looks and reading | Nothing changes unless one known setting has its type — 5.2 |
+| S7 | `data/HymnRepository` `syncRows`, `backupRows` | P3 | Rows read outside one transaction: a write in between could give a torn snapshot | One transaction — 5.4 |
+| S8 | `settings/AccountCard` | P3 | Delete cloud backup ran in the card's scope; the account picker was lost on rotation; Sign out stayed enabled while busy | App scope; saved picker; Sign out disabled while busy — 5.5 |
+| S9 | `update/AppUpdater` | P3 | A full disk while saving the APK said the connection dropped | Own message — 5.5 |
+| S10 | `src/debug/res/xml/` | P3 | No debug copy of `shortcuts_book_music.xml` (the dev build's package) | Added — 5.5 |
+| S11 | `gradle/libs.versions.toml` | P3 | Comment says Kotlin is held at 2.3; it is 2.4 with KSP 2.3 | Comment — 5.5 |
+| S12 | `prefs/SettingsStore` `restoreBackupValues` | — | Reported: a backup without per-hymn auto-scroll times wipes the phone's. Not so: the reset skips that key (`Keys.resettable - Keys.perSongAutoScroll`) | No change; pinned by a test — 5.2 |
+| S13 | `update/HymnDataUpdater` `download` | P3 | The pack (≤ 8 MB) is read whole into memory to open it; fine for today's pack, worth streaming if packs grow | After v1.0 |
+| S14 | `settings/AboutSheets` `openWebPage` | — | Reported: no browser crashes "View release". It is wrapped in `runCatching` | No change |
+| S15 | `AppNav` reader `onOpenHymn` / `onJumpToHymn` | — | Reported: a double tap on ⏭ navigates twice. Both pop the reader first (`popUpTo(READER) inclusive`), so the stack stays one reader deep; at worst the same hymn opens twice | No change; device check after v1.0 |
+| S16 | Workflows | P3 | `release.yml`, `test-apk.yml`, `pages.yml` pin v4 actions, `ci.yml` v5 | After v1.0, with a test-APK dry run |
+| — | Auto Backup (WAL), `lowercase()`, `SyncRows.write`, `HymnDataStore.save`, `AppTextScaleFade`, `BackupFiles` size, `songCount` | — | Checked: Android adds `-wal`/`-journal` to database includes; Kotlin's `lowercase()` is locale-invariant; the rest are by design or measured first | No change (`songCount` display after v1.0) |
+
 ## Open questions for the owner (not acted on until answered)
 
 - ~~**App text size above Android's 200 %.**~~ Answered 2026-12-17: cap
