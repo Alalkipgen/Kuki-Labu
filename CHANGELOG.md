@@ -259,7 +259,7 @@ workflow refuses any other top section.
   the key's chords) instead of a long list. Words without a chord show
   a faint + so you can see where to tap, and the palette shows the word
   with its chord, the key's chords with their numbers (I–vii°) and None.
-- **Lyrics text size:** the lyrics now open at 19 sp instead of 22 sp,
+- **Lyrics text size:** the lyrics now open at 16 sp instead of 22 sp,
   so a whole verse and its chorus fit on the screen. A size you already
   chose in Text & spacing is kept.
 - **Lyrics dock styles:** Floating Glass floats on a soft shadow with a

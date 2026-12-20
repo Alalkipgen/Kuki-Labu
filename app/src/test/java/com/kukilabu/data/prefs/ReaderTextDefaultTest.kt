@@ -4,12 +4,12 @@ import com.kukilabu.ui.theme.ReaderTextSizes
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The lyrics open at 19 sp until a size is chosen; a chosen step or custom size is kept. */
+/** The lyrics open at 16 sp until a size is chosen; a chosen step or custom size is kept. */
 class ReaderTextDefaultTest {
 
-    @Test fun lyricsOpenAtNineteenSp() {
-        assertEquals(1, UserSettings.DEFAULT_READER_TEXT_STEP)
-        assertEquals(19f, UserSettings().effectiveReaderTextSizeSp(ReaderTextSizes))
+    @Test fun lyricsOpenAtSixteenSp() {
+        assertEquals(0, UserSettings.DEFAULT_READER_TEXT_STEP)
+        assertEquals(16f, UserSettings().effectiveReaderTextSizeSp(ReaderTextSizes))
     }
 
     @Test fun theScaleIsUnchanged() {
