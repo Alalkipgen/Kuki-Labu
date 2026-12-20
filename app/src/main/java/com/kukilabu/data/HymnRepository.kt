@@ -511,11 +511,15 @@ class HymnRepository(
 
     // ---- backup (domain/Backup): the user's rows out, and added back ----
 
-    /** Favourites, collections, history, setlists and chords as a backup's lists (no settings). */
-    suspend fun backupRows(createdAt: Long): Backup.Contents {
+    /**
+     * Favourites, collections, history, setlists and chords as a backup's
+     * lists (no settings), read in one transaction: a change made
+     * meanwhile is in the backup whole or not at all.
+     */
+    suspend fun backupRows(createdAt: Long): Backup.Contents = userTransaction {
         val dao = userDb.user()
         val collections = backupCollections()
-        return Backup.Contents(
+        Backup.Contents(
             app = Backup.APP,
             format = Backup.formatFor(collections),
             createdAt = createdAt,
@@ -591,8 +595,14 @@ class HymnRepository(
 
     // ---- Drive sync (domain/SyncMerge): the phone's rows out, a merge's changes in ----
 
-    /** Favourites, collections, setlists and chords as the sync file holds them; per-hymn times live in the settings. */
-    suspend fun syncRows(): SyncFile.Contents {
+    /**
+     * Favourites, collections, setlists and chords as the sync file holds
+     * them; per-hymn times live in the settings. Read in one transaction,
+     * so a setlist saved meanwhile is never read without its hymns.
+     */
+    suspend fun syncRows(): SyncFile.Contents = userTransaction { readSyncRows() }
+
+    private suspend fun readSyncRows(): SyncFile.Contents {
         val dao = userDb.user()
         val entries = dao.allSetlistEntries().groupBy { it.setlistId }
         val inCollections = dao.allCollectionEntries().groupBy { it.collectionId }
@@ -618,7 +628,7 @@ class HymnRepository(
      */
     suspend fun applySyncChanges(read: SyncFile.Contents, changes: SyncMerge.PhoneChanges): Boolean = userTransaction {
         val was = SyncFile.clean(read)
-        val now = SyncFile.clean(syncRows())
+        val now = SyncFile.clean(readSyncRows())
         if (now.favourites != was.favourites || now.setlists != was.setlists || now.chords != was.chords ||
             now.collections != was.collections
         ) {
