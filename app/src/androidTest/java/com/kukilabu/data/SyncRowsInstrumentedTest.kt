@@ -13,7 +13,9 @@ import com.kukilabu.domain.SyncFile
 import com.kukilabu.domain.SyncMerge
 import com.kukilabu.domain.model.EntryKey
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -25,8 +27,9 @@ import org.junit.runner.RunWith
 /**
  * The phone's side of a Drive sync: its rows read as the sync file holds
  * them, a merge's changes written back (a setlist found by its shared ID,
- * hymns in order), and nothing written when the reader changed something
- * while the sync was out. Each test puts back the settings it changed.
+ * hymns in order), nothing written when the reader changed something
+ * while the sync was out, and a setlist saved during a read is read
+ * whole or not at all. Each test puts back the settings it changed.
  */
 @RunWith(AndroidJUnit4::class)
 class SyncRowsInstrumentedTest {
@@ -154,5 +157,26 @@ class SyncRowsInstrumentedTest {
 
         assertTrue(rows.write(rows.read(), SyncMerge.PhoneChanges(collectionsRemoved = listOf(c.id))))
         assertTrue(rows.read().collections.isEmpty())
+    }
+
+    @Test
+    fun aSetlistSavedMeanwhileIsReadWholeOrNotAtAll(): Unit = withRows { repo, _ ->
+        coroutineScope {
+            // Each restore adds one setlist with its two hymns in one transaction.
+            val writer = launch(Dispatchers.IO) {
+                repeat(40) { i ->
+                    repo.restoreRows(
+                        Backup.Contents(app = Backup.APP, format = 1, setlists = listOf(Backup.Setlist("List $i", entries = listOf(e(1), e(2))))),
+                    )
+                }
+            }
+            var reads = 0
+            while (writer.isActive || reads == 0) {
+                repo.syncRows().setlists.forEach { assertEquals(it.name, 2, it.entries.size) }
+                repo.backupRows(createdAt = 0).setlists.forEach { assertEquals(it.name, 2, it.entries.size) }
+                reads++
+            }
+            assertEquals(40, repo.syncRows().setlists.size)
+        }
     }
 }
