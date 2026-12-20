@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/brand/kuki-labu-logo-512.png" alt="Kuki-Labu logo" width="160"></p>
+<p align="center"><img src="docs/brand/kuki-labu-lyre-512.png" alt="Kuki-Labu logo: a lyre over an open book" width="160"></p>
 
 # Kuki-Labu
 
-A free, offline-first Kuki (Thadou) hymn book for Android.
+A free, offline-first Kuki hymn book for Android.
 
 - Browse by book and number, jump straight to a hymn by its number,
   search any lyric line — all fully offline, made for old phones.
