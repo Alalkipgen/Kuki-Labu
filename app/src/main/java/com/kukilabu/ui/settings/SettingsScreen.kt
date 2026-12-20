@@ -456,6 +456,7 @@ fun SettingsScreen(
             val booksFlow = remember { container.repository.books() }
             val books by booksFlow.collectAsStateWithLifecycle(initialValue = emptyList())
             AboutSheet(
+                appIcon = appIcon,
                 books = books,
                 versionLabel = versionLabel,
                 dataVersion = settings.importedDataVersion,

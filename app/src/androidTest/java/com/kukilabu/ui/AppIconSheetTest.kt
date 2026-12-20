@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -14,6 +15,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.kukilabu.KukiLabuApp
 import com.kukilabu.MainActivity
 import com.kukilabu.domain.AppIcon
+import com.kukilabu.ui.settings.aboutIconTestTag
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -22,9 +24,10 @@ import org.junit.runner.RunWith
 /**
  * Settings › App icon (see docs/DECISIONS.md D-168): the row leads the
  * App group, its sheet shows the two icons as tiles named for TalkBack
- * with the chosen one selected, and a tap saves the pick at once. The
- * pick persists on a reused emulator, so the test puts it back; the
- * launcher itself is AppIconLauncherTest's. No sleeps.
+ * with the chosen one selected, and a tap saves the pick at once; About
+ * shows the chosen icon too. The pick persists on a reused emulator, so
+ * the tests put it back; the launcher itself is AppIconLauncherTest's.
+ * No sleeps.
  */
 @RunWith(AndroidJUnit4::class)
 class AppIconSheetTest {
@@ -66,12 +69,32 @@ class AppIconSheetTest {
         }
     }
 
+    @Test
+    fun aboutShowsTheChosenIcon() {
+        val before = store.chosen.value
+        try {
+            store.choose(AppIcon.BOOK_MUSIC)
+            composeRule.waitUntilExactlyOneExists(hasText(BOOK_TITLE), TIMEOUT_MS)
+            composeRule.onNodeWithText("Settings").performClick()
+            composeRule.waitUntilExactlyOneExists(hasText(APPEARANCE), TIMEOUT_MS)
+            composeRule.onNodeWithText(ABOUT).performScrollToAboveDock(composeRule).performClick()
+            composeRule.waitUntilExactlyOneExists(hasTestTag(aboutIconTestTag(AppIcon.BOOK_MUSIC)), TIMEOUT_MS)
+
+            // A new pick shows at once.
+            store.choose(AppIcon.LYRE)
+            composeRule.waitUntilExactlyOneExists(hasTestTag(aboutIconTestTag(AppIcon.LYRE)), TIMEOUT_MS)
+        } finally {
+            store.choose(before)
+        }
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val BOOK_TITLE = "Houbungla"
         const val APPEARANCE = "APPEARANCE"
         const val APP_ICON = "App icon"
         const val CHECK_UPDATES = "Check for updates"
+        const val ABOUT = "About"
         const val LYRE = "Lyre"
         const val BOOK_MUSIC = "Book & Music"
         const val CLOSE = "Close"
