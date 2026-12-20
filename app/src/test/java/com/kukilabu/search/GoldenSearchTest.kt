@@ -16,7 +16,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The golden-search harness (docs/HARNESS.md §2): loads the data root's
+ * The golden-search harness (docs/ARCHITECTURE.md §8): loads the data root's
  * test-data/golden-search.tsv (query → expected top-3 entry keys; the
  * private set with the real hymns, else the public fixture's) and
  * runs each query through the same Normalize + candidate + SearchRank
@@ -29,7 +29,7 @@ import java.io.File
  * normalized body, so the harness selects candidates that way. Within
  * a ranking tier the app orders by SQLite's rank; golden rows are
  * therefore written so the expected order is fixed by tiers (see
- * docs/HARNESS.md).
+ * docs/ARCHITECTURE.md §8).
  */
 class GoldenSearchTest {
 

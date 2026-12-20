@@ -1,8 +1,8 @@
 # AGENTS.md — hard rules for work in this repo
 
-Read docs/PLAN.md for the plan, docs/ARCHITECTURE.md for how the app
-fits together, docs/HARNESS.md for the gates, docs/GLOSSARY.md for
-feature names.
+Read docs/ARCHITECTURE.md for how the app fits together and how it
+is tested, docs/DESIGN.md for the design system and feature names,
+docs/DATA.md for the hymn data, docs/DECISIONS.md for why.
 
 ## Data rules (never break)
 1. Lyrics enter the repo only from: (a) the owner's own transcription
@@ -42,17 +42,21 @@ feature names.
 
 ## Workflow
 - Feature work: one task = one branch (work/<feature-name>) = one PR,
-  ~400 changed lines max. Restate the task, files, and plan section
-  before coding.
+  ~400 changed lines max. Restate the task and the files before
+  coding.
 - Exception (docs/DECISIONS.md): build fixes that unblock a red CI may
   land directly on main — a red main blocks everything. Check CI after
   every push; red is blocking, not background noise.
-- Ambiguities go to PLAN.md Open Questions. Never guess silently.
-- Commit format: phase<n>(<area>): <summary>.
-- Every task lands with tests, updates PLAN.md checkboxes in the same
-  commit, and passes ./gradlew lint test assembleDebug (CI runs the
-  same; local Gradle may be unavailable in some environments — then
-  CI is the check, and the commit message says so).
+- Ambiguities go to the owner (open questions are GitHub issues).
+  Never guess silently.
+- Commit format: `<area>: <summary> (D-n)`.
+- Definition of done: code and tests in the same change; CI green
+  (`./gradlew lint test assembleDebug` locally when Gradle is
+  available — otherwise CI is the check, and the commit message says
+  so); the docs that describe the changed behaviour updated in the same
+  change; a DECISIONS entry for a decision; a CHANGELOG line under
+  `## [Unreleased]` for anything a reader notices; no TODO without an
+  issue; data changes carry the validator output in the PR.
 
 ## Code rules
 - domain/ is pure Kotlin: no Android imports, no I/O. All business
@@ -79,11 +83,10 @@ feature names.
   never check or download on their own), and no other content download
   without a DECISIONS.md entry.
 - Feature names in code, comments and docs — no work-label IDs
-  (docs/GLOSSARY.md). Decision numbers appear only in DECISIONS.md
-  and PLAN.md's decision table — never in code or build-file
-  comments; point at the document instead ("see docs/DECISIONS.md").
+  (docs/DESIGN.md §7). Cite a decision by its number (D-n), which
+  never changes.
 
-## CI lessons (learned the hard way, 2026-12-01/02 — full table in docs/HARNESS.md)
+## CI lessons (each one cost a red run)
 - AGP 9 has built-in Kotlin: never apply the
   `org.jetbrains.kotlin.android` plugin.
 - Room 2.x has no `@Fts5` — the FTS5 table is raw DDL + triggers

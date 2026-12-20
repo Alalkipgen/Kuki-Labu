@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The screenshot tour (docs/HARNESS.md): runs ScreenshotTour on the
+# The screenshot tour (docs/ARCHITECTURE.md §8): runs ScreenshotTour on the
 # connected emulator once per system font scale and pulls the PNGs to
 # app/build/screenshot-tour/fs<scale>/. Run by
 # .github/workflows/screenshot-tour.yml inside the emulator runner; it

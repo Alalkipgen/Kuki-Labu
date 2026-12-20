@@ -1,6 +1,6 @@
 package com.kukilabu.domain.model
 
-/** A singable text of a hymn (one language version). See docs/PLAN.md §4.3. */
+/** A singable text of a hymn (one language version). See docs/ARCHITECTURE.md §2. */
 data class HymnText(
     val id: String,
     val workTitle: String,
@@ -84,7 +84,7 @@ data class DeletedCollection(
     val entries: List<EntryKey>,
 )
 
-/** A named, ordered list of entries for a service (docs/PLAN.md §5.2). */
+/** A named, ordered list of entries for a service. */
 data class Setlist(
     val id: Long,
     val name: String,

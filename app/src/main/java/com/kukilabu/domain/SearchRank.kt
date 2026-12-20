@@ -14,7 +14,7 @@ data class Candidate(
 )
 
 /**
- * Ranking tiers (docs/PLAN.md §6.4): exact number (handled by number-jump,
+ * Ranking tiers (docs/ARCHITECTURE.md §5): exact number (handled by number-jump,
  * tier 0 at the call site) > title > first line > any lyric line > writer
  * > ignoring spaces.
  * Pure Kotlin so the golden-search harness can test it on the JVM.
@@ -67,8 +67,8 @@ object SearchRank {
     }
 
     /**
-     * The words the phrase-loosening fallback requires (docs/PLAN.md
-     * §3): when an exact-phrase search finds nothing, a hymn still
+     * The words the phrase-loosening fallback requires
+     * (docs/ARCHITECTURE.md §5): when an exact-phrase search finds nothing, a hymn still
      * counts if every one of these words appears somewhere in its
      * text. Only words of ≥ 3 chars qualify — the trigram minimum.
      */

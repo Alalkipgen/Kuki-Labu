@@ -3597,3 +3597,22 @@ docs/PLAN.md §2.
   Test: `tool/test_site.py` — a page that calls the app Kuki-Labu
   outside an address fails (with a fixture); `BackupTest` (JVM) and
   `BackupFilesTest` (device) — the new file name.
+- **D-192 (2026-12-20)** Eight documents. The owner asked for 7–8
+  documents, in English, short. Kept: README, AGENTS, CHANGELOG and
+  docs/ ARCHITECTURE, DESIGN, DATA, DECISIONS, RELEASE. Merged:
+  HARNESS (tests and CI → ARCHITECTURE §8; definition of done →
+  AGENTS; device pass → RELEASE), GLOSSARY (→ DESIGN §7, refreshed:
+  no version labels, no features that were never built), and
+  DRIVE-SYNC-SETUP (renamed RELEASE, which also gains the release
+  steps, the signing key and the owner checklist). Removed — finished
+  or point-in-time, kept in git history: PLAN (63 of 70 items done,
+  its section numbers already stale in code comments; the only
+  document with Myanmar text), AUDIT, REPO-QUALITY-REPORT,
+  REFERENCE-RESEARCH-ROADMAP and the Drive sync handoff plan. Their
+  open owner questions became GitHub issues; their open owner tasks are
+  RELEASE's checklist. Code comments now point at ARCHITECTURE,
+  DATA or a D-number. AGENTS' rules follow practice: commits are
+  `<area>: <summary> (D-n)`, decisions are cited by number.
+  Test: `tool/test_docs.py` (CI) — relative links and named documents
+  exist (the two history logs may name removed ones), every D-n cited
+  has its entry, documents have no Myanmar text; fixtures must fail.

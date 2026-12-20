@@ -1,7 +1,7 @@
 # Architecture
 
-How Kuki-Labu is built and why. Plan: docs/PLAN.md. Decisions:
-docs/DECISIONS.md. Verification: docs/HARNESS.md.
+How Kuki Labu is built, and how it is tested (§8). Why each choice
+was made: docs/DECISIONS.md.
 
 ## 1. Shape
 
@@ -61,7 +61,7 @@ variant by the Gradle `pack<Variant>Hymns` tasks into
 (docs/DATA.md, "Sealed packs").
 Release variants always pack settled books only; debug (`.dev`) packs
 everything. The Android app is the only front end: the companion PWA
-(Phase 7) was discontinued (D-37).
+was discontinued (D-37).
 
 ## 3. Runtime data flow
 
@@ -101,8 +101,8 @@ user database is the opposite: content updates never touch it (D-12).
   `normalizedBody`, `tokenize='trigram'`, created by raw DDL from a
   Room callback (`HymnFtsSchema`, idempotent on every open) with
   insert/update/delete triggers keeping it in sync. Raw DDL because
-  Room 2.x has no `@Fts5` (D-16); the Phase 8 Room 3.0 migration
-  revisits this (D-22). Search queries it via `@RawQuery` — Room
+  Room 2.x has no `@Fts5` (D-16); a Room 3.0 migration
+  would revisit this (D-22). Search queries it via `@RawQuery` — Room
   cannot validate a query against a table outside its schema.
 
 **user.db** (Room, version 6, BundledSQLiteDriver):
@@ -128,7 +128,7 @@ user database is the opposite: content updates never touch it (D-12).
 - Migration 1→2 drops and recreates both tables: v1 keyed rows by
   text ID, and the app had never been released, so no user data
   existed to preserve. That excuse expires at v1.0 — from then on,
-  migrations preserve data and are tested (docs/HARNESS.md).
+  migrations preserve data and are tested (§8).
   Migration 2→3 only adds the setlist tables, 3→4 only
   `user_chords`, 4→5 only `setlists.syncId`, the ID a setlist
   shares across the reader's phones (Drive sync), and 5→6 only the
@@ -222,23 +222,22 @@ Merge or Replace question, Sync now, Sign out and Delete cloud backup.
 1. **Number-jump first**: `domain/NumberJump` parses `[book-code]
    number` / bare numbers; a hit becomes tier 0.
 2. **Normalize** (`domain/Normalize`): lowercase, punctuation
-   stripped, variant map applied (data-driven, §4.6 of the plan).
+   stripped, variant map applied (data-driven, `data/normalization.json`).
 3. **FTS candidates**: the normalized query as a quoted phrase against
    `hymns_fts` (trigram substring matching), `ORDER BY rank LIMIT 60`.
    Queries under 3 normalized characters return nothing (trigram
    floor) — number-jump covers that case.
 4. **Rank** (`domain/SearchRank`, pure Kotlin): tiers — number,
    title, first line, lyric line, writer/composer metadata — stable within a tier.
-   Known spec debt (Phase 3, plan §6.4): no BM25 hand-off
+   Known debt: no BM25 hand-off
    (`ftsScore` is a placeholder 0.0), no line-start-distance
    tiebreak, phrase matching is strict about word order.
-5. **Snippet**: the first normalized line containing a query token —
-   known debt: the UI should show the real lyric line with the match
-   highlighted (Phase 3 completion task).
+5. **Snippet** (`domain/Snippet`): the first original line with the
+   whole query (else with any query word of 3+ letters), and the
+   ranges to highlight in it (D-42).
 
 Everything except step 3's SQL is pure Kotlin and unit-tested on the
-JVM; the golden-search harness (docs/HARNESS.md §2) is the gate that
-will hold the whole pipeline to ≥ 90% top-3.
+JVM; the golden-search gate (§8) holds the whole pipeline to ≥ 90% top-3.
 
 ## 6. Startup and failure behaviour
 
@@ -249,8 +248,8 @@ key (contentHash + INDEX_FORMAT, D-28) differs from the stored one; when
 the sidecar says nothing changed, the full pack is not even parsed. The
 hymn data is the downloaded hymn update (Settings › Hymn updates,
 docs/DATA.md) when its dataVersion is greater than the bundled pack's,
-else the bundled pack. The import is one transaction; the §6.5 budget
-is < 3 s on the device profile. Failures never crash or brick the app:
+else the bundled pack. The import is one transaction; its budget
+is < 3 s on an old phone. Failures never crash or brick the app:
 a downloaded update that does not open or import is deleted and the
 bundled pack imported instead, and a bundled-pack failure is surfaced
 on the About screen.
@@ -272,8 +271,59 @@ on the About screen.
     and a sealed pack checked for size, SHA-256 and header before it
     is imported; never checked or downloaded on its own).
   A Google Play build would need a flavor without the app updater and
-  without the install permission (owner decision D2).
-- No DI framework, no image loader, no analytics: the dependency list
-  is in plan §6.6, and additions need a DECISIONS entry.
+  without the install permission.
+- No DI framework, no image loader, no analytics: the dependencies
+  are in `gradle/libs.versions.toml`, and additions need a DECISIONS entry.
 - No multi-module split. (The discontinued PWA was plain JS over the
   same pack JSON, so there was never a shared KMP module; D-37.)
+
+## 8. Tests and CI
+
+A gate is listed here only if tests back it; a green run never counts
+for a layer with no tests in it.
+
+| Gate | What it proves | Where |
+|---|---|---|
+| Unit (JVM) | Pure rules: normalization, number-jump, ranking, snippets, setlists, sync merge, update parsing, contrast of every theme, layout arithmetic | `app/src/test` |
+| Instrumented | The real UI and on-device data on API 24 and 36: Library → Reader → Saved, keypad, swipes, sheets and dialogs in all 20 styles at 2× font size, pack import safety, setlist transactions under injected faults, Room migrations | `app/src/androidTest` (CI `ui-tests`) |
+| Golden search | Fixed queries → expected top 3, ≥ 90 % to pass | `GoldenSearchTest` (JVM) + `FtsSearchInstrumentedTest` (device) |
+| Data validation | Corpus schema and integrity | `tool/validate_data.py` |
+| Release rule | Release packs keep settled books only; the pack in a built APK is checked | `tool/test_release_rule.py`, `tool/check_release_pack.py` |
+| Pack sealing, hymn updates | Sealed packs refuse any changed byte or wrong key; a published update is only what an app accepts | `tool/test_pack_seal.py`, `tool/test_publish_pack.py`, `tool/verify_published.py`, `HymnDataUpdaterTest` |
+| Chord rule | Chords strip back to the exact lyrics | `tool/test_chord_rule.py`, `ChordProTest`, `ReaderChordsTest` |
+| Fonts | Every bundled font is subset to Latin and has every character the hymns and UI use | `tool/subset_fonts.py --check` |
+| Website | `site/` loads nothing from elsewhere, names the app Kuki Labu, links and policy text intact | `tool/test_site.py` |
+| Lint | Android lint errors fail the build | `./gradlew lint` |
+
+**Golden search.** Each corpus has its own set: the real one beside the
+private hymns (Kuki-Labu-Data), and `fixtures/test-data/golden-search.tsv`
+from `tool/make_fixture.py` for pull requests. A row is a query and its
+expected top-3 entry keys. The JVM test builds the corpus as
+`PackImporter` does and runs the app's Normalize + SearchRank path;
+SQLite's trigram MATCH is emulated as substring containment, so rows
+rely on tier order only. The device test runs every query through the
+real FTS5 index. Below 90 % the release does not ship: fix ranking or
+normalization data, never the expected results.
+
+**Data validation.** `validate_data.py` runs on every pull request
+(on `fixtures/`, which must equal what `make_fixture.py` writes) and in
+Kuki-Labu-Data's own workflow: manifest shape, duplicate numbers,
+entries ↔ files, orphan songs, required fields, person objects,
+`proofread`. With `--release`, unsettled books are left out, not
+errors, and settled books need proofread ≥ 1. `pack_data.py` validates
+before it packs.
+
+**Workflows** (each file's comments hold the details):
+
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | pull requests, push to main | the tool rules above, fonts, `./gradlew lint test assembleDebug`, then `ui-tests` on API 24 and 36 via `tool/connected_tests.sh` (a hung run is named and retried once; a failing test never is) |
+| `release.yml` | tag `vX.Y.Z`, owner approval | signed release APK, draft release (docs/RELEASE.md) |
+| `test-apk.yml` | push to main, manual | test-signed APK with every real book, pushed to the private Kuki-Labu-Test-Builds repository |
+| `screenshot-tour.yml` | manual | `ScreenshotTour` on one emulator at several font scales: every screen, sheet and dialog as PNGs (artifact kept one day — the pictures show hymn texts) |
+| `pages.yml` | push to main touching `site/` | `test_site.py`, then GitHub Pages publishes the website |
+
+Locally: `./gradlew lint test assembleDebug`; one emulator:
+`./gradlew connectedDebugAndroidTest`, or
+`FONT_SCALES="1.0 2.0" bash tool/screenshot_tour.sh`. Commit the Room
+schemas under `app/schemas/` whenever a schema version changes.

@@ -26,7 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The on-device half of the golden-search gate (docs/HARNESS.md §2).
+ * The on-device half of the golden-search gate (docs/ARCHITECTURE.md §8).
  * The JVM harness cannot run SQLite's FTS5 trigram MATCH, so it selects
  * candidates by substring containment and says so. This test closes
  * that gap: it imports the committed pack through the real

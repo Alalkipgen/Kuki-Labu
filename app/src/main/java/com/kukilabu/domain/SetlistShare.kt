@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * A setlist as shared JSON (docs/PLAN.md §5.2): the list's name and
+ * A setlist as shared JSON: the list's name and
  * its entries by key — book plus number, the same identity the app
  * uses everywhere — so a worship leader can send the file over any
  * messenger and whoever leads next week imports it. Pure text in,

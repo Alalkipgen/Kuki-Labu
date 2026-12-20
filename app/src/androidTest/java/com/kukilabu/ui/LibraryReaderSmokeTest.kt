@@ -31,7 +31,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Compose UI smoke test (docs/HARNESS.md §1): with the bundled
+ * The Compose UI smoke test (docs/ARCHITECTURE.md §8): with the bundled
  * pack imported on launch, the Library shows the first book, hymn 1
  * opens in the reader with its title and first verse line, favouriting
  * it there makes it appear under the Saved tab's Favourites. No sleeps — every

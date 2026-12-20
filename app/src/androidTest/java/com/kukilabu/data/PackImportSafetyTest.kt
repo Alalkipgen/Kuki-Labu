@@ -27,8 +27,7 @@ import org.junit.runner.RunWith
 
 /**
  * Import safety gate: a truncated or malformed bundled pack is rejected
- * before import, so the last-known-good content remains readable. This is
- * the on-device form of the import-spike acceptance rule in PLAN.md.
+ * before import, so the last-known-good content remains readable.
  */
 @RunWith(AndroidJUnit4::class)
 class PackImportSafetyTest {

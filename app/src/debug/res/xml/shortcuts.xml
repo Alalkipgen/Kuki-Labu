@@ -3,7 +3,7 @@
      (see docs/DECISIONS.md), and shortcut intents need the exact package.
      Keep in sync with src/main/res/xml/shortcuts.xml (AppIconManifestTest checks it).
 
-     Launcher shortcuts (docs/PLAN.md, favourites phase): long-press
+     Launcher shortcuts (favourites): long-press
      the launcher icon for Search and Favourites. The intents carry
      kukilabu:// deep links that MainActivity routes to the tab. These
      carry the Lyre icon; shortcuts_book_music.xml is the same with the

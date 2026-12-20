@@ -576,7 +576,7 @@ until one is chosen, D-187), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
 control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale, times Settings → App text size (default 100 %; with the phone's font size it stops at twice the standard size, D-120), which the lyrics, their header title and the Text & spacing preview ignore (D-114); an open sheet or dialog keeps its window as it changes (D-179), and a new size fades in over 220 ms over a picture of the old one while a sheet's height glides to fit, at once with Remove animations on (D-185). The app
 respects system font scale up to 200% without clipping — verified by
-`ReaderFontScaleTest` (docs/HARNESS.md): at the 40 sp maximum with
+`ReaderFontScaleTest` (docs/ARCHITECTURE.md §8): at the 40 sp maximum with
 the font scale at 200%, every lyric line wraps inside the screen at
 the top and the end of a hymn, and the top bar's number and the dock
 stay on screen (D-63).
@@ -743,3 +743,34 @@ measured contrast table re-run, screenshots in the PR, and this
 document updated — the constraints above (contrast floors, reader
 scale, target sizes, number-first navigation) are the contract the
 design works within.
+
+## 7. Feature names
+
+Use these names in code, comments, commit messages, issues and docs —
+no work-label IDs ("P1-3", "TASK-7"). Decisions are cited as D-n
+(docs/DECISIONS.md).
+
+| Name | What it is |
+|---|---|
+| library | Book bar + hymn list (number / A–Z), Hymn of the Day |
+| number-jump | Type a number (or "HB 145" in Search) → that hymn opens |
+| reader | The lyrics page: verses, chorus, chords, text size, focus mode, keep-awake |
+| search | One box over number, title, first line, lyric lines and writer, ranked |
+| favourites | Starred hymns, in collections; with history and setlists on the Saved tab |
+| history | The last 100 hymns opened |
+| setlists | Named, ordered lists for a service; run mode walks through them |
+| auto-scroll | The reader scrolls itself, timed per hymn |
+| share-card | Verses shared as an image (lyric card) or as text |
+| tunes | Solfa notation shown with a hymn |
+| settings | Styles and themes, fonts, text size, backup, sync, updates, About |
+| app-update | Settings › App › Check for updates: a newer signed APK from GitHub Releases |
+| hymn-updates | Settings › Hymn updates: a newer sealed pack from Kuki-Labu-hymns, checked against a signed manifest |
+| drive-sync | Opt-in Sync with Google: favourites, setlists, own chords and auto-scroll times through the reader's Drive app folder |
+| backup | Save and restore user data as a "Kuki Labu backup" JSON file |
+| entry | One hymn text placed in one book at one number; (bookId, number) is its key |
+| pack-data | Build step packing the corpus into hymns-pack.json (`tool/pack_data.py`) |
+| sealed-pack | The pack as an app carries it: hymns-pack.klp, AES-GCM sealed (`tool/PackSeal.java`) |
+| publish-pack | Builds one hymn update's release assets (`tool/publish_pack.py`) |
+| validate-data | The corpus validation gate (`tool/validate_data.py`) |
+| golden-search | The fixed query → expected results set for search |
+| ocr-import | OCR text → draft song files (`tool/ocr_import.py`, dry run by default) |

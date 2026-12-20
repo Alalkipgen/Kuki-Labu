@@ -5,7 +5,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Backup rules (docs/PLAN.md): the manifest must declare deliberate
+ * Backup rules: the manifest must declare deliberate
  * rules, and the rules must keep what only the user can recreate
  * (user.db — favourites, history, setlists — and the settings
  * DataStore) while leaving out the hymn corpus (hymns.db), which the

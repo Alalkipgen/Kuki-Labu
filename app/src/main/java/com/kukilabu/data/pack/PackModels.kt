@@ -2,7 +2,7 @@ package com.kukilabu.data.pack
 
 import kotlinx.serialization.Serializable
 
-/** On-disk pack format: output of tool/pack_data.py (docs/PLAN.md §4.2). */
+/** On-disk pack format: output of tool/pack_data.py (docs/DATA.md). */
 @Serializable
 data class HymnPack(
     val dataVersion: Int,

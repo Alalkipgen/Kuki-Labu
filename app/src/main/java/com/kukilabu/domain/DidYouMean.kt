@@ -1,8 +1,8 @@
 package com.kukilabu.domain
 
 /**
- * "Did you mean" suggestions for searches that return nothing
- * (docs/PLAN.md, Phase 3 completion). Pure domain logic: the caller
+ * "Did you mean" suggestions for searches that return nothing.
+ * Pure domain logic: the caller
  * supplies the vocabulary (normalized words from titles, first lines
  * and writers); each unknown query token of ≥ 4 chars is replaced by
  * the closest vocabulary word within edit distance 2, if one exists.

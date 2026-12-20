@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Subset the bundled fonts to the Latin the app draws (see docs/HARNESS.md).
+"""Subset the bundled fonts to the Latin the app draws (see docs/ARCHITECTURE.md §8).
 
 The app renders only Latin: Thadou hymn text and English UI text. The
 published font files also carry Greek, Cyrillic, Vietnamese and large

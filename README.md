@@ -18,8 +18,7 @@ favourites, history, setlists + run mode, settings) is built and
 CI-verified. The companion web version (PWA) was discontinued on
 2026-12-12 (docs/DECISIONS.md, D-37). The repository currently includes **755 hymns**
 across three books (`Houbungla` 517, `Ladeilhen` 219, `Lachom` 19) while
-rights clearance and Dual-Audience Youth/Worship upgrades progress — see
-[docs/PLAN.md](docs/PLAN.md).
+rights clearance progresses.
 
 ## Download
 Releases are published on this repo's
@@ -75,14 +74,12 @@ contributions with a rights grant, or verified public-domain
 sources — never extracted from another app.
 
 ## Docs
-- [docs/PLAN.md](docs/PLAN.md) — final dual-audience architecture, design & phased roadmap
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the app fits together
-- [docs/DESIGN.md](docs/DESIGN.md) — design system, tokens, measured contrast
-- [docs/HARNESS.md](docs/HARNESS.md) — tests, CI, gates and their status
+- [AGENTS.md](AGENTS.md) — rules for anyone (or any agent) changing the code
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the app fits together; tests and CI
+- [docs/DESIGN.md](docs/DESIGN.md) — design system, tokens, contrast, feature names
+- [docs/DATA.md](docs/DATA.md) — hymn data format, hymn updates, contributing
 - [docs/DECISIONS.md](docs/DECISIONS.md) — every decision, numbered and dated
-- [docs/DATA.md](docs/DATA.md) — hymn data format and contributing
-- [docs/GLOSSARY.md](docs/GLOSSARY.md) — feature names used in code and docs
-- [docs/REPO-QUALITY-REPORT.md](docs/REPO-QUALITY-REPORT.md) — v1.0 audit: quality grades, findings and the plan
+- [docs/RELEASE.md](docs/RELEASE.md) — shipping a version, signing key, Google setup
 - [CHANGELOG.md](CHANGELOG.md) — release notes
 
 ## License

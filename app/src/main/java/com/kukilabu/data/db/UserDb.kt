@@ -43,7 +43,7 @@ data class EntryKeyRow(
 )
 
 /**
- * A named setlist (docs/PLAN.md §5.2); entries live in their own table.
+ * A named setlist; entries live in their own table.
  * [syncId] names it on every phone of the reader's (Drive sync), where
  * [id] is this phone's own; a new setlist gets a fresh one.
  */
@@ -120,7 +120,7 @@ data class SetlistRow(
 
 @Dao
 interface UserDao {
-    // Favourites read in book + number order (the plan's acceptance rule),
+    // Favourites read in book + number order (the favourites rule),
     // not in the order they were added.
     @Query("SELECT bookId, number FROM favourites ORDER BY bookId, number")
     fun favouriteKeys(): Flow<List<EntryKeyRow>>

@@ -1,7 +1,7 @@
 package com.kukilabu.domain
 
 /**
- * Search normalization for Thadou spelling variation (docs/PLAN.md §4.6).
+ * Search normalization for Thadou spelling variation (docs/ARCHITECTURE.md §5).
  * Applied identically to indexed text and to queries. The variant map is
  * data (data/normalization.json), never hardcoded spellings.
  */

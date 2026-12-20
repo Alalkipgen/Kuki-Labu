@@ -3,7 +3,7 @@ package com.kukilabu.domain
 import com.kukilabu.domain.model.EntryKey
 
 /**
- * The hymn of the day (docs/PLAN.md, library): one hymn per day,
+ * The hymn of the day (library): one hymn per day,
  * the same for every user, with no server and no notification — a
  * pure function of the day number and the entry list, so every
  * install shows the identical pick.

@@ -3,8 +3,7 @@ package com.kukilabu.domain
 import com.kukilabu.domain.model.HymnEntry
 
 /**
- * The plain-text form of a hymn for sharing and copying
- * (docs/PLAN.md, Phase 5): number, title, first verse. Pure so the
+ * The plain-text form of a hymn for sharing and copying: number, title, first verse. Pure so the
  * exact text is unit-tested; [fullHymn] formats the complete lyrics
  * (all verses + chorus) for Copy actions.
  */
