@@ -50,8 +50,12 @@ in the Google account that owns the project.
    name, email and ID from Drive itself.
 6. **Clients** → Create client → Android, twice:
    - package `com.kukilabu.app`, SHA-1 of the **release** key
-     (`keytool -list -v -keystore <release.jks> -alias <alias>`,
-     the "SHA1:" line);
+     `57:ED:69:C0:0D:4E:30:FD:71:C0:B4:33:57:86:0C:A8:B5:4B:F8:D5`
+     (read from the published 1.0.0 APK; its SHA-256 is the
+     `RELEASE_CERT_SHA256` the release workflow checks). Take it from
+     an APK, not from a keystore file — a copy of another key gives
+     another SHA-1: `apksigner verify --print-certs app-release.apk`,
+     the "SHA-1 digest" line;
    - package `com.kukilabu.app`, SHA-1 of the **Test APK** key
      `11:2D:00:47:A1:2A:4F:1D:6C:41:62:BF:B2:D2:7E:E0:B1:BB:73:A2`.
    No Web client and no client secret are needed. Debug builds are
@@ -88,6 +92,11 @@ repository's home page can simply link to `/Kuki-Labu/`.
 Install the Test APK, Settings › Sync with Google › Sign in with Google. A
 snackbar "Sign-in isn't set up for this version of the app yet" means
 Google did not match the package and SHA-1 (step 6) — wait a few
-minutes after creating the client, then check the SHA-1. While the
-app is in Testing, an account that is not a test user is refused by
-Google's own screen.
+minutes after creating the client, then check the SHA-1. Google shows
+the account picker first and refuses only after an account is chosen,
+so the snackbar comes after the picker (before D-188 nothing was
+shown at all). "Couldn't sign in (Google error N)" gives Google's own
+status code N; logcat has the same line under the tag `KukiLabu`
+(`adb logcat -s KukiLabu`), with the code only — never the account.
+While the app is in Testing, an account that is not a test user is
+refused by Google's own screen.

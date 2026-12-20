@@ -4,6 +4,7 @@ import android.accounts.Account
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.auth.api.identity.ClearTokenRequest
@@ -46,7 +47,15 @@ class GoogleDriveAccess(context: Context) : DriveAccess {
     }
 
     override fun granted(resultCode: Int, data: Intent?): String {
-        if (resultCode != Activity.RESULT_OK || data == null) throw SignInException.Cancelled()
+        // Google puts its status in the result even when the screen closes
+        // with RESULT_CANCELED: a package or signing key it does not know
+        // comes back that way as DEVELOPER_ERROR after the account is
+        // picked. So the result is always read; only no result at all, or
+        // the CANCELED status in it, means the reader backed out.
+        if (data == null) {
+            if (resultCode != Activity.RESULT_CANCELED) Log.w(LOG_TAG, "Google's screen closed with no result ($resultCode)")
+            throw SignInException.Cancelled()
+        }
         val result = try {
             client.getAuthorizationResultFromIntent(data)
         } catch (e: ApiException) {
@@ -92,16 +101,18 @@ class GoogleDriveAccess(context: Context) : DriveAccess {
         throw failure(e)
     }
 
+    /** Google's status as a [SignInException]; anything but a cancel is logged (its code only — never the account or a token). */
     private fun failure(e: ApiException): SignInException = when (e.statusCode) {
         CommonStatusCodes.CANCELED -> SignInException.Cancelled()
         CommonStatusCodes.NETWORK_ERROR, CommonStatusCodes.TIMEOUT -> SignInException.Offline()
         CommonStatusCodes.DEVELOPER_ERROR -> SignInException.NotSetUp()
         CommonStatusCodes.SIGN_IN_REQUIRED, CommonStatusCodes.RESOLUTION_REQUIRED -> SignInException.Reconnect()
         else -> SignInException.Failed(e.statusCode)
-    }
+    }.also { if (it !is SignInException.Cancelled) Log.w(LOG_TAG, "Google sign-in refused: status ${e.statusCode}") }
 
     private companion object {
         const val GOOGLE_ACCOUNT_TYPE = "com.google"
+        const val LOG_TAG = "KukiLabu"
     }
 }
 
