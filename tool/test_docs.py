@@ -76,6 +76,8 @@ def main() -> int:
     entries = set(DECISION_ENTRY.findall((ROOT / "docs/DECISIONS.md").read_text(encoding="utf-8")))
     failures: list[str] = []
     for name in tracked():
+        if name == "tool/test_docs.py":  # its fixtures name what must fail
+            continue
         text = (ROOT / name).read_text(encoding="utf-8", errors="replace")
         if name.endswith(".md"):
             failures += link_problems(name, text, ROOT)
