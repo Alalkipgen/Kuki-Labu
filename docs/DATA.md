@@ -104,6 +104,10 @@ The app accepts an update only when:
    packMode), books, hymn counts and song count equal the manifest's,
    and a production update holds settled books only.
 
+No manifest on the channel means no update yet (up to date); a
+manifest without its `manifest.json.sig` is refused as not signed, the
+same as a signature that does not verify.
+
 Only then is it imported, in one transaction, and kept in the app's
 no-backup files (`hymn-data/`). On each start the app uses the kept
 update while its dataVersion is greater than the bundled pack's; an app

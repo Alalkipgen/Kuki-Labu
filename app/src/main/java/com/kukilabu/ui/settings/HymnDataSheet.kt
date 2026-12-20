@@ -40,6 +40,7 @@ import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.Symbols
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
@@ -112,9 +113,10 @@ fun HymnDataSheet(
         activeJob?.cancel()
         uiState = HymnDataUiState.Downloading(manifest, packUrl, 0)
         activeJob = scope.launch {
-            val result = updater.download(manifest, packUrl) { percent ->
+            val progress = progressWhileActive(scope, coroutineContext.job) { percent ->
                 uiState = HymnDataUiState.Downloading(manifest, packUrl, percent)
             }
+            val result = updater.download(manifest, packUrl, progress)
             uiState = when (result) {
                 is HymnDataDownload.Ready -> {
                     install(result.update, packUrl)

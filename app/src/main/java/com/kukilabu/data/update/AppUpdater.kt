@@ -145,6 +145,9 @@ class AppUpdater(
                         while (true) {
                             currentCoroutineContext().ensureActive()
                             val read = input.read(buffer)
+                            // A read can block for seconds: a download cancelled
+                            // meanwhile writes and reports nothing more.
+                            currentCoroutineContext().ensureActive()
                             if (read == -1) break
                             written += read
                             if (written > update.apkSize) {

@@ -62,6 +62,11 @@ workflow refuses any other top section.
   Text & spacing size.
 
 ### Fixed
+- **Cancel a download:** one tap on Cancel now stops a hymn update or
+  app update download. A download that was slow to answer could show
+  its progress again after Cancel, as if it were still running.
+- **Hymn updates:** an update whose signature is missing is now refused
+  ("Couldn't verify this update") instead of being shown as up to date.
 - **Lyrics page dock:** ⏭ has its soft circle again, like ⏮; it went
   missing once the next hymn was found a moment after the page opened.
 - **Themes in the lyrics page's Aa sheet:** Light, Dark, Sepia and Aura

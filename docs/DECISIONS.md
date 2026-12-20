@@ -3508,3 +3508,19 @@ docs/PLAN.md §2.
   the new size is laid out under the pictures, that the pictures are
   gone after the fade and that the sheet keeps its window; and that a
   full-screen dialog's text grows with App text size.
+- **D-186 (2026-12-20)** One tap on Cancel stops a download, and a hymn
+  update without its signature is refused. The download loops checked
+  for cancellation only before each read, so a read that blocked while
+  the reader tapped Cancel still wrote and reported its bytes, and the
+  report, set from the download's thread, could put the sheet back to
+  Downloading after Cancel had set it to the update again. The loops
+  (`GitHubHttps.download`, `AppUpdater.downloadAndVerify`) now check
+  again after each read, and both sheets post progress to their own
+  scope and apply it only while that download still runs
+  (`progressWhileActive`). `HymnDataUpdater.check` took a missing
+  `manifest.json.sig` (HTTP 404) for "no release yet" and said Up to
+  date; only a missing manifest means that now, and a missing signature
+  is `Refused(NOT_SIGNED)`, like one that does not verify.
+  Test: `DownloadProgressTest` (JVM) drops a report that arrives after
+  Cancel; `HymnDataUpdaterTest.missingSignatureIsRefused` (JVM) refuses
+  a manifest with no signature and keeps other HTTP errors as errors.
