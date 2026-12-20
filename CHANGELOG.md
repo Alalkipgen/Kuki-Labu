@@ -226,11 +226,14 @@ workflow refuses any other top section.
   where you scrolled. The preview shows a book bar, and Book bar design
   › Pills now also turns Customize's tabs and the Aa sheet's choices
   into separate pills — you see it before you tap Apply.
-- **Aa sheet:** reading settings are grouped in four cards — Text,
-  Show, Auto-scroll and Look — each showing its current value. Text
-  sizes are one tap away as chips, line spacing reads Tight · Normal ·
-  Relaxed, and Sol-fa, Chords and Full chorus are chips you tap on or
-  off.
+- **Aa sheet:** reading settings are in four sections — Text, Show,
+  Auto-scroll and Look — with a thin line between them instead of
+  cards; Text and Auto-scroll show their current value. The text size
+  has round − / + buttons like Settings › Text size, line spacing reads
+  Tight · Normal · Relaxed, and Sol-fa, Chords and Full chorus are chips
+  you tap on or off. Auto-scroll says its time is for this hymn only,
+  and every row in Look is named (Lyrics header, Verse, Chorus, Theme,
+  Background), with each background colour's name under it.
 - **Chord editor:** the key is shown once, in the top bar, and opens a
   Key sheet (Major / Minor, twelve keys with their sharps or flats, and
   the key's chords) instead of a long list. Words without a chord show

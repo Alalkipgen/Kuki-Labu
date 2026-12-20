@@ -461,6 +461,13 @@ AMOLED Cyber-Mint). One branch per item, stacked in this order.
 - [x] Reader dock: the idle ⏭ gets the soft disc ⏮ has (D-183)
 - [x] Large-text QA (screenshot tour at 200 %): Did you mean wraps instead of cutting the word; Add to setlist names take two lines beside ✓ Added; tour step 19 reaches the Custom size dialog again; Import / Share chords drop the ".cho file (ChordPro)" line (owner: one-line rows stay centred)
 
+### Phase 3 — Owner request: Aa sheet sections
+
+From the owner's sketch (2026-12-20). One branch per item, stacked in
+this order. The Lyrics header styles stay as they are.
+
+- [x] Aa sheet: four sections with hairlines instead of cards; − / + like Settings › Text size; captions over Line spacing, Start delay and every Look row; "This hymn only"; background names (D-184)
+
 ### Phase 3 — Production audit
 
 Senior-engineer audit before v1.0; the plan, findings and progress live

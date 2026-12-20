@@ -30,12 +30,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The Aa sheet in four cards (Text, Show, Auto-scroll, Look): a small
- * and a big A for the text size (no A− / A+) with the size alone as the
- * card's value, the line-spacing words, the Show chips (label only), an
- * Edit chords row, the Start delay with its own heading inside the
- * Auto-scroll card, above Reset, and the Look card's verse and chorus
- * pickers for the default layout.
+ * The Aa sheet in four sections (Text, Show, Auto-scroll, Look), each
+ * with its heading: − / + with a small and a big A for the text size
+ * (no A− / A+) and the size alone as the section's value, Line spacing
+ * in words under its caption, the Show chips (label only), an Edit
+ * chords row, "This hymn only" under Auto-scroll, Start delay above
+ * Reset, and the Look section's named rows — the lyrics header, the
+ * verse and chorus pickers for the default layout, Theme, and the
+ * Background swatches with their names.
  */
 @RunWith(AndroidJUnit4::class)
 class ReadingSheetCardsTest {
@@ -47,6 +49,7 @@ class ReadingSheetCardsTest {
     private var savedSize: Int? = null
     private var savedLineStep: Int? = null
     private var savedDelay: Int? = null
+    private var savedBackground: Int? = null
     private var verseStyle by mutableStateOf(LyricsVerseStyle.INLINE)
     private var chorusStyle by mutableStateOf(LyricsChorusStyle.BAND)
 
@@ -66,7 +69,7 @@ class ReadingSheetCardsTest {
                     onVerseStyle = { verseStyle = it },
                     onChorusStyle = { chorusStyle = it },
                     onTheme = {},
-                    onBackground = {},
+                    onBackground = { index -> savedBackground = index },
                     onShowSolfa = { on -> settings = settings.copy(showSolfa = on) },
                     onRepeatChorus = { on -> settings = settings.copy(repeatChorusFull = on) },
                     hasChords = true,
@@ -84,17 +87,21 @@ class ReadingSheetCardsTest {
     }
 
     @Test
-    fun fourCardsAndTheStartDelayHeading() {
+    fun fourSectionsAndTheirNamedControls() {
         showSheet()
-        listOf("Text", "Show", "Auto-scroll", "Start delay", "Look").forEach { title ->
+        listOf(
+            "Text", "Line spacing", "Show", "Auto-scroll", "Start delay",
+            "Look", "Lyrics header", "Verse", "Chorus", "Theme", "Background",
+        ).forEach { title ->
             composeRule.onNode(isHeading() and hasText(title)).performScrollTo()
         }
+        composeRule.onNodeWithText("This hymn only").assertExists()
         composeRule.onNode(isHeading() and hasText("Text")).performScrollTo()
         composeRule.onNode(isSelectable() and hasText("Normal")).assertIsSelected()
-        // The size alone: the spacing words below already say it (D-163).
+        // The size alone: the spacing words below already say it.
         composeRule.onNodeWithText("19 sp").assertExists()
         composeRule.onNodeWithText("1.5×", substring = true).assertDoesNotExist()
-        // Small A and big A, not the old A− / A+ marks (D-162).
+        // − / + with a small and a big A, not the old A− / A+ marks.
         composeRule.onNode(hasContentDescription("Smaller text")).assertExists()
         composeRule.onNodeWithText("A−").assertDoesNotExist()
         composeRule.onNodeWithText("A+").assertDoesNotExist()
@@ -117,7 +124,7 @@ class ReadingSheetCardsTest {
         composeRule.waitForIdle()
         assertEquals(2, savedLineStep)
 
-        // A chip is its label only, so it keeps its width when tapped (D-163).
+        // A chip is its label only, so it keeps its width when tapped.
         val chorusWidth = composeRule.onNodeWithText("Full chorus").fetchSemanticsNode().size.width
         // Full chorus and Chords are on by default.
         composeRule.onNodeWithText("Full chorus").assertIsOn().performSemanticsAction(SemanticsActions.OnClick)
@@ -160,8 +167,22 @@ class ReadingSheetCardsTest {
     fun otherLayoutsShowNoVerseOrChorusPicker() {
         showSheet(showVerseChorusStyles = false)
         composeRule.onNode(isHeading() and hasText("Look")).performScrollTo()
+        // The header row keeps its name; only the verse and chorus rows go.
+        composeRule.onNode(isHeading() and hasText("Lyrics header")).assertExists()
+        composeRule.onNode(isHeading() and hasText("Verse")).assertDoesNotExist()
         composeRule.onNode(isSelectable() and hasText("Drop")).assertDoesNotExist()
         composeRule.onNode(isSelectable() and hasText("Bracket")).assertDoesNotExist()
+    }
+
+    @Test
+    fun backgroundSwatchesShowTheirNames() {
+        showSheet()
+        // Each swatch is one choice with its visible name; Auto is the default.
+        composeRule.onNode(isSelectable() and hasText("Auto")).performScrollTo().assertIsSelected()
+        composeRule.onNode(isSelectable() and hasText("Lavender")).assertIsNotSelected()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertEquals(2, savedBackground)
     }
 
     private companion object {
