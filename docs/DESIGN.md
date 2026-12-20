@@ -574,7 +574,7 @@ where its row has a fixed height.
 user-selectable, live preview in Settings → Text & spacing; 19 sp
 until one is chosen, D-150), line height selectable
 in three steps (1.3 / 1.5 / 1.8, default 1.5, beside the size
-control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale, times Settings → App text size (default 100 %; with the phone's font size it stops at twice the standard size, D-120), which the lyrics, their header title and the Text & spacing preview ignore (D-114); an open sheet or dialog keeps its window as it changes (D-179). The app
+control in Settings → Text & spacing), stanzas 1.15 em apart (D-46; the gap follows the system font size with the text, D-94). UI text follows the Material 3 type scale, times Settings → App text size (default 100 %; with the phone's font size it stops at twice the standard size, D-120), which the lyrics, their header title and the Text & spacing preview ignore (D-114); an open sheet or dialog keeps its window as it changes (D-179), and a new size fades in over 220 ms over a picture of the old one while a sheet's height glides to fit, at once with Remove animations on (D-185). The app
 respects system font scale up to 200% without clipping — verified by
 `ReaderFontScaleTest` (docs/HARNESS.md): at the 40 sp maximum with
 the font scale at 200%, every lyric line wraps inside the screen at

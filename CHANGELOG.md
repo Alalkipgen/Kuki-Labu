@@ -69,7 +69,11 @@ workflow refuses any other top section.
   accent, corners and the rest); they used to reset them, with a short
   Undo. With the old Dynamic colour on, a tile now changes the page too.
 - **App text size:** choosing a size no longer makes the whole screen
-  flash; the sheet stays open and its text changes size in place.
+  flash. The sheet stays open, and the new size fades in over a moment
+  (the sheet's height glides to fit) instead of every label on screen
+  jumping at once. With Remove animations on it changes at once.
+- **Chord editor:** its labels and buttons now follow Settings › App
+  text size like the rest of the app.
 - **About › Hymn books:** a public-domain book now shows its rights
   label instead of none, and a book the owner publishes with credit to
   its publisher says so.

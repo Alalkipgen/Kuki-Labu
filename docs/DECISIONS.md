@@ -3484,3 +3484,27 @@ docs/PLAN.md §2.
   and caption, "This hymn only", the header caption in a layout without
   the verse and chorus rows, and that a background swatch is one named
   choice that saves its index.
+- **D-185 (2026-12-20)** A new App text size fades in. D-179 kept the
+  App text size sheet's window, but a new size still moved every label,
+  row and button of the screen and of the sheet in one frame, the sheet
+  jumping taller or shorter with them, and on a phone that still read as
+  a flash, as if the app had reloaded. The app's root and every sheet
+  now draw through a layer that can be pictured (`appTextScaleFade`).
+  When the saved size changes, `AppTextScaleFade` (kept by
+  `MainActivity`) has each open window take a picture of itself first,
+  and only then gives the app the new size; until then the settings the
+  screens see keep the old size, so the chosen tile and the row's value
+  change under the picture too. The pictures fade out over 220 ms over
+  the new layout while a sheet's height glides from the old height to
+  the new one. A newer size chosen mid-fade keeps the first picture and
+  fades on to the newest layout. With Remove animations on the size
+  changes at once, as before. The chord editor's full-screen window, a
+  plain `Dialog`, drew its labels at the phone's size whatever App text
+  size was chosen; it now opens like every other window
+  (`DialogAtAppTextSize`: at the phone's density, the size applied
+  again inside).
+  Test: `AppTextScaleTest` (device) changes 100 % → 130 % under a screen
+  and an open sheet and checks that both windows are pictured before
+  the new size is laid out under the pictures, that the pictures are
+  gone after the fade and that the sheet keeps its window; and that a
+  full-screen dialog's text grows with App text size.

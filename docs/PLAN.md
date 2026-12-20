@@ -468,6 +468,13 @@ this order. The Lyrics header styles stay as they are.
 
 - [x] Aa sheet: four sections with hairlines instead of cards; − / + like Settings › Text size; captions over Line spacing, Start delay and every Look row; "This hymn only"; background names (D-184)
 
+### Phase 3 — Owner report: App text size flash
+
+From the owner's report (2026-12-20): changing App text size still
+looked like a flash after D-179.
+
+- [x] App text size: a new size fades in over a picture of the old one, the sheet's height gliding; the chord editor follows App text size (D-185)
+
 ### Phase 3 — Production audit
 
 Senior-engineer audit before v1.0; the plan, findings and progress live

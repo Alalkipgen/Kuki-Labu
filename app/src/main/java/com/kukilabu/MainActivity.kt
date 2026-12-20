@@ -41,7 +41,9 @@ import com.kukilabu.ui.AppNav
 import com.kukilabu.ui.components.ProvideAppHaptics
 import com.kukilabu.ui.theme.KukiLabuTheme
 import com.kukilabu.ui.theme.LocalAppStyle
+import com.kukilabu.ui.theme.appTextScaleFade
 import com.kukilabu.ui.theme.isDarkStyle
+import com.kukilabu.ui.theme.rememberAppTextScaleFade
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
@@ -140,13 +142,24 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // A new App text size fades in over a picture of the old one
+        // rather than moving everything in one frame; until each window
+        // has its picture, the app keeps drawing at the size it had.
+        val textScale = rememberAppTextScaleFade(settings.appTextScalePercent)
+        val shown = if (textScale.percent == settings.appTextScalePercent) {
+            settings
+        } else {
+            settings.copy(appTextScalePercent = textScale.percent)
+        }
+
         KukiLabuTheme(
             uiStyle = settings.uiStyle,
             choice = settings.theme,
             systemDark = systemDark,
             fontPreset = settings.fontPreset,
             variantOverrides = settings.variantOverrides,
-            appTextScale = settings.appTextScalePercent / 100f,
+            appTextScale = shown.appTextScalePercent / 100f,
+            appTextScaleFade = textScale,
         ) {
             ProvideAppHaptics(enabled = settings.hapticsEnabled) {
                 val canvas = LocalAppStyle.current.canvasBg
@@ -159,13 +172,15 @@ class MainActivity : ComponentActivity() {
                     onDispose {}
                 }
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .appTextScaleFade(),
                     color = canvas,
                 ) {
                     if (startup is StartupState.Ready) {
                         AppNav(
                             container = container,
-                            settings = settings,
+                            settings = shown,
                             deepLinkIntent = pendingDeepLink,
                             onDeepLinkConsumed = { pendingDeepLink = null },
                         )

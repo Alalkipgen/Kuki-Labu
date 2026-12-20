@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 
 /**
  * Settings › App text size, as a factor (1.0 = 100 %). It multiplies the
@@ -74,6 +76,25 @@ fun OpenWindowAtPhoneDensity(content: @Composable () -> Unit) {
     val current = LocalDensity.current
     val phone = if (current is AppTextDensity) current.phone else current
     CompositionLocalProvider(LocalDensity provides phone, content = content)
+}
+
+/**
+ * A full [Dialog] window that follows App text size like every other
+ * window: opened at the phone's density ([OpenWindowAtPhoneDensity]),
+ * with the size applied again inside it. A plain [Dialog] drew its own
+ * labels at the phone's size, whatever App text size was chosen.
+ */
+@Composable
+fun DialogAtAppTextSize(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties = DialogProperties(),
+    content: @Composable () -> Unit,
+) {
+    OpenWindowAtPhoneDensity {
+        Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+            ProvideAppTextScale(content)
+        }
+    }
 }
 
 /**

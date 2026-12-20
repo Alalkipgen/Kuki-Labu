@@ -220,8 +220,10 @@ internal fun TextSpacingSheet(
 /**
  * Settings › App text size: 80 %, 90 %, 100 %, 115 % or 130 % of the
  * phone's font size for menus, lists, buttons and titles, as five tiles
- * (see [AppTextSizeTiles]), applied at once (this sheet grows with it).
- * The lyrics keep their Text & spacing size.
+ * (see [AppTextSizeTiles]), applied at once: the new size fades in
+ * over the old one, this sheet growing with it (see
+ * [com.kukilabu.ui.theme.AppTextScaleFade]). The lyrics keep their
+ * Text & spacing size.
  */
 @Composable
 internal fun AppTextSizeSheet(
