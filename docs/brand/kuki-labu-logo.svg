@@ -91,7 +91,8 @@
   </defs>
   <!-- 1. background -->
   <rect width="1024" height="1024" fill="url(#bgC)"/>
-  <g filter="url(#shC)">
+  <!-- book and note centred, scaled so the art stays inside the launcher icon's safe zone -->
+  <g filter="url(#shC)" transform="translate(512 512) scale(0.86) translate(-512 -395.25)">
   <!-- 2L. left pages -->
   <use href="#lo" fill="url(#lo0)"/>
   <use href="#lo" fill="url(#lo1)" mask="url(#lo1m)"/>
@@ -118,7 +119,7 @@
   <g clip-path="url(#clip-ri)"><g mask="url(#dim-ri)"><use href="#ri" fill="none" stroke="url(#rim-ri0)" stroke-width="2.6"/></g><use href="#ri" fill="none" stroke="url(#rim-ri1)" stroke-width="2.6"/></g>
   <!-- 3. spine -->
   <path d="M512 548V714.6" stroke="#fff" stroke-width="4" stroke-opacity=".25"/><path d="M512 548V714.6" stroke="#fff" stroke-width="2"/>
-  <!-- 4. music note -->
-  <use href="#note" fill="url(#noteC)"/>
+  <!-- 4. music note, 1.2× and raised clear of the pages -->
+  <use href="#note" fill="url(#noteC)" transform="translate(-108.2 -146.3) scale(1.2)"/>
 </g>
 </svg>

@@ -358,11 +358,12 @@ play). Arrows and back mirror in right-to-left layouts. All six packs
 share the style; a pack picks only its five tab icons and its
 favourite mark.
 
-**Icon and splash** (D-58, D-121, D-123, D-124, D-168). The app icon is
-the **Lyre**: a neon lyre over an open book, magenta to cyan, on
+**Icon and splash** (D-58, D-121, D-123, D-124, D-168, D-194). The app
+icon is the **Lyre**: a neon lyre over an open book, magenta to cyan, on
 midnight navy `#02031A` (`docs/brand/kuki-labu-lyre.svg`). The second
-icon, **Book & Music**, is a book and note on deep indigo (`#2B3A9E` →
-`#3B1660`, `docs/brand/kuki-labu-logo.svg`). Each is an activity-alias;
+icon, **Book & Music**, is a book and a large note, centred together, on
+deep indigo (`#2B3A9E` → `#3B1660`, `docs/brand/kuki-labu-logo.svg`).
+Both keep their art inside the 66 dp safe zone. Each is an activity-alias;
 the launcher switches when the reader leaves the app. Launcher sizes
 are generated from the SVGs — never hand-edit the PNGs. The launch
 screen shows the Lyre on its disc on pale sky (night blue `#14172A` in

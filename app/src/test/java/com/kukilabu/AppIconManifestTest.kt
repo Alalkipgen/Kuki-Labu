@@ -9,12 +9,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.DataInputStream
 import java.io.File
+import javax.imageio.ImageIO
+import kotlin.math.hypot
 
 /**
  * Settings › App icon: every icon is a launcher entry of its own (an
  * activity-alias of MainActivity) with its icon and shortcuts, only the
- * Lyre's starts on, and the Lyre icon has every layer and size Android
- * asks for. Checked as text, like the backup rules.
+ * Lyre's starts on, the Lyre icon has every layer and size Android
+ * asks for, and the Book & Music art stays inside the safe zone. Checked
+ * as text, like the backup rules.
  */
 class AppIconManifestTest {
 
@@ -125,5 +128,24 @@ class AppIconManifestTest {
                 assertEquals("$density $name", legacy to legacy, pngSize(File(main, "res/mipmap-$density/$name.png")))
             }
         }
+    }
+
+    @Test
+    fun theBookAndMusicArtStaysInsideTheSafeZone() {
+        // D-194: a launcher may crop anything outside the middle 66 dp of the
+        // 108 dp foreground. The soft shadow may spill over; the art may not.
+        val image = ImageIO.read(File(main, "res/drawable-xxxhdpi/ic_launcher_foreground.png"))
+        assertEquals(432 to 432, image.width to image.height)
+        val centre = image.width / 2.0
+        val safe = 33 * 4.0
+        var farthest = 0.0
+        for (y in 0 until image.height) {
+            for (x in 0 until image.width) {
+                if (image.getRGB(x, y) ushr 24 > 200) {
+                    farthest = maxOf(farthest, hypot(x + 0.5 - centre, y + 0.5 - centre))
+                }
+            }
+        }
+        assertTrue("the art reaches $farthest px from the centre, past the safe zone's $safe", farthest <= safe)
     }
 }

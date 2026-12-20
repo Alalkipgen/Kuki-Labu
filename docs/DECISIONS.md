@@ -972,3 +972,9 @@ text of any entry is in git history.
   obvious, and its test — about six lines, not twenty. The long
   originals (3,600 lines) stay in git history. New entries follow the
   same shape: `- **D-n (date)** Decision. Why. Test: …`.
+- **D-194 (2026-12-21)** Book & Music icon: the note is 1.2× larger and
+  raised clear of the pages, and book and note are centred as one, scaled
+  to 0.86 so the art stays inside the launcher's 66 dp safe zone (as far
+  from the centre as before). The owner chose option B of three samples:
+  the note was small and sat on the pages. Every size is regenerated from
+  the SVG. Test: `AppIconManifestTest` (safe zone).
