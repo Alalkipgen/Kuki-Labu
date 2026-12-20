@@ -11,18 +11,38 @@ object UpdateFormat {
 
     /**
      * Up to [max] plain lines from release notes written in Markdown
-     * (the top CHANGELOG section): headings, "Full Changelog" links and
-     * blank lines are skipped; bullets, emphasis, code marks and link
-     * targets are stripped ("- **Lyric card**: [8 colours](…)" →
-     * "Lyric card: 8 colours").
+     * (the top CHANGELOG section): one per list item or paragraph, its
+     * wrapped lines joined, cut to its first sentence (D-189). Headings,
+     * "Full Changelog" links and blank lines are skipped; bullets,
+     * emphasis, code marks and link targets are stripped
+     * ("- **Lyric card**: [8 colours](…)" → "Lyric card: 8 colours").
      */
-    fun whatsNew(notes: String, max: Int = 3): List<String> = notes.lineSequence()
-        .map { it.trim() }
-        .filter { it.isNotEmpty() && !it.startsWith("#") && !it.contains("Full Changelog", ignoreCase = true) }
-        .map { clean(it) }
-        .filter { it.isNotEmpty() }
-        .take(max)
-        .toList()
+    fun whatsNew(notes: String, max: Int = 3): List<String> {
+        val items = mutableListOf<StringBuilder>()
+        var open = false // the last item still takes wrapped lines
+        for (raw in notes.lineSequence()) {
+            val line = raw.trim()
+            when {
+                line.isEmpty() || line.startsWith("#") || line.contains("Full Changelog", ignoreCase = true) -> open = false
+                open && !BULLET.containsMatchIn(line) -> items.last().append(' ').append(line)
+                else -> {
+                    items += StringBuilder(line)
+                    open = true
+                }
+            }
+        }
+        return items.asSequence()
+            .map { firstSentence(clean(it.toString())) }
+            .filter { it.isNotEmpty() }
+            .take(max)
+            .toList()
+    }
+
+    /** The first sentence of [text] (a full stop, ! or ? before a space or the end), at most [MAX_LINE] characters. */
+    private fun firstSentence(text: String): String {
+        val sentence = SENTENCE.find(text)?.value ?: text
+        return if (sentence.length <= MAX_LINE) sentence else sentence.take(MAX_LINE - 1).trimEnd() + "…"
+    }
 
     private fun clean(line: String): String = line
         .replace(BULLET, "")
@@ -59,6 +79,8 @@ object UpdateFormat {
     }
 
     private val BULLET = Regex("""^([-*+•]|\d+[.)])\s+""")
+    private val SENTENCE = Regex("""^.+?[.!?](?=\s|$)""")
+    private const val MAX_LINE = 160
     private val LINK = Regex("""\[([^\]]*)]\([^)]*\)""")
     private val DATE = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
     private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
