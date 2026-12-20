@@ -3,62 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuki-Labu — Kuki hymn book for Android</title>
-<meta name="description" content="Kuki-Labu is a free, open-source Kuki hymn book for Android that works offline. No ads, no accounts with us, no tracking.">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Kuki-Labu — Download the Kuki hymn book for Android</title>
+<meta name="description" content="Kuki-Labu is a free, open-source Kuki hymn book for Android that works offline. Download the APK — no ads, no tracking.">
+<meta name="theme-color" content="#070A24">
+<link rel="icon" href="img/lyre.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img src="logo.svg" alt="">
-  <div>
-    <h1>Kuki-Labu</h1>
-    <p>Kuki hymn book for Android</p>
+<div class="hero">
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/lyre.svg" alt=""><span>Kuki-Labu</span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="wide" href="#features">Features</a>
+        <a class="wide" href="#install">Install</a>
+        <a class="wide" href="privacy.html">Privacy</a>
+        <a class="pill" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap hero-grid" id="download">
+    <div>
+      <span class="eyebrow"><b>Android</b> Hymn book app</span>
+      <h1>Every Kuki hymn,<br><span class="glow">in your pocket.</span></h1>
+      <p class="lead">Find any hymn by number or by a line you remember, read it in
+      large clear text, and lead the service with setlists — all offline.</p>
+      <div class="cta">
+        <a class="download" href="https://github.com/Alalkipgen/Kuki-Labu/releases/latest/download/app-release.apk">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span><strong>Download for Android</strong><small>Latest version · Android 7.0 or newer</small></span>
+        </a>
+        <a class="ghost" href="https://github.com/Alalkipgen/Kuki-Labu/releases/latest">What’s new</a>
+      </div>
+      <ul class="trust">
+        <li>Free, no ads</li>
+        <li>Works offline</li>
+        <li>No tracking</li>
+        <li>Open source</li>
+      </ul>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone back"><img src="img/library.webp" alt=""></div>
+      <div class="phone front"><img src="img/reader.webp" alt=""></div>
+    </div>
   </div>
-</header>
-<main>
-  <p>Kuki-Labu is a free, open-source hymn book for Android. Browse the
-  books by number, jump straight to a hymn, or search any line of the
-  lyrics — all offline, made to be easy to read on old phones.</p>
+</div>
 
-  <p>
-    <a class="button" href="https://github.com/Alalkipgen/Kuki-Labu/releases">Download for Android</a>
-    <a class="button quiet" href="privacy.html">Privacy policy</a>
-  </p>
+<div class="page-bg">
+  <div class="wrap books" aria-label="Hymn books">
+    <span>Houbungla</span><span>Ladeilhen</span><span>Lachom</span><span class="muted">+ new hymns by update</span>
+  </div>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Hymns by book and number, with search across every line.</li>
-    <li>Big, readable text and calm themes (Light, AMOLED Dark, Sepia),
-    with auto-scroll for singing.</li>
-    <li>Favourites, history and setlists for a service, with a run mode
-    that moves to the next hymn.</li>
-    <li>No ads, no account with us, no tracking. Hymns, search and
-    setlists never need a connection.</li>
-  </ul>
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Made for Sunday</span>
+        <h2>Simple to open. Easy to sing from.</h2>
+        <p>Built for church — for old phones, small screens and no signal.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Search every line</h3>
+          <p>Type a hymn number or any words you remember. Spelling slips still find it.</p>
+        </article>
+        <article class="card">
+          <div class="icon alt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h12v2"/><path d="M10 5v14"/><path d="M8 19h4"/><path d="M15 13v-1h6v1"/><path d="M18 12v7"/></svg></div>
+          <h3>Big, clear text</h3>
+          <p>Choose the text size, spacing and theme — Light, AMOLED dark or Sepia.</p>
+        </article>
+        <article class="card">
+          <div class="icon cy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+          <h3>Setlists for the service</h3>
+          <p>Line up the hymns once, then move to the next with one tap while you lead.</p>
+        </article>
+        <article class="card">
+          <div class="icon alt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+          <h3>Favourites &amp; collections</h3>
+          <p>Keep the hymns you love, grouped for Christmas, youth night or choir.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+          <h3>Chords &amp; auto-scroll</h3>
+          <p>Add your own chords and let the words scroll at your pace while you play.</p>
+        </article>
+        <article class="card">
+          <div class="icon cy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div>
+          <h3>New hymns without reinstalling</h3>
+          <p>Hymn updates bring new and corrected hymns when you ask — signed and checked.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <h2>Sync with Google Drive (optional)</h2>
-  <p>If you choose <strong>Settings › Sync › Sign in with Google</strong>,
-  the app keeps your favourites, setlists, your own chords and the
-  auto-scroll times you set the same on every phone where you sign in.
-  It saves them in one file in the app's own hidden folder of
-  <em>your</em> Google Drive — the app cannot see any other file in
-  your Drive, and the file never goes to us. Your Google account's name
-  and email are shown on the Account card so you can see who is signed
-  in. Sign out or delete the cloud copy at any time. The
-  <a href="privacy.html">privacy policy</a> says exactly what is
-  used and kept.</p>
+  <section id="screens" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">A look inside</span>
+        <h2>Clean screens, nothing in the way.</h2>
+      </div>
+      <div class="strip">
+        <figure><img src="img/reader.webp" alt="A hymn open in the reader" loading="lazy"><figcaption>Reader</figcaption></figure>
+        <figure><img src="img/library.webp" alt="The library of hymn books" loading="lazy"><figcaption>Library</figcaption></figure>
+        <figure><img src="img/search_results.webp" alt="Search results for a word" loading="lazy"><figcaption>Search</figcaption></figure>
+        <figure><img src="img/reader_setlist_run.webp" alt="A setlist running in the reader" loading="lazy"><figcaption>Setlist</figcaption></figure>
+        <figure><img src="img/saved_favourites.webp" alt="Saved favourites" loading="lazy"><figcaption>Favourites</figcaption></figure>
+        <figure><img src="img/reader_amoled.webp" alt="The reader in AMOLED dark" loading="lazy"><figcaption>AMOLED dark</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-  <h2>Open source</h2>
-  <p>The code, the hymn data and every decision are public on
-  <a href="https://github.com/Alalkipgen/Kuki-Labu">GitHub</a>.
-  Questions and problems:
-  <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">open an issue</a>.</p>
-</main>
-<footer>
-  <a href="privacy.html">Privacy policy</a>
-  <a href="https://github.com/Alalkipgen/Kuki-Labu">Source code</a>
-  <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Contact</a>
-</footer>
+  <section id="install" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Install in a minute</span>
+        <h2>Three steps, no store needed.</h2>
+      </div>
+      <ol class="steps">
+        <li class="card"><strong>Download the APK</strong><span style="color:var(--muted)">Tap <b>Download for Android</b> on your phone.</span></li>
+        <li class="card"><strong>Open it</strong><span style="color:var(--muted)">If Android asks, allow your browser to install apps, then tap <b>Install</b>.</span></li>
+        <li class="card"><strong>Sing</strong><span style="color:var(--muted)">Later versions: <b>Settings › App › Check for updates</b> inside the app.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap split">
+      <article class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Private by design</h3>
+        <ul class="tick">
+          <li>No ads, no analytics, no account with us</li>
+          <li>Hymns, search and setlists never need a connection</li>
+          <li>Every APK is signed; check it against the release’s SHA-256 file</li>
+        </ul>
+        <span class="mono">Signing certificate SHA-256<br>19:44:28:57:17:CB:CC:51:E3:82:BC:0E:62:6D:FE:C1:A0:10:FD:25:2C:DA:6D:24:26:03:46:B3:2E:2A:1C:D2</span>
+      </article>
+      <article class="card">
+        <div class="icon alt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg></div>
+        <h3>Sync with Google Drive — optional</h3>
+        <p>Sign in with Google to keep favourites, setlists, your chords and auto-scroll times the same on all your phones. They are saved in the app’s own hidden folder of <em>your</em> Drive; the app sees nothing else there, and nothing comes to us. <a href="privacy.html#drive-sync">What sync uses and keeps</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="faq-grid">
+      <div class="section-head"><span class="kicker">Questions</span><h2>Good to know</h2><p>Anything else? <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Ask us</a>.</p></div>
+      <div class="faq">
+        <details open><summary>Is it on Google Play?</summary><p>Not yet. Download it here — the same signed app. For a newer version, tap <b>Settings › App › Check for updates</b>.</p></details>
+        <details><summary>Does it cost anything or need internet?</summary><p>It is free. After installing, everything works offline; only updates and Drive sync use the internet, when you choose.</p></details>
+        <details><summary>Will my phone run it?</summary><p>Any phone with Android 7.0 or newer. It is made to stay quick on older phones.</p></details>
+        <details><summary>I found a mistake in a hymn</summary><p><a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Tell us</a> — corrections reach everyone through Hymn updates.</p></details>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="final">
+        <img src="img/lyre.svg" alt="">
+        <h2>Bring the hymn book to church.</h2>
+        <p>Free for everyone, always — no ads, no sign-up.</p>
+        <a class="download" href="https://github.com/Alalkipgen/Kuki-Labu/releases/latest/download/app-release.apk">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span><strong>Download for Android</strong><small>Latest version · free</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/lyre.svg" alt="" style="width:2rem;height:2rem;border-radius:.6rem"><span>Kuki-Labu</span></a>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://github.com/Alalkipgen/Kuki-Labu">Source code</a>
+        <a href="https://github.com/Alalkipgen/Kuki-Labu/releases">All versions</a>
+        <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>

@@ -13,6 +13,9 @@ file, so keep the newest release first.
 - App updates: the button says Download, so it fits with a large phone font.
 - App updates: What's new shows whole sentences instead of lines cut mid-sentence.
 
+### Changed
+- The website is now a download page with screenshots: https://alalkipgen.github.io/Kuki-Labu/
+
 ## [1.0.0] - 2026-12-20
 
 The first public release. 0.0.1 was a draft build of the same

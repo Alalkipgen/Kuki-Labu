@@ -27,9 +27,9 @@ Releases are published on this repo's
 a signed APK. Install: download the APK, allow installs for your
 browser or files app when Android asks, then open the file.
 
-Website and [privacy policy](https://alalkipgen.github.io/Kuki-Labu/privacy.html):
-<https://alalkipgen.github.io/Kuki-Labu/> (from `site/`, published by
-the *Website* workflow).
+Download page and [privacy policy](https://alalkipgen.github.io/Kuki-Labu/privacy.html):
+<https://alalkipgen.github.io/Kuki-Labu/> — its button always gives the
+newest release (from `site/`, published by the *Website* workflow).
 
 **Test APKs** (for checking changes on a phone): each push to `main`
 builds one (Actions → *Test APK* → *Run workflow* builds any branch) and

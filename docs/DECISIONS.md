@@ -3567,3 +3567,21 @@ docs/PLAN.md §2.
   on one line.
   Test: `UpdateFormatTest` (JVM) — the 1.0.0 notes give three whole
   first sentences; an over-long item is cut with "…".
+- **D-190 (2026-12-20)** The website is now the download page. The
+  home page (`site/index.html`) leads with a Download for Android
+  button, then features, screenshots, install steps and questions; the
+  privacy policy keeps its wording and gains a short summary and an
+  "On this page" list. Look: the app's night hero (Lyre logo,
+  indigo → violet) above a Liquid Glass body; dark mode follows the
+  phone. Screenshots are WebP from the screenshot tour
+  (`screenshot-tour.yml`), in `site/img/` with the Lyre SVG; the old
+  `site/logo.svg` is gone. Still nothing loaded from another site
+  (`tool/test_site.py`), so no web fonts or analytics.
+  The button links
+  `releases/latest/download/app-release.apk`, so it always gives the
+  newest published release without editing the site — the release
+  asset must keep the name `app-release.apk`, and the page names no
+  version or size ("Latest version"), so it can't go stale.
+  Test: `tool/test_site.py` (CI and `pages.yml`) — pages
+  self-contained, every local link and image exists, the policy still
+  says what Drive sync keeps.

@@ -5,27 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy — Kuki-Labu</title>
 <meta name="description" content="What the Kuki-Labu hymn book app keeps on your phone, when it uses the internet, and what Sync with Google Drive uses and stores.">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/lyre.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <a href="./"><img src="logo.svg" alt="Kuki-Labu home"></a>
-  <div>
-    <h1>Privacy policy</h1>
-    <p>Kuki-Labu hymn book for Android</p>
+<body class="on-light">
+<div class="page-bg">
+<header class="bar on-light">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/lyre.svg" alt=""><span>Kuki-Labu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="wide" href="./#features">Features</a>
+      <a class="wide" href="./#install">Install</a>
+      <a class="wide" href="privacy.html" aria-current="page" style="opacity:1;color:var(--primary);font-weight:600">Privacy</a>
+      <a class="pill" href="./#download">Download</a>
+    </nav>
   </div>
 </header>
-<main>
-  <p class="updated">Last updated: 19 December 2026</p>
-
+<div class="wrap doc-hero">
+  <span class="updated">Last updated: 19 December 2026</span>
+  <h1>Privacy policy</h1>
+  <p>The short version: your hymns, favourites and settings stay on your phone. We never receive anything you do in the app.</p>
+  <div class="glance">
+    <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div><h3>No server, no ads, no analytics</h3><p>There is no Kuki-Labu account and nothing to track.</p></div>
+    <div class="card"><div class="icon cy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Stays on your phone</h3><p>Hymns, favourites, history, setlists, chords and settings.</p></div>
+    <div class="card"><div class="icon alt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg></div><h3>Drive sync is your choice</h3><p>Off until you sign in; it uses only the app’s hidden folder.</p></div>
+  </div>
+</div>
+<div class="wrap doc">
+  <aside class="toc">
+    <details open><summary>On this page</summary>
+      <ol>
+        <li><a href="#phone" class="here">What stays on your phone</a></li>
+        <li><a href="#internet">When the app uses the internet</a></li>
+        <li><a href="#drive-sync">Sync with Google Drive</a></li>
+        <li><a href="#limited-use">Limited Use</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#contact">Changes and contact</a></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="prose">
   <p>Kuki-Labu is a hymn book app for Android. It is free and open source
   (<a href="https://github.com/Alalkipgen/Kuki-Labu">github.com/Alalkipgen/Kuki-Labu</a>).
   There is no Kuki-Labu server, no account with us, no advertising and
   no analytics. We — the people who make the app — never receive
   anything you do in it.</p>
 
-  <h2>What stays on your phone</h2>
+
+  <h2 id="phone">What stays on your phone</h2>
   <p>The hymns, your favourites and their collections, history,
   setlists, your own chords and your settings are stored on your phone
   only. Android's own backup may
@@ -33,7 +60,7 @@
   Android backup on; that is Android's feature, under Google's terms.</p>
   <p>A backup file (Settings › Backup) is saved only where you choose.</p>
 
-  <h2>When the app uses the internet</h2>
+  <h2 id="internet">When the app uses the internet</h2>
   <ul>
     <li><strong>Check for updates</strong> (Settings › App), when you tap
     it: the app asks GitHub for the newest release and, if you choose,
@@ -82,7 +109,7 @@
     and services, or Google Drive › Settings › Manage apps).</li>
   </ul>
 
-  <div class="card">
+  <div class="callout" id="limited-use"><b>Limited Use</b>
     <p>Kuki-Labu's use and transfer of information received from Google
     APIs adheres to the
     <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
@@ -94,19 +121,27 @@
   <p>Google's own <a href="https://policies.google.com/privacy">privacy policy</a>
   applies to your Google account and Drive.</p>
 
-  <h2>Children</h2>
+  <h2 id="children">Children</h2>
   <p>The app collects nothing from anyone, children included.</p>
 
-  <h2>Changes and contact</h2>
+  <h2 id="contact">Changes and contact</h2>
   <p>Changes to this policy are published on this page, with the date
   above; earlier versions are in the
   <a href="https://github.com/Alalkipgen/Kuki-Labu/commits/main/site/privacy.html">repository's history</a>.
   Questions: <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">open an issue</a>.</p>
-</main>
+
+  </main>
+</div>
 <footer>
-  <a href="./">Kuki-Labu home</a>
-  <a href="https://github.com/Alalkipgen/Kuki-Labu">Source code</a>
-  <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Contact</a>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/lyre.svg" alt="" style="width:2rem;height:2rem;border-radius:.6rem"><span>Kuki-Labu</span></a>
+    <nav aria-label="Footer">
+      <a href="./">Home &amp; download</a>
+      <a href="https://github.com/Alalkipgen/Kuki-Labu">Source code</a>
+      <a href="https://github.com/Alalkipgen/Kuki-Labu/issues">Contact</a>
+    </nav>
+  </div>
 </footer>
+</div>
 </body>
 </html>
