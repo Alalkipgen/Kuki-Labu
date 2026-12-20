@@ -32,7 +32,7 @@ class SyncSignIn(
     /** Whether this phone can sign in at all (Google Play services). */
     fun available(): Boolean = access.available()
 
-    /** Throws [SignInException], or an IOException when Drive could not be reached. */
+    /** Throws [SignInException], or an IOException when Drive could not be reached (or asked to slow down). */
     suspend fun start(): Step = when (val grant = access.ask()) {
         is DriveAccess.Grant.Token -> signInWith(grant.token)
         is DriveAccess.Grant.ShowGoogle -> Step.ShowGoogle(grant.intent)
@@ -67,6 +67,10 @@ class SyncSignIn(
             accountOf(token)
         } catch (e: DriveAppFolder.DriveException.Unauthorized) {
             throw SignInException.NoDriveAccess()
+        } catch (e: DriveAppFolder.DriveException.Failed) {
+            // Drive answered, so this is not "offline": for example 403 when
+            // the Drive API is off in the Cloud project.
+            throw SignInException.Failed(e.code)
         }
         val account = SyncAccount(drive.permissionId, drive.email, drive.name.ifBlank { drive.email })
         val last = store.current().lastSyncedId

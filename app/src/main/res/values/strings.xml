@@ -171,6 +171,7 @@
     <string name="sync_error_no_drive">Sync needs access to Google Drive. Sign in again and allow it.</string>
     <string name="sync_error_not_set_up">Sign-in isn\'t set up for this version of the app yet.</string>
     <string name="sync_error_failed">Couldn\'t sign in. Try again.</string>
+    <string name="sync_error_failed_code">Couldn\'t sign in (Google error %1$d). Try again.</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_font">Font</string>
     <string name="settings_text_size">Text size</string>

@@ -1,6 +1,7 @@
 package com.kukilabu.ui.settings
 
 import android.app.PendingIntent
+import android.content.res.Resources
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -121,7 +122,7 @@ internal fun SyncRow(container: AppContainer, onNote: (String) -> Unit) {
         } catch (e: SignInException.Cancelled) {
             // The reader closed Google's screen: nothing to say.
         } catch (e: SignInException) {
-            note(resources.getString(signInErrorText(e)))
+            note(signInErrorText(resources, e))
         } catch (e: IOException) {
             note(resources.getString(R.string.sync_error_offline))
         } finally {
@@ -221,12 +222,14 @@ internal val SyncAccountSaver: Saver<SyncAccount?, Any> = listSaver(
     restore = { saved -> if (saved.size == 3) SyncAccount(saved[0], saved[1], saved[2]) else null },
 )
 
-private fun signInErrorText(e: SignInException): Int = when (e) {
-    is SignInException.Offline -> R.string.sync_error_offline
-    is SignInException.NoDriveAccess -> R.string.sync_error_no_drive
-    is SignInException.NotSetUp -> R.string.sync_error_not_set_up
-    is SignInException.Unavailable -> R.string.sync_no_play_services
-    else -> R.string.sync_error_failed
+/** What a failed sign-in says; Google's own code is shown when it gave one, so a report can name it. */
+internal fun signInErrorText(resources: Resources, e: SignInException): String = when (e) {
+    is SignInException.Offline -> resources.getString(R.string.sync_error_offline)
+    is SignInException.NoDriveAccess -> resources.getString(R.string.sync_error_no_drive)
+    is SignInException.NotSetUp -> resources.getString(R.string.sync_error_not_set_up)
+    is SignInException.Unavailable -> resources.getString(R.string.sync_no_play_services)
+    is SignInException.Failed -> resources.getString(R.string.sync_error_failed_code, e.code)
+    else -> resources.getString(R.string.sync_error_failed)
 }
 
 /** The Settings row, from [status] alone: a Settings row like the others, the G in its tile. */

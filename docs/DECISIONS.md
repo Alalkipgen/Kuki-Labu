@@ -3533,3 +3533,23 @@ docs/PLAN.md §2.
   default now gives 16 sp. `UserSettings.DEFAULT_READER_TEXT_STEP` = 0.
   Test: `ReaderTextDefaultTest` (JVM); `ReadingSheetCardsTest` (device)
   reads "16 sp" in the Text section and steps to 17 sp.
+- **D-188 (2026-12-20)** Sign in with Google reads what Google's screen
+  hands back before calling it a cancel. On 0.0.1 the account picker
+  closed and nothing was said: the release client in Google Cloud had
+  another key's SHA-1, and Google refused after the account was picked
+  by closing its screen with RESULT_CANCELED and its status
+  (DEVELOPER_ERROR) in the result. `GoogleDriveAccess.granted` took any
+  result but OK for the reader backing out without reading it. Now only
+  no result, or Google's CANCELED status, is a cancel;
+  DEVELOPER_ERROR says "Sign-in isn't set up for this version of the
+  app yet", and any other refusal "Couldn't sign in (Google error N)"
+  with Google's code. Each refusal logs its status code (tag
+  `KukiLabu`; never the account or a token). Drive answering the
+  account check with an error (403 when the Drive API is off) is a
+  failed sign-in with that code, not "no connection".
+  `docs/DRIVE-SYNC-SETUP.md` names the release SHA-1 and says to read
+  it from an APK, not a keystore file.
+  Test: `GoogleSignInResultTest` (device) builds Google's result as
+  Play services does and expects NotSetUp, Failed with its code, and a
+  cancel only for no result or CANCELED; `SyncSignInTest` (JVM) — a
+  Drive 403 is `Failed(403)` and signs nobody in.

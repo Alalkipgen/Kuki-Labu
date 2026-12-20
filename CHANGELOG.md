@@ -6,6 +6,11 @@ the hymn corpus has its own `dataVersion` in `data/manifest.json`.
 The release workflow takes its notes from the top section of this
 file, so keep the newest release first.
 
+## [Unreleased]
+
+### Fixed
+- Sign in with Google: when Google refuses the sign-in, the app now says why (with Google's error code) instead of closing without a word.
+
 ## [1.0.0] - 2026-12-20
 
 The first public release. 0.0.1 was a draft build of the same

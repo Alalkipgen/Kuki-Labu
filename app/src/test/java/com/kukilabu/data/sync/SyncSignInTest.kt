@@ -54,6 +54,7 @@ class SyncSignInTest {
         "tok-b" to DriveAppFolder.Account("id-b", "b@example.com", ""),
     )
     private val signIn = SyncSignIn(access, store, { phoneHasRows }) { token ->
+        if (token == "api-off") throw DriveAppFolder.DriveException.Failed(403, "accessNotConfigured")
         accounts[token] ?: throw DriveAppFolder.DriveException.Unauthorized()
     }
     private val a = SyncAccount("id-a", "a@example.com", "Lal Thang")
@@ -162,6 +163,17 @@ class SyncSignInTest {
             fail("expected IOException")
         } catch (e: IOException) {
             // expected
+        }
+        assertNull(store.current().account)
+    }
+
+    @Test fun `Drive refusing the account is a failed sign-in with its code, not no connection`() = runBlocking {
+        access.token = "api-off"
+        try {
+            signIn.start()
+            fail("expected Failed")
+        } catch (e: SignInException.Failed) {
+            assertEquals(403, e.code)
         }
         assertNull(store.current().account)
     }
