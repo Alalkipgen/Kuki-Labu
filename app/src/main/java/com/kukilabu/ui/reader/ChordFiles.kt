@@ -14,8 +14,12 @@ internal object ChordFiles {
     /** The most a picked file may hold; a hymn's chord sheet is a few kilobytes. */
     const val MAX_BYTES = 64 * 1024
 
-    /** Writes [text] to a cache file named [fileName] and opens the share sheet for it. */
-    fun share(context: Context, fileName: String, text: String) {
+    /**
+     * Writes [text] to a cache file named [fileName] and opens the share
+     * sheet for it. False when the file can't be written (a full disk)
+     * or shared; the caller says so instead of the app crashing.
+     */
+    fun share(context: Context, fileName: String, text: String): Boolean = runCatching {
         val dir = File(context.cacheDir, "shared_chords").apply { mkdirs() }
         // Only the file being shared stays behind.
         dir.listFiles()?.forEach { it.delete() }
@@ -28,7 +32,7 @@ internal object ChordFiles {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, null))
-    }
+    }.isSuccess
 
     /** The text of the file at [uri] (UTF-8, a byte-order mark dropped); null when unreadable or too big for a chord sheet. */
     fun read(context: Context, uri: Uri): String? = runCatching {

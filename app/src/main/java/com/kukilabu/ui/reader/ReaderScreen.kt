@@ -656,6 +656,7 @@ fun ReaderScreen(
     val importedLabel = stringResource(R.string.chords_imported)
     val mismatchLabel = stringResource(R.string.chords_import_mismatch)
     val unreadableLabel = stringResource(R.string.chords_import_failed)
+    val shareFailedLabel = stringResource(R.string.chords_share_failed)
     val chordUndoLabel = stringResource(R.string.undo)
     val chordsDeletedLabel = stringResource(R.string.chords_deleted)
     val chordFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -1795,7 +1796,8 @@ fun ReaderScreen(
             onShareChords = chordHymn?.let { chords ->
                 {
                     val title = "${e.number}. $displayTitle"
-                    ChordFiles.share(context, ChordSheet.fileName(e.number, displayTitle), ChordSheet.write(chordKeyShown, chords, title))
+                    val shared = ChordFiles.share(context, ChordSheet.fileName(e.number, displayTitle), ChordSheet.write(chordKeyShown, chords, title))
+                    if (!shared) showMessage(shareFailedLabel)
                 }
             },
             // Any file: chord sheets come as .cho, .txt or with no type at all.

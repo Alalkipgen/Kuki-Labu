@@ -67,6 +67,11 @@ workflow refuses any other top section.
   its progress again after Cancel, as if it were still running.
 - **Hymn updates:** an update whose signature is missing is now refused
   ("Couldn't verify this update") instead of being shown as up to date.
+- **Share chords:** when the chord file can't be saved (a full disk),
+  the lyrics page now says so instead of the app closing.
+- **Restore a backup:** a backup holding no setting this version knows
+  (from a newer app, or edited by hand) now leaves your settings as
+  they are; it used to put looks and reading back to their defaults.
 - **Lyrics page dock:** ⏭ has its soft circle again, like ⏮; it went
   missing once the next hymn was found a moment after the page opened.
 - **Themes in the lyrics page's Aa sheet:** Light, Dark, Sepia and Aura
