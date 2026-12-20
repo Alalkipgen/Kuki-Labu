@@ -303,6 +303,7 @@
     <string name="update_err_missing_sums">This release has no SHA256SUMS.txt, so the app can\'t check the file. Download it from GitHub instead.</string>
     <string name="update_err_corrupted">The file didn\'t match its SHA-256 checksum, so it was deleted.</string>
     <string name="update_err_interrupted">The connection dropped during the download. Check your internet and try again.</string>
+    <string name="update_err_storage">There isn\'t enough space on this phone to save the download. Free some space and try again.</string>
     <string name="update_err_installer">Android\'s package installer didn\'t open.</string>
     <string name="settings_hymn_updates">Hymn updates</string>
     <string name="settings_hymn_updates_value">v%1$d</string>

@@ -132,6 +132,8 @@ fun AppUpdateSheet(
                     uiState = UpdateUiState.DownloadError(update, resources.getString(R.string.update_err_corrupted))
                 UpdateDownloadResult.Offline ->
                     uiState = UpdateUiState.DownloadError(update, resources.getString(R.string.update_err_interrupted))
+                UpdateDownloadResult.NoSpace ->
+                    uiState = UpdateUiState.DownloadError(update, resources.getString(R.string.update_err_storage))
                 is UpdateDownloadResult.Failed -> uiState = UpdateUiState.DownloadError(update, result.message)
             }
         }

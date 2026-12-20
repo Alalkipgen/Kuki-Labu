@@ -48,6 +48,9 @@ class DownloadedUpdate(
 sealed interface HymnDataDownload {
     data class Ready(val update: DownloadedUpdate) : HymnDataDownload
     data object Offline : HymnDataDownload
+
+    /** The pack could not be saved on the phone (most often a full disk). */
+    data object NoSpace : HymnDataDownload
     data class Refused(val problem: HymnDataProblem, val detail: String) : HymnDataDownload
     data class Error(val message: String?) : HymnDataDownload
 }
@@ -166,6 +169,8 @@ class HymnDataUpdater(
             HymnDataDownload.Refused(HymnDataProblem.CORRUPTED, e.message ?: "unreadable pack")
         } catch (e: HttpStatusException) {
             HymnDataDownload.Error(e.message)
+        } catch (_: StorageException) {
+            HymnDataDownload.NoSpace
         } catch (_: IOException) {
             HymnDataDownload.Offline
         } catch (e: CancellationException) {

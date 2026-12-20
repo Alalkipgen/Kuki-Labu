@@ -1,7 +1,8 @@
 [versions]
 # Pinned per docs/DECISIONS.md (pairings verified against release notes, 2026-12-02).
-# Kotlin is held at the 2.3 line because KSP's current release line is 2.3.x;
-# bump Kotlin and KSP together, never separately.
+# KSP's releases no longer follow Kotlin's numbers: KSP 2.3.x builds with
+# Kotlin 2.4.x. Bump Kotlin and KSP together, never separately, and check
+# the pair in KSP's release notes.
 kotlin = "2.4.21"
 ksp = "2.3.14"
 agp = "9.5.3"

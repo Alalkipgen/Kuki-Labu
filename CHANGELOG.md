@@ -72,6 +72,12 @@ workflow refuses any other top section.
 - **Restore a backup:** a backup holding no setting this version knows
   (from a newer app, or edited by hand) now leaves your settings as
   they are; it used to put looks and reading back to their defaults.
+- **Full phone:** when a hymn update or app update can't be saved
+  because the phone is out of space, the sheet now says so; it used to
+  say the connection dropped.
+- **Sync with Google:** the Merge or Replace question and the Delete
+  cloud backup question stay open when the phone is turned, and Delete
+  cloud backup finishes even if you leave Settings straight away.
 - **Lyrics page dock:** ⏭ has its soft circle again, like ⏮; it went
   missing once the next hymn was found a moment after the page opened.
 - **Themes in the lyrics page's Aa sheet:** Light, Dark, Sepia and Aura

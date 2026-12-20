@@ -75,6 +75,22 @@ class AppIconManifestTest {
     }
 
     @Test
+    fun theDevBuildHasEachShortcutFileForItsOwnPackage() {
+        // The dev build's package has the .dev suffix; its shortcuts must
+        // open it, not the release app, and otherwise be the same.
+        val debug = File(main.parentFile, "debug")
+        for ((_, shortcuts) in looks.values) {
+            val release = File(main, "res/xml/$shortcuts.xml").readText().substringAfter("<shortcuts")
+            val dev = File(debug, "res/xml/$shortcuts.xml").readText().substringAfter("<shortcuts")
+            val forDev = release.replace(
+                "android:targetPackage=\"com.kukilabu.app\"",
+                "android:targetPackage=\"com.kukilabu.app.dev\"",
+            )
+            assertEquals(shortcuts, forDev, dev)
+        }
+    }
+
+    @Test
     fun theLauncherEntryIsOnOnlyForThePickedIcon() {
         // Never switched: the manifest's own state, where only the Lyre is on.
         assertTrue(AppIconStore.isOn(PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, AppIcon.LYRE))

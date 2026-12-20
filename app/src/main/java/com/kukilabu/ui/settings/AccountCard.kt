@@ -36,6 +36,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -99,8 +101,9 @@ internal fun SyncRow(container: AppContainer, onNote: (String) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     // A note waits for the sheet to slide away: the snackbar sits under it.
     var closing by remember { mutableStateOf(false) }
-    var choosing by remember { mutableStateOf<SyncAccount?>(null) }
-    var confirmDelete by remember { mutableStateOf(false) }
+    // Kept across a rotation: the Merge or Replace question stays open.
+    var choosing by rememberSaveable(stateSaver = SyncAccountSaver) { mutableStateOf<SyncAccount?>(null) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val note: (String) -> Unit = { text ->
         if (open) closing = true
@@ -156,9 +159,14 @@ internal fun SyncRow(container: AppContainer, onNote: (String) -> Unit) {
                 onSignIn = signIn,
                 onSyncNow = container.syncTriggers::syncNow,
                 onSignOut = {
+                    busy = true
                     scope.launch {
-                        container.syncSignIn.signOut()
-                        container.syncTriggers.signedOut()
+                        try {
+                            container.syncSignIn.signOut()
+                            container.syncTriggers.signedOut()
+                        } finally {
+                            busy = false
+                        }
                         note(resources.getString(R.string.sync_signed_out))
                     }
                 },
@@ -189,10 +197,15 @@ internal fun SyncRow(container: AppContainer, onNote: (String) -> Unit) {
             danger = true,
             onConfirm = {
                 confirmDelete = false
-                scope.launch {
-                    busy = true
-                    val deleted = container.driveSync.deleteCloudCopy() == DriveSync.Outcome.Synced
-                    busy = false
+                busy = true
+                // In the app's scope: leaving Settings mid-delete must not stop
+                // it between marking the Drive copy deleted and signing out.
+                container.write {
+                    val deleted = try {
+                        container.driveSync.deleteCloudCopy() == DriveSync.Outcome.Synced
+                    } finally {
+                        busy = false
+                    }
                     if (deleted) container.syncTriggers.signedOut()
                     note(resources.getString(if (deleted) R.string.sync_deleted else R.string.sync_delete_failed))
                 }
@@ -201,6 +214,12 @@ internal fun SyncRow(container: AppContainer, onNote: (String) -> Unit) {
         )
     }
 }
+
+/** The account a Merge or Replace question is about, as saved state (three strings). */
+internal val SyncAccountSaver: Saver<SyncAccount?, Any> = listSaver(
+    save = { account -> if (account == null) emptyList() else listOf(account.permissionId, account.email, account.name) },
+    restore = { saved -> if (saved.size == 3) SyncAccount(saved[0], saved[1], saved[2]) else null },
+)
 
 private fun signInErrorText(e: SignInException): Int = when (e) {
     is SignInException.Offline -> R.string.sync_error_offline

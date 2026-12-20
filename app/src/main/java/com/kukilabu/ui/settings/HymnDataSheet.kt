@@ -55,7 +55,7 @@ internal sealed interface HymnDataUiState {
     data class NeedsAppUpdate(val manifest: HymnDataManifest) : HymnDataUiState
     data class Available(val manifest: HymnDataManifest, val packUrl: String) : HymnDataUiState
     data class Downloading(val manifest: HymnDataManifest, val packUrl: String, val percent: Int) : HymnDataUiState
-    data class DownloadFailed(val manifest: HymnDataManifest, val packUrl: String) : HymnDataUiState
+    data class DownloadFailed(val manifest: HymnDataManifest, val packUrl: String, val noSpace: Boolean = false) : HymnDataUiState
     data class Installing(val manifest: HymnDataManifest) : HymnDataUiState
     data class InstallFailed(val manifest: HymnDataManifest, val packUrl: String) : HymnDataUiState
     data class Done(val manifest: HymnDataManifest) : HymnDataUiState
@@ -124,6 +124,7 @@ fun HymnDataSheet(
                 }
                 is HymnDataDownload.Refused -> HymnDataUiState.Refused(result.problem)
                 HymnDataDownload.Offline -> HymnDataUiState.DownloadFailed(manifest, packUrl)
+                HymnDataDownload.NoSpace -> HymnDataUiState.DownloadFailed(manifest, packUrl, noSpace = true)
                 is HymnDataDownload.Error -> HymnDataUiState.DownloadFailed(manifest, packUrl)
             }
         }
@@ -285,7 +286,7 @@ internal fun HymnDataSheetBody(state: HymnDataUiState, dataVersion: Int, actions
                 tone = CardTone.WARN,
                 icon = Symbols.Warning,
                 title = stringResource(R.string.update_download_failed),
-                body = stringResource(R.string.update_err_interrupted),
+                body = stringResource(if (state.noSpace) R.string.update_err_storage else R.string.update_err_interrupted),
             )
             WideButton(
                 stringResource(R.string.update_try_again),
