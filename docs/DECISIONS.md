@@ -3458,3 +3458,29 @@ docs/PLAN.md §2.
   (device) shows the dock at rest with no next hymn, then hymn 3, and
   checks AMOLED Mint's ⏭ is lighter inside its disc than the dock
   around it.
+- **D-184 (2026-12-20)** The Aa sheet in sections, from the owner's
+  sketch. Its four cards (a card per group, an icon tile on each
+  heading) stacked boxes inside the sheet's own page; the groups are now
+  flat sections with a hairline between them: a 20 dp accent icon and
+  the heading, Text and Auto-scroll keeping their value badge. A small
+  muted caption (TalkBack: a heading) names every control under it —
+  Line spacing, Start delay, and in Look the Lyrics header (now shown in
+  every layout), Verse, Chorus, Theme and Background — where before the
+  theme and background rows had no name and Start delay had its own
+  icon heading. The text size takes Settings › Text size's round − / +
+  buttons around the small and big accent A (one control for one job in
+  both places; TalkBack still hears Smaller / Larger text), and −10s /
+  +10s are pills as tall as those buttons with their fill and rim.
+  Auto-scroll says "This hymn only" under its heading, since its time is
+  this hymn's alone. Reset to m:ss sits in line with the controls
+  instead of centred. Add / Edit chords is a list row with a plain
+  piano icon. Each background swatch shows its name under it (the chosen
+  one's in the accent), so a colour is not a guess; the swatch and name
+  are one choice for TalkBack. The sheet keeps the shared title bar
+  (title and ×) of every other sheet rather than the sketch's Done, and
+  the Text badge keeps the size in sp (D-163). The Lyrics header styles
+  are unchanged.
+  Test: `ReadingSheetCardsTest` (device) checks every section heading
+  and caption, "This hymn only", the header caption in a layout without
+  the verse and chorus rows, and that a background swatch is one named
+  choice that saves its index.

@@ -439,6 +439,7 @@
     <string name="reader_autoscroll_slower">%1$d seconds slower</string>
     <string name="reader_autoscroll_this_hymn">Auto-scroll</string>
     <string name="reader_autoscroll_reset">Reset to %1$s</string>
+    <string name="reader_autoscroll_hymn_only">This hymn only</string>
     <string name="reader_focus_enter">Focus mode</string>
     <string name="reader_focus_exit">Exit focus mode</string>
     <!-- Lyrics page top bar and sheets -->
@@ -448,6 +449,7 @@
     <string name="reader_close">Close</string>
     <string name="reader_sheet_reading">Reading</string>
     <string name="reader_look">Look</string>
+    <string name="reader_look_background">Background</string>
     <string name="reader_card_text">Text</string>
     <string name="reader_card_show">Show</string>
     <string name="reader_spacing_tight">Tight</string>
