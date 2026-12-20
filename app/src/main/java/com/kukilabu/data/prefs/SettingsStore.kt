@@ -406,8 +406,9 @@ class SettingsStore(private val context: Context) {
     }
 
     /**
-     * A backup's settings. A backup that holds none changes nothing. One
-     * that does: looks and reading become the backup's (one it does not
+     * A backup's settings. A backup that holds none this app knows, by
+     * name and type (one from a newer app, or edited by hand), changes
+     * nothing. One that does: looks and reading become the backup's (one it does not
      * hold goes back to its default), while the hymns' own auto-scroll
      * times, saved themes and recent searches are merged, the phone's kept
      * and the backup's added (see domain/Backup). A value of the wrong
@@ -415,7 +416,10 @@ class SettingsStore(private val context: Context) {
      * were used.
      */
     suspend fun restoreBackupValues(values: Map<String, Any>): Int {
-        if (values.isEmpty()) return 0
+        val known = Keys.backedUpBooleans.any { values[it.name] is Boolean } ||
+            Keys.backedUpInts.any { values[it.name] is Int } ||
+            Keys.backedUpStrings.any { values[it.name] is String }
+        if (!known) return 0
         var count = 0
         context.dataStore.edit { p ->
             count = 0

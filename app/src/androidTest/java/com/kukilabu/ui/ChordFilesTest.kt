@@ -18,6 +18,7 @@ import com.kukilabu.ui.reader.MoreSheet
 import com.kukilabu.ui.theme.KukiLabuTheme
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -26,7 +27,8 @@ import org.junit.runner.RunWith
 
 /**
  * Chords as .cho files: a picked file reads back (its byte-order mark
- * dropped) and one too big to be a chord sheet is refused; the ⋮ sheet
+ * dropped) and one too big to be a chord sheet is refused; a share
+ * whose file can't be written says so instead of crashing; the ⋮ sheet
  * offers Share chords only when the hymn has chords, and Import always.
  */
 @RunWith(AndroidJUnit4::class)
@@ -47,6 +49,21 @@ class ChordFilesTest {
             assertNull("no such file", ChordFiles.read(context, Uri.fromFile(File(dir, "missing.cho"))))
         } finally {
             dir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun aShareThatCannotWriteItsFileFailsQuietly() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        // A file where the share folder should be: nothing can be written,
+        // as on a full disk.
+        val folder = File(context.cacheDir, "shared_chords")
+        folder.deleteRecursively()
+        folder.writeText("in the way")
+        try {
+            assertFalse(ChordFiles.share(context, "2. Amen.cho", "{key: G}\n[G]Amen\n"))
+        } finally {
+            folder.delete()
         }
     }
 

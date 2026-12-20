@@ -131,4 +131,26 @@ class UserBackupInstrumentedTest {
             settingsStore.restoreSettings(before)
         }
     }
+
+    @Test
+    fun settingsThisAppDoesNotKnowChangeNothingAndOwnTimesStay(): Unit = runBlocking {
+        val before = settingsNow()
+        try {
+            settingsStore.setTheme(ThemeChoice.DARK)
+            settingsStore.setSongAutoScrollSec("houbungla", 2, 120)
+            // Only names from a newer app, or known names with the wrong type.
+            val unknown = mapOf("future_setting" to true, "theme" to 5, "keep_screen_on" to "yes")
+            assertEquals(0, settingsStore.restoreBackupValues(unknown))
+            assertEquals(ThemeChoice.DARK, settingsStore.settings.first().theme)
+            assertEquals(120, settingsStore.settings.first().perSongAutoScrollSec["houbungla:2"])
+
+            // A backup without per-hymn times keeps the phone's.
+            assertEquals(1, settingsStore.restoreBackupValues(mapOf("theme" to "LIGHT")))
+            val now = settingsStore.settings.first()
+            assertEquals(ThemeChoice.LIGHT, now.theme)
+            assertEquals(120, now.perSongAutoScrollSec["houbungla:2"])
+        } finally {
+            settingsStore.restoreSettings(before)
+        }
+    }
 }
