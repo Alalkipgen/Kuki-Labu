@@ -29,6 +29,39 @@ class UpdateFormatTest {
     }
 
     @Test
+    fun whatsNewJoinsWrappedLinesAndKeepsTheFirstSentence() {
+        // The 1.0.0 notes: hard-wrapped like the rest of CHANGELOG.md.
+        val notes = """
+            ## [1.0.0] - 2026-12-20
+
+            The first public release. 0.0.1 was a draft build of the same
+            changes, for checking on phones, and was never published.
+
+            ### Added
+            - **Collections in Favourites:** group your favourite hymns, such as
+              Christmas or Youth night. A hymn's ⋮ › Add to collection ticks the
+              collections it is in.
+            - **Hymn updates:** Settings › App › Hymn updates checks for new and
+              corrected hymns — no app update needed
+        """.trimIndent()
+        assertEquals(
+            listOf(
+                "The first public release.",
+                "Collections in Favourites: group your favourite hymns, such as Christmas or Youth night.",
+                "Hymn updates: Settings › App › Hymn updates checks for new and corrected hymns — no app update needed",
+            ),
+            UpdateFormat.whatsNew(notes),
+        )
+    }
+
+    @Test
+    fun aVeryLongLineIsCut() {
+        val line = UpdateFormat.whatsNew("- " + "word ".repeat(60)).single()
+        assertEquals(160, line.length)
+        assertEquals('…', line.last())
+    }
+
+    @Test
     fun whatsNewOfEmptyOrHeadingOnlyNotesIsEmpty() {
         assertEquals(emptyList<String>(), UpdateFormat.whatsNew(""))
         assertEquals(emptyList<String>(), UpdateFormat.whatsNew("## v0.2.0\n\n### Fixed\n"))

@@ -3553,3 +3553,17 @@ docs/PLAN.md §2.
   Play services does and expects NotSetUp, Failed with its code, and a
   cancel only for no result or CANCELED; `SyncSignInTest` (JVM) — a
   Drive 403 is `Failed(403)` and signs nobody in.
+- **D-189 (2026-12-20)** App updates: the main button says Download,
+  and What's new shows whole sentences. With a large phone font
+  "Download & install" was cut to "Download & ins…" (owner's screenshot,
+  1.0.0 offered to 0.0.1); the owner chose the one word — Android's
+  installer still opens by itself once the file is checked, and the
+  sheet's Install button stays for a download that is ready. What's new
+  read the notes line by line, so a hard-wrapped CHANGELOG paragraph
+  became one bullet per line and an item stopped mid-sentence ("such
+  as"). `UpdateFormat.whatsNew` now joins an item's wrapped lines and
+  shows its first sentence (160 characters at most). Phones on 1.0.0
+  still read notes line by line, so the 1.0.1 section keeps each item
+  on one line.
+  Test: `UpdateFormatTest` (JVM) — the 1.0.0 notes give three whole
+  first sentences; an over-long item is cut with "…".

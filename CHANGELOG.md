@@ -10,6 +10,8 @@ file, so keep the newest release first.
 
 ### Fixed
 - Sign in with Google: when Google refuses the sign-in, the app now says why (with Google's error code) instead of closing without a word.
+- App updates: the button says Download, so it fits with a large phone font.
+- App updates: What's new shows whole sentences instead of lines cut mid-sentence.
 
 ## [1.0.0] - 2026-12-20
 

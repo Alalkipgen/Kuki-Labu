@@ -310,7 +310,7 @@ internal fun UpdateSheetBody(state: UpdateUiState, installed: String, actions: U
                     secondary = { m -> SheetButton(stringResource(R.string.update_later), false, actions.close, m) },
                     primary = { m ->
                         SheetButton(
-                            text = stringResource(R.string.update_download_install),
+                            text = stringResource(R.string.update_download),
                             filled = true,
                             icon = Symbols.Download,
                             onClick = { actions.download(state.update) },
