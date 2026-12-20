@@ -3524,3 +3524,12 @@ docs/PLAN.md §2.
   Test: `DownloadProgressTest` (JVM) drops a report that arrives after
   Cancel; `HymnDataUpdaterTest.missingSignatureIsRefused` (JVM) refuses
   a manifest with no signature and keeps other HTTP errors as errors.
+- **D-187 (2026-12-20)** The lyrics open at 16 sp, the first step of the
+  reader scale, instead of 19 sp (D-150). The owner asked for the
+  smaller default: more of a hymn fits on the screen at once, and the
+  reader can still step up to 34 sp or a custom size up to 40 sp. As
+  in D-150 only the default moves: the scale is unchanged, a step or
+  custom size already chosen is kept since it is stored, and Reset to
+  default now gives 16 sp. `UserSettings.DEFAULT_READER_TEXT_STEP` = 0.
+  Test: `ReaderTextDefaultTest` (JVM); `ReadingSheetCardsTest` (device)
+  reads "16 sp" in the Text section and steps to 17 sp.

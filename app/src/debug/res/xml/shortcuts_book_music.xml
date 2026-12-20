@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug override: the debug build's application ID has the .dev suffix
+     (see docs/DECISIONS.md), and shortcut intents need the exact package.
+     Keep in sync with src/main/res/xml/shortcuts_book_music.xml (AppIconManifestTest checks it).
+
+     The launcher shortcuts of the Book & Music icon: shortcuts.xml
+     with that icon (Settings › App icon). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="search"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_search"
+        android:shortcutLongLabel="@string/shortcut_search_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="kukilabu://search"
+            android:targetPackage="com.kukilabu.app.dev"
+            android:targetClass="com.kukilabu.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="favourites"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_favourites"
+        android:shortcutLongLabel="@string/shortcut_favourites_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="kukilabu://favourites"
+            android:targetPackage="com.kukilabu.app.dev"
+            android:targetClass="com.kukilabu.MainActivity" />
+    </shortcut>
+</shortcuts>

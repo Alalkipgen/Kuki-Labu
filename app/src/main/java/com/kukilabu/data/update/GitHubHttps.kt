@@ -5,7 +5,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -90,7 +89,7 @@ internal object GitHubHttps : HymnDataFetcher {
             var written = 0L
             var lastPercent = -1
             conn.inputStream.use { input ->
-                FileOutputStream(target).use { output ->
+                StorageOutput(target).use { output ->
                     while (true) {
                         currentCoroutineContext().ensureActive()
                         val read = input.read(buffer)
@@ -108,7 +107,7 @@ internal object GitHubHttps : HymnDataFetcher {
                             onProgress(percent)
                         }
                     }
-                    output.fd.sync()
+                    output.sync()
                 }
             }
             if (written != size) throw DownloadSizeException("got $written bytes, expected $size")

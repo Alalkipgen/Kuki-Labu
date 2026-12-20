@@ -72,6 +72,12 @@ workflow refuses any other top section.
 - **Restore a backup:** a backup holding no setting this version knows
   (from a newer app, or edited by hand) now leaves your settings as
   they are; it used to put looks and reading back to their defaults.
+- **Full phone:** when a hymn update or app update can't be saved
+  because the phone is out of space, the sheet now says so; it used to
+  say the connection dropped.
+- **Sync with Google:** the Merge or Replace question and the Delete
+  cloud backup question stay open when the phone is turned, and Delete
+  cloud backup finishes even if you leave Settings straight away.
 - **Lyrics page dock:** ⏭ has its soft circle again, like ⏮; it went
   missing once the next hymn was found a moment after the page opened.
 - **Themes in the lyrics page's Aa sheet:** Light, Dark, Sepia and Aura
@@ -253,7 +259,7 @@ workflow refuses any other top section.
   the key's chords) instead of a long list. Words without a chord show
   a faint + so you can see where to tap, and the palette shows the word
   with its chord, the key's chords with their numbers (I–vii°) and None.
-- **Lyrics text size:** the lyrics now open at 19 sp instead of 22 sp,
+- **Lyrics text size:** the lyrics now open at 16 sp instead of 22 sp,
   so a whole verse and its chorus fit on the screen. A size you already
   chose in Text & spacing is kept.
 - **Lyrics dock styles:** Floating Glass floats on a soft shadow with a

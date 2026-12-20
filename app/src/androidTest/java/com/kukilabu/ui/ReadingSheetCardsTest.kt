@@ -99,7 +99,7 @@ class ReadingSheetCardsTest {
         composeRule.onNode(isHeading() and hasText("Text")).performScrollTo()
         composeRule.onNode(isSelectable() and hasText("Normal")).assertIsSelected()
         // The size alone: the spacing words below already say it.
-        composeRule.onNodeWithText("19 sp").assertExists()
+        composeRule.onNodeWithText("16 sp").assertExists()
         composeRule.onNodeWithText("1.5×", substring = true).assertDoesNotExist()
         // − / + with a small and a big A, not the old A− / A+ marks.
         composeRule.onNode(hasContentDescription("Smaller text")).assertExists()
@@ -118,7 +118,7 @@ class ReadingSheetCardsTest {
         // The sheet opens half way, so taps go through the controls' click action.
         composeRule.onNode(hasContentDescription("Larger text")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
-        assertEquals(20, savedSize)
+        assertEquals(17, savedSize)
 
         composeRule.onNode(isSelectable() and hasText("Relaxed")).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()

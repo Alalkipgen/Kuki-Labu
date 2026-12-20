@@ -97,7 +97,7 @@ data class UserSettings(
     val uiStyle: UiStyle = UiStyle.LIQUID_GLASS,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val fontPreset: FontPreset = FontPreset.INTER,
-    /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale); 19 sp until chosen. */
+    /** Index into the reader text scale, 0..5 (see docs/DESIGN.md, reader scale); 16 sp until chosen. */
     val readerTextStep: Int = DEFAULT_READER_TEXT_STEP,
     /** Optional exact reader text size in sp (10..40) overriding [readerTextStep]. */
     val customTextSizeSp: Int? = null,
@@ -160,8 +160,8 @@ data class UserSettings(
         const val MAX_TEXT_SIZE_SP = 40
         const val DEFAULT_APP_TEXT_SCALE = 100
 
-        /** The reader text step until one is chosen: 19 sp on the six-step scale. */
-        const val DEFAULT_READER_TEXT_STEP = 1
+        /** The reader text step until one is chosen: 16 sp, the first of the six-step scale. */
+        const val DEFAULT_READER_TEXT_STEP = 0
 
         /** The App text size steps, in percent. */
         val APP_TEXT_SCALES = listOf(80, 90, 100, 115, 130)

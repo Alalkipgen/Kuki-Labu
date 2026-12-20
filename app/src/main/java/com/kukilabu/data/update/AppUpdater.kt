@@ -21,7 +21,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.security.MessageDigest
@@ -40,6 +39,9 @@ sealed interface UpdateDownloadResult {
     data object MissingChecksum : UpdateDownloadResult
     data object Corrupted : UpdateDownloadResult
     data object Offline : UpdateDownloadResult
+
+    /** The APK could not be saved on the phone (most often a full disk). */
+    data object NoSpace : UpdateDownloadResult
     data class Failed(val message: String) : UpdateDownloadResult
 }
 
@@ -141,7 +143,7 @@ class AppUpdater(
                 var lastPercent = -1
 
                 conn.inputStream.use { input ->
-                    FileOutputStream(target).use { output ->
+                    StorageOutput(target).use { output ->
                         while (true) {
                             currentCoroutineContext().ensureActive()
                             val read = input.read(buffer)
@@ -161,7 +163,7 @@ class AppUpdater(
                                 onProgress(percent)
                             }
                         }
-                        output.fd.sync()
+                        output.sync()
                     }
                 }
 
@@ -179,6 +181,8 @@ class AppUpdater(
             } finally {
                 conn.disconnect()
             }
+        } catch (_: StorageException) {
+            UpdateDownloadResult.NoSpace
         } catch (_: IOException) {
             UpdateDownloadResult.Offline
         } catch (e: CancellationException) {
