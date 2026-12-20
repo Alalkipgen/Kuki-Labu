@@ -16,16 +16,19 @@ object Normalize {
     // seen, so the sort also happens once instead of per call. In
     // practice there is one map per launch (the pack's). The key is
     // the map's identity on purpose: an equal-but-new map instance
-    // costs one re-sort, never a stale result.
-    @Volatile private var sortedFor: Map<String, String>? = null
-    @Volatile private var sortedEntries: List<Map.Entry<String, String>> = emptyList()
+    // costs one re-sort, never a stale result. Map and entries are
+    // published as one value, so a thread normalizing with another map
+    // (a hymn update's import) can never pair one map with the other's
+    // entries.
+    private class Sorted(val forMap: Map<String, String>, val entries: List<Map.Entry<String, String>>)
+
+    @Volatile private var sorted: Sorted? = null
 
     private fun sortedVariants(variants: Map<String, String>): List<Map.Entry<String, String>> {
-        if (variants === sortedFor) return sortedEntries
-        val sorted = variants.entries.sortedByDescending { it.key.length }
-        sortedFor = variants
-        sortedEntries = sorted
-        return sorted
+        sorted?.let { if (it.forMap === variants) return it.entries }
+        val entries = variants.entries.sortedByDescending { it.key.length }
+        sorted = Sorted(variants, entries)
+        return entries
     }
 
     fun text(raw: String, variants: Map<String, String>): String {

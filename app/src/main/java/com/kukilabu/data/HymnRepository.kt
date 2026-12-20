@@ -62,17 +62,18 @@ class HymnRepository(
 ) {
     @Volatile private var normalization: Map<String, String> = emptyMap()
 
+    /** A search cache with the normalization map it was built with, published as one value. */
+    private class Cached<T>(val forMap: Map<String, String>, val value: T)
+
     // The did-you-mean vocabulary, built lazily and cached (see
     // didYouMean): rebuilding it scanned every hymn in the corpus.
     // The cache is keyed by the normalization map instance it was
     // built with and dropped whenever an import lands, so it can
     // never outlive the corpus or the map it came from.
-    @Volatile private var vocabulary: Set<String>? = null
-    @Volatile private var vocabularyFor: Map<String, String>? = null
+    @Volatile private var vocabulary: Cached<Set<String>>? = null
 
     // The compact lines for "Ignoring spaces" (D-42), cached the same way.
-    @Volatile private var noSpaceIndex: List<NoSpaceSearch.Entry>? = null
-    @Volatile private var noSpaceIndexFor: Map<String, String>? = null
+    @Volatile private var noSpaceIndex: Cached<List<NoSpaceSearch.Entry>>? = null
 
     /**
      * The launch fast path (see docs/DECISIONS.md): true when [meta] (the pack's sidecar)
@@ -111,9 +112,7 @@ class HymnRepository(
         // Only now are the rows this pack's: a failed import keeps the old rows and their normalization.
         normalization = pack.normalization
         vocabulary = null
-        vocabularyFor = null
         noSpaceIndex = null
-        noSpaceIndexFor = null
         return key
     }
 
@@ -259,9 +258,8 @@ class HymnRepository(
 
     /** The compact lines of every hymn, built once per corpus off the main thread. */
     private suspend fun noSpaceEntries(): List<NoSpaceSearch.Entry> {
-        val cached = noSpaceIndex
-        if (cached != null && noSpaceIndexFor === normalization) return cached
         val variants = normalization
+        noSpaceIndex?.let { if (it.forMap === variants) return it.value }
         val rows = hymnDb.hymns().allHymns()
         val built = withContext(Dispatchers.Default) {
             rows.sortedBy { it.rowid }.mapNotNull { row ->
@@ -270,8 +268,7 @@ class HymnRepository(
                 NoSpaceSearch.entryOf(row.toSummary(), snippetLines(song), variants)
             }
         }
-        noSpaceIndex = built
-        noSpaceIndexFor = variants
+        noSpaceIndex = Cached(variants, built)
         return built
     }
 
@@ -317,24 +314,20 @@ class HymnRepository(
      * cached until an import replaces the corpus.
      */
     suspend fun didYouMean(rawQuery: String): String? {
-        val cached = vocabulary
-        val vocab = if (cached != null && vocabularyFor === normalization) {
-            cached
-        } else {
-            buildVocabulary().also {
-                vocabulary = it
-                vocabularyFor = normalization
-            }
-        }
-        return DidYouMean.suggest(rawQuery, vocab, normalization)
+        // One map for the whole call: an import that lands meanwhile
+        // can't tag words built with one map as the other's.
+        val variants = normalization
+        val vocab = vocabulary?.takeIf { it.forMap === variants }?.value
+            ?: buildVocabulary(variants).also { vocabulary = Cached(variants, it) }
+        return DidYouMean.suggest(rawQuery, vocab, variants)
     }
 
-    private suspend fun buildVocabulary(): Set<String> {
+    private suspend fun buildVocabulary(variants: Map<String, String>): Set<String> {
         val words = mutableSetOf<String>()
         for (row in hymnDb.hymns().allHymns()) {
-            words += Normalize.tokens(row.title, normalization)
-            words += Normalize.tokens(row.firstLine, normalization)
-            row.writer?.let { words += Normalize.tokens(it, normalization) }
+            words += Normalize.tokens(row.title, variants)
+            words += Normalize.tokens(row.firstLine, variants)
+            row.writer?.let { words += Normalize.tokens(it, variants) }
         }
         return words
     }

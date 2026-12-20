@@ -29,4 +29,22 @@ class NormalizeTest {
         assertEquals("on", Normalize.text("Awn", variants))
         assertEquals("o", Normalize.text("Aw", variants))
     }
+
+    @Test fun twoMapsUsedAtOnceEachNormalizeWithTheirOwn() {
+        // A hymn update's import normalizes with the new map while a
+        // search still uses the old one: each must get its own result.
+        val old = mapOf("aw" to "o")
+        val new = mapOf("aw" to "u", "awn" to "an")
+        val failures = java.util.concurrent.atomic.AtomicInteger()
+        val threads = listOf(old to "on", new to "an").map { (variants, expected) ->
+            Thread {
+                repeat(10_000) {
+                    if (Normalize.text("Awn", variants) != expected) failures.incrementAndGet()
+                }
+            }
+        }
+        threads.forEach { it.start() }
+        threads.forEach { it.join() }
+        assertEquals(0, failures.get())
+    }
 }
