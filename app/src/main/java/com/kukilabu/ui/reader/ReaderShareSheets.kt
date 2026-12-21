@@ -105,6 +105,7 @@ import kotlin.math.absoluteValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.kukilabu.domain.RepeatMarks
 
 /**
  * A labelled part of the hymn for the verse and lyric card sheets:
@@ -394,11 +395,17 @@ internal fun VerseSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(start = 22.dp, end = 20.dp, bottom = 20.dp),
         ) {
-            section.lines.forEach { line ->
+            // Repeat marks as the lyrics page draws them (D-202); the shared text keeps "(n)".
+            val accent = MaterialTheme.colorScheme.primary
+            val groupParts = remember(section.lines) { RepeatMarks.groupParts(section.lines) }
+            section.lines.forEachIndexed { i, line ->
+                val shown = repeatLine(line, AppType.body.fontSize, accent)
                 Text(
-                    text = line,
+                    text = shown.text,
+                    inlineContent = shown.inlineContent,
                     style = AppType.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.repeatGroupBar(groupParts[i], accent).repeatSemantics(shown),
                 )
             }
             HorizontalDivider(

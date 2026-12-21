@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPro
+import com.kukilabu.domain.RepeatMarks
+import com.kukilabu.domain.RepeatMarks.GroupPart
 import com.kukilabu.ui.theme.Symbols
 
 /** How the lyric text is set: size, line height, colour and weight. */
@@ -134,10 +136,16 @@ internal fun LyricLines(
     modifier: Modifier = Modifier,
     /** The stanza's chords, line for line, when the reader shows chords (D-64). */
     chords: List<ChordPro.Line>? = null,
+    /** The accent of the chords and the ×n repeat pills. */
     chordColor: Color = text.color,
+    /** The whole stanza and where [lines] start in it, when they are its rest (the Inline verse draws line 1). */
+    stanza: List<String> = lines,
+    firstIndex: Int = 0,
 ) {
     // A line gets a chord row only when it has chords; the others keep the plain spacing.
     val lineChords = matchingChords(lines, chords)
+    // A repeated group's lines carry a bar beside them (D-202).
+    val groupParts = remember(stanza) { RepeatMarks.groupParts(stanza) }
     val indentStyle = LocalTextStyle.current.copy(
         textIndent = if (centered) TextIndent.None else TextIndent(restLine = 0.6.em),
     )
@@ -147,21 +155,24 @@ internal fun LyricLines(
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         lines.forEachIndexed { i, line ->
+            val bar = Modifier.repeatGroupBar(groupParts.getOrElse(firstIndex + i) { GroupPart.NONE }, chordColor)
             val chordLine = lineChords?.get(i)?.takeIf { it.marks.isNotEmpty() }
             if (chordLine != null && metrics != null) {
                 val below = metrics.extraLeading + if (i < lines.lastIndex) metrics.after else 0.dp
-                ChordLyricLine(chordLine, text, chordColor, centered, metrics, Modifier.padding(bottom = below))
+                ChordLyricLine(chordLine, text, chordColor, centered, metrics, bar.padding(bottom = below))
                 return@forEachIndexed
             }
+            val shown = repeatLine(line, text.fontSize, chordColor)
             Text(
-                text = line,
+                text = shown.text,
+                inlineContent = shown.inlineContent,
                 fontSize = text.fontSize,
                 lineHeight = text.lineHeight,
                 color = text.color,
                 fontWeight = text.fontWeight,
                 textAlign = if (centered) TextAlign.Center else TextAlign.Start,
                 style = indentStyle,
-                modifier = if (centered) Modifier.fillMaxWidth() else Modifier,
+                modifier = bar.then(if (centered) Modifier.fillMaxWidth() else Modifier).repeatSemantics(shown),
             )
         }
     }
@@ -191,11 +202,16 @@ internal fun ChordLyricLine(
 ) {
     val words = remember(line) { ChordPro.words(line) }
     val chordSize = text.fontSize * CHORD_SCALE
+    // Repeat marks (D-202): a mark is a ×n pill under an empty chord row, a group's braces are not drawn.
+    val read = remember(line.text) { RepeatMarks.parse(line.text) }
+    val inGroup = read.opensGroup || read.groupTimes != null
+    val repeatWords = rememberRepeatWords()
+    val spoken = if (read.hasMarks) repeatWords.spoken(line.text) else line.text
     FlowRow(
         modifier = modifier
             .then(if (centered) Modifier.fillMaxWidth() else Modifier)
             .clearAndSetSemantics {
-                contentDescription = if (leadingDescription != null) "$leadingDescription, ${line.text}" else line.text
+                contentDescription = if (leadingDescription != null) "$leadingDescription, $spoken" else spoken
             },
         horizontalArrangement = if (centered) Arrangement.Center else Arrangement.Start,
         verticalArrangement = Arrangement.spacedBy(metrics.wrapGap),
@@ -213,8 +229,22 @@ internal fun ChordLyricLine(
             }
         }
         words.forEach { word ->
+            val mark = if (read.hasMarks) MARK_WORD.matchEntire(word.joinToString("") { it.text }.trim()) else null
+            if (mark != null) {
+                RepeatWord(
+                    label = repeatWords.badge(mark.groupValues[1].toInt()),
+                    after = mark.groupValues[2],
+                    chord = word.firstNotNullOfOrNull { it.chord },
+                    text = text,
+                    chordColor = chordColor,
+                    metrics = metrics,
+                )
+                return@forEach
+            }
             Row {
                 word.forEach { piece ->
+                    val pieceText = if (inGroup) piece.text.replace("{", "").replace("}", "") else piece.text
+                    if (pieceText.isEmpty() && piece.chord == null) return@forEach
                     Column {
                         Text(
                             // A no-break space keeps the chord row's height over unchorded words.
@@ -229,7 +259,7 @@ internal fun ChordLyricLine(
                                 .pullUp(metrics.pull),
                         )
                         Text(
-                            text = piece.text,
+                            text = pieceText,
                             fontSize = text.fontSize,
                             lineHeight = CHORD_LYRIC_LINE.em,
                             color = text.color,
@@ -239,6 +269,39 @@ internal fun ChordLyricLine(
                     }
                 }
             }
+        }
+    }
+}
+
+/** A repeat mark standing as a word of a chorded line: "(2)", "(2).", "}(2)". */
+private val MARK_WORD = Regex("""^\}?\(([2-9])\)([.,;:!?]*)$""")
+
+/** A mark in a chorded line: its ×n pill on the lyric row, any chord over it, then punctuation after it. */
+@Composable
+private fun RepeatWord(label: String, after: String, chord: String?, text: LyricTextStyle, chordColor: Color, metrics: ChordRowMetrics) {
+    val (width, height) = with(LocalDensity.current) {
+        (text.fontSize * REPEAT_BADGE_WIDTH).toDp() to (text.fontSize * REPEAT_BADGE_HEIGHT).toDp()
+    }
+    Column {
+        Text(
+            text = chord ?: "\u00A0",
+            fontSize = text.fontSize * CHORD_SCALE,
+            lineHeight = CHORD_LINE.em,
+            fontWeight = FontWeight.Bold,
+            color = chordColor,
+            maxLines = 1,
+            modifier = Modifier.padding(end = 4.dp).pullUp(metrics.pull),
+        )
+        Row(Modifier.height(metrics.lyricBox), verticalAlignment = Alignment.CenterVertically) {
+            RepeatBadge(label, text.fontSize, chordColor, Modifier.size(width, height))
+            Text(
+                text = after + " ",
+                fontSize = text.fontSize,
+                lineHeight = CHORD_LYRIC_LINE.em,
+                color = text.color,
+                fontWeight = text.fontWeight,
+                style = LocalTextStyle.current.copy(lineHeightStyle = ChordLyricLineStyle),
+            )
         }
     }
 }
@@ -408,7 +471,8 @@ internal fun FoldedChorus(
         buildAnnotatedString {
             withStyle(SpanStyle(color = accentColor, fontWeight = FontWeight.Bold)) { append(label) }
             append(" · ")
-            append(firstLine.trimEnd(',', '.', ';', ':', ' ') + "…")
+            // Folded, the chorus shows its words only: no repeat marks (D-202).
+            append(RepeatMarks.strip(firstLine).trimEnd(',', '.', ';', ':', ' ') + "…")
         }
     }
     Row(

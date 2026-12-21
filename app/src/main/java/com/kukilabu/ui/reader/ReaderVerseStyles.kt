@@ -66,6 +66,8 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPro
 import com.kukilabu.domain.LyricsChorusStyle
 import com.kukilabu.domain.LyricsVerseStyle
+import com.kukilabu.domain.RepeatMarks
+import com.kukilabu.domain.RepeatMarks.GroupPart
 import com.kukilabu.ui.components.cappedFontSize
 import com.kukilabu.ui.theme.FluentSymbols
 import com.kukilabu.ui.theme.LocalAppStyle
@@ -202,6 +204,8 @@ private fun InlineVerse(
     val label = stringResource(R.string.reader_verse, number)
     val lineChords = matchingChords(lines, chords)
     val firstChords = lineChords?.firstOrNull()?.takeIf { it.marks.isNotEmpty() }
+    // Line 1 is drawn here and the rest by LyricLines: the group bar is worked out on the whole verse (D-202).
+    val firstBar = Modifier.repeatGroupBar(remember(lines) { RepeatMarks.groupParts(lines) }.firstOrNull() ?: GroupPart.NONE, chordColor)
     val numberStyle = LocalTextStyle.current.merge(
         TextStyle(
             fontSize = text.fontSize,
@@ -223,7 +227,7 @@ private fun InlineVerse(
                 chordColor = chordColor,
                 centered = false,
                 metrics = metrics,
-                modifier = Modifier.padding(bottom = metrics.extraLeading + if (lines.size > 1) metrics.after else 0.dp),
+                modifier = firstBar.padding(bottom = metrics.extraLeading + if (lines.size > 1) metrics.after else 0.dp),
                 leading = {
                     Text(
                         text = number.toString(),
@@ -241,8 +245,9 @@ private fun InlineVerse(
                 val width = measurer.measure(number.toString(), numberStyle).size.width
                 width / with(density) { text.fontSize.toPx() } + gapEm
             }
+            val first = repeatLine(lines.firstOrNull().orEmpty(), text.fontSize, chordColor)
             // The number in the first line's indent, on the same baseline (same size and line height).
-            Box {
+            Box(firstBar) {
                 Text(
                     text = number.toString(),
                     style = numberStyle,
@@ -250,17 +255,19 @@ private fun InlineVerse(
                     modifier = Modifier.clearAndSetSemantics { contentDescription = label },
                 )
                 Text(
-                    text = lines.firstOrNull().orEmpty(),
+                    text = first.text,
+                    inlineContent = first.inlineContent,
                     fontSize = text.fontSize,
                     lineHeight = text.lineHeight,
                     color = text.color,
                     fontWeight = text.fontWeight,
                     style = LocalTextStyle.current.copy(textIndent = TextIndent(firstLine = indentEm.em, restLine = 0.6.em)),
+                    modifier = Modifier.repeatSemantics(first),
                 )
             }
         }
         if (lines.size > 1) {
-            LyricLines(lines.drop(1), text, centered = false, chords = lineChords?.drop(1), chordColor = chordColor)
+            LyricLines(lines.drop(1), text, centered = false, chords = lineChords?.drop(1), chordColor = chordColor, stanza = lines, firstIndex = 1)
         }
     }
 }
@@ -401,7 +408,8 @@ private fun FoldedChorusLine(
                 }
                 append("   ")
             }
-            append(firstLine.trimEnd(',', '.', ';', ':', ' ') + "…")
+            // Folded, the chorus shows its words only: no repeat marks (D-202).
+            append(RepeatMarks.strip(firstLine).trimEnd(',', '.', ';', ':', ' ') + "…")
         }
     }
     Row(modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {

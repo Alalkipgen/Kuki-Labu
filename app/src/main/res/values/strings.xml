@@ -505,6 +505,11 @@
     <string name="chords_share_failed">Couldn’t share the chords. Free some space and try again.</string>
     <string name="reader_chorus_folded">Chorus (folded)</string>
     <string name="reader_chorus_show">Show chorus</string>
+    <!-- Repeat marks in the lyrics (D-202): the pill after the words sung n times, and what TalkBack says. -->
+    <string name="reader_repeat_badge">×%1$d</string>
+    <string name="reader_repeat_times">repeat %1$d times</string>
+    <string name="reader_repeat_group_start">repeat starts</string>
+    <string name="reader_repeat_group_end">repeat ends, %1$d times</string>
     <string name="reader_chorus_fold">Fold chorus</string>
     <string name="reader_lyric_card">Lyric card</string>
     <string name="reader_share_short">Share</string>
