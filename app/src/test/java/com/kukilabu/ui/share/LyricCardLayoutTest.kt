@@ -1,9 +1,22 @@
 package com.kukilabu.ui.share
 
+import com.kukilabu.domain.RepeatMarks.GroupPart
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class LyricCardLayoutTest {
+
+    @Test
+    fun `repeat marks become badges and a group knows its lines`() {
+        val lines = LyricCardLayout.cardLines(listOf("Hossana (3) Chungnung", "{Hiche Pathen", "Amen.} (2)", "Hallelujah")) { "×$it" }
+        assertEquals("Hossana\u00A0×3 Chungnung", lines[0].text)
+        assertEquals(listOf(8..9), lines[0].badges)
+        assertEquals("Hiche Pathen", lines[1].text)
+        assertEquals("Amen.\u00A0×2", lines[2].text)
+        assertEquals(listOf(6..7), lines[2].badges)
+        assertEquals(LyricCardLayout.CardLine("Hallelujah", emptyList(), GroupPart.NONE), lines[3])
+        assertEquals(listOf(GroupPart.NONE, GroupPart.START, GroupPart.END, GroupPart.NONE), lines.map { it.group })
+    }
 
     @Test
     fun `sizes are 1080 wide in the three shapes`() {

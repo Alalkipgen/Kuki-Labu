@@ -1670,6 +1670,7 @@ fun ReaderScreen(
     lyricCardFor?.let { index ->
         val cardFailedLabel = stringResource(R.string.reader_card_failed)
         val cardSolfa = e.text.solfa?.takeIf { it.isNotBlank() }?.let(SolfaLine::display)
+        val repeatBadge = stringResource(R.string.reader_repeat_badge)
         LyricCardSheet(
             number = e.number,
             title = displayTitle,
@@ -1695,6 +1696,7 @@ fun ReaderScreen(
                                 solfa = cardSolfa,
                                 style = cardStyle,
                                 aspect = cardAspect,
+                                repeatBadge = repeatBadge,
                                 hymnNumber = e.number,
                             )
                         }

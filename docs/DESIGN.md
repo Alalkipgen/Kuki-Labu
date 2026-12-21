@@ -197,7 +197,9 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   size (default Ocean · 4:5). The image is 1080 px wide: number badge
   132 px, title 54 px bold, "BOOK · SECTION" 30 px, lyrics fitted
   (34 px at least) beside a 9 px accent bar, sol-fa pill and a "Kuki
-  Labu" wordmark.
+  Labu" wordmark. Repeat marks on the card are ×n accent pills (1.3 ×
+  0.9 em) and a repeated group has a 6 px accent bar in the indent
+  (D-203).
 - **Search** (D-42, D-70, D-72, D-79, D-85, D-180): big title; a 56 dp
   field "Number, title or lyrics" (16 sp, whole at 200 %) with a round
   clear button; the book bar All · Houbungla · Ladeilhen · Lachom, as

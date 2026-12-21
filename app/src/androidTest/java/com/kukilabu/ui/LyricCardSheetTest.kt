@@ -168,12 +168,15 @@ class LyricCardSheetTest {
     fun rendererDrawsEachSizeAt1080WideAndScalesThePreview() {
         LyricCardAspect.entries.forEach { aspect ->
             val full = LyricCardRenderer.renderBitmap(
-                lyricLines = (1..20).joinToString("\n") { "A long lyric line that has to wrap on the card $it" },
+                // Repeat marks and a group draw as badges and a bar (D-203).
+                lyricLines = (1..20).joinToString("\n") { "A long lyric line that has to wrap on the card (2) $it" } +
+                    "\n{Hossana (3) Chungnung\nAmen.} (2)",
                 hymnTitle = "A Title Long Enough To Need Two Lines On The Card, And Then Some More Words",
                 subtitle = "Houbungla · Verse 1",
                 solfa = null,
                 style = LyricCardStyle.PAPER,
                 aspect = aspect,
+                repeatBadge = "×%1${'$'}d",
                 hymnNumber = 247,
             )
             assertEquals(1080, full.width)
@@ -186,6 +189,7 @@ class LyricCardSheetTest {
                 solfa = "Doh is E♭ · d",
                 style = LyricCardStyle.OBSIDIAN_NEON,
                 aspect = aspect,
+                repeatBadge = "×%1${'$'}d",
                 hymnNumber = 2,
                 scale = 0.5f,
             )

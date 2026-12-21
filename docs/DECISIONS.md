@@ -1067,3 +1067,11 @@ text of any entry is in git history.
   text keeps "(n)" as written. A bar was chosen over drawn braces: it
   reads at any text size and needs no extra glyphs in the subset fonts.
   Test: `RepeatMarksTest` (`groupParts`, `spoken`), `RepeatBadgesTest`.
+- **D-203 (2026-12-22)** The lyric card draws repeat marks as the reader
+  does (D-202): "(n)" is a ×n pill in the card's accent where it stands,
+  kept on its words' row, and a repeated group has a thin accent bar in
+  the lyrics' indent, inside the card's own accent bar. The card's lines
+  are prepared in `LyricCardLayout.cardLines` (pure Kotlin); while a line
+  wraps, a badge holds exactly the room it is drawn in. The pill's label
+  comes from strings.xml, like the reader's. Test: `LyricCardLayoutTest`,
+  `LyricCardSheetTest` (renders a section with marks and a group).
