@@ -14,13 +14,17 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.Layout
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
+import android.text.style.ReplacementSpan
 import androidx.annotation.StringRes
 import androidx.core.content.FileProvider
 import androidx.core.graphics.PathParser
 import com.kukilabu.app.R
+import com.kukilabu.domain.RepeatMarks.GroupPart
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -129,7 +133,8 @@ object LyricCardRenderer {
      * Draws the card. [subtitle] is the book · section line (upper-cased
      * here), [solfa] the display form ("Doh is C · m") or null for none.
      * [scale] shrinks the whole card for the sheet's preview; 1 is the
-     * full 1080-wide image that gets shared.
+     * full 1080-wide image that gets shared. [repeatBadge] labels a repeat
+     * mark's badge ("×%1$d", strings.xml).
      */
     fun renderBitmap(
         lyricLines: String,
@@ -138,6 +143,7 @@ object LyricCardRenderer {
         solfa: String?,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        repeatBadge: String,
         hymnNumber: Int? = null,
         scale: Float = 1f,
     ): Bitmap {
@@ -148,7 +154,7 @@ object LyricCardRenderer {
         val bitmap = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.scale(bw / w, bh / h)
-        draw(canvas, w, h, lyricLines, hymnTitle, subtitle, solfa, style, aspect, hymnNumber)
+        draw(canvas, w, h, lyricLines, hymnTitle, subtitle, solfa, style, aspect, repeatBadge, hymnNumber)
         return bitmap
     }
 
@@ -162,6 +168,7 @@ object LyricCardRenderer {
         solfa: String?,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        repeatBadge: String,
         hymnNumber: Int?,
     ) {
         val m = LyricCardLayout.metrics(aspect)
@@ -236,17 +243,19 @@ object LyricCardRenderer {
 
         // Lyrics: the biggest size that fits between header and footer, centred; at the smallest
         // size a section that still does not fit starts at the top and fades out at the bottom.
+        // Repeat marks are badges and a repeated group has a bar, as in the reader (D-203).
         val bodyTop = headerBottom + LyricCardLayout.BODY_TOP_GAP
         val bodyBottom = footerTop - LyricCardLayout.BODY_BOTTOM_GAP
         val bodyH = (bodyBottom - bodyTop).coerceAtLeast(1f)
         val lyricX = pad + LyricCardLayout.LYRIC_INDENT
         val lyricWidth = (contentRight - lyricX).toInt()
         val text = lyricLines.trim()
+        val cardLines = if (text.isEmpty()) emptyList() else LyricCardLayout.cardLines(text.lines()) { repeatBadge.format(it) }
         fun lyricPaint(px: Int) = textPaint(style.textColor, px.toFloat(), bold, letterSpacingPx = -0.3f)
-        fun blockHeight(px: Int) = wrap(text, lyricPaint(px), lyricWidth).size * px * LyricCardLayout.LYRIC_LINE_HEIGHT
+        fun blockHeight(px: Int) = lyricRows(cardLines, lyricPaint(px), lyricWidth).size * px * LyricCardLayout.LYRIC_LINE_HEIGHT
         val px = LyricCardLayout.fitLyricPx(m.startLyricPx) { blockHeight(it) <= bodyH }
         val paint = lyricPaint(px)
-        val lines = wrap(text, paint, lyricWidth)
+        val lines = lyricRows(cardLines, paint, lyricWidth)
         val lineH = px * LyricCardLayout.LYRIC_LINE_HEIGHT
         val blockH = lines.size * lineH
         val fits = blockH <= bodyH
@@ -258,7 +267,7 @@ object LyricCardRenderer {
         if (shownH > 20f) {
             canvas.drawRoundRect(RectF(pad, blockTop + 10f, pad + LyricCardLayout.ACCENT_BAR, blockTop + shownH - 10f), 5f, 5f, bar)
         }
-        drawLines(canvas, lines, lyricX, blockTop, lineH, paint)
+        drawLyricRows(canvas, lines, lyricX, blockTop, lineH, paint, style)
         if (!fits) {
             val fadeH = minOf(140f, bodyH / 3f)
             val fade = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -337,6 +346,88 @@ object LyricCardRenderer {
         }
     }
 
+    /** One wrapped row of a lyric line: [line]'s text from [start] to [end], and whether it is the line's first or last row. */
+    private class LyricRow(val line: LyricCardLayout.CardLine, val start: Int, val end: Int, val first: Boolean, val last: Boolean)
+
+    /** Holds a badge's room while a line wraps; the badge is drawn with its row. */
+    private class BadgeRoom(private val width: Int) : ReplacementSpan() {
+        override fun getSize(paint: Paint, text: CharSequence?, start: Int, end: Int, fm: Paint.FontMetricsInt?): Int {
+            if (fm != null) paint.getFontMetricsInt(fm)
+            return width
+        }
+
+        override fun draw(canvas: Canvas, text: CharSequence?, start: Int, end: Int, x: Float, top: Int, y: Int, bottom: Int, paint: Paint) = Unit
+    }
+
+    /** Wraps each of [lines] to [width] at [paint]'s size, a badge as wide as it is drawn; an empty line is one empty row. */
+    private fun lyricRows(lines: List<LyricCardLayout.CardLine>, paint: TextPaint, width: Int): List<LyricRow> {
+        if (width <= 0) return emptyList()
+        val badgeWidth = (paint.textSize * LyricCardLayout.REPEAT_BADGE_WIDTH).roundToInt()
+        return lines.flatMap { line ->
+            if (line.text.isBlank()) return@flatMap listOf(LyricRow(line, 0, 0, first = true, last = true))
+            val text = SpannableString(line.text)
+            line.badges.forEach { text.setSpan(BadgeRoom(badgeWidth), it.first, it.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+            val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setIncludePad(false)
+                .build()
+            (0 until layout.lineCount).map { i ->
+                val start = layout.getLineStart(i)
+                var end = layout.getLineEnd(i)
+                while (end > start && line.text[end - 1].let { it == ' ' || it == '\n' }) end--
+                LyricRow(line, start, end, first = i == 0, last = i == layout.lineCount - 1)
+            }
+        }
+    }
+
+    /**
+     * Draws the lyric [rows] from [top] like [drawLines], each badge an
+     * accent pill with its label, and beside a repeated group's rows a bar
+     * in the indent from a little below its first line's top to a little
+     * above its last line's bottom.
+     */
+    private fun drawLyricRows(canvas: Canvas, rows: List<LyricRow>, x: Float, top: Float, lineH: Float, paint: TextPaint, style: LyricCardStyle) {
+        val fm = paint.fontMetrics
+        val offset = (lineH - (fm.descent - fm.ascent)) / 2f - fm.ascent
+        val badgeW = paint.textSize * LyricCardLayout.REPEAT_BADGE_WIDTH
+        val badgeH = paint.textSize * LyricCardLayout.REPEAT_BADGE_HEIGHT
+        val light = style == LyricCardStyle.PAPER
+        val badgeFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(style.accentColor, if (light) 0.12f else 0.18f) }
+        val badgeText = textPaint(style.accentColor, paint.textSize * LyricCardLayout.REPEAT_BADGE_TEXT, paint.typeface).apply {
+            textAlign = Paint.Align.CENTER
+        }
+        val groupBar = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(style.accentColor, 0.6f) }
+        val barX = x - LyricCardLayout.GROUP_BAR_GAP - LyricCardLayout.GROUP_BAR
+        rows.forEachIndexed { i, row ->
+            val rowTop = top + i * lineH
+            val baseline = rowTop + offset
+            val part = row.line.group
+            if (part != GroupPart.NONE) {
+                val opens = row.first && (part == GroupPart.START || part == GroupPart.ALONE)
+                val closes = row.last && (part == GroupPart.END || part == GroupPart.ALONE)
+                val barTop = if (opens) rowTop + lineH * 0.15f else rowTop
+                val barBottom = if (closes) rowTop + lineH * 0.85f else rowTop + lineH
+                canvas.drawRect(barX, barTop, barX + LyricCardLayout.GROUP_BAR, barBottom, groupBar)
+            }
+            val text = row.line.text
+            var at = row.start
+            var cx = x
+            row.line.badges.filter { it.first >= row.start && it.last < row.end }.forEach { badge ->
+                if (badge.first > at) {
+                    canvas.drawText(text, at, badge.first, cx, baseline, paint)
+                    cx += paint.measureText(text, at, badge.first)
+                }
+                val centerY = baseline + (fm.ascent + fm.descent) / 2f
+                val pill = RectF(cx, centerY - badgeH / 2f, cx + badgeW, centerY + badgeH / 2f)
+                canvas.drawRoundRect(pill, badgeH / 2f, badgeH / 2f, badgeFill)
+                drawCentered(canvas, text.substring(badge.first, badge.last + 1), pill.centerX(), centerY, badgeText)
+                cx += badgeW
+                at = badge.last + 1
+            }
+            if (row.end > at) canvas.drawText(text, at, row.end, cx, baseline, paint)
+        }
+    }
+
     /** Draws [lines] from [top], each [lineH] tall with its glyphs centred in the line (CSS line-height). */
     private fun drawLines(canvas: Canvas, lines: List<String>, x: Float, top: Float, lineH: Float, paint: TextPaint) {
         val fm = paint.fontMetrics
@@ -361,11 +452,12 @@ object LyricCardRenderer {
         solfa: String?,
         style: LyricCardStyle,
         aspect: LyricCardAspect,
+        repeatBadge: String,
         hymnNumber: Int? = null,
     ): File {
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         val file = File(dir, "kuki_labu_card.png")
-        val bitmap = renderBitmap(lyricLines, hymnTitle, subtitle, solfa, style, aspect, hymnNumber)
+        val bitmap = renderBitmap(lyricLines, hymnTitle, subtitle, solfa, style, aspect, repeatBadge, hymnNumber)
         try {
             val written = FileOutputStream(file).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)

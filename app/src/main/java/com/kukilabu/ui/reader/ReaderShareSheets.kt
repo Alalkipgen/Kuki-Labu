@@ -599,9 +599,10 @@ private fun LyricCardPreview(
     val scale = minOf(with(LocalDensity.current) { width.toPx() } / aspect.width, 1f)
     var image by remember { mutableStateOf<ImageBitmap?>(null) }
     val text = lines.joinToString("\n")
-    LaunchedEffect(text, title, subtitle, solfa, style, aspect, number, scale) {
+    val repeatBadge = stringResource(R.string.reader_repeat_badge)
+    LaunchedEffect(text, title, subtitle, solfa, style, aspect, repeatBadge, number, scale) {
         image = withContext(Dispatchers.Default) {
-            LyricCardRenderer.renderBitmap(text, title, subtitle, solfa, style, aspect, number, scale).asImageBitmap()
+            LyricCardRenderer.renderBitmap(text, title, subtitle, solfa, style, aspect, repeatBadge, number, scale).asImageBitmap()
         }
     }
     val shape = RoundedCornerShape(22.dp)

@@ -1,5 +1,7 @@
 package com.kukilabu.ui.share
 
+import com.kukilabu.domain.RepeatMarks
+
 /**
  * The lyric card's layout numbers, in pixels on the 1080-wide image
  * (docs/DESIGN.md, Lyric card). Plain Kotlin so the JVM tests can pin
@@ -30,6 +32,15 @@ object LyricCardLayout {
     const val WORDMARK_PX = 28f
     const val WORDMARK_ALPHA = 0.55f
 
+    /** A repeat mark's badge (D-202, D-203), in em of the lyric size: width, height and label size. */
+    const val REPEAT_BADGE_WIDTH = 1.3f
+    const val REPEAT_BADGE_HEIGHT = 0.9f
+    const val REPEAT_BADGE_TEXT = 0.6f
+
+    /** A repeated group's bar: its width and its gap before the lyrics, inside the indent. */
+    const val GROUP_BAR = 6f
+    const val GROUP_BAR_GAP = 18f
+
     /** Top padding, bottom padding and the first lyric size tried, per size. */
     data class Metrics(val padTop: Float, val padBottom: Float, val startLyricPx: Int)
 
@@ -51,6 +62,37 @@ object LyricCardLayout {
         var px = start
         while (px > LYRIC_MIN_PX && !fits(px)) px -= LYRIC_STEP_PX
         return px.coerceAtLeast(LYRIC_MIN_PX)
+    }
+
+    /**
+     * A lyric line as the card draws it (D-203): its words with each repeat
+     * mark as a badge label after a no-break space ([badges]: where the
+     * labels sit in [text]), and its part in a repeated group of the section.
+     */
+    data class CardLine(val text: String, val badges: List<IntRange>, val group: RepeatMarks.GroupPart)
+
+    /** [lines] (one section) ready for the card, each mark labelled by [badge] ("×3"). */
+    fun cardLines(lines: List<String>, badge: (Int) -> String): List<CardLine> {
+        val parts = RepeatMarks.groupParts(lines)
+        return lines.mapIndexed { i, line ->
+            val read = RepeatMarks.parse(line)
+            val text = StringBuilder()
+            val badges = mutableListOf<IntRange>()
+            fun pill(n: Int) {
+                val label = badge(n)
+                text.append('\u00A0')
+                badges += text.length until text.length + label.length
+                text.append(label)
+            }
+            read.pieces.forEach { piece ->
+                when (piece) {
+                    is RepeatMarks.Piece.Words -> text.append(piece.text)
+                    is RepeatMarks.Piece.Repeat -> pill(piece.times)
+                }
+            }
+            read.groupTimes?.let { pill(it) }
+            CardLine(text.toString(), badges, parts[i])
+        }
     }
 
     /** The line under the title: "HOUBUNGLA · VERSE 1" (book, then section), upper-cased. */
