@@ -26,7 +26,7 @@ GOOD = ["Hossana (3) Chungnung pen’a (2)", "Pathen Amen (2).", "Bible thudih a
         "Van tonsot ol kihetna.} (2)", "Ka lam 50% & $1 * 2 - 3? hoi!"]
 LOOSE = ["Kikhom’un kimvel’un.(2 vei)", "Pakai vahchoina la saovin (2 times)", "tai(x2)", "(seilep thei lou) 2x",
          "Na tonsot khang ( 2 )", "Chagate genthei te(3) Pakai", "Hosanna (10)", "(2) Pathen", "nao} 2",
-         "{Refrain}- Aga kichom", "Pathen { hoi"]
+         "{Refrain}- Aga kichom", "Pathen { hoi", "Pathen Amen x2", "Hallelujah X 3."]
 NORMALIZED = {
     "Kikhom’un kimvel’un.(2 vei)": "Kikhom’un kimvel’un. (2)",
     "Pakai vahchoina la saovin (2 times) D.C.": "Pakai vahchoina la saovin (2) D.C.",
@@ -38,6 +38,8 @@ NORMALIZED = {
     "lvon choi bou kahi jeng vangin.} (2 vei)": "lvon choi bou kahi jeng vangin.} (2)",
     "{Refrain}- Aga kichom khom tei ding (2)": "(Refrain) Aga kichom khom tei ding (2)",
     "Ka lung a cham na kanei tai(x2)": "Ka lung a cham na kanei tai (2)",
+    "Pathen Amen x2": "Pathen Amen (2)",
+    "Hallelujah X 3.": "Hallelujah (3).",
     "Hossana (3) Chungnung pen’a (2)": "Hossana (3) Chungnung pen’a (2)",
 }
 

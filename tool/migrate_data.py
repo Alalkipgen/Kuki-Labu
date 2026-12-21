@@ -7,7 +7,7 @@ KUKI_DATA_ROOT, private-data/); a second run changes nothing. It
 - names every song "<book>-<number>" ("houbungla-001"), in its file and
   in its book.json entry;
 - writes repeat marks the schema-2 way (tool/repeat_rule.py): "(2 vei)",
-  "(2 times)", "(x2)", "2x" and "( 2 )" become "(2)", one space before a
+  "(2 times)", "(x2)", "x2", "2x" and "( 2 )" become "(2)", one space before a
   mark, "}2" and "} 2" become "} (2)" against the words, "{ " becomes "{";
 - takes the repeat marks out of each firstLine;
 - sets schemaVersion 2 and raises dataVersion by one.
@@ -32,6 +32,7 @@ def normalize_line(line: str) -> str:
     t = re.sub(r"^\{Refrain\}-?\s*", "(Refrain) ", line)
     t = re.sub(r"\(\s*(\d+)\s*(?:vei|times?)\s*\)", r"(\1)", t, flags=re.IGNORECASE)
     t = re.sub(r"\(\s*x\s*(\d+)\s*\)", r"(\1)", t, flags=re.IGNORECASE)
+    t = re.sub(r"\bx\s*(\d+)\b", r"(\1)", t, flags=re.IGNORECASE)
     t = re.sub(r"\b(\d+)\s*x\b", r"(\1)", t, flags=re.IGNORECASE)
     t = re.sub(r"\(\s*(\d+)\s*\)", r"(\1)", t)
     t = re.sub(r"\s*\}\s*\(?(\d+)\)?\s*$", r"} (\1)", t)
