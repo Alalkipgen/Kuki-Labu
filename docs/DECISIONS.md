@@ -1086,3 +1086,13 @@ text of any entry is in git history.
   release, which could not install over it anyway (another signer). Amends
   D-50 (version `-test.<run>`). Test: the workflow's package and version
   check.
+- **D-205 (2026-12-22)** The ×n repeat pill is larger for legibility,
+  the same in the reader, chord view, chord editor and lyric card: 1.45 ×
+  1.0 em of the lyric size (was 1.3 × 0.9) with a 0.75 em bold label (was
+  0.6). It stays inside every lyric line (reader 1.3–1.8 em, chords and
+  editor 1.25 em, card 1.24 em). "×8" and "×9" were measured in all 20
+  bundled bold fonts (with "tnum" and the 0.5 sp tracking at the 10 sp
+  minimum) and in Roboto Bold for the card: every glyph stays inside the
+  rounded pill, the tightest being Playfair Display's old-style 9 (0.04 em
+  clear). Test: `RepeatBadgeSizeTest` (reader and card sizes equal, the
+  pill no taller than a line).
