@@ -844,7 +844,6 @@ class HymnRepository(
                 topics = song.work.topics,
                 writer = song.work.writer?.name,
                 composer = song.work.composer?.name,
-                language = song.language,
                 title = song.title,
                 firstLine = song.firstLine,
                 verses = song.verses,

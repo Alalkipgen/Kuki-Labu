@@ -4,7 +4,7 @@ import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.HymnSummary
 
 /**
- * "Ignoring spaces" search (D-42). Thadou words are often written apart
+ * "Ignoring spaces" search (D-42). Kuki words are often written apart
  * or together ("kalen na", "ka lenna", "kalenna"), so a phrase typed one
  * way misses hymns printed another way. After the normal search, the
  * query and every line are compared with all spaces (and punctuation)

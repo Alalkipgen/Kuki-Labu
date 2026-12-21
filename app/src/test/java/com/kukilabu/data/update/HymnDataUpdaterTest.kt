@@ -48,7 +48,7 @@ class HymnDataUpdaterTest {
         normalization = mapOf("ṭ" to "t"),
         books = listOf(PackBook("houbungla", "Houbungla", rightsStatus = rights, entries = (1..songs).map { PackEntry(it, "t$it") })),
         songs = (1..songs).map {
-            PackSong(id = "t$it", work = PackWork("Hymn $it"), language = "thadou", title = "Hymn $it", firstLine = "Line $it", verses = listOf(listOf("Line $it")), source = "test")
+            PackSong(id = "t$it", work = PackWork("Hymn $it"), title = "Hymn $it", firstLine = "Line $it", verses = listOf(listOf("Line $it")), source = "test")
         },
     )
 

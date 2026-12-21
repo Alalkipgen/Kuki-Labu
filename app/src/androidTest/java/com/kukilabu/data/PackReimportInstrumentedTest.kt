@@ -207,7 +207,6 @@ class PackReimportInstrumentedTest {
             PackSong(
                 id = "$bookId-song-1",
                 work = PackWork(title = line, writer = PackPerson("Test Writer")),
-                language = "thadou",
                 title = line,
                 firstLine = line,
                 verses = listOf(listOf(line)),

@@ -119,7 +119,6 @@ class PackImportSafetyTest {
                 title = "Keep Me",
                 writer = PackPerson("Test Writer"),
             ),
-            language = "thadou",
             title = "Keep Me",
             firstLine = "Keep me safe",
             verses = listOf(listOf("Keep me safe")),

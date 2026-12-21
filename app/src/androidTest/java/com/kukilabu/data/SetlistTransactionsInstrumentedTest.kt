@@ -63,7 +63,6 @@ class SetlistTransactionsInstrumentedTest {
             PackSong(
                 id = "s$n",
                 work = PackWork(title = "Song $n", writer = PackPerson("Writer")),
-                language = "thadou",
                 title = "Song $n",
                 firstLine = "Line $n",
                 verses = listOf(listOf("Line $n")),

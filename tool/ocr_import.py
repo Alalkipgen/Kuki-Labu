@@ -95,7 +95,6 @@ def main() -> int:
         song = {
             "id": f"draft-{args.book}-{h['number']:03d}",
             "work": {"title": h["title"]},
-            "language": "thadou",
             "title": h["title"],
             "firstLine": h["firstLine"],
             "verses": h["verses"],

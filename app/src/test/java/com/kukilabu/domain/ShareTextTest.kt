@@ -18,7 +18,6 @@ class ShareTextTest {
             workTitle = "River Song (Sample)",
             tune = null, meter = null, scripture = null,
             topics = emptyList(), writer = null, composer = null,
-            language = "en",
             title = "River Song (Sample)",
             firstLine = "Like a river running free",
             verses = verses,

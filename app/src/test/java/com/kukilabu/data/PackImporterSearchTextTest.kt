@@ -17,7 +17,6 @@ class PackImporterSearchTextTest {
                 writer = PackPerson("Writer Name", listOf("Writer Alias")),
                 composer = PackPerson("Composer Name", listOf("Composer Alias")),
             ),
-            language = "thadou",
             title = "Printed Title",
             firstLine = "First line",
             verses = listOf(listOf("Verse line")),

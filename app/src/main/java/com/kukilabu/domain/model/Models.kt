@@ -1,6 +1,6 @@
 package com.kukilabu.domain.model
 
-/** A singable text of a hymn (one language version). See docs/ARCHITECTURE.md §2. */
+/** A singable text of a hymn. See docs/ARCHITECTURE.md §2. */
 data class HymnText(
     val id: String,
     val workTitle: String,
@@ -10,7 +10,6 @@ data class HymnText(
     val topics: List<String>,
     val writer: String?,
     val composer: String?,
-    val language: String,
     val title: String,
     val firstLine: String,
     val verses: List<List<String>>,

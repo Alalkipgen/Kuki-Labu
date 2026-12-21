@@ -7,9 +7,9 @@ that publish_pack.py:
 1. writes exactly manifest.json, its signature and the sealed pack — no
    plain pack — and the manifest describes the pack (books, counts, size,
    SHA-256, tag, file name), the signature verifies, the pack opens;
-2. refuses the synthetic fixture, an unchanged dataVersion, a renumbered
-   hymn, a production update with no settled book, and a signing key that
-   is not the one apps trust (leaving nothing behind);
+2. refuses the synthetic fixture, an unchanged dataVersion, a hymn
+   number that is gone, a production update with no settled book, and a
+   signing key that is not the one apps trust (leaving nothing behind);
 3. accepts the next dataVersion against the previous update, and with
    --allow-book-removal a book that is gone entirely;
 4. verify_published.py --compare-bundled (the app release guard) refuses
@@ -121,16 +121,20 @@ def main() -> int:
         elif json.loads((t / "out2" / "manifest.json").read_text())["dataVersion"] != 2:
             failures.append("second update is not data v2")
 
-        # Renumber: two hymns of one book swap songs.
+        # A hymn number gone: its entry and song leave one book. (Schema 2
+        # ties every ID to its number, so a swap no longer validates, D-198.)
         book_file = real / "data" / "books" / "lachom" / "book.json"
         book = json.loads(book_file.read_text(encoding="utf-8"))
         saved = book_file.read_text(encoding="utf-8")
-        e = book["entries"]
-        e[0]["songId"], e[1]["songId"] = e[1]["songId"], e[0]["songId"]
+        gone = book["entries"].pop()
+        song_file = next((book_file.parent / "songs").glob(f"{gone['number']:03d}-*.json"))
+        saved_song = song_file.read_text(encoding="utf-8")
+        song_file.unlink()
         book_file.write_text(json.dumps(book, indent=1), encoding="utf-8")
         set_version(3)
-        refused("renumbered hymn", t / "o-renumber", publish(t / "o-renumber", *prev), "hymn numbers changed")
+        refused("hymn number gone", t / "o-renumber", publish(t / "o-renumber", *prev), "hymn numbers changed")
         book_file.write_text(saved, encoding="utf-8")
+        song_file.write_text(saved_song, encoding="utf-8")
 
         # A whole book withdrawn: refused, unless --allow-book-removal.
         dm = json.loads(manifest_path.read_text(encoding="utf-8"))

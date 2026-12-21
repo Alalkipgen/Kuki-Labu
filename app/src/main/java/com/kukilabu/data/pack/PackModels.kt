@@ -62,7 +62,6 @@ data class PackWork(
 data class PackSong(
     val id: String,
     val work: PackWork,
-    val language: String,
     val title: String,
     val firstLine: String,
     val verses: List<List<String>>,
