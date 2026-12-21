@@ -22,10 +22,8 @@ docs/DATA.md for the hymn data, docs/DECISIONS.md for why.
    repository).
 3. Hymn IDs are stable forever: never reused, never renumbered. Since
    data schema 2 (D-198, the one rename) a song's ID is
-   `<book>-<number>` ("houbungla-001"). A
-   withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
-   carry placeholder `draft-…` IDs; the editor assigns the permanent
-   ID when adding the entry to book.json, before merge.
+   `<book>-<number>` ("houbungla-001"), which OCR drafts carry from
+   the start. A withdrawn hymn keeps its ID with "status": "withdrawn".
 4. The hymn texts are private: they live as plain JSON (no binary
    blobs) in the private Kuki-Labu-Data repository, never in this
    public one. Tools and Gradle read the data root of
