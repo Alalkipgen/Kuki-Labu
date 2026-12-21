@@ -5,6 +5,11 @@ typedef struct { uint32_t s[8]; uint64_t n; uint8_t b[64]; size_t c; } ctx;
 
 static uint32_t ror(uint32_t x, int k) { return (x >> k) | (x << (32 - k)); }
 
+void kuki_wipe(void *p, size_t n) {
+    volatile uint8_t *v = (volatile uint8_t *)p;
+    while (n--) *v++ = 0;
+}
+
 static const uint32_t K[64] = {
     0x428a2f98u,0x71374491u,0xb5c0fbcfu,0xe9b5dba5u,0x3956c25bu,0x59f111f1u,0x923f82a4u,0xab1c5ed5u,
     0xd807aa98u,0x12835b01u,0x243185beu,0x550c7dc3u,0x72be5d74u,0x80deb1feu,0x9bdc06a7u,0xc19bf174u,
@@ -31,6 +36,7 @@ static void block(ctx *h, const uint8_t *p) {
         t1=hh+S1+ch+K[i]+w[i];uint32_t S0=ror(a,2)^ror(a,13)^ror(a,22);uint32_t mj=(a&b)^(a&c)^(b&c);
         t2=S0+mj;hh=g;g=f;f=e;e=d+t1;d=c;c=b;b=a;a=t1+t2;}
     h->s[0]+=a;h->s[1]+=b;h->s[2]+=c;h->s[3]+=d;h->s[4]+=e;h->s[5]+=f;h->s[6]+=g;h->s[7]+=hh;
+    kuki_wipe(w, sizeof(w));
 }
 
 static void update(ctx *h, const uint8_t *p, size_t n) {
@@ -55,6 +61,7 @@ static void final(ctx *h, uint8_t out[32]) {
 
 void kuki_sha256(const uint8_t *data, size_t len, uint8_t out[32]) {
     ctx h; init(&h); update(&h, data, len); final(&h, out);
+    kuki_wipe(&h, sizeof(h));
 }
 
 void kuki_hmac_sha256(const uint8_t *key, size_t key_len,
@@ -65,6 +72,8 @@ void kuki_hmac_sha256(const uint8_t *key, size_t key_len,
     for (i=0;i<64;i++){ipad[i]=k[i]^0x36;opad[i]=k[i]^0x5c;}
     ctx h; init(&h); update(&h, ipad, 64); update(&h, msg, msg_len); final(&h, inner);
     init(&h); update(&h, opad, 64); update(&h, inner, 32); final(&h, out);
+    kuki_wipe(k, sizeof(k)); kuki_wipe(ipad, sizeof(ipad)); kuki_wipe(opad, sizeof(opad));
+    kuki_wipe(inner, sizeof(inner)); kuki_wipe(&h, sizeof(h));
 }
 
 void kuki_hkdf_sha256(const uint8_t *salt, size_t salt_len,
@@ -72,6 +81,10 @@ void kuki_hkdf_sha256(const uint8_t *salt, size_t salt_len,
                       const uint8_t *info, size_t info_len,
                       uint8_t *out, size_t out_len) {
     uint8_t prk[32], t[32], zero[32]; size_t done = 0; uint8_t ctr = 1; size_t tlen = 0;
+    /* buf below holds T(i-1) | info | counter: refuse what would not fit,
+       and more than RFC 5869's 255 blocks. */
+    if (out == 0) return;
+    if (info_len > 256 || out_len > 255 * 32) { kuki_wipe(out, out_len); return; }
     if (salt == 0 || salt_len == 0) { memset(zero, 0, 32); salt = zero; salt_len = 32; }
     kuki_hmac_sha256(salt, salt_len, ikm, ikm_len, prk);
     while (done < out_len) {
@@ -82,5 +95,7 @@ void kuki_hkdf_sha256(const uint8_t *salt, size_t salt_len,
         kuki_hmac_sha256(prk, 32, buf, off, t); tlen = 32;
         size_t k = out_len - done; if (k > 32) k = 32;
         memcpy(out + done, t, k); done += k; ctr++;
+        kuki_wipe(buf, off);
     }
+    kuki_wipe(prk, sizeof(prk)); kuki_wipe(t, sizeof(t));
 }

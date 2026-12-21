@@ -14,7 +14,8 @@ and another stays unsettled. Then checks that:
    (tool/PackSeal.java, a throwaway key) and fails a doctored APK that
    carries an unsettled book, a plain pack, the wrong key or key id;
 5. each pack records packMode and a deterministic contentHash that
-   differs between the release and dev packs (the re-import key).
+   differs between the release and dev packs (the re-import key);
+6. the meta sidecar mirrors its pack and carries the owner's notice (D-197).
 
 Runs offline with the standard library and a JDK (for PackSeal); exit 0 = pass.
 """
@@ -31,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tool"))
 from data_root import data_root  # noqa: E402
+from pack_data import NOTICE  # noqa: E402
 from release_rule import RELEASE_PROOFREAD, SETTLED  # noqa: E402
 
 # The copied tools must read the throwaway layout, never the caller's data root.
@@ -183,6 +185,7 @@ def main() -> int:
                 mt = json.loads(mmeta.read_text(encoding="utf-8"))
                 want = {k: pk[k] for k in ("dataVersion", "packMode", "contentHash", "normalization")}
                 want["songCount"] = len(pk["songs"])
+                want["notice"] = NOTICE
                 if mt != want:
                     failures.append(f"meta sidecar {sorted(mt)} does not mirror its pack")
                 if run(check, str(mpack)).returncode != 0:

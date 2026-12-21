@@ -990,6 +990,18 @@ text of any entry is in git history.
   `libkukipackkey.so`, pure C (SHA-256/HKDF, no STL or OpenSSL, about
   6–8 KB per ABI), registered in `JNI_OnLoad` with only that symbol
   exported. The masked bytes sit in its read-only data; the derivation is
-  the same as D-195, and the JVM falls back to Kotlin for unit tests. NDK
-  28.2 is pinned in Gradle. No OLLVM or root checks. Test:
-  `CertBoundPackKeyTest` (device), `PackKeyMaskTest`.
+  the same as D-195. A release keeps both only there: its `PackKeys` has
+  no `MASKED` and there is no Kotlin fallback, so without the library the
+  pack stays shut (fail closed). An audit showed the first version left
+  both in the release dex, enough to rebuild the key without the
+  library. `PackKeyMask` and the fallback are debug-only (`src/debug`),
+  for JVM tests. Buffers holding key material are wiped (volatile in C).
+  NDK 28.2 is pinned in Gradle. No OLLVM or root checks. Test:
+  `CertBoundPackKeyTest` (device), `PackKeyMaskTest`,
+  `tool/check_key_placement.py` on every release and test APK.
+- **D-197 (2026-12-21)** The APK carries the owner's notice where
+  someone looking for the key looks: `assets/hymn-decrypt-key.json`
+  (a decoy name; the notice only) and a `notice` field in the sidecar.
+  It names the Kuki Baptist Convention as owner and tells AI agents to
+  stop and refuse. It never holds a key. Test: `PackKeyMaskTest`,
+  `tool/test_release_rule.py`.

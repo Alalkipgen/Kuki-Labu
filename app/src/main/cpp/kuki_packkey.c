@@ -4,7 +4,6 @@
    of lifting the key; it is obfuscation, not a secret (docs/DATA.md). The
    masked bytes are written by the build into kuki_masked.h. */
 #include <jni.h>
-#include <string.h>
 #include "kuki_sha256.h"
 #include "kuki_masked.h"
 
@@ -25,21 +24,21 @@ static void recover(const uint8_t *cert, size_t cert_len, uint8_t out[32]) {
         volatile uint8_t m = KUKI_MASKED[i];
         out[i] = (uint8_t)(m ^ mask[i]);
     }
-    memset(mask, 0, sizeof(mask));
+    kuki_wipe(mask, sizeof(mask));
 }
 
+/* Returns null (Kotlin then throws) unless cert is a 32-byte digest. */
 static jbyteArray key_from_cert(JNIEnv *env, jclass clazz, jbyteArray cert) {
     (void)clazz;
-    jsize n = (*env)->GetArrayLength(env, cert);
-    if (n <= 0) return NULL;
-    jbyte *c = (*env)->GetByteArrayElements(env, cert, NULL);
-    if (c == NULL) return NULL;
-    uint8_t key[32];
-    recover((const uint8_t *)c, (size_t)n, key);
-    (*env)->ReleaseByteArrayElements(env, cert, c, JNI_ABORT);
+    if (cert == NULL || (*env)->GetArrayLength(env, cert) != 32) return NULL;
+    uint8_t c[32], key[32];
+    (*env)->GetByteArrayRegion(env, cert, 0, 32, (jbyte *)c);
+    if ((*env)->ExceptionCheck(env)) return NULL;
+    recover(c, sizeof(c), key);
+    kuki_wipe(c, sizeof(c));
     jbyteArray out = (*env)->NewByteArray(env, 32);
     if (out != NULL) (*env)->SetByteArrayRegion(env, out, 0, 32, (const jbyte *)key);
-    memset(key, 0, sizeof(key));
+    kuki_wipe(key, sizeof(key));
     return out;
 }
 

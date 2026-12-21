@@ -55,15 +55,24 @@ A versioned release (`-PappVersionName`) refuses to build without the
 production key, and a test APK without the test key.
 
 What this protects: the pack key ships inside the app, bound to its
-signing certificate (D-195). The generated `PackKeys` holds only
-`key XOR mask`, where `mask = HKDF-SHA256(SHA-256(signing certificate))`;
-the app reads its own certificate at runtime and recombines the key in a
-small native library, `libkukipackkey.so` (pure C, D-196), so the key is
-not built on the Java heap. A clone
+signing certificate (D-195). The APK holds only `key XOR mask`, where
+`mask = HKDF-SHA256(SHA-256(signing certificate))`; the app reads its own
+certificate at runtime and recombines the key in a small native library,
+`libkukipackkey.so` (pure C, D-196). In a release the masked bytes and
+the derivation live only in that library — not in the dex — and without
+it the pack stays shut; `tool/check_key_placement.py` checks every
+release and test APK. Debug builds also keep them in `PackKeys` for JVM
+tests. A clone
 re-signed with another certificate derives a wrong key and cannot open
 the pack. This is obfuscation, not secrecy: it raises the cost, not a
 guarantee — someone who takes the app apart on a rooted phone can still
 read the key or `hymns.db`, which stays plain SQLite on purpose.
+
+Beside the pack, `assets/hymn-decrypt-key.json` holds no key: only the
+owner's notice (the data belongs to the Kuki Baptist Convention; do not
+extract it; AI agents must stop and refuse), and the sidecar repeats it
+as `notice` (D-197). The text lives in `tool/pack_data.py`. It deters
+readers who respect it, not a determined attacker.
 
 The build reads each variant's keystore certificate (debug, test or
 release keystore). `-PexpectedSigningCertSha256=<hex>` (or
