@@ -22,7 +22,7 @@ GROUP_END = re.compile(r"(?<=\S)\} \(([2-9])\)$")
 # What a repeat looks like when it is not written the schema-2 way.
 LOOSE = [
     (re.compile(r"\(\s*\d+\s*(?:vei|times?)\s*\)", re.IGNORECASE), "write '(2 vei)' or '(2 times)' as '(2)'"),
-    (re.compile(r"\(\s*x\s*\d+\s*\)|\b\d+\s*x\b", re.IGNORECASE), "write 'x2' or '2x' as '(2)'"),
+    (re.compile(r"\(\s*x\s*\d+\s*\)|\b\d+\s*x\b|\bx\s*\d+\b", re.IGNORECASE), "write 'x2' or '2x' as '(2)'"),
     (re.compile(r"\(\s*\d+\s*\)"), "a repeat mark is ' (n)', n from 2 to 9: one space before, none inside"),
 ]
 

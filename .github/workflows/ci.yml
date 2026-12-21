@@ -55,6 +55,11 @@ jobs:
       # Optional ChordPro chords must strip back to their exact lyric lines.
       - name: Chord rule (ChordPro fixture)
         run: python3 tool/test_chord_rule.py
+      # Repeat marks are written one way (D-199): the validator refuses the
+      # old ways ("(2 vei)", "x2", "}2"), the one-off migration rewrites
+      # them, and a second migration run changes nothing.
+      - name: Repeat-mark rule (validator, migration)
+        run: python3 tool/test_repeat_rule.py
       # The ui-tests runner repeats a run only for an emulator crash or a
       # hang, never for a failing test; proven with a fake Gradle and adb.
       - name: Instrumented test runner rules
