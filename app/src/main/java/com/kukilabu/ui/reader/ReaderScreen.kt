@@ -471,6 +471,7 @@ fun ReaderScreen(
     var moreSheetOpen by remember { mutableStateOf(false) }
     var readingSheetOpen by remember { mutableStateOf(false) }
     var chordEditorOpen by rememberSaveable(bookId, number) { mutableStateOf(false) }
+    var chordsOutOfDateAsk by rememberSaveable(bookId, number) { mutableStateOf(false) }
     var numberPadOpen by remember { mutableStateOf(false) }
     val readerBgOverride = ReaderBackgrounds.getOrNull(settings.readerBackground)
 
@@ -606,6 +607,8 @@ fun ReaderScreen(
         ownSheet?.let { ChordSheet.read(it, e.text.verses, e.text.chorus) }?.takeIf { ChordSheet.hasChords(it.chords) }
     }
     val bookChords = remember(e) { ChordPro.forHymn(e.text.verses, e.text.chords, e.text.chorus, e.text.chorusChords) }
+    // Own chords saved before a hymn update changed the words: hidden, kept until replaced (D-201).
+    val ownOutOfDate = remember(e, ownSheet) { ChordSheet.outOfDate(ownSheet, e.text.verses, e.text.chorus) }
     val chordHymn = ownChords?.chords ?: bookChords
     val chordKeyShown = when {
         ownChords != null -> ownChords.key
@@ -1734,13 +1737,32 @@ fun ReaderScreen(
             chordKey = chordKeyShown,
             hasChords = chordHymn != null,
             onShowChords = { on -> container.write { container.settingsStore.setShowChords(on) } },
-            onEditChords = { chordEditorOpen = true },
+            // The editor saves as it goes, so it asks before replacing chords that no longer fit (D-201).
+            onEditChords = { if (ownOutOfDate) chordsOutOfDateAsk = true else chordEditorOpen = true },
             onRepeatChorus = { on -> container.write { container.settingsStore.setRepeatChorusFull(on) } },
             durationSec = durationSec,
             onDuration = setDuration,
             onResetDuration = resetDuration,
             onDelay = { sec -> container.write { container.settingsStore.setAutoScrollDelaySec(sec) } },
             onDismiss = { readingSheetOpen = false },
+        )
+    }
+
+    if (chordsOutOfDateAsk) {
+        ChordsOutOfDateDialog(
+            onShareOld = {
+                // As saved: they no longer fit, so they go out without being read against the words.
+                val title = "${e.number}. $displayTitle"
+                val sheet = ownSheet
+                if (sheet == null || !ChordFiles.share(context, ChordSheet.fileName(e.number, displayTitle), "{title: $title}\n$sheet")) {
+                    showMessage(shareFailedLabel)
+                }
+            },
+            onReplace = {
+                chordsOutOfDateAsk = false
+                chordEditorOpen = true
+            },
+            onDismiss = { chordsOutOfDateAsk = false },
         )
     }
 

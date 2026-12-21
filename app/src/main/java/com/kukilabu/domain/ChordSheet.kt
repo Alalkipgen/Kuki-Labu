@@ -117,6 +117,15 @@ object ChordSheet {
         return Parsed(key, ChordPro.Hymn(fitted, fittedChorus))
     }
 
+    /**
+     * True when [text], a reader's own sheet, no longer fits the hymn's
+     * [verses] and [chorus] (a hymn update changed the words since it was
+     * saved): the reader hides it but keeps it, and the editor asks before
+     * new chords replace it (D-201).
+     */
+    fun outOfDate(text: String?, verses: List<List<String>>, chorus: List<String>?): Boolean =
+        text != null && read(text, verses, chorus) == null
+
     private fun fit(read: List<ChordPro.Line>, lyrics: List<String>): List<ChordPro.Line>? {
         if (read.size != lyrics.size) return null
         return read.zip(lyrics).map { (line, lyric) -> rebase(line, lyric) ?: return null }

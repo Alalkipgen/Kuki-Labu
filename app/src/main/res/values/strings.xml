@@ -469,6 +469,11 @@
     <string name="chords_delete_body">Every chord you added to this hymn is removed. This can’t be undone.</string>
     <string name="chords_delete_body_book">Every chord you added is removed. The book’s own chords show again.</string>
     <string name="chords_deleted">Chords deleted</string>
+    <!-- Before the chord editor opens on a hymn whose words changed since the reader's own chords were saved. -->
+    <string name="chords_out_of_date_title">Your chords no longer fit</string>
+    <string name="chords_out_of_date_body">This hymn’s words changed in an update, so the chords you added can’t be placed and are hidden. They are kept until you add a new chord, which replaces them.</string>
+    <string name="chords_out_of_date_share">Share old chords (.cho)</string>
+    <string name="chords_out_of_date_replace">Replace</string>
     <string name="chords_ok">OK</string>
     <string name="chords_pick_mode">Pick Major or Minor</string>
     <string name="chords_editor_hint">Tap a word to put a chord over it. Changes are saved as you go.</string>
