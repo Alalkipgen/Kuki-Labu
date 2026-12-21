@@ -147,7 +147,10 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   the sol-fa line, and is kept per hymn. Delete asks first (red
   Delete), then "Chords deleted"; sync carries it. Closing turns Show
   chords on. ⋮ › Share chords sends "2 Title.cho"; Import chords reads
-  one back (≤ 64 KB) if its lines fit the words, with Undo.
+  one back (≤ 64 KB) if its lines fit the words, with Undo. Own chords
+  a hymn update left unfitting stay hidden but kept: Add / Edit chords
+  first asks "Your chords no longer fit" (Share old chords (.cho) ·
+  Cancel · red Replace), and only Replace opens the editor (D-201).
 - **Reader — dock** (D-47, D-127, D-133, D-134, D-153): 72 dp,
   ♥ · ⏮ · ▶ · ⏭ · ⛶, icons only; ⏮ / ⏭ open the neighbouring
   **existing** hymn (the setlist's during a run; TalkBack "Next hymn,

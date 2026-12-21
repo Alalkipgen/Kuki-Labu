@@ -173,4 +173,14 @@ class ChordSheetTest {
             assertEquals(old, "[G]Pathen [D]Amen (2)", ChordSheet.lineText(line))
         }
     }
+
+    @Test
+    fun aSheetWhoseWordsChangedIsOutOfDate() {
+        val verses = listOf(listOf("Pathen Amen (2)"))
+        assertFalse(ChordSheet.outOfDate(null, verses, null))
+        assertFalse(ChordSheet.outOfDate("{start_of_verse: 1}\n[G]Pathen Amen x2\n{end_of_verse}", verses, null))
+        // A word changed in a hymn update: the editor asks before new chords replace the sheet (D-201).
+        assertTrue(ChordSheet.outOfDate("{start_of_verse: 1}\n[G]Pathen Amena x2\n{end_of_verse}", verses, null))
+        assertTrue(ChordSheet.outOfDate("{start_of_verse: 1}\n[G]Pathen Amen\n{end_of_verse}", verses + listOf(verses[0]), null))
+    }
 }

@@ -63,12 +63,14 @@ import com.kukilabu.app.R
 import com.kukilabu.domain.ChordPalette
 import com.kukilabu.domain.ChordPro
 import com.kukilabu.domain.ChordSheet
+import com.kukilabu.ui.components.ActionPill
 import com.kukilabu.ui.components.AppDialog
 import com.kukilabu.ui.components.StyledCard
 import com.kukilabu.ui.components.StyledSegmentedTrack
 import com.kukilabu.ui.components.dangerColor
 import com.kukilabu.ui.theme.AppType
 import com.kukilabu.ui.theme.DialogAtAppTextSize
+import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.shapes
@@ -188,6 +190,34 @@ internal fun ChordEditor(
                 onDismiss = { confirmDelete = false },
             )
         }
+    }
+}
+
+/**
+ * Asked before the chord editor opens on a hymn whose words changed since
+ * the reader's own chords were saved (D-201): those chords are hidden but
+ * kept. Share old chords sends them as they were saved, in a .cho file;
+ * Replace (red) opens the editor, whose first chord replaces them; Cancel
+ * keeps them and opens nothing.
+ */
+@Composable
+internal fun ChordsOutOfDateDialog(onShareOld: () -> Unit, onReplace: () -> Unit, onDismiss: () -> Unit) {
+    AppDialog(
+        title = stringResource(R.string.chords_out_of_date_title),
+        body = stringResource(R.string.chords_out_of_date_body),
+        dismissLabel = stringResource(R.string.jump_cancel),
+        confirmLabel = stringResource(R.string.chords_out_of_date_replace),
+        danger = true,
+        onConfirm = onReplace,
+        onDismiss = onDismiss,
+    ) {
+        ActionPill(
+            text = stringResource(R.string.chords_out_of_date_share),
+            onClick = onShareOld,
+            icon = LocalAppIcons.current.share,
+            modifier = Modifier.fillMaxWidth(),
+            maxLines = 2,
+        )
     }
 }
 

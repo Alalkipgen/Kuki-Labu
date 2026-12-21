@@ -1048,3 +1048,11 @@ text of any entry is in git history.
   words still refuses the sheet, as before. Test: `RepeatMarksTest`,
   `ChordSheetTest`, `PackImporterSearchTextTest`, the golden search line
   across marks in the fixture.
+- **D-201 (2026-12-22)** A reader's own chords that no longer fit the
+  words (a hymn update changed more than their repeat marks, D-200) are
+  never lost silently. The reader hides them, as before, and keeps them.
+  Since the chord editor saves as it goes, Add / Edit chords on such a
+  hymn first asks: Share old chords sends the sheet as saved in a .cho
+  file, Cancel keeps it, and only Replace opens the editor, whose first
+  chord replaces it. Test: `ChordSheetTest` (`outOfDate`),
+  `ChordsOutOfDateDialogTest`.
