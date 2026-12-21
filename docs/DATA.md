@@ -141,6 +141,8 @@ unless a whole book is withdrawn and the run says `allow_book_removal`.
    `data/manifest.json`; its CI validates the corpus.
 2. Kuki-Labu-hymns › Actions › **Publish hymn update** › Run workflow,
    channel `staging`. Check it on a test APK (Settings › Hymn updates).
+   A test APK is versioned as the next release (the newest tag's patch
+   + 1, D-204), so it takes a staging update that needs the coming app.
 3. Run it again with channel `prod`. The `release` environment waits for
    the owner's approval, then publishes `data-v<N>` as the latest
    release. Inputs: `min_app_version_code` when the data needs a newer
