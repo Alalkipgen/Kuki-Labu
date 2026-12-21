@@ -30,6 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "fixtures"
+sys.path.insert(0, str(ROOT / "tool"))
+from publish_pack import NO_LANGUAGE_MIN_APP, min_app_version_code  # noqa: E402
 
 
 def java() -> str:
@@ -95,6 +97,10 @@ def main() -> int:
             books = [{"id": b["id"], "title": b["title"], "hymns": len(b["entries"])} for b in pack["books"]]
             if books != m["books"] or len(pack["songs"]) != m["songCount"] or m["songCount"] != 755:
                 failures.append("manifest books/songCount do not describe the pack")
+            # Hymns without a language field need app 1.0.3 (D-198).
+            old_apps_read_it = all("language" in song for song in pack["songs"])
+            if m["minAppVersionCode"] != (0 if old_apps_read_it else NO_LANGUAGE_MIN_APP):
+                failures.append(f"minAppVersionCode {m['minAppVersionCode']} for this pack")
         prev = ("--previous-manifest", str(out1 / "manifest.json"), "--previous-pack", str(prev_pack))
 
         def refused(name: str, out: Path, r: subprocess.CompletedProcess, needle: str) -> None:
@@ -136,10 +142,24 @@ def main() -> int:
         if r.returncode != 0:
             failures.append(f"--allow-book-removal refused a withdrawn book: {r.stderr.strip()[-300:]}")
     failures += compare_bundled_cases()
+    failures += min_app_cases()
     for f in failures:
         print(f"FAIL: {f}", file=sys.stderr)
     print(f"test_publish_pack: {'PASS' if not failures else f'{len(failures)} failure(s)'}")
     return 1 if failures else 0
+
+
+def min_app_cases() -> list[str]:
+    """An update whose hymns lack the language field asks older apps to update (D-198)."""
+    with_language = {"songs": [{"id": "a", "language": "x"}]}
+    without = {"songs": [{"id": "a", "language": "x"}, {"id": "b"}]}
+    cases = [
+        ("all hymns have language", min_app_version_code(with_language, 0), 0),
+        ("asked code kept", min_app_version_code(with_language, 10002), 10002),
+        ("a hymn without language", min_app_version_code(without, 0), NO_LANGUAGE_MIN_APP),
+        ("a higher asked code wins", min_app_version_code(without, 10100), 10100),
+    ]
+    return [f"min app: {name}: {got} != {want}" for name, got, want in cases if got != want]
 
 
 def compare_bundled_cases() -> list[str]:

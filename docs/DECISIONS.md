@@ -1005,3 +1005,31 @@ text of any entry is in git history.
   It names the Kuki Baptist Convention as owner and tells AI agents to
   stop and refuse. It never holds a key. Test: `PackKeyMaskTest`,
   `tool/test_release_rule.py`.
+- **D-198 (2026-12-21)** Hymn data schema 2, chosen by the owner:
+  `data/manifest.json` says `"schemaVersion": 2` (none means 1;
+  `dataVersion` still counts text changes). Songs drop the `language`
+  field (every hymn had the same value; no screen used it). Song IDs become
+  `<book>-<number>` with three digits, "houbungla-001", in one rename of
+  the whole corpus; `t0001`… named Houbungla 1 to Lachom 19 in one run
+  across books. This is the only renumbering ever: from schema 2 an ID
+  never changes again (AGENTS.md rule 3), and `validate_data.py` holds
+  every entry to its name. Nothing on a phone keys on the text ID, so
+  favourites, history, setlists and chords stay. Apps before 1.0.3 need
+  `language`, so `publish_pack.py` sets `minAppVersionCode` 10003 for a
+  pack without it: those apps ask for an app update instead of failing.
+  The tools read schema 1 and 2 until the data moved, through the
+  one-off `tool/migrate_data.py`; a cleanup then drops schema 1 and the
+  tool. The old `staging` prerelease is deleted once, since its pack
+  names every hymn by its old ID. Test: `tool/test_repeat_rule.py`,
+  `tool/test_publish_pack.py`.
+- **D-199 (2026-12-21)** Repeat marks stay in the lyric text, written
+  one way (schema 2, `tool/repeat_rule.py`): `(n)`, n 2–9, one space
+  before, after the words sung n times ("Hossana (3) Chungnung pen'a
+  (2)"); a group of lines starts with `{` and ends with `} (n)`, both
+  against the words. "(2 vei)", "(2 times)", "x2", "2x", "}2" and glued
+  marks are normalised by the migration and refused after it; a group
+  end without its start is a warning until checked against the printed
+  page. A field beside the line was rejected: 55 marks sit mid-line
+  ("Hosanna (6) samin"). The app draws the marks as ×n badges, search
+  and lists leave them out, and copied text keeps `(n)`. The owner chose
+  the badge from samples.

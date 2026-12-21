@@ -6,7 +6,9 @@ KUKI_DATA_ROOT, private-data/, else the public fixtures/).
 
 Checks: manifest shape, per-book entry integrity (unique numbers, every
 entry resolves to a song file, no orphan songs, no duplicate song IDs),
-song schema (required fields, non-empty verses, optional worship metadata),
+song schema (required fields, non-empty verses, optional worship metadata;
+schema 2 (D-198): no language field, song IDs "<book>-<number>", repeat
+marks written one way, tool/repeat_rule.py),
 the characters the bundled fonts draw (every letter must be in the fonts'
 kept ranges or FONT_EXTRA, so hymns sent as a data update never need a
 font the installed app lacks), and — with --release — the release scope:
@@ -23,10 +25,39 @@ from pathlib import Path
 
 from data_root import data_root
 from release_rule import RELEASE_PROOFREAD, SETTLED
+import repeat_rule
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"  # replaced in main() by the resolved data root
-REQUIRED_SONG_FIELDS = ["id", "work", "language", "title", "firstLine", "verses", "source", "proofread"]
+REQUIRED_SONG_FIELDS = ["id", "work", "title", "firstLine", "verses", "source", "proofread"]
+# The data's schemaVersion (data/manifest.json; none means 1). Schema 2
+# (D-198) drops the language field, names each song "<book>-<number>"
+# and writes repeat marks one way (tool/repeat_rule.py, D-199).
+SCHEMAS = (1, 2)
+
+
+def song_id_for(book_id: str, number: int) -> str:
+    """The schema-2 song ID of a book's hymn: "houbungla-001"."""
+    return f"{book_id}-{number:03d}"
+
+
+def repeat_problems(song: dict) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for a schema-2 song's repeat marks and first line."""
+    errors, warnings = [], []
+    stanzas = [(f"verse {i + 1}", st) for i, st in enumerate(song.get("verses") or []) if isinstance(st, list)]
+    if isinstance(song.get("chorus"), list):
+        stanzas.append(("chorus", song["chorus"]))
+    for where, lines in stanzas:
+        lines = [ln for ln in lines if isinstance(ln, str)]
+        for j, line in enumerate(lines):
+            errors += [f"{where} line {j + 1}: {p}" for p in repeat_rule.line_problems(line)]
+        group_errors, group_warnings = repeat_rule.stanza_problems(lines)
+        errors += [f"{where}: {p}" for p in group_errors]
+        warnings += [f"{where}: {p}" for p in group_warnings]
+    first = song.get("firstLine")
+    if isinstance(first, str) and (repeat_rule.strip(first) != first.strip() or repeat_rule.line_problems(first)):
+        errors.append("firstLine must not carry repeat marks (lists show the words only)")
+    return errors, warnings
 
 # Guitar chords, the ChordPro way: "[G]Tonsot a [C]Pathen" (see
 # domain/ChordPro.kt — the same chord and key shapes).
@@ -135,6 +166,10 @@ def main() -> int:
         return 1
     if not isinstance(manifest.get("dataVersion"), int):
         errors.append("manifest.json: dataVersion must be an integer")
+    schema = manifest.get("schemaVersion", 1)
+    if schema not in SCHEMAS:
+        errors.append(f"manifest.json: schemaVersion must be one of {SCHEMAS}, not {schema!r}")
+        schema = SCHEMAS[-1]
 
     seen_ids: dict[str, str] = {}
     total_songs = 0
@@ -176,6 +211,10 @@ def main() -> int:
         for entry in entries:
             total_entries += 1
             sid = entry.get("songId")
+            n = entry.get("number")
+            if schema >= 2 and isinstance(n, int) and sid != song_id_for(book_id, n):
+                errors.append(f"book {book_id}: entry {n} names song {sid!r}; schema 2 names it "
+                              f"{song_id_for(book_id, n)!r}")
             referenced.add(sid)
             seen_ids.setdefault(sid, book_id)
         files = sorted((book_dir / "songs").glob("*.json"))
@@ -187,9 +226,15 @@ def main() -> int:
                 continue
             total_songs += 1
             rel = f.relative_to(root)
-            for field in REQUIRED_SONG_FIELDS:
+            for field in REQUIRED_SONG_FIELDS + (["language"] if schema == 1 else []):
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
+            if schema >= 2:
+                if "language" in song:
+                    errors.append(f"{rel}: schema 2 has no language field (D-198)")
+                repeat_errors, repeat_warnings = repeat_problems(song)
+                errors.extend(f"{rel}: {p}" for p in repeat_errors)
+                warnings.extend(f"{rel}: {p}" for p in repeat_warnings)
             sid = song.get("id")
             if sid in file_id_first_seen:
                 errors.append(f"{rel}: duplicate song id {sid} (first seen in {file_id_first_seen[sid]})")
@@ -250,7 +295,7 @@ def main() -> int:
         print(f"WARNING: {msg}")
     for msg in errors:
         print(f"ERROR: {msg}")
-    print(f"validate_data: {DATA} - {total_songs} songs, {total_entries} entries, "
+    print(f"validate_data: {DATA} (schema {schema}) - {total_songs} songs, {total_entries} entries, "
           f"{len(errors)} errors, {len(warnings)} warnings" + (" [release mode]" if release else ""))
     return 1 if errors else 0
 
