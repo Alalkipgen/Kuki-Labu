@@ -33,7 +33,9 @@ fun signingValue(propKey: String, envKey: String): String? =
 // variables TEST_KEYSTORE_PATH, TEST_KEYSTORE_PASSWORD, TEST_KEY_ALIAS,
 // TEST_KEY_PASSWORD) instead of the production key, adds "-test[.N]" to
 // the version name (N from -PtestBuildNumber) and packs every book of
-// the real hymn data, like a debug build. Only .github/workflows/test-apk.yml sets
+// the real hymn data, like a debug build. test-apk.yml also passes
+// -PappVersionName, the next patch after the newest release (D-204); the
+// test key and test pack key are chosen all the same. Only .github/workflows/test-apk.yml sets
 // it; without it nothing changes and release builds stay settled-only.
 val testApk: Boolean = providers.gradleProperty("testApk").orNull.toBoolean()
 val testBuildNumber: String? = providers.gradleProperty("testBuildNumber").orNull?.also {

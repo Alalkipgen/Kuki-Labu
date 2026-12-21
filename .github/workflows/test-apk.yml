@@ -81,6 +81,21 @@ jobs:
           done
           printf '%s' "$TEST_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/test.jks"
           test -s "$RUNNER_TEMP/test.jks"
+      # A test APK is the next release's candidate (D-204): the newest
+      # release tag with the patch raised, so a hymn update that needs that
+      # app (minAppVersionCode, D-198) installs on it. The name ends in
+      # -test.<run>, and the test key keeps it apart from real releases.
+      - name: Version (the next patch after the newest release)
+        run: |
+          latest="$(git ls-remote --tags --refs origin 'refs/tags/v*' | sed 's|.*refs/tags/v||' \
+            | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
+          if [ -z "$latest" ]; then
+            echo "::error::No release tag vX.Y.Z to count from."; exit 1
+          fi
+          IFS=. read -r major minor patch <<< "$latest"
+          next="$major.$minor.$((patch + 1))"
+          echo "TEST_VERSION_NAME=$next" >> "$GITHUB_ENV"
+          echo "Newest release v$latest: this test APK is $next-test.$GITHUB_RUN_NUMBER"
       - name: Build test APK (release build type, test key, every real book)
         env:
           TEST_KEYSTORE_PATH: ${{ runner.temp }}/test.jks
@@ -89,7 +104,7 @@ jobs:
           TEST_KEY_PASSWORD: ${{ secrets.TEST_KEY_PASSWORD }}
           # The staging pack key: the APK reads staging data updates.
           TEST_PACK_KEY_B64: ${{ secrets.TEST_PACK_KEY_B64 }}
-        run: ./gradlew assembleRelease -PtestApk=true -PtestBuildNumber="$GITHUB_RUN_NUMBER"
+        run: ./gradlew assembleRelease -PtestApk=true -PtestBuildNumber="$GITHUB_RUN_NUMBER" -PappVersionName="$TEST_VERSION_NAME"
       - name: Remove the decoded keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/test.jks"

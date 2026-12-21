@@ -1075,3 +1075,14 @@ text of any entry is in git history.
   wraps, a badge holds exactly the room it is drawn in. The pill's label
   comes from strings.xml, like the reader's. Test: `LyricCardLayoutTest`,
   `LyricCardSheetTest` (renders a section with marks and a group).
+- **D-204 (2026-12-22)** A test APK is versioned as the next release:
+  `test-apk.yml` takes the newest `vX.Y.Z` tag, raises the patch and
+  passes it as `-PappVersionName` ("1.0.3-test.<run>", code 10003).
+  Before, test APKs were 0.0.0 (code 1), so a staging hymn update that
+  needs a newer app (`minAppVersionCode`, D-198) could never install on
+  one and only the "update the app" message could be tested. The test
+  key still signs it and the test pack key still seals it. As "1.0.3-test"
+  sorts above v1.0.2, App updates no longer offers a test APK the newest
+  release, which could not install over it anyway (another signer). Amends
+  D-50 (version `-test.<run>`). Test: the workflow's package and version
+  check.
