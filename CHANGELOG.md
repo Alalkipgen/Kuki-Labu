@@ -4,6 +4,12 @@ What changed in each version of Kuki Labu (Keep a Changelog; semver).
 The release workflow takes its notes from the top section, so keep the
 newest first and each item on one line (docs/RELEASE.md).
 
+## [Unreleased]
+
+### Changed
+- Search finds a hymn line by its words alone, without its repeat marks such as "(2)".
+- Chords you added yourself stay in place when a hymn's repeat marks are written the new way.
+
 ## [1.0.2] - 2026-12-21
 
 ### Changed

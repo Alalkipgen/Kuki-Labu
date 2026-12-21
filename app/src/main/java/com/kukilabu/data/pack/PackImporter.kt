@@ -7,6 +7,7 @@ import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.HymnEntity
 import com.kukilabu.data.db.HymnFtsSchema
 import com.kukilabu.domain.Normalize
+import com.kukilabu.domain.RepeatMarks
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -64,15 +65,16 @@ class PackImporter(private val db: HymnDb, private val json: Json) {
     companion object {
         /**
          * The text indexed for search, before normalization: title, first
-         * line, every lyric line, then writer/composer names and aliases.
+         * line, every lyric line without its repeat marks (D-199), then
+         * writer/composer names and aliases.
          * Shared with the golden-search harness so its fixture corpus is
          * built exactly as the importer builds it (docs/ARCHITECTURE.md §8).
          */
         fun searchBodyText(song: PackSong): String = buildString {
             append(song.title).append('\n')
             append(song.firstLine).append('\n')
-            song.verses.forEach { stanza -> stanza.forEach { append(it).append('\n') } }
-            song.chorus?.forEach { append(it).append('\n') }
+            song.verses.forEach { stanza -> stanza.forEach { append(RepeatMarks.strip(it)).append('\n') } }
+            song.chorus?.forEach { append(RepeatMarks.strip(it)).append('\n') }
             append(searchPeopleText(song))
         }
 

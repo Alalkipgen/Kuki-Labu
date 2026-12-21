@@ -74,10 +74,13 @@ object ChordSheet {
 
     /**
      * Reads a document back against the hymn's [verses] and [chorus]: its
-     * verses in order and its chorus must strip to exactly those lines.
-     * Null when they don't (another hymn's chords, or edited words), so
-     * chords never land over the wrong syllables. Other directives
-     * (title, comments) are skipped; a key of the wrong shape is dropped.
+     * verses in order and its chorus must strip to those lines. Null when
+     * they don't (another hymn's chords, or edited words), so chords never
+     * land over the wrong syllables. A line whose words match but whose
+     * repeat marks were written another way (sheets saved before data
+     * schema 2: "(3 vei)", "x2", "{Refrain}-") takes the hymn's line, each
+     * chord kept over the same character (D-200). Other directives (title,
+     * comments) are skipped; a key of the wrong shape is dropped.
      */
     fun read(text: String, verses: List<List<String>>, chorus: List<String>?): Parsed? {
         var key: String? = null
@@ -109,9 +112,52 @@ object ChordSheet {
         }
         if (section != null) return null
         if (readVerses.size != verses.size || (readChorus != null) != (chorus != null)) return null
-        val fits = readVerses.zip(verses).all { (read, lyrics) -> read.map { it.text } == lyrics } &&
-            (chorus == null || readChorus!!.map { it.text } == chorus)
-        return if (fits) Parsed(key, ChordPro.Hymn(readVerses, readChorus)) else null
+        val fitted = readVerses.zip(verses).map { (read, lyrics) -> fit(read, lyrics) ?: return null }
+        val fittedChorus = if (chorus == null) null else fit(readChorus!!, chorus) ?: return null
+        return Parsed(key, ChordPro.Hymn(fitted, fittedChorus))
+    }
+
+    private fun fit(read: List<ChordPro.Line>, lyrics: List<String>): List<ChordPro.Line>? {
+        if (read.size != lyrics.size) return null
+        return read.zip(lyrics).map { (line, lyric) -> rebase(line, lyric) ?: return null }
+    }
+
+    // Repeat marks as schema 1 and schema 2 write them, and the refrain
+    // cue the migration rewrote; blanked (same length) so only the rest of
+    // the text is compared.
+    private val ANY_MARK = Regex(
+        """^\{Refrain\}-?|^\(Refrain\)|\}\s*\(?\d+\)?\s*$|\(\s*(?:x\s*)?\d+\s*(?:vei|times?)?\s*\)|\b\d+\s*x\b|[{}]""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** Indexes of the characters of [text] that are neither space nor part of a repeat mark. */
+    private fun wordChars(text: String): List<Int> {
+        val masked = ANY_MARK.replace(text) { " ".repeat(it.value.length) }
+        return masked.indices.filter { !masked[it].isWhitespace() }
+    }
+
+    /**
+     * [line] on [lyric]: itself when the text is the same; when only the
+     * repeat marks (or spaces) differ, the lyric with each chord over the
+     * same character (a chord after a word stays after it); otherwise null.
+     */
+    private fun rebase(line: ChordPro.Line, lyric: String): ChordPro.Line? {
+        if (line.text == lyric) return line
+        val from = wordChars(line.text)
+        val to = wordChars(lyric)
+        if (from.size != to.size || from.indices.any { line.text[from[it]] != lyric[to[it]] }) return null
+        val marks = line.marks.map { mark ->
+            val before = from.count { it < mark.index }
+            val onWord = before < from.size && from[before] == mark.index
+            val at = when {
+                onWord -> to[before]
+                before > 0 -> to[before - 1] + 1
+                to.isNotEmpty() -> to[0]
+                else -> 0
+            }
+            mark.copy(index = at)
+        }
+        return ChordPro.Line(lyric, marks)
     }
 
     /** A word of a lyric line for the editor: its text, where it starts, and the span its chord may sit in. */
@@ -119,13 +165,18 @@ object ChordSheet {
 
     private val WORD = Regex("""\S+""")
 
+    // A repeat mark standing alone between words: "(2)", "(2).", "} (2)".
+    private val MARK_WORD = Regex("""^}?\([2-9]\)[.,;:!?]*$""")
+
     /**
      * The words of [text] in order. A word's span runs to the next word, so
      * a chord inside it (from an imported sheet) or after the line's last
-     * letter ("Amen[Em]") belongs to it.
+     * letter ("Amen[Em]") belongs to it. Repeat marks are not words (a
+     * chord goes over words, D-199): "Amen (2)" is one word, its span
+     * running over the mark.
      */
     fun words(text: String): List<Word> {
-        val found = WORD.findAll(text).toList()
+        val found = WORD.findAll(text).filterNot { MARK_WORD.matches(it.value) || it.value == "}" }.toList()
         return found.mapIndexed { i, m ->
             val from = if (i == 0) 0 else m.range.first
             val until = if (i == found.lastIndex) text.length + 1 else found[i + 1].range.first

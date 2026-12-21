@@ -24,6 +24,7 @@ import com.kukilabu.domain.DidYouMean
 import com.kukilabu.domain.EntryRows
 import com.kukilabu.domain.NoSpaceSearch
 import com.kukilabu.domain.Normalize
+import com.kukilabu.domain.RepeatMarks
 import com.kukilabu.domain.Candidate
 import com.kukilabu.domain.CollectionsMove
 import com.kukilabu.domain.SearchRank
@@ -122,7 +123,7 @@ class HymnRepository(
          * Bump it whenever PackImporter changes what it derives from a pack,
          * so existing installs re-import even when the pack is unchanged.
          */
-        const val INDEX_FORMAT = 1
+        const val INDEX_FORMAT = 2
 
         /** Search hits whose snippet is decoded from the stored pack JSON. */
         const val SNIPPET_LIMIT = 150
@@ -223,9 +224,9 @@ class HymnRepository(
         }
     }
 
-    /** Title, first line, verse and chorus lines: the lines a snippet may show. */
+    /** Title, first line, verse and chorus lines (repeat marks left out, D-199): the lines a snippet may show. */
     private fun snippetLines(song: PackSong): List<String> =
-        listOf(song.title, song.firstLine) + song.verses.flatten() + (song.chorus ?: emptyList())
+        listOf(song.title, song.firstLine) + (song.verses.flatten() + song.chorus.orEmpty()).map(RepeatMarks::strip)
 
     /**
      * "Ignoring spaces" (D-42): hymns with a line that contains the query
