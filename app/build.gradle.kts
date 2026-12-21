@@ -1,4 +1,8 @@
 import java.io.FileInputStream
+import java.security.KeyStore
+import java.security.cert.X509Certificate
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
 import java.security.MessageDigest
 import java.util.Base64
 import java.util.Properties
@@ -256,6 +260,45 @@ fun packKeyFor(buildType: String?): PackKeyChoice {
     return checked(dev)
 }
 
+// The certificate a variant's APK is signed with; its pack key is bound to
+// it (D-195). Debug builds read the debug keystore, a test APK the test
+// keystore, a release the release keystore. -PexpectedSigningCertSha256
+// (or EXPECTED_SIGNING_CERT_SHA256) overrides it for a release whose
+// final signer differs from the keystore here, such as Play App Signing.
+// A build that ships refuses to guess; an unsigned local build gets a
+// placeholder and cannot open its pack until it is built signed.
+val UNSIGNED_CERT_SHA256 = "0".repeat(64)
+
+fun signingCertSha256For(buildType: String?): String {
+    val override = (providers.gradleProperty("expectedSigningCertSha256").orNull
+        ?: providers.environmentVariable("EXPECTED_SIGNING_CERT_SHA256").orNull)?.trim()?.takeIf { it.isNotEmpty() }
+    if (override != null && buildType == "release" && !testApk) {
+        return PackKeyBinding.hexBytes(override).joinToString("") { "%02x".format(it) }
+    }
+    val configName = when {
+        buildType != "release" -> "debug"
+        testApk -> "test"
+        else -> "release"
+    }
+    val config = android.signingConfigs.getByName(configName)
+    val store = config.storeFile
+    val password = config.storePassword
+    val alias = config.keyAlias
+    val ships = buildType == "release" && (testApk || providers.gradleProperty("appVersionName").isPresent)
+    if (store == null || password == null || alias == null) {
+        if (ships) {
+            throw GradleException(
+                "This build ships, so its pack key must be bound to its signing certificate (D-195): " +
+                    "the '$configName' keystore is not configured, and no expectedSigningCertSha256 was given.",
+            )
+        }
+        logger.warn("Pack key for an unsigned $buildType build: it opens its pack only when built signed (D-195).")
+        return UNSIGNED_CERT_SHA256
+    }
+    if (!store.isFile) throw GradleException("Signing keystore $store does not exist (D-195).")
+    return PackKeyBinding.keystoreCertSha256(store, password, alias, config.storeType)
+}
+
 abstract class PackHymnsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -344,9 +387,13 @@ abstract class PackHymnsTask : DefaultTask() {
 
 /**
  * Writes com.kukilabu.data.pack.PackKeys for one variant: its pack key id,
- * the key (split in two masked halves, so it is not one readable string
- * in the APK), its data-update channel and that channel's public
- * signing key.
+ * its data-update channel, that channel's public signing key, and the pack
+ * key bound to the app's signing certificate (D-195). Only
+ * `A = key XOR mask` enters the APK, where
+ * `mask = HKDF-SHA256(salt = info = "kuki-labu-pack-key/v2", ikm = SHA-256(cert))`
+ * (the same derivation as PackKeyMask). The app reads its own certificate
+ * to recover the key, so a clone re-signed with another certificate cannot
+ * open the pack. Obfuscation that raises the cost, not a secret.
  */
 abstract class GeneratePackKeysTask : DefaultTask() {
     @get:Input
@@ -362,6 +409,14 @@ abstract class GeneratePackKeysTask : DefaultTask() {
     @get:Input
     abstract val signingKey: Property<String>
 
+    /** SHA-256 (hex) of the certificate the APK is signed with; the key is bound to it. */
+    @get:Input
+    abstract val certSha256: Property<String>
+
+    /** The certificate digest this build bound the key to, for the release and test-APK checks. */
+    @get:OutputFile
+    abstract val certFile: RegularFileProperty
+
     @get:Internal
     abstract val keyB64: Property<String>
 
@@ -371,13 +426,14 @@ abstract class GeneratePackKeysTask : DefaultTask() {
     @TaskAction
     fun generate() {
         val key = Base64.getDecoder().decode(keyB64.get())
-        val mask = MessageDigest.getInstance("SHA-256")
-            .digest("kuki-labu-pack-mask:${keyFingerprint.get()}".toByteArray())
-        fun bytes(values: ByteArray) = values.joinToString(", ") { it.toInt().toString() }
+        val cert = PackKeyBinding.hexBytes(certSha256.get())
+        val mask = PackKeyBinding.packKeyMask(cert)
         val masked = ByteArray(key.size) { (key[it].toInt() xor mask[it].toInt()).toByte() }
+        fun bytes(values: ByteArray) = values.joinToString(", ") { it.toInt().toString() }
         val dir = File(outputDir.get().asFile, "com/kukilabu/data/pack")
         outputDir.get().asFile.deleteRecursively()
         dir.mkdirs()
+        certFile.get().asFile.apply { parentFile.mkdirs() }.writeText(certSha256.get() + "\n")
         File(dir, "PackKeys.java").writeText(
             """
             |package com.kukilabu.data.pack;
@@ -395,18 +451,45 @@ abstract class GeneratePackKeysTask : DefaultTask() {
             |    /** The channel's public key for update manifest signatures (base64 X.509); empty for "dev". */
             |    public static final String SIGNING_PUBLIC_KEY = "${signingKey.get()}";
             |
-            |    private static final byte[] A = { ${bytes(masked)} };
-            |    private static final byte[] B = { ${bytes(mask)} };
-            |
-            |    /** The 32-byte AES key; a fresh copy on every call. */
-            |    public static byte[] key() {
-            |        byte[] key = new byte[A.length];
-            |        for (int i = 0; i < key.length; i++) key[i] = (byte) (A[i] ^ B[i]);
-            |        return key;
-            |    }
+            |    /** The pack key XOR a mask derived from the signing certificate (D-195); never the key itself. */
+            |    static final byte[] MASKED = { ${bytes(masked)} };
             |}
             |""".trimMargin(),
         )
+    }
+}
+
+/** The pack-key binding helpers shared by the build script and GeneratePackKeysTask (D-195). */
+object PackKeyBinding {
+    /** HKDF-SHA256 to 32 bytes, salt = info = "kuki-labu-pack-key/v2": the same as PackKeyMask (D-195). */
+    fun packKeyMask(certSha256: ByteArray): ByteArray {
+        val info = "kuki-labu-pack-key/v2".toByteArray(Charsets.US_ASCII)
+        val mac = Mac.getInstance("HmacSHA256")
+        mac.init(SecretKeySpec(info, "HmacSHA256"))
+        val prk = mac.doFinal(certSha256)
+        mac.init(SecretKeySpec(prk, "HmacSHA256"))
+        mac.update(info)
+        mac.update(1.toByte())
+        return mac.doFinal() // exactly 32 bytes: one HKDF block
+    }
+
+    fun hexBytes(hex: String): ByteArray {
+        val clean = hex.replace(Regex("[:\\s]"), "").lowercase()
+        if (!Regex("[0-9a-f]{64}").matches(clean)) throw GradleException("Not a SHA-256 certificate digest: '$hex'")
+        return ByteArray(32) { clean.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+    }
+
+    /** SHA-256 (hex) of a keystore entry's certificate: what apksigner prints for an APK it signs. */
+    fun keystoreCertSha256(store: File, storePassword: String, alias: String, storeType: String?): String {
+        val types = storeType?.let { listOf(it) } ?: listOf("PKCS12", "JKS")
+        val ks = types.firstNotNullOfOrNull { type ->
+            runCatching { KeyStore.getInstance(type).apply { store.inputStream().use { load(it, storePassword.toCharArray()) } } }
+                .getOrNull()
+        } ?: throw GradleException("Cannot open signing keystore $store (tried ${types.joinToString()}).")
+        val cert = (ks.getCertificate(alias) ?: ks.aliases().toList()
+            .firstOrNull { it.equals(alias, ignoreCase = true) }?.let { ks.getCertificate(it) })
+            as? X509Certificate ?: throw GradleException("No certificate for alias '$alias' in $store")
+        return MessageDigest.getInstance("SHA-256").digest(cert.encoded).joinToString("") { "%02x".format(it) }
     }
 }
 
@@ -441,7 +524,11 @@ androidComponents {
             signingKey.set(packKey.map { it.signingKey })
             keyFingerprint.set(packKey.map { it.fingerprint })
             keyB64.set(packKey.map { it.keyB64 })
+            certSha256.set(providers.provider { signingCertSha256For(variant.buildType) })
+            certFile.set(layout.buildDirectory.file("generated/packkeys-cert/${variant.name}/cert-sha256.txt"))
             outputDir.set(layout.buildDirectory.dir("generated/packkeys/${variant.name}"))
+            // AGP creates the debug keystore here on a fresh machine; read it after.
+            if (variant.buildType == "debug") dependsOn(tasks.matching { it.name == "validateSigning$name" })
         }
         variant.sources.java?.addGeneratedSourceDirectory(keysTask, GeneratePackKeysTask::outputDir)
     }
@@ -451,6 +538,15 @@ androidComponents {
 // run for, and the golden set of the same data root.
 tasks.withType<Test>().configureEach {
     dependsOn("packDebugHymns")
+    // PackKeyMaskTest opens this variant's sealed pack with its generated
+    // PackKeys and the certificate the build bound them to (D-195).
+    val variantName = name.removePrefix("test").removeSuffix("UnitTest").replaceFirstChar { it.lowercase() }
+    val variantTitle = variantName.replaceFirstChar { it.uppercase() }
+    dependsOn("pack${variantTitle}Hymns", "generate${variantTitle}PackKeys")
+    val sealedPack = layout.buildDirectory.file("generated/hymnpack/$variantName/hymns-pack.klp")
+    val packCert = layout.buildDirectory.file("generated/packkeys-cert/$variantName/cert-sha256.txt")
+    systemProperty("kukilabu.sealedPack", sealedPack.get().asFile.absolutePath)
+    systemProperty("kukilabu.packCert", packCert.get().asFile.absolutePath)
     val devPack = layout.buildDirectory.file("generated/hymnpack-plain/debug/hymns-pack.json")
     inputs.file(devPack).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("kukilabu.devPack", devPack.get().asFile.absolutePath)

@@ -10,6 +10,7 @@ import com.kukilabu.data.UserBackup
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.BundledPack
+import com.kukilabu.data.pack.CertBoundPackKey
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.HymnPackMeta
 import com.kukilabu.data.pack.PackImporter
@@ -99,6 +100,9 @@ class AppContainer(context: Context) {
 
     val appUpdater = AppUpdater(appContext, json)
 
+    /** This build's pack key, bound to the app's signing certificate (D-195). */
+    private val packKey = CertBoundPackKey(appContext)
+
     /** The downloaded hymn update, if any (see docs/DATA.md, "Hymn updates"). */
     private val hymnData = HymnDataStore(File(appContext.noBackupFilesDir, "hymn-data"), json)
 
@@ -109,7 +113,7 @@ class AppContainer(context: Context) {
         json = json,
         channel = PackKeys.CHANNEL,
         keyId = PackKeys.KEY_ID,
-        packKey = PackKeys::key,
+        packKey = packKey::key,
         signingPublicKey = PackKeys.SIGNING_PUBLIC_KEY,
     )
 
@@ -182,7 +186,7 @@ class AppContainer(context: Context) {
     }
 
     /** Reads the bundled pack asset (built and sealed per variant by the pack<Variant>Hymns Gradle tasks). */
-    fun loadBundledPack(): HymnPack = BundledPack.read(appContext.assets, json)
+    fun loadBundledPack(): HymnPack = BundledPack.read(appContext.assets, json, packKey.key())
 
     /**
      * The startup import (see docs/DECISIONS.md): imports the hymn data when its content or
@@ -199,7 +203,7 @@ class AppContainer(context: Context) {
         val meta = loadBundledPackMeta()
         hymnData.importNewest(
             keyId = PackKeys.KEY_ID,
-            packKey = PackKeys::key,
+            packKey = packKey::key,
             bundledDataVersion = meta?.dataVersion,
             useStored = useStored@{ stored, readPack ->
                 if (repository.isImported(stored.toPackMeta(), current.importedPackKey)) return@useStored false

@@ -167,6 +167,14 @@ jobs:
             exit 1
           fi
           echo "Signer OK: $actual"
+          # The pack key is bound to this certificate (D-195); a mismatch
+          # would ship an app that cannot open its own hymns.
+          bound="$(tr -d '[:space:]' < app/build/generated/packkeys-cert/release/cert-sha256.txt)"
+          if [ "$bound" != "$actual" ]; then
+            echo "::error::Pack key is bound to $bound but the APK is signed by $actual."
+            exit 1
+          fi
+          echo "Pack key bound to the signer: $bound"
       - name: Release notes from CHANGELOG
         run: |
           python3 - <<'PY'
