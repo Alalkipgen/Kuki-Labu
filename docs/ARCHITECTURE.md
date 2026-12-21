@@ -22,9 +22,11 @@ app/src/main/java/com/kukilabu/     source root (applicationId:
   data/
     HymnRepository.kt                the only door (see §3)
     db/           HymnDb, UserDb, HymnFtsSchema
-    pack/         HymnPack models, PackImporter
+    pack/         HymnPack models, PackImporter, pack key (D-195)
     prefs/        SettingsStore (DataStore)
   di/AppContainer.kt                 manual DI, constructor injection
+app/src/main/cpp/                   libkukipackkey: recombines the
+                                     pack key natively (D-196)
 ```
 
 `AppContainer` builds the databases, the importer and the repository;
