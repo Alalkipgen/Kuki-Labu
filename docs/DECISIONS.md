@@ -1038,10 +1038,12 @@ text of any entry is in git history.
   indexes and shows each lyric line without its marks, so "Hossana
   Chungnung" finds "Hossana (3) Chungnung"; the derived index changed, so
   `HymnRepository.INDEX_FORMAT` is 2 and every phone rebuilds it once.
-  The chord editor offers no chord over a mark: "Amen (2)" is one word.
+  The chord editor offers no chord over a mark: "Amen (2)" is one word,
+  and a group's braces are not part of one ("{Hiche" is "Hiche", its
+  chord after the brace).
   A reader's own chord sheet saved before the data moved to schema 2
   still opens: a line whose words are the same and whose marks were
-  written the old way ("(3 vei)", "te(3)", "}2", "{Refrain}-") takes the
+  written the old way ("(3 vei)", "te(3)", "x2", "}2", "{Refrain}-") takes the
   new line, each chord over the same character. Any other change to the
   words still refuses the sheet, as before. Test: `RepeatMarksTest`,
   `ChordSheetTest`, `PackImporterSearchTextTest`, the golden search line

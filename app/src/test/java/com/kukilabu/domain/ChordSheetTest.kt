@@ -151,6 +151,26 @@ class ChordSheetTest {
         // A chord after the mark still belongs to the word before it.
         assertTrue(9 in words[0].span)
         assertEquals("Hossana (3) Chungnung pen'a (2).".length, words[2].span.last)
-        assertEquals(listOf("{Hiche", "kihetna.}"), ChordSheet.words("{Hiche kihetna.} (2)").map { it.text })
+        // Group braces are not part of a word, and a chord goes after the "{".
+        val group = ChordSheet.words("{Hiche kihetna.} (2)")
+        assertEquals(listOf("Hiche", "kihetna."), group.map { it.text })
+        assertEquals(1, group[0].at)
+        assertEquals(listOf(0, 7), group.map { it.span.first })
+        val hymn = ChordSheet.blank(listOf(listOf("{Hiche kihetna.} (2)")), null)
+        val placed = ChordSheet.withChord(hymn, 0, 0, group[0], "G").verses[0][0]
+        assertEquals("{[G]Hiche kihetna.} (2)", ChordSheet.lineText(placed))
+        // A lone brace or mark is never a word.
+        assertEquals(listOf("Amen"), ChordSheet.words("{ Amen } (2)").map { it.text })
+    }
+
+    @Test
+    fun aBareTimesMarkMovesOntoTheNewMark() {
+        // "Amen x2" and "Amen 2x" were written before schema 2; the data now writes "Amen (2)" (D-199).
+        val now = listOf(listOf("Pathen Amen (2)"))
+        for (old in listOf("[G]Pathen [D]Amen x2", "[G]Pathen [D]Amen 2x", "[G]Pathen [D]Amen (x2)")) {
+            val sheet = "{start_of_verse: 1}\n$old\n{end_of_verse}"
+            val line = ChordSheet.read(sheet, now, null)!!.chords.verses[0][0]
+            assertEquals(old, "[G]Pathen [D]Amen (2)", ChordSheet.lineText(line))
+        }
     }
 }

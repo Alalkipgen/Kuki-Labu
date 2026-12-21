@@ -122,12 +122,12 @@ object ChordSheet {
         return read.zip(lyrics).map { (line, lyric) -> rebase(line, lyric) ?: return null }
     }
 
-    // Repeat marks as schema 1 and schema 2 write them, and the refrain
-    // cue the migration rewrote; blanked (same length) so only the rest of
+    // Repeat marks as schema 1 and schema 2 write them ("x2" and "2x"
+    // with or without brackets), and the refrain cue the migration rewrote; blanked (same length) so only the rest of
     // the text is compared. Every brace is escaped: Android's regex (ICU)
     // reads "[{}]" or a bare "}" otherwise than the JVM.
     private val ANY_MARK = Regex(
-        """^\{Refrain\}-?|^\(Refrain\)|\}\s*\(?\d+\)?\s*$|\(\s*(?:x\s*)?\d+\s*(?:vei|times?)?\s*\)|\b\d+\s*x\b|[\{\}]""",
+        """^\{Refrain\}-?|^\(Refrain\)|\}\s*\(?\d+\)?\s*$|\(\s*(?:x\s*)?\d+\s*(?:vei|times?)?\s*\)|\b\d+\s*x\b|\bx\s*\d+\b|[\{\}]""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -174,14 +174,20 @@ object ChordSheet {
      * a chord inside it (from an imported sheet) or after the line's last
      * letter ("Amen[Em]") belongs to it. Repeat marks are not words (a
      * chord goes over words, D-199): "Amen (2)" is one word, its span
-     * running over the mark.
+     * running over the mark. A group's braces are marks too: "{Hiche"
+     * is the word "Hiche", starting after the brace (where a moved sheet's
+     * chord lands), and "kihetna.}" is "kihetna.".
      */
     fun words(text: String): List<Word> {
-        val found = WORD.findAll(text).filterNot { MARK_WORD.matches(it.value) || it.value == "}" }.toList()
-        return found.mapIndexed { i, m ->
-            val from = if (i == 0) 0 else m.range.first
-            val until = if (i == found.lastIndex) text.length + 1 else found[i + 1].range.first
-            Word(m.value, m.range.first, from until until)
+        val found = WORD.findAll(text).mapNotNull { m ->
+            val lead = if (m.value.startsWith('{')) 1 else 0
+            val word = m.value.substring(lead).removeSuffix("}")
+            if (word.isEmpty() || MARK_WORD.matches(word)) null else (m.range.first + lead) to word
+        }.toList()
+        return found.mapIndexed { i, (at, word) ->
+            val from = if (i == 0) 0 else at
+            val until = if (i == found.lastIndex) text.length + 1 else found[i + 1].first
+            Word(word, at, from until until)
         }
     }
 
