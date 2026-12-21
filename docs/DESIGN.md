@@ -250,9 +250,10 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
     says so and changes nothing.
   - **App**: App icon (Lyre, default, or Book & Music; D-168); Check
     for updates → App updates sheet; Hymn updates (D-178) → its sheet;
-    About → app and data version, where the hymn texts come from
-    (D-131), credits per book, source code, licences (SIL OFL 1.1,
-    Apache 2.0, MIT), and an import failure when there is one.
+    About → the chosen app icon, app and data version, where the hymn
+    texts come from (D-131), credits per book, source code, licences
+    (SIL OFL 1.1, Apache 2.0, MIT), and an import failure when there is
+    one.
   - **Reset to default** (D-44, D-129): a red row at the very bottom;
     a dialog says what goes back and what stays, then Undo.
 - **Haptics** (D-56): Settings › Appearance › Haptic feedback, on by

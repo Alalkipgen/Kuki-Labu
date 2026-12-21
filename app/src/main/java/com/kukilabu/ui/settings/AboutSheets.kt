@@ -37,11 +37,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kukilabu.app.R
 import com.kukilabu.data.prefs.FontPreset
+import com.kukilabu.domain.AppIcon
 import com.kukilabu.domain.GitHubReleaseParser
 import com.kukilabu.domain.model.BookInfo
 import com.kukilabu.ui.theme.AppType
@@ -67,8 +68,11 @@ internal fun openWebPage(context: Context, url: String) {
     }
 }
 
+/** Tags About's icon with the one it shows, for the UI tests. */
+internal fun aboutIconTestTag(icon: AppIcon): String = "about_icon_${icon.key}"
+
 /**
- * About: the app icon, name, version and data chips, Credits (a note
+ * About: the chosen app icon, name, version and data chips, Credits (a note
  * on where the hymn texts come from, then each book, which opens to its
  * edition note and a See book button that
  * shows the book in the Library), Source code on GitHub, Open-source
@@ -76,6 +80,7 @@ internal fun openWebPage(context: Context, url: String) {
  */
 @Composable
 internal fun AboutSheet(
+    appIcon: AppIcon,
     books: List<BookInfo>,
     versionLabel: String,
     dataVersion: Int,
@@ -85,7 +90,6 @@ internal fun AboutSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val primary = MaterialTheme.colorScheme.primary
     // The first book starts open, as a hint that the rows open.
     val open = remember { mutableStateListOf<String>() }
     var seeded by remember { mutableStateOf(false) }
@@ -101,21 +105,15 @@ internal fun AboutSheet(
                 .padding(start = 18.dp, end = 18.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
+            // The icon picked in Settings › App icon, as on the home screen (D-168).
+            AppIconImage(
+                icon = appIcon,
+                shape = RoundedCornerShape(18.dp),
                 modifier = Modifier
                     .padding(top = 6.dp)
                     .size(60.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.82f), primary))),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    Symbols.LibraryMusicFilled,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(32.dp),
-                )
-            }
+                    .testTag(aboutIconTestTag(appIcon)),
+            )
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.app_name),
