@@ -124,9 +124,10 @@ object ChordSheet {
 
     // Repeat marks as schema 1 and schema 2 write them, and the refrain
     // cue the migration rewrote; blanked (same length) so only the rest of
-    // the text is compared.
+    // the text is compared. Every brace is escaped: Android's regex (ICU)
+    // reads "[{}]" or a bare "}" otherwise than the JVM.
     private val ANY_MARK = Regex(
-        """^\{Refrain\}-?|^\(Refrain\)|\}\s*\(?\d+\)?\s*$|\(\s*(?:x\s*)?\d+\s*(?:vei|times?)?\s*\)|\b\d+\s*x\b|[{}]""",
+        """^\{Refrain\}-?|^\(Refrain\)|\}\s*\(?\d+\)?\s*$|\(\s*(?:x\s*)?\d+\s*(?:vei|times?)?\s*\)|\b\d+\s*x\b|[\{\}]""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -166,7 +167,7 @@ object ChordSheet {
     private val WORD = Regex("""\S+""")
 
     // A repeat mark standing alone between words: "(2)", "(2).", "} (2)".
-    private val MARK_WORD = Regex("""^}?\([2-9]\)[.,;:!?]*$""")
+    private val MARK_WORD = Regex("""^\}?\([2-9]\)[.,;:!?]*$""")
 
     /**
      * The words of [text] in order. A word's span runs to the next word, so
