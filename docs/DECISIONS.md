@@ -986,3 +986,10 @@ text of any entry is in git history.
   cannot open the pack; the pack format, keys and `hymns.db` (plain, no
   SQLCipher) are unchanged. `-PexpectedSigningCertSha256` is the hook for
   Play App Signing. Test: `PackKeyMaskTest`, `CertBoundPackKeyTest`.
+- **D-196 (2026-12-21)** The pack key is recombined in native code:
+  `libkukipackkey.so`, pure C (SHA-256/HKDF, no STL or OpenSSL, about
+  6–8 KB per ABI), registered in `JNI_OnLoad` with only that symbol
+  exported. The masked bytes sit in its read-only data; the derivation is
+  the same as D-195, and the JVM falls back to Kotlin for unit tests. NDK
+  28.2 is pinned in Gradle. No OLLVM or root checks. Test:
+  `CertBoundPackKeyTest` (device), `PackKeyMaskTest`.

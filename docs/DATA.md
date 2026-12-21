@@ -57,7 +57,9 @@ production key, and a test APK without the test key.
 What this protects: the pack key ships inside the app, bound to its
 signing certificate (D-195). The generated `PackKeys` holds only
 `key XOR mask`, where `mask = HKDF-SHA256(SHA-256(signing certificate))`;
-the app reads its own certificate at runtime to recover the key. A clone
+the app reads its own certificate at runtime and recombines the key in a
+small native library, `libkukipackkey.so` (pure C, D-196), so the key is
+not built on the Java heap. A clone
 re-signed with another certificate derives a wrong key and cannot open
 the pack. This is obfuscation, not secrecy: it raises the cost, not a
 guarantee — someone who takes the app apart on a rooted phone can still

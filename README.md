@@ -78,7 +78,8 @@ release only when its rights are settled. Found a mistake? [Open an issue](https
 
 ## Build from source
 
-JDK 17 and the Android SDK; the Gradle wrapper does the rest.
+JDK 17 and the Android SDK with NDK 28.2 and CMake 3.22.1 (the pack key's native library, D-196); the
+Gradle wrapper does the rest.
 
 ```sh
 ./gradlew lint test assembleDebug        # what CI runs first

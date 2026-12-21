@@ -14,7 +14,8 @@ import org.junit.runner.RunWith
  * On a phone (API 24 reads GET_SIGNATURES, API 28+ GET_SIGNING_CERTIFICATES):
  * the app recovers its pack key from its own signing certificate and opens
  * the bundled pack, and a key derived from any other certificate — a
- * re-signed clone — does not open it (D-195).
+ * re-signed clone — does not open it (D-195). The key is recombined in
+ * the native library, which loads and agrees with Kotlin (D-196).
  */
 @RunWith(AndroidJUnit4::class)
 class CertBoundPackKeyTest {
@@ -28,6 +29,14 @@ class CertBoundPackKeyTest {
         assertArrayEquals("the digest is stable", cert, AppSigningCert.sha256(context))
         val pack = BundledPack.read(context.assets, json, CertBoundPackKey(context).key())
         assertTrue(pack.books.isNotEmpty())
+    }
+
+    /** The native library loads on the phone and agrees with the Kotlin derivation (D-196). */
+    @Test
+    fun theNativeLibraryRecoversTheSameKey() {
+        System.loadLibrary("kukipackkey")
+        val cert = AppSigningCert.sha256(context)
+        assertArrayEquals(PackKeyMask.unmask(PackKeys.MASKED, cert), NativePackKey.key(cert))
     }
 
     @Test
