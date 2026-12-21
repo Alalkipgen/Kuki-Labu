@@ -11,9 +11,17 @@ object BundledPack {
     const val ASSET = "hymns-pack.klp"
     const val META_ASSET = "hymns-pack.meta.json"
 
-    /** Opens and parses the bundled pack with this build's key; throws [PackFormatException] when it cannot. */
-    fun read(assets: AssetManager, json: Json): HymnPack {
+    /**
+     * Opens and parses the bundled pack with [key] (this build's pack key,
+     * from [CertBoundPackKey]); throws [PackFormatException] when it cannot.
+     * The key is wiped afterwards.
+     */
+    fun read(assets: AssetManager, json: Json, key: ByteArray): HymnPack {
         val sealed = assets.open(ASSET).use { it.readBytes() }
-        return PackCipher.readPack(sealed, PackKeys.key(), PackKeys.KEY_ID, json).second
+        try {
+            return PackCipher.readPack(sealed, key, PackKeys.KEY_ID, json).second
+        } finally {
+            key.fill(0)
+        }
     }
 }

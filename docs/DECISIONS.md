@@ -978,3 +978,11 @@ text of any entry is in git history.
   from the centre as before). The owner chose option B of three samples:
   the note was small and sat on the pages. Every size is regenerated from
   the SVG. Test: `AppIconManifestTest` (safe zone).
+- **D-195 (2026-12-21)** The pack key is bound to the signing
+  certificate: `PackKeys` holds only `key XOR mask`, `mask` =
+  HKDF-SHA256 of the certificate's SHA-256, recovered at runtime from the
+  app's own signer (GET_SIGNING_CERTIFICATES, GET_SIGNATURES before
+  API 28). The old split kept both halves in the APK. A re-signed clone
+  cannot open the pack; the pack format, keys and `hymns.db` (plain, no
+  SQLCipher) are unchanged. `-PexpectedSigningCertSha256` is the hook for
+  Play App Signing. Test: `PackKeyMaskTest`, `CertBoundPackKeyTest`.

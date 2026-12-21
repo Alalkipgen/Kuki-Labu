@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.kukilabu.data.db.HymnDb
 import com.kukilabu.data.db.UserDb
 import com.kukilabu.data.pack.BundledPack
+import com.kukilabu.data.pack.CertBoundPackKey
 import com.kukilabu.data.pack.HymnPack
 import com.kukilabu.data.pack.PackBook
 import com.kukilabu.data.pack.PackEntry
@@ -71,7 +72,7 @@ class FtsSearchInstrumentedTest {
             .build()
         try {
             val repository = HymnRepository(hymnDb, userDb, PackImporter(hymnDb, json), json)
-            val pack = BundledPack.read(context.assets, json)
+            val pack = BundledPack.read(context.assets, json, CertBoundPackKey(context).key())
             assertTrue("pack import failed", repository.importIfChanged(pack, null) != null)
 
             val rows = loadGolden()
@@ -126,7 +127,7 @@ class FtsSearchInstrumentedTest {
     fun everyGoldenQueryAndFilterEqualsUncappedReference() = withRepository { repository, _ ->
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val json = Json { ignoreUnknownKeys = true }
-        val pack = BundledPack.read(context.assets, json)
+        val pack = BundledPack.read(context.assets, json, CertBoundPackKey(context).key())
         assertTrue(repository.importIfChanged(pack, null) != null)
         val songs = pack.songs.associateBy { it.id }
         data class Ref(val key: String, val bookId: String, val body: String)

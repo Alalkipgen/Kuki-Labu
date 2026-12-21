@@ -7,6 +7,7 @@ newest first and each item on one line (docs/RELEASE.md).
 ## [Unreleased]
 
 ### Changed
+- Security: the hymn pack key is bound to the app's signing certificate, so a re-signed copy of the app cannot open the hymns.
 - About shows the app icon you chose (Lyre or Book & Music) instead of a music symbol.
 - The app is called Kuki Labu everywhere: on the website, in backup messages and in the backup file name.
 - The Book & Music icon: a larger note, lifted clear of the book, with both centred.

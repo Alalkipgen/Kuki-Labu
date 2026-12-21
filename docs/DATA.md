@@ -54,10 +54,21 @@ content can change without the key. The app reads it in
 A versioned release (`-PappVersionName`) refuses to build without the
 production key, and a test APK without the test key.
 
-What this protects: the pack key ships inside the app (split and masked
-in the generated `PackKeys` class), so sealing keeps the texts out of
-plain sight in the APK and in updates, but it is not a secret against
-someone who takes the app apart. Whether an update is genuine is decided
+What this protects: the pack key ships inside the app, bound to its
+signing certificate (D-195). The generated `PackKeys` holds only
+`key XOR mask`, where `mask = HKDF-SHA256(SHA-256(signing certificate))`;
+the app reads its own certificate at runtime to recover the key. A clone
+re-signed with another certificate derives a wrong key and cannot open
+the pack. This is obfuscation, not secrecy: it raises the cost, not a
+guarantee — someone who takes the app apart on a rooted phone can still
+read the key or `hymns.db`, which stays plain SQLite on purpose.
+
+The build reads each variant's keystore certificate (debug, test or
+release keystore). `-PexpectedSigningCertSha256=<hex>` (or
+`EXPECTED_SIGNING_CERT_SHA256`) binds a release to another certificate
+instead, for a store that re-signs the app (Play App Signing); none is
+used today. A build that ships refuses to build without its keystore or
+that override. Whether an update is genuine is decided
 by its signed manifest (ECDSA P-256); the private signing keys live only
 in GitHub secrets, the public halves in `tool/keys/staging-signing.pub`
 and `tool/keys/prod-signing.pub`.

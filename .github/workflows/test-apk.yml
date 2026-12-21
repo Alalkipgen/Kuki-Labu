@@ -140,6 +140,12 @@ jobs:
           "$bt/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/certs.txt"
           norm() { tr -d ': ' | tr 'A-F' 'a-f'; }
           actual="$(grep -m1 'certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt" | sed 's/.*digest: //' | norm)"
+          # The pack key is bound to the signer (D-195).
+          bound="$(tr -d '[:space:]' < app/build/generated/packkeys-cert/release/cert-sha256.txt)"
+          if [ "$bound" != "$actual" ]; then
+            echo "::error::Pack key is bound to $bound but the APK is signed by $actual."
+            exit 1
+          fi
           production="$(printf '%s' "$PRODUCTION_CERT_SHA256" | norm)"
           expected="$(printf '%s' "$TEST_CERT_SHA256" | norm)"
           if [ -n "$production" ] && [ "$actual" = "$production" ]; then
