@@ -10,6 +10,7 @@ newest first and each item on one line (docs/RELEASE.md).
 - Search finds a hymn line by its words alone, without its repeat marks such as "(2)".
 - Chords you added yourself stay in place when a hymn's repeat marks are written the new way.
 - When a hymn update changes words your own chords were on, the app keeps those chords and asks before new ones replace them; you can share the old ones first.
+- Repeat marks such as "(2)" show as small ×2 badges in the lyrics, the chords, the verse sheet and the chord editor; a repeated group of lines has a bar beside it, and TalkBack says "repeat 2 times".
 
 ## [1.0.2] - 2026-12-21
 

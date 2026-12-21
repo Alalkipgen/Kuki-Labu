@@ -70,4 +70,56 @@ object RepeatMarks {
         }
         return out
     }
+
+    /** A line's part in a repeated group of its stanza (the reader's bar beside the group). */
+    enum class GroupPart { NONE, START, MIDDLE, END, ALONE }
+
+    /**
+     * For each line of [lines] (one stanza), its part in a repeated group:
+     * the first, a middle or the last line of one, or [GroupPart.ALONE] for
+     * a group of one line (a "} (n)" whose "{" the text does not have yet).
+     */
+    fun groupParts(lines: List<String>): List<GroupPart> {
+        val parts = MutableList(lines.size) { GroupPart.NONE }
+        for ((range, _) in groups(lines)) {
+            for (i in range) {
+                parts[i] = when {
+                    range.first == range.last -> GroupPart.ALONE
+                    i == range.first -> GroupPart.START
+                    i == range.last -> GroupPart.END
+                    else -> GroupPart.MIDDLE
+                }
+            }
+        }
+        return parts
+    }
+
+    private val PUNCTUATION = Regex("""^[.,;:!?]+$""")
+
+    /**
+     * [line] as TalkBack reads it: its words with each mark said in words
+     * ([times]: "repeat 2 times"), [groupStart] before a group's first line
+     * and [groupEnd] after its last ("repeat ends, 2 times"). Punctuation
+     * after a mark stays with it: "Pathen Amen, repeat 2 times.".
+     */
+    fun spoken(line: String, times: (Int) -> String, groupStart: String, groupEnd: (Int) -> String): String {
+        val read = parse(line)
+        val parts = mutableListOf<String>()
+        if (read.opensGroup) parts += groupStart
+        for (piece in read.pieces) {
+            when (piece) {
+                is Piece.Words -> {
+                    val words = piece.text.trim()
+                    when {
+                        words.isEmpty() -> Unit
+                        PUNCTUATION.matches(words) && parts.isNotEmpty() -> parts[parts.lastIndex] += words
+                        else -> parts += words
+                    }
+                }
+                is Piece.Repeat -> parts += times(piece.times)
+            }
+        }
+        read.groupTimes?.let { parts += groupEnd(it) }
+        return parts.joinToString(", ")
+    }
 }

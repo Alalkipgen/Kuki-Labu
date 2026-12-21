@@ -1,5 +1,6 @@
 package com.kukilabu.domain
 
+import com.kukilabu.domain.RepeatMarks.GroupPart
 import com.kukilabu.domain.RepeatMarks.Piece.Repeat
 import com.kukilabu.domain.RepeatMarks.Piece.Words
 import org.junit.Assert.assertEquals
@@ -71,5 +72,25 @@ class RepeatMarksTest {
         // An end with no start yet (a validator warning) marks its own line.
         assertEquals(listOf((1..1) to 3), RepeatMarks.groups(listOf("Vo Pathen", "Amen.} (3)")))
         assertEquals(emptyList<Pair<IntRange, Int>>(), RepeatMarks.groups(listOf("Hossana (3)")))
+    }
+
+    @Test
+    fun eachLineKnowsItsPartInAGroup() {
+        val stanza = listOf("Vo Pathen", "{Hiche Pathen nipha hi,", "a ban", "Van tonsot ol kihetna.} (2)", "Amen.} (3)")
+        assertEquals(
+            listOf(GroupPart.NONE, GroupPart.START, GroupPart.MIDDLE, GroupPart.END, GroupPart.ALONE),
+            RepeatMarks.groupParts(stanza),
+        )
+        assertEquals(listOf(GroupPart.NONE), RepeatMarks.groupParts(listOf("Hossana (3) Chungnung")))
+    }
+
+    @Test
+    fun talkBackSaysTheMarksInWords() {
+        fun spoken(line: String) = RepeatMarks.spoken(line, { "repeat $it times" }, "repeat starts") { "repeat ends, $it times" }
+        assertEquals("Hossana, repeat 3 times, Chungnung pen'a, repeat 2 times", spoken("Hossana (3) Chungnung pen'a (2)"))
+        assertEquals("Pathen Amen, repeat 2 times.", spoken("Pathen Amen (2)."))
+        assertEquals("repeat starts, Hiche Pathen nipha hi,", spoken("{Hiche Pathen nipha hi,"))
+        assertEquals("Van tonsot ol kihetna., repeat ends, 2 times", spoken("Van tonsot ol kihetna.} (2)"))
+        assertEquals("Vo Pathen chungnung pen", spoken("Vo Pathen chungnung pen"))
     }
 }

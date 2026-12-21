@@ -1056,3 +1056,14 @@ text of any entry is in git history.
   file, Cancel keeps it, and only Replace opens the editor, whose first
   chord replaces it. Test: `ChordSheetTest` (`outOfDate`),
   `ChordsOutOfDateDialogTest`.
+- **D-202 (2026-12-22)** Repeat marks look the same wherever the app
+  draws lyrics: the reader (with or without chords), the verse sheet and
+  the chord editor show "(n)" as a ×n pill in the accent where it
+  stands, and a group as a thin accent bar beside its lines with the
+  pill after its last line; braces are never drawn. A no-break space
+  keeps a pill on the line of the words it repeats. TalkBack says the
+  marks in words ("Hossana, repeat 3 times") and where a group starts
+  and ends. The folded chorus shows its words only. Copied and shared
+  text keeps "(n)" as written. A bar was chosen over drawn braces: it
+  reads at any text size and needs no extra glyphs in the subset fonts.
+  Test: `RepeatMarksTest` (`groupParts`, `spoken`), `RepeatBadgesTest`.

@@ -127,19 +127,27 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   a word, not only a colour (D-54). Verse numbers and CHORUS take the
   accent while it reads 4.5:1, else the lyric colour. **Full chorus**
   (on by default, D-167) shows every repeat; off, repeats fold to a
-  48 dp "CHORUS first line… ⌄" row (TalkBack "Chorus (folded)"). The
-  lyrics end with the last verse — no source line (D-56); sources are
-  in About.
+  48 dp "CHORUS first line… ⌄" row (TalkBack "Chorus (folded)"), its
+  words without repeat marks. Repeat marks (D-199, D-202): "(n)" is a
+  ×n pill where it stands (accent text at 0.6× on a 14 % accent fill,
+  1.3 × 0.9 em, kept on its words' line), and a repeated group has a
+  3 dp accent bar in the gutter from its first line to its last, the
+  pill after the last; TalkBack says "repeat 3 times", "repeat starts",
+  "repeat ends, 2 times". The lyrics end with the last verse — no
+  source line (D-56); sources are in About.
 - **Chords** (D-64, D-136, D-151): with Show chords on (default), a
   hymn's ChordPro chords show in bold accent at 0.72× the text size
   over their syllables; words wrap whole; TalkBack reads only the
   lyrics. Only lines with chords get a chord row, and each chord +
   lyric pair reads as one unit (extra space goes between pairs, not
-  inside). The reader's own chords replace the book's.
+  inside). The reader's own chords replace the book's. A repeat mark
+  is a ×n pill on the lyric row (a chord may sit over it); a group's
+  braces are not drawn.
 - **Chord editor** (D-137, D-138, D-159): full screen, a bar with
   Delete (soft red pill; grey with no own chords) and Done; stanzas
   labelled VERSE 1 / CHORUS; every word a 48 dp button with its chord
-  above (a faint "+" where none). A tap opens "Chord for “word”":
+  above (a faint "+" where none); a word's repeat mark is a ×n pill
+  after it and a group has the reader's bar (D-202). A tap opens "Chord for “word”":
   Major / Minor, the twelve keys (2 × 6), "In this key" chords with
   Roman numerals ending in None, then "Add to D" endings (7, m7, maj7,
   sus4, add9, / bass), the last four used, Remove and OK. Nothing is
@@ -179,8 +187,9 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   30 s", 5 s – 2 min at the run's pace), then the next hymn opens and
   auto-scrolls after its start delay; a tap goes at once.
 - **Verse sheet and lyric card** (D-47, D-48, D-128, D-130, D-182):
-  long-press a verse or the chorus → its lines with Lyric card · Share
-  text · Copy. The card sheet previews the exact image (≤ 298 dp tall):
+  long-press a verse or the chorus → its lines (×n pills and group
+  bar as in the reader) with Lyric card · Share text · Copy, whose text
+  keeps "(n)" as written. The card sheet previews the exact image (≤ 298 dp tall):
   eight colours as swipeable cards with a dot row (48 dp targets,
   named for TalkBack), section chips ("Verse 2" when chosen, else its
   number; the chorus always "Chorus"), sizes 4:5 Post · 9:16 Story ·

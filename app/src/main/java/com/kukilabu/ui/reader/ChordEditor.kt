@@ -74,6 +74,8 @@ import com.kukilabu.ui.theme.LocalAppIcons
 import com.kukilabu.ui.theme.LocalAppStyle
 import com.kukilabu.ui.theme.Symbols
 import com.kukilabu.ui.theme.shapes
+import androidx.compose.ui.platform.LocalDensity
+import com.kukilabu.domain.RepeatMarks
 
 /** The keys the palette offers: the twelve major keys, then the twelve minor ones from A minor. */
 internal val CHORD_KEYS = listOf("C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B") +
@@ -157,8 +159,15 @@ internal fun ChordEditor(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
                         )
+                        val groupParts = remember(lines) { RepeatMarks.groupParts(lines.map { it.text }) }
                         lines.forEachIndexed { lineIndex, line ->
-                            EditorLine(line, text, chordColor, selected = target?.takeIf { it.verse == verse && it.line == lineIndex }?.word) { word ->
+                            EditorLine(
+                                line,
+                                text,
+                                chordColor,
+                                selected = target?.takeIf { it.verse == verse && it.line == lineIndex }?.word,
+                                groupPart = groupParts[lineIndex],
+                            ) { word ->
                                 target = ChordTarget(verse, lineIndex, word, ChordSheet.chordOver(line, word))
                             }
                         }
@@ -285,14 +294,25 @@ private fun EditorLine(
     text: LyricTextStyle,
     chordColor: Color,
     selected: ChordSheet.Word?,
+    groupPart: RepeatMarks.GroupPart,
     onWord: (ChordSheet.Word) -> Unit,
 ) {
     val words = remember(line.text) { ChordSheet.words(line.text) }
     val chordSize = text.fontSize * 0.72f
     val primary = MaterialTheme.colorScheme.primary
     val onPrimary = MaterialTheme.colorScheme.onPrimary
-    FlowRow(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        words.forEach { word ->
+    val repeatWords = rememberRepeatWords()
+    val badgeWidth = with(LocalDensity.current) { (text.fontSize * REPEAT_BADGE_WIDTH).toDp() }
+    val badgeHeight = with(LocalDensity.current) { (text.fontSize * REPEAT_BADGE_HEIGHT).toDp() }
+    // The repeat marks between a word and the next ("Amen (2)", "kihetna.} (2)") as ×n pills, no chord over them (D-202).
+    val marksAfter = remember(line.text, words) {
+        words.mapIndexed { i, word ->
+            val until = words.getOrNull(i + 1)?.at ?: line.text.length
+            EDITOR_MARK.findAll(line.text.substring(word.at + word.text.length, until)).map { it.groupValues[1].toInt() }.toList()
+        }
+    }
+    FlowRow(Modifier.fillMaxWidth().repeatGroupBar(groupPart, chordColor).padding(vertical = 2.dp)) {
+        words.forEachIndexed { i, word ->
             val chord = ChordSheet.chordOver(line, word)
             val spoken = if (chord != null) {
                 stringResource(R.string.chords_word_with, word.text, chord)
@@ -334,9 +354,26 @@ private fun EditorLine(
                     modifier = if (chosen) Modifier else Modifier.dottedUnderline(primary.copy(alpha = 0.35f)),
                 )
             }
+            marksAfter[i].forEach { n ->
+                val spokenMark = repeatWords.times(n)
+                Column(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 3.dp, vertical = 2.dp)
+                        .clearAndSetSemantics { contentDescription = spokenMark },
+                ) {
+                    Text(text = "\u00A0", fontSize = chordSize, lineHeight = 1.15.em, maxLines = 1)
+                    Box(Modifier.height(with(LocalDensity.current) { (text.fontSize * 1.25f).toDp() }), contentAlignment = Alignment.Center) {
+                        RepeatBadge(repeatWords.badge(n), text.fontSize, chordColor, Modifier.size(badgeWidth, badgeHeight))
+                    }
+                }
+            }
         }
     }
 }
+
+/** A repeat mark between two words of a line: "(2)" in " (2) ", "} (2)". */
+private val EDITOR_MARK = Regex("""\(([2-9])\)""")
 
 /** A 1.5 dp dotted line under the word: a place a chord can go. */
 private fun Modifier.dottedUnderline(color: Color): Modifier = drawBehind {
