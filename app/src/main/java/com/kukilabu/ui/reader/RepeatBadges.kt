@@ -42,10 +42,10 @@ import com.kukilabu.domain.RepeatMarks.GroupPart
 // its last line. TalkBack says "repeat 2 times". Copied and shared text
 // keeps "(n)" as written (ShareText).
 
-/** The pill, in em of the lyric size: room for "×9". */
-internal const val REPEAT_BADGE_WIDTH = 1.3f
-internal const val REPEAT_BADGE_HEIGHT = 0.9f
-private const val BADGE_TEXT = 0.6f
+/** The pill, in em of the lyric size: room for "×9" (D-205). Kept equal to LyricCardLayout's. */
+internal const val REPEAT_BADGE_WIDTH = 1.45f
+internal const val REPEAT_BADGE_HEIGHT = 1.0f
+internal const val BADGE_TEXT = 0.75f
 private const val BADGE_FILL = 0.14f
 
 /** The group bar: its width and its gap before the text, in the stanza's start gutter. */

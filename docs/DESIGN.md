@@ -129,8 +129,8 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   (on by default, D-167) shows every repeat; off, repeats fold to a
   48 dp "CHORUS first line… ⌄" row (TalkBack "Chorus (folded)"), its
   words without repeat marks. Repeat marks (D-199, D-202): "(n)" is a
-  ×n pill where it stands (accent text at 0.6× on a 14 % accent fill,
-  1.3 × 0.9 em, kept on its words' line), and a repeated group has a
+  ×n pill where it stands (bold accent text at 0.75× on a 14 % accent
+  fill, 1.45 × 1.0 em, kept on its words' line; D-205), and a repeated group has a
   3 dp accent bar in the gutter from its first line to its last, the
   pill after the last; TalkBack says "repeat 3 times", "repeat starts",
   "repeat ends, 2 times". The lyrics end with the last verse — no
@@ -197,8 +197,8 @@ it — 300 ms. A tab tap cross-fades in 150 ms; hymn to hymn fades in
   size (default Ocean · 4:5). The image is 1080 px wide: number badge
   132 px, title 54 px bold, "BOOK · SECTION" 30 px, lyrics fitted
   (34 px at least) beside a 9 px accent bar, sol-fa pill and a "Kuki
-  Labu" wordmark. Repeat marks on the card are ×n accent pills (1.3 ×
-  0.9 em) and a repeated group has a 6 px accent bar in the indent
+  Labu" wordmark. Repeat marks on the card are ×n accent pills (1.45 ×
+  1.0 em, label 0.75 em, as in the reader) and a repeated group has a 6 px accent bar in the indent
   (D-203).
 - **Search** (D-42, D-70, D-72, D-79, D-85, D-180): big title; a 56 dp
   field "Number, title or lyrics" (16 sp, whole at 200 %) with a round

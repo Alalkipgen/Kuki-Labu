@@ -32,10 +32,10 @@ object LyricCardLayout {
     const val WORDMARK_PX = 28f
     const val WORDMARK_ALPHA = 0.55f
 
-    /** A repeat mark's badge (D-202, D-203), in em of the lyric size: width, height and label size. */
-    const val REPEAT_BADGE_WIDTH = 1.3f
-    const val REPEAT_BADGE_HEIGHT = 0.9f
-    const val REPEAT_BADGE_TEXT = 0.6f
+    /** A repeat mark's badge (D-202, D-203, D-205), in em of the lyric size: width, height and label size, as the reader's. */
+    const val REPEAT_BADGE_WIDTH = 1.45f
+    const val REPEAT_BADGE_HEIGHT = 1.0f
+    const val REPEAT_BADGE_TEXT = 0.75f
 
     /** A repeated group's bar: its width and its gap before the lyrics, inside the indent. */
     const val GROUP_BAR = 6f
