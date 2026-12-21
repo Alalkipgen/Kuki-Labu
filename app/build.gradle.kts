@@ -405,7 +405,8 @@ abstract class PackHymnsTask : DefaultTask() {
  * Writes com.kukilabu.data.pack.PackKeys for one variant: its pack key id,
  * its data-update channel, that channel's public signing key, and the pack
  * key bound to the app's signing certificate (D-195). Only
- * `A = key XOR mask` enters the APK, where
+ * `A = key XOR mask` enters the APK (a release: only in the native
+ * library, D-196), where
  * `mask = HKDF-SHA256(salt = info = "kuki-labu-pack-key/v2", ikm = SHA-256(cert))`
  * (the same derivation as PackKeyMask). The app reads its own certificate
  * to recover the key, so a clone re-signed with another certificate cannot
@@ -437,6 +438,13 @@ abstract class GeneratePackKeysTask : DefaultTask() {
     @get:OutputDirectory
     abstract val nativeDir: DirectoryProperty
 
+    /**
+     * Whether PackKeys also carries MASKED, for the Kotlin fallback of debug
+     * builds and JVM tests. A release keeps it only in the library (D-196).
+     */
+    @get:Input
+    abstract val jvmMasked: Property<Boolean>
+
     @get:Internal
     abstract val keyB64: Property<String>
 
@@ -450,6 +458,9 @@ abstract class GeneratePackKeysTask : DefaultTask() {
         val mask = PackKeyBinding.packKeyMask(cert)
         val masked = ByteArray(key.size) { (key[it].toInt() xor mask[it].toInt()).toByte() }
         fun bytes(values: ByteArray) = values.joinToString(", ") { it.toInt().toString() }
+        val maskedField =
+            "\n    /** The pack key XOR a mask derived from the signing certificate (D-195); never the key itself. */\n" +
+                "    static final byte[] MASKED = { ${bytes(masked)} };\n"
         val dir = File(outputDir.get().asFile, "com/kukilabu/data/pack")
         outputDir.get().asFile.deleteRecursively()
         dir.mkdirs()
@@ -477,10 +488,7 @@ abstract class GeneratePackKeysTask : DefaultTask() {
             |
             |    /** The channel's public key for update manifest signatures (base64 X.509); empty for "dev". */
             |    public static final String SIGNING_PUBLIC_KEY = "${signingKey.get()}";
-            |
-            |    /** The pack key XOR a mask derived from the signing certificate (D-195); never the key itself. */
-            |    static final byte[] MASKED = { ${bytes(masked)} };
-            |}
+            |${if (jvmMasked.get()) maskedField else ""}}
             |""".trimMargin(),
         )
     }
@@ -554,6 +562,7 @@ androidComponents {
             certSha256.set(providers.provider { signingCertSha256For(variant.buildType) })
             certFile.set(layout.buildDirectory.file("generated/packkeys-cert/${variant.name}/cert-sha256.txt"))
             nativeDir.set(layout.buildDirectory.dir("generated/packkeys-native/${variant.name}"))
+            jvmMasked.set(variant.buildType != "release")
             outputDir.set(layout.buildDirectory.dir("generated/packkeys/${variant.name}"))
             // AGP creates the debug keystore here on a fresh machine; read it after.
             if (variant.buildType == "debug") dependsOn(tasks.matching { it.name == "validateSigning$name" })

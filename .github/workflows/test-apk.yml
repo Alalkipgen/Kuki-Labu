@@ -123,6 +123,8 @@ jobs:
               sys.exit("::error::The test APK has no hymns.")
           print(f"Test APK hymns: {len(got)} books, {entries} entries, {len(pack['songs'])} songs")
           PY
+      - name: The pack key is only in the native library (D-196)
+        run: python3 tool/check_key_placement.py app/build/outputs/apk/release/*.apk app/build/generated/packkeys-native/release/kuki_masked.h
       - name: Check package, version and signer (test key, never production)
         env:
           PRODUCTION_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}

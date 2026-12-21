@@ -15,6 +15,9 @@ import javax.crypto.spec.SecretKeySpec
  * to 32 bytes. The identical derivation runs in the Gradle build
  * (`GeneratePackKeysTask`), so the two must never drift; it is checked by
  * `PackKeyMaskTest` against a committed vector.
+ *
+ * Debug builds and JVM tests only (src/debug): a release build carries the
+ * masked key and this derivation only in the native library (D-196).
  */
 object PackKeyMask {
     /** Domain separation; the build uses the same bytes. */

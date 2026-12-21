@@ -62,6 +62,7 @@ sealed interface HymnDataDownload {
  * the manifest's size and SHA-256, open with this build's pack key, and
  * hold exactly what the manifest lists. Nothing here touches the hymn
  * database: [DownloadedUpdate] goes to the app container's import.
+ * [packKey] returns a fresh key copy on each call; it is wiped after use.
  */
 class HymnDataUpdater(
     private val store: HymnDataStore,
@@ -140,7 +141,12 @@ class HymnDataUpdater(
             if (sha256 != manifest.sha256) {
                 return@withContext HymnDataDownload.Refused(HymnDataProblem.CORRUPTED, "pack SHA-256 differs from the manifest")
             }
-            val (header, pack) = PackCipher.readPack(part.readBytes(), packKey(), keyId, json)
+            val key = packKey()
+            val (header, pack) = try {
+                PackCipher.readPack(part.readBytes(), key, keyId, json)
+            } finally {
+                key.fill(0)
+            }
             if (header.dataVersion != manifest.dataVersion || header.contentHash != manifest.contentHash ||
                 header.packMode != manifest.packMode
             ) {

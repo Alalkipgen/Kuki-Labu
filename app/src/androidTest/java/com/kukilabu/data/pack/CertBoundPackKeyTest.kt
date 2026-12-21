@@ -39,6 +39,14 @@ class CertBoundPackKeyTest {
         assertArrayEquals(PackKeyMask.unmask(PackKeys.MASKED, cert), NativePackKey.key(cert))
     }
 
+    /** Anything but a 32-byte digest is refused as a pack error, never a crash (D-196). */
+    @Test
+    fun aDigestOfTheWrongSizeIsRefused() {
+        listOf(ByteArray(0), ByteArray(31), ByteArray(33)).forEach { digest ->
+            assertThrows(PackFormatException::class.java) { NativePackKey.key(digest) }
+        }
+    }
+
     @Test
     fun anotherCertificateCannotOpenTheBundledPack() {
         val key = CertBoundPackKey(context).key()

@@ -55,11 +55,14 @@ A versioned release (`-PappVersionName`) refuses to build without the
 production key, and a test APK without the test key.
 
 What this protects: the pack key ships inside the app, bound to its
-signing certificate (D-195). The generated `PackKeys` holds only
-`key XOR mask`, where `mask = HKDF-SHA256(SHA-256(signing certificate))`;
-the app reads its own certificate at runtime and recombines the key in a
-small native library, `libkukipackkey.so` (pure C, D-196), so the key is
-not built on the Java heap. A clone
+signing certificate (D-195). The APK holds only `key XOR mask`, where
+`mask = HKDF-SHA256(SHA-256(signing certificate))`; the app reads its own
+certificate at runtime and recombines the key in a small native library,
+`libkukipackkey.so` (pure C, D-196). In a release the masked bytes and
+the derivation live only in that library — not in the dex — and without
+it the pack stays shut; `tool/check_key_placement.py` checks every
+release and test APK. Debug builds also keep them in `PackKeys` for JVM
+tests. A clone
 re-signed with another certificate derives a wrong key and cannot open
 the pack. This is obfuscation, not secrecy: it raises the cost, not a
 guarantee — someone who takes the app apart on a rooted phone can still

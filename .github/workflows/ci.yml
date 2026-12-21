@@ -42,6 +42,10 @@ jobs:
       # signatures checked, and the app's test vector still opens.
       - name: Pack sealing (format, tamper, signatures)
         run: python3 tool/test_pack_seal.py
+      # Release APKs keep the masked pack key only in the native library
+      # (D-196); the release and test-APK checks rely on this tool.
+      - name: Pack key placement check
+        run: python3 tool/test_key_placement.py
       # Hymn updates (docs/DATA.md, "Hymn updates"): the publish tool writes
       # a signed manifest and sealed pack, and refuses fixture data, an
       # unchanged dataVersion, renumbered hymns and an untrusted signing

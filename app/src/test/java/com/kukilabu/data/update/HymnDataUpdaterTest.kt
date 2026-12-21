@@ -100,7 +100,7 @@ class HymnDataUpdaterTest {
     }
 
     private fun updater(fake: FakeGitHub, channel: String = "staging", keyId: String = "test-1", key: String = publicKey) =
-        HymnDataUpdater(store, fake, json, channel, keyId, { TestSeal.KEY }, key)
+        HymnDataUpdater(store, fake, json, channel, keyId, { TestSeal.KEY.copyOf() }, key)
 
     /** Publishes [m] (signed unless [signature] is given) and [packBytes] on the fake. */
     private fun publish(fake: FakeGitHub, m: HymnDataManifest, packBytes: ByteArray, signature: ByteArray? = null, channel: String = m.channel) {
@@ -290,7 +290,7 @@ class HymnDataUpdaterTest {
         val dropped = mutableListOf<Exception>()
         val used = store.importNewest(
             keyId = "test-1",
-            packKey = { TestSeal.KEY },
+            packKey = { TestSeal.KEY.copyOf() },
             bundledDataVersion = bundled,
             useStored = { meta, readPack ->
                 val p = readPack()

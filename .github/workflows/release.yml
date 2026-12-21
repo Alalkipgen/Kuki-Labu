@@ -129,6 +129,11 @@ jobs:
           for apk in app/build/outputs/apk/release/*.apk; do
             python3 tool/check_release_pack.py "$apk" --key-env PROD_PACK_KEY_B64 --key-id prod-1
           done
+      - name: The pack key is only in the native library (D-196)
+        run: |
+          for apk in app/build/outputs/apk/release/*.apk; do
+            python3 tool/check_key_placement.py "$apk" app/build/generated/packkeys-native/release/kuki_masked.h
+          done
       - name: Check package, version and signing certificate
         # The APK must be the production app ID, carry the tag's version,
         # and be signed by the production key. RELEASE_CERT_SHA256 is a

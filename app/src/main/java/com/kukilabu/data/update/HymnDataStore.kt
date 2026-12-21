@@ -90,6 +90,7 @@ class HymnDataStore(private val dir: File, private val json: Json) {
      * throws (the update no longer opens or imports), the update is
      * deleted, [onDropped] told, and [useBundled] runs instead. A stored
      * update that is not newer, or unreadable, is deleted first.
+     * [packKey] returns a fresh key copy on each call; it is wiped after use.
      */
     suspend fun <T> importNewest(
         keyId: String,
@@ -102,7 +103,14 @@ class HymnDataStore(private val dir: File, private val json: Json) {
         val stored = stored(keyId)
         if (stored != null && prefersStored(bundledDataVersion, stored.dataVersion)) {
             try {
-                return useStored(stored) { read(packKey(), keyId) }
+                return useStored(stored) {
+                    val key = packKey()
+                    try {
+                        read(key, keyId)
+                    } finally {
+                        key.fill(0)
+                    }
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
