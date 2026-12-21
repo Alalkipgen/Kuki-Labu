@@ -99,7 +99,7 @@ def main() -> int:
                 # also-known-as variants into the search index.
                 work = dict(song["work"])
                 songs.append({
-                    "id": song["id"], "work": work, "language": song["language"],
+                    "id": song["id"], "work": work,
                     "title": song["title"], "firstLine": song["firstLine"],
                     "verses": song["verses"], "chorus": song.get("chorus"),
                     "chorusAfterEachVerse": song.get("chorusAfterEachVerse", False),
@@ -110,7 +110,9 @@ def main() -> int:
                 # Optional musician fields (key, ChordPro chords beside the
                 # lyrics) travel only when a song has them, so the pack and
                 # its contentHash stay the same for every song without.
-                for optional in ("key", "chords", "chorusChords"):
+                # language is schema-1 data only (D-198): apps before 1.0.3
+                # need it, so publish_pack.py asks those apps to update.
+                for optional in ("language", "key", "chords", "chorusChords"):
                     if song.get(optional) is not None:
                         songs[-1][optional] = song[optional]
     # contentHash fingerprints exactly what the app imports, so an install

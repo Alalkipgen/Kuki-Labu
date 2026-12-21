@@ -20,7 +20,9 @@ docs/DATA.md for the hymn data, docs/DECISIONS.md for why.
    never upload an APK built from one to this repository's CI artifacts
    or releases (test APKs go to the private Kuki-Labu-Test-Builds
    repository).
-3. Hymn IDs are stable forever: never reused, never renumbered. A
+3. Hymn IDs are stable forever: never reused, never renumbered. Since
+   data schema 2 (D-198, the one rename) a song's ID is
+   `<book>-<number>` ("houbungla-001"). A
    withdrawn hymn keeps its ID with "status": "withdrawn". OCR drafts
    carry placeholder `draft-…` IDs; the editor assigns the permanent
    ID when adding the entry to book.json, before merge.

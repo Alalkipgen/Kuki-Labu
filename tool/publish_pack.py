@@ -21,6 +21,11 @@ Refuses to publish when:
   (tool/keys/<channel>-signing.pub), or the sealed pack does not open back
   to the exact pack.
 
+Apps before 1.0.3 cannot read a hymn without its language field (data
+schema 2, D-198): an update with such hymns asks them to update the app
+first (minAppVersionCode at least NO_LANGUAGE_MIN_APP), whatever
+--min-app-version-code says.
+
 Channels: staging seals every book with the test key (key id test-1) for
 test APKs; prod seals settled books only with the production key (prod-1).
 Keys come from environment variables, never arguments:
@@ -51,6 +56,14 @@ CHANNELS = {
     "prod": {"key_id": "prod-1", "public": "prod-signing.pub", "release": True},
 }
 MAX_PACK_BYTES = 8 * 1024 * 1024
+# The first app that reads hymns without a language field: 1.0.3 (D-198).
+NO_LANGUAGE_MIN_APP = 10003
+
+
+def min_app_version_code(pack: dict, asked: int) -> int:
+    """The update's minAppVersionCode: what the run asks, raised for hymns old apps cannot read."""
+    needed = NO_LANGUAGE_MIN_APP if any("language" not in song for song in pack.get("songs") or []) else 0
+    return max(asked, needed)
 
 
 def java() -> str:
@@ -135,6 +148,9 @@ def main(argv: list[str]) -> int:
             if unsettled or pack.get("packMode") != "release":
                 return fail(f"a production update holds unsettled books: {unsettled}")
         version, content_hash = pack["dataVersion"], pack["contentHash"]
+        min_app = min_app_version_code(pack, args.min_app_version_code)
+        if min_app != args.min_app_version_code:
+            print(f"publish_pack: hymns without a language field need app versionCode {min_app} or newer (D-198)")
 
         if args.previous_manifest:
             prev_manifest = json.loads(args.previous_manifest.read_text(encoding="utf-8"))
@@ -180,7 +196,7 @@ def main(argv: list[str]) -> int:
             "file": name,
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
-            "minAppVersionCode": args.min_app_version_code,
+            "minAppVersionCode": min_app,
             "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
         mpath = args.out / "manifest.json"

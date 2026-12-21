@@ -162,7 +162,7 @@ with throwaway keys.
 ## Layout
 ```
 data/
-  manifest.json          dataVersion + book list
+  manifest.json          schemaVersion + dataVersion + book list
   normalization.json     search spelling-variant map
   books/<book>/
     book.json            book meta + rightsStatus + entries (number → songId)
@@ -171,9 +171,11 @@ data/
 ```
 
 ## Song file fields
-Full model: docs/ARCHITECTURE.md §2. Required: id (stable, never
-reused), work.title, language, title, firstLine, verses (stanzas, each
-an array of lines), source, proofread (0, 1 or 2). Optional: chorus,
+Full model: docs/ARCHITECTURE.md §2. `data/manifest.json` names the
+schema: `"schemaVersion": 2` (D-198). Required: id (stable, never
+reused), work.title, title, firstLine (the opening words without repeat
+marks), verses (stanzas, each an array of lines), source, proofread (0,
+1 or 2). Schema 1 (before D-198) also required language. Optional: chorus,
 chorusAfterEachVerse, solfa, work.tune, work.meter, work.scripture,
 work.topics, work.writer, work.composer, rights, status, and for
 musicians (D-64) key ("G", "Bb", "F#m"), chords and chorusChords:
@@ -189,6 +191,23 @@ musicians (D-64) key ("G", "Bb", "F#m"), chords and chorusChords:
 each line with its [chords] removed must equal its lyric line
 (`validate_data.py` fails it otherwise, and the app shows plain lyrics).
 
+### Repeat marks
+A line keeps the printed book's repeat marks, written one way
+(`tool/repeat_rule.py`, D-199):
+
+```jsonc
+"Hossana (3) Chungnung pen’a (2)",      // words sung 3 times, then 2
+"Pathen Amen (2).",                      // punctuation may follow a mark
+"{Hiche Pathen nipha hi,",               // a group of lines starts…
+"Van tonsot ol kihetna.} (2)"            // …and ends: sung twice
+```
+
+`(n)` is n from 2 to 9 with one space before it. `{` starts a line and
+`} (n)` ends one, both against the words. "(2 vei)", "(2 times)", "x2",
+"2x", "}2" and "te(3)" fail validation; a group end without its start is
+a warning until someone checks the printed page. The app shows the marks
+as ×n badges, search ignores them, and copied text keeps `(n)`.
+
 `work.writer` and `work.composer` are **person objects**, never bare
 strings; search finds a person by any name in `alsoKnownAs`:
 
@@ -197,7 +216,10 @@ strings; search finds a person by any name in `alsoKnownAs`:
 ```
 
 ## IDs
-A text ID is permanent once merged: never reused, never renumbered. OCR
+A text ID is permanent once merged: never reused, never renumbered.
+Since schema 2 it is `<book>-<number>` with at least three digits
+("houbungla-001", "lachom-019"); `validate_data.py` checks every entry
+against it. Schema 1 used `t0001`… (D-198 renamed them once). OCR
 drafts get placeholder IDs (`draft-<book>-<number>`) from
 `tool/ocr_import.py`; the editor assigns the permanent ID when adding
 the entry to `book.json`, before merge. A withdrawn hymn keeps its ID

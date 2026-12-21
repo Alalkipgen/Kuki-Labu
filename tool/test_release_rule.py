@@ -80,7 +80,7 @@ def main() -> int:
         root = Path(tmp)
         (root / "tool").mkdir()
         for name in ("pack_data.py", "validate_data.py", "check_release_pack.py", "data_root.py", "release_rule.py",
-                     "PackSeal.java"):
+                     "repeat_rule.py", "PackSeal.java"):
             shutil.copy(ROOT / "tool" / name, root / "tool" / name)
         # The copied layout is its own data root: private-data/ in the throwaway repo.
         data = root / "private-data" / "data"
