@@ -8,6 +8,7 @@ newest first and each item on one line (docs/RELEASE.md).
 
 ### Changed
 - The app is called Kuki Labu everywhere: on the website, in backup messages and in the backup file name.
+- The Book & Music icon: a larger note, lifted clear of the book, with both centred.
 
 ## [1.0.1] - 2026-12-20
 
