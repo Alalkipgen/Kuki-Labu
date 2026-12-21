@@ -110,9 +110,9 @@ def main() -> int:
                 # Optional musician fields (key, ChordPro chords beside the
                 # lyrics) travel only when a song has them, so the pack and
                 # its contentHash stay the same for every song without.
-                # language is schema-1 data only (D-198): apps before 1.0.3
-                # need it, so publish_pack.py asks those apps to update.
-                for optional in ("language", "key", "chords", "chorusChords"):
+                # No song has language since schema 2 (D-198), so
+                # publish_pack.py asks apps before 1.0.3 to update.
+                for optional in ("key", "chords", "chorusChords"):
                     if song.get(optional) is not None:
                         songs[-1][optional] = song[optional]
     # contentHash fingerprints exactly what the app imports, so an install

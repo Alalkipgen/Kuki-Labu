@@ -177,7 +177,7 @@ Full model: docs/ARCHITECTURE.md §2. `data/manifest.json` names the
 schema: `"schemaVersion": 2` (D-198). Required: id (stable, never
 reused), work.title, title, firstLine (the opening words without repeat
 marks), verses (stanzas, each an array of lines), source, proofread (0,
-1 or 2). Schema 1 (before D-198) also required language. Optional: chorus,
+1 or 2). The tools read schema 2 only (D-206). Optional: chorus,
 chorusAfterEachVerse, solfa, work.tune, work.meter, work.scripture,
 work.topics, work.writer, work.composer, rights, status, and for
 musicians (D-64) key ("G", "Bb", "F#m"), chords and chorusChords:
