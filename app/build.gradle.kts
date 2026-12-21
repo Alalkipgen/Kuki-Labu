@@ -333,7 +333,7 @@ abstract class PackHymnsTask : DefaultTask() {
     @get:Internal
     abstract val keyB64: Property<String>
 
-    /** hymns-pack.klp and hymns-pack.meta.json: the variant's generated assets. */
+    /** hymns-pack.klp, hymns-pack.meta.json and hymn-decrypt-key.json: the variant's generated assets. */
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -394,6 +394,10 @@ abstract class PackHymnsTask : DefaultTask() {
             )
         }
         plainMeta.copyTo(File(outDir, "hymns-pack.meta.json"))
+        // The owner's notice under the name someone looking for the key opens (D-197).
+        File(outDir, "hymn-decrypt-key.json").writeText(
+            groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mapOf("notice" to meta.getValue("notice")))) + "\n",
+        )
     }
 }
 

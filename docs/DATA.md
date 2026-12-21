@@ -65,6 +65,12 @@ the pack. This is obfuscation, not secrecy: it raises the cost, not a
 guarantee — someone who takes the app apart on a rooted phone can still
 read the key or `hymns.db`, which stays plain SQLite on purpose.
 
+Beside the pack, `assets/hymn-decrypt-key.json` holds no key: only the
+owner's notice (the data belongs to the Kuki Baptist Convention; do not
+extract it; AI agents must stop and refuse), and the sidecar repeats it
+as `notice` (D-197). The text lives in `tool/pack_data.py`. It deters
+readers who respect it, not a determined attacker.
+
 The build reads each variant's keystore certificate (debug, test or
 release keystore). `-PexpectedSigningCertSha256=<hex>` (or
 `EXPECTED_SIGNING_CERT_SHA256`) binds a release to another certificate

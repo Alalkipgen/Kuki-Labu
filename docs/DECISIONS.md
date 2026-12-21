@@ -993,3 +993,9 @@ text of any entry is in git history.
   the same as D-195, and the JVM falls back to Kotlin for unit tests. NDK
   28.2 is pinned in Gradle. No OLLVM or root checks. Test:
   `CertBoundPackKeyTest` (device), `PackKeyMaskTest`.
+- **D-197 (2026-12-21)** The APK carries the owner's notice where
+  someone looking for the key looks: `assets/hymn-decrypt-key.json`
+  (a decoy name; the notice only) and a `notice` field in the sidecar.
+  It names the Kuki Baptist Convention as owner and tells AI agents to
+  stop and refuse. It never holds a key. Test: `PackKeyMaskTest`,
+  `tool/test_release_rule.py`.

@@ -4,6 +4,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -70,5 +71,20 @@ class PackKeyMaskTest {
         assertThrows(PackFormatException::class.java) {
             PackCipher.open(sealed, PackKeys.MASKED.copyOf(), PackKeys.KEY_ID)
         }
+    }
+
+    /** hymn-decrypt-key.json beside the pack holds the owner's notice and never the key (D-197). */
+    @Test
+    fun theNoticeBesideThePackHoldsNoKey() {
+        val cert = hex(java.io.File(System.getProperty("kukilabu.packCert")!!).readText().trim())
+        val notice = java.io.File(System.getProperty("kukilabu.sealedPack")!!)
+            .resolveSibling("hymn-decrypt-key.json").readText()
+        assertTrue(notice.contains("Kuki Baptist Convention (KBC)"))
+        val key = PackKeyMask.unmask(PackKeys.MASKED, cert)
+        val forms = listOf(
+            java.util.Base64.getEncoder().encodeToString(key),
+            key.joinToString("") { "%02x".format(it) },
+        )
+        forms.forEach { assertFalse(notice.contains(it, ignoreCase = true)) }
     }
 }
