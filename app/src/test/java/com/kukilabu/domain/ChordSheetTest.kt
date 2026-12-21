@@ -118,4 +118,59 @@ class ChordSheetTest {
         assertEquals("9.cho", ChordSheet.fileName(9, "?!"))
         assertTrue(ChordSheet.fileName(1, "a".repeat(100)).length <= 2 + 48 + 4)
     }
+
+    @Test
+    fun aSheetSavedBeforeSchemaTwoMovesOntoTheNewMarks() {
+        // Saved when the book printed "(3 vei)", "te(3)" and "}2"; the data now writes " (n)" (D-199, D-200).
+        val old = """
+            {key: G}
+
+            {start_of_verse: 1}
+            [G]Hossana (3 vei) [D]Chungnung pen'a[G]
+            {Hiche [C]Pathen te(3) hi,
+            Van tonsot ol [D]kihetna.}2
+            {end_of_verse}
+        """.trimIndent()
+        val now = listOf(listOf("Hossana (3) Chungnung pen'a", "{Hiche Pathen te (3) hi,", "Van tonsot ol kihetna.} (2)"))
+        val read = ChordSheet.read(old, now, null)!!
+        assertEquals("G", read.key)
+        val lines = read.chords.verses[0]
+        assertEquals(now[0], lines.map { it.text })
+        assertEquals("[G]Hossana (3) [D]Chungnung pen'a[G]", ChordSheet.lineText(lines[0]))
+        assertEquals("{Hiche [C]Pathen te (3) hi,", ChordSheet.lineText(lines[1]))
+        assertEquals("Van tonsot ol [D]kihetna.} (2)", ChordSheet.lineText(lines[2]))
+        // Other words are still refused.
+        assertNull(ChordSheet.read(old.replace("kihetna", "kihet"), now, null))
+        assertNull(ChordSheet.read(old, listOf(listOf("Hossana (3) Chungnung pen'a.", now[0][1], now[0][2])), null))
+    }
+
+    @Test
+    fun repeatMarksAreNotWords() {
+        val words = ChordSheet.words("Hossana (3) Chungnung pen'a (2).")
+        assertEquals(listOf("Hossana", "Chungnung", "pen'a"), words.map { it.text })
+        // A chord after the mark still belongs to the word before it.
+        assertTrue(9 in words[0].span)
+        assertEquals("Hossana (3) Chungnung pen'a (2).".length, words[2].span.last)
+        // Group braces are not part of a word, and a chord goes after the "{".
+        val group = ChordSheet.words("{Hiche kihetna.} (2)")
+        assertEquals(listOf("Hiche", "kihetna."), group.map { it.text })
+        assertEquals(1, group[0].at)
+        assertEquals(listOf(0, 7), group.map { it.span.first })
+        val hymn = ChordSheet.blank(listOf(listOf("{Hiche kihetna.} (2)")), null)
+        val placed = ChordSheet.withChord(hymn, 0, 0, group[0], "G").verses[0][0]
+        assertEquals("{[G]Hiche kihetna.} (2)", ChordSheet.lineText(placed))
+        // A lone brace or mark is never a word.
+        assertEquals(listOf("Amen"), ChordSheet.words("{ Amen } (2)").map { it.text })
+    }
+
+    @Test
+    fun aBareTimesMarkMovesOntoTheNewMark() {
+        // "Amen x2" and "Amen 2x" were written before schema 2; the data now writes "Amen (2)" (D-199).
+        val now = listOf(listOf("Pathen Amen (2)"))
+        for (old in listOf("[G]Pathen [D]Amen x2", "[G]Pathen [D]Amen 2x", "[G]Pathen [D]Amen (x2)")) {
+            val sheet = "{start_of_verse: 1}\n$old\n{end_of_verse}"
+            val line = ChordSheet.read(sheet, now, null)!!.chords.verses[0][0]
+            assertEquals(old, "[G]Pathen [D]Amen (2)", ChordSheet.lineText(line))
+        }
+    }
 }

@@ -133,4 +133,15 @@ class ShareTextTest {
             ShareText.sections(entry(listOf(listOf("A"), listOf("B")), chorus = null)),
         )
     }
+
+    @Test fun copiedTextKeepsRepeatMarksAsWritten() {
+        // Copy and share keep "(n)" and the group braces (D-199); only the reader draws badges.
+        val lines = listOf("{Like a river (2) running free,", "Flowing to the sea.} (2)")
+        val e = entry(listOf(lines), chorus = listOf("Flow on (3)"))
+        assertEquals("3. River Song (Sample)\n\n${lines.joinToString("\n")}", ShareText.hymn(e))
+        assertEquals(
+            "3. River Song (Sample)\n\n1\n${lines.joinToString("\n")}\n\nFlow on (3)",
+            ShareText.fullHymn(e),
+        )
+    }
 }

@@ -220,10 +220,9 @@ A text ID is permanent once merged: never reused, never renumbered.
 Since schema 2 it is `<book>-<number>` with at least three digits
 ("houbungla-001", "lachom-019"); `validate_data.py` checks every entry
 against it. Schema 1 used `t0001`… (D-198 renamed them once). OCR
-drafts get placeholder IDs (`draft-<book>-<number>`) from
-`tool/ocr_import.py`; the editor assigns the permanent ID when adding
-the entry to `book.json`, before merge. A withdrawn hymn keeps its ID
-with `"status": "withdrawn"`.
+drafts from `tool/ocr_import.py` already carry their permanent ID; the
+editor adds the entry to `book.json` before merge. A withdrawn hymn
+keeps its ID with `"status": "withdrawn"`.
 
 ## Contributing a hymn or a correction
 1. Claim a page range in the data tracking issues; a PR carries 8–10

@@ -79,6 +79,22 @@ KALENNA = {
     ("ladeilhen", 12): "Ka lenna gam lam ka jot e",
     ("lachom", 5): "Kalen na mun a hoi e",
 }
+# Repeat marks (D-199) on one hymn, written over its random text so the
+# rest of the fixture does not shift: words sung again mid-line and at the
+# end, a mark before punctuation, a group of lines, a mark in the chorus.
+REPEATS = ("houbungla", 4)
+
+
+def add_repeats(song: dict) -> str:
+    """Marks the REPEATS hymn; returns the marked line without its marks (a golden query)."""
+    v = song["verses"]
+    words = v[0][1].split(" ")
+    v[0][1] = " ".join(words[:2]) + " (3) " + " ".join(words[2:]) + " (2)"
+    v[0][3] += " (2)."
+    v[1][1] = "{" + v[1][1]
+    v[1][3] += "} (2)"
+    song["chorus"][-1] += " (2)"
+    return " ".join(words)
 
 
 def coined(rng: random.Random, used: set[str]) -> str:
@@ -179,6 +195,8 @@ def build(out: Path) -> None:
         for number in range(1, count + 1):
             song_id = f"{book_id}-{number:03d}"
             song, name, lyric_word = song_for(rng, used, song_id, book_id, number, writers)
+            if (book_id, number) == REPEATS:
+                golden.append((add_repeats(song), f"{book_id}/{number}", "lyric line across repeat marks"))
             entries.append({"number": number, "songId": song_id})
             path = songs_dir / f"{number:03d}-{slug(song['title'])}.json"
             path.write_text(json.dumps(song, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

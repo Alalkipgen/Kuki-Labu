@@ -93,7 +93,7 @@ def main() -> int:
     for h in hymns:
         slug = re.sub(r"[^a-z0-9]+", "-", h["title"].lower()).strip("-")[:40] or "hymn"
         song = {
-            "id": f"draft-{args.book}-{h['number']:03d}",
+            "id": f"{args.book}-{h['number']:03d}",  # the permanent ID (schema 2, D-198)
             "work": {"title": h["title"]},
             "title": h["title"],
             "firstLine": h["firstLine"],
@@ -107,9 +107,8 @@ def main() -> int:
         path = targets[h["number"]]
         path.write_text(json.dumps(song, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"ocr_import: wrote {path.relative_to(root)}")
-    print("ocr_import: draft IDs (draft-...) are placeholders - the editor assigns the")
-    print("ocr_import: permanent ID when adding the entry to book.json, before any merge.")
-    print("ocr_import: remember to add entries to book.json and run validate_data.py")
+    print("ocr_import: each draft already has its permanent ID, <book>-<number> (D-198);")
+    print("ocr_import: add the entries to book.json and run validate_data.py")
     return 0
 
 
