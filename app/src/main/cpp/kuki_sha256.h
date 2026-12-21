@@ -11,7 +11,7 @@ void kuki_sha256(const uint8_t *data, size_t len, uint8_t out[KUKI_SHA256_LEN]);
 void kuki_hmac_sha256(const uint8_t *key, size_t key_len,
                       const uint8_t *msg, size_t msg_len,
                       uint8_t out[KUKI_SHA256_LEN]);
-/* HKDF-SHA256 (extract+expand); out_len must be <= 255*32. */
+/* HKDF-SHA256 (extract+expand); info_len <= 256 and out_len <= 255*32, else out is zeroed. */
 void kuki_hkdf_sha256(const uint8_t *salt, size_t salt_len,
                       const uint8_t *ikm, size_t ikm_len,
                       const uint8_t *info, size_t info_len,

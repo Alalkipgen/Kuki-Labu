@@ -72,6 +72,9 @@ void kuki_hkdf_sha256(const uint8_t *salt, size_t salt_len,
                       const uint8_t *info, size_t info_len,
                       uint8_t *out, size_t out_len) {
     uint8_t prk[32], t[32], zero[32]; size_t done = 0; uint8_t ctr = 1; size_t tlen = 0;
+    /* buf below holds T(i-1) | info | counter: refuse what would not fit,
+       and more than RFC 5869's 255 blocks. */
+    if (info_len > 256 || out_len > 255 * 32) { memset(out, 0, out_len); return; }
     if (salt == 0 || salt_len == 0) { memset(zero, 0, 32); salt = zero; salt_len = 32; }
     kuki_hmac_sha256(salt, salt_len, ikm, ikm_len, prk);
     while (done < out_len) {
