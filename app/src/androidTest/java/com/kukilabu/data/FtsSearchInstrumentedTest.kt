@@ -175,7 +175,6 @@ class FtsSearchInstrumentedTest {
         fun song(id: String, title: String, lines: List<String>, writer: String = "Test Writer") = PackSong(
             id = id,
             work = PackWork(title = title, writer = PackPerson(writer)),
-            language = "thadou",
             title = title,
             firstLine = lines.first(),
             verses = listOf(lines),

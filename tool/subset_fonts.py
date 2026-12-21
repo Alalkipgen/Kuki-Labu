@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Subset the bundled fonts to the Latin the app draws (see docs/ARCHITECTURE.md §8).
 
-The app renders only Latin: Thadou hymn text and English UI text. The
+The app renders only Latin: Kuki hymn text and English UI text. The
 published font files also carry Greek, Cyrillic, Vietnamese and large
 symbol sets that never show and only make the APK bigger. This tool
 keeps, in every font under app/src/main/res/font/:

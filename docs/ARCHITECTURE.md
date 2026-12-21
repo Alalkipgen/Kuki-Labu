@@ -38,8 +38,9 @@ settings store.
 - A **Work** is the hymn as a composition (canonical title, tune,
   meter, scripture, topics, writer/composer as `{name, alsoKnownAs}`
   person objects — D-20).
-- A **Text** is one singable version of a work in one language: the
-  lyrics as printed, with a stable, never-reused ID. One JSON file per
+- A **Text** is one singable version of a work: the lyrics as printed
+  (repeat marks included, D-199), with a stable, never-reused ID,
+  `<book>-<number>` since data schema 2 (D-198). One JSON file per
   text in `data/books/<book>/songs/`.
 - An **Entry** places a text in a book at a printed number
   (`book.json` entries). One text can have entries in several books.

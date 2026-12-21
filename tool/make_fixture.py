@@ -4,7 +4,8 @@
 The real hymn texts are private (the Kuki-Labu-Data repository). Pull
 requests, forks and anyone without the data key build and test against
 this fixture instead: the same three books with the same ids, titles,
-hymn counts and song ids as the real corpus, but made-up verses - random
+hymn counts and song ids as the real corpus (data schema 2, D-198:
+"houbungla-001", no language field), but made-up verses - random
 lines from a small word list, with a fixed seed so every run writes the
 same files. It is not, and must never become, a copy of the hymns.
 
@@ -31,11 +32,12 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "fixtures"
 SEED = 20261219
 
-BOOKS = [  # id, title, hymn count, first song number
-    ("houbungla", "Houbungla", 517, 1),
-    ("ladeilhen", "Ladeilhen", 219, 518),
-    ("lachom", "Lachom", 19, 737),
+BOOKS = [  # id, title, hymn count
+    ("houbungla", "Houbungla", 517),
+    ("ladeilhen", "Ladeilhen", 219),
+    ("lachom", "Lachom", 19),
 ]
+SCHEMA = 2
 NORMALIZATION = {"awgin": "ogin", "awnem": "onem"}
 
 WORDS = (
@@ -139,7 +141,6 @@ def song_for(rng, used, song_id, book_id, number, writers):
     song = {
         "id": song_id,
         "work": {"title": title},
-        "language": "thadou",
         "title": title,
         "firstLine": first,
         "verses": verses,
@@ -168,15 +169,15 @@ def build(out: Path) -> None:
     used: set[str] = set()
     writers = [f"{coined(rng, used).capitalize()} {coined(rng, used).capitalize()}" for _ in range(6)]
     data = out / "data"
-    manifest = {"dataVersion": 1, "fixture": True, "books": []}
+    manifest = {"schemaVersion": SCHEMA, "dataVersion": 1, "fixture": True, "books": []}
     golden: list[tuple[str, str, str]] = []
-    for book_id, title, count, first_song in BOOKS:
+    for book_id, title, count in BOOKS:
         manifest["books"].append({"id": book_id, "title": title, "rightsStatus": "unsettled"})
         entries = []
         songs_dir = data / "books" / book_id / "songs"
         songs_dir.mkdir(parents=True)
         for number in range(1, count + 1):
-            song_id = f"t{first_song + number - 1:04d}"
+            song_id = f"{book_id}-{number:03d}"
             song, name, lyric_word = song_for(rng, used, song_id, book_id, number, writers)
             entries.append({"number": number, "songId": song_id})
             path = songs_dir / f"{number:03d}-{slug(song['title'])}.json"

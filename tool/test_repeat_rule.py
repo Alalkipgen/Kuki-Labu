@@ -90,7 +90,7 @@ def migration_round_trip() -> list[str]:
         version = manifest["dataVersion"]
         song_path = sorted((root / "data" / "books" / "lachom" / "songs").glob("003-*.json"))[0]
         song = json.loads(song_path.read_text(encoding="utf-8"))
-        song["language"] = "thadou"
+        song["language"] = "kuki"
         song["id"] = "t0739"
         song["firstLine"] += " (2 vei)"
         song["verses"][0][1] += "(3)"

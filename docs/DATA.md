@@ -245,7 +245,7 @@ person — the goal for every song. Releases need every song of every
 settled book at pass 1 or higher (`RELEASE_PROOFREAD` in
 `tool/release_rule.py`; `validate_data.py --release` fails otherwise).
 Later corrections reach phones as hymn updates. OCR helps but does not
-finish the job: apostrophes are load-bearing in Thadou and the most
+finish the job: apostrophes are load-bearing in Kuki and the most
 common OCR error, and sol-fa lines do not OCR reliably — type them or
 leave sol-fa out.
 

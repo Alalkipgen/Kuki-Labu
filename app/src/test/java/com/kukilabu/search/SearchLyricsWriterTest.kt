@@ -25,7 +25,6 @@ class SearchLyricsWriterTest {
     private val song = PackSong(
         id = "t9001",
         work = PackWork(title = "Pathen lungset", writer = PackPerson("Ngulhao Thomsong")),
-        language = "tdh",
         title = "Pathen lungset",
         firstLine = "Pathen lungset ahi",
         verses = listOf(listOf("Pathen lungset ahi", "Ka hinna jousea")),
