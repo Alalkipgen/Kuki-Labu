@@ -30,10 +30,11 @@ import repeat_rule
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"  # replaced in main() by the resolved data root
 REQUIRED_SONG_FIELDS = ["id", "work", "title", "firstLine", "verses", "source", "proofread"]
-# The data's schemaVersion (data/manifest.json; none means 1). Schema 2
-# (D-198) drops the language field, names each song "<book>-<number>"
-# and writes repeat marks one way (tool/repeat_rule.py, D-199).
-SCHEMAS = (1, 2)
+# The data's schemaVersion (data/manifest.json). Schema 2 (D-198) drops
+# the language field, names each song "<book>-<number>" and writes repeat
+# marks one way (tool/repeat_rule.py, D-199). Schema 1 is no longer read
+# (D-206): the data moved once, with a tool now only in git history.
+SCHEMA = 2
 
 
 def song_id_for(book_id: str, number: int) -> str:
@@ -166,10 +167,9 @@ def main() -> int:
         return 1
     if not isinstance(manifest.get("dataVersion"), int):
         errors.append("manifest.json: dataVersion must be an integer")
-    schema = manifest.get("schemaVersion", 1)
-    if schema not in SCHEMAS:
-        errors.append(f"manifest.json: schemaVersion must be one of {SCHEMAS}, not {schema!r}")
-        schema = SCHEMAS[-1]
+    schema = manifest.get("schemaVersion")
+    if schema != SCHEMA:
+        errors.append(f"manifest.json: schemaVersion must be {SCHEMA}, not {schema!r} (D-206)")
 
     seen_ids: dict[str, str] = {}
     total_songs = 0
@@ -212,7 +212,7 @@ def main() -> int:
             total_entries += 1
             sid = entry.get("songId")
             n = entry.get("number")
-            if schema >= 2 and isinstance(n, int) and sid != song_id_for(book_id, n):
+            if isinstance(n, int) and sid != song_id_for(book_id, n):
                 errors.append(f"book {book_id}: entry {n} names song {sid!r}; schema 2 names it "
                               f"{song_id_for(book_id, n)!r}")
             referenced.add(sid)
@@ -226,15 +226,14 @@ def main() -> int:
                 continue
             total_songs += 1
             rel = f.relative_to(root)
-            for field in REQUIRED_SONG_FIELDS + (["language"] if schema == 1 else []):
+            for field in REQUIRED_SONG_FIELDS:
                 if field not in song:
                     errors.append(f"{rel}: missing field {field}")
-            if schema >= 2:
-                if "language" in song:
-                    errors.append(f"{rel}: schema 2 has no language field (D-198)")
-                repeat_errors, repeat_warnings = repeat_problems(song)
-                errors.extend(f"{rel}: {p}" for p in repeat_errors)
-                warnings.extend(f"{rel}: {p}" for p in repeat_warnings)
+            if "language" in song:
+                errors.append(f"{rel}: schema 2 has no language field (D-198)")
+            repeat_errors, repeat_warnings = repeat_problems(song)
+            errors.extend(f"{rel}: {p}" for p in repeat_errors)
+            warnings.extend(f"{rel}: {p}" for p in repeat_warnings)
             sid = song.get("id")
             if sid in file_id_first_seen:
                 errors.append(f"{rel}: duplicate song id {sid} (first seen in {file_id_first_seen[sid]})")

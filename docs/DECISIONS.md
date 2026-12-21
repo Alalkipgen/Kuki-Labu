@@ -1096,3 +1096,13 @@ text of any entry is in git history.
   rounded pill, the tightest being Playfair Display's old-style 9 (0.04 em
   clear). Test: `RepeatBadgeSizeTest` (reader and card sizes equal, the
   pill no taller than a line).
+- **D-206 (2026-12-22)** The data tools read hymn data schema 2 only,
+  the cleanup D-198 planned once the data had moved (Kuki-Labu-Data
+  schema 2, staging data v3, checked on a test APK). `validate_data.py`
+  refuses a manifest without `"schemaVersion": 2`, and checks every song
+  for the schema-2 ID, no language field and repeat marks written one way;
+  `pack_data.py` no longer carries language. The one-off
+  `tool/migrate_data.py` is removed (git history keeps it). The app still
+  reads a song with language, as a kept hymn update may hold one, and
+  `publish_pack.py` still asks apps before 1.0.3 to update. Amends D-198.
+  Test: `tool/test_repeat_rule.py` (validator cases on fixture copies).
