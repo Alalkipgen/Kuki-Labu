@@ -13,6 +13,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `auto-scroll-math.json` | `domain/AutoScrollMath.kt` | `src/domain/autoScrollMath.ts` |
 | `number-jump.json` | `domain/NumberJump.kt` | `src/domain/numberJump.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
+| `history-days.json` | `domain/HistoryDays.kt` | `src/domain/historyDays.ts` |
 | `no-space-search.json` | `domain/NoSpaceSearch.kt` | `src/domain/noSpaceSearch.ts` |
 | `page-swipe.json` | `domain/PageSwipe.kt` | `src/domain/pageSwipe.ts` |
 | `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
