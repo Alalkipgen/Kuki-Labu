@@ -19,6 +19,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `share-text.json` | `domain/ShareText.kt` | `src/domain/shareText.ts` |
 | `solfa-line.json` | `domain/SolfaLine.kt` | `src/domain/solfaLine.ts` |
 | `entry-rows.json` | `domain/EntryRows.kt` | `src/domain/entryRows.ts` |
+| `search-groups.json` | `domain/SearchGroups.kt` | `src/domain/searchGroups.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
 | `history-days.json` | `domain/HistoryDays.kt` | `src/domain/historyDays.ts` |
 | `no-space-search.json` | `domain/NoSpaceSearch.kt` | `src/domain/noSpaceSearch.ts` |
