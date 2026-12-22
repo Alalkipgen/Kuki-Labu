@@ -10,6 +10,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `bar-labels.json` | `domain/BarLabels.kt` | `src/domain/barLabels.ts` |
 | `chordpro.json` | `domain/ChordPro.kt` | `src/domain/chordPro.ts` |
 | `book-short-name.json` | `domain/BookShortName.kt` | `src/domain/bookShortName.ts` |
+| `auto-scroll-math.json` | `domain/AutoScrollMath.kt` | `src/domain/autoScrollMath.ts` |
 | `number-jump.json` | `domain/NumberJump.kt` | `src/domain/numberJump.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
 | `history-days.json` | `domain/HistoryDays.kt` | `src/domain/historyDays.ts` |
