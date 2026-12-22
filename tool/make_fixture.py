@@ -221,7 +221,12 @@ def build(out: Path) -> None:
 
 
 def tree(root: Path) -> dict[str, bytes]:
-    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+    # Shared test vectors have their own generator; compare only our outputs.
+    return {
+        str(p.relative_to(root)): p.read_bytes()
+        for sub in ("data", "test-data")
+        for p in sorted((root / sub).rglob("*")) if p.is_file()
+    }
 
 
 def main() -> int:
