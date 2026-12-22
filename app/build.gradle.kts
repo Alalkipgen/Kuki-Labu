@@ -587,6 +587,13 @@ androidComponents {
 // JVM tests (GoldenSearchTest) read the dev pack, whichever variant they
 // run for, and the golden set of the same data root.
 tasks.withType<Test>().configureEach {
+    // Shared vectors: check committed files by default; an explicit update rewrites them.
+    val updateVectors = providers.gradleProperty("updateVectors").orElse("false")
+    systemProperty("kukilabu.updateVectors", updateVectors.get())
+    systemProperty("kukilabu.vectorsRoot", rootProject.projectDir.absolutePath)
+    inputs.property("updateVectors", updateVectors)
+    inputs.dir(rootProject.file("fixtures/test-vectors"))
+    outputs.upToDateWhen { updateVectors.get() != "true" }
     dependsOn("packDebugHymns")
     // PackKeyMaskTest opens this variant's sealed pack with its generated
     // PackKeys and the certificate the build bound them to (D-195).

@@ -82,6 +82,8 @@ docs/DATA.md for the hymn data, docs/DECISIONS.md for why.
   other network code, nothing else in the background (hymn updates
   never check or download on their own), and no other content download
   without a DECISIONS.md entry.
+- Shared test vectors: change a covered domain file and its vector in the same PR;
+  the PR text says `iOS follow-up: <vector files>`.
 - Feature names in code, comments and docs — no work-label IDs
   (docs/DESIGN.md §7). Cite a decision by its number (D-n), which
   never changes.
