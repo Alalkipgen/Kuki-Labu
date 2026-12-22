@@ -647,6 +647,40 @@ class SharedVectorsTest {
         check("entry-rows", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.entryRows"))))
     }
 
+    private fun groupsHit(id: String, tier: Int) = com.kukilabu.domain.model.SearchHit(
+        com.kukilabu.domain.model.HymnSummary(id, "synthetic", 1, "Sample $id", "Placeholder $id"), tier, null)
+    private fun groupsHitJson(hit: com.kukilabu.domain.model.SearchHit) = buildJsonObject {
+        put("id", hit.summary.id); put("tier", hit.tier)
+    }
+    private fun groupTierCase(tier: Int) = buildJsonObject {
+        put("name", "tier $tier"); put("call", "groupOf"); put("input", buildJsonObject { put("tier", tier) })
+        put("expect", SearchGroups.groupOf(tier).name)
+    }
+    private fun groupsCase(name: String, hits: List<com.kukilabu.domain.model.SearchHit>) = buildJsonObject {
+        put("name", name); put("call", "of"); put("input", buildJsonObject { put("hits", JsonArray(hits.map(::groupsHitJson))) })
+        put("expect", JsonArray(SearchGroups.of(hits).map { (group, members) -> buildJsonObject {
+            put("group", group.name); put("hits", JsonArray(members.map(::groupsHitJson)))
+        } }))
+    }
+    private fun visibleCase(name: String, size: Int, expanded: Boolean) = buildJsonObject {
+        val rows = (0 until size).toList(); put("name", name); put("call", "visible")
+        put("input", buildJsonObject { put("rows", orderInts(rows)); put("expanded", expanded) })
+        put("expect", orderInts(SearchGroups.visible(rows, expanded)))
+    }
+    @Test fun searchGroups() {
+        val hits = listOf(groupsHit("a", 5), groupsHit("b", 2), groupsHit("c", 0), groupsHit("d", 3),
+            groupsHit("e", 1), groupsHit("f", 4), groupsHit("g", 99), groupsHit("h", -1))
+        val cases = listOf(-1, 0, 1, 2, 3, 4, 5, 6, Int.MAX_VALUE).map(::groupTierCase) + listOf(
+            groupsCase("empty groups", emptyList()), groupsCase("interleaved group order and stable members", hits),
+            groupsCase("duplicate hits", listOf(hits[0], hits[0])),
+            visibleCase("empty rows", 0, false), visibleCase("below cap", 24, false),
+            visibleCase("at cap", 25, false), visibleCase("above cap", 26, false),
+            visibleCase("expanded", 26, true)
+        )
+        val vector = file("search-groups", "SearchGroups", "searchGroups", cases)
+        check("search-groups", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.searchGroups"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
