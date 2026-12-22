@@ -532,6 +532,59 @@ class SharedVectorsTest {
         check("setlist-run", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.setlistRun"))))
     }
 
+    private fun shareEntry(verses: List<List<String>>, chorus: List<String>?, repeat: Boolean) =
+        com.kukilabu.domain.model.HymnEntry("synthetic", 7, com.kukilabu.domain.model.HymnText(
+            id = "synthetic", workTitle = "Sample title", tune = null, meter = null, scripture = null,
+            topics = emptyList(), writer = null, composer = null, title = "Sample title", firstLine = "",
+            verses = verses, chorus = chorus, chorusAfterEachVerse = repeat, solfa = null,
+            source = "synthetic", proofread = 0, status = "synthetic"))
+    private fun shareLines(lines: List<List<String>>) = JsonArray(lines.map(::strings))
+    private fun shareNullable(value: String?) = value?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull
+    private fun shareCase(
+        name: String, call: String, verses: List<List<String>>, chorus: List<String>? = null,
+        repeat: Boolean = false, label: String? = null, book: String? = null, lines: List<String> = emptyList()
+    ) = buildJsonObject {
+        val entry = shareEntry(verses, chorus, repeat)
+        put("name", name); put("call", call)
+        put("input", buildJsonObject {
+            put("number", entry.number); put("title", entry.text.title); put("verses", shareLines(verses))
+            put("chorus", chorus?.let(::strings) ?: kotlinx.serialization.json.JsonNull); put("repeatChorus", repeat)
+            put("label", shareNullable(label)); put("bookTitle", shareNullable(book)); put("lines", strings(lines))
+        })
+        put("expect", when (call) {
+            "hymn" -> JsonPrimitive(ShareText.hymn(entry))
+            "fullHymn" -> JsonPrimitive(ShareText.fullHymn(entry, label))
+            "section" -> JsonPrimitive(ShareText.section(entry, book, label, lines))
+            "sections" -> JsonArray(ShareText.sections(entry).map { section -> buildJsonObject {
+                put("verse", section.verse?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+                put("lines", strings(section.lines))
+            } })
+            else -> error("Unknown share call")
+        })
+    }
+    @Test fun shareText() {
+        val verses = listOf(listOf("alpha line", "beta line"), listOf("gamma line"))
+        val chorus = listOf("delta line", "epsilon line")
+        val cases = listOf(
+            shareCase("first stanza only", "hymn", verses, chorus),
+            shareCase("empty verses", "hymn", emptyList(), chorus),
+            shareCase("empty first stanza", "hymn", listOf(emptyList(), listOf("gamma line"))),
+            shareCase("full chorus once", "fullHymn", verses, chorus, label = "Refrain"),
+            shareCase("full chorus repeated", "fullHymn", verses, chorus, repeat = true, label = "Refrain"),
+            shareCase("full without chorus", "fullHymn", verses),
+            shareCase("chorus only", "fullHymn", emptyList(), chorus, label = "Refrain"),
+            shareCase("empty stanza and blank label", "fullHymn", listOf(emptyList(), listOf("gamma line")), chorus, label = " "),
+            shareCase("section with context", "section", verses, book = "Sample book", label = "Part 2", lines = listOf("gamma line", "delta line")),
+            shareCase("section no context", "section", verses, book = " ", label = "", lines = listOf("alpha line")),
+            shareCase("section no lines", "section", verses, label = "Part"),
+            shareCase("sections omit empty and insert chorus", "sections", listOf(listOf("alpha line"), emptyList(), listOf("gamma line")), chorus, repeat = true),
+            shareCase("sections chorus only", "sections", emptyList(), chorus),
+            shareCase("sections empty", "sections", emptyList(), emptyList())
+        )
+        val vector = file("share-text", "ShareText", "shareText", cases)
+        check("share-text", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.shareText"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
