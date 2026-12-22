@@ -1125,3 +1125,5 @@ text of any entry is in git history.
   regenerates them. A covered behaviour change updates its vector in the
   same PR and names the iOS follow-up. No hymn text or private data belongs
   in a vector. The first files cover normalization and repeat marks.
+
+- **Test APK trigger (D-209, 2026-12-22)** Documentation-only, shared-vector-only and Test APK workflow-only pushes do not automatically access private hymn data or create a test APK. Changes to app or data tooling continue to trigger the existing test build; manual dispatch remains available. This narrows D-50 without changing production releases, keys, or the test APK contents.
