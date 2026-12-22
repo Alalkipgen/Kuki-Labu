@@ -23,7 +23,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; else -> name }}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
@@ -163,6 +163,50 @@ class SharedVectorsTest {
         labelsCase("only short names fit", listOf("Quxx", "Zorr"), listOf("Q", "Z"), 1, 2),
         labelsCase("empty list", emptyList(), emptyList(), 0, 0),
         labelsCase("unselected index", listOf("Quxx", "Zorr"), listOf("Q", "Z"), -1, 2),
+    )))
+
+    private fun rankTextCase(name: String, call: String, body: String, query: String, writer: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", call)
+        put("input", buildJsonObject { put("body", body); put("query", query); put("writer", writer) })
+        put("expect", when (call) {
+            "lyricText" -> JsonPrimitive(SearchRank.lyricText(body, writer))
+            "matchedLyrics" -> SearchRank.matchedLyrics(body, query, writer)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull
+            "looseningTokens" -> strings(SearchRank.looseningTokens(query))
+            else -> error("Unknown search rank call")
+        })
+    }
+
+    private fun candidate(id: String, title: String, first: String, writer: String, matched: String?, score: Double): Candidate =
+        Candidate(com.kukilabu.domain.model.HymnSummary(id, "synthetic", id.toInt(), "", ""), title, first, writer, matched, score)
+
+    private fun candidateJson(c: Candidate) = buildJsonObject {
+        put("id", c.summary.id); put("bookId", c.summary.bookId); put("number", c.summary.number)
+        put("title", c.normalizedTitle); put("first", c.normalizedFirstLine); put("writer", c.normalizedWriter)
+        put("matched", c.matchedLine?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull); put("score", c.ftsScore)
+    }
+
+    private fun rankCase(name: String, query: String, candidates: List<Candidate>): JsonObject = buildJsonObject {
+        put("name", name); put("call", "rank")
+        put("input", buildJsonObject { put("query", query); put("candidates", JsonArray(candidates.map(::candidateJson))) })
+        put("expect", JsonArray(SearchRank.rank(candidates, query).map { hit ->
+            buildJsonObject { put("id", hit.summary.id); put("tier", hit.tier) }
+        }))
+    }
+
+    @Test fun searchRank() = check("search-rank", file("search-rank", "SearchRank", "searchRank", listOf(
+        rankTextCase("loosen unique trigram tokens", "looseningTokens", "", "qux ab zor qux", ""),
+        rankTextCase("writer suffix removed", "lyricText", "qux zor writer", "", "writer"),
+        rankTextCase("non-suffix retained", "lyricText", "writer qux", "", "writer"),
+        rankTextCase("match lyric token", "matchedLyrics", "qux zor writer", "qux", "writer"),
+        rankTextCase("writer alone is not lyric", "matchedLyrics", "qux zor writer", "writer", "writer"),
+        rankTextCase("short token is not trigram", "matchedLyrics", "ab zor", "ab", ""),
+        rankCase("rank by tier then score", "qux", listOf(
+            candidate("1", "other", "other", "qux writer", null, -3.0),
+            candidate("2", "other", "qux line", "", "qux line", -1.0),
+            candidate("3", "qux title", "", "", "qux line", -0.1),
+            candidate("4", "other", "other", "", "qux text", -10.0),
+            candidate("5", "qux title", "", "", "qux line", -2.0),
+        )),
     )))
 
 }
