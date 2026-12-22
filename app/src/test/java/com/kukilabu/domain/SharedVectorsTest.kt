@@ -341,6 +341,38 @@ class SharedVectorsTest {
         } ?: kotlinx.serialization.json.JsonNull)
     }
 
+    private fun historyDayCase(name: String, viewedAt: Long, today: Long, yesterday: Long) = buildJsonObject {
+        put("name", name); put("call", "dayOf")
+        put("input", buildJsonObject { put("viewedAt", viewedAt); put("today", today); put("yesterday", yesterday) })
+        put("expect", HistoryDays.dayOf(viewedAt, today, yesterday).name)
+    }
+    private fun historyGroupCase(name: String, items: List<com.kukilabu.domain.model.HistoryItem>, today: Long, yesterday: Long) = buildJsonObject {
+        fun item(value: com.kukilabu.domain.model.HistoryItem) = buildJsonObject {
+            put("bookId", value.key.bookId); put("number", value.key.number); put("viewedAt", value.viewedAt)
+        }
+        put("name", name); put("call", "group")
+        put("input", buildJsonObject { put("items", JsonArray(items.map(::item))); put("today", today); put("yesterday", yesterday) })
+        put("expect", JsonArray(HistoryDays.group(items, today, yesterday).map { (day, entries) ->
+            buildJsonObject { put("day", day.name); put("items", JsonArray(entries.map(::item))) }
+        }))
+    }
+    @Test fun historyDays() {
+        fun entry(book: String, number: Int, time: Long) = com.kukilabu.domain.model.HistoryItem(EntryKey(book, number), time)
+        val cases = listOf(
+            historyDayCase("today boundary", 2000, 2000, 1000),
+            historyDayCase("future is today", 3000, 2000, 1000),
+            historyDayCase("just before today", 1999, 2000, 1000),
+            historyDayCase("yesterday boundary", 1000, 2000, 1000),
+            historyDayCase("just before yesterday", 999, 2000, 1000),
+            historyDayCase("negative epochs", -20, -10, -30),
+            historyGroupCase("empty groups omitted", emptyList(), 2000, 1000),
+            historyGroupCase("groups are ordered but items stay in input order", listOf(entry("a", 1, 999), entry("b", 1, 2001), entry("a", 2, 1000), entry("b", 2, 2100)), 2000, 1000),
+            historyGroupCase("same number in distinct books", listOf(entry("a", 1, 2001), entry("b", 1, 2002)), 2000, 1000),
+        )
+        val vector = file("history-days", "HistoryDays", "historyDays", cases)
+        check("history-days", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.historyDays"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
