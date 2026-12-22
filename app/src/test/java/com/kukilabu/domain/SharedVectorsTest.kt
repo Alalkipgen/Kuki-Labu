@@ -1,6 +1,7 @@
 package com.kukilabu.domain
 
 import java.io.File
+import com.kukilabu.domain.model.EntryKey
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -23,7 +24,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "setlist-share" -> "setlistShare"; "search-rank" -> "searchRank"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
@@ -50,6 +51,39 @@ class SharedVectorsTest {
             put("expect", actual)
         }
     }
+
+    private fun setlistParse(name: String, raw: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", "parse")
+        put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (val result = SetlistShare.parse(raw)) {
+            is SetlistShare.Decoded.Ok -> buildJsonObject {
+                put("kind", "ok"); put("name", result.name)
+                put("keys", JsonArray(result.keys.map { buildJsonObject { put("bookId", it.bookId); put("number", it.number) } }))
+            }
+            SetlistShare.Decoded.NotASetlist -> buildJsonObject { put("kind", "notASetlist") }
+            SetlistShare.Decoded.TooLarge -> buildJsonObject { put("kind", "tooLarge") }
+        })
+    }
+
+    @Test fun setlistShare() {
+        val keys = listOf(EntryKey("synthetic", 3), EntryKey("other", 7))
+        val encoded = SetlistShare.encode("Qux", keys)
+        val encodeCase = buildJsonObject {
+            put("name", "encode entries"); put("call", "encode")
+            put("input", buildJsonObject { put("name", "Qux"); put("keys", JsonArray(keys.map { buildJsonObject { put("bookId", it.bookId); put("number", it.number) } })) })
+            put("expect", encoded)
+        }
+        check("setlist-share", file("setlist-share", "SetlistShare", "setlistShare", listOf(
+            encodeCase,
+            setlistParse("round trip", encoded),
+            setlistParse("trim and deduplicate", """{"name":"  Qux  ","entries":[{"book":" synthetic ","number":3},{"book":"synthetic","number":3},{"book":" ","number":4},{"book":"synthetic","number":0}]}"""),
+            setlistParse("unknown fields", """{"name":"Zor","extra":1,"entries":[]}"""),
+            setlistParse("blank name", """{"name":"  ","entries":[]}"""),
+            setlistParse("missing entries", """{"name":"Qux"}"""),
+            setlistParse("invalid JSON", "{"),
+        )))
+    }
+
 
     @Test fun normalize() = check("normalize", file("normalize", "Normalize", "normalize", listOf(
         norm("case and punctuation", "  QUX! ZOR, 42  "),
