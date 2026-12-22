@@ -506,6 +506,32 @@ class SharedVectorsTest {
         check("setlist-order", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.setlistOrder"))))
     }
 
+    private fun runKey(key: EntryKey?) = key?.let(::orderKey) ?: kotlinx.serialization.json.JsonNull
+    private fun runCase(name: String, entries: List<EntryKey>, current: EntryKey) = buildJsonObject {
+        val state = SetlistRun.state(entries, current)
+        put("name", name); put("call", "state")
+        put("input", buildJsonObject { put("entries", orderKeys(entries)); put("current", orderKey(current)) })
+        put("expect", buildJsonObject {
+            put("position", state.position); put("total", state.total)
+            put("previous", runKey(state.previous)); put("current", runKey(state.current)); put("next", runKey(state.next))
+            put("hasPrevious", state.hasPrevious); put("hasNext", state.hasNext)
+        })
+    }
+    @Test fun setlistRun() {
+        val a = EntryKey("alpha", 1); val b = EntryKey("beta", 1); val c = EntryKey("alpha", 2)
+        val cases = listOf(
+            runCase("empty list", emptyList(), a), runCase("missing current", listOf(a, b), c),
+            runCase("single entry", listOf(a), a), runCase("first entry", listOf(a, b, c), a),
+            runCase("middle entry", listOf(a, b, c), b), runCase("last entry", listOf(a, b, c), c),
+            runCase("duplicate uses first occurrence", listOf(a, b, a), a),
+            runCase("duplicate as next", listOf(a, a), a),
+            runCase("same number different book", listOf(a, b), b),
+            runCase("same book different number", listOf(a, c), c)
+        )
+        val vector = file("setlist-run", "SetlistRun", "setlistRun", cases)
+        check("setlist-run", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.setlistRun"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
