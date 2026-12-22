@@ -309,6 +309,34 @@ class SharedVectorsTest {
         } ?: kotlinx.serialization.json.JsonNull)
     }
 
+    private fun readingSpacingCase(name: String, value: Float) = buildJsonObject {
+        put("name", name); put("call", "lineSpacing"); put("input", buildJsonObject { put("multiplier", value) })
+        put("expect", ReadingFormat.lineSpacing(value))
+    }
+    private fun readingInputCase(name: String, value: String) = buildJsonObject {
+        put("name", name); put("call", "acceptsTextSizeInput"); put("input", buildJsonObject { put("value", value) })
+        put("expect", ReadingFormat.acceptsTextSizeInput(value))
+    }
+    private fun readingSizeCase(name: String, value: String, low: Int, high: Int) = buildJsonObject {
+        put("name", name); put("call", "parseTextSize")
+        put("input", buildJsonObject { put("value", value); put("low", low); put("high", high) })
+        put("expect", ReadingFormat.parseTextSize(value, low..high)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+    }
+    @Test fun readingFormat() {
+        val cases = listOf(
+            readingSpacingCase("one decimal", 1.3f), readingSpacingCase("round half", 1.25f),
+            readingSpacingCase("round down", 1.24f), readingSpacingCase("large", 10.0f),
+            readingInputCase("empty accepted", ""), readingInputCase("two digits", "42"),
+            readingInputCase("too many digits", "123"), readingInputCase("non ASCII digit", "١"),
+            readingInputCase("space rejected", " 2"), readingInputCase("minus rejected", "-2"),
+            readingSizeCase("minimum", "14", 14, 40), readingSizeCase("maximum", "40", 14, 40),
+            readingSizeCase("outside range", "41", 14, 40), readingSizeCase("trimmed and signed", " +20 ", 14, 40),
+            readingSizeCase("not integer", "20.0", 14, 40), readingSizeCase("overflow", "999999999999", 14, 40),
+        )
+        val vector = file("reading-format", "ReadingFormat", "readingFormat", cases)
+        check("reading-format", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.readingFormat"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
