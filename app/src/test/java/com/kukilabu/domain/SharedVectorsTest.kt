@@ -23,7 +23,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; else -> name }}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
@@ -134,6 +134,35 @@ class SharedVectorsTest {
         jumpCase("negative invalid", "-1"),
         jumpCase("empty invalid", ""),
         jumpCase("code too long", "ABCDEFGHIJKLM 1"),
+    )))
+
+    private fun shortNameCase(name: String, id: String, title: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", "of")
+        put("input", buildJsonObject { put("id", id); put("title", title) })
+        put("expect", BookShortName.of(id, title))
+    }
+
+    @Test fun bookShortName() = check("book-short-name", file("book-short-name", "BookShortName", "bookShortName", listOf(
+        shortNameCase("known prefix by id", "HOUBUNG-x", "Synthetic"),
+        shortNameCase("known prefix by title", "other", "Ladeilhen sample"),
+        shortNameCase("trimmed title", "other", "  qux  "),
+        shortNameCase("empty title falls back to id", "zebra", "  "),
+        shortNameCase("empty both", "", ""),
+    )))
+
+    private fun labelsCase(name: String, full: List<String>, short: List<String>, selected: Int, limit: Int): JsonObject = buildJsonObject {
+        val actual = BarLabels.choose(full, short, selected) { values -> values.sumOf { it.length } <= limit }
+        put("name", name); put("call", "choose")
+        put("input", buildJsonObject { put("full", strings(full)); put("short", strings(short)); put("selectedIndex", selected); put("limit", limit) })
+        put("expect", strings(actual))
+    }
+
+    @Test fun barLabels() = check("bar-labels", file("bar-labels", "BarLabels", "barLabels", listOf(
+        labelsCase("full names fit", listOf("Quxx", "Zorr"), listOf("Q", "Z"), 0, 8),
+        labelsCase("selected name fits", listOf("Quxx", "Zorr"), listOf("Q", "Z"), 0, 5),
+        labelsCase("only short names fit", listOf("Quxx", "Zorr"), listOf("Q", "Z"), 1, 2),
+        labelsCase("empty list", emptyList(), emptyList(), 0, 0),
+        labelsCase("unselected index", listOf("Quxx", "Zorr"), listOf("Q", "Z"), -1, 2),
     )))
 
 }
