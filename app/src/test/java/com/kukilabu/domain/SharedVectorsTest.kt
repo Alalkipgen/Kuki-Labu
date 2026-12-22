@@ -681,6 +681,61 @@ class SharedVectorsTest {
         check("search-groups", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.searchGroups"))))
     }
 
+    private fun uiJson(value: UiVariantOverrides) = Json.parseToJsonElement(VariantCodec.serializeOverrides(value))
+    private fun uiParseCase(name: String, raw: String?) = buildJsonObject {
+        val value = VariantCodec.parseOverrides(raw)
+        put("name", name); put("call", "parseOverrides")
+        put("input", buildJsonObject { put("raw", raw?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull) })
+        put("expect", buildJsonObject {
+            put("overrides", uiJson(value)); put("hasCustomizations", value.hasCustomizations())
+            put("hasThemeCustomizations", value.hasThemeCustomizations())
+            put("readerChoicesOnly", uiJson(value.readerChoicesOnly())); put("keptAcrossPresets", uiJson(value.keptAcrossPresets()))
+        })
+    }
+    private fun uiThemeCase(name: String, existing: List<SavedCustomTheme>, newName: String, base: String, id: String) = buildJsonObject {
+        val overrides = UiVariantOverrides(accentColor = AccentColorVariant.TEAL)
+        put("name", name); put("call", "addTheme")
+        put("input", buildJsonObject {
+            put("existing", Json.parseToJsonElement(VariantCodec.serializeSavedThemes(existing)))
+            put("name", newName); put("baseStyleName", base); put("id", id); put("overrides", uiJson(overrides))
+        })
+        put("expect", Json.parseToJsonElement(VariantCodec.serializeSavedThemes(VariantCodec.addTheme(existing, newName, base, overrides, id))))
+    }
+    private fun uiDeleteCase(name: String, existing: List<SavedCustomTheme>, id: String) = buildJsonObject {
+        put("name", name); put("call", "deleteTheme")
+        put("input", buildJsonObject { put("existing", Json.parseToJsonElement(VariantCodec.serializeSavedThemes(existing))); put("id", id) })
+        put("expect", Json.parseToJsonElement(VariantCodec.serializeSavedThemes(VariantCodec.deleteTheme(existing, id))))
+    }
+    private fun uiSavedCase(name: String, raw: String?) = buildJsonObject {
+        put("name", name); put("call", "parseSavedThemes")
+        put("input", buildJsonObject { put("raw", raw?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull) })
+        put("expect", Json.parseToJsonElement(VariantCodec.serializeSavedThemes(VariantCodec.parseSavedThemes(raw))))
+    }
+    @Test fun uiVariants() {
+        val sample = SavedCustomTheme("id-a", "Sample", "BASE", UiVariantOverrides())
+        val many = (0 until 12).map { SavedCustomTheme("id-$it", "Sample $it", "BASE", UiVariantOverrides()) }
+        val cases = listOf(
+            uiParseCase("null defaults", null), uiParseCase("blank defaults", " "), uiParseCase("malformed defaults", "{bad"),
+            uiParseCase("empty object", "{}"),
+            uiParseCase("unknown option coerced", """{"cardStyle":"FUTURE","listDensity":"COMPACT","readerLayout":"FUTURE"}"""),
+            uiParseCase("null required option", """{"listDensity":null,"accentColor":"TEAL"}"""),
+            uiParseCase("legacy home names", """{"showHymnOfDay":true,"showRecentlyViewed":false}"""),
+            uiParseCase("current home and reading", """{"hymnOfDayOnHome":true,"lyricsHeaderStyle":"CLASSIC","lyricsVerseStyle":"DROP","lyricsChorusStyle":"CARD"}"""),
+            uiParseCase("retired choices", """{"lyricsTitleStyle":"GRADIENT_BANNER","lyricsSolfaStyle":"LEFT_MONO_BAR"}"""),
+            uiParseCase("preserve layout choices", """{"accentColor":"VIOLET","bookBarStyle":"PILLS","bookBarHeight":"COMPACT","hymnListLayout":"SEPARATE_CARDS","listDensity":"COZY"}"""),
+            uiParseCase("unknown fields ignored", """{"unknown":123,"showRecentlyViewed":false}"""),
+            uiSavedCase("null themes", null), uiSavedCase("malformed themes", "not a list"),
+            uiThemeCase("add new", emptyList(), " Example ", "BASE", "id-b"),
+            uiThemeCase("replace case insensitive", listOf(sample), " sample ", "BASE2", "id-b"),
+            uiThemeCase("blank name ignored", listOf(sample), " ", "BASE", "id-b"),
+            uiThemeCase("name truncated", emptyList(), "abcdefghijklmnopqrstuvwxyz012345", "BASE", "id-b"),
+            uiThemeCase("cap saved themes", many, "Newest", "BASE", "new"),
+            uiDeleteCase("delete existing", listOf(sample), "id-a"), uiDeleteCase("delete missing", listOf(sample), "none")
+        )
+        val vector = file("ui-variants", "UiVariantModels", "uiVariants", cases)
+        check("ui-variants", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.uiVariants"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
