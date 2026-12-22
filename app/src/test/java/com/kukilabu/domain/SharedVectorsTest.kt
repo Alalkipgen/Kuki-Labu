@@ -438,6 +438,31 @@ class SharedVectorsTest {
         check("history-days", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.historyDays"))))
     }
 
+    private fun dailyStep(name: String, size: Long) = buildJsonObject {
+        put("name", name); put("call", "stepFor")
+        put("input", buildJsonObject { put("size", size) }); put("expect", DailyHymn.stepFor(size))
+    }
+    private fun dailyPick(name: String, day: Long, entries: List<EntryKey>) = buildJsonObject {
+        fun entryJson(key: EntryKey) = buildJsonObject { put("bookId", key.bookId); put("number", key.number) }
+        put("name", name); put("call", "pick")
+        put("input", buildJsonObject { put("epochDay", day.toString()); put("entries", JsonArray(entries.map(::entryJson))) })
+        put("expect", DailyHymn.pick(day, entries)?.let(::entryJson) ?: kotlinx.serialization.json.JsonNull)
+    }
+    @Test fun dailyHymn() {
+        val entries = listOf(EntryKey("zeta", 3), EntryKey("alpha", 5), EntryKey("alpha", 1), EntryKey("beta", 2))
+        val cases = listOf(
+            dailyStep("single item", 1), dailyStep("even count", 4), dailyStep("coprime count", 755),
+            dailyStep("multiple factors", 756), dailyStep("prime factor", 11), dailyStep("large count", 100000),
+            dailyPick("empty list", 0, emptyList()), dailyPick("single entry", -1, entries.take(1)),
+            dailyPick("zero day sorts entries", 0, entries), dailyPick("first day", 1, entries),
+            dailyPick("negative day", -1, entries), dailyPick("negative cycle", -9, entries),
+            dailyPick("positive cycle", 9, entries), dailyPick("long minimum", Long.MIN_VALUE, entries),
+            dailyPick("long maximum", Long.MAX_VALUE, entries)
+        )
+        val vector = file("daily-hymn", "DailyHymn", "dailyHymn", cases)
+        check("daily-hymn", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.dailyHymn"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
