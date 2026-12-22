@@ -7,6 +7,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | File | Android source | Web twin |
 |---|---|---|
 | `bar-labels.json` | `domain/BarLabels.kt` | `src/domain/barLabels.ts` |
+| `chordpro.json` | `domain/ChordPro.kt` | `src/domain/chordPro.ts` |
 | `book-short-name.json` | `domain/BookShortName.kt` | `src/domain/bookShortName.ts` |
 | `number-jump.json` | `domain/NumberJump.kt` | `src/domain/numberJump.ts` |
 | `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
