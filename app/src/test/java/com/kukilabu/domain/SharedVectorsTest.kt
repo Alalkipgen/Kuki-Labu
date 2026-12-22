@@ -21,6 +21,40 @@ class SharedVectorsTest {
         val value = book(id, title)
         put("name", name); put("call", "rank"); put("input", bookJson(value)); put("expect", BookOrder.rank(value))
     }
+    private fun swipeFollow(name: String, offset: Float, delta: Float, prev: Boolean, next: Boolean, width: Float) = buildJsonObject {
+        put("name", name); put("call", "follow")
+        put("input", buildJsonObject { put("offset", offset); put("delta", delta); put("canPrev", prev); put("canNext", next); put("width", width) })
+        put("expect", PageSwipe.follow(offset, delta, prev, next, width))
+    }
+    private fun swipeSettle(name: String, offset: Float, velocity: Float, prev: Boolean, next: Boolean, width: Float, fling: Float) = buildJsonObject {
+        put("name", name); put("call", "settle")
+        put("input", buildJsonObject { put("offset", offset); put("velocity", velocity); put("canPrev", prev); put("canNext", next); put("width", width); put("flingSpeed", fling) })
+        put("expect", PageSwipe.settle(offset, velocity, prev, next, width, fling))
+    }
+    @Test fun pageSwipe() {
+        val cases = listOf(
+            swipeFollow("next neighbour follows", 0f, -30f, true, true, 100f),
+            swipeFollow("previous neighbour follows", 0f, 30f, true, true, 100f),
+            swipeFollow("missing next resists", 0f, -10f, true, false, 100f),
+            swipeFollow("missing previous resists", 0f, 10f, false, true, 100f),
+            swipeFollow("missing neighbour stretch limit", 0f, -100f, true, false, 100f),
+            swipeFollow("return toward centre", -8f, 4f, true, false, 100f),
+            swipeFollow("cross centre to available neighbour", -8f, 12f, true, false, 100f),
+            swipeFollow("return to zero", -8f, 8f, true, false, 100f),
+            swipeSettle("no movement", 0f, 1000f, true, true, 100f, 500f),
+            swipeSettle("invalid width", -50f, -1000f, true, true, 0f, 500f),
+            swipeSettle("below fraction returns", -34f, 0f, true, true, 100f, 500f),
+            swipeSettle("fraction boundary next", -35f, 0f, true, true, 100f, 500f),
+            swipeSettle("fraction boundary previous", 35f, 0f, true, true, 100f, 500f),
+            swipeSettle("fling in direction", -10f, -500f, true, true, 100f, 500f),
+            swipeSettle("opposing fling ignored", -10f, 500f, true, true, 100f, 500f),
+            swipeSettle("missing next blocks turn", -50f, -700f, true, false, 100f, 500f),
+            swipeSettle("missing previous blocks turn", 50f, 700f, false, true, 100f, 500f),
+        )
+        val vector = file("page-swipe", "PageSwipe", "pageSwipe", cases)
+        check("page-swipe", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.pageSwipe"))))
+    }
+
     @Test fun bookOrder() {
         val input = listOf(book("other-b", "Zor"), book("lachom-x", "Qux"), book("other-a", "Alpha"), book("houbung-x", "X"), book("other-c", "Ladeilhen example"))
         val sorted = buildJsonObject {
