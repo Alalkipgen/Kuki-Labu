@@ -136,4 +136,46 @@ class SharedVectorsTest {
         jumpCase("code too long", "ABCDEFGHIJKLM 1"),
     )))
 
+    private fun backupEncode(name: String, contents: Backup.Contents): JsonObject = buildJsonObject {
+        put("name", name); put("call", "encode")
+        val encoded = Backup.encode(contents)
+        put("input", buildJsonObject { put("contents", json.parseToJsonElement(encoded)) })
+        put("expect", encoded)
+    }
+
+    private fun backupParse(name: String, raw: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", "parse")
+        put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (val decoded = Backup.parse(raw)) {
+            is Backup.Decoded.Ok -> buildJsonObject { put("kind", "ok"); put("encoded", Backup.encode(decoded.contents)) }
+            Backup.Decoded.NotABackup -> buildJsonObject { put("kind", "notABackup") }
+            Backup.Decoded.TooNew -> buildJsonObject { put("kind", "tooNew") }
+            Backup.Decoded.TooLarge -> buildJsonObject { put("kind", "tooLarge") }
+        })
+    }
+
+    @Test fun backup() {
+        val sample = Backup.Contents(
+            app = Backup.APP, format = 2, createdAt = 123,
+            favourites = listOf(Backup.Favourite("synthetic", 3, 10)),
+            history = listOf(Backup.Viewed("synthetic", 4, 20)),
+            setlists = listOf(Backup.Setlist("Qux", 30, listOf(Backup.Entry("synthetic", 3)))),
+            chords = listOf(Backup.Chords("synthetic", 3, "[C]qux", 40)),
+            settings = linkedMapOf("keep_screen_on" to JsonPrimitive(true), "reader_text_step" to JsonPrimitive(3)),
+            collections = listOf(Backup.Collection("Zor", 50, listOf(Backup.Entry("synthetic", 3)))),
+        )
+        check("backup", file("backup", "Backup", "backup", listOf(
+            backupEncode("empty format one", Backup.Contents(app = Backup.APP, format = 1)),
+            backupEncode("complete format two", sample),
+            backupParse("full round trip", Backup.encode(sample)),
+            backupParse("defaults and unknown fields", """{"app":"kuki-labu","format":1,"extra":"ignored"}"""),
+            backupParse("long upper boundary", """{"app":"kuki-labu","format":1,"createdAt":9223372036854775807}"""),
+            backupParse("long overflow rejected", """{"app":"kuki-labu","format":1,"createdAt":9223372036854775808}"""),
+            backupParse("wrong app", """{"app":"other","format":1}"""),
+            backupParse("future format", """{"app":"kuki-labu","format":3}"""),
+            backupParse("invalid JSON", "{"),
+            backupParse("bad and duplicate entries", """{"app":"kuki-labu","format":1,"favourites":[{"book":"synthetic","number":2},{"book":"synthetic","number":2},{"book":" ","number":3},{"book":"synthetic","number":0}]}"""),
+        )))
+    }
+
 }
