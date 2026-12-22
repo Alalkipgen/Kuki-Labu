@@ -585,6 +585,33 @@ class SharedVectorsTest {
         check("share-text", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.shareText"))))
     }
 
+    private fun solfaCase(name: String, call: String, raw: String) = buildJsonObject {
+        put("name", name); put("call", call); put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (call) {
+            "display" -> JsonPrimitive(SolfaLine.display(raw))
+            "parse" -> SolfaLine.parse(raw)?.let { parsed -> buildJsonObject {
+                put("key", parsed.key)
+                put("start", parsed.start?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+            } } ?: kotlinx.serialization.json.JsonNull
+            else -> error("Unknown solfa call")
+        })
+    }
+    @Test fun solfaLine() {
+        val inputs = listOf(
+            "plain key" to "Doh is C", "starting note" to "Doh is C m",
+            "unicode flat" to "Doh is E♭. m", "ascii flat" to "Doh is Bb d",
+            "ascii sharp" to "Doh is F# m", "unicode sharp" to "Doh is A♯: s",
+            "lowercase key" to "Doh is g. sₗ", "trailing punctuation" to "Doh is E♭. s.;",
+            "flat followed by letter" to "Doh is Bbass", "prefix text" to "synthetic: Doh is G.d.",
+            "blank" to " ", "unrelated" to "Example 123", "incorrect prefix" to "Dod is G.",
+            "case sensitive prefix" to "doh is G", "spacing" to "Doh\t is  D ; s :  ",
+            "key with period" to "Doh is B."
+        )
+        val cases = inputs.flatMap { (name, raw) -> listOf(solfaCase("$name parse", "parse", raw), solfaCase("$name display", "display", raw)) }
+        val vector = file("solfa-line", "SolfaLine", "solfaLine", cases)
+        check("solfa-line", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.solfaLine"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
