@@ -22,11 +22,17 @@ name: Test APK
 #
 # The Test Release Build workflow stays disabled, and release.yml is not
 # involved. Run it from Actions → Test APK → Run workflow (any branch);
-# every push to main also builds one.
+# app-relevant pushes to main also build one; docs and vector-only changes do not.
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    # Test APK: documentation, vector-only and this trigger guard need no real data.
+    paths-ignore:
+      - '**/*.md'
+      - '.github/workflows/test-apk.yml'
+      - 'fixtures/test-vectors/**'
+      - 'app/src/test/java/com/kukilabu/domain/SharedVectorsTest.kt'
 
 permissions:
   contents: read
