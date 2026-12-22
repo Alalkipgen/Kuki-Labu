@@ -736,6 +736,69 @@ class SharedVectorsTest {
         check("ui-variants", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.uiVariants"))))
     }
 
+    private fun manifestFixture() = HymnDataManifest(
+        schema = 1, channel = "prod", packFormat = 2, keyId = "fixture-id", dataVersion = 2,
+        contentHash = "a".repeat(64), packMode = "release", songCount = 2,
+        books = listOf(HymnDataBook("alpha", "Sample", 2)), tag = "data-v2",
+        file = "hymns-v2-aaaaaaaa.klp", size = 100, sha256 = "b".repeat(64), minAppVersionCode = 1)
+    private fun manifestJson(m: HymnDataManifest) = Json.parseToJsonElement(Json.encodeToString(HymnDataManifest.serializer(), m))
+    private fun manifestCase(name: String, m: HymnDataManifest, channel: String = "prod", keyId: String = "fixture-id",
+        installedVersion: Int = 1, installedHash: String? = null, appVersion: Long = 1) = buildJsonObject {
+        put("name", name); put("call", "check")
+        put("input", buildJsonObject {
+            put("manifest", manifestJson(m)); put("channel", channel); put("keyId", keyId)
+            put("installedDataVersion", installedVersion); put("installedContentHash", installedHash?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+            put("appVersionCode", appVersion)
+        })
+        put("expect", when (val verdict = HymnDataPolicy.check(m, channel, keyId, installedVersion, installedHash, appVersion)) {
+            is ManifestVerdict.Invalid -> buildJsonObject { put("kind", "invalid"); put("reason", verdict.reason) }
+            ManifestVerdict.UpToDate -> buildJsonObject { put("kind", "upToDate") }
+            is ManifestVerdict.NeedsAppUpdate -> buildJsonObject { put("kind", "needsAppUpdate"); put("manifest", manifestJson(verdict.manifest)) }
+            is ManifestVerdict.Available -> buildJsonObject { put("kind", "available"); put("manifest", manifestJson(verdict.manifest)); put("packUrl", verdict.packUrl) }
+        })
+    }
+    private fun manifestPackCase(name: String, m: HymnDataManifest, books: List<Pair<String, Int>>, rights: List<String>, count: Int) = buildJsonObject {
+        put("name", name); put("call", "packProblem")
+        put("input", buildJsonObject {
+            put("manifest", manifestJson(m)); put("books", JsonArray(books.map { (id, n) -> buildJsonObject { put("id", id); put("hymns", n) } }))
+            put("rights", strings(rights)); put("songCount", count)
+        })
+        put("expect", HymnDataPolicy.packProblem(m, books, rights, count)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+    }
+    private fun manifestUrlCase(channel: String) = buildJsonObject {
+        put("name", "URLs $channel"); put("call", "urls"); put("input", buildJsonObject { put("channel", channel) })
+        put("expect", buildJsonObject {
+            put("manifest", HymnDataPolicy.manifestUrl(channel)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+            put("signature", HymnDataPolicy.signatureUrl(channel)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+        })
+    }
+    @Test fun manifestPolicy() {
+        val m = manifestFixture(); val stage = m.copy(channel = "staging", tag = "staging", packMode = "dev")
+        val cases = listOf(
+            manifestCase("available", m), manifestCase("already installed version", m, installedVersion = 2),
+            manifestCase("same content", m, installedHash = m.contentHash),
+            manifestCase("needs app update", m.copy(minAppVersionCode = 2)),
+            manifestCase("staging dev", stage, channel = "staging"),
+            manifestCase("bad schema", m.copy(schema = 2)), manifestCase("wrong channel", m.copy(channel = "staging")),
+            manifestCase("bad format", m.copy(packFormat = 1)), manifestCase("wrong key identifier", m, keyId = "other"),
+            manifestCase("bad version", m.copy(dataVersion = 0)), manifestCase("bad digest", m.copy(contentHash = "not-a-digest")),
+            manifestCase("production dev mode", m.copy(packMode = "dev")), manifestCase("mismatched tag", m.copy(tag = "data-v3")),
+            manifestCase("bad filename", m.copy(file = "not-a-pack")), manifestCase("empty pack", m.copy(size = 0)),
+            manifestCase("oversize pack", m.copy(size = HymnDataPolicy.MAX_PACK_BYTES + 1)),
+            manifestCase("no books", m.copy(books = emptyList())), manifestCase("duplicate books", m.copy(books = m.books + m.books)),
+            manifestCase("bad book", m.copy(books = listOf(HymnDataBook("UPPER", "Sample", 1)))),
+            manifestPackCase("pack matches", m, listOf("alpha" to 2), listOf("permission"), 2),
+            manifestPackCase("pack wrong book", m, listOf("beta" to 2), listOf("permission"), 2),
+            manifestPackCase("pack wrong count", m, listOf("alpha" to 3), listOf("permission"), 2),
+            manifestPackCase("pack wrong song count", m, listOf("alpha" to 2), listOf("permission"), 3),
+            manifestPackCase("unsettled production", m, listOf("alpha" to 2), listOf("unknown"), 2),
+            manifestPackCase("unsettled staging", stage, listOf("alpha" to 2), listOf("unknown"), 2),
+            manifestUrlCase("prod"), manifestUrlCase("staging"), manifestUrlCase("debug")
+        )
+        val vector = file("manifest-policy", "HymnDataManifest", "manifestPolicy", cases)
+        check("manifest-policy", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.manifestPolicy"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
