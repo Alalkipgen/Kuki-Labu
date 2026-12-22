@@ -612,6 +612,41 @@ class SharedVectorsTest {
         check("solfa-line", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.solfaLine"))))
     }
 
+    private fun rowSummary(id: String, book: String, number: Int) =
+        com.kukilabu.domain.model.HymnSummary(id, book, number, "Sample $id", "Placeholder $id")
+    private fun rowSummaryJson(value: com.kukilabu.domain.model.HymnSummary) = buildJsonObject {
+        put("id", value.id); put("bookId", value.bookId); put("number", value.number)
+        put("title", value.title); put("firstLine", value.firstLine)
+    }
+    private fun rowCase(name: String, keys: List<EntryKey>, summaries: Map<EntryKey, com.kukilabu.domain.model.HymnSummary>) = buildJsonObject {
+        put("name", name); put("call", "resolve")
+        put("input", buildJsonObject {
+            put("keys", orderKeys(keys))
+            put("summaries", JsonArray(summaries.map { (key, value) -> buildJsonObject {
+                put("key", orderKey(key)); put("summary", rowSummaryJson(value))
+            } }))
+        })
+        put("expect", JsonArray(EntryRows.resolve(keys, summaries).map { row -> buildJsonObject {
+            put("key", orderKey(row.key)); put("summary", row.summary?.let(::rowSummaryJson) ?: kotlinx.serialization.json.JsonNull)
+        } }))
+    }
+    @Test fun entryRows() {
+        val a = EntryKey("alpha", 1); val b = EntryKey("beta", 1); val c = EntryKey("alpha", 2)
+        val sa = rowSummary("a", "alpha", 1); val sb = rowSummary("b", "beta", 1)
+        val cases = listOf(
+            rowCase("empty", emptyList(), emptyMap()),
+            rowCase("all missing", listOf(a, b), emptyMap()),
+            rowCase("preserve key order", listOf(b, a), mapOf(a to sa, b to sb)),
+            rowCase("missing between resolved", listOf(a, c, b), mapOf(a to sa, b to sb)),
+            rowCase("duplicate key", listOf(a, a, b), mapOf(a to sa)),
+            rowCase("unrequested summary", listOf(a), mapOf(b to sb)),
+            rowCase("lookup uses map key", listOf(a), mapOf(a to sb)),
+            rowCase("empty keys ignore summaries", emptyList(), mapOf(a to sa))
+        )
+        val vector = file("entry-rows", "EntryRows", "entryRows", cases)
+        check("entry-rows", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.entryRows"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
