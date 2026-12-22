@@ -21,6 +21,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `entry-rows.json` | `domain/EntryRows.kt` | `src/domain/entryRows.ts` |
 | `search-groups.json` | `domain/SearchGroups.kt` | `src/domain/searchGroups.ts` |
 | `ui-variants.json` | `domain/UiVariantModels.kt` | `src/domain/uiVariants.ts` |
+| `manifest-policy.json` | `domain/HymnDataManifest.kt` | `src/domain/manifestPolicy.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
 | `history-days.json` | `domain/HistoryDays.kt` | `src/domain/historyDays.ts` |
 | `no-space-search.json` | `domain/NoSpaceSearch.kt` | `src/domain/noSpaceSearch.ts` |
