@@ -870,6 +870,39 @@ class SharedVectorsTest {
         check("chord-sheet", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.chordSheet"))))
     }
 
+    private fun paletteKeyCase(key: String) = buildJsonObject {
+        put("name", "key $key"); put("call", "keyInfo"); put("input", buildJsonObject { put("key", key) })
+        put("expect", buildJsonObject {
+            put("scale", ChordPalette.scale(key)?.let(::strings) ?: kotlinx.serialization.json.JsonNull)
+            put("chords", strings(ChordPalette.inKey(key))); put("numerals", strings(ChordPalette.numerals(key)))
+            put("tonic", sheetNull(ChordPalette.tonic(key))); put("signature", ChordPalette.signature(key)); put("display", ChordPalette.display(key))
+        })
+    }
+    private fun paletteChordCase(name: String, chord: String, ending: String, bass: String) = buildJsonObject {
+        put("name", name); put("call", "chordInfo")
+        put("input", buildJsonObject { put("chord", chord); put("ending", ending); put("bass", bass) })
+        put("expect", buildJsonObject {
+            put("root", sheetNull(ChordPalette.root(chord))); put("display", ChordPalette.display(chord))
+            put("withEnding", sheetNull(ChordPalette.withEnding(chord, ending))); put("withBass", ChordPalette.withBass(chord, bass))
+        })
+    }
+    @Test fun chordPalette() {
+        val keys = listOf("C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F",
+            "Am", "Em", "Dm", "Gm", "Cm", "F#m", "Ebm", "G#m", "Bbm", "Fm", "D#", "G#", "H", "Bbb", "", "c")
+        val cases = keys.map(::paletteKeyCase) + listOf(
+            paletteChordCase("flat major seventh", "Ebmaj7", "7", "G"),
+            paletteChordCase("minor replace ending", "Cm", "maj7", "E"),
+            paletteChordCase("replace existing bass", "C/E", "sus4", "G"),
+            paletteChordCase("sharp root", "F#m", "add9", "C#"),
+            paletteChordCase("minor bass root", "C", "m7", "Em"),
+            paletteChordCase("invalid root", "x", "7", "?"),
+            paletteChordCase("empty strings", "", "", ""),
+            buildJsonObject { put("name", "offered endings"); put("call", "endings"); put("input", buildJsonObject {}); put("expect", strings(ChordPalette.endings)) }
+        )
+        val vector = file("chord-palette", "ChordPalette", "chordPalette", cases)
+        check("chord-palette", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.chordPalette"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
