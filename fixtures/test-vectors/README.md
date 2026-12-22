@@ -12,6 +12,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `book-short-name.json` | `domain/BookShortName.kt` | `src/domain/bookShortName.ts` |
 | `number-jump.json` | `domain/NumberJump.kt` | `src/domain/numberJump.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
+| `no-space-search.json` | `domain/NoSpaceSearch.kt` | `src/domain/noSpaceSearch.ts` |
 | `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
 | `search-rank.json` | `domain/SearchRank.kt` | `src/domain/searchRank.ts` |
 | `book-order.json` | `domain/BookOrder.kt` | `src/domain/bookOrder.ts` |
