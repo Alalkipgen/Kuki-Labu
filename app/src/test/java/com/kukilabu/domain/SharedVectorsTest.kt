@@ -332,6 +332,8 @@ class SharedVectorsTest {
             readingSizeCase("minimum", "14", 14, 40), readingSizeCase("maximum", "40", 14, 40),
             readingSizeCase("outside range", "41", 14, 40), readingSizeCase("trimmed and signed", " +20 ", 14, 40),
             readingSizeCase("not integer", "20.0", 14, 40), readingSizeCase("overflow", "999999999999", 14, 40),
+            readingSizeCase("Arabic-Indic digits", "١٤", 14, 40), readingSizeCase("fullwidth digits", "２１", 14, 40),
+            readingSizeCase("mixed digit scripts with sign", "+٢0", 14, 40),
         )
         val vector = file("reading-format", "ReadingFormat", "readingFormat", cases)
         check("reading-format", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.readingFormat"))))

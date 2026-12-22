@@ -144,6 +144,36 @@
         "high": 40
       },
       "expect": null
+    },
+    {
+      "name": "Arabic-Indic digits",
+      "call": "parseTextSize",
+      "input": {
+        "value": "١٤",
+        "low": 14,
+        "high": 40
+      },
+      "expect": 14
+    },
+    {
+      "name": "fullwidth digits",
+      "call": "parseTextSize",
+      "input": {
+        "value": "２１",
+        "low": 14,
+        "high": 40
+      },
+      "expect": 21
+    },
+    {
+      "name": "mixed digit scripts with sign",
+      "call": "parseTextSize",
+      "input": {
+        "value": "+٢0",
+        "low": 14,
+        "high": 40
+      },
+      "expect": 20
     }
   ]
 }
