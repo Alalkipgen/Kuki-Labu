@@ -23,7 +23,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${if (name == "repeat-marks") "repeatMarks" else name}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
@@ -109,4 +109,31 @@ class SharedVectorsTest {
         stanzaCase("group range", listOf("qux", "{zor", "vim} (3)"), "groups"),
         stanzaCase("group parts and lone close", listOf("qux", "{zor", "vim} (3)", "zut} (2)"), "groupParts"),
     )))
+    private fun jumpCase(name: String, raw: String): JsonObject = buildJsonObject {
+        val target = NumberJump.parse(raw)
+        put("name", name); put("call", "parse")
+        put("input", buildJsonObject { put("raw", raw) })
+        put("expect", target?.let {
+            buildJsonObject {
+                put("bookCode", it.bookCode?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+                put("number", it.number)
+            }
+        } ?: kotlinx.serialization.json.JsonNull)
+    }
+
+    @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
+        jumpCase("number alone", "42"),
+        jumpCase("book code and leading zeros", "  AB  0042  "),
+        jumpCase("lowercase code", "xyz 7"),
+        jumpCase("tab separation", "Q\t8"),
+        jumpCase("zero is invalid", "0000"),
+        jumpCase("missing separator", "AB42"),
+        jumpCase("five digits invalid", "12345"),
+        jumpCase("non-ascii code invalid", "É 3"),
+        jumpCase("non-ascii digits", "١٢"),
+        jumpCase("negative invalid", "-1"),
+        jumpCase("empty invalid", ""),
+        jumpCase("code too long", "ABCDEFGHIJKLM 1"),
+    )))
+
 }

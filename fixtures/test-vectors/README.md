@@ -6,6 +6,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 
 | File | Android source | Web twin |
 |---|---|---|
+| `number-jump.json` | `domain/NumberJump.kt` | `src/domain/numberJump.ts` |
 | `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
 | `repeat-marks.json` | `domain/RepeatMarks.kt` | `src/domain/repeatMarks.ts` |
 
