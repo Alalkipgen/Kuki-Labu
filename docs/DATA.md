@@ -89,6 +89,17 @@ To look inside a local pack:
 `tool/test_pack_seal.py` (CI) checks format, tampering and signatures;
 `tool/check_release_pack.py --key-env VAR` opens the pack inside an APK.
 
+## Public web edition (planned)
+The owner chose a public iPhone web edition in the separate
+`Alalkipgen/Kuki-Labu-IOS` repository (D-207). Its planned `web` channel
+uses a separate `web-1` pack key and signing key and the existing release
+filter and proofread floor. The channel is not implemented yet; it does
+not change Android's production or staging channels. A web client must
+receive its pack key, so sealing is not access control. An owner decision
+is not a written permission grant (D-175); the earlier rights warning
+remains relevant (D-37). Real hymn data and private keys stay out of both
+public source repositories.
+
 ## Hymn updates
 New and corrected hymns reach phones without a new app. Settings › Hymn
 updates — only when the reader taps it — fetches a signed manifest from
