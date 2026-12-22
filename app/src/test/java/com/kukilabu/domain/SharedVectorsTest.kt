@@ -1,6 +1,9 @@
 package com.kukilabu.domain
 
 import java.io.File
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
+import com.kukilabu.ui.theme.shapes
 import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.BookInfo
 import kotlinx.serialization.json.Json
@@ -1167,6 +1170,221 @@ class SharedVectorsTest {
             backupParse("invalid JSON", "{"),
             backupParse("bad and duplicate entries", """{"app":"kuki-labu","format":1,"favourites":[{"book":"synthetic","number":2},{"book":"synthetic","number":2},{"book":" ","number":3},{"book":"synthetic","number":0}]}"""),
         )))
+    }
+
+    // Theme tokens are generated from actual Compose values, including derived decor colors.
+    private fun hex(c: androidx.compose.ui.graphics.Color): String =
+        "#%08X".format(java.util.Locale.ROOT, c.toArgb())
+
+    private fun instanceFields(type: Class<*>) = type.declaredFields
+        .filterNot { java.lang.reflect.Modifier.isStatic(it.modifiers) || it.isSynthetic }
+        .map { it.name.replace(Regex("\\$\\d+$"), "") }.toSet()
+
+    private fun themeColors(c: androidx.compose.material3.ColorScheme) = buildJsonObject {
+        put("primary", hex(c.primary))
+        put("onPrimary", hex(c.onPrimary))
+        put("primaryContainer", hex(c.primaryContainer))
+        put("onPrimaryContainer", hex(c.onPrimaryContainer))
+        put("inversePrimary", hex(c.inversePrimary))
+        put("secondary", hex(c.secondary))
+        put("onSecondary", hex(c.onSecondary))
+        put("secondaryContainer", hex(c.secondaryContainer))
+        put("onSecondaryContainer", hex(c.onSecondaryContainer))
+        put("tertiary", hex(c.tertiary))
+        put("onTertiary", hex(c.onTertiary))
+        put("tertiaryContainer", hex(c.tertiaryContainer))
+        put("onTertiaryContainer", hex(c.onTertiaryContainer))
+        put("background", hex(c.background))
+        put("onBackground", hex(c.onBackground))
+        put("surface", hex(c.surface))
+        put("onSurface", hex(c.onSurface))
+        put("surfaceVariant", hex(c.surfaceVariant))
+        put("onSurfaceVariant", hex(c.onSurfaceVariant))
+        put("surfaceTint", hex(c.surfaceTint))
+        put("inverseSurface", hex(c.inverseSurface))
+        put("inverseOnSurface", hex(c.inverseOnSurface))
+        put("error", hex(c.error))
+        put("onError", hex(c.onError))
+        put("errorContainer", hex(c.errorContainer))
+        put("onErrorContainer", hex(c.onErrorContainer))
+        put("outline", hex(c.outline))
+        put("outlineVariant", hex(c.outlineVariant))
+        put("scrim", hex(c.scrim))
+        put("surfaceBright", hex(c.surfaceBright))
+        put("surfaceDim", hex(c.surfaceDim))
+        put("surfaceContainer", hex(c.surfaceContainer))
+        put("surfaceContainerHigh", hex(c.surfaceContainerHigh))
+        put("surfaceContainerHighest", hex(c.surfaceContainerHighest))
+        put("surfaceContainerLow", hex(c.surfaceContainerLow))
+        put("surfaceContainerLowest", hex(c.surfaceContainerLowest))
+        put("primaryFixed", hex(c.primaryFixed))
+        put("primaryFixedDim", hex(c.primaryFixedDim))
+        put("onPrimaryFixed", hex(c.onPrimaryFixed))
+        put("onPrimaryFixedVariant", hex(c.onPrimaryFixedVariant))
+        put("secondaryFixed", hex(c.secondaryFixed))
+        put("secondaryFixedDim", hex(c.secondaryFixedDim))
+        put("onSecondaryFixed", hex(c.onSecondaryFixed))
+        put("onSecondaryFixedVariant", hex(c.onSecondaryFixedVariant))
+        put("tertiaryFixed", hex(c.tertiaryFixed))
+        put("tertiaryFixedDim", hex(c.tertiaryFixedDim))
+        put("onTertiaryFixed", hex(c.onTertiaryFixed))
+        put("onTertiaryFixedVariant", hex(c.onTertiaryFixedVariant))
+    }
+
+    private fun themeDecor(d: com.kukilabu.ui.theme.DecorColors) = buildJsonObject {
+        put("sheetBg", hex(d.sheetBg))
+        put("dialogBg", hex(d.dialogBg))
+        put("dialogRim", JsonArray(d.dialogRim.map { JsonPrimitive(hex(it)) }))
+        put("specularRim", JsonArray(d.specularRim.map { JsonPrimitive(hex(it)) }))
+        put("sheen", JsonArray(d.sheen.map { JsonPrimitive(hex(it)) }))
+        put("sheenRim", JsonArray(d.sheenRim.map { JsonPrimitive(hex(it)) }))
+        put("auraGlow", hex(d.auraGlow))
+        put("collapsedHairline", hex(d.collapsedHairline))
+        put("collapsedShadow", hex(d.collapsedShadow))
+        put("meshBase", JsonArray(d.meshBase.map { JsonPrimitive(hex(it)) }))
+        put("meshOrbs", JsonArray(d.meshOrbs.map { JsonPrimitive(hex(it)) }))
+    }
+
+    private fun themeSpec(s: com.kukilabu.ui.theme.AppStyleSpec) = buildJsonObject {
+        put("style", s.style.name)
+        put("isDark", s.isDark)
+        put("colors", themeColors(s.colors))
+        put("surfaceKind", s.surfaceKind.name)
+        put("badgeKind", s.badgeKind.name)
+        put("backdropKind", s.backdropKind.name)
+        put("dockKind", s.dockKind.name)
+        put("canvasBg", hex(s.canvasBg))
+        put("cardBg", hex(s.cardBg))
+        put("cardBorder", hex(s.cardBorder))
+        put("cardBorderWidth", s.cardBorderWidth.value)
+        put("cardRadius", s.cardRadius.value)
+        put("cardElevation", s.cardElevation.value)
+        put("brutalShadow", s.brutalShadow?.let { JsonPrimitive(hex(it)) } ?: kotlinx.serialization.json.JsonNull)
+        put("heroStart", hex(s.heroStart))
+        put("heroEnd", hex(s.heroEnd))
+        put("heroBorder", hex(s.heroBorder))
+        put("heroTitle", hex(s.heroTitle))
+        put("heroSubtitle", hex(s.heroSubtitle))
+        put("heroArrowBg", hex(s.heroArrowBg))
+        put("heroArrowTint", hex(s.heroArrowTint))
+        put("heroRadius", s.heroRadius.value)
+        put("pillActiveBg", hex(s.pillActiveBg))
+        put("pillActiveText", hex(s.pillActiveText))
+        put("pillInactiveBg", hex(s.pillInactiveBg))
+        put("pillInactiveText", hex(s.pillInactiveText))
+        put("pillInactiveBorder", hex(s.pillInactiveBorder))
+        put("iconButtonBg", hex(s.iconButtonBg))
+        put("iconButtonTint", hex(s.iconButtonTint))
+        put("iconButtonBorder", hex(s.iconButtonBorder))
+        put("badgeBg", hex(s.badgeBg))
+        put("badgeText", hex(s.badgeText))
+        put("badgeBorder", s.badgeBorder?.let { JsonPrimitive(hex(it)) } ?: kotlinx.serialization.json.JsonNull)
+        put("badgeRadius", s.badgeRadius.value)
+        put("badgeMonospace", s.badgeMonospace)
+        put("navBg", hex(s.navBg))
+        put("navBorder", hex(s.navBorder))
+        put("navActiveBg", hex(s.navActiveBg))
+        put("navActiveTint", hex(s.navActiveTint))
+        put("navInactiveTint", hex(s.navInactiveTint))
+        put("chorusBg", hex(s.chorusBg))
+        put("chorusBorder", hex(s.chorusBorder))
+        put("chorusBarStart", hex(s.chorusBarStart))
+        put("chorusBarEnd", hex(s.chorusBarEnd))
+        put("heartColor", hex(s.heartColor))
+        put("accentDot", s.accentDot?.let { JsonPrimitive(hex(it)) } ?: kotlinx.serialization.json.JsonNull)
+        put("glassTint", hex(s.glassTint))
+        put("glassBlurRadius", s.glassBlurRadius.value)
+        put("controlOutline", s.controlOutline?.let { JsonPrimitive(hex(it)) } ?: kotlinx.serialization.json.JsonNull)
+        put("switchOffTrack", s.switchOffTrack?.let { JsonPrimitive(hex(it)) } ?: kotlinx.serialization.json.JsonNull)
+        put("decor", themeDecor(s.decor))
+        put("numberBadgeOverride", s.numberBadgeOverride?.name?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+    }
+
+    // Fixed shape radii are measured at density 1; CircleShape is a 50% radius.
+    private fun themeShape(shape: androidx.compose.ui.graphics.Shape) = buildJsonObject {
+        if (shape == androidx.compose.foundation.shape.CircleShape) {
+            put("kind", "rounded"); put("radiusPercent", 50)
+        } else {
+            val corner = shape as androidx.compose.foundation.shape.CornerBasedShape
+            put("kind", if (shape is androidx.compose.foundation.shape.CutCornerShape) "cut" else "rounded")
+            val size = androidx.compose.ui.geometry.Size(100f, 100f)
+            val density = androidx.compose.ui.unit.Density(1f)
+            put("topStartDp", corner.topStart.toPx(size, density)); put("topEndDp", corner.topEnd.toPx(size, density))
+            put("bottomEndDp", corner.bottomEnd.toPx(size, density)); put("bottomStartDp", corner.bottomStart.toPx(size, density))
+        }
+    }
+
+    private fun themeShapes(s: com.kukilabu.ui.theme.AppStyleSpec) = buildJsonObject {
+        val shape = s.shapes
+        put("chip", themeShape(shape.chip())); put("track", themeShape(shape.track()))
+        put("segment", themeShape(shape.segment())); put("sheetIcon", themeShape(shape.sheetIcon()))
+        put("circleButton", themeShape(shape.circleButton())); put("valuePill", themeShape(shape.valuePill()))
+        put("bookTag", themeShape(shape.bookTag())); put("fab", themeShape(shape.fab()))
+        put("searchField", themeShape(shape.searchField())); put("settingsTile", themeShape(shape.settingsTile()))
+        put("actionButton", themeShape(shape.actionButton())); put("verseBadge", themeShape(shape.verseBadge()))
+        put("dock", themeShape(shape.dock())); put("dockItem", themeShape(shape.dockItem()))
+        // Parameterized shapes are demonstrated at both inputs, not fixed palettes.
+        put("keyRound10Dp", themeShape(shape.key(10.dp))); put("keyRound20Dp", themeShape(shape.key(20.dp)))
+        put("circleButtonRadiusSize20Dp", shape.circleButtonRadius(20.dp).value)
+        put("circleButtonRadiusSize40Dp", shape.circleButtonRadius(40.dp).value)
+        put("panelSegmentRadius10Dp", buildJsonObject {
+            com.kukilabu.ui.theme.PanelPosition.entries.forEach { put(it.name, themeShape(shape.panelSegment(it, 10.dp))) }
+        })
+    }
+
+    @Test fun themeTokens() {
+        // The composable cannot be invoked without Android composition in a local JVM test.
+        // Guard its resolver body, then evaluate its non-dynamic branch using styleSpecFor.
+        val source = File(root, "app/src/main/java/com/kukilabu/ui/theme/Theme.kt").readText()
+        val resolver = source.substringAfter("fun baseStyleFor(").substringBefore("\n}\n")
+        assertEquals("baseStyleFor changed; re-evaluate the vector resolver", """uiStyle: UiStyle, choice: ThemeChoice, systemDark: Boolean = androidx.compose.foundation.isSystemInDarkTheme()): AppStyleSpec {
+    val context = LocalContext.current
+    val baseSpec = remember(uiStyle) { styleSpecFor(uiStyle) }
+    return if (choice == ThemeChoice.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val dynColors = if (systemDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        baseSpec.withDynamicColors(dynColors, systemDark)
+    } else {
+        baseSpec
+    }""", resolver)
+        val styles = com.kukilabu.data.prefs.UiStyle.entries
+        val choices = com.kukilabu.data.prefs.ThemeChoice.entries.filter { it.name != "DYNAMIC" }
+        assertEquals(20, styles.size)
+        assertEquals(8, choices.size)
+        assertEquals(setOf("SYSTEM", "LIGHT", "DARK", "SEPIA", "MIDNIGHT_INDIGO", "FOREST_SAGE", "WARM_SUNSET", "LOFI_LAVENDER", "DYNAMIC"), com.kukilabu.data.prefs.ThemeChoice.entries.map { it.name }.toSet())
+        val tokens = styles.associate { style ->
+            val spec = com.kukilabu.ui.theme.styleSpecFor(style)
+            style.name to buildJsonObject { put("spec", themeSpec(spec)); put("shapes", themeShapes(spec)) }
+        }
+        val firstSpec = tokens.values.first()["spec"] as JsonObject
+        // Ensure new model properties cannot silently go missing from this export.
+        assertEquals(instanceFields(com.kukilabu.ui.theme.AppStyleSpec::class.java), firstSpec.keys)
+        assertEquals(instanceFields(com.kukilabu.ui.theme.DecorColors::class.java), (firstSpec["decor"] as JsonObject).keys)
+        val schemeColorFields = androidx.compose.material3.ColorScheme::class.java.declaredFields
+            .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) && it.type == java.lang.Long.TYPE }
+            .map { it.name }.toSet()
+        assertEquals(schemeColorFields, (firstSpec["colors"] as JsonObject).keys)
+        val cases = styles.flatMap { style -> choices.flatMap { choice -> listOf(false, true).map { dark ->
+            buildJsonObject {
+                put("style", style.name); put("theme", choice.name); put("systemDark", dark)
+                put("tokensRef", style.name)
+            }
+        } } }
+        assertEquals(320, cases.size)
+        val vector = buildJsonObject {
+            put("schema", 1); put("name", "theme-tokens")
+            put("sources", JsonArray(listOf("Theme.kt", "UiStyleSpec.kt", "DecorColors.kt", "StyleShapes.kt").map { JsonPrimitive("app/src/main/java/com/kukilabu/ui/theme/$it") }))
+            put("generator", "SharedVectorsTest.themeTokens")
+            put("colorFormat", "#AARRGGBB"); put("dimensionUnit", "dp")
+            put("resolution", "For every non-dynamic theme and either system mode, baseStyleFor returns styleSpecFor(style); token references index styles by name.")
+            put("dynamic", buildJsonObject {
+                put("theme", "DYNAMIC"); put("kind", "runtime-device-dependent")
+                put("android12Plus", "Derived from device wallpaper and system light/dark mode; no fixed palette.")
+                put("preAndroid12", "Falls back to the selected base style.")
+                put("ios", "Unavailable; drawn as SYSTEM.")
+            })
+            put("styles", JsonObject(tokens)); put("cases", JsonArray(cases))
+        }
+        check("theme-tokens", vector)
     }
 
 }

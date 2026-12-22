@@ -6,6 +6,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 
 | File | Android source | Web twin |
 |---|---|---|
+| `theme-tokens.json` | `ui/theme/Theme.kt`, `UiStyleSpec.kt`, `DecorColors.kt`, `StyleShapes.kt` | iOS theme tokens |
 | `daily-hymn.json` | `domain/DailyHymn.kt` | `src/domain/dailyHymn.ts` |
 | `backup.json` | `domain/Backup.kt` | `src/domain/backup.ts` |
 | `snippet.json` | `domain/Snippet.kt` | `src/domain/snippet.ts` |
@@ -45,3 +46,20 @@ CI checks the committed bytes by default. After changing a covered behaviour, re
 
 Review the diff, run the tests in normal check mode, and name the affected files in the PR as
 `iOS follow-up: <vector files>`. Update these vectors in the same PR as the domain change.
+
+## Theme tokens
+
+`theme-tokens.json` contains complete `AppStyleSpec`, Material `ColorScheme`, and
+`DecorColors` values and fixed `StyleShapes` for each of the 20 base styles. Colors use `#AARRGGBB`;
+`Dp` dimensions (including radii and border width) are in dp. Nullable tokens
+remain null. Each of the 20 × 8 non-dynamic choices is represented for both
+system modes (320 cases); `tokensRef` points to the matching entry in `styles`.
+Android's current `baseStyleFor` ignores the non-dynamic choice and system mode
+and returns that style's base spec. The test guards this resolver and checks
+every exported field against the Kotlin implementation. It exports base tokens,
+not user variant overrides. Parameterized key, circle and panel shapes have
+sample inputs, rather than a claim to list every possible input.
+
+`DYNAMIC` has no fixed palette: Android 12+ derives it from device wallpaper
+and light/dark mode; older Android versions use the selected base style. On iOS,
+DYNAMIC is unavailable and is drawn as SYSTEM.
