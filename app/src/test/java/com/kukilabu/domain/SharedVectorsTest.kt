@@ -416,6 +416,40 @@ class SharedVectorsTest {
         }))
     }
 
+    private fun suggestCase(name: String, query: String, words: List<String>, variants: Map<String, String> = emptyMap()) = buildJsonObject {
+        put("name", name); put("call", "suggest")
+        put("input", buildJsonObject { put("query", query); put("vocabulary", strings(words)); put("variants", obj(variants)) })
+        put("expect", DidYouMean.suggest(query, words.toSet(), variants)?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+    }
+    private fun distanceCase(name: String, a: String, b: String) = buildJsonObject {
+        put("name", name); put("call", "editDistance")
+        put("input", buildJsonObject { put("a", a); put("b", b) }); put("expect", DidYouMean.editDistance(a, b))
+    }
+    @Test fun didYouMean() {
+        val cases = listOf(
+            suggestCase("empty vocabulary", "quxx", emptyList()),
+            suggestCase("empty query", " ", listOf("quux")),
+            suggestCase("exact word", "quux", listOf("quux")),
+            suggestCase("short word is untouched", "qux", listOf("quux")),
+            suggestCase("single edit", "quxx", listOf("quux")),
+            suggestCase("two edits", "quxx", listOf("quuz")),
+            suggestCase("more than two edits", "zzzz", listOf("quux")),
+            suggestCase("ties retain vocabulary order", "quxx", listOf("quux", "quzx")),
+            suggestCase("closest candidate wins", "quxx", listOf("quuz", "quux")),
+            suggestCase("multiple tokens", "QUXX ZORR", listOf("quux", "zorr", "zorro")),
+            suggestCase("normalization variant", "QAXX", listOf("quux"), mapOf("a" to "u")),
+            distanceCase("equal", "quux", "quux"),
+            distanceCase("empty first", "", "qux"),
+            distanceCase("empty second", "zor", ""),
+            distanceCase("substitution", "quux", "quxx"),
+            distanceCase("insertion", "qux", "quux"),
+            distanceCase("transposition costs two", "ab", "ba"),
+            distanceCase("UTF-16 code units", "😀", ""),
+        )
+        val vector = file("did-you-mean", "DidYouMean", "didYouMean", cases)
+        check("did-you-mean", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.didYouMean"))))
+    }
+
     @Test fun searchRank() = check("search-rank", file("search-rank", "SearchRank", "searchRank", listOf(
         rankTextCase("loosen unique trigram tokens", "looseningTokens", "", "qux ab zor qux", ""),
         rankTextCase("writer suffix removed", "lyricText", "qux zor writer", "", "writer"),
