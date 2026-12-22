@@ -18,6 +18,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `title-case.json` | `domain/TitleCase.kt` | `src/domain/titleCase.ts` |
 | `search-rank.json` | `domain/SearchRank.kt` | `src/domain/searchRank.ts` |
 | `book-order.json` | `domain/BookOrder.kt` | `src/domain/bookOrder.ts` |
+| `did-you-mean.json` | `domain/DidYouMean.kt` | `src/domain/didYouMean.ts` |
 | `repeat-marks.json` | `domain/RepeatMarks.kt` | `src/domain/repeatMarks.ts` |
 
 CI checks the committed bytes by default. After changing a covered behaviour, regenerate:
