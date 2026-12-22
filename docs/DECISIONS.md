@@ -1106,3 +1106,15 @@ text of any entry is in git history.
   reads a song with language, as a kept hymn update may hold one, and
   `publish_pack.py` still asks apps before 1.0.3 to update. Amends D-198.
   Test: `tool/test_repeat_rule.py` (validator cases on fixture copies).
+- **D-207 (2026-12-22)** Public web edition: the owner chose to publish a
+  separate iPhone Home Screen web app in `Alalkipgen/Kuki-Labu-IOS`, with
+  `kuki-labu.pages.dev` as its intended permanent origin. This supersedes
+  D-37's discontinuation for this new web edition, not its warning: free
+  distribution is not a written grant. The existing per-book release rule
+  and proofread floor still apply, and an owner decision is not described
+  as publisher permission (D-175). The Android app and update channels are
+  unchanged. A planned separate `web` channel uses `web-1`, its own pack
+  and signing keys, owner-approved publishing, and Android's existing data
+  tools; it is not implemented by this decision. A public web client can
+  obtain its pack key, so sealing is not access control. No hymn text or
+  private key belongs in either public source repository.
