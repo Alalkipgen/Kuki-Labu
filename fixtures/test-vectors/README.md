@@ -6,6 +6,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 
 | File | Android source | Web twin |
 |---|---|---|
+| `card-layout.json` | `ui/share/LyricCardLayout.kt`, `LyricCardRenderer.kt` | iOS share-card layout |
 | `theme-tokens.json` | `ui/theme/Theme.kt`, `UiStyleSpec.kt`, `DecorColors.kt`, `StyleShapes.kt` | iOS theme tokens |
 | `daily-hymn.json` | `domain/DailyHymn.kt` | `src/domain/dailyHymn.ts` |
 | `backup.json` | `domain/Backup.kt` | `src/domain/backup.ts` |
@@ -63,3 +64,15 @@ sample inputs, rather than a claim to list every possible input.
 `DYNAMIC` has no fixed palette: Android 12+ derives it from device wallpaper
 and light/dark mode; older Android versions use the selected base style. On iOS,
 DYNAMIC is unavailable and is drawn as SYSTEM.
+
+## Share-card layout
+
+`card-layout.json` exports pure-Kotlin layout constants, aspect sizes and metrics,
+card-style colors, repeat-mark processing, badge sizing, subtitle and stored-choice
+behavior, and lyric-size fitting with explicitly supplied synthetic predicates. Badge
+indices are UTF-16 offsets with exclusive ends. All fixture text is synthetic.
+
+Android `StaticLayout`/`TextPaint` line breaks and font metrics are platform-measured
+and intentionally excluded. The fit cases test the selection algorithm under supplied
+predicates; they do not predict actual rendered line breaks, block heights, or chosen
+lyric sizes on a device.

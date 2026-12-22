@@ -1,0 +1,861 @@
+{
+  "schema": 1,
+  "name": "card-layout",
+  "generator": "SharedVectorsTest.cardLayout",
+  "sources": [
+    "app/src/main/java/com/kukilabu/ui/share/LyricCardLayout.kt",
+    "app/src/main/java/com/kukilabu/ui/share/LyricCardRenderer.kt"
+  ],
+  "scope": "Pure Kotlin constants, choices, metrics, badge sizing, repeat processing, subtitles, and fitting with explicitly supplied predicates.",
+  "excluded": "Android StaticLayout/TextPaint line breaks and font metrics are platform-measured and intentionally excluded; fit predicates do not represent actual rendered cards.",
+  "badgeRangeUnit": "UTF-16 code units; start inclusive, endExclusive exclusive",
+  "colors": "#AARRGGBB",
+  "units": {
+    "dimensions": "pixels on the 1080-wide card",
+    "lineHeights": "TITLE_LINE_HEIGHT and LYRIC_LINE_HEIGHT are multipliers",
+    "repeatBadge": "REPEAT_BADGE_WIDTH, REPEAT_BADGE_HEIGHT and REPEAT_BADGE_TEXT are multiples of lyric size",
+    "wordmarkAlpha": "WORDMARK_ALPHA is a unitless opacity",
+    "titleMaxLines": "TITLE_MAX_LINES is a line count"
+  },
+  "constants": {
+    "ACCENT_BAR": 9.0,
+    "BADGE": 132.0,
+    "BADGE_GAP": 36.0,
+    "BADGE_RADIUS": 32.0,
+    "BODY_BOTTOM_GAP": 56.0,
+    "BODY_TOP_GAP": 64.0,
+    "DIVIDER": 3.0,
+    "FOOTER_TOP": 50.0,
+    "GROUP_BAR": 6.0,
+    "GROUP_BAR_GAP": 18.0,
+    "LYRIC_INDENT": 52.0,
+    "LYRIC_LINE_HEIGHT": 1.24,
+    "LYRIC_MIN_PX": 34,
+    "LYRIC_STEP_PX": 2,
+    "PILL_HEIGHT": 88.0,
+    "PILL_TEXT_PX": 36.0,
+    "REPEAT_BADGE_HEIGHT": 1.0,
+    "REPEAT_BADGE_TEXT": 0.75,
+    "REPEAT_BADGE_WIDTH": 1.45,
+    "SIDE_PAD": 96.0,
+    "SUBTITLE_GAP": 16.0,
+    "SUBTITLE_PX": 30.0,
+    "TITLE_LINE_HEIGHT": 1.16,
+    "TITLE_MAX_LINES": 2,
+    "TITLE_PX": 54.0,
+    "WORDMARK_ALPHA": 0.55,
+    "WORDMARK_PX": 28.0
+  },
+  "aspects": [
+    {
+      "name": "STORY",
+      "width": 1080,
+      "height": 1920,
+      "shortLabel": "9:16",
+      "metrics": {
+        "padTop": 230.0,
+        "padBottom": 190.0,
+        "startLyricPx": 76
+      }
+    },
+    {
+      "name": "SQUARE",
+      "width": 1080,
+      "height": 1080,
+      "shortLabel": "1:1",
+      "metrics": {
+        "padTop": 96.0,
+        "padBottom": 88.0,
+        "startLyricPx": 58
+      }
+    },
+    {
+      "name": "PORTRAIT",
+      "width": 1080,
+      "height": 1350,
+      "shortLabel": "4:5",
+      "metrics": {
+        "padTop": 130.0,
+        "padBottom": 110.0,
+        "startLyricPx": 66
+      }
+    }
+  ],
+  "styles": [
+    {
+      "name": "SPOTIFY_OCEAN",
+      "nameResource": "lyric_card_colour_ocean",
+      "startColor": "#FF1B5682",
+      "endColor": "#FF0C2D48",
+      "textColor": "#FFFFFFFF",
+      "accentColor": "#FF7DD3FC",
+      "glowColor": "#4438BDF8"
+    },
+    {
+      "name": "MIDNIGHT",
+      "nameResource": "lyric_card_colour_midnight",
+      "startColor": "#FF1E1B4B",
+      "endColor": "#FF0F172A",
+      "textColor": "#FFF8FAFC",
+      "accentColor": "#FFA5B4FC",
+      "glowColor": "#446366F1"
+    },
+    {
+      "name": "FOREST",
+      "nameResource": "lyric_card_colour_emerald",
+      "startColor": "#FF065F46",
+      "endColor": "#FF0B221B",
+      "textColor": "#FFECFDF5",
+      "accentColor": "#FF34D399",
+      "glowColor": "#4410B981"
+    },
+    {
+      "name": "SUNSET",
+      "nameResource": "lyric_card_colour_sunset",
+      "startColor": "#FF9A3412",
+      "endColor": "#FFEA580C",
+      "textColor": "#FFFFF7ED",
+      "accentColor": "#FFFDE68A",
+      "glowColor": "#44FB923C"
+    },
+    {
+      "name": "SAKURA_ROSE",
+      "nameResource": "lyric_card_colour_rose",
+      "startColor": "#FF9D174D",
+      "endColor": "#FF4C0519",
+      "textColor": "#FFFFF1F2",
+      "accentColor": "#FFFBCFE8",
+      "glowColor": "#44F472B6"
+    },
+    {
+      "name": "ROYAL_GOLD",
+      "nameResource": "lyric_card_colour_velvet",
+      "startColor": "#FF3B1D5A",
+      "endColor": "#FF160B24",
+      "textColor": "#FFFEFCE8",
+      "accentColor": "#FFFACC15",
+      "glowColor": "#44EAB308"
+    },
+    {
+      "name": "PAPER",
+      "nameResource": "lyric_card_colour_parchment",
+      "startColor": "#FFFAF6EE",
+      "endColor": "#FFEFE6D5",
+      "textColor": "#FF1F1A14",
+      "accentColor": "#FF9A3412",
+      "glowColor": "#33D97706"
+    },
+    {
+      "name": "OBSIDIAN_NEON",
+      "nameResource": "lyric_card_colour_neon",
+      "startColor": "#FF090D16",
+      "endColor": "#FF111827",
+      "textColor": "#FFF8FAFC",
+      "accentColor": "#FF22D3EE",
+      "glowColor": "#4422D3EE"
+    }
+  ],
+  "cases": [
+    {
+      "name": "empty input",
+      "call": "cardLines",
+      "input": {
+        "lines": [],
+        "badgeFormat": "×{n}"
+      },
+      "expect": []
+    },
+    {
+      "name": "plain and blank",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "qux zor",
+          "",
+          " "
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux zor",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": "",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": " ",
+          "group": "NONE",
+          "badges": []
+        }
+      ]
+    },
+    {
+      "name": "two repeats and punctuation",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "qux (3), zor (2)."
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux ×3, zor ×2.",
+          "group": "NONE",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 6
+            },
+            {
+              "start": 12,
+              "endExclusive": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three-line group",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "{qux",
+          "zor (3)",
+          "vim} (2)"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux",
+          "group": "START",
+          "badges": []
+        },
+        {
+          "text": "zor ×3",
+          "group": "MIDDLE",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 6
+            }
+          ]
+        },
+        {
+          "text": "vim ×2",
+          "group": "END",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "single-line group",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "{qux} (9)"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux ×9",
+          "group": "ALONE",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unmatched group end",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "qux} (2)"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux ×2",
+          "group": "ALONE",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unmatched group start",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "{qux",
+          "zor"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": "zor",
+          "group": "NONE",
+          "badges": []
+        }
+      ]
+    },
+    {
+      "name": "adjacent groups and alternate labels",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "{qux} (2)",
+          "{zor",
+          "vim} (3)"
+        ],
+        "badgeFormat": "repeat-{n}"
+      },
+      "expect": [
+        {
+          "text": "qux repeat-2",
+          "group": "ALONE",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 12
+            }
+          ]
+        },
+        {
+          "text": "zor",
+          "group": "START",
+          "badges": []
+        },
+        {
+          "text": "vim repeat-3",
+          "group": "END",
+          "badges": [
+            {
+              "start": 4,
+              "endExclusive": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid markers remain text",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "qux (1)",
+          "zor (10)",
+          "{ vim",
+          "vim} (0)"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "qux (1)",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": "zor (10)",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": "{ vim",
+          "group": "NONE",
+          "badges": []
+        },
+        {
+          "text": "vim} (0)",
+          "group": "NONE",
+          "badges": []
+        }
+      ]
+    },
+    {
+      "name": "unicode offsets",
+      "call": "cardLines",
+      "input": {
+        "lines": [
+          "é😀 qux (2) zor (3)"
+        ],
+        "badgeFormat": "×{n}"
+      },
+      "expect": [
+        {
+          "text": "é😀 qux ×2 zor ×3",
+          "group": "NONE",
+          "badges": [
+            {
+              "start": 8,
+              "endExclusive": 10
+            },
+            {
+              "start": 15,
+              "endExclusive": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "story accepts start",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 76,
+        "predicate": {
+          "type": "always"
+        }
+      },
+      "expect": {
+        "px": 76,
+        "testedPx": [
+          76
+        ]
+      }
+    },
+    {
+      "name": "portrait threshold",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 66,
+        "predicate": {
+          "type": "atMost",
+          "value": 60
+        }
+      },
+      "expect": {
+        "px": 60,
+        "testedPx": [
+          66,
+          64,
+          62,
+          60
+        ]
+      }
+    },
+    {
+      "name": "square threshold between steps",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 58,
+        "predicate": {
+          "type": "atMost",
+          "value": 53
+        }
+      },
+      "expect": {
+        "px": 52,
+        "testedPx": [
+          58,
+          56,
+          54,
+          52
+        ]
+      }
+    },
+    {
+      "name": "none fits",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 76,
+        "predicate": {
+          "type": "never"
+        }
+      },
+      "expect": {
+        "px": 34,
+        "testedPx": [
+          76,
+          74,
+          72,
+          70,
+          68,
+          66,
+          64,
+          62,
+          60,
+          58,
+          56,
+          54,
+          52,
+          50,
+          48,
+          46,
+          44,
+          42,
+          40,
+          38,
+          36
+        ]
+      }
+    },
+    {
+      "name": "minimum does not call predicate",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 34,
+        "predicate": {
+          "type": "always"
+        }
+      },
+      "expect": {
+        "px": 34,
+        "testedPx": []
+      }
+    },
+    {
+      "name": "below minimum is clamped",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 30,
+        "predicate": {
+          "type": "never"
+        }
+      },
+      "expect": {
+        "px": 34,
+        "testedPx": []
+      }
+    },
+    {
+      "name": "odd start sequence",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 61,
+        "predicate": {
+          "type": "atMost",
+          "value": 54
+        }
+      },
+      "expect": {
+        "px": 53,
+        "testedPx": [
+          61,
+          59,
+          57,
+          55,
+          53
+        ]
+      }
+    },
+    {
+      "name": "explicit accepted sizes",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 66,
+        "predicate": {
+          "type": "oneOf",
+          "sizes": [
+            62,
+            40
+          ]
+        }
+      },
+      "expect": {
+        "px": 62,
+        "testedPx": [
+          66,
+          64,
+          62
+        ]
+      }
+    },
+    {
+      "name": "non-monotonic accepted sizes",
+      "call": "fitLyricPx",
+      "input": {
+        "startPx": 58,
+        "predicate": {
+          "type": "oneOf",
+          "sizes": [
+            50,
+            54
+          ]
+        }
+      },
+      "expect": {
+        "px": 54,
+        "testedPx": [
+          58,
+          56,
+          54
+        ]
+      }
+    },
+    {
+      "name": "badge: ",
+      "call": "badgeTextPx",
+      "input": {
+        "label": ""
+      },
+      "expect": 50.0
+    },
+    {
+      "name": "badge: #2",
+      "call": "badgeTextPx",
+      "input": {
+        "label": "#2"
+      },
+      "expect": 50.0
+    },
+    {
+      "name": "badge: #99",
+      "call": "badgeTextPx",
+      "input": {
+        "label": "#99"
+      },
+      "expect": 50.0
+    },
+    {
+      "name": "badge: #247",
+      "call": "badgeTextPx",
+      "input": {
+        "label": "#247"
+      },
+      "expect": 42.0
+    },
+    {
+      "name": "badge: #1000",
+      "call": "badgeTextPx",
+      "input": {
+        "label": "#1000"
+      },
+      "expect": 42.0
+    },
+    {
+      "name": "both parts",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": "qux",
+        "sectionLabel": "zor 1"
+      },
+      "expect": "QUX · ZOR 1"
+    },
+    {
+      "name": "null book",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": null,
+        "sectionLabel": "zor"
+      },
+      "expect": "ZOR"
+    },
+    {
+      "name": "blank book",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": " ",
+        "sectionLabel": "zor"
+      },
+      "expect": "ZOR"
+    },
+    {
+      "name": "blank section",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": "qux",
+        "sectionLabel": " "
+      },
+      "expect": "QUX"
+    },
+    {
+      "name": "both blank",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": "",
+        "sectionLabel": ""
+      },
+      "expect": ""
+    },
+    {
+      "name": "unicode casing",
+      "call": "subtitle",
+      "input": {
+        "bookTitle": "écho",
+        "sectionLabel": "qux"
+      },
+      "expect": "ÉCHO · QUX"
+    },
+    {
+      "name": "storedStyle: SPOTIFY_OCEAN",
+      "call": "storedStyle",
+      "input": {
+        "name": "SPOTIFY_OCEAN"
+      },
+      "expect": "SPOTIFY_OCEAN"
+    },
+    {
+      "name": "storedStyle: MIDNIGHT",
+      "call": "storedStyle",
+      "input": {
+        "name": "MIDNIGHT"
+      },
+      "expect": "MIDNIGHT"
+    },
+    {
+      "name": "storedStyle: FOREST",
+      "call": "storedStyle",
+      "input": {
+        "name": "FOREST"
+      },
+      "expect": "FOREST"
+    },
+    {
+      "name": "storedStyle: SUNSET",
+      "call": "storedStyle",
+      "input": {
+        "name": "SUNSET"
+      },
+      "expect": "SUNSET"
+    },
+    {
+      "name": "storedStyle: SAKURA_ROSE",
+      "call": "storedStyle",
+      "input": {
+        "name": "SAKURA_ROSE"
+      },
+      "expect": "SAKURA_ROSE"
+    },
+    {
+      "name": "storedStyle: ROYAL_GOLD",
+      "call": "storedStyle",
+      "input": {
+        "name": "ROYAL_GOLD"
+      },
+      "expect": "ROYAL_GOLD"
+    },
+    {
+      "name": "storedStyle: PAPER",
+      "call": "storedStyle",
+      "input": {
+        "name": "PAPER"
+      },
+      "expect": "PAPER"
+    },
+    {
+      "name": "storedStyle: OBSIDIAN_NEON",
+      "call": "storedStyle",
+      "input": {
+        "name": "OBSIDIAN_NEON"
+      },
+      "expect": "OBSIDIAN_NEON"
+    },
+    {
+      "name": "storedStyle: null",
+      "call": "storedStyle",
+      "input": {
+        "name": null
+      },
+      "expect": "SPOTIFY_OCEAN"
+    },
+    {
+      "name": "storedStyle: ",
+      "call": "storedStyle",
+      "input": {
+        "name": ""
+      },
+      "expect": "SPOTIFY_OCEAN"
+    },
+    {
+      "name": "storedStyle: paper",
+      "call": "storedStyle",
+      "input": {
+        "name": "paper"
+      },
+      "expect": "SPOTIFY_OCEAN"
+    },
+    {
+      "name": "storedStyle: UNKNOWN",
+      "call": "storedStyle",
+      "input": {
+        "name": "UNKNOWN"
+      },
+      "expect": "SPOTIFY_OCEAN"
+    },
+    {
+      "name": "storedAspect: STORY",
+      "call": "storedAspect",
+      "input": {
+        "name": "STORY"
+      },
+      "expect": "STORY"
+    },
+    {
+      "name": "storedAspect: SQUARE",
+      "call": "storedAspect",
+      "input": {
+        "name": "SQUARE"
+      },
+      "expect": "SQUARE"
+    },
+    {
+      "name": "storedAspect: PORTRAIT",
+      "call": "storedAspect",
+      "input": {
+        "name": "PORTRAIT"
+      },
+      "expect": "PORTRAIT"
+    },
+    {
+      "name": "storedAspect: null",
+      "call": "storedAspect",
+      "input": {
+        "name": null
+      },
+      "expect": "PORTRAIT"
+    },
+    {
+      "name": "storedAspect: ",
+      "call": "storedAspect",
+      "input": {
+        "name": ""
+      },
+      "expect": "PORTRAIT"
+    },
+    {
+      "name": "storedAspect: story",
+      "call": "storedAspect",
+      "input": {
+        "name": "story"
+      },
+      "expect": "PORTRAIT"
+    },
+    {
+      "name": "storedAspect: UNKNOWN",
+      "call": "storedAspect",
+      "input": {
+        "name": "UNKNOWN"
+      },
+      "expect": "PORTRAIT"
+    }
+  ]
+}
