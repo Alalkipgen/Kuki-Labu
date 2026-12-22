@@ -226,6 +226,10 @@ on the About screen.
 
 ## 8. Tests and CI
 
+Shared test vectors (D-208) check the Kotlin behaviour used by the separate
+iPhone web app. `SharedVectorsTest` compares generated JSON to committed
+synthetic vectors; `fixtures/test-vectors/README.md` gives the update command.
+
 A gate is listed here only if tests back it; a green run never counts
 for a layer with no tests in it.
 

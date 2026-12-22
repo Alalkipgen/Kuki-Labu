@@ -1,0 +1,19 @@
+# Shared test vectors
+
+These synthetic cases let the separate iPhone web app check Android domain behaviour (D-208).
+No hymn text, title, real corpus data, pack key or secret belongs here. Cases are inputs in
+`SharedVectorsTest`; expected outputs are computed by the actual Kotlin implementation.
+
+| File | Android source | Web twin |
+|---|---|---|
+| `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
+| `repeat-marks.json` | `domain/RepeatMarks.kt` | `src/domain/repeatMarks.ts` |
+
+CI checks the committed bytes by default. After changing a covered behaviour, regenerate:
+
+```sh
+./gradlew :app:testDebugUnitTest -PupdateVectors=true --tests '*SharedVectorsTest*'
+```
+
+Review the diff, run the tests in normal check mode, and name the affected files in the PR as
+`iOS follow-up: <vector files>`. Update these vectors in the same PR as the domain change.

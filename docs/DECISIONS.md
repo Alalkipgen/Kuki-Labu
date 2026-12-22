@@ -1118,3 +1118,10 @@ text of any entry is in git history.
   tools; it is not implemented by this decision. A public web client can
   obtain its pack key, so sealing is not access control. No hymn text or
   private key belongs in either public source repository.
+- **D-208 (2026-12-22)** Shared test vectors: Android is the source of
+  truth for the iPhone web app's domain behaviour. `SharedVectorsTest`
+  computes synthetic cases with the Kotlin code; CI compares its JSON
+  output with `fixtures/test-vectors/`. An explicit Gradle property
+  regenerates them. A covered behaviour change updates its vector in the
+  same PR and names the iOS follow-up. No hymn text or private data belongs
+  in a vector. The first files cover normalization and repeat marks.

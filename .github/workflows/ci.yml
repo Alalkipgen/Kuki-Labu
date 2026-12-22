@@ -31,6 +31,7 @@ jobs:
       - name: Fixture corpus (generated, valid)
         run: |
           python3 tool/make_fixture.py --check
+          python3 tool/test_make_fixture.py
           python3 tool/validate_data.py
       # The app pack is generated per variant under app/build/ (see docs/DECISIONS.md), so
       # there is no committed copy to keep fresh. Instead, prove the release
