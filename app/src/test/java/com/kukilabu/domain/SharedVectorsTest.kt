@@ -1,6 +1,7 @@
 package com.kukilabu.domain
 
 import java.io.File
+import com.kukilabu.domain.model.EntryKey
 import com.kukilabu.domain.model.BookInfo
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -73,6 +74,40 @@ class SharedVectorsTest {
             put("expect", actual)
         }
     }
+
+    private fun setlistParse(name: String, raw: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", "parse")
+        put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (val result = SetlistShare.parse(raw)) {
+            is SetlistShare.Decoded.Ok -> buildJsonObject {
+                put("kind", "ok"); put("name", result.name)
+                put("keys", JsonArray(result.keys.map { buildJsonObject { put("bookId", it.bookId); put("number", it.number) } }))
+            }
+            SetlistShare.Decoded.NotASetlist -> buildJsonObject { put("kind", "notASetlist") }
+            SetlistShare.Decoded.TooLarge -> buildJsonObject { put("kind", "tooLarge") }
+        })
+    }
+
+    @Test fun setlistShare() {
+        val keys = listOf(EntryKey("synthetic", 3), EntryKey("other", 7))
+        val encoded = SetlistShare.encode("Qux", keys)
+        val encodeCase = buildJsonObject {
+            put("name", "encode entries"); put("call", "encode")
+            put("input", buildJsonObject { put("name", "Qux"); put("keys", JsonArray(keys.map { buildJsonObject { put("bookId", it.bookId); put("number", it.number) } })) })
+            put("expect", encoded)
+        }
+        val vector = file("setlist-share", "SetlistShare", "setlistShare", listOf(
+            encodeCase,
+            setlistParse("round trip", encoded),
+            setlistParse("trim and deduplicate", """{"name":"  Qux  ","entries":[{"book":" synthetic ","number":3},{"book":"synthetic","number":3},{"book":" ","number":4},{"book":"synthetic","number":0}]}"""),
+            setlistParse("unknown fields", """{"name":"Zor","extra":1,"entries":[]}"""),
+            setlistParse("blank name", """{"name":"  ","entries":[]}"""),
+            setlistParse("missing entries", """{"name":"Qux"}"""),
+            setlistParse("invalid JSON", "{"),
+        ))
+        check("setlist-share", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.setlistShare"))))
+    }
+
 
     @Test fun normalize() = check("normalize", file("normalize", "Normalize", "normalize", listOf(
         norm("case and punctuation", "  QUX! ZOR, 42  "),
