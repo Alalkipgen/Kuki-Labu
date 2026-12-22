@@ -309,6 +309,71 @@ class SharedVectorsTest {
         } ?: kotlinx.serialization.json.JsonNull)
     }
 
+    private fun autoInt(name: String, call: String, value: Int) = buildJsonObject {
+        put("name", name); put("call", call); put("input", buildJsonObject { put("value", value) })
+        when (call) {
+            "clampDurationSec" -> put("expect", AutoScrollMath.clampDurationSec(value))
+            "clampDelaySec" -> put("expect", AutoScrollMath.clampDelaySec(value))
+            "snapDurationSec" -> put("expect", AutoScrollMath.snapDurationSec(value))
+            "formatDuration" -> put("expect", AutoScrollMath.formatDuration(value))
+            else -> error("Unknown call")
+        }
+    }
+    private fun autoSpeed(name: String, pixels: Float, duration: Int, speed: Float) = buildJsonObject {
+        put("name", name); put("call", "pixelsPerSecond")
+        put("input", buildJsonObject { put("pixels", pixels); put("duration", duration); put("speed", speed) })
+        put("expect", AutoScrollMath.pixelsPerSecond(pixels, duration, speed))
+    }
+    private fun autoRemaining(name: String, duration: Int, progress: Float) = buildJsonObject {
+        put("name", name); put("call", "remainingSec")
+        put("input", buildJsonObject { put("duration", duration); put("progress", progress) })
+        put("expect", AutoScrollMath.remainingSec(duration, progress))
+    }
+    private fun autoReduced(name: String, owed: Float, jump: Float) = buildJsonObject {
+        put("name", name); put("call", "reducedMotionJump")
+        put("input", buildJsonObject { put("owed", owed); put("jump", jump) })
+        put("expect", AutoScrollMath.reducedMotionJump(owed, jump))
+    }
+    private fun autoHold(name: String, viewport: Float, speed: Float) = buildJsonObject {
+        put("name", name); put("call", "setlistAdvanceHoldSec")
+        put("input", buildJsonObject { put("viewport", viewport); put("speed", speed) })
+        put("expect", AutoScrollMath.setlistAdvanceHoldSec(viewport, speed))
+    }
+    @Test fun autoScrollMath() {
+        val parsed = listOf(" alpha:1=45 ", "invalid", "beta:1=999", "alpha:1=61", "z:2=nope").joinToString("\n")
+        val map = AutoScrollMath.parsePerSongDurations(parsed)
+        val parsedCase = buildJsonObject {
+            put("name", "parse durations and replace duplicate without reordering"); put("call", "parsePerSongDurations")
+            put("input", buildJsonObject { put("raw", parsed) }); put("expect", JsonObject(map.mapValues { JsonPrimitive(it.value) }))
+        }
+        val serializeCase = buildJsonObject {
+            put("name", "serialize and clamp durations"); put("call", "serializePerSongDurations")
+            put("input", buildJsonObject { put("values", JsonObject(mapOf("alpha:1" to JsonPrimitive(20), "beta:1" to JsonPrimitive(700)))) })
+            put("expect", AutoScrollMath.serializePerSongDurations(linkedMapOf("alpha:1" to 20, "beta:1" to 700)))
+        }
+        val keyCase = buildJsonObject {
+            put("name", "book and number form key"); put("call", "songKey")
+            put("input", buildJsonObject { put("book", "alpha"); put("number", 21) }); put("expect", AutoScrollMath.songKey("alpha", 21))
+        }
+        val cases = listOf(
+            autoInt("duration below minimum", "clampDurationSec", 1), autoInt("duration above maximum", "clampDurationSec", 601),
+            autoInt("duration in range", "clampDurationSec", 150), autoInt("delay below minimum", "clampDelaySec", -1),
+            autoInt("delay above maximum", "clampDelaySec", 31), autoInt("snap down", "snapDurationSec", 154),
+            autoInt("snap half up", "snapDurationSec", 155), autoInt("snap clamps", "snapDurationSec", 0),
+            autoInt("negative format", "formatDuration", -1), autoInt("minute zero padding", "formatDuration", 65),
+            autoSpeed("normal speed", 1500f, 150, 1f), autoSpeed("zero scroll", 0f, 150, 1f),
+            autoSpeed("clamped speed and duration", 150f, 10, 3f),
+            autoRemaining("remaining at start", 150, 0f), autoRemaining("remaining rounds up", 150, 0.25f),
+            autoRemaining("remaining at end", 150, 1f), autoRemaining("remaining past end", 150, 2f),
+            autoReduced("hold before threshold", 2f, 3f), autoReduced("jump at threshold", 3f, 3f),
+            autoReduced("negative owed", -1f, 3f), autoHold("invalid speed", 100f, 0f),
+            autoHold("clamp short hold", 100f, 100f), autoHold("clamp long hold", 1000f, 1f),
+            autoHold("rounded hold", 105f, 10f), parsedCase, serializeCase, keyCase,
+        )
+        val vector = file("auto-scroll-math", "AutoScrollMath", "autoScrollMath", cases)
+        check("auto-scroll-math", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.autoScrollMath"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
