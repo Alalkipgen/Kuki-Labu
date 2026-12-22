@@ -381,6 +381,31 @@ class SharedVectorsTest {
         })
     }
 
+    private fun titleCaseCase(name: String, call: String, raw: String) = buildJsonObject {
+        put("name", name); put("call", call); put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (call) { "of" -> TitleCase.of(raw); "display" -> TitleCase.display(raw); else -> error("Unknown call") })
+    }
+    @Test fun titleCase() {
+        val cases = listOf(
+            titleCaseCase("empty input", "of", ""),
+            titleCaseCase("uppercase words", "of", "QUX ZOR"),
+            titleCaseCase("whitespace collapses", "of", "  QUX\tZOR\nVIM  "),
+            titleCaseCase("hyphen parts", "of", "QUX-ZOR"),
+            titleCaseCase("apostrophe remains inside word", "of", "QUX'ZOR"),
+            titleCaseCase("punctuation before first letter", "of", "(QUX)!"),
+            titleCaseCase("digits before first letter", "of", "42QUX"),
+            titleCaseCase("no letters", "of", "123-!?"),
+            titleCaseCase("accented letters", "of", "ÉLAN-ÜBER"),
+            titleCaseCase("unicode uppercase expansion", "of", "ẞ-İ"),
+            titleCaseCase("uppercase display", "display", " QUX ZOR "),
+            titleCaseCase("mixed case preserved", "display", " Qux ZOR "),
+            titleCaseCase("lowercase display trimmed", "display", " qux-zor "),
+            titleCaseCase("blank display", "display", "   "),
+        )
+        val vector = file("title-case", "TitleCase", "titleCase", cases)
+        check("title-case", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.titleCase"))))
+    }
+
     @Test fun backup() {
         val sample = Backup.Contents(
             app = Backup.APP, format = 2, createdAt = 123,
