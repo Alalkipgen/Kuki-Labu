@@ -109,6 +109,66 @@ class SharedVectorsTest {
     }
 
 
+    private fun noSpaceTextCase(name: String, call: String, raw: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", call); put("input", buildJsonObject { put("raw", raw) })
+        val value = when (call) { "compact" -> NoSpaceSearch.compact(raw); "compactQuery" -> NoSpaceSearch.compactQuery(raw); else -> error("Unknown call") }
+        put("expect", value?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+    }
+    private fun noSpaceSnippetCase(name: String, lines: List<String>, query: String, variants: Map<String, String> = emptyMap()): JsonObject = buildJsonObject {
+        put("name", name); put("call", "snippet")
+        put("input", buildJsonObject { put("lines", strings(lines)); put("query", query); put("variants", obj(variants)) })
+        val result = NoSpaceSearch.snippet(lines, query, variants)
+        put("expect", result?.let { found -> buildJsonObject {
+            put("line", found.line)
+            put("spans", JsonArray(found.spans.map { JsonArray(listOf(JsonPrimitive(it.first), JsonPrimitive(it.last))) }))
+        } } ?: kotlinx.serialization.json.JsonNull)
+    }
+    private fun noSpaceEntryCase(name: String, lines: List<String>, variants: Map<String, String>): JsonObject = buildJsonObject {
+        put("name", name); put("call", "entryOf")
+        put("input", buildJsonObject { put("lines", strings(lines)); put("variants", obj(variants)) })
+        val summary = com.kukilabu.domain.model.HymnSummary("synthetic", "synthetic", 3, "Qux", "Zor")
+        put("expect", strings(NoSpaceSearch.entryOf(summary, lines, variants).compactLines))
+    }
+    private fun noSpaceMatchesCase(name: String, query: String, book: String?, excluded: Set<EntryKey>): JsonObject = buildJsonObject {
+        val entries = listOf(
+            NoSpaceSearch.Entry(com.kukilabu.domain.model.HymnSummary("same", "a", 1, "Qux", "Zor"), listOf("quxzor")),
+            NoSpaceSearch.Entry(com.kukilabu.domain.model.HymnSummary("same", "b", 2, "Qux", "Zor"), listOf("fooquxzor")),
+            NoSpaceSearch.Entry(com.kukilabu.domain.model.HymnSummary("other", "a", 3, "Qux", "Zor"), listOf("qux", "zor")),
+        )
+        fun keyJson(key: EntryKey) = buildJsonObject { put("bookId", key.bookId); put("number", key.number) }
+        put("name", name); put("call", "matches")
+        put("input", buildJsonObject {
+            put("entries", JsonArray(entries.map { e -> buildJsonObject {
+                put("id", e.summary.id); put("key", keyJson(e.key)); put("compactLines", strings(e.compactLines))
+            } }))
+            put("query", query); put("book", book?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+            put("exclude", JsonArray(excluded.map(::keyJson)))
+        })
+        put("expect", JsonArray(NoSpaceSearch.matches(entries, query, book, excluded).map { keyJson(it.key) }))
+    }
+    @Test fun noSpaceSearch() {
+        val vector = file("no-space-search", "NoSpaceSearch", "noSpaceSearch", listOf(
+            noSpaceTextCase("compact removes spaces only", "compact", "qux zor-vim"),
+            noSpaceTextCase("empty query", "compactQuery", " "),
+            noSpaceTextCase("short query", "compactQuery", "q u x"),
+            noSpaceTextCase("bare digits", "compactQuery", "123 4"),
+            noSpaceTextCase("words joined", "compactQuery", "qux zor"),
+            noSpaceTextCase("mixed digits and letters", "compactQuery", "q123"),
+            noSpaceEntryCase("normalize and omit empty lines", listOf("Qux Zor", "!!!", "Vim"), emptyMap()),
+            noSpaceEntryCase("normalize spelling variant", listOf("qax zor"), mapOf("a" to "u")),
+            noSpaceMatchesCase("matching entries preserve book identity", "quxzor", null, emptySet()),
+            noSpaceMatchesCase("book filter", "quxzor", "a", emptySet()),
+            noSpaceMatchesCase("exclude one book-number key", "quxzor", null, setOf(EntryKey("a", 1))),
+            noSpaceSnippetCase("punctuation inside match", listOf("Qux-zor vim"), "quxzor"),
+            noSpaceSnippetCase("first matching line wins", listOf("foo", "qux zor", "quxzor"), "qux zor"),
+            noSpaceSnippetCase("no match across lines", listOf("qux", "zor"), "quxzor"),
+            noSpaceSnippetCase("case and apostrophe", listOf("Qux’zor"), "qux'zor"),
+            noSpaceSnippetCase("spelling variant no highlight", listOf("qaxzor"), "quxzor", mapOf("a" to "u")),
+            noSpaceSnippetCase("short query cannot match", listOf("qux zor"), "qux"),
+        ))
+        check("no-space-search", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.noSpaceSearch"))))
+    }
+
     @Test fun normalize() = check("normalize", file("normalize", "Normalize", "normalize", listOf(
         norm("case and punctuation", "  QUX! ZOR, 42  "),
         norm("apostrophe folding", "Qux’zor ‘vimʼ"),
