@@ -799,6 +799,77 @@ class SharedVectorsTest {
         check("manifest-policy", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.manifestPolicy"))))
     }
 
+    private fun sheetLine(line: ChordPro.Line) = buildJsonObject {
+        put("text", line.text); put("marks", JsonArray(line.marks.map { mark -> buildJsonObject { put("index", mark.index); put("chord", mark.chord) } }))
+    }
+    private fun sheetHymn(hymn: ChordPro.Hymn) = buildJsonObject {
+        put("verses", JsonArray(hymn.verses.map { stanza -> JsonArray(stanza.map(::sheetLine)) }))
+        put("chorus", hymn.chorus?.let { JsonArray(it.map(::sheetLine)) } ?: kotlinx.serialization.json.JsonNull)
+    }
+    private fun sheetNull(s: String?) = s?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull
+    private fun sheetKeyCase(name: String, raw: String?) = buildJsonObject {
+        put("name", name); put("call", "keyFromSolfa"); put("input", buildJsonObject { put("raw", sheetNull(raw)) })
+        put("expect", sheetNull(ChordSheet.keyFromSolfa(raw)))
+    }
+    private fun sheetWordsCase(name: String, text: String) = buildJsonObject {
+        put("name", name); put("call", "words"); put("input", buildJsonObject { put("text", text) })
+        put("expect", JsonArray(ChordSheet.words(text).map { word -> buildJsonObject {
+            put("text", word.text); put("at", word.at); put("spanStart", word.span.first); put("spanEndInclusive", word.span.last)
+        } }))
+    }
+    private fun sheetFileCase(name: String, number: Int, title: String) = buildJsonObject {
+        put("name", name); put("call", "fileName"); put("input", buildJsonObject { put("number", number); put("title", title) })
+        put("expect", ChordSheet.fileName(number, title))
+    }
+    private fun sheetReadCase(name: String, text: String?, verses: List<List<String>>, chorus: List<String>?) = buildJsonObject {
+        put("name", name); put("call", "readAndOutOfDate")
+        put("input", buildJsonObject { put("text", sheetNull(text)); put("verses", shareLines(verses)); put("chorus", chorus?.let(::strings) ?: kotlinx.serialization.json.JsonNull) })
+        val parsed = text?.let { ChordSheet.read(it, verses, chorus) }
+        put("expect", buildJsonObject {
+            put("parsed", parsed?.let { buildJsonObject { put("key", sheetNull(it.key)); put("chords", sheetHymn(it.chords)) } } ?: kotlinx.serialization.json.JsonNull)
+            put("outOfDate", ChordSheet.outOfDate(text, verses, chorus))
+        })
+    }
+    private fun sheetEditCase(name: String, raw: String, wordIndex: Int, chord: String?) = buildJsonObject {
+        val line = requireNotNull(ChordPro.parse(raw)); val hymn = ChordPro.Hymn(listOf(listOf(line)), null)
+        val word = ChordSheet.words(line.text)[wordIndex]
+        put("name", name); put("call", "withChord")
+        put("input", buildJsonObject { put("hymn", sheetHymn(hymn)); put("verse", 0); put("line", 0); put("wordIndex", wordIndex); put("chord", sheetNull(chord)) })
+        val changed = ChordSheet.withChord(hymn, 0, 0, word, chord)
+        put("expect", buildJsonObject { put("hymn", sheetHymn(changed)); put("lineText", ChordSheet.lineText(changed.verses[0][0])); put("hasChords", ChordSheet.hasChords(changed)); put("originalChordOver", sheetNull(ChordSheet.chordOver(line, word))) })
+    }
+    private fun sheetWriteCase(name: String, key: String?, title: String?, verses: List<List<String>>, chorus: List<String>?) = buildJsonObject {
+        val hymn = ChordSheet.blank(verses, chorus)
+        put("name", name); put("call", "blankAndWrite")
+        put("input", buildJsonObject { put("key", sheetNull(key)); put("title", sheetNull(title)); put("verses", shareLines(verses)); put("chorus", chorus?.let(::strings) ?: kotlinx.serialization.json.JsonNull) })
+        put("expect", buildJsonObject { put("hymn", sheetHymn(hymn)); put("hasChords", ChordSheet.hasChords(hymn)); put("text", ChordSheet.write(key, hymn, title)) })
+    }
+    @Test fun chordSheet() {
+        val verses = listOf(listOf("alpha beta", "gamma")); val chorus = listOf("delta")
+        val sheet = "{key: C}\n{sov}\n[C]alpha [G]beta\ngamma\n{eov}\n{soc}\ndelta\n{eoc}\n"
+        val cases = listOf(
+            sheetKeyCase("no solfa", null), sheetKeyCase("plain key", "Doh is G.d"),
+            sheetKeyCase("flat key", "Doh is B♭. m"), sheetKeyCase("sharp key", "Doh is F#"),
+            sheetKeyCase("lowercase letter", "Doh is c"), sheetKeyCase("no match", "Example"),
+            sheetWordsCase("empty words", ""), sheetWordsCase("spaces and punctuation", "alpha  beta!"),
+            sheetWordsCase("repeat marks and braces", "{alpha beta} (2)"),
+            sheetWordsCase("lone marks", "{ alpha } (2)"),
+            sheetFileCase("safe title", 7, "Alpha / beta?"), sheetFileCase("empty safe title", 9, "?!"),
+            sheetFileCase("long title", 1, "x".repeat(60)),
+            sheetWriteCase("blank sheet", "C", "Sample", verses, chorus), sheetWriteCase("empty sheet", null, null, emptyList(), null),
+            sheetReadCase("valid sheet", sheet, verses, chorus), sheetReadCase("null sheet", null, verses, chorus),
+            sheetReadCase("changed words", sheet, listOf(listOf("alpha zeta", "gamma")), chorus),
+            sheetReadCase("unclosed section", "{sov}\nalpha beta", verses, null),
+            sheetReadCase("invalid chord", "{sov}\n[bad]alpha beta\ngamma\n{eov}", verses, null),
+            sheetReadCase("old repeat mark rebased", "{sov}\n[C]alpha [G]beta x2\n{eov}", listOf(listOf("alpha beta (2)")), null),
+            sheetReadCase("bad key dropped", "{key: H}\n{sov}\nalpha\n{eov}", listOf(listOf("alpha")), null),
+            sheetEditCase("add chord", "alpha beta", 1, "G"), sheetEditCase("replace chord", "alpha be[C]ta", 1, "G7"),
+            sheetEditCase("remove chord", "alpha be[C]ta", 1, null), sheetEditCase("multiple chord ownership", "[C][G]alpha beta", 0, "D")
+        )
+        val vector = file("chord-sheet", "ChordSheet", "chordSheet", cases)
+        check("chord-sheet", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.chordSheet"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
