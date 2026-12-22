@@ -6,6 +6,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 
 | File | Android source | Web twin |
 |---|---|---|
+| `daily-hymn.json` | `domain/DailyHymn.kt` | `src/domain/dailyHymn.ts` |
 | `backup.json` | `domain/Backup.kt` | `src/domain/backup.ts` |
 | `snippet.json` | `domain/Snippet.kt` | `src/domain/snippet.ts` |
 | `bar-labels.json` | `domain/BarLabels.kt` | `src/domain/barLabels.ts` |
