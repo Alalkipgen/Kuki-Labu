@@ -19,6 +19,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `normalize.json` | `domain/Normalize.kt` | `src/domain/normalize.ts` |
 | `title-case.json` | `domain/TitleCase.kt` | `src/domain/titleCase.ts` |
 | `search-rank.json` | `domain/SearchRank.kt` | `src/domain/searchRank.ts` |
+| `recent-searches.json` | `domain/RecentSearches.kt` | `src/domain/recentSearches.ts` |
 | `book-order.json` | `domain/BookOrder.kt` | `src/domain/bookOrder.ts` |
 | `did-you-mean.json` | `domain/DidYouMean.kt` | `src/domain/didYouMean.ts` |
 | `reading-format.json` | `domain/ReadingFormat.kt` | `src/domain/readingFormat.ts` |
