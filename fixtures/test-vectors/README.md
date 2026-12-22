@@ -23,6 +23,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | `ui-variants.json` | `domain/UiVariantModels.kt` | `src/domain/uiVariants.ts` |
 | `manifest-policy.json` | `domain/HymnDataManifest.kt` | `src/domain/manifestPolicy.ts` |
 | `chord-sheet.json` | `domain/ChordSheet.kt` | `src/domain/chordSheet.ts` |
+| `chord-palette.json` | `domain/ChordPalette.kt` | `src/domain/chordPalette.ts` |
 | `setlist-share.json` | `domain/SetlistShare.kt` | `src/domain/setlistShare.ts` |
 | `history-days.json` | `domain/HistoryDays.kt` | `src/domain/historyDays.ts` |
 | `no-space-search.json` | `domain/NoSpaceSearch.kt` | `src/domain/noSpaceSearch.ts` |
