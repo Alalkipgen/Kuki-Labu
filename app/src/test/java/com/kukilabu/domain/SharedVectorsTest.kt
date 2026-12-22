@@ -463,6 +463,49 @@ class SharedVectorsTest {
         check("daily-hymn", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.dailyHymn"))))
     }
 
+    private fun orderKey(key: EntryKey) = buildJsonObject { put("bookId", key.bookId); put("number", key.number) }
+    private fun orderKeys(keys: List<EntryKey>) = JsonArray(keys.map(::orderKey))
+    private fun orderInts(values: List<Int>) = JsonArray(values.map(::JsonPrimitive))
+    @Test fun setlistOrder() {
+        val a = EntryKey("alpha", 1); val b = EntryKey("beta", 1); val c = EntryKey("alpha", 2)
+        fun position(name: String, values: List<Int>) = buildJsonObject {
+            put("name", name); put("call", "nextPosition"); put("input", buildJsonObject { put("positions", orderInts(values)) })
+            put("expect", SetlistOrder.nextPosition(values))
+        }
+        fun sequence(name: String, count: Int) = buildJsonObject {
+            put("name", name); put("call", "resequenced"); put("input", buildJsonObject { put("count", count) })
+            put("expect", orderInts(SetlistOrder.resequenced(count)))
+        }
+        fun move(name: String, from: Int, to: Int) = buildJsonObject {
+            val entries = listOf(a, b, c); put("name", name); put("call", "moved")
+            put("input", buildJsonObject { put("entries", orderKeys(entries)); put("from", from); put("to", to) })
+            put("expect", orderKeys(SetlistOrder.moved(entries, from, to)))
+        }
+        fun reorder(name: String, current: List<EntryKey>, wanted: List<EntryKey>) = buildJsonObject {
+            put("name", name); put("call", "reordered")
+            put("input", buildJsonObject { put("current", orderKeys(current)); put("wanted", orderKeys(wanted)) })
+            put("expect", orderKeys(SetlistOrder.reordered(current, wanted)))
+        }
+        fun restore(name: String, current: List<EntryKey>, item: EntryKey, index: Int) = buildJsonObject {
+            put("name", name); put("call", "restored")
+            put("input", buildJsonObject { put("current", orderKeys(current)); put("item", orderKey(item)); put("index", index) })
+            put("expect", orderKeys(SetlistOrder.restored(current, item, index)))
+        }
+        val cases = listOf(
+            position("empty", emptyList()), position("gaps", listOf(0, 4, 2)), position("negative positions", listOf(-4, -2)),
+            position("integer overflow", listOf(Int.MAX_VALUE)), sequence("negative count", -1), sequence("empty count", 0),
+            sequence("three entries", 3), move("first to last", 0, 2), move("last to first", 2, 0),
+            move("unchanged", 1, 1), move("invalid source", -1, 1), move("invalid destination", 0, 3),
+            reorder("reorder and keep omitted", listOf(a,b,c), listOf(c,a)),
+            reorder("ignore unknown and duplicate", listOf(a,b), listOf(c,b,b)),
+            reorder("preserve duplicate current tail", listOf(a,a,b), emptyList()),
+            restore("insert in middle", listOf(a,c), b, 1), restore("clamp negative", listOf(a), b, -5),
+            restore("clamp past end", listOf(a), b, 5), restore("already present", listOf(a,b), b, 0)
+        )
+        val vector = file("setlist-order", "SetlistOrder", "setlistOrder", cases)
+        check("setlist-order", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.setlistOrder"))))
+    }
+
     @Test fun numberJump() = check("number-jump", file("number-jump", "NumberJump", "numberJump", listOf(
         jumpCase("number alone", "42"),
         jumpCase("book code and leading zeros", "  AB  0042  "),
