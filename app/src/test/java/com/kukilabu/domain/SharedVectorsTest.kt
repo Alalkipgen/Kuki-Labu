@@ -23,7 +23,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "chordpro" -> "chordPro"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
@@ -59,6 +59,40 @@ class SharedVectorsTest {
         norm("unicode and symbols", "ÉLAN ١ ² _ 😀"),
         norm("empty", "!!!"),
         norm("tokens", "Qux---ZOR  42", call = "tokens"),
+    )))
+
+
+    private fun chordLine(line: ChordPro.Line?): kotlinx.serialization.json.JsonElement = line?.let { value ->
+        buildJsonObject {
+            put("text", value.text)
+            put("marks", JsonArray(value.marks.map { buildJsonObject { put("index", it.index); put("chord", it.chord) } }))
+        }
+    } ?: kotlinx.serialization.json.JsonNull
+
+    private fun chordCase(name: String, call: String, raw: String): JsonObject = buildJsonObject {
+        put("name", name); put("call", call); put("input", buildJsonObject { put("raw", raw) })
+        put("expect", when (call) {
+            "isChord" -> JsonPrimitive(ChordPro.isChord(raw))
+            "isKey" -> JsonPrimitive(ChordPro.isKey(raw))
+            "parse" -> chordLine(ChordPro.parse(raw))
+            "words" -> ChordPro.parse(raw)?.let { parsed -> JsonArray(ChordPro.words(parsed).map { word -> JsonArray(word.map { piece -> buildJsonObject { put("chord", piece.chord?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull); put("text", piece.text) } }) }) } ?: kotlinx.serialization.json.JsonNull
+            else -> error("Unknown ChordPro call")
+        })
+    }
+    @Test fun chordPro() = check("chordpro", file("chordpro", "ChordPro", "chordPro", listOf(
+        chordCase("valid slash chord", "isChord", "D/F#"),
+        chordCase("invalid chord", "isChord", "H7"),
+        chordCase("valid minor key", "isKey", "F#m"),
+        chordCase("invalid key extension", "isKey", "C7"),
+        chordCase("two marks", "parse", "[C]qux [G7]zor"),
+        chordCase("multiple marks at position", "parse", "[C][G]qux"),
+        chordCase("unclosed mark", "parse", "qux [C"),
+        chordCase("closing bracket", "parse", "qux]"),
+        chordCase("invalid marker", "parse", "qux [no]zor"),
+        chordCase("unicode index uses UTF16", "parse", "😀[C]qux"),
+        chordCase("word pieces", "words", "q[C]ux  [G]zor"),
+        chordCase("chord at end", "words", "qux[C]"),
+        chordCase("joined chords", "words", "[C][G]qux"),
     )))
 
     private fun parse(line: String): JsonObject {
