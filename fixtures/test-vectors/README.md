@@ -7,6 +7,7 @@ No hymn text, title, real corpus data, pack key or secret belongs here. Cases ar
 | File | Android source | Web twin |
 |---|---|---|
 | `backup.json` | `domain/Backup.kt` | `src/domain/backup.ts` |
+| `snippet.json` | `domain/Snippet.kt` | `src/domain/snippet.ts` |
 | `bar-labels.json` | `domain/BarLabels.kt` | `src/domain/barLabels.ts` |
 | `chordpro.json` | `domain/ChordPro.kt` | `src/domain/chordPro.ts` |
 | `book-short-name.json` | `domain/BookShortName.kt` | `src/domain/bookShortName.ts` |

@@ -169,6 +169,41 @@ class SharedVectorsTest {
         check("no-space-search", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.noSpaceSearch"))))
     }
 
+    private fun snippetResult(result: Snippet.Result?): kotlinx.serialization.json.JsonElement = result?.let { value ->
+        buildJsonObject {
+            put("line", value.line)
+            put("spans", JsonArray(value.spans.map { buildJsonObject { put("start", it.first); put("endExclusive", it.last + 1) } }))
+        }
+    } ?: kotlinx.serialization.json.JsonNull
+    private fun snippetFind(name: String, lines: List<String>, query: String, variants: Map<String, String> = emptyMap()) = buildJsonObject {
+        put("name", name); put("call", "find")
+        put("input", buildJsonObject { put("lines", strings(lines)); put("query", query); put("variants", obj(variants)) })
+        put("expect", snippetResult(Snippet.find(lines, query, variants)))
+    }
+    private fun snippetWindow(name: String, line: String, spans: List<IntRange>, lead: Int) = buildJsonObject {
+        put("name", name); put("call", "window")
+        put("input", buildJsonObject { put("line", line); put("lead", lead); put("spans", JsonArray(spans.map { buildJsonObject { put("start", it.first); put("endExclusive", it.last + 1) } })) })
+        put("expect", snippetResult(Snippet.window(line, spans, lead)))
+    }
+    @Test fun snippet() {
+        val cases = listOf(
+            snippetFind("short query rejected", listOf("qux zor"), "qu"),
+            snippetFind("no matching lines", listOf("qux zor"), "vim"),
+            snippetFind("whole phrase takes priority", listOf("zor here", "qux zor next"), "qux zor"),
+            snippetFind("first matching line", listOf("qux one", "qux two"), "qux"),
+            snippetFind("fallback to token", listOf("qux one", "zor two"), "qux zor"),
+            snippetFind("all matching occurrences", listOf("qux QUX qux"), "qux"),
+            snippetFind("apostrophe styles", listOf("QUX’ZOR"), "qux'zor"),
+            snippetFind("variant fallback", listOf("qax zor"), "qux", mapOf("a" to "u")),
+            snippetFind("multiple token spans", listOf("qux x zor"), "qux zor"),
+            snippetWindow("empty spans unchanged", "qux zor", emptyList(), 18),
+            snippetWindow("early span unchanged", "qux zor", listOf(0..2), 18),
+            snippetWindow("late span window at word", "one two three four five six seven qux", listOf(33..35), 8),
+            snippetWindow("late span window without spaces", "abcdefghijklmnopqrstuvwxyzqux", listOf(26..28), 5),
+        )
+        check("snippet", file("snippet", "Snippet", "snippet", cases))
+    }
+
     @Test fun normalize() = check("normalize", file("normalize", "Normalize", "normalize", listOf(
         norm("case and punctuation", "  QUX! ZOR, 42  "),
         norm("apostrophe folding", "Qux’zor ‘vimʼ"),
