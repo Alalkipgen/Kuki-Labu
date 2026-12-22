@@ -1,6 +1,7 @@
 package com.kukilabu.domain
 
 import java.io.File
+import com.kukilabu.domain.model.BookInfo
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -12,6 +13,28 @@ import org.junit.Test
 
 /** Shared vectors: synthetic cases are evaluated by Kotlin, then checked or regenerated. */
 class SharedVectorsTest {
+
+    private fun book(id: String, title: String) = BookInfo(id, title, null, "synthetic", 0)
+    private fun bookJson(value: BookInfo) = buildJsonObject { put("id", value.id); put("title", value.title) }
+    private fun rankCase(name: String, id: String, title: String): JsonObject = buildJsonObject {
+        val value = book(id, title)
+        put("name", name); put("call", "rank"); put("input", bookJson(value)); put("expect", BookOrder.rank(value))
+    }
+    @Test fun bookOrder() {
+        val input = listOf(book("other-b", "Zor"), book("lachom-x", "Qux"), book("other-a", "Alpha"), book("houbung-x", "X"), book("other-c", "Ladeilhen example"))
+        val sorted = buildJsonObject {
+            put("name", "leading books then title"); put("call", "sorted")
+            put("input", buildJsonObject { put("books", JsonArray(input.map(::bookJson))) })
+            put("expect", JsonArray(BookOrder.sorted(input).map(::bookJson)))
+        }
+        check("book-order", file("book-order", "BookOrder", "bookOrder", listOf(
+            rankCase("known id ignoring case", "HOUBUNG-x", "Qux"),
+            rankCase("known title prefix", "other", "Ladeilhen example"),
+            rankCase("third known", "lachom", "Qux"),
+            rankCase("unknown", "unknown", "Zor"), sorted,
+        )))
+    }
+
     private val json = Json { prettyPrint = true; prettyPrintIndent = "  " }
     private val root = File(requireNotNull(System.getProperty("kukilabu.vectorsRoot")))
     private val update = System.getProperty("kukilabu.updateVectors") == "true"
@@ -23,7 +46,7 @@ class SharedVectorsTest {
         put("name", name)
         put("source", "app/src/main/java/com/kukilabu/domain/$source.kt")
         put("twin", "src/domain/$twin.ts")
-        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
+        put("generator", "SharedVectorsTest.${when (name) { "repeat-marks" -> "repeatMarks"; "number-jump" -> "numberJump"; "book-short-name" -> "bookShortName"; "book-order" -> "bookOrder"; "bar-labels" -> "barLabels"; "search-rank" -> "searchRank"; else -> name }}")
         put("cases", JsonArray(cases))
     }
 
