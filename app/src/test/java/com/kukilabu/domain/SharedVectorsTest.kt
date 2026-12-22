@@ -196,6 +196,38 @@ class SharedVectorsTest {
             else -> error("Unknown ChordPro call")
         })
     }
+    private fun recentCase(name: String, call: String, current: List<String>, value: String = "", previous: List<String> = emptyList()) = buildJsonObject {
+        put("name", name); put("call", call)
+        put("input", buildJsonObject { put("current", strings(current)); put("value", value); put("previous", strings(previous)) })
+        val result = when (call) {
+            "record" -> RecentSearches.record(current, value)
+            "remove" -> RecentSearches.remove(current, value)
+            "restore" -> RecentSearches.restore(current, previous)
+            else -> error("Unknown recent searches call")
+        }
+        put("expect", strings(result))
+    }
+    @Test fun recentSearches() {
+        val longList = (1..12).map { "query$it" }
+        val cases = listOf(
+            recentCase("add first", "record", emptyList(), "qux"),
+            recentCase("trim and collapse spaces", "record", listOf("zor"), "  qux\t zor  "),
+            recentCase("blank leaves list unchanged", "record", listOf("qux", "zor"), "  "),
+            recentCase("existing moves to front ignoring case", "record", listOf("qux", "ZOR"), "zor"),
+            recentCase("new record is capped", "record", longList, "new"),
+            recentCase("remove ignoring case", "remove", listOf("qux", "ZOR", "zor"), "zor"),
+            recentCase("remove missing", "remove", listOf("qux"), "vim"),
+            recentCase("restore current before previous", "restore", listOf("qux"), previous = listOf("zor", "vim")),
+            recentCase("restore ignores existing case", "restore", listOf("QUX"), previous = listOf("qux", "zor")),
+            recentCase("restore retains duplicates within previous", "restore", emptyList(), previous = listOf("qux", "QUX")),
+            recentCase("restore capped", "restore", listOf("new"), previous = longList),
+            recentCase("Turkish case comparison", "record", listOf("I"), "ı"),
+            recentCase("nonbreaking spaces", "record", emptyList(), "qux zor"),
+        )
+        val vector = file("recent-searches", "RecentSearches", "recentSearches", cases)
+        check("recent-searches", JsonObject(vector + ("generator" to JsonPrimitive("SharedVectorsTest.recentSearches"))))
+    }
+
     @Test fun chordPro() {
         val vector = file("chordpro", "ChordPro", "chordPro", listOf(
         chordCase("valid slash chord", "isChord", "D/F#"),
