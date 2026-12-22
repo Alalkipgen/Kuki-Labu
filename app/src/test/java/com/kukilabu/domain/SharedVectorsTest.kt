@@ -1387,4 +1387,149 @@ class SharedVectorsTest {
         check("theme-tokens", vector)
     }
 
+    // Pure card layout data only. Android font measurement and wrapping are excluded.
+    private fun cardColor(value: Int) = "#%08X".format(java.util.Locale.ROOT, value)
+    private fun cardStyle(s: com.kukilabu.ui.share.LyricCardStyle) = buildJsonObject {
+        val label = com.kukilabu.app.R.string::class.java.fields.single { it.getInt(null) == s.nameRes }.name
+        put("name", s.name); put("nameResource", label)
+        put("startColor", cardColor(s.startColor)); put("endColor", cardColor(s.endColor))
+        put("textColor", cardColor(s.textColor)); put("accentColor", cardColor(s.accentColor))
+        put("glowColor", cardColor(s.glowColor))
+    }
+    private fun cardAspect(a: com.kukilabu.ui.share.LyricCardAspect) = buildJsonObject {
+        val m = com.kukilabu.ui.share.LyricCardLayout.metrics(a)
+        put("name", a.name); put("width", a.width); put("height", a.height); put("shortLabel", a.shortLabel)
+        put("metrics", buildJsonObject { put("padTop", m.padTop); put("padBottom", m.padBottom); put("startLyricPx", m.startLyricPx) })
+    }
+    private fun cardLineCase(name: String, lines: List<String>, labelFormat: String) = buildJsonObject {
+        val out = com.kukilabu.ui.share.LyricCardLayout.cardLines(lines) { labelFormat.replace("{n}", it.toString()) }
+        put("name", name); put("call", "cardLines")
+        put("input", buildJsonObject { put("lines", strings(lines)); put("badgeFormat", labelFormat) })
+        put("expect", JsonArray(out.map { line -> buildJsonObject {
+            put("text", line.text); put("group", line.group.name)
+            put("badges", JsonArray(line.badges.map { range -> buildJsonObject {
+                put("start", range.first); put("endExclusive", range.last + 1)
+            } }))
+        } }))
+    }
+    private fun cardFitCase(name: String, start: Int, type: String, value: Int? = null, sizes: List<Int> = emptyList()) = buildJsonObject {
+        val visited = mutableListOf<Int>()
+        val result = com.kukilabu.ui.share.LyricCardLayout.fitLyricPx(start) { px ->
+            visited += px
+            when (type) {
+                "always" -> true
+                "never" -> false
+                "atMost" -> px <= requireNotNull(value)
+                "oneOf" -> px in sizes
+                else -> error("Unknown predicate")
+            }
+        }
+        put("name", name); put("call", "fitLyricPx")
+        put("input", buildJsonObject {
+            put("startPx", start); put("predicate", buildJsonObject {
+                put("type", type); if (value != null) put("value", value)
+                if (type == "oneOf") put("sizes", JsonArray(sizes.map(::JsonPrimitive)))
+            })
+        })
+        put("expect", buildJsonObject { put("px", result); put("testedPx", JsonArray(visited.map(::JsonPrimitive))) })
+    }
+    private fun cardSubtitleCase(name: String, book: String?, section: String) = buildJsonObject {
+        put("name", name); put("call", "subtitle")
+        put("input", buildJsonObject { put("bookTitle", book?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull); put("sectionLabel", section) })
+        put("expect", com.kukilabu.ui.share.LyricCardLayout.subtitle(book, section))
+    }
+    private fun cardStoredCase(call: String, name: String?) = buildJsonObject {
+        put("name", "$call: ${name ?: "null"}"); put("call", call)
+        put("input", buildJsonObject { put("name", name?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull) })
+        val result = when (call) {
+            "storedStyle" -> com.kukilabu.ui.share.LyricCardLayout.storedStyle(name).name
+            "storedAspect" -> com.kukilabu.ui.share.LyricCardLayout.storedAspect(name).name
+            else -> error("Unknown stored choice")
+        }
+        put("expect", result)
+    }
+    private fun cardBadgeCase(label: String) = buildJsonObject {
+        put("name", "badge: $label"); put("call", "badgeTextPx")
+        put("input", buildJsonObject { put("label", label) })
+        put("expect", com.kukilabu.ui.share.LyricCardLayout.badgeTextPx(label))
+    }
+
+    @Test fun cardLayout() {
+        val layoutClass = com.kukilabu.ui.share.LyricCardLayout::class.java
+        val constants = layoutClass.fields.filter {
+            java.lang.reflect.Modifier.isStatic(it.modifiers) && java.lang.reflect.Modifier.isFinal(it.modifiers) && it.name != "\$stable" &&
+                (it.type == java.lang.Integer.TYPE || it.type == java.lang.Float.TYPE)
+        }.sortedBy { it.name }
+        val constantNames = setOf(
+            "SIDE_PAD", "BADGE", "BADGE_RADIUS", "BADGE_GAP", "TITLE_PX", "TITLE_LINE_HEIGHT", "TITLE_MAX_LINES",
+            "SUBTITLE_PX", "SUBTITLE_GAP", "BODY_TOP_GAP", "BODY_BOTTOM_GAP", "LYRIC_LINE_HEIGHT", "LYRIC_INDENT",
+            "LYRIC_MIN_PX", "LYRIC_STEP_PX", "ACCENT_BAR", "FOOTER_TOP", "DIVIDER", "PILL_HEIGHT", "PILL_TEXT_PX",
+            "WORDMARK_PX", "WORDMARK_ALPHA", "REPEAT_BADGE_WIDTH", "REPEAT_BADGE_HEIGHT", "REPEAT_BADGE_TEXT", "GROUP_BAR", "GROUP_BAR_GAP",
+        )
+        assertEquals(constantNames, constants.map { it.name }.toSet())
+        val methods = layoutClass.declaredMethods.filter { java.lang.reflect.Modifier.isPublic(it.modifiers) && !it.isSynthetic }.map { it.name }.toSet()
+        assertEquals(setOf("metrics", "badgeTextPx", "fitLyricPx", "cardLines", "subtitle", "storedStyle", "storedAspect"), methods)
+        assertEquals(setOf("nameRes", "startColor", "endColor", "textColor", "accentColor", "glowColor"), instanceFields(com.kukilabu.ui.share.LyricCardStyle::class.java))
+        assertEquals(setOf("width", "height", "shortLabel"), instanceFields(com.kukilabu.ui.share.LyricCardAspect::class.java))
+        assertEquals(setOf("padTop", "padBottom", "startLyricPx"), instanceFields(com.kukilabu.ui.share.LyricCardLayout.Metrics::class.java))
+        assertEquals(setOf("text", "badges", "group"), instanceFields(com.kukilabu.ui.share.LyricCardLayout.CardLine::class.java))
+        val aspects = com.kukilabu.ui.share.LyricCardAspect.entries
+        val styles = com.kukilabu.ui.share.LyricCardStyle.entries
+        assertEquals(setOf("STORY", "SQUARE", "PORTRAIT"), aspects.map { it.name }.toSet())
+        assertEquals(setOf("SPOTIFY_OCEAN", "MIDNIGHT", "FOREST", "SUNSET", "SAKURA_ROSE", "ROYAL_GOLD", "PAPER", "OBSIDIAN_NEON"), styles.map { it.name }.toSet())
+        val cases = listOf(
+            cardLineCase("empty input", emptyList(), "×{n}"),
+            cardLineCase("plain and blank", listOf("qux zor", "", " "), "×{n}"),
+            cardLineCase("two repeats and punctuation", listOf("qux (3), zor (2)."), "×{n}"),
+            cardLineCase("three-line group", listOf("{qux", "zor (3)", "vim} (2)"), "×{n}"),
+            cardLineCase("single-line group", listOf("{qux} (9)"), "×{n}"),
+            cardLineCase("unmatched group end", listOf("qux} (2)"), "×{n}"),
+            cardLineCase("unmatched group start", listOf("{qux", "zor"), "×{n}"),
+            cardLineCase("adjacent groups and alternate labels", listOf("{qux} (2)", "{zor", "vim} (3)"), "repeat-{n}"),
+            cardLineCase("invalid markers remain text", listOf("qux (1)", "zor (10)", "{ vim", "vim} (0)"), "×{n}"),
+            cardLineCase("unicode offsets", listOf("é😀 qux (2) zor (3)"), "×{n}"),
+            cardFitCase("story accepts start", 76, "always"),
+            cardFitCase("portrait threshold", 66, "atMost", 60),
+            cardFitCase("square threshold between steps", 58, "atMost", 53),
+            cardFitCase("none fits", 76, "never"),
+            cardFitCase("minimum does not call predicate", 34, "always"),
+            cardFitCase("below minimum is clamped", 30, "never"),
+            cardFitCase("odd start sequence", 61, "atMost", 54),
+            cardFitCase("explicit accepted sizes", 66, "oneOf", sizes = listOf(62, 40)),
+            cardFitCase("non-monotonic accepted sizes", 58, "oneOf", sizes = listOf(50, 54)),
+            cardBadgeCase(""), cardBadgeCase("#2"), cardBadgeCase("#99"), cardBadgeCase("#247"), cardBadgeCase("#1000"),
+            cardSubtitleCase("both parts", "qux", "zor 1"), cardSubtitleCase("null book", null, "zor"),
+            cardSubtitleCase("blank book", " ", "zor"), cardSubtitleCase("blank section", "qux", " "),
+            cardSubtitleCase("both blank", "", ""), cardSubtitleCase("unicode casing", "écho", "qux"),
+        ) + styles.map { cardStoredCase("storedStyle", it.name) } +
+            listOf(cardStoredCase("storedStyle", null), cardStoredCase("storedStyle", ""), cardStoredCase("storedStyle", "paper"), cardStoredCase("storedStyle", "UNKNOWN")) +
+            aspects.map { cardStoredCase("storedAspect", it.name) } +
+            listOf(cardStoredCase("storedAspect", null), cardStoredCase("storedAspect", ""), cardStoredCase("storedAspect", "story"), cardStoredCase("storedAspect", "UNKNOWN"))
+        val vector = buildJsonObject {
+            put("schema", 1); put("name", "card-layout"); put("generator", "SharedVectorsTest.cardLayout")
+            put("sources", JsonArray(listOf("LyricCardLayout.kt", "LyricCardRenderer.kt").map { JsonPrimitive("app/src/main/java/com/kukilabu/ui/share/$it") }))
+            put("scope", "Pure Kotlin constants, choices, metrics, badge sizing, repeat processing, subtitles, and fitting with explicitly supplied predicates.")
+            put("excluded", "Android StaticLayout/TextPaint line breaks and font metrics are platform-measured and intentionally excluded; fit predicates do not represent actual rendered cards.")
+            put("badgeRangeUnit", "UTF-16 code units; start inclusive, endExclusive exclusive")
+            put("colors", "#AARRGGBB")
+            put("units", buildJsonObject {
+                put("dimensions", "pixels on the 1080-wide card")
+                put("lineHeights", "TITLE_LINE_HEIGHT and LYRIC_LINE_HEIGHT are multipliers")
+                put("repeatBadge", "REPEAT_BADGE_WIDTH, REPEAT_BADGE_HEIGHT and REPEAT_BADGE_TEXT are multiples of lyric size")
+                put("wordmarkAlpha", "WORDMARK_ALPHA is a unitless opacity")
+                put("titleMaxLines", "TITLE_MAX_LINES is a line count")
+            })
+            put("constants", buildJsonObject { constants.forEach { field ->
+                when (field.type) {
+                    java.lang.Integer.TYPE -> put(field.name, field.getInt(null))
+                    java.lang.Float.TYPE -> put(field.name, field.getFloat(null))
+                    else -> error("Unexpected constant type")
+                }
+            } })
+            put("aspects", JsonArray(aspects.map(::cardAspect))); put("styles", JsonArray(styles.map(::cardStyle)))
+            put("cases", JsonArray(cases))
+        }
+        check("card-layout", vector)
+    }
+
 }
