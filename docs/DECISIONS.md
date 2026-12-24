@@ -1127,3 +1127,16 @@ text of any entry is in git history.
   in a vector. The first files cover normalization and repeat marks.
 
 - **Test APK trigger (D-209, 2026-12-22)** Documentation-only, shared-vector-only and Test APK workflow-only pushes do not automatically access private hymn data or create a test APK. Changes to app or data tooling continue to trigger the existing test build; manual dispatch remains available. This narrows D-50 without changing production releases, keys, or the test APK contents.
+- **D-210 (2026-12-24)** Web channel in publish-pack: `publish_pack.py
+  --channel web` builds the iPhone web edition's update (D-207) from the
+  same release pack as prod (settled books, proofread floor), sealed with
+  key id `web-1` and signed with the web signing key, whose public half is
+  `tool/keys/web-signing.pub`; the web app vendors it at its pinned
+  commit. The manifest says channel `web` and tag `data-v<N>`, as the web
+  app checks. Its `minAppVersionCode` is on the web app's own version
+  scale and is only what the run asks: every web app reads hymns without
+  a language field, so the Android floor of D-198 does not apply to it.
+  The web pack and signing private keys live only in Kuki-Labu-IOS's `web`
+  environment, whose owner-approved deploy serves the files from the web
+  origin; Kuki-Labu-hymns and Android's channels and keys are unchanged.
+  Test: `tool/test_publish_pack.py`.

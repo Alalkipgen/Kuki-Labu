@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the release assets of one hymn data update (see docs/DATA.md, "Hymn updates").
 
-Run by the publish workflow of the public Kuki-Labu-hymns repository, with
-this repository checked out and the real data root (Kuki-Labu-Data) in
+Run by the publish workflow of the public Kuki-Labu-hymns repository
+(staging, prod) or the deploy workflow of Kuki-Labu-IOS (web), with this
+repository checked out and the real data root (Kuki-Labu-Data) in
 private-data/ or KUKI_DATA_ROOT. Writes exactly three files into --out:
 
   manifest.json          what the update holds, where to fetch it (compact JSON)
@@ -11,7 +12,7 @@ private-data/ or KUKI_DATA_ROOT. Writes exactly three files into --out:
 
 Refuses to publish when:
 - the data root is the synthetic fixture (pack_data.py --require-real);
-- the pack is empty, or (prod) holds a book whose rights are not settled;
+- the pack is empty, or (prod, web) holds a book whose rights are not settled;
 - dataVersion is not greater than the previous update's (phones take only
   a higher dataVersion: bump it in Kuki-Labu-Data's data/manifest.json);
 - a (book, number) of the previous update is gone or now names another
@@ -21,17 +22,21 @@ Refuses to publish when:
   (tool/keys/<channel>-signing.pub), or the sealed pack does not open back
   to the exact pack.
 
-Apps before 1.0.3 cannot read a hymn without its language field (data
-schema 2, D-198): an update with such hymns asks them to update the app
-first (minAppVersionCode at least NO_LANGUAGE_MIN_APP), whatever
---min-app-version-code says.
+Android apps before 1.0.3 cannot read a hymn without its language field
+(data schema 2, D-198): an Android update with such hymns asks them to
+update the app first (minAppVersionCode at least NO_LANGUAGE_MIN_APP),
+whatever --min-app-version-code says.
 
 Channels: staging seals every book with the test key (key id test-1) for
-test APKs; prod seals settled books only with the production key (prod-1).
+test APKs; prod seals settled books only with the production key (prod-1);
+web seals settled books only with the web key (web-1) for the iPhone web
+edition (D-207, D-210). A web manifest's minAppVersionCode is on the web
+app's own version scale and is only what the run asks: every web app reads
+hymns without a language field, so the D-198 floor does not apply.
 Keys come from environment variables, never arguments:
 --pack-key-env (base64 AES-256 key) and --signing-key-env (base64 PKCS#8).
 
-Usage: python3 tool/publish_pack.py --channel staging|prod --out DIR
+Usage: python3 tool/publish_pack.py --channel staging|prod|web --out DIR
          --pack-key-env VAR --signing-key-env VAR
          [--previous-manifest FILE --previous-pack FILE] [--min-app-version-code N]
          [--allow-book-removal] [--data-root PATH]
@@ -52,8 +57,10 @@ from release_rule import SETTLED
 ROOT = Path(__file__).resolve().parent.parent
 TOOL = ROOT / "tool"
 CHANNELS = {
-    "staging": {"key_id": "test-1", "public": "staging-signing.pub", "release": False},
-    "prod": {"key_id": "prod-1", "public": "prod-signing.pub", "release": True},
+    "staging": {"key_id": "test-1", "public": "staging-signing.pub", "release": False, "android": True},
+    "prod": {"key_id": "prod-1", "public": "prod-signing.pub", "release": True, "android": True},
+    # The iPhone web edition (D-207, D-210): served from the web app's own origin, not Kuki-Labu-hymns.
+    "web": {"key_id": "web-1", "public": "web-signing.pub", "release": True, "android": False},
 }
 MAX_PACK_BYTES = 8 * 1024 * 1024
 # The first app that reads hymns without a language field: 1.0.3 (D-198).
@@ -148,7 +155,10 @@ def main(argv: list[str]) -> int:
             if unsettled or pack.get("packMode") != "release":
                 return fail(f"a production update holds unsettled books: {unsettled}")
         version, content_hash = pack["dataVersion"], pack["contentHash"]
-        min_app = min_app_version_code(pack, args.min_app_version_code)
+        # The D-198 floor is about Android versions; a web manifest keeps the web code the run asks.
+        min_app = args.min_app_version_code
+        if channel["android"]:
+            min_app = min_app_version_code(pack, min_app)
         if min_app != args.min_app_version_code:
             print(f"publish_pack: hymns without a language field need app versionCode {min_app} or newer (D-198)")
 
