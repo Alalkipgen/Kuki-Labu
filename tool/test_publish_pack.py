@@ -14,7 +14,11 @@ that publish_pack.py:
    --allow-book-removal a book that is gone entirely;
 4. verify_published.py --compare-bundled (the app release guard) refuses
    a bundled pack older than the published update, or the same
-   dataVersion with other content, and passes an equal or newer one.
+   dataVersion with other content, and passes an equal or newer one;
+5. the web channel (D-210) seals settled books only with key id web-1,
+   tags data-v<N>, keeps the asked minAppVersionCode (no D-198 floor),
+   checks the signature against tool/keys/web-signing.pub, and refuses a
+   pack with nothing settled.
 
 Runs offline with the standard library and a JDK; exit 0 = pass.
 """
@@ -32,6 +36,10 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "fixtures"
 sys.path.insert(0, str(ROOT / "tool"))
 from publish_pack import NO_LANGUAGE_MIN_APP, min_app_version_code  # noqa: E402
+from release_rule import RELEASE_PROOFREAD  # noqa: E402
+
+# The X.509 SubjectPublicKeyInfo header of an uncompressed P-256 public key.
+P256_SPKI = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d030107034200")
 
 
 def java() -> str:
@@ -61,10 +69,12 @@ def main() -> int:
             m["dataVersion"] = n
             manifest_path.write_text(json.dumps(m, indent=2), encoding="utf-8")
 
-        def publish(out: Path, *extra: str, root: Path = real, channel: str = "staging", sign: str = "T_SIGN"):
+        def publish(out: Path, *extra: str, root: Path = real, channel: str = "staging", sign: str = "T_SIGN",
+                    apps_key: bool = False):
+            public = [] if apps_key else ["--public-key", str(t / "s.pub")]
             return subprocess.run([sys.executable, str(ROOT / "tool" / "publish_pack.py"), "--channel", channel,
                                    "--out", str(out), "--pack-key-env", "T_PACK", "--signing-key-env", sign,
-                                   "--public-key", str(t / "s.pub"), "--data-root", str(root), *extra],
+                                   *public, "--data-root", str(root), *extra],
                                   capture_output=True, text=True, env=env)
 
         set_version(1)
@@ -145,6 +155,56 @@ def main() -> int:
         r = publish(t / "out4", *prev, "--allow-book-removal")
         if r.returncode != 0:
             failures.append(f"--allow-book-removal refused a withdrawn book: {r.stderr.strip()[-300:]}")
+
+        # The web channel (D-210), on a copy with one settled, proofread book.
+        refused("web with nothing settled", t / "o-web-none", publish(t / "o-web-none", channel="web"), "no hymns")
+        web = t / "web"
+        shutil.copytree(FIXTURE / "data", web / "data")
+        shutil.copytree(FIXTURE / "test-data", web / "test-data")
+        wm = json.loads((web / "data" / "manifest.json").read_text(encoding="utf-8"))
+        wm.pop("fixture", None)
+        wm["dataVersion"] = 1
+        for b in wm["books"]:
+            if b["id"] == "ladeilhen" and "rightsStatus" in b:
+                b["rightsStatus"] = "owner-decision"
+        (web / "data" / "manifest.json").write_text(json.dumps(wm, indent=2), encoding="utf-8")
+        settled = web / "data" / "books" / "ladeilhen"
+        book = json.loads((settled / "book.json").read_text(encoding="utf-8"))
+        book["rightsStatus"] = "owner-decision"
+        (settled / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+        for song_file in (settled / "songs").glob("*.json"):
+            song = json.loads(song_file.read_text(encoding="utf-8"))
+            song["proofread"] = RELEASE_PROOFREAD
+            song_file.write_text(json.dumps(song, ensure_ascii=False, indent=1), encoding="utf-8")
+        r = publish(t / "web1", root=web, channel="web")
+        if r.returncode != 0:
+            failures.append(f"web publish refused: {r.stderr.strip()[-300:]}")
+        else:
+            wm = json.loads((t / "web1" / "manifest.json").read_text(encoding="utf-8"))
+            got = (wm["channel"], wm["keyId"], wm["tag"], wm["packMode"], [b["id"] for b in wm["books"]])
+            if got != ("web", "web-1", "data-v1", "release", ["ladeilhen"]):
+                failures.append(f"web manifest says {got}")
+            web_pack = t / "web1.json"
+            r = subprocess.run([java(), str(ROOT / "tool" / "PackSeal.java"), "open", "--key-env", "T_PACK",
+                                str(t / "web1" / wm["file"]), str(web_pack)], capture_output=True, text=True, env=env)
+            if r.returncode != 0 or '"web-1"' not in r.stdout:
+                failures.append(f"the web pack does not open as key id web-1: {r.stdout}{r.stderr}")
+            else:
+                android_floor = min_app_version_code(json.loads(web_pack.read_text(encoding="utf-8")), 0)
+                if android_floor != NO_LANGUAGE_MIN_APP or wm["minAppVersionCode"] != 0:
+                    failures.append(f"web minAppVersionCode {wm['minAppVersionCode']} (Android floor {android_floor})")
+        r = publish(t / "web2", "--min-app-version-code", "100", root=web, channel="web")
+        if r.returncode != 0 or json.loads((t / "web2" / "manifest.json").read_text())["minAppVersionCode"] != 100:
+            failures.append(f"web: the asked minAppVersionCode is not kept: {r.stderr.strip()[-300:]}")
+        refused("web: a key apps do not trust", t / "o-web-key",
+                publish(t / "o-web-key", root=web, channel="web", apps_key=True), "tool/keys/web-signing.pub")
+        keys = sorted((ROOT / "tool" / "keys").glob("*-signing.pub"))
+        if "web-signing.pub" not in [k.name for k in keys]:
+            failures.append("tool/keys/web-signing.pub is missing")
+        for key in keys:
+            spki = base64.b64decode(key.read_text(encoding="ascii").strip(), validate=True)
+            if len(spki) != 91 or not spki.startswith(P256_SPKI):
+                failures.append(f"tool/keys/{key.name} is not a P-256 public key")
     failures += compare_bundled_cases()
     failures += min_app_cases()
     for f in failures:

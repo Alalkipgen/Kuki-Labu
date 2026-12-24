@@ -50,6 +50,7 @@ content can change without the key. The app reads it in
 | `dev-1` | debug and local release builds | `tool/keys/dev-pack.key` (public) | none |
 | `test-1` | test APKs (`test-apk.yml`) | secret `TEST_PACK_KEY_B64` | staging |
 | `prod-1` | releases (`release.yml`) | secret `PROD_PACK_KEY_B64` (`release` environment) | production |
+| `web-1` | the iPhone web edition (Kuki-Labu-IOS) | secret `WEB_PACK_KEY_B64` (Kuki-Labu-IOS `web` environment) | web |
 
 A versioned release (`-PappVersionName`) refuses to build without the
 production key, and a test APK without the test key.
@@ -82,20 +83,31 @@ used today. A build that ships refuses to build without its keystore or
 that override. Whether an update is genuine is decided
 by its signed manifest (ECDSA P-256); the private signing keys live only
 in GitHub secrets, the public halves in `tool/keys/staging-signing.pub`
-and `tool/keys/prod-signing.pub`.
+and `tool/keys/prod-signing.pub` (the web edition's in
+`tool/keys/web-signing.pub`).
 
 To look inside a local pack:
 `KEY="$(cat tool/keys/dev-pack.key)" java tool/PackSeal.java open --key-env KEY app/build/generated/hymnpack/debug/hymns-pack.klp /tmp/pack.json`.
 `tool/test_pack_seal.py` (CI) checks format, tampering and signatures;
 `tool/check_release_pack.py --key-env VAR` opens the pack inside an APK.
 
-## Public web edition (planned)
+## Public web edition
 The owner chose a public iPhone web edition in the separate
-`Alalkipgen/Kuki-Labu-IOS` repository (D-207). Its planned `web` channel
-uses a separate `web-1` pack key and signing key and the existing release
-filter and proofread floor. The channel is not implemented yet; it does
-not change Android's production or staging channels. A web client must
-receive its pack key, so sealing is not access control. An owner decision
+`Alalkipgen/Kuki-Labu-IOS` repository (D-207). Its `web` channel
+(`publish_pack.py --channel web`, D-210) packs the same release pack as
+prod — settled books, the proofread floor — seals it with the separate
+`web-1` key and signs the manifest with the web signing key, whose public
+half is `tool/keys/web-signing.pub`; the web app vendors that file at its
+pinned commit. The manifest says channel `web` and tag `data-v<N>`. Its
+`minAppVersionCode` counts the web app's own versions and is only what
+the run asks: every web app reads hymns without a language field, so the
+Android floor of D-198 does not apply. Kuki-Labu-IOS's deploy workflow
+runs the tool and serves the three files from its own origin
+(`kuki-labu.pages.dev/pack/`), never from Kuki-Labu-hymns; the web pack
+and signing private keys live only in its `web` environment, where the
+owner approves each run. Android's production and staging channels are
+unchanged. A web client must receive its pack key, so sealing is not
+access control. An owner decision
 is not a written permission grant (D-175); the earlier rights warning
 remains relevant (D-37). Real hymn data and private keys stay out of both
 public source repositories.
@@ -111,6 +123,7 @@ chooses, downloads the sealed pack it names
 |---|---|---|---|
 | prod | releases (`prod-1`) | `data-v<N>`, the latest release | production pack and signing keys (`release`, owner approves each run) |
 | staging | test APKs (`test-1`) | prerelease `staging`, replaced by each publish | test pack key, staging signing key (`staging`) |
+| web | not Android: the iPhone web edition (`web-1`) | none: served from `kuki-labu.pages.dev/pack/` ("Public web edition") | web pack and signing keys (Kuki-Labu-IOS `web`, owner approves each run) |
 | — | debug and local builds (`dev-1`) | none: the sheet says this build gets no updates | — |
 
 `tool/publish_pack.py` writes three files per release: `manifest.json`
